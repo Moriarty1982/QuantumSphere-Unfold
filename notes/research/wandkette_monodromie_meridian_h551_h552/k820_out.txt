@@ -1,0 +1,293 @@
+k820 - Test H551 (Zustandswirkung der Monodromie), sympy exakt
+Freier Arbeitsspeicher: MemAvailable:   16076380 kB
+
+== V0 Kontrollen ==
+   [PASS] V0.1 k = j*i = [[0,1],[1,0]]
+   [PASS] V0.2 i^2 = -1, j^2 = 1, k^2 = 1
+   [PASS] V0.3 d(theta) = exp(-theta*i/2) (matrix exp, symbolisch theta=pi und generisch)
+   [PASS] V0.4 d(pi)^2 = -1 exakt
+   [PASS] V0.5 d(pi)^4 = +1 exakt
+   [PASS] V0.6 C Eigenvektor von k zu +1
+   [PASS] V0.7 A Eigenvektor von k zu -1
+   [PASS] V0.8 C, A orthonormal
+   [PASS] V0.9 d(pi)(x)d(pi) auf {CC,AA} = sigma_x exakt, Unterraum invariant
+   [PASS] V0.10 B+ Eigenvektor von sigma_x(Paarraum) zu +1 (Rest 0)
+   [PASS] V0.11 B- Eigenvektor von sigma_x(Paarraum) zu -1 (Rest 0)
+   [PASS] V0.12 det d(theta) = 1 symbolisch fuer alle theta
+   [PASS] V0.13a d(th)*d(-th) = 1 (Inverse d(-th))
+   [PASS] V0.13b Ad_d(theta) j = cos(theta) j + sin(theta) k (symbolisch)
+   [PASS] V0.13c Ad_d(theta) i = i (symbolisch)
+   Ad_d(theta) j = (cos(theta))*j + (sin(theta))*k ; Ad_d(theta) i = (1)*i
+
+== Teil a: Kandidaten ==
+   Matrizen: k = [[0, 1], [1, 0]]; -k = [[0, -1], [-1, 0]]; d(pi) = [[0, -1], [1, 0]]; -d(pi) = [[0, 1], [-1, 0]]; d(-pi) = [[0, 1], [-1, 0]]; -d(-pi) = [[0, -1], [1, 0]]; j = [[1, 0], [0, -1]]; -j = [[-1, 0], [0, 1]]; i = [[0, 1], [-1, 0]]; -i = [[0, -1], [1, 0]]
+   Hinweis: d(pi) = -i, d(-pi) = +i; die Kandidaten d(pi), -d(pi), d(-pi), -d(-pi), i, -i liegen also in {+i, -i} (Wiederholungen bewusst nicht entfernt).
+
+-- Kandidat X = k = [[0, 1], [1, 0]]  (det = -1)
+   Ad_X(i) = (-1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[1, 0], [0, 1]]
+   Paarwirkung: exakt = sigma_x: False; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: False; Strahlen fest: True; exakt = Einheit: True
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): nicht erfuellt   [Strahlen-Ebene: nicht erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: False; det X = +1 (Zshgskomponente der 1): False; X = +-d(pi): False => nicht erfuellt
+
+-- Kandidat X = -k = [[0, -1], [-1, 0]]  (det = -1)
+   Ad_X(i) = (-1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[1, 0], [0, 1]]
+   Paarwirkung: exakt = sigma_x: False; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: False; Strahlen fest: True; exakt = Einheit: True
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): nicht erfuellt   [Strahlen-Ebene: nicht erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: False; det X = +1 (Zshgskomponente der 1): False; X = +-d(pi): False => nicht erfuellt
+
+-- Kandidat X = d(pi) = [[0, -1], [1, 0]]  (det = 1)
+   Ad_X(i) = (1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: True; det X = +1 (Zshgskomponente der 1): True; X = +-d(pi): True => erfuellt
+
+-- Kandidat X = -d(pi) = [[0, 1], [-1, 0]]  (det = 1)
+   Ad_X(i) = (1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: True; det X = +1 (Zshgskomponente der 1): True; X = +-d(pi): True => erfuellt
+
+-- Kandidat X = d(-pi) = [[0, 1], [-1, 0]]  (det = 1)
+   Ad_X(i) = (1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: True; det X = +1 (Zshgskomponente der 1): True; X = +-d(pi): True => erfuellt
+
+-- Kandidat X = -d(-pi) = [[0, -1], [1, 0]]  (det = 1)
+   Ad_X(i) = (1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: True; det X = +1 (Zshgskomponente der 1): True; X = +-d(pi): True => erfuellt
+
+-- Kandidat X = j = [[1, 0], [0, -1]]  (det = -1)
+   Ad_X(i) = (-1)*i
+   Ad_X(j) = (1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[1, 0], [0, 0]]
+   Ad_X(e-) = [[0, 0], [0, 1]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: nicht erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): nicht erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: False; det X = +1 (Zshgskomponente der 1): False; X = +-d(pi): False => nicht erfuellt
+
+-- Kandidat X = -j = [[-1, 0], [0, 1]]  (det = -1)
+   Ad_X(i) = (-1)*i
+   Ad_X(j) = (1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[1, 0], [0, 0]]
+   Ad_X(e-) = [[0, 0], [0, 1]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: nicht erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): nicht erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: False; det X = +1 (Zshgskomponente der 1): False; X = +-d(pi): False => nicht erfuellt
+
+-- Kandidat X = i = [[0, 1], [-1, 0]]  (det = 1)
+   Ad_X(i) = (1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: True; det X = +1 (Zshgskomponente der 1): True; X = +-d(pi): True => erfuellt
+
+-- Kandidat X = -i = [[0, -1], [1, 0]]  (det = 1)
+   Ad_X(i) = (1)*i
+   Ad_X(j) = (-1)*j
+   Ad_X(k) = (-1)*k
+   Ad_X(e+) = [[0, 0], [0, 1]]
+   Ad_X(e-) = [[1, 0], [0, 0]]
+   Paarwirkung X(x)X auf span{CC,AA}: Unterraum invariant: True; Matrix (Basis CC, AA) = [[0, 1], [1, 0]]
+   Paarwirkung: exakt = sigma_x: True; Strahlen-Ebene (bis auf Phase/Vorzeichen) CC<->AA vertauscht: True; Strahlen fest: False; exakt = Einheit: False
+   (1) j -> -j: erfuellt
+   (2) e+ <-> e- (Ad_X e+ = e-): erfuellt
+   (3) CC <-> AA exakt (sigma_x, Unterraum invariant): erfuellt   [Strahlen-Ebene: erfuellt]
+   (4) Lift von Ad_d(theta), theta 0->pi: Ad_X = Ad_d(pi) auf i,j,k: True; det X = +1 (Zshgskomponente der 1): True; X = +-d(pi): True => erfuellt
+
+== Teil a: Eindeutigkeit des Lifts (exakt) ==
+   Allgemeines X in M2(R) mit Ad_X = Ad_d(pi) (lineare Bedingung X*Y = Ad_d(pi)(Y)*X fuer Y in 1,i,j,k): [{a: 0, b: -c, e: 0}]
+   Loesungsraum: X = [[0, -c], [c, 0]], freie Parameter [c]
+   [PASS] Teil a.E1 Loesungsraum eindimensional (X = lambda*Y, zentral)
+   det X = 1 => c in [-1, 1]; X in [[[0, 1], [-1, 0]], [[0, -1], [1, 0]]]
+   [PASS] Teil a.E2 det X = 1 gibt genau X = +-d(pi)
+   [PASS] Teil a.E3 k, -k, j, -j: det = -1 (nicht in der Komponente der 1) und Ad_X != Ad_d(pi)
+   Ad_k(i) = (-1)*i, Ad_j(i) = (-1)*i  gegen Ad_d(pi)(i) = (1)*i
+
+== Teil a: Tabelle der Bedingungen (1)(2)(3)(4) ==
+   k       : (1) True  (2) True  (3) False (4) False
+   -k      : (1) True  (2) True  (3) False (4) False
+   d(pi)   : (1) True  (2) True  (3) True  (4) True 
+   -d(pi)  : (1) True  (2) True  (3) True  (4) True 
+   d(-pi)  : (1) True  (2) True  (3) True  (4) True 
+   -d(-pi) : (1) True  (2) True  (3) True  (4) True 
+   j       : (1) False (2) False (3) True  (4) False
+   -j      : (1) False (2) False (3) True  (4) False
+   i       : (1) True  (2) True  (3) True  (4) True 
+   -i      : (1) True  (2) True  (3) True  (4) True 
+   Kandidaten mit (1)-(4): ['d(pi)', '-d(pi)', 'd(-pi)', '-d(-pi)', 'i', '-i']; Kandidaten mit Matrix in {+d(pi), -d(pi)}: ['d(pi)', '-d(pi)', 'd(-pi)', '-d(-pi)', 'i', '-i']
+   Kandidaten mit (1)-(3), aber nicht (4): []
+   Kandidaten, die (3) erfuellen: ['d(pi)', '-d(pi)', 'd(-pi)', '-d(-pi)', 'j', '-j', 'i', '-i']; k und -k induzieren die Einheit: True
+
+== Teil b: Transport des ruhenden Zustands ==
+   T = X*d(2 pi k), Paar T(x)T; Kandidaten X = d(pi), d(-pi) (erfuellen (1)-(4) aus Teil a; X und -X sind in der Menge, gleiche Ad-Wirkung)
+   s=+1: u_eff = [[1, 1], [-1, -1]], Kern 1-dim: True, psi0 = [-sqrt(2)/2, sqrt(2)/2]  (= A bis auf Vorzeichen)
+   [PASS] Teil b.1 Kern(u_eff) 1-dim und psi0 in {+-A, +-C}, s=+1
+   s=-1: u_eff = [[1, -1], [1, -1]], Kern 1-dim: True, psi0 = [sqrt(2)/2, sqrt(2)/2]  (= C bis auf Vorzeichen)
+   [PASS] Teil b.1 Kern(u_eff) 1-dim und psi0 in {+-A, +-C}, s=-1
+-- X = d(pi), s = +1, psi0 = [-sqrt(2)/2, sqrt(2)/2]
+   k=1: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=2: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=3: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=4: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=5: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=6: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=7: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=8: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+-- X = d(pi), s = -1, psi0 = [sqrt(2)/2, sqrt(2)/2]
+   k=1: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=2: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=3: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=4: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=5: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=6: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=7: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=8: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   X=d(pi), B+-: k=1: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(pi), B+-: k=2: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(pi), B+-: k=3: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(pi), B+-: k=4: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(pi), B+-: k=5: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(pi), B+-: k=6: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(pi), B+-: k=7: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(pi), B+-: k=8: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+-- X = d(-pi), s = +1, psi0 = [-sqrt(2)/2, sqrt(2)/2]
+   k=1: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=2: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=3: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=4: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=5: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=6: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=7: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=8: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+-- X = d(-pi), s = -1, psi0 = [sqrt(2)/2, sqrt(2)/2]
+   k=1: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=2: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=3: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=4: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=5: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=6: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=7: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   k=8: n=1: Vektor fremd  Paar fremd  | n=2: Vektor -      Paar =      | n=4: Vektor =      Paar =     
+   X=d(-pi), B+-: k=1: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(-pi), B+-: k=2: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(-pi), B+-: k=3: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(-pi), B+-: k=4: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(-pi), B+-: k=5: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(-pi), B+-: k=6: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(-pi), B+-: k=7: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   X=d(-pi), B+-: k=8: n=1: B+ =      B- -      | n=2: B+ =      B- =      | n=4: B+ =      B- =     
+   Legende: '=' gleich, '-' negativ (gleicher Strahl), 'Strahl' parallel mit anderem Faktor, 'fremd' nicht parallel.
+   [PASS] Teil b.2 Rueckkehr-Muster unabhaengig von k = 1..8 (alle X, s, Notionen, n)
+   k-abhaengiges Muster gefunden: False
+   Rueckkehrmengen K (k in 1..8, bei denen der ruhende Zustand zurueckkehrt):
+   X=d(pi), s=+1, vec , nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(pi), s=+1, vec , n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   X=d(pi), s=+1, pair, nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(pi), s=+1, pair, n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   X=d(pi), s=-1, vec , nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(pi), s=-1, vec , n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   X=d(pi), s=-1, pair, nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(pi), s=-1, pair, n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   X=d(-pi), s=+1, vec , nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(-pi), s=+1, vec , n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   X=d(-pi), s=+1, pair, nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(-pi), s=+1, pair, n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   X=d(-pi), s=-1, vec , nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(-pi), s=-1, vec , n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   X=d(-pi), s=-1, pair, nur 1 Umlauf: exakt []; bis auf Vorzeichen []
+   X=d(-pi), s=-1, pair, n in {1,2,4}: exakt [1, 2, 3, 4, 5, 6, 7, 8]; bis auf Vorzeichen [1, 2, 3, 4, 5, 6, 7, 8]
+   Existiert eine Notion/Lesart, die k=3 ausschliesst und k=4 zulaesst: False
+
+== Teil c: Familien unter der Monodromie ==
+-- X = d(pi): Ad_X i = (1)*i -> i fest: True
+   s=+1: Ad_X(j + s i) = (1)*i + (-1)*j  (soll (-j)+s i: True); = -(j + (-s) i) = -u_eff(-s): True
+   [PASS] Teil c.1 Kern(Ad_X u_eff(s)) ist Strahl von psi0(-s), X=d(pi), s=+1
+   [PASS] Teil c.2 X psi0(s) ist Strahl von psi0(-s), X=d(pi), s=+1
+   s=-1: Ad_X(j + s i) = (-1)*i + (-1)*j  (soll (-j)+s i: True); = -(j + (-s) i) = -u_eff(-s): True
+   [PASS] Teil c.1 Kern(Ad_X u_eff(s)) ist Strahl von psi0(-s), X=d(pi), s=-1
+   [PASS] Teil c.2 X psi0(s) ist Strahl von psi0(-s), X=d(pi), s=-1
+-- X = d(-pi): Ad_X i = (1)*i -> i fest: True
+   s=+1: Ad_X(j + s i) = (1)*i + (-1)*j  (soll (-j)+s i: True); = -(j + (-s) i) = -u_eff(-s): True
+   [PASS] Teil c.1 Kern(Ad_X u_eff(s)) ist Strahl von psi0(-s), X=d(-pi), s=+1
+   [PASS] Teil c.2 X psi0(s) ist Strahl von psi0(-s), X=d(-pi), s=+1
+   s=-1: Ad_X(j + s i) = (-1)*i + (-1)*j  (soll (-j)+s i: True); = -(j + (-s) i) = -u_eff(-s): True
+   [PASS] Teil c.1 Kern(Ad_X u_eff(s)) ist Strahl von psi0(-s), X=d(-pi), s=-1
+   [PASS] Teil c.2 X psi0(s) ist Strahl von psi0(-s), X=d(-pi), s=-1
+   Ruhender Paarzustand je Familie s: psi0(x)psi0 mit (u_eff(s) (x) 1) annulliert:
+   s=+1: CC annulliert: False, AA annulliert: True  -> ruhender Paarzustand: ['AA']
+   [PASS] Teil c.3 genau ein von CC, AA ruht in Familie s=+1
+   [PASS] Teil c.4 ruhender Paarzustand = psi0(x)psi0 (bis Vorzeichen), s=+1
+   s=-1: CC annulliert: True, AA annulliert: False  -> ruhender Paarzustand: ['CC']
+   [PASS] Teil c.3 genau ein von CC, AA ruht in Familie s=-1
+   [PASS] Teil c.4 ruhender Paarzustand = psi0(x)psi0 (bis Vorzeichen), s=-1
+   B+ = sqrt(2)/2*CC + sqrt(2)/2*AA: beide Anteile ungleich 0: True; von u_eff(s)(x)1 annulliert (s=+1, s=-1): False, False
+   [PASS] Teil c.5 B+ ist Ueberlagerung beider ruhender Zustaende (Gewichte 1/sqrt2, kein Familienzustand)
+   B- = sqrt(2)/2*CC + -sqrt(2)/2*AA: beide Anteile ungleich 0: True; von u_eff(s)(x)1 annulliert (s=+1, s=-1): False, False
+   [PASS] Teil c.5 B- ist Ueberlagerung beider ruhender Zustaende (Gewichte 1/sqrt2, kein Familienzustand)
+
+== Zaehlung ==
+   Kontrollen/Pruefungen: 35; PASS 35; FAIL 0
+
+== Kriterien (nur Wortlaut der Vorab-Notiz) ==
+   H551a (genau die Klasse d(+-pi) erfuellt (1)-(4)): erfuellt
+   H551b (k = 3 ausgeschlossen, k = 4 zugelassen): nicht erfuellt
+   H551c (Ad_X i = +i und Ad_X(j + s i) = (-j) + s i): erfuellt

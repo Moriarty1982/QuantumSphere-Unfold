@@ -1,0 +1,204 @@
+k821 - Test H552 (Rang 1 und die Raten der Wand: Tiefe, Ring, Meridian)
+Ressourcen-Check, freier Arbeitsspeicher vor dem Lauf (MemAvailable): 16080108 kB = 15.34 GB
+
+==========================================================================
+V0  Kontrollen
+==========================================================================
+tau0 = -2.260571327580396279341358,  c = -0.3597811009962282589334977,  d_T = 0.5493061443340548456976226
+beta(K=2, r=1, w=1, k=4) = 2/(4+c) = 0.54941750908093610758
+[PASS] V0.a beta = 0,549417509080936 (15 Stellen)  --  diff = 1.0758e-16
+[PASS] V0.b i^2 = -1, j^2 = 1, k = j*i = [[0,1],[1,0]]
+[PASS] V0.c u_eff(K_rho=2)^2 = 0 exakt
+[PASS] V0.d u(theta) = cos(theta) j + sin(theta) k (expand_trig)
+[PASS] V0.e d(theta) = Matrixexponential exp(-theta i/2) (Stuetzstelle 3/7, dps 30)
+
+==========================================================================
+Teil a  psi = d(theta) exp(rho u_eff) psi0,  theta = K_rho rho + K ell + K_perp m
+==========================================================================
+u_eff = j + (K_rho/2) i = [[1, K_rho/2], [-K_rho/2, -1]]
+u_eff^2 = [[1 - K_rho**2/4, 0], [0, 1 - K_rho**2/4]]   (= (1 - K_rho^2/4) * 1)
+[PASS] a.1 u_eff^2 = (1 - K_rho^2/4) * 1 symbolisch
+det u_eff = K_rho**2/4 - 1 ; tr u_eff = 0
+[PASS] a.2 det u_eff = K_rho^2/4 - 1, unabhaengig von K und K_perp
+Rang < 2  <=>  det = 0  <=>  K_rho in [-2, 2]
+[PASS] a.3 Rang 1 genau bei K_rho = +-2
+Rang u_eff(K_rho): {0: 2, 1: 2, 3/2: 2, 2: 1, -2: 1, 3: 2}
+[PASS] a.4 Rang 1 bei +-2, sonst 2 (Stichproben 0, 1, 3/2, 3)
+[PASS] a.5 K_rho<2 (cosh): dE/drho = u_eff E (symbolisch)
+[PASS] a.5 K_rho>2 (cos): dE/drho = u_eff E (symbolisch)
+[PASS] a.5 K_rho=2: E = 1 + rho u_eff, dE/drho = u_eff E, E(0)=1
+psi' - u(theta) psi mit E' = u_eff E (E beliebige Loesung), K, K_perp, ell, m symbolisch: [[0, 0], [0, 0]]
+[PASS] a.6 d_rho psi = u(theta) psi fuer beliebige K, K_perp (symbolisch, theta = K_rho rho + K ell + K_perp m)
+[PASS] a.7 explizit K_rho = 2: psi = d(theta)(1 + rho u_eff), Rest 0 fuer beliebige K, K_perp
+[PASS] a.8 explizit K_rho<2 (cosh): psi' - u psi = 0 (beliebige K, K_perp)
+[PASS] a.8 explizit K_rho>2 (cos): psi' - u psi = 0 (beliebige K, K_perp)
+Rang-Aussage: u_eff = j + (K_rho/2) i enthaelt K und K_perp nicht (free_symbols = ['K_rho'])
+[PASS] a.9 u_eff haengt nur von K_rho ab
+
+==========================================================================
+Teil b  Zusammenhaenge, Kruemmungen, Erzeugerquadrat
+==========================================================================
+A_rho = u(theta) = cos(theta) j + sin(theta) k = [[-sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 + cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2, sin(K*ell + K_perp*m + K_rho*rho)], [sin(K*ell + K_perp*m + K_rho*rho), sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2]]
+A_ell = (d_ell psi) psi^-1 = [[0, -K/2], [K/2, 0]]
+A_m   = (d_m psi) psi^-1   = [[0, -K_perp/2], [K_perp/2, 0]]
+[PASS] b.1 A_ell = -(K/2) i, A_m = -(K_perp/2) i
+Mitgedrehter Rahmen psi~ = d(theta)^-1 psi = E(rho) psi0: A~_rho = u_eff, A~_ell = 0, A~_m = 0 (E haengt nicht von ell, m ab).
+[PASS] b.2 mitgedreht: A~_rho = d^-1 (A_rho d - d_rho d) = u_eff
+[PASS] b.3 mitgedreht: A~_ell = A~_m = 0
+Kruemmungen (Hauptmodell, Transport = Drehung): F_rho,ell = [[0, 0], [0, 0]] ; F_rho,m = [[0, 0], [0, 0]] ; F_ell,m = [[0, 0], [0, 0]]
+[PASS] b.4 F_rho,ell = F_rho,m = F_ell,m = 0 fuer beliebige K_rho, K, K_perp (flach)
+Rueckwaerts: A_ell = a_l i  ->  F_rho,ell = [[(K + 2*a_l)*sin(K*ell + K_perp*m + K_rho*rho), K*sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - K*cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 + 2*a_l*(sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2)], [K*sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - K*cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 + 2*a_l*(sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2), -(K + 2*a_l)*sin(K*ell + K_perp*m + K_rho*rho)]]   ([i,u] = [[2*sin(K*ell + K_perp*m + K_rho*rho), 2*sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - 2*cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2], [2*sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - 2*cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2, -2*sin(K*ell + K_perp*m + K_rho*rho)]], ungleich 0)
+  F_rho,ell = (K/2 + a_l) [i,u]  ->  Integrabilitaet <=> a_l = -K/2
+[PASS] b.5 F_rho,ell = (K/2 + a_l) [i,u], [i,u] != 0: Integrabilitaet erzwingt a_l = -K/2 (Transport-Staerke = Winkelrate, tautologisch), keine Beziehung K <-> K_rho
+[PASS] b.6 analog Meridian: F_rho,m = (K_perp/2 + a_m) [i,u], a_m = -K_perp/2, keine Beziehung K_perp <-> K_rho oder K
+Erzeuger im Laborrahmen G = a u(theta) + b A_ell + c A_m = a u - s i, s = (bK + cK_perp)/2
+  G^2 = [[-K**2*b**2/4 - K*K_perp*b*c/2 - K_perp**2*c**2/4 + a**2*(sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2)**2 - a**2*cos(2*K*ell + 2*K_perp*m + 2*K_rho*rho)/2 + a**2/2, 0], [0, -K**2*b**2/4 - K*K_perp*b*c/2 - K_perp**2*c**2/4 + a**2*(sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2 - cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**2)**2 - a**2*cos(2*K*ell + 2*K_perp*m + 2*K_rho*rho)/2 + a**2/2]]   (= (a^2 - s^2) * 1, da u und i antikommutieren)
+[PASS] b.7 Laborrahmen: G^2 = (a^2 - ((bK + cK_perp)/2)^2) * 1
+Erzeuger im mitgedrehten Rahmen (Drehung mit der Rate D theta = a K_rho + b K + c K_perp laengs der Richtung):
+  G~ = d^-1 G d + (D theta/2) i = [[a*(sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**4 + sin(K*ell + K_perp*m + K_rho*rho)**2/2 + cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**4), K_rho*a/2], [-K_rho*a/2, a*(-sin(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**4 - sin(K*ell + K_perp*m + K_rho*rho)**2/2 - cos(K*ell/2 + K_perp*m/2 + K_rho*rho/2)**4)]]   (= a u_eff)
+[PASS] b.8 mitgedreht: G~ = a u_eff, G~^2 = a^2 (1 - K_rho^2/4) * 1, unabhaengig von b, c, K, K_perp
+  -> Rang 1 laengs einer Richtung mit a != 0: nur bei K_rho = +-2. Rein laengs ell oder m (a = 0): G~ = 0 (Rang 0), Laborrahmen G^2 = -s^2 (Rang 2 fuer s != 0).
+  Laborrahmen Rang 1 <=> a = +-s, also 2a = +-(bK + cK_perp): eine Richtungsbedingung, keine Ratengleichung.
+[PASS] b.9 Laborrahmen, a = 0: G^2 = -s^2 * 1 (nie nilpotent fuer s != 0)
+
+Variante W (NICHT Hauptmodell; zusaetzliche Annahme): die Wandgleichung gilt auch laengs ell und m:
+  d_ell psi = lam u(theta) psi,  d_m psi = mu u(theta) psi  (lam = mu = 1: Wandgleichung in allen Richtungen, 'Isotropie').
+  F_rho,ell = (lam K_rho - K) du/dtheta ;  F_rho,m = (mu K_rho - K_perp) du/dtheta ;  F_ell,m = (mu K - lam K_perp) du/dtheta
+[PASS] b.10 Variante W: Kruemmungen = (lam K_rho - K), (mu K_rho - K_perp), (mu K - lam K_perp) mal du/dtheta
+  Integrabilitaet <=> K = lam K_rho, K_perp = mu K_rho (dritte Gleichung dann automatisch: mu*lam*K_rho - lam*mu*K_rho = 0): [{K: K_rho*lam, K_perp: K_rho*mu}]
+[PASS] b.11 Variante W: lam = mu = 1 gibt K = K_perp = K_rho (Isotropie ist dann Integrabilitaet)
+  Einordnung: die Gleichung K = lam K_rho entsteht NUR, wenn die Wandgleichung (Generator u, Rang-1-faehig) laengs ell und m verlangt wird;
+  das ist die Annahme 'eine Rate in allen Richtungen' selbst (lam = mu = 1), keine Folge von Rang 1 oder Integrabilitaet des Hauptmodells.
+  Fuer lam, mu != 1 (z.B. Wandgleichung nur mit halber Staerke laengs des Rings) bindet Integrabilitaet K nur an lam K_rho: eine Rate je Richtung bleibt frei, wenn lam frei ist.
+
+==========================================================================
+Teil d  Folgen von K_rho = K = K_perp = 2 gegen K_perp = 1
+==========================================================================
+d_T = 1/2 ln 3 = 0.5493061443340548457 ; Formeln: z = ceil(d_T K_perp), r = z/K_perp, beta = K r w/(k + c), w = K r/2 (k795)
+(A) Ring K = 2 und Tiefe K_rho = 2 fest, nur K_perp frei (k790/k793-Lesart):
+  K_perp=1: z=1, r=1, w=K r/2=1 (ganz: True), beta(k) im Fenster fuer k in [(4, '0.549417509080936')]
+  K_perp=2: z=2, r=1, w=K r/2=1 (ganz: True), beta(k) im Fenster fuer k in [(4, '0.549417509080936')]
+  K_perp=3: z=2, r=2/3, w=K r/2=2/3 (ganz: False), beta(k) im Fenster fuer k in keinem k
+  K_perp=4: z=3, r=3/4, w=K r/2=3/4 (ganz: False), beta(k) im Fenster fuer k in keinem k
+  K_perp=5: z=3, r=3/5, w=K r/2=3/5 (ganz: False), beta(k) im Fenster fuer k in keinem k
+  K_perp=6: z=4, r=2/3, w=K r/2=2/3 (ganz: False), beta(k) im Fenster fuer k in keinem k
+[PASS] d.1 (A) K_perp = 1: z = 1, r = 1, w = 1 ; K_perp = 2: z = 2, r = 1, w = 1
+[PASS] d.2 (A) beta(K_perp=1) = beta(K_perp=2) = 0,549417509080936 (gleiches r = 1)
+  K_perp = 3..6 in (A): z = [2, 3, 3, 4], r = ['2/3', '3/4', '3/5', '2/3'] -> w = K r/2 = ['2/3', '3/4', '3/5', '2/3'] (nur K_perp mit w ganzzahlig und beta im Fenster tragen)
+
+(B) EINE Rate in allen Richtungen: K_rho = K = K_perp = R (R ganzzahlig gelesen), z = ceil(d_T R), r = z/R, beta = R r/(k+c) = z/(k+c):
+  R=1: z=1, r=1, w=R r/2=1/2 (ganz: False), Rang u_eff=2 (u^2=3/4*1), beta im Fenster fuer k in keinem k<40
+  R=2: z=2, r=1, w=R r/2=1 (ganz: True), Rang u_eff=1 (u^2=0*1), beta im Fenster fuer k in [(4, '0.549417509080936')]
+  R=3: z=2, r=2/3, w=R r/2=1 (ganz: True), Rang u_eff=2 (u^2=-5/4*1), beta im Fenster fuer k in [(4, '0.549417509080936')]
+  R=4: z=3, r=3/4, w=R r/2=3/2 (ganz: False), Rang u_eff=2 (u^2=-3*1), beta im Fenster fuer k in keinem k<40
+  R=5: z=3, r=3/5, w=R r/2=3/2 (ganz: False), Rang u_eff=2 (u^2=-21/4*1), beta im Fenster fuer k in keinem k<40
+  R=6: z=4, r=2/3, w=R r/2=2 (ganz: True), Rang u_eff=2 (u^2=-8*1), beta im Fenster fuer k in keinem k<40
+[PASS] d.3 (B) R = 2: z = 2, r = 1, w = 1, Rang 1, k = 4, beta = 0,549417509080936
+[PASS] d.4 (B) R = 1: Rang 2 (u^2 = 3/4), z = 1, r = 1, w = 1/2 (nicht ganz), beta im Fenster fuer kein k < 40
+[PASS] d.5 (B) R = 3 ist ebenfalls ganzzahlig (w = 1) und im Fenster (k = 4, z = 2 gibt dasselbe beta), aber Rang 2, r = 2/3
+  Befund (rechnerisch): unter (A) liefern K_perp = 1 und 2 beide r = 1 und dasselbe beta; unter (B) tragen Ganzzahligkeit (w) und Fenster R = 2 UND R = 3 (beta identisch, z = 2),
+  Rang 1 nur R = 2; R = 1 faellt an w = 1/2 und am Fenster (das Fenster ist hier nur Information, kein Kriterium der Vorab-Notiz).
+
+==========================================================================
+Teil c  Fundstellen: Bindet der Bestand Ring-, Meridian- und Tiefenrate (hergeleitet)?
+==========================================================================
+Zeilen werden zur Laufzeit per Textsuche bestimmt (Datei:Zeile = erste Zeile mit dem Wortlaut). Einordnung ist manuell (Lesart des Skripts).
+- hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md:14
+    Zitat:      "**1. Gleichmäßig gedrehter Spiegel (M1, exakt).** Für θ = K s ist ψ(s) = e^{−K s i/2} · exp(s (j + (K/2) i)). Im mitgeführten Rahmen ist der"
+    Einordnung: hergeleitet (nur Tiefe)
+    Kommentar:  Modell M1: Drehwinkel θ = K s mit s = Wandtiefe; u_eff² = 1 − K²/4, Rang 1 bei K = 2 - Tiefenrate; kein Ring, kein Meridian.
+- hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md:18
+    Zitat:      "- Bei K = 2 dreht sich die Spiegelrichtung über die Wandtiefe ½ ln 3 um ln 3 rad = 62,9°; eine volle Drehung braucht 5,72 Wandtiefen."
+    Einordnung: hergeleitet (nur Tiefe)
+    Kommentar:  K = 2 als Rate ueber die Wandtiefe; ln 3 rad ueber Tiefe 1/2 ln 3.
+- hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md:11
+    Zitat:      "führt von der Lesart weg. Nichts im Bestand legt die Drehrate fest."
+    Einordnung: gesetzt
+    Kommentar:  H280 selbst: Drehrate nicht festgelegt.
+- hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md:44
+    Zitat:      "die Spiegelstärke gebunden. K = 2 heißt „Verdrehung so stark wie der Spiegel“ und ist die Setzung aus H276 in anderer Gestalt."
+    Einordnung: gesetzt
+    Kommentar:  K = 2 'Verdrehung so stark wie der Spiegel' = Setzung (H276).
+- hilbert_shift_felder_2026_11_24/kraeuselwand_h280/Ergebnis_H280_Gekraeuselte_Spiegelwand.md:56
+    Zitat:      "den Treffer die Drehrate K = 2."
+    Einordnung: gesetzt
+    Kommentar:  Aufzaehlung 'Gesetzt': Drehrate K = 2.
+- hilbert_shift_felder_2026_11_24/ganghoehe_skala_h283/Ergebnis_H283_Ganghoehe_als_Skala.md:14
+    Zitat:      "- Sie enthält auch **keine neue Zahl**: L = π ist die Setzung K = 2 als Länge geschrieben; R = 2π/ln 3 = 5,7192 verbindet diese Setzung mit"
+    Einordnung: gesetzt
+    Kommentar:  Ganghoehe pi = 2 pi/K ist K = 2 als Laenge; Einheit der Wand (1/m), keine eigene Laenge, keine Richtungsaussage.
+- hilbert_shift_felder_2026_11_24/k_gleich_2_h284/Ergebnis_H284_Grund_fuer_K_gleich_2.md:1
+    Zitat:      "# Ergebnis H284 (k501): Kein Grund im Bestand für K = 2; der Rand der Stabilität gäbe ihn mit einem neuen Prinzip"
+    Einordnung: gesetzt
+    Kommentar:  Titel H284: kein Grund fuer K = 2 im Bestand; K = 2m nur mit neuem Prinzip (Rand der Stabilitaet).
+- gedankenexperiment_proben_2026_11_26/drehung_ring_h354/Ergebnis_H354_Drehung_um_den_Ring.md:15
+    Zitat:      "- Ohne Grund bleiben drei Annahmen: Sphärenradius = Wandeinheit, K = 2 längs der Ringachse und der gleiche Drehsinn."
+    Einordnung: gesetzt
+    Kommentar:  H354: 'K = 2 laengs der Ringachse' ausdruecklich ohne Grund.
+- gedankenexperiment_proben_2026_11_26/drehung_ring_h354/Ergebnis_H354_Drehung_um_den_Ring.md:40
+    Zitat:      "- **Gesetzt:** Sphärenradius = Wandeinheit, K = 2 längs des Weges, gleicher Drehsinn; Lichtlinie wie H352 (φ ∝ s, Hals vernachlässigt, w = 1)."
+    Einordnung: gesetzt
+    Kommentar:  H354: K = 2 laengs des Weges gesetzt.
+- op1_topologie_pruefung_2026_12_09/k777_drehsinn_monodromie.py:18
+    Zitat:      "#   P7    Universalität: Die Schließbedingung K·L = 2πk + τ₀ mit K = 2,"
+    Einordnung: gesetzt
+    Kommentar:  K = 2 in die Ring-/Lichtlinien-Schliessung eingesetzt (L = 2 pi w/beta); kein Bezug zur Tiefenrate begruendet.
+- op1_topologie_pruefung_2026_12_09/k784_wandeinheit_gitter.py:15
+    Zitat:      "Die Kraeuselung der Wand dreht die Spiegelrichtung mit K = 2 je Laengeneinheit (H276/H280);"
+    Einordnung: nur je Längeneinheit behauptet ohne Herleitung
+    Kommentar:  'je Laengeneinheit' ohne Richtung: uebertraegt die Tiefenrate (H280) auf Laengs-/Meridianrichtung, ohne Herleitung.
+- op1_topologie_pruefung_2026_12_09/k785_lesart_a_abgeleitet.py:17
+    Zitat:      "- H276/H280: die Kraeuselung dreht die Spiegelrichtung mit K = 2 je"
+    Einordnung: nur je Längeneinheit behauptet ohne Herleitung
+    Kommentar:  Eingabe 'H276/H280 ... K = 2 je Laengeneinheit' als Bestand zitiert.
+- op1_topologie_pruefung_2026_12_09/k785_lesart_a_abgeleitet.py:49
+    Zitat:      "ist die Spiegelrichtung um den Crimp-Twist K*2*pi*r UND um die"
+    Einordnung: nur je Längeneinheit behauptet ohne Herleitung
+    Kommentar:  Theta-Formel Meridian mit K statt K_perp: stillschweigende Gleichsetzung (kein Satz, keine Herleitung).
+- op1_topologie_pruefung_2026_12_09/k787_letztes_bit.py:43
+    Zitat:      "DENSSELBEN Operator-Familie - der Identifikations-Kern von"
+    Einordnung: hergeleitet (Operator-Familie, keine Ratenbindung)
+    Kommentar:  Kraeuselung Ad_d(K l) und Monodromie Ad_d(pi) sind dieselbe Operator-Familie (Ad_d(theta)); sagt nichts ueber die Gleichheit der Raten in verschiedenen Richtungen.
+- op1_topologie_pruefung_2026_12_09/k789_k581_rueckholung.py:134
+    Zitat:      "P("   (ii)  'Kraeuselung laeuft laengs des Rings'     <- k787 P1 (Punkt 105): die")"
+    Einordnung: hergeleitet (Operator-Kern; Ort, nicht Rate)
+    Kommentar:  (ii) 'Kraeuselung laeuft laengs des Rings' <- k787 P1 'GELIEFERT': der Operator-Kern; die Ring-RATE = Tiefenrate steht nicht darin.
+- op1_topologie_pruefung_2026_12_09/k790_schlauch_wandregion.py:13
+    Zitat:      "Einheiten misst; die k785-Theta-Formel setzt K_perp = K (die Kraeusel variiert"
+    Einordnung: gesetzt
+    Kommentar:  k790 benennt die Gleichsetzung ausdruecklich als Setzung.
+- op1_topologie_pruefung_2026_12_09/k790_schlauch_wandregion.py:22
+    Zitat:      "(SC) Meridianrate: die Kraeusel variiert um den Schlauch mit Rate K_perp je"
+    Einordnung: gesetzt
+    Kommentar:  (SC) Meridianrate: 'isotrop, ohne Bestands-Eingang'.
+- op1_topologie_pruefung_2026_12_09/k790_schlauch_wandregion.py:405
+    Zitat:      "P("   + dem Bit (H540). Die k785-Isotropie K_perp = K = 2 war gesetzt und ist jetzt")"
+    Einordnung: gesetzt
+    Kommentar:  k790 Fazit: Isotropie gesetzt, nur 'gemessen' (Ausgang invariant fuer K_perp in {1,2}).
+- op1_topologie_pruefung_2026_12_09/k793_rate_k_scan.py:40
+    Zitat:      "#       (eine Rate vs. zwei — H280 spricht von EINER Rate) bleibt offene Lesart."
+    Einordnung: gesetzt
+    Kommentar:  'eine Rate vs. zwei' bleibt offene Lesart: Isotropie ist Lesart, nicht Satz.
+- op1_topologie_pruefung_2026_12_09/README.md:574
+    Zitat:      "| P3 K_perp beim hergeleiteten k = 4 | z-Minimalität bei r = 1: 1 − 1/K_perp < d ⟺ K_perp ≤ 2.219 → **{1, 2}** (k790 reproduziert, jetzt ohne freies k); die Richtungsfrage (eine Rate vs. zwei — H280 spricht von einer) bleibt offen"
+    Einordnung: gesetzt
+    Kommentar:  README: Richtungsfrage offene Lesart (k793 P3).
+[PASS] c.1 alle 20 Fundstellen im Bestand gefunden (Textsuche)  --  20/20
+
+Nicht gefunden (Suchen ohne Treffer, grep ueber notes/research): kein Satz 'Ringrate = Meridianrate = Tiefenrate' mit Herleitung;
+  'Tiefenrate' kommt nur in H327 (andere Bedeutung, Zeitrichtung) vor; k795 enthaelt keine Aussage zur Gleichheit der Raten (nur K, K_perp als Scan-Parameter, w = K r/2);
+  H283 sagt: Ganghoehe = Einheit der Wand mal pi, keine eigene Laenge; H284 sagt: kein Grund im Bestand fuer K = 2.
+Zaehlung Fundstellen mit Einordnung 'hergeleitet' UND Ratenbindung: 0
+[PASS] c.2 keine Fundstelle leitet die Gleichheit der drei Raten her (Zaehlung 0)
+
+==========================================================================
+Bilanz
+==========================================================================
+Kontrollen: 35 PASS, 0 FAIL
+
+Kriterien (rein nach Wortlaut der Vorab-Notiz):
+H552a  Rang-1 legt nur die Tiefenrate fest (K_rho = +-2), fuer beliebige K und K_perp: erfuellt
+        (a.2/a.3/a.9: u_eff und det haengen nur an K_rho; a.6-a.8: Loesung fuer beliebige K, K_perp; b.8: Erzeugerquadrat mitgedreht nur a^2 (1 - K_rho^2/4))
+H552b  Teil b (Hauptmodell, Transport = Drehung): Integrabilitaet/Rang 1 liefern KEINE Gleichung zwischen K, K_perp und K_rho: nicht erfuellt
+        Variante W (zusaetzliche Annahme, Wandgleichung laengs ell, m mit lam = mu = 1): Integrabilitaet gibt K = K_perp = K_rho - das IST die Isotropie-Annahme, keine Folge (b.10, b.11).
+        Teil von H552b, der an Fundstellen haengt (Satz des Bestands mit Herleitung): hängt an Teil c (Zaehlung hergeleitet + Ratenbindung = 0; Einordnung durch den Autor).
