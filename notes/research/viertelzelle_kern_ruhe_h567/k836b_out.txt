@@ -1,0 +1,52 @@
+k836b - Ausgabe der Wolfram-Gegenprobe (WolframLanguageEvaluator, am 11.12.2026 ausgefuehrt, Code identisch mit k836b_gegenprobe.wl).
+Ausgabe aus dem Werkzeug uebernommen; mehrzeilige 2D-Formatierung (Bruchstriche) zu Einzeilern umgesetzt, Inhalt unveraendert.
+Warnung des Kernels: Symbol::undefined2 "Global symbols F, CC, AA, Y, M undefined" (nur Hinweis auf nicht lokalisierte Hilfsvariablen) und General::messages.
+
+kk = {{0,1},{1,0}}  Ad_d(t) j = {{Cos[th], Sin[th]}, {Sin[th], -Cos[th]}}
+a0: u^2=0: {{0,0},{0,0}} {{0,0},{0,0}}; d(2pi)={{-1,0},{0,-1}}; d(pi)^2={{-1,0},{0,-1}}
+a1 s=1 chi=0 F=4 - 8 Cos[q] Sin[q] Sin[th]
+   Reduce (theta in [0,2pi), kappa in [0,pi)): (th == Pi/2 && q == -2 ArcTan[1 - Sqrt[2]]) || (th == 3 Pi/2 && q == 2 ArcTan[1 + Sqrt[2]])
+a1 s=1 chi=Pi/2 F=4 + 8 Cos[q] Cos[th] Sin[q]
+   Reduce: (th == 0 && q == 2 ArcTan[1 + Sqrt[2]]) || (th == Pi && q == -2 ArcTan[1 - Sqrt[2]])
+a1 s=1 chi=Pi/3 F=4 + 2 Sin[2 q] (Sqrt[3] Cos[th] - Sin[th])
+   Reduce: (th == 5 Pi/6 && q == -2 ArcTan[1 - Sqrt[2]]) || (th == 11 Pi/6 && q == 2 ArcTan[1 + Sqrt[2]])
+a1 s=-1 chi=0 F=4 + 8 Cos[q] Sin[q] Sin[th]
+   Reduce: (th == Pi/2 && q == 2 ArcTan[1 + Sqrt[2]]) || (th == 3 Pi/2 && q == -2 ArcTan[1 - Sqrt[2]])
+a1 s=-1 chi=Pi/2 F=4 - 8 Cos[q] Cos[th] Sin[q]
+   Reduce: (th == 0 && q == -2 ArcTan[1 - Sqrt[2]]) || (th == Pi && q == 2 ArcTan[1 + Sqrt[2]])
+a1 s=-1 chi=Pi/3 F=4 + 2 Sin[2 q] (-(Sqrt[3] Cos[th]) + Sin[th])
+   Reduce: (th == 5 Pi/6 && q == 2 ArcTan[1 + Sqrt[2]]) || (th == 11 Pi/6 && q == -2 ArcTan[1 - Sqrt[2]])
+   (2 ArcTan[1+Sqrt2] = 3Pi/4 = 135 Grad, -2 ArcTan[1-Sqrt2] = Pi/4 = 45 Grad)
+a1 allgemein chi: Det v = Cos[2 q]
+a1 Gitter: Anzahl Loesungen = 192 (erwartet 192)
+a1 Gitter = vorhergesagte Menge: True
+a2 K = {2/3, 2/3}
+a3 det(cos q + I sin q n(chi)) = 1
+a3 Gitter DW Loesungen: 0
+a4 D2: det = 1
+a5 Ad_d(pi)u(t)=u(t+pi): {{0,0},{0,0}}{{0,0},{0,0}}
+a5 Ad_d(pi) v_q = v_-q: {{0,0},{0,0}}
+b chi=0 theta=Pi/2: L_d(1)={{1/Sqrt2,-1/Sqrt2},{1/Sqrt2,1/Sqrt2}} L_d(n)={{1/Sqrt2,1/Sqrt2},{1/Sqrt2,-1/Sqrt2}} Ad_d(1)=1 Ad_d(n)={{0,1},{1,0}}
+b chi=0 theta=Pi: L_d(1)={{0,-1},{1,0}} L_d(n)={{0,1},{1,0}} Ad_d(1)=1 Ad_d(n)={{-1,0},{0,1}}
+b chi=0 theta=2 Pi: L_d(1)={{-1,0},{0,-1}} L_d(n)={{-1,0},{0,1}} Ad_d(1)=1 Ad_d(n)={{1,0},{0,-1}}
+b chi=0 theta=4 Pi: L_d(1)=1 L_d(n)={{1,0},{0,-1}} Ad_d(1)=1 Ad_d(n)={{1,0},{0,-1}}
+b chi=Pi/2 theta=Pi/2: L_d(1)={{1/Sqrt2,-1/Sqrt2},{1/Sqrt2,1/Sqrt2}} L_d(n)={{-1/Sqrt2,1/Sqrt2},{1/Sqrt2,1/Sqrt2}} Ad_d(1)=1 Ad_d(n)={{-1,0},{0,1}}
+b chi=Pi/2 theta=Pi: L_d(1)={{0,-1},{1,0}} L_d(n)={{-1,0},{0,1}} Ad_d(1)=1 Ad_d(n)={{0,-1},{-1,0}}
+b chi=Pi/2 theta=2 Pi: L_d(1)={{-1,0},{0,-1}} L_d(n)={{0,-1},{-1,0}} Ad_d(1)=1 Ad_d(n)={{0,1},{1,0}}
+b chi=Pi/2 theta=4 Pi: L_d(1)=1 L_d(n)={{0,1},{1,0}} Ad_d(1)=1 Ad_d(n)={{0,1},{1,0}}
+b Strang d(t): {{{1/Sqrt2,-1/Sqrt2},{1/Sqrt2,1/Sqrt2}}, {{0,-1},{1,0}}, {{-1,0},{0,-1}}, {{1,0},{0,1}}}
+b Paar t=Pi/2 Sym2-Matrix={{1/2,1/2,1/Sqrt2},{1/2,1/2,-1/Sqrt2},{-1/Sqrt2,1/Sqrt2,0}} Sym2 invariant=True span{CC,AA} invariant=False
+b Paar t=Pi Sym2-Matrix={{0,1,0},{1,0,0},{0,0,-1}} Sym2 invariant=True span{CC,AA} invariant=True
+b Paar t=2 Pi Sym2-Matrix=Identitaet Sym2 invariant=True span{CC,AA} invariant=True
+b Paar t=4 Pi Sym2-Matrix=Identitaet Sym2 invariant=True span{CC,AA} invariant=True
+c cos tau0 = -7/11  sin tau0 = -6 Sqrt[2]/11
+c chi=0 m=1 cos(m tau0 - chi) = -7/11 = -0.63636363636363636364  exakt null: False
+c chi=0 m=2 cos = -23/121 = -0.19008264462809917355  exakt null: False
+c chi=0 m=3 cos = 1169/1331 = 0.87828700225394440270  exakt null: False
+c chi=0 m=4 cos = -13583/14641 = -0.92773717642237552080  exakt null: False
+c chi=Pi/2 m=1 cos = -6 Sqrt[2]/11 = -0.77138921583987002662  exakt null: False
+c chi=Pi/2 m=2 cos = 84 Sqrt[2]/121 = 0.98176809288710730661  exakt null: False
+c chi=Pi/2 m=3 cos = -450 Sqrt[2]/1331 = -0.47813381147099381815  exakt null: False
+c chi=Pi/2 m=4 cos = -Sin[8 ArcTan[3/Sqrt[2]]] = -0.37323415101493335623  exakt null: False
+c chi=0 min Abstand m=1..28: {0.00649761593965214, 16}
+c chi=Pi/2 min Abstand m=1..28: {0.00547247509429353, 25}
