@@ -1519,4 +1519,6 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **11.12.2026, H560 (Wörterbuch Wandkette ↔ Stelle):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H559 ergänzt; Urteil nur umbenannt, H543 und OP1 offen, Register und Seed-Liste unverändert.
 
+**11.12.2026, H561 (Wandprofil in der Feldgleichung D_θ):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H560 ergänzt; Urteil trägt teilweise nach Wortlaut (die Wandkette ist auch mit Profil kein Lösungstyp), H543 und OP1 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
 **11.12.2026, Companion-Runde v5-r81 (H558–H560):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H558 bis H560 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
