@@ -1,0 +1,20 @@
+k844b Gegenprobe, ausgeführt 11.12.2026 im Wolfram-Kernel (MCP, zustandslos). Ausgabe (Print), gekürzt um Formatierung:
+[L8,R8]=0: True ; [T,G]=0: True
+T im Kern = Drehung um a+b: True ; Kern-Richtungen entkoppelt: True
+T auf Richtungen: u(th,n) -> u(th-(a-b),n) fuer n = e1..e7: {True, True, True, True, True, True, True}
+c=-3  k=1: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 0      ; Kernblock passt: True
+c=-3  k=2: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 0      ; Kernblock passt: True
+c=0   k=1: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 0      ; Kernblock passt: True
+c=0   k=2: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 0      ; Kernblock passt: True
+c=1   k=1: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = Pi/3   ; Kernblock passt: True
+c=1   k=2: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 2 Pi/3 ; Kernblock passt: True
+c=-1  k=1: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 2 Pi/3 ; Kernblock passt: True
+c=-1  k=2: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = Pi/3   ; Kernblock passt: True
+c=2   k=1: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 2 Pi/3 ; Kernblock passt: True
+c=2   k=2: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = Pi/3   ; Kernblock passt: True
+c=1/2 k=1: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = 2 Pi/3 ; Kernblock passt: True
+c=1/2 k=2: Feld k geschlossen: {True, True, True} ; Kernachse mod Pi = Pi/3   ; Kernblock passt: True
+(G) Wort (U0 U1) U2: Kernanteil = {-Cos[3 d], Sin[3 d]} ; Rest = 0: True
+(G) Wort (U1 U0) U2: Kernanteil = {Cos[3 d], -Sin[3 d]}
+Warnungen: nur "Symbol::undefined2" (Hinweis des Dienstes auf globale Symbole), keine Rechenwarnung.
+Hinweis: Die Kernachse ist modulo Pi gleich k*c*(-2 Pi/3); geschlossen wird die Lage (N) genau, wenn die drei Achsen {0, Pi/3, 2 Pi/3} sind.

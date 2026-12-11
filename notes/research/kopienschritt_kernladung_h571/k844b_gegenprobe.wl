@@ -1,0 +1,22 @@
+(* k844b Gegenprobe (Wolfram, exakt): Familie T(a,b) = exp(a L8 + b R8), Kernladung c, Kernachse der Beine, (G)-Wort Grad 3 *)
+cj[x_] := Join[{x[[1]]}, -Rest[x]];
+mr[x_, y_] := If[Length[x] == 1, x*y, Module[{h = Length[x]/2, a, b, c, d}, a = x[[;; h]]; b = x[[h + 1 ;;]]; c = y[[;; h]]; d = y[[h + 1 ;;]]; Join[mr[a, c] - mr[cj[d], b], mr[d, a] + mr[b, cj[c]]]]];
+e = IdentityMatrix[16];
+L8 = Transpose[Table[mr[e[[9]], e[[k]]], {k, 16}]]; R8 = Transpose[Table[mr[e[[k]], e[[9]]], {k, 16}]];
+C16 = DiagonalMatrix[Join[ConstantArray[1, 8], ConstantArray[-1, 8]]]; JB = L8 . C16; G = -L8/2 - R8; K = (L8 + R8)/2;
+di = Complement[Range[16], {1, 9}]; ki = {1, 9};
+T = FullSimplify[MatrixExp[a L8 + b R8]];
+Print["[L8,R8]=0: ", L8 . R8 == R8 . L8, " ; [T,G]=0: ", FullSimplify[T . G - G . T] == ConstantArray[0, {16, 16}]];
+Print["T im Kern = Drehung um a+b: ", FullSimplify[T[[ki, ki]] == {{Cos[a + b], -Sin[a + b]}, {Sin[a + b], Cos[a + b]}}], " ; Kern-Richtungen entkoppelt: ", T[[ki, di]] == ConstantArray[0, {2, 14}]];
+u[th_, q_] := Join[Cos[th] q[[;; 8]], Sin[th] q[[;; 8]]];
+Print["T auf Richtungen: u(th,n) -> u(th-(a-b),n) fuer n = e1..e7: ", Table[FullSimplify[T . u[th, e[[j]]] - u[th - (a - b), e[[j]]]] == ConstantArray[0, 16], {j, 2, 8}]];
+U = MatrixExp[t G + s K]; Jts = FullSimplify[U . JB . Transpose[U]]; ax[tt_, ss_] := Pi/4 - 3 tt/2 + ss;
+Tc[c_, k_] := T /. {a -> k (c + 1) (-Pi/3), b -> k (c - 1) (-Pi/3)};
+t0 = 2 d + 3 Pi/2;
+leg[c_, k_] := FullSimplify[Tc[c, k] . (Jts /. {t -> t0, s -> 3 d}) . Transpose[Tc[c, k]]];
+Do[lg = leg[c, k];
+  Print["c=", c, " k=", k, ": Feld k geschlossen (n = e1,e2,e4): ", Table[FullSimplify[lg . u[2 Pi k/3 - d, e[[j]]] - u[2 Pi k/3 - d, e[[j]]]] == ConstantArray[0, 16], {j, {2, 3, 5}}], " ; Kernachse mod Pi = ", FullSimplify[Mod[ax[t0, 3 d] + k c (-2 Pi/3), Pi]], " ; Kernblock passt: ", With[{x = ax[t0, 3 d] + k c (-2 Pi/3)}, FullSimplify[lg[[ki, ki]] == {{Cos[2 x], Sin[2 x]}, {Sin[2 x], -Cos[2 x]}}]]], {c, {-3, 0, 1, -1, 2, 1/2}}, {k, 1, 2}];
+FG[k_] := u[2 Pi k/3 - d, {e[[2]], e[[3]], mr[e[[2]], e[[3]]]}[[k + 1]]];
+w = FullSimplify[mr[mr[FG[0], FG[1]], FG[2]]];
+Print["(G) Wort (U0 U1) U2: Kernanteil = ", FullSimplify[w[[ki]]], " ; Rest = 0: ", FullSimplify[w[[di]]] == ConstantArray[0, 14]];
+w2 = FullSimplify[mr[mr[FG[1], FG[0]], FG[2]]]; Print["(G) Wort (U1 U0) U2: Kernanteil = ", FullSimplify[w2[[ki]]]];

@@ -1,0 +1,52 @@
+== Teil A: Familie T(a,b) = exp(a L8 + b R8) ==
+  [T, G] = 0: 1.1102230246251565e-16
+  Richtungen: u(th, e1) -> Phase -13.0000 Grad (a - b = 13 erwartet bis aufs Vorzeichen); Kern: e0 -> Winkel +27.0000 Grad (a + b = 27)
+  Kernladung c = (a+b)/(a-b):  G (a=-1/2, b=-1): c = -3 ; psi-artig (a = -b): c = 0 ; L8 allein: c = +1 ; R8 allein: c = -1
+  -- Baum: delta = 15.0000 Grad, t_0 = 300.0000, 414 Kernwoerter (N) --
+    c =   -3: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =   -2: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =   -1: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    0: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =    1: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    2: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    3: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =    4: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    5: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    6: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =  1/2: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =  3/2: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+  -- gemessen: delta = 12.7324 Grad, t_0 = 295.4648, 414 Kernwoerter (N) --
+    c =   -3: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =   -2: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =   -1: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    0: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =    1: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    2: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    3: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =    4: Kernstrahlen [np.float64(180.0), np.float64(60.0), np.float64(120.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    5: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =    6: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+    c =  1/2: Kernstrahlen [np.float64(180.0), np.float64(120.0), np.float64(60.0)] | Woerter 414/414, Felder 3/3 | Regel c*120 = +-60 mod 180: True | Regel stimmt: True
+    c =  3/2: Kernstrahlen [np.float64(180.0), np.float64(180.0), np.float64(180.0)] | Woerter 366/414, Felder 3/3 | Regel c*120 = +-60 mod 180: False | Regel stimmt: True
+
+== Teil B: Bestands-Operatoren, Produkte bis Laenge 3 ==
+  psi = -exp(120 G): Automorphismus-Defekt 5.6e-16, Kern fest: True
+  g (e1->e2->e4->e1 als Automorphismus) gefunden: True
+  10 Operatoren, 1110 Produkte bis Laenge 3; davon vertauschen 60 die drei Felder (N) zyklisch (bis aufs Vorzeichen); davon mit Kern-Drehung +-60 mod 180: 0
+  vorkommende Kern-Wirkungen: [('Dreh', np.float64(0.0)), ('Dreh', np.float64(180.0)), ('Dreh', np.float64(270.0)), ('Dreh', np.float64(360.0)), ('Dreh', np.float64(90.0)), ('Spiegel', np.float64(0.0)), ('Spiegel', np.float64(135.0)), ('Spiegel', np.float64(180.0)), ('Spiegel', np.float64(45.0)), ('Spiegel', np.float64(90.0))]
+  Kontrolle: T(-120, 0) (L8 allein): zyklisch 0, Kern ('Dreh', np.float64(240.0)) ; T(0, 120) (R8 allein): zyklisch 0, Kern ('Dreh', np.float64(120.0))
+  Automorphismus-Defekt von T(-120, 0): 1.732 ; von T(0, 120): 1.732
+
+== Teil C (blind): Lage (G), Felder (e1, e2, e1e2) ==
+  -- Baum: delta = 15.0000, 3 delta = 45.0000, 546 Kernwoerter (G); Strahlen und Anzahl: {np.float64(0.0): 414, np.float64(45.0): 66, np.float64(135.0): 66}
+     Feld-Beine t_k = [np.float64(300.0), np.float64(60.0), np.float64(180.0)] ; Kernstrahlen ungebogen [np.float64(135.0), np.float64(135.0), np.float64(135.0)]
+     ohne Biegung: Woerter 66/546, Felder 3/3
+     beste Biegungen aus {0, +-3 delta, +-6 delta}: [(546, 3, ('0', '-6d', '+3d')), (546, 3, ('0', '+6d', '+3d')), (546, 3, ('0', '+3d', '-6d'))]
+     noetige Biegungen (Marke - ungebogener Strahl): [np.float64(45.0), np.float64(-90.0), np.float64(0.0)]  ; in Einheiten von 3 delta: [np.float64(1.0), np.float64(-2.0), np.float64(0.0)]
+     Vergleich L8-allein-Beine (wie Lage N): Woerter 414/546, Felder 3/3
+  -- gemessen: delta = 12.7324, 3 delta = 38.1972, 546 Kernwoerter (G); Strahlen und Anzahl: {np.float64(0.0): 414, np.float64(38.197): 66, np.float64(141.803): 66}
+     Feld-Beine t_k = [np.float64(295.4648), np.float64(55.4648), np.float64(175.4648)] ; Kernstrahlen ungebogen [np.float64(141.8028), np.float64(141.8028), np.float64(141.8028)]
+     ohne Biegung: Woerter 66/546, Felder 3/3
+     beste Biegungen aus {0, +-3 delta, +-6 delta}: [(546, 3, ('0', '+6d', '+3d')), (546, 3, ('0', '+3d', '+6d')), (546, 3, ('+6d', '0', '+3d'))]
+     noetige Biegungen (Marke - ungebogener Strahl): [np.float64(38.1972), np.float64(76.3942), np.float64(0.0002)]  ; in Einheiten von 3 delta: [np.float64(1.0), np.float64(2.0), np.float64(0.0)]
+     Vergleich L8-allein-Beine (wie Lage N): Woerter 414/546, Felder 3/3
