@@ -76,10 +76,12 @@ Zeile wäre ein Modellfortschritt für das nächste Register, mit Begründung, E
 Keine dieser Aussagen ist als „trägt“ beurteilt; nach der Regel der Liste fällt daraus kein Eintrag.
 
 ## Befund 6: Was nie getestet wurde
-- **Rest hinter Z4:** die Anteils-Lesart (Massen sehen den Überlapp o_k, Ströme den Anteil c_k = ⅔ o_k). H261 nennt die Asymmetrie „nicht hergeleitet“,
-  H379 prüft sie ausdrücklich nicht, H500 führt die Linearität als gesetzt. Kandidat für einen Test: Im straffen Rahmen sind o_k die Koeffizienten
-  der Analyse (⟨u, w_k⟩) und c_k die der Synthese (u = Σ c_k w_k, dualer Rahmen w̃_k = ⅔ w_k). Folgt aus dem Bau der Störung (H258, H451), dass sie
-  ein Vektor im Feldraum ist und deshalb Synthese-Koeffizienten trägt, während die Masse eine Ablesung ist? Vorgemerkt als H569.
+- **Rest hinter Z4:** die Anteils-Lesart (Massen sehen den Überlapp o_k, Ströme den Anteil c_k = ⅔ o_k). H255 hat die duale Rahmenbasis als
+  allgemeine Regel geprüft und verworfen (auf N̂ angewandt 55σ daneben); H261 nennt die Asymmetrie Masse gegen Strom „nicht hergeleitet“, H379 prüft
+  sie ausdrücklich nicht, H500 führt die Linearität als gesetzt. Ungetestet ist damit nur die Asymmetrie selbst. In Einheiten gelesen: Die Störung
+  ist in erster Ordnung eine Drehung im Generationenraum um den Winkel (2/√3)·φ (Frobenius-Norm κ = √(8/3)·‖Δu‖). Kandidat für einen Test: Folgt
+  diese Normierung, wenn man die Kantenströme wie in H264/H293 als Kommutatoren der Generationsfelder baut, deren Amplituden die Massenseite schon
+  festlegt? Vorgemerkt als H569.
 - **Nenner-Lesart hinter Z1** (warum liest der Nenner den eingefrorenen Zustand): getestet (H518 bis H525), alle widerlegt oder umbenannt.
 - **Vorzeichen hinter Z2:** getestet (H386 bis H392, H547), offen.
 
@@ -91,7 +93,7 @@ Keine dieser Aussagen ist als „trägt“ beurteilt; nach der Regel der Liste f
 3. **Ungezählte Posten aus Befund 3 aufnehmen oder den Bereich teilen:** Lepton-Kern (volles Modell) und Brücken-Relationen (m_W, Ω_m, m_τ aus H102,
    H9) getrennt zählen. Das erhöht die Zahl ehrlich; die vier Ein-Feld-Zeilen mit x_H176 wären als abgelöst zu kennzeichnen.
 4. **Im nächsten Register m_β und m_ββ auf die eigenen Winkel umstellen** (Befund 4), mit Begründung „Modellfortschritt“.
-5. **Test H569 zu Z4** (Anteils-Lesart als Analyse gegen Synthese im straffen Rahmen).
+5. **Test H569 zu Z4** (Normierung der Ströme aus den Generationsfeldern, siehe Befund 6).
 
 ## Seed-Liste
 Nicht geändert. **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Register v5.13.0 unverändert.
