@@ -51,5 +51,5 @@ Ein HDL-Vergleich entfällt (`RUN_TAPE` unberührt).
 - Restannahmen der Wandkette unverändert (Verzweigungs-Lesart, „eine Rate“ bzw. Ringrate 2 und Meridianrate, Tiefe ½ ln 3 mit u² = 0, Auswahl k = 4 (Fenster), Drehsinn H540 (Fenster), η nicht gebaut (H543)). Register v5.13.0 unverändert. OP1 bis OP5 offen.
 - **Mögliche Folgetests (nur als Möglichkeit):** die Lage der Kern-Achse (D1 gegen DW über die Zeitumkehr C). Am Band selbst ist nach H563, H565, H567, H568, H572 und H573 kein ungeprüfter Kandidat mehr benannt.
 - H573 steht in keiner Runde (eine spätere Runde wäre v5-r85).
-- Nächste freie Nummern voraussichtlich H574, k847 (vor Vergabe gegen main und offene Zweige prüfen; der Kompensator-Thread vergibt parallel).
+- Nächste freie Nummern voraussichtlich H575, k848 (H574 und k847 hat der Kompensator-Thread vergeben; vor Vergabe gegen main und offene Zweige prüfen).
 - **Rollen:** Hypothese, Kriterium, Vorwissen und Urteil: Claude Fable 5.2; Rechnung, Gegenprobe und Notizen: Claude Sonnet (Subagenten); Cloud-Container, Denktiefe nicht dokumentiert.
