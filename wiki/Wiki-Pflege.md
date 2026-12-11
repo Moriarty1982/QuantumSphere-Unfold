@@ -1543,6 +1543,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **11.12.2026, H572 (Das Band mit mehreren Köpfen):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H568 ergänzt; Urteil nur umbenannt für k, für den Drehsinn negativ, OP1 bis OP5 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
 
+**11.12.2026, H573 (Der mitwachsende Automat auf dem Band):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H572 ergänzt; Urteil trägt teilweise nach Wortlaut der Vorab-Regel, für OP1 negativ, OP1 bis OP5 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
 **11.12.2026, Companion-Runde v5-r81 (H558–H560):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H558 bis H560 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
 
 **11.12.2026, Companion-Runde v5-r82 (H561–H566):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H561 bis H566 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
