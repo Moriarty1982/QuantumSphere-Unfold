@@ -1,0 +1,163 @@
+====================================================================================================
+k825 (Test H556): Die Zwei laengs und quer
+====================================================================================================
+               total        used        free      shared  buff/cache   available
+Mem:           16087         361       15706          15         242       15726
+Swap:              0           0           0
+
+PASS  J^2 = 1 (J=-L8R8): 0.000e+00
+PASS  A,C Projektoren, A+C=1, AC=0: 0.000e+00
+   rank A = 14, rank C = 2
+PASS  Jm = i L8: Jm^2 = 1: 0.000e+00
+
+--- Teil a: K_rho = 0, M = w Jm + Rm ---
+   Eigenwerte (w=1,K=1.2,Kp=1.6, kappa=2): [-2.+0.j -2.-0.j -0.-0.j -0.-0.j -0.+0.j -0.+0.j -0.+0.j -0.+0.j  0.-0.j
+  0.-0.j  0.-0.j  0.-0.j  0.+0.j  0.+0.j  2.-0.j  2.+0.j]
+PASS  (1) M^2 P_U = (w^2-kappa^2/4) P_U (alle Paare, Faelle): 8.882e-14
+PASS     P_U idempotent: 8.882e-15
+PASS     [P_U, M] = 0: 1.662e-14
+PASS     M^2 P_rest = (w^2+3kappa^2/4) P_rest: 3.553e-15
+PASS  (2) [P_U, Jm] = 0 (U invariant unter Jm): 0.000e+00
+PASS  (2) [P_U, Rm] = 0 (U invariant unter Rm): 1.662e-14
+   Rang/Spur-Tabelle (Paar, w, K, Kp | tr P_U, tr P_U C, tr P_U A, rank P_U C, rank P_U A | rest: tr C, tr A | |P_U-P_U^H|):
+    e1,e2 w=1.000 K=2.000 Kp=0.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e1,e2 w=1.000 K=0.000 Kp=2.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e1,e2 w=1.000 K=1.200 Kp=1.600 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.11e-16
+    e1,e2 w=1.000 K=1.000 Kp=0.500 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e1,e2 w=1.000 K=3.000 Kp=1.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e1,e2 w=0.700 K=1.100 Kp=0.400 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 3.65e-18
+    e1,e2 w=1.300 K=0.600 Kp=1.900 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 2.24e-18
+    e1,e2 w=0.791 K=-2.427 Kp=0.065 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.15e-18
+    e1,e2 w=1.470 K=2.063 Kp=2.023 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 2.40e-18
+    e1,e2 w=1.160 K=-0.831 Kp=-1.482 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 5.55e-17
+    e1,e2 w=1.930 K=-1.564 Kp=2.681 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 4.02e-17
+    e1,e2 w=0.995 K=1.529 Kp=-1.951 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.24e-17
+    e3,e7 w=1.000 K=2.000 Kp=0.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e3,e7 w=1.000 K=0.000 Kp=2.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e3,e7 w=1.000 K=1.200 Kp=1.600 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.11e-16
+    e3,e7 w=1.000 K=1.000 Kp=0.500 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e3,e7 w=1.000 K=3.000 Kp=1.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e3,e7 w=0.700 K=1.100 Kp=0.400 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 3.65e-18
+    e3,e7 w=1.300 K=0.600 Kp=1.900 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 2.24e-18
+    e3,e7 w=0.791 K=-2.427 Kp=0.065 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.15e-18
+    e3,e7 w=1.470 K=2.063 Kp=2.023 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 2.40e-18
+    e3,e7 w=1.160 K=-0.831 Kp=-1.482 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 5.55e-17
+    e3,e7 w=1.930 K=-1.564 Kp=2.681 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 4.02e-17
+    e3,e7 w=0.995 K=1.529 Kp=-1.951 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.24e-17
+    e2,e5 w=1.000 K=2.000 Kp=0.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e2,e5 w=1.000 K=0.000 Kp=2.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e2,e5 w=1.000 K=1.200 Kp=1.600 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.11e-16
+    e2,e5 w=1.000 K=1.000 Kp=0.500 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e2,e5 w=1.000 K=3.000 Kp=1.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 0.00e+00
+    e2,e5 w=0.700 K=1.100 Kp=0.400 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 3.65e-18
+    e2,e5 w=1.300 K=0.600 Kp=1.900 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 2.24e-18
+    e2,e5 w=0.791 K=-2.427 Kp=0.065 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.15e-18
+    e2,e5 w=1.470 K=2.063 Kp=2.023 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 2.40e-18
+    e2,e5 w=1.160 K=-0.831 Kp=-1.482 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 5.55e-17
+    e2,e5 w=1.930 K=-1.564 Kp=2.681 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 4.02e-17
+    e2,e5 w=0.995 K=1.529 Kp=-1.951 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.24e-17
+    zufall w=1.000 K=2.000 Kp=0.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.39e-17
+    zufall w=1.000 K=0.000 Kp=2.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 5.55e-17
+    zufall w=1.000 K=1.200 Kp=1.600 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 8.61e-17
+    zufall w=1.000 K=1.000 Kp=0.500 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 8.33e-17
+    zufall w=1.000 K=3.000 Kp=1.000 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.11e-16
+    zufall w=0.700 K=1.100 Kp=0.400 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 7.33e-17
+    zufall w=1.300 K=0.600 Kp=1.900 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 7.96e-17
+    zufall w=0.791 K=-2.427 Kp=0.065 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 3.29e-17
+    zufall w=1.470 K=2.063 Kp=2.023 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.43e-16
+    zufall w=1.160 K=-0.831 Kp=-1.482 | 12.0000 -0.0000 12.0000 0 12 | 2.0000 2.0000 | 3.95e-17
+    zufall w=1.930 K=-1.564 Kp=2.681 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.86e-16
+    zufall w=0.995 K=1.529 Kp=-1.951 | 12.0000 0.0000 12.0000 0 12 | 2.0000 2.0000 | 1.46e-16
+PASS  (3) I_w^2 P_U = -P_U (I_w = Rm/(kappa/2)): 3.553e-14
+PASS  (3) {Jm, I_w} P_U = 0: 0.000e+00
+PASS  (3) K_w^2 P_U = +P_U (K_w = Jm I_w): 3.553e-14
+PASS      Rm^2 P_U = -(kappa^2/4) P_U: 8.882e-14
+   Vollraum (kappa=2 ist Nullpunkt, daher Kontrolle mit K=1,Kp=.5): |Rm^2+k^2/4| gesamt=1.250e+00, |{Jm,Rm}| gesamt=0.000e+00
+   Rm^2 auf Rest: Eigenwerte von Rm^2 P_rest: [0.    +0.j 0.9375+0.j]; {Jm,Rm} P_rest Norm 0.000e+00
+   |P_U(w)-P_U(1)| max = 3.553e-15;  |P_U(s kappa)-P_U| max = 2.887e-15;  Richtungsaenderung (K,Kp)->(1,-.5): 8.000e-01, ->(.5,1): 6.000e-01
+PASS  (2) U unabhaengig von w: 3.553e-15
+PASS  (2) U unabhaengig von |kappa| (feste Richtung): 2.887e-15
+   U haengt von der Richtung (K,Kp)/kappa ab: ja
+   Ersatzzerlegung nicht noetig (U invariant unter Jm und Rm).
+   Nullpunkt kappa=2w (w=1; (2,0),(0,2),(1.2,1.6)):
+    (K,Kp)=(2.0,0.0): tr P_U=12.0000, |[P_U,Jm]|=0.00e+00, |[P_U,Rm]|=0.00e+00, dim ker M=6, dim ker M^2=12
+PASS      Nullpunkt (K,Kp)=(2.0,0.0): Spektralprojektor idempotent, M^2 P_U nilpotent (M^2)^2 P_U = 0: 0.000e+00
+    (K,Kp)=(0.0,2.0): tr P_U=12.0000, |[P_U,Jm]|=0.00e+00, |[P_U,Rm]|=0.00e+00, dim ker M=6, dim ker M^2=12
+PASS      Nullpunkt (K,Kp)=(0.0,2.0): Spektralprojektor idempotent, M^2 P_U nilpotent (M^2)^2 P_U = 0: 0.000e+00
+    (K,Kp)=(1.2,1.6): tr P_U=12.0000, |[P_U,Jm]|=0.00e+00, |[P_U,Rm]|=2.57e-15, dim ker M=6, dim ker M^2=12
+PASS      Nullpunkt (K,Kp)=(1.2,1.6): Spektralprojektor idempotent, M^2 P_U nilpotent (M^2)^2 P_U = 0: 1.039e-14
+
+--- Teil b: G_g = G + (g-1/2) L8 A ---
+   |G A - (1/2) L8 A| = 0.000e+00;  |G A + (1/2) L8 A| = 1.000e+00
+PASS  G A = (1/2) L8 A (Vorzeichen wie angenommen): 0.000e+00
+PASS  G C = G C nur Kern: G_g C = G C (Kern unveraendert): 0.000e+00
+   G auf C-Bild: G C = (3/2)-Gewicht? |G C - (3/2) L8-artig| nicht definiert; Eigenwerte von G C: [0.-1.5j 0.+0.j  0.+1.5j]
+   Eigenwerte von G A: [0.-0.5j 0.+0.j  0.+0.5j]
+PASS     G_g A = g L8 A (g=0.25): 0.000e+00
+PASS     G_g C = G C (g=0.25): 0.000e+00
+PASS     G_g A = g L8 A (g=0.5): 0.000e+00
+PASS     G_g C = G C (g=0.5): 0.000e+00
+PASS     G_g A = g L8 A (g=1.0): 0.000e+00
+PASS     G_g C = G C (g=1.0): 0.000e+00
+PASS     G_g A = g L8 A (g=1.5): 0.000e+00
+PASS     G_g C = G C (g=1.5): 0.000e+00
+   g -> kappa_null (w=1, e1,e2, Richtung (1,0)), Erwartung 1/g; Jordan: dim ker M, dim ker M^2 bei kappa_null
+    g=0.25: kappa_null = 4.000000000 (1/g = 4.000000000), sigma_min = 6.70e-33, dim ker M = 6, dim ker M^2 = 12
+PASS      g=0.25: kappa_null = w/g: 0.000e+00
+    g=0.5: kappa_null = 2.000000000 (1/g = 2.000000000), sigma_min = 2.59e-17, dim ker M = 6, dim ker M^2 = 12
+PASS      g=0.5: kappa_null = w/g: 0.000e+00
+    g=1.0: kappa_null = 1.000000000 (1/g = 1.000000000), sigma_min = 2.61e-17, dim ker M = 6, dim ker M^2 = 12
+PASS      g=1.0: kappa_null = w/g: 0.000e+00
+    g=1.5: kappa_null = 0.666666665 (1/g = 0.666666667), sigma_min = 2.64e-09, dim ker M = 6, dim ker M^2 = 12
+PASS      g=1.5: kappa_null = w/g: 1.762e-09
+PASS     g=1.5, Richtung (.6,.8), Paar e3,e7: sigma_min(kappa=w/g) klein: 6.777e-18
+   Wandalgebra 2x2 (sympy):
+    u_eff = [[1, K_rho*g], [-K_rho*g, -1]]  ;  erwartet j + g K_rho i = [[1, K_rho*g], [-K_rho*g, -1]]
+PASS      u_eff = j + g K_rho i (symbolisch): 0.000e+00
+PASS      u_eff^2 = (1 - g^2 K_rho^2) 1 (symbolisch): 0.000e+00
+PASS      g=1/4: bei K_rho = 1/g Rang(u_eff) = 1 und u_eff^2 = 0: 0.000e+00
+PASS      g=1/2: bei K_rho = 1/g Rang(u_eff) = 1 und u_eff^2 = 0: 0.000e+00
+PASS      g=1: bei K_rho = 1/g Rang(u_eff) = 1 und u_eff^2 = 0: 0.000e+00
+PASS      g=3/2: bei K_rho = 1/g Rang(u_eff) = 1 und u_eff^2 = 0: 0.000e+00
+
+--- Teil c: K = Kp = 0 ---
+    w=1.0, K_rho=2.0: |[M,J]|=0.00e+00; Rang A=14, Rang C=2
+     Eigenwerte auf A-Bild: [-1.-1.j  1.+1.j] (Invarianzrest 0.0e+00)
+     Eigenwerte auf C-Bild: [-1.+3.j  1.-3.j] (Invarianzrest 0.0e+00)
+    w=1.0, K_rho=0.7: |[M,J]|=0.00e+00; Rang A=14, Rang C=2
+     Eigenwerte auf A-Bild: [-1.-0.35j  1.+0.35j] (Invarianzrest 0.0e+00)
+     Eigenwerte auf C-Bild: [-1.+1.05j  1.-1.05j] (Invarianzrest 0.0e+00)
+    w=0.8, K_rho=1.9: |[M,J]|=0.00e+00; Rang A=14, Rang C=2
+     Eigenwerte auf A-Bild: [-0.8-0.95j  0.8+0.95j] (Invarianzrest 0.0e+00)
+     Eigenwerte auf C-Bild: [-0.8+2.85j  0.8-2.85j] (Invarianzrest 0.0e+00)
+PASS  (i) M kommutiert mit J (w=1,K_rho=2): 0.000e+00
+PASS  (i) Erwartung H554: Eigenwerte +-(w + i K_rho/2) 7-fach, +-(w - 3i K_rho/2) einfach: 0.000e+00
+    Eigenwerte (w=1,K_rho=2) gruppiert: {(-1-1j): 7, (-1+3j): 1, (1-3j): 1, (1+1j): 7}
+  (ii) elliptisch M_ell(a;Kr) = L8 [a + Kr L8 G], a=1
+    Kr=0.5: Rang M=16, Rang M A=14, Rang M C=2, dim ker M=0, dim ker M^2=0, |M A|=7.50e-01; Eigenwerte: {-1.75j: 1, -0.75j: 7, 0.75j: 7, 1.75j: 1}
+    Kr=1.0: Rang M=16, Rang M A=14, Rang M C=2, dim ker M=0, dim ker M^2=0, |M A|=5.00e-01; Eigenwerte: {-2.5j: 1, -0.5j: 7, 0.5j: 7, 2.5j: 1}
+    Kr=2.0: Rang M=2, Rang M A=0, Rang M C=2, dim ker M=14, dim ker M^2=14, |M A|=0.00e+00; Eigenwerte: {-4j: 1, 0j: 14, 4j: 1}
+    Kr=3.0: Rang M=16, Rang M A=14, Rang M C=2, dim ker M=0, dim ker M^2=0, |M A|=5.00e-01; Eigenwerte: {-5.5j: 1, -0.5j: 7, 0.5j: 7, 5.5j: 1}
+    Kr=-2.0: Rang M=16, Rang M A=14, Rang M C=2, dim ker M=0, dim ker M^2=0, |M A|=2.00e+00; Eigenwerte: {-2j: 8, 2j: 8}
+PASS  (ii) M_ell A = 0 bei K_rho = 2a: 0.000e+00
+FAIL  (ii) Jordan-Block bei K_rho = 2a: dim ker M^2 > dim ker M: 0.000e+00
+PASS  (ii) a-Unabhaengigkeit: M_ell(.37;.74) A = 0: 0.000e+00
+
+--- Teil d: Bericht, Wortlaut Wörterbuch kappa = 2 ---
+   tau0 = -2.260571327580, c = -0.359781100996
+   K=2.000000, Kp=0.0: K^2+Kp^2 = 4.000000
+   K=1.732051, Kp=1.0: K^2+Kp^2 = 4.000000
+   K=0.000000, Kp=2.0: K^2+Kp^2 = 4.000000
+   beta = sqrt(3)/(k+c), k=1..8:
+     k=1: beta=2.70540406  im Fenster: False
+     k=2: beta=1.05598759  im Fenster: False
+     k=3: beta=0.65602546  im Fenster: False
+     k=4: beta=0.47580952  im Fenster: False
+     k=5: beta=0.37326920  im Fenster: False
+     k=6: beta=0.30708929  im Fenster: False
+     k=7: beta=0.26084243  im Fenster: False
+     k=8: beta=0.22670173  im Fenster: False
+   Vergleich K=2, k=4: beta=0.549417509081, im Fenster: True
+   (Kperp=1,K=2 => kappa^2 = 5 != 4; Kperp=2,K=2 => 8 != 4; Kette K=2 mit Kperp in {1,2} auf kappa=2: nein; K_perp=0 kommt nicht aus (k790).)
+
+Zaehler: PASS = 43, FAIL = 1
