@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H548–H550 (k817–k819): Restannahmen der Wandkette (Ganzzahligkeit, k = 4, Drehsinn) · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Projekt-Thread „Restannahmen der Wandkette für OP1 begründen“, Cloud-Container), Denktiefe nicht dokumentiert, für Vorwissen, Hypothesen, Kriterien, Wolfram-Gegenprobe und Urteile; Rechnungen k817, k818, k819 von Claude Sonnet (drei Subagenten parallel). Tabelle: `llm/Modell-Einsatz.md`.
+- **H548 (Vorab 5bdf069f, teilweise nicht blind; trägt teilweise):** u_eff² = 1 − K²/4, Rang 1 genau bei K = ±2 (reell, keine Ganzzahligkeit); „K ∈ ℤ“ steckt in „Wand = Verzweigung“. Der K-Scan k793 verlässt für K ≠ 2 die eigene Voraussetzung. **Berichtigung zu k795:** w = K·r/2 ist zirkulär (Blattformel enthält K = 2 fest). Meridianrate K_perp ∈ {1, 2} bleibt gesetzt (k790).
+- **H549 (Vorab 5bdf069f, teilweise nicht blind; widerlegt):** Tausch z₁ ↔ z₂ lässt die Verzweigungsdaten nicht fest, Grundbereich χ ≤ 45° ist Wahl. Schließung des ruhenden Vektors: ohne Monodromie k gerade, mit Blattvertauschung k und s = +1 **k ungerade**, mit d(π) nie; auf dem Blatt trennt nichts. k = 4 bleibt vom m_W-Fenster gewählt. Hinweis aus H547 bestätigt: Zustandswirkung der Monodromie (k gegen d(π)) ist ungeklärt.
+- **H550 (Vorab 5bdf069f, teilweise nicht blind; widerlegt):** s = σ_K·σ_τ ist relational (ℓ ↦ −ℓ erhält β). σ_K kehrt unter (c, δ) ↦ (−c, −δ) um (exakte Symmetrie, S6 fest), σ_τ unter Spiegelung der Ring-Konstruktion; kein Wörterbuch Ring-Geometrie ↔ Algebra im Bestand. H540 bleibt Bit.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), `Seed_Liste.md` nicht geändert, Register v5.13.0 unverändert, OP1 bis OP5 offen. H545 bis H550 noch nicht in einer Companion-Runde → Runde v5-r79. Wiki (Offene-Probleme, OP1) nachgezogen. Artikel nicht geändert. Ordner `notes/research/wandkette_restannahmen_h548_h550/`.
+- **Nächster Schritt:** Entscheidung des Autors: Runde v5-r79 aus H545 bis H550; mögliche Folgetests: Zustandswirkung der Monodromie klären (H549), Wörterbuch Ring-Geometrie ↔ Algebra (H550), Rang 1 am Meridian (H548). Zuletzt vergebene Hypothese H550; freie Nummern: v5-r79, H551, k820, Punkt 132.
+
 ## 11.12.2026 · H547 (k816): Blattvertauschung der Wand und Kern bei 45° (Z2), nur umbenannt · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“, Cloud-Container), Denktiefe nicht dokumentiert, für Hypothese, Kriterium und Urteil; Rechnung k816, Auszählung und Wolfram-Gegenprobe k816b von Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
