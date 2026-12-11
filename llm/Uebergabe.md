@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H546 (k815): Wand-Bit H540 gegen relative Orientierung (B4), trägt teilweise · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“, Cloud-Container), Denktiefe nicht dokumentiert, für Hypothese, Kriterium und Urteil; Rechnung k815 und Wolfram-Gegenprobe k815b von Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **Anlass:** Auftrag des Autors, die zwei übrigen Kandidaten aus dem Abgleich OP2 bis OP4 zu testen (OP4 hier, OP3 als H547 im nächsten PR; Vorab-Notizen beider in f375627).
+- **H546 (Vorab f375627, überwiegend nicht blind; trägt teilweise):** In der Einbettung E2 aus H281 kehren die Umkehrungen der Faktor-Reihenfolge (Transposition, Konjugation) genau einen Sektor um, σ_rel wechselt; als Automorphismus (Ad(j), Ad(k)) und auf den Sedenionen (C, J_B; d(θ) = S(θ/3) auf dem Kern) wirkt die Umkehr des Wand-Drehsinns gemeinsam. Erwartung „nie einseitig“ der Vorab-Notiz war falsch. Gleichsetzung H540 = „ein g“ hängt an E2, an der Lesart „Umkehr der Reihenfolge“ und an der Paarung der Werte (alle gesetzt). Ordner `notes/research/wandbit_sigma_rel_h546/`.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), `Seed_Liste.md` nicht geändert (Vermerk-Vorschlag zu B4 in der Ergebnis-Notiz), Register v5.13.0 unverändert, OP1 bis OP5 offen. Noch nicht in einer Companion-Runde → Runde v5-r79. Wiki (Offene-Probleme, OP4) und Issue #11 nachgezogen. Artikel nicht geändert.
+- **Nächster Schritt:** H547 (k816, OP3) abschließen. Möglicher Folgetest zu H546: legt k787/k788 fest, ob die konjugierte Familie die Reihenfolge umkehrt? Zuletzt vergebene Hypothese H547; freie Nummern: v5-r79, H548, k817, Punkt 132.
+
 ## 11.12.2026 · H545 (k814): Dirac-Operator D₋ auf der geschlossenen Wand, widerlegt · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“, Cloud-Container), Denktiefe nicht dokumentiert, für Abgleich, Hypothese, Kriterium und Urteil; Rechnung k814 und Wolfram-Gegenprobe k814b von Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
