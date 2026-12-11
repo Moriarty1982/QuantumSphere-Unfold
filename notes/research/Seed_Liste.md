@@ -6,6 +6,94 @@ einer Setzung senkt die Zahl nicht. Die Liste wird hier fortgeschrieben; Änderu
 Quelle des ersten Stands: `hilbert_shift_felder_2026_11_24/rueckwaerts_seed_h347/Ergebnis_H347_Rueckwaerts_Seed.md`.
 Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten (vier freie Kopplungen, H192–H204).
 
+## Ordnung nach Art (Stand 11.12.2026, Entscheidung des Autors nach der Bestandsaufnahme)
+
+Der Autor hat am 11.12.2026 entschieden, die Liste nach Art zu ordnen und die bisher ungezählten Prämissen des Registers aufzunehmen
+(Grundlage: `seed_minimum_2026_12_11/Bestandsaufnahme_Seed_gegen_Register.md`, Erkundung, k838). Dieser Abschnitt ist eine Umordnung, keine
+Herleitung: Kein Eintrag ist gefallen. Die Nummern (Z, B, S) bleiben, die Tabellen im Abschnitt „Stand 05.12.2026“ unten behalten Wortlaut und
+Vorgeschichte je Eintrag. Die Kurzformel **„6 Zahlen, 1 Bit, 8 Setzungen“** zählt weiter die nummerierten Einträge und bleibt der Maßstab der Tests.
+Neu ist die Aufteilung nach Art und die Klasse P.
+
+**Zählung nach Art: 3 Messzahlen, 3 feste Werte mit gesetzter Lesart, 1 Bit, 8 Setzungen; dazu 13 Prämissen des Registers ohne Seed-Nummer (P1–P13).**
+
+### A. Messzahlen (3): die einzigen frei stetigen Größen
+
+| Nr. | Größe | Bemerkung |
+|---|---|---|
+| Z3 | φ = 0,0395773 | zusammen mit Z6 gleichwertig zu m_e und m_μ (φ ist bei festem K eine Funktion von m_e/m_μ) |
+| Z6 | m_τ | Skala der geladenen Leptonen; in den Mischzeilen wirkt sie nur über Verhältnisse |
+| Z7 | Δm²₃₁ | Skala der Neutrinos; alle Neutrinomassen ∝ √Δm²₃₁ |
+
+Nicht gezählt: m_Z geht in m_W ein (Elastizität 1) und wird als Einheit der Masse gelesen. Weniger als drei geht nur, wenn φ oder eine Skala hergeleitet wird.
+
+### B. Feste Werte mit gesetzter Lesart (3): keine freien Zahlen
+
+| Nr. | Wert | Der Wert folgt aus | Gesetzt bleibt | Stand der Tests |
+|---|---|---|---|---|
+| Z1 | β_sym = 0,5494056 | S2 (Zählregel) | das Paar der Zählungen: Der Nenner von γ_L liest den eingefrorenen Zustand, das Verhältnis ist ein Lorentz-Faktor (H519, H520) | H518–H525 widerlegt oder umbenannt |
+| Z2 | K = ⅔ | S1 auf dem Kern (H386) | ein Vorzeichen (β > 0, gleichwertig mit dem Kanal des Kompensators) | H386–H392, H547 offen |
+| Z4 | λ = ⅔ | Rahmenkonstante der drei Kopien (H261, H379) | Anteils-Lesart: Massen sehen den Überlapp o_k, Ströme den Anteil ⅔ o_k | Asymmetrie nie getestet (vorgemerkt H569) |
+
+### C. Bits (1)
+
+| Nr. | Eintrag | Bemerkung |
+|---|---|---|
+| B4 | Zuordnung Generation → Kopie, t ∈ ℤ₃ | bündelt t und die relative Orientierung Re gegen Im („ein g“, H461) |
+
+### D. Strukturelle Setzungen (8)
+
+| Nr. | Eintrag | Wirkt im Register über | Bemerkung |
+|---|---|---|---|
+| S1 | Frame-Gleichberechtigung (Tausch J) | Z2 | |
+| S2 | Zählregel | Z1 (m_W, Ω_m, m_τ über H102, H9-Zeile) | |
+| S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | alle Lepton-Zeilen | bündelt Baumzuordnung, Versatzvorzeichen und Klammerungs-Bit (dieses ⇔ sign(c) aus S6 unter der Lesart „Ankunft“, H425) |
+| S4 | Lage „keine Gerade“ ⇔ SÂ | Zeilen des vollen Modells | |
+| S6 | c ≠ 0, Zeit = Fluss von c·G, positive Frequenz | nur Vorzeichen von δ_CP (trägt die Streichung von B2, S9, S7) | keine Zahlenzeile |
+| S8 | ℂ-lineares Wörterbuch | nur Vorzeichen von δ_CP | keine Zahlenzeile; hängt im Re-Sektor an B4 (H455, H456) |
+| S10 | Strom c·z bleibt beim Spalten im Mittel erhalten | **keine Registerzeile** | trägt die Gewichte des HC und die Bornsche Regel (H359); mit S2 nur bei m = 0 verträglich (H415). Bleibt Eintrag; ob S10 aus dem Geltungsbereich „Vorhersagen des Registers“ genommen wird, ist offen (Entscheidung des Autors) |
+| S11 | N̂ reell aus den Brannen-Wurzeln | Neutrino- und Mischzeilen | |
+
+### P. Prämissen des Registers ohne Seed-Nummer (13, bisher nicht gezählt)
+
+Quelle: Abhängigkeitszeilen von `register_v5_13_0.json` und `k525_modell.py` (Anhang A der Bestandsaufnahme). Diese Posten waren „als Bestand“ benutzt
+oder in anderen Einträgen mitgedacht. Sie sind hier erstmals aufgeführt; ob einzelne eigene Seed-Nummern bekommen, entscheidet der Autor.
+
+| Nr. | Prämisse | Registerzeilen | Art |
+|---|---|---|---|
+| **Lepton-Kern (volles Modell)** | | | |
+| P1 | Brannen-Form beider Sektoren, Zuordnung H99 (Re-Sektor = neutrale Leptonen) | alle Lepton-Zeilen | gesetzt; S3 zählt nur die Baumwinkel |
+| P2 | „nur Ströme“ koppeln (H246; H500–H511: Wahl S unter drei Geraden) | volles Modell | gesetzt |
+| P3 | Wörterbuch Kopie ↔ Kante (H263) mit Kopie = Generation (H264, H265) | volles Modell | gesetzt |
+| P4 | Lesart C1 (Re liest die Strom-, Im die Feldebene) und Prüfgleichung (H293, H449) | volles Modell, Vorzeichen δ_CP | gesetzt |
+| P5 | Knotenkopie-Regel (H255), δ_e > 0 (H245), Ein-Feld-Form | volles Modell | gesetzt |
+| **Brücken-Relationen** | | | |
+| P6 | Ω_M = β² (H96), „Epoche heute“ | Ω_m | gesetzte Identifikation |
+| P7 | cot θ_W = γ_L (H15) | m_W | gesetzte Relation, nachträglich gefunden |
+| P8 | Φ_e = π/4 − γ_M/2 (H102) | m_τ | gesetzte Relation, im Scan gefunden |
+| P9 | \|U_e2\|² = β² (H9) | sin²θ₁₂ (H9-Zeile) | gesetzte Lesart |
+| **Messungen als Eingabe, Angepasstes, Platzhalter** | | | |
+| P10 | gemessene sin²θ₁₂ und sin²θ₁₃ | m_β, m_ββ (H227), H9, K2-minimal | Messung; durch die eigenen Winkel des vollen Modells ersetzbar (k838: m_β 8,826 statt 8,868 meV), Umstellung erst in einem neuen Register |
+| P11 | Vorzeichen von J_CKM | H125-Zeile | Messung (Quarkseite) |
+| P12 | x_H176 = 0,04478 | vier Ein-Feld-Zeilen H176 | angepasste Zahl; Zeilen vom vollen Modell abgelöst, stehen aber im Register |
+| P13 | Platzhalter CT-001, CT-002, CT-004 und V1 | m_τ (H102), m_W, Ω_m, H42/H46, H105 | Platzhalter und Setzung |
+
+### Geltungsbereiche
+
+- **Lepton-Kern (volles Modell: Massen, Mischung, δ_CP):** Z3, Z6, Z7; Z2, Z4; B4; S1, S3, S4, S6, S8, S11; P1–P5.
+- **Brücken (m_W, Ω_m, m_τ aus H102, H9-Zeile):** Z1 mit S2; P6–P9; Einheit m_Z.
+- **Außerhalb der Registerzeilen:** S10.
+- **Nicht zum Seed zu zählen, aber im Register sichtbar:** P10–P13.
+
+### Namen, die doppelt vergeben sind
+
+- „S1“: hier die Frame-Gleichberechtigung; im Register auch die Setzung aus H125 (das frühere S9).
+- „C1“: in S2 „nur die zwei Kern-Moden zählen“; bei B2/B4 und in P4 „Re liest die Strom-, Im die Feldebene“.
+
+### Regel für Tests
+
+Vorab- und Ergebnis-Notizen nennen weiter die Kurzformel. Fällt ein Eintrag der Klasse B, weil seine Lesart hergeleitet ist, sinkt die Zahl der Zahlen;
+fällt eine Prämisse der Klasse P, wird das hier vermerkt, die Kurzformel ändert sich dadurch nicht.
+
 ## Stand 05.12.2026 (nach H469, B1, B2 und S9 gestrichen, Z5 als Bit B4): 6 Zahlen, 1 Bit, 8 strukturelle Setzungen
 
 ### Zahlen (6)
@@ -258,3 +346,4 @@ Die Liste gilt für Leptonen, Bosonmassen und Ω_m; Quarks sind nicht enthalten 
 - 08.12.2026, Punkt 84 (Erkundung, Rückwirkung a³ = J/t): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Mit C t/(λ J) statt C/t³ hält J ohne Takt (105 von 105 bis t = 32); Rückwirkung und λ sind Setzungen des Sonden-Laufs, kein Seed-Eintrag.
 - 08.12.2026, H538 (trägt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Die Rückwirkung a³ = J/t hält J ohne Takt auch auf frischen Daten und bei λ × ½ und × 2 (148 von 148); Rückwirkung und λ sind Setzungen des Sonden-Laufs, kein Seed-Eintrag.
 - 08.12.2026, Punkt 93 (Erkundung, λ aus dem Lauf): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Der Lauf legt λ nicht fest (H, w frei von λ; L1 = stetige Kopplung bei t₀); gehalten wird für c = ¼ bis ≈ 130. Rückwirkung und c bleiben gesetzt.
+- 11.12.2026, Bestandsaufnahme Seed-Liste gegen Register (Erkundung, k838) und Entscheidung des Autors „Liste ganz neu ordnen“: **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Neuer Abschnitt „Ordnung nach Art“ oben: 3 Messzahlen (Z3, Z6, Z7), 3 feste Werte mit gesetzter Lesart (Z1, Z2, Z4), 1 Bit (B4), 8 Setzungen, dazu erstmals 13 Prämissen des Registers ohne Seed-Nummer (P1–P13). Kein Eintrag gefallen, keine Herleitung; S10 wird von keiner Registerzeile benutzt (bleibt Eintrag). [Bestandsaufnahme](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/seed_minimum_2026_12_11/Bestandsaufnahme_Seed_gegen_Register.md)
