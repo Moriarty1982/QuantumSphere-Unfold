@@ -72,7 +72,7 @@ M² = diag(−κ²/4 + (ω + iΘ′/2)², …), det M = −((2ω + iΘ′)² −
   (sechsfach, auch mit ortsabhängigem Imaginärteil der Frequenz), aber nicht die Kette, weder mit linearem Winkel noch mit Profil. Restannahmen der
   Wandkette unverändert (Verzweigungs-Lesart, „eine Rate“ bzw. Ringrate 2 und Meridianrate, Tiefe ½ ln 3 mit u² = 0, Auswahl k = 4, Drehsinn H540, η nicht gebaut).
 - **Offen außerhalb:** der Grund für ε (H559, H560) und die Messvorschriften V8 und V10 (Experiment). H543 und OP1 bleiben offen, OP1 bis OP5 offen.
-- Nächste freie Nummern: H562, k831 (H558 bis H561 noch in keiner Runde; nächste Runde v5-r82).
+- Nächste freie Nummern: H562, k831 (H561 noch in keiner Runde; nächste Runde v5-r82).
 
 ## Kontrollen und Grenzen
 Frame und Versatz wie in der Vorab-Notiz: rahmenfrei in 𝕊 und in der Wandalgebra, Wandeinheiten (ω = 1), x₀ = it; kein Vergleich mit Messwerten, das
