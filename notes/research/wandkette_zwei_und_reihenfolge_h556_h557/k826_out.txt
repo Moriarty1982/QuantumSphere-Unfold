@@ -1,0 +1,191 @@
+               total        used        free      shared  buff/cache   available
+Mem:           16087         373       15714          15         223       15714
+Swap:              0           0           0
+
+==============================================================================
+V0: Algebra-Kontrollen
+==============================================================================
+[PASS] i^2=-1, j^2=1, k^2=1, k=j*i, ji=-ij
+[PASS] F3 = adj: 1->1, i->-i, j->-j, k->-k
+[PASS] adj(X) = det(X)*X^-1 (symbolisch)
+[PASS] d(t)=exp(-t i/2) und d(t)d(u)=d(t+u)
+
+Art jeder Operation (symbolische 2x2-Matrizen, F(XY) gegen F(X)F(Y) bzw. F(Y)F(X)):
+  F0 Ad(i)           Automorphismus: True   Anti-Automorphismus: False
+  F1 Ad(j)           Automorphismus: True   Anti-Automorphismus: False
+  F2 Ad(k)           Automorphismus: True   Anti-Automorphismus: False
+  F3 Konj.(adj)      Automorphismus: False  Anti-Automorphismus: True 
+  F4 Transp.         Automorphismus: False  Anti-Automorphismus: True 
+  F6 Inverse         Automorphismus: False  Anti-Automorphismus: True 
+  F7 kompl.Konj.     Automorphismus: True   Anti-Automorphismus: False
+[PASS] Art F0 Ad(i) = Automorphismus
+[PASS] Art F1 Ad(j) = Automorphismus
+[PASS] Art F2 Ad(k) = Automorphismus
+[PASS] Art F3 Konj.(adj) = Anti-Automorphismus
+[PASS] Art F4 Transp. = Anti-Automorphismus
+[PASS] Art F6 Inverse = Anti-Automorphismus
+[PASS] Art F7 kompl.Konj. = Automorphismus
+
+==============================================================================
+O1 Drehfamilie D_s(theta) = d(s theta)
+==============================================================================
+  F0 Ad(i)           -> fest
+  F1 Ad(j)           -> umkehr
+  F2 Ad(k)           -> umkehr
+  F3 Konj.(adj)      -> umkehr
+  F4 Transp.         -> umkehr
+  F6 Inverse         -> umkehr
+  F7 kompl.Konj.     -> fest
+[PASS] O1: Ad(i) fest, Ad(j),Ad(k),F3,F4,F6 kehren um, F7 fest
+
+==============================================================================
+O2 u_eff(s) = j + s i (K=2, Rang 1), psi_s = d(2 s l) exp(rho u_eff(s))
+==============================================================================
+[PASS] u_eff(s)^2 = 0, det u = 0, Spur 0, Rang 1 (s=+-1)
+[PASS] exp(rho u)=1+rho u (Nilpotenz) und det psi = 1
+[PASS] psi_s loest d_rho psi = [d u d^-1] psi (Linkswirkung, Familie s)
+  F0 Ad(i)           F(u_eff(s)) = -u(-s)  -> beides (s und Tiefe)
+  F1 Ad(j)           F(u_eff(s)) = u(-s)   -> umkehr
+  F2 Ad(k)           F(u_eff(s)) = -u(s)   -> heraus (Tiefenumkehr)
+  F3 Konj.(adj)      F(u_eff(s)) = -u(s)   -> heraus (Tiefenumkehr)
+  F4 Transp.         F(u_eff(s)) = u(-s)   -> umkehr
+  F6 Inverse         F(u_eff(s)) = -u(s)   -> heraus (Tiefenumkehr)   [F6: u nilpotent, nicht invertierbar; Erzeuger via F6(exp(rho u))]
+  F7 kompl.Konj.     F(u_eff(s)) = u(s)    -> fest
+
+  Wirkung auf die Loesung psi_s = d(2 s l)(1+rho u_s)  (F6, F3, F4 drehen die Reihenfolge der Faktoren):
+  F0 Ad(i)           s=+1: F(psi_s)==psi_+1:False ==psi_-1:False | Links-Erz. von F(psi) = d u d^-1 der Familie keiner | Rechts-Erz. Phi^-1 dPhi = +u_sigma fuer sigma=-, = -u_sigma fuer sigma=[-1]
+  F1 Ad(j)           s=+1: F(psi_s)==psi_+1:False ==psi_-1:True  | Links-Erz. von F(psi) = d u d^-1 der Familie [-1] | Rechts-Erz. Phi^-1 dPhi = +u_sigma fuer sigma=[-1], = -u_sigma fuer sigma=-
+  F2 Ad(k)           s=+1: F(psi_s)==psi_+1:False ==psi_-1:False | Links-Erz. von F(psi) = d u d^-1 der Familie keiner | Rechts-Erz. Phi^-1 dPhi = +u_sigma fuer sigma=-, = -u_sigma fuer sigma=[1]
+  F3 Konj.(adj)      s=+1: F(psi_s)==psi_+1:False ==psi_-1:False | Links-Erz. von F(psi) = d u d^-1 der Familie keiner | Rechts-Erz. Phi^-1 dPhi = +u_sigma fuer sigma=-, = -u_sigma fuer sigma=-
+  F4 Transp.         s=+1: F(psi_s)==psi_+1:False ==psi_-1:False | Links-Erz. von F(psi) = d u d^-1 der Familie keiner | Rechts-Erz. Phi^-1 dPhi = +u_sigma fuer sigma=-, = -u_sigma fuer sigma=-
+  F6 Inverse         s=+1: F(psi_s)==psi_+1:False ==psi_-1:False | Links-Erz. von F(psi) = d u d^-1 der Familie keiner | Rechts-Erz. Phi^-1 dPhi = +u_sigma fuer sigma=-, = -u_sigma fuer sigma=-
+  F7 kompl.Konj.     s=+1: F(psi_s)==psi_+1:True  ==psi_-1:False | Links-Erz. von F(psi) = d u d^-1 der Familie [1] | Rechts-Erz. Phi^-1 dPhi = +u_sigma fuer sigma=[1], = -u_sigma fuer sigma=-
+  Nuechtern: F(psi_s)==psi_(-s) gilt nur fuer Ad(j) (Automorphismus). Bei F4 (Transposition) ist F(psi_s) = (1+rho u_(-s)) d(-2 s l) = die Reihenfolge-vertauschte Form;
+  sie loest d_rho Phi = u_(-s) Phi mit KONSTANTEM Erzeuger u_(-s) (Linkswirkung ohne d-Konjugation) bzw. Phi^-1 d_rho Phi = w (Rechtswirkung), nicht die Linksgleichung der Familie -s.
+[PASS] O2: F4(psi_s) hat Links-Erzeuger u_(-s) (konstant)
+[PASS] O2: Ad(j): F1(psi_s) = psi_(-s) exakt
+[PASS] O2: F4(psi_s) != psi_(-s) (Reihenfolge)
+
+  Ruhender Vektor Kern(u_eff(s)) und sein Bild unter F:
+[PASS] Kern(u_eff(+1)) parallel B-,  Kern(u_eff(-1)) parallel B+ (H549)
+  F0 Ad(i)           s=+1: Kern F(u)=(sqrt(2)/2,sqrt(2)/2) ~ Kern u(-s) | s=-1: Kern F(u)=(-sqrt(2)/2,sqrt(2)/2) ~ Kern u(-s)
+  F1 Ad(j)           s=+1: Kern F(u)=(sqrt(2)/2,sqrt(2)/2) ~ Kern u(-s) | s=-1: Kern F(u)=(-sqrt(2)/2,sqrt(2)/2) ~ Kern u(-s)
+  F2 Ad(k)           s=+1: Kern F(u)=(-sqrt(2)/2,sqrt(2)/2) ~ Kern u(s) | s=-1: Kern F(u)=(sqrt(2)/2,sqrt(2)/2) ~ Kern u(s)
+  F3 Konj.(adj)      s=+1: Kern F(u)=(-sqrt(2)/2,sqrt(2)/2) ~ Kern u(s) | s=-1: Kern F(u)=(sqrt(2)/2,sqrt(2)/2) ~ Kern u(s)
+  F4 Transp.         s=+1: Kern F(u)=(sqrt(2)/2,sqrt(2)/2) ~ Kern u(-s) | s=-1: Kern F(u)=(-sqrt(2)/2,sqrt(2)/2) ~ Kern u(-s)
+  F6 Inverse         s=+1: Kern F(u)=(-sqrt(2)/2,sqrt(2)/2) ~ Kern u(s) | s=-1: Kern F(u)=(sqrt(2)/2,sqrt(2)/2) ~ Kern u(s)
+  F7 kompl.Konj.     s=+1: Kern F(u)=(-sqrt(2)/2,sqrt(2)/2) ~ Kern u(s) | s=-1: Kern F(u)=(sqrt(2)/2,sqrt(2)/2) ~ Kern u(s)
+  (Ad(g): Kern F(u) = g*Kern(u) (Bild des ruhenden Vektors); F4/F3: Kern der transponierten/konjugierten Matrix.)
+[PASS] Kern(Ad(g) u) = g Kern(u), F0 Ad(i)
+[PASS] Kern(Ad(g) u) = g Kern(u), F1 Ad(j)
+[PASS] Kern(Ad(g) u) = g Kern(u), F2 Ad(k)
+
+==============================================================================
+O3 Paarraum R^2 x R^2, T_s(theta) = d(s theta) x d(s theta)
+==============================================================================
+  B+ = [sqrt(2)/2, 0, 0, sqrt(2)/2]  B- = [0, sqrt(2)/2, sqrt(2)/2, 0]  B' = [-sqrt(2)/2, 0, 0, sqrt(2)/2]
+[PASS] B+,B-,B' orthonormal
+[PASS] B+ fest unter T_s(theta) (s=+-1)
+[PASS] T_+1(th) B- = cos(s th) B- + sin(s th) B',  T B' = -sin(s th) B- + cos(s th) B'
+[PASS]   s=+1: T(th) (B-+iB') = e^(-1 i th) (B-+iB')
+[PASS]   s=+1: T(th) (B--iB') = e^(+1 i th) (B--iB')
+[PASS] T_-1(th) B- = cos(s th) B- + sin(s th) B',  T B' = -sin(s th) B- + cos(s th) B'
+[PASS]   s=-1: T(th) (B-+iB') = e^(+1 i th) (B-+iB')
+[PASS]   s=-1: T(th) (B--iB') = e^(-1 i th) (B--iB')
+[PASS] antisymmetrischer Vektor fest; R^4 = B+ + B- + B' + antisym.
+
+  Induzierte Operationen auf T_s:
+  F0 Ad(i)           T_s -> fest
+  F1 Ad(j)           T_s -> umkehr
+  F2 Ad(k)           T_s -> umkehr
+  F3 Konj.(adj)      T_s -> umkehr
+  F4 Transp.         T_s -> umkehr
+  F6 Inverse         T_s -> umkehr
+  F7 kompl.Konj.     T_s -> fest
+[PASS] O3 (reell): Ad(i),F7 fest; Ad(j),Ad(k),F3,F4,F6 kehren um
+
+  Wirkung von i x i, j x j, k x k auf die Basis (B+, B-, B'):
+  i x i: Matrix in (B+,B-,B') = [[1, 0, 0], [0, -1, 0], [0, 0, -1]]  -> Eigenwerte auf (B+,B-,B') = (1,-1,-1); ebene (B-,B') gedreht um pi
+  j x j: Matrix in (B+,B-,B') = [[1, 0, 0], [0, -1, 0], [0, 0, 1]]  -> Eigenwerte auf (B+,B-,B') = (1,-1,1); ebene (B-,B') gespiegelt (det -1)
+  k x k: Matrix in (B+,B-,B') = [[1, 0, 0], [0, 1, 0], [0, 0, -1]]  -> Eigenwerte auf (B+,B-,B') = (1,1,-1); ebene (B-,B') gespiegelt (det -1)
+[PASS] i x i = diag(1,-1,-1), j x j = diag(1,-1,+1), k x k = diag(1,+1,-1) auf (B+,B-,B')
+  -> j x j und k x k sind Spiegelungen der (B-,B')-Ebene (kehren den Drehsinn um); i x i ist die Drehung um pi (laesst ihn fest).
+     Sie bilden die komplexe Eigenlinie B-+iB' auf B--iB' ab (andere Eigenlinie) - im komplexen 2-dim Pfadmodell ist diese zweite Linie nicht enthalten.
+
+  Komplexes Pfadmodell U_s(f) = |B+><B+| + e^{i s pi f}|B-><B-| (Basis B+,B-):
+[PASS] U_s(1)=X in CC/AA-Basis (k788 P1)
+  F0 Ad(i): induzierte Matrix auf {B+,B-} = [[1, 0], [0, -1]]  (Eigenwerte 1, -1)
+  F1 Ad(j): induzierte Matrix auf {B+,B-} = [[1, 0], [0, -1]]  (Eigenwerte 1, -1)
+  F2 Ad(k): induzierte Matrix auf {B+,B-} = [[1, 0], [0, 1]]  (Eigenwerte 1, 1)
+  U_s ->  {'F0 Ad(i)': 'fest', 'F1 Ad(j)': 'fest', 'F2 Ad(k)': 'fest', 'F3 Konj.(adj)': 'nicht definiert', 'F4 Transp.': 'fest', 'F6 Inverse': 'umkehr', 'F7 kompl.Konj.': 'umkehr'}
+[PASS] Pfadmodell: Ad(i),Ad(j),Ad(k),Transposition fest; Inverse und kompl. Konjugation kehren um; F3 nicht definiert
+  Unterschied reell/komplex: Ad(j), Ad(k), F4 (und F3) kehren T_s um (reelles Bild, wirkt ueber B'), lassen U_s fest (2-dim Modell: diag(1,+-1) vertauscht mit diag(1,e^{i phi})).
+                             F7 laesst T_s fest (T reell), kehrt aber U_s um. F6 kehrt in beiden um.
+
+==============================================================================
+O4 Ablesung V8 (Teildurchgang f=1/2, Eingang B-, Shunt pi/2): P_s = (1+s)/2
+==============================================================================
+[PASS] V8 Referenz: P(Ub_s(1/2)) = (1+s)/2
+  F0 Ad(i)           P(s=+1), P(s=-1) nach Anwendung = [1, 0]  -> fest
+  F1 Ad(j)           P(s=+1), P(s=-1) nach Anwendung = [1, 0]  -> fest
+  F2 Ad(k)           P(s=+1), P(s=-1) nach Anwendung = [1, 0]  -> fest
+  F4 Transp.         P(s=+1), P(s=-1) nach Anwendung = [1, 0]  -> fest
+  F6 Inverse         P(s=+1), P(s=-1) nach Anwendung = [0, 1]  -> umkehr
+  F7 kompl.Konj.     P(s=+1), P(s=-1) nach Anwendung = [0, 1]  -> umkehr
+[PASS] O4: Ad(i),Ad(j),Ad(k),F4,F7? -> P wie V8 bzw. umgekehrt gemaess O3c
+
+==============================================================================
+TEIL a: Tabelle Operation x Objekt
+==============================================================================
+Operation       | Art                 | O1 d(s th) | O2 u_eff(s)           | O3 reell T_s| O3 Pfad U_s    | O4 V8         
+--------------------------------------------------------------------------------------------------------------------------
+F0 Ad(i)        | Automorphismus      | fest       | beides (s und Tiefe)  | fest        | fest           | fest          
+F1 Ad(j)        | Automorphismus      | umkehr     | umkehr                | umkehr      | fest           | fest          
+F2 Ad(k)        | Automorphismus      | umkehr     | heraus (Tiefenumkehr) | umkehr      | fest           | fest          
+F3 Konj.(adj)   | Anti-Automorphismus | umkehr     | heraus (Tiefenumkehr) | umkehr      | nicht definiert| nicht definiert
+F4 Transp.      | Anti-Automorphismus | umkehr     | umkehr                | umkehr      | fest           | fest          
+F6 Inverse      | Anti-Automorphismus | umkehr     | heraus (Tiefenumkehr) | umkehr      | umkehr         | umkehr        
+F7 kompl.Konj.  | antilinear          | fest       | fest                  | fest        | umkehr         | umkehr        
+
+==============================================================================
+TEIL b: Sigma
+==============================================================================
+  Variante A (alle: O1,O2,O3 reell,O3 Pfad,O4): Sigma  = {} (leer)
+  Variante A (alle: O1,O2,O3 reell,O3 Pfad,O4): Sigma' = {} (leer)
+  Variante B (nur reelles Bild: O1,O2,O3 reell): Sigma  = ['F1 Ad(j)', 'F4 Transp.']
+       F1 Ad(j): Automorphismus
+       F4 Transp.: Anti-Automorphismus
+  Variante B (nur reelles Bild: O1,O2,O3 reell): Sigma' = ['F1 Ad(j)', 'F4 Transp.']
+       F1 Ad(j): Automorphismus
+       F4 Transp.: Anti-Automorphismus
+  Variante C (O1,O2,O3 Pfad,O4; ohne reelles T): Sigma  = {} (leer)
+  Variante C (O1,O2,O3 Pfad,O4; ohne reelles T): Sigma' = {} (leer)
+  (Sigma: O2 'umkehr' oder 'beides'; Sigma': O2 streng u_eff(s)->u_eff(-s).)
+
+==============================================================================
+TEIL c: Einbettung E2  psi = c_Im + c_Re j,  c = a + b i  (H546)
+==============================================================================
+  F0 Ad(i)           c_Im: fest                 c_Re: negiert              -> beide linear (fest/Vorzeichen)
+  F1 Ad(j)           c_Im: konjugiert (b->-b)   c_Re: konjugiert (b->-b)   -> gemeinsam (beide antilinear)
+  F2 Ad(k)           c_Im: konjugiert (b->-b)   c_Re: -konjugiert          -> gemeinsam (beide antilinear)
+  F3 Konj.(adj)      c_Im: konjugiert (b->-b)   c_Re: negiert              -> einseitig (genau ein Sektor antilinear)
+  F4 Transp.         c_Im: konjugiert (b->-b)   c_Re: fest                 -> einseitig (genau ein Sektor antilinear)
+  F7 kompl.Konj.     c_Im: fest                 c_Re: fest                 -> beide linear (fest/Vorzeichen)
+[PASS] E2 (H546): F1,F2 gemeinsam antilinear; F3,F4 einseitig (c_Im konj.; c_Re negiert bzw. fest); F0 beide linear
+  Elemente von Sigma in E2:
+    B (nur reelles Bild: O1,O2,O3 reell) Sigma: F1 Ad(j) -> gemeinsam (beide antilinear); F4 Transp. -> einseitig (genau ein Sektor antilinear)
+    B (nur reelles Bild: O1,O2,O3 reell) Sigma': F1 Ad(j) -> gemeinsam (beide antilinear); F4 Transp. -> einseitig (genau ein Sektor antilinear)
+
+==============================================================================
+AUSWERTUNG gegen H557a / H557b (Wortlaut der Vorab-Notiz; kein Gesamturteil)
+==============================================================================
+  Variante A (alle: O1,O2,O3 reell,O3 Pfad,O4), Sigma: |Sigma|=0; Arten=[]; H557a (Sigma nicht leer): nicht erfuellt; H557b (nur eine Art): nicht erfuellt
+  Variante A (alle: O1,O2,O3 reell,O3 Pfad,O4), Sigma': |Sigma|=0; Arten=[]; H557a (Sigma nicht leer): nicht erfuellt; H557b (nur eine Art): nicht erfuellt
+  Variante B (nur reelles Bild: O1,O2,O3 reell), Sigma: |Sigma|=2; Arten=['Anti-Automorphismus', 'Automorphismus']; H557a (Sigma nicht leer): erfuellt; H557b (nur eine Art): nicht erfuellt
+  Variante B (nur reelles Bild: O1,O2,O3 reell), Sigma': |Sigma|=2; Arten=['Anti-Automorphismus', 'Automorphismus']; H557a (Sigma nicht leer): erfuellt; H557b (nur eine Art): nicht erfuellt
+  Variante C (O1,O2,O3 Pfad,O4; ohne reelles T), Sigma: |Sigma|=0; Arten=[]; H557a (Sigma nicht leer): nicht erfuellt; H557b (nur eine Art): nicht erfuellt
+  Variante C (O1,O2,O3 Pfad,O4; ohne reelles T), Sigma': |Sigma|=0; Arten=[]; H557a (Sigma nicht leer): nicht erfuellt; H557b (nur eine Art): nicht erfuellt
+  Hinweis: F7 ist in der reellen Wandalgebra die Identitaet (auf O1 fest) und gehoert deshalb in keine Sigma-Variante, in der O1 vorkommt.
+
+==============================================================================
+KONTROLLEN: 38 PASS, 0 FAIL
