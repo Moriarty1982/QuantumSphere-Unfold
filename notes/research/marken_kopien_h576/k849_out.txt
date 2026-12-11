@@ -1,0 +1,75 @@
+====================================================================================================
+Teil A (nicht blind): Klassen vor und nach Kopien-Operationen auf den Buchstaben
+====================================================================================================
+psi = -exp(120 G): Automorphismus-Defekt 5.6e-16; g gefunden: True
+Baum pi/12: 1638 Woerter (Grad 2, 4, 6; links-/rechtsgenormt); Klassen: {0: 366, 60: 24, 120: 24, '-': 1224}
+   tau U_k = +-U_(k+1): [True, True, True]
+   k -> k+1 (Umbenennung)             Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+   k -> -k (Spiegelung der Kopien)    Uebergaenge alt->neu: {(0, 0): 366, (120, 60): 24, (60, 120): 24} | von 0 nach 60/120: 0
+   psi auf die Buchstaben             Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+   exp(120 G) auf die Buchstaben      Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+   tau = psi g auf die Buchstaben     Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+gemessen pi/12 - phi: 1638 Woerter (Grad 2, 4, 6; links-/rechtsgenormt); Klassen: {0: 366, 60: 24, 120: 24, '-': 1224}
+   tau U_k = +-U_(k+1): [True, True, True]
+   k -> k+1 (Umbenennung)             Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+   k -> -k (Spiegelung der Kopien)    Uebergaenge alt->neu: {(0, 0): 366, (120, 60): 24, (60, 120): 24} | von 0 nach 60/120: 0
+   psi auf die Buchstaben             Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+   exp(120 G) auf die Buchstaben      Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+   tau = psi g auf die Buchstaben     Uebergaenge alt->neu: {(0, 0): 366, (120, 120): 24, (60, 60): 24} | von 0 nach 60/120: 0
+
+====================================================================================================
+Teil B (blind): freie Phasen alpha_k, ganzzahlige Form je Wort
+====================================================================================================
+B1: 414er-Menge (Grad 2, 4, 6; links-/rechtsgenormt), 5 Phasensaetze (Saat 576)
+   Formen (n0, n1, n2), Zusatz c*90 Grad: Anzahl  [mehrdeutig: 0]
+      (-2, 0, 2)     c=0      8   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (-2, 2, 0)     c=0      8   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+      (0, -2, 2)     c=0      8   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+      (0, 0, 0)      c=0    366   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):   0.000 Grad
+      (0, 2, -2)     c=0      8   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (2, -2, 0)     c=0      8   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (2, 0, -2)     c=0      8   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+   Marke am Baum x Form: {(60, (-2, 2, 0)): 8, (60, (0, -2, 2)): 8, (60, (2, 0, -2)): 8, (120, (-2, 0, 2)): 8, (120, (0, 2, -2)): 8, (120, (2, -2, 0)): 8}
+   Beispiele (Marke, Form, Buchstaben, Normung): [(120, (-2, 0, 2), '012012', 'L'), (120, (-2, 0, 2), '012012', 'R'), (120, (-2, 0, 2), '012021', 'L'), (120, (-2, 0, 2), '012021', 'R'), (60, (0, -2, 2), '012102', 'L'), (60, (0, -2, 2), '012102', 'R')]
+B2: Grad 6, alle 42 Klammerungen (30618 Woerter)
+   Formen (n0, n1, n2), Zusatz c*90 Grad: Anzahl  [mehrdeutig: 0]
+      (-2, -2, -2)   c=0    144   Ladung Summe n = -6 ; Marke am symmetrischen Punkt (Baum):  90.000 Grad
+      (-2, 0, 2)     c=0    144   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (-2, 2, 0)     c=0    144   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+      (0, -2, 2)     c=0    144   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+      (0, 0, 0)      c=0   6534   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):   0.000 Grad
+      (0, 2, -2)     c=0    144   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (2, -2, 0)     c=0    144   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (2, 0, -2)     c=0    144   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+      (2, 2, 2)      c=0    144   Ladung Summe n = +6 ; Marke am symmetrischen Punkt (Baum):  90.000 Grad
+B3: Grad 8, links-/rechtsgenormt (13122 Woerter)
+   Formen (n0, n1, n2), Zusatz c*90 Grad: Anzahl  [mehrdeutig: 0]
+      (-2, 0, 2)     c=0    136   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (-2, 2, 0)     c=0    136   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+      (0, -2, 2)     c=0    136   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+      (0, 0, 0)      c=0   2466   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):   0.000 Grad
+      (0, 2, -2)     c=0    136   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (2, -2, 0)     c=0    136   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum): 120.000 Grad
+      (2, 0, -2)     c=0    136   Ladung Summe n = +0 ; Marke am symmetrischen Punkt (Baum):  60.000 Grad
+B4: Grad 3, 5, 7, links-/rechtsgenormt (4914 Woerter): Kontrolle, in (N) kein reines Kernwort erwartet
+   Formen (n0, n1, n2), Zusatz c*90 Grad: Anzahl  [mehrdeutig: 0]
+
+====================================================================================================
+Teil C (blind): Kanten-Regel fuer die Kernachsen der Beine
+====================================================================================================
+Baum pi/12: Feld-Beine t_k = [np.float64(300.0), np.float64(60.0), np.float64(180.0)]; Felder schliessen (Defekt): ['8.9e-31', '1.5e-31', '1.8e-30']; ungebogene Kernstrahlen: [135.0, 135.0, 135.0]
+   Regel Kante gegenueber k, Umlaufsinn +   Marken der drei Beine [np.float64(120.0), np.float64(120.0), np.float64(120.0)] ; beste gemeinsame Phase c = 60.0: Woerter 366/414, Felder 3/3
+   Regel Kante gegenueber k, Umlaufsinn -   Marken der drei Beine [np.float64(60.0), np.float64(60.0), np.float64(60.0)] ; beste gemeinsame Phase c = 120.0: Woerter 366/414, Felder 3/3
+   Vergleich freie Zuordnung (0, 60, 120)   Woerter 414/414, Felder 3/3
+   Vergleich freie Zuordnung (0, 120, 60)   Woerter 414/414, Felder 3/3
+   Vergleich freie Zuordnung (0, 0, 0)      Woerter 366/414, Felder 3/3
+   Vergleich freie Zuordnung (60, 60, 60)   Woerter 24/414, Felder 3/3
+   Marken als Funktion von a - b (mod 3):  {0: np.float64(0.0), 1: np.float64(60.0), 2: np.float64(120.0)}
+gemessen pi/12 - phi: Feld-Beine t_k = [np.float64(295.4648), np.float64(55.4648), np.float64(175.4648)]; Felder schliessen (Defekt): ['2.1e-31', '2.8e-32', '1.2e-32']; ungebogene Kernstrahlen: [141.8028, 141.8028, 141.8028]
+   Regel Kante gegenueber k, Umlaufsinn +   Marken der drei Beine [np.float64(120.0), np.float64(120.0), np.float64(120.0)] ; beste gemeinsame Phase c = 60.0: Woerter 366/414, Felder 3/3
+   Regel Kante gegenueber k, Umlaufsinn -   Marken der drei Beine [np.float64(60.0), np.float64(60.0), np.float64(60.0)] ; beste gemeinsame Phase c = 120.0: Woerter 366/414, Felder 3/3
+   Vergleich freie Zuordnung (0, 60, 120)   Woerter 414/414, Felder 3/3
+   Vergleich freie Zuordnung (0, 120, 60)   Woerter 414/414, Felder 3/3
+   Vergleich freie Zuordnung (0, 0, 0)      Woerter 366/414, Felder 3/3
+   Vergleich freie Zuordnung (60, 60, 60)   Woerter 24/414, Felder 3/3
+   Marken als Funktion von a - b (mod 3):  {0: np.float64(0.0), 1: np.float64(60.0), 2: np.float64(120.0)}

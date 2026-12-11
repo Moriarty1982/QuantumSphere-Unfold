@@ -13114,3 +13114,92 @@ R_{\rm glob}^{(v5\text{-}r86,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+% ============================================================================
+\clearpage
+\section*{v5-r87 Source-Only: The Marks of the Core Words Are Not an Orbit of the Copy $\mathbb Z_3$ (H576)}
+\addcontentsline{toc}{section}{v5-r87 Source-Only: The Marks of the Core Words Are Not an Orbit of the Copy $\mathbb Z_3$ (H576)}
+\label{sec:v5-r87-core-word-marks-copy-z3}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r85 (Section~\ref{sec:v5-r85-compensator-redesign-legs-copy-step}) recorded, on the strand Z2, that the pure core words of the position (N) lie at the three marks \(0^\circ\), \(60^\circ\), \(120^\circ\) (H570), that three legs with core axes at \(60^\circ\) distance close all \(414\) core words and all \(3\) fields at once (k841, k842), and that the stock contains no copy step of core charge \(c\not\equiv0\) (mod \(3\)) (H571), so that the step of the core axis stays set.  One test with an advance note, of 11 December 2026, asks whether the three marks are an orbit of the copy \(\mathbb Z_3\): H576.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers, including v5-r86, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r87 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) and of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) are not touched: no row moves, no value moves.  The exchange of the setting Z4 of Section~\ref{sec:v5-r83-seed-order-z4} is not touched either.  H576 is an exploration H-number like H538 and H539, not a register row.
+
+Notation as in v5-r85: \(\mathbb S=\mathbb R^{16}\) with real matrices, frame-independent operators; the flow \(U_t=e^{tG}\), the core (plane \(\mathrm{span}\{e_0,e_8\}\)), the generation fields with the phases \(\alpha_k=2\pi k/3-\delta\), the position of the tree \(\delta=\pi/12\) and the measured value \(\delta=\pi/12-\varphi\) with \(\varphi=0.0395773\); the position (N) of the generations (H293, H295); the copy operations \(k\mapsto k+1\) (cyclic renaming of the letters), \(\psi\), \(e^{(2\pi/3)G}\) and \(\tau=\psi\circ g\).  The Wolfram output is transferred by hand from the evaluator.
+
+\subsection*{v5-r87 strand: the marks of the core words and the copy $\mathbb Z_3$ (H576)}
+\label{subsec:v5-r87-strand}
+
+\paragraph{Test H576 / v5-r87.1 (strand Z2, OP3 open, k849, \texttt{k849\_\allowbreak test\_\allowbreak h576.py}, \texttt{k849b\_\allowbreak gegenprobe.wl}, \texttt{k849c\_\allowbreak nachtrag.py}; folder \texttt{marken\_\allowbreak kopien\_\allowbreak h576/}; advance note \texttt{Vorab\_\allowbreak H576.md} commit aaccd413 before the calculation; dated 11 December 2026).  Refuted by the advance rule.  Part A not blind (expectation in the advance note, came true), parts B and C blind.}
+Question: the three marks \(0^\circ\) (\(366\) of \(414\) core words), \(60^\circ\) and \(120^\circ\) (\(24\) each) of the position (N) are claimed to be an orbit of the copy \(\mathbb Z_3\).  Then the assignment leg \(\leftrightarrow\) mark would be fixed by the copies, and the \(60^\circ\) step of H571 would be the copy step read off on the marks.
+\emph{Pre-registered criteria:} H576a: at least one operation of the stock, applied to the letters of the words (cyclic renaming \(k\mapsto k+1\), \(\psi\), \(\tau=\psi\circ g\), \(e^{(2\pi/3)G}\)), carries words at \(0^\circ\) into words at \(60^\circ\) or \(120^\circ\); H576b: with freely detuned field phases \(\alpha_k\) every word of the classes \(60^\circ\)/\(120^\circ\) carries exactly one integer form \(\pm2(\alpha_a-\alpha_b)\), and the forms give a reversible assignment ``copy \(k\leftrightarrow\) mark'' compatible with the copies (for instance via the edge opposite to \(k\), as in H263/H265), which distributes the three marks to the three copies at the symmetric point; H576c: with this assignment as the rule for the core axis of the legs (leg \(k\) carries the mark of copy \(k\), plus a common phase) \(414\) of \(414\) core words and \(3\) of \(3\) fields close without a free choice.  Verdict rule: holds if a and c are met; holds in part if a is not met but b and c are met; refuted if a is not met and b or c is not met.  Counting thresholds: a word ``at mark \(m\)'' means pure core part \(>1-10^{-10}\) and angle within \(10^{-6}\) degrees (mod \(180^\circ\)); ``carries the form \(f\)'' means that for \(5\) random phase sets (seed \(576\)) the core angle equals \(f(\alpha)\) to \(10^{-8}\) rad (mod \(\pi\)) with integer coefficients \(|n|\le6\).  Expected in advance, stated openly: a not met (automorphisms leave the core fixed up to sign, H300; the copy \(\mathbb Z_3\) acts on the core only as \(\pm1\), H391, H392; under \(k\mapsto k+1\) all \(\alpha\) shift by \(120^\circ\), the differences stay), hence part A not blind; conjecture on b noted before the calculation: at the symmetric point the three edges of equal sense of circulation fall on the same mark, so that b is not met.
+\emph{Result:} H576a, H576b and H576c not met (verdict: refuted).
+\textbf{(a) not met (numerical, not blind):} \(1638\) words (degree \(2,4,6\); left- and right-normed) with the classes \(0^\circ\): \(366\), \(60^\circ\): \(24\), \(120^\circ\): \(24\) (rest without a pure core part), at the tree and at the measured \(\delta\) alike.  The cyclic renaming \(k\mapsto k+1\), \(\psi\), \(e^{(2\pi/3)G}\) and \(\tau=\psi\circ g\) on the letters leave all words in their class (transitions \(0\to0\): \(366\), \(60\to60\): \(24\), \(120\to120\): \(24\); from \(0^\circ\) to \(60^\circ\)/\(120^\circ\): \(0\)); only the reflection of the copies \(k\mapsto-k\) exchanges \(60^\circ\) and \(120^\circ\) (\(24\) each), which is no copy rotation.  \textbf{(b) not met, with a clear picture (blind):} with freely detuned phases every word of the set of \(414\) carries exactly one integer form, never ambiguous (ambiguous: \(0\)): \(366\) words the form \(0\) and \(8\) words each one of the six forms \(\pm2(\alpha_a-\alpha_b)\), i.e.\ the three edges of the copy triangle with two senses of circulation.  At the symmetric point the \textbf{three edges of equal sense fall on the same mark}: \(2(\alpha_0-\alpha_1)\), \(2(\alpha_1-\alpha_2)\), \(2(\alpha_2-\alpha_0)\) all at \(120^\circ\), the opposite senses all at \(60^\circ\) (the general marks in \(\delta\): \(\pm240\), \(\pm480\) degrees, i.e.\ \(120^\circ\) and \(60^\circ\) modulo \(180^\circ\), independent of \(\delta\)).  The marks are therefore ``neutral, sense of circulation, opposite sense'', i.e.\ the difference \(a-b\) modulo \(3\), and not three copies.  A reversible assignment copy \(\leftrightarrow\) mark compatible with the copies does not exist: the copy rotation shifts the copies and leaves every mark fixed.  Wolfram confirms the count (\(366+6\times8\), exact keys of the form table) and exactly the core angle of the word \(012012\): the core is \((\cos2(\alpha_0-\alpha_2),-\sin2(\alpha_0-\alpha_2))\) with vanishing direction part.  \textbf{(c) not met (blind):} the edge rule (leg \(k\) carries the mark of the edge opposite to \(k\)) puts all three legs on the same mark (\(120^\circ\) for one sense, \(60^\circ\) for the other); with the best common phase \(366\) of \(414\) words close (\(3\) of \(3\) fields), exactly as without a bend; the free assignments \((0,60,120)\) and \((0,120,60)\) close \(414\) of \(414\), \((0,0,0)\) \(366\) and \((60,60,60)\) \(24\) of \(414\), at the tree and at the measured \(\delta\) alike; the assignment stays a choice (as already stated in k842).
+\emph{Further degrees (blind):} degree \(8\) (left- and right-normed) has the same seven forms (\(2466\) at the form \(0\), \(6\times136\) at the six edge forms), no new mark; the odd degrees \(3,5,7\) (\(4914\) words) have no pure core word in (N).  \textbf{All bracketings of degree \(6\) (blind): a fourth form.}  Next to \(6534\) words at \(0\) and \(144\) each per edge form appear \(144\) words each with the form \(\pm2(\alpha_0+\alpha_1+\alpha_2)\) (charge \(\pm6\), the sixfold sum of H291, named ``\(6\delta\) from degree \(6\)'' in H295); their mark is \(\mp6\delta\): at the tree \(90^\circ\), at the measured \(\delta\) \(76.394^\circ\) and \(103.606^\circ\) (\(90^\circ\mp6\varphi\)).  In the set of \(414\) of H570 (only left- and right-normed words) they are missing.
+\emph{Addendum k849c (after the fact, without an advance note; no finding in the sense of the test):} with all bracketings (degree \(2,4,6\)) there are \(7794\) pure core words (at the tree: \(6642\) at \(0^\circ\), \(432\) each at \(60^\circ\) and \(120^\circ\), \(288\) at \(90^\circ\)).  The three legs of k842 (core axes \(0^\circ\), \(60^\circ\), \(120^\circ\)) close \(7506\) of \(7794\); the \(288\) words of the sixfold form are missing.  At the tree a fourth leg at \(90^\circ\) suffices (\(7794\) of \(7794\)); at the measured \(\delta\) it needs two more (\(76.394^\circ\) and \(103.606^\circ\); with one of them \(7650\) of \(7794\)).  \textbf{Refinement to k842 and H571:} ``\(414\) of \(414\)'' holds for the left- and right-normed words; for all bracketings three legs do not cover the word circle of the position (N) completely, and the missing mark carries \(\varphi\) (charge \(6\)).  The verdicts of k842 (exploration) and H571 stay.
+\emph{What this means for the compensator:} the \(60^\circ\) step of H571 is no copy step read off on the marks: on the marks the copy \(\mathbb Z_3\) acts trivially, and a step that passes the fields on cyclically and shifts the mark by \(60^\circ\) at the same time cannot arise from copy operations; this is the same finding as ``core charge \(c\not\equiv0\) (mod \(3\)) is not in the stock'' (H571), now justified from the word side.  Three legs and three marks both have the number three, for different reasons: legs count copies, marks count differences of copies; hence the assignment leg \(\leftrightarrow\) mark is free (k842: all six close).  The follow-up question ``core axis follows \(2(\alpha_a-\alpha_b)\)'' of H571 is answered in the obvious form (edge opposite to \(k\)): the rule is well defined but gives a single mark at the symmetric point and closes nothing additionally.
+\emph{Reading and limits:} derived (exact resp.\ numerical to \(10^{-8}\), two tools): the forms of the core words, the counts, the action of the copy operations on the classes, the coincidence of the edges at the symmetric point.  Set (stays set): the type ``three legs, one-sided closure, bender \(K\)'' (k842), the step of the core axis in (N) and the assignment leg \(\leftrightarrow\) mark, the common phase \(3\delta\) (determined backwards at the measured \(\delta\), k842).  After the fact: k849c (fourth mark at all bracketings).  Determined backwards: nothing new.  Limits: degree \(\le8\); all bracketings only up to degree \(6\); form search with \(|n|\le6\); only the phases were detuned, not the directions.  Frame: real matrices on \(\mathbb S\), frame-independent; \(J_B\) is the frame exchange \(M\leftrightarrow T\) (convention F), no comparison across frames, no textbook formula.  Tools: Python as the main computation (\texttt{k849\_\allowbreak test\_\allowbreak h576.py} with output \texttt{k849\_\allowbreak out.txt}), Wolfram Language as the independent cross-check of the forms and the count (\texttt{k849b\_\allowbreak gegenprobe.wl}); addendum in Python (\texttt{k849c\_\allowbreak nachtrag.py}).  Qiskit not used (no circuit); an HDL comparison is not applicable (\texttt{RUN\_\allowbreak TAPE} unchanged).  Seed list unchanged (\(6\), \(1\), \(8\)): the test could lower no counted entry; it touches the set ingredient of H571 (step of the core axis in (N)) in the neighbourhood of Z2, which stays set; Z2 and OP3 open.  Possible follow-ups (decision of the author): D2 from the measurement reading of the HC (r70, H359), the only open test that could lower Z2 itself; the sixfold words (charge \(6\), mark \(\mp6\delta\)), the only core words of (N) that see \(\varphi\): whether a condition on \(\delta\) can be won from their closure (at the tree both fall on \(90^\circ\)), or whether it is again only ``rest \(=\cos6\delta\)'' of H293.
+
+\subsection*{v5-r87 frames}
+\label{subsec:v5-r87-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H576 (marks of the core words against the copy \(\mathbb Z_3\)) & real matrices on \(\mathbb S=\mathbb R^{16}\), frame-independent; \(J_B\) is the frame exchange \(M\leftrightarrow T\) (convention F), no comparison of quantities across frames, no textbook formula & compared with the core words and fields of H293/H295, H570, the legs and bends of k841/k842, the copy step of H571, H263/H265 (edges), H300, H391/H392\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r87 status}
+\label{subsec:v5-r87-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r87\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set, nothing derived that lowers an entry\\
+H576 (marks of the core words against the copy \(\mathbb Z_3\)) & refuted: the copy operations (\(k\mapsto k+1\), \(\psi\), \(e^{(2\pi/3)G}\), \(\tau\)) leave all \(414\) words in their class (\(366\) at \(0^\circ\), \(24\) each at \(60^\circ\) and \(120^\circ\)), only \(k\mapsto-k\) exchanges \(60^\circ\) and \(120^\circ\); with free phases \(366\) words carry the form \(0\) and \(8\) each one of the six forms \(\pm2(\alpha_a-\alpha_b)\), the three edges of equal sense fall on one mark at the symmetric point (marks \(=\) difference \(a-b\) mod \(3\)), no copy-compatible bijection copy \(\leftrightarrow\) mark; the edge rule closes \(366\) of \(414\), the free assignment \(414\); degree \(8\) the same seven forms; all bracketings of degree \(6\) a fourth form \(\pm2(\alpha_0+\alpha_1+\alpha_2)\), mark \(\mp6\delta\) (tree \(90^\circ\), measured \(76.394^\circ\) and \(103.606^\circ\)); after the fact: three legs close \(7506\) of \(7794\) core words of all bracketings (refinement to k842 and H571); the assignment leg \(\leftrightarrow\) mark, the step of the core axis and the common phase \(3\delta\) stay set\\
+residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r88, free numbers probably H578, k851 (H577 is computed by the wall-chain thread) (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r87 notes}
+\label{subsec:v5-r87-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{marken\_\allowbreak kopien\_\allowbreak h576/\allowbreak} (H576, k849, k849b, k849c, advance note commit aaccd413 before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (the entry of H576 already stands there, not changed by this layer) and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation (\texttt{k849\_\allowbreak test\_\allowbreak h576.py}, \texttt{k849c\_\allowbreak nachtrag.py}) and Wolfram Language as the independent cross-check, exact through the evaluator (\texttt{k849b\_\allowbreak gegenprobe.wl}); Qiskit not used (no circuit), the HDL/MMA comparison is not applicable (\texttt{RUN\_\allowbreak TAPE} unchanged, no finite selection procedure for the hardware), no stored MMA receipts were retrieved.  Model attribution: hypothesis, criteria, calculation, cross-check and verdict by Claude Fable 5.2, text of this layer by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits: degree \(\le8\), all bracketings only up to degree \(6\), form search with \(|n|\le6\), only phases detuned; the addendum k849c has no advance note.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r87\_\allowbreak marken\_\allowbreak kernwoerter\_\allowbreak kopien/\allowbreak}.
+\par}
+
+\subsection*{v5-r87 ledger and guard update}
+\label{subsec:v5-r87-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r87}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r87,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r87}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
