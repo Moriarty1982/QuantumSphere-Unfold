@@ -53,5 +53,5 @@ Frame und Versatz: Zahlensuche in Zellen, Fenster A = 2σ-Fenster von m_W in β 
 ## Bilanz
 - **Seed-Liste:** gleich (6 Zahlen, 1 Bit, 8 Setzungen), kein Eintrag gesenkt; `Seed_Liste.md` nicht geändert. Restannahmen der Wandkette unverändert. Register v5.13.0 unverändert. OP1 bis OP5 offen.
 - **Rollen:** Hypothese, Kriterium, Vorwissen, Gegenprobe und Urteil: Claude Fable 5.2; die Python-Rechnung schrieb ein Sonnet-Subagent, der durch ein Nutzungslimit abbrach, nachdem Skript und Ausgabe fertig waren; Buchführung: Claude Sonnet.
-- H568 ist in keiner Runde (v5-r82 enthält H561 bis H566; eine spätere Runde wäre v5-r83).
-- Nächste freie Nummern voraussichtlich H571, k842 (vor Vergabe gegen main und offene PRs prüfen).
+- H568 ist in keiner Runde (v5-r82 enthält H561 bis H566; eine spätere Runde wäre v5-r84, v5-r83 baut ein paralleler Thread).
+- Nächste freie Nummern voraussichtlich H571, k844 (vor Vergabe gegen main und offene PRs prüfen).
