@@ -45,6 +45,7 @@ explizit notiert ist.
 | 25.10.–27.10.2026 | OP5-Serie (r69) | „ein weiteres Sprachmodell" (im r69-README nicht benannt) | — | nicht dokumentiert | Wiki `Forschungsstand.md`, r69 |
 | 11.12.2026 | Abgleich OP2–OP4 gegen v5-r44 bis v5-r78; H545 (k814, k814b): Dirac-Operator D₋ auf der geschlossenen Wand | Claude Fable 5.2 (Hypothese, Kriterium, Urteil); Claude Sonnet als Subagent (Rechnung, Wolfram-Gegenprobe) | claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“ (Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/dirac_wand_h545/` |
 | 11.12.2026 | H546 (k815, k815b): Wand-Bit H540 gegen relative Orientierung der Lepton-Sektoren (B4) | Claude Fable 5.2 (Hypothese, Kriterium, Urteil); Claude Sonnet als Subagent (Rechnung, Wolfram-Gegenprobe) | claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“ (Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/wandbit_sigma_rel_h546/` |
+| 11.12.2026 | H547 (k816, k816b): Blattvertauschung der Wand-Überlagerung und Kern bei 45° (Z2) | Claude Fable 5.2 (Hypothese, Kriterium, Urteil); Claude Sonnet als Subagent (Rechnung, Auszählung, Wolfram-Gegenprobe) | claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“ (Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/deck_kern_z2_h547/` |
 
 ## Offene Nachträge
 
