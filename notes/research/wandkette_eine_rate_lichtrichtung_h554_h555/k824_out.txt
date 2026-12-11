@@ -1,0 +1,142 @@
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:           16087         375       15702          15         232       15711
+Swap:              0           0           0
+
+k824 - Test H555 (lichtartige Richtung und Lichtlinie)
+tau0 = -2.26057132758039627934135781161 ; c = tau0/2pi = -0.359781100996228258933497725294
+
+======================================================================
+Teil a  Erzeugerquadrat im festen Rahmen
+======================================================================
+PASS  a.1 (a d_rho + b d_ell + c d_m) psi = X psi mit X = a u(theta) - ((bK + cK_perp)/2) i, K_rho,K,K_perp symbolisch
+PASS  a.2 u(theta) i + i u(theta) = 0 (Antikommutator)
+PASS  a.3 X^2 = (a^2 - (bK + cK_perp)^2/4) * 1
+PASS  a.4 Formel haengt NICHT von K_rho ab (im festen Rahmen)
+  tatsaechliche Formel: X^2 = (a^2 - (bK + cK_perp)^2/4) * 1, unabhaengig von K_rho und theta.
+  (Vergleich k821 b.7: dort identisch G^2 = (a^2 - s^2)*1; mitgedreht dagegen a^2 (1 - K_rho^2/4).)
+PASS  a.5 a = 0: X^2 = -((bK + cK_perp)/2)^2 * 1, also X^2 = 0 <=> bK + cK_perp = 0
+PASS  a.6 Richtungsableitung von theta laengs (0,b,c) = bK + cK_perp (Niveaulinie <=> X^2 = 0)
+
+======================================================================
+Teil b  geschlossene Kurven (p,q): Delta theta = p(2 pi k + tau0) + 2 pi q z
+======================================================================
+PASS  b.1 cos tau0 = -7/11 exakt (sympy)  --  cos tau0 = -7/11
+PASS  b.2 Hilfsidentitaet cos(2 atan x) = (1-x^2)/(1+x^2); x = 3/sqrt2 gibt (1-9/2)/(1+9/2) = -7/11
+PASS  b.3 2 cos(tau0) = -14/11 ist keine ganze Zahl  --  2cos(tau0) = -14/11
+Niven-Argument (Text): Waere c = tau0/(2 pi) rational, c = r, dann waere 2cos(tau0) = 2cos(2 pi r) eine rationale Zahl, die
+  zugleich algebraisch ganz ist (Summe zweier Einheitswurzeln e^{i2 pi r} + e^{-i2 pi r}); rational und algebraisch ganz => ganze Zahl, nach
+  Niven dann in {-2,-1,0,1,2}. Aber 2cos(tau0) = -14/11 ist keine ganze Zahl. Also ist c irrational (k793).
+  Folge: Delta theta/2pi = p(k + c) + q z = 0 mit p != 0 verlangt c = -k - qz/p in Q, Widerspruch. Fuer p = 0 ist Delta theta = 2 pi q z != 0 fuer q != 0.
+  Also ist KEINE geschlossene Kurve (p,q) != (0,0) auf der Flaeche exakt lichtartig (Delta theta = 0), fuer alle k, z, nicht nur im Scan.
+PASS  b.4 Irrationalitaet: p(k+c) + q z = 0 hat keine Loesung mit p != 0 (Niven + b.3)
+
+Lichtlinie (1,+1) und (1,-1): Delta theta/2pi = k + c + q z, q = +-1
+  exakt: k + tau0/(2 pi) + q z = k + q z - atan(3/sqrt2)/pi
+  z=1 k=1 (1,+1): Delta theta/2pi = 2 - atan(3/sqrt(2))/pi = 1.6402188990037717411
+  z=1 k=1 (1,-1): Delta theta/2pi = 0 - atan(3/sqrt(2))/pi = -0.35978110099622825893
+  z=1 k=2 (1,+1): Delta theta/2pi = 3 - atan(3/sqrt(2))/pi = 2.6402188990037717411
+  z=1 k=2 (1,-1): Delta theta/2pi = 1 - atan(3/sqrt(2))/pi = 0.64021889900377174107
+  z=1 k=3 (1,+1): Delta theta/2pi = 4 - atan(3/sqrt(2))/pi = 3.6402188990037717411
+  z=1 k=3 (1,-1): Delta theta/2pi = 2 - atan(3/sqrt(2))/pi = 1.6402188990037717411
+  z=1 k=4 (1,+1): Delta theta/2pi = 5 - atan(3/sqrt(2))/pi = 4.6402188990037717411
+  z=1 k=4 (1,-1): Delta theta/2pi = 3 - atan(3/sqrt(2))/pi = 2.6402188990037717411
+  z=1 k=5 (1,+1): Delta theta/2pi = 6 - atan(3/sqrt(2))/pi = 5.6402188990037717411
+  z=1 k=5 (1,-1): Delta theta/2pi = 4 - atan(3/sqrt(2))/pi = 3.6402188990037717411
+  z=1 k=6 (1,+1): Delta theta/2pi = 7 - atan(3/sqrt(2))/pi = 6.6402188990037717411
+  z=1 k=6 (1,-1): Delta theta/2pi = 5 - atan(3/sqrt(2))/pi = 4.6402188990037717411
+  z=1 k=7 (1,+1): Delta theta/2pi = 8 - atan(3/sqrt(2))/pi = 7.6402188990037717411
+  z=1 k=7 (1,-1): Delta theta/2pi = 6 - atan(3/sqrt(2))/pi = 5.6402188990037717411
+  z=1 k=8 (1,+1): Delta theta/2pi = 9 - atan(3/sqrt(2))/pi = 8.6402188990037717411
+  z=1 k=8 (1,-1): Delta theta/2pi = 7 - atan(3/sqrt(2))/pi = 6.6402188990037717411
+  z=2 k=1 (1,+1): Delta theta/2pi = 3 - atan(3/sqrt(2))/pi = 2.6402188990037717411
+  z=2 k=1 (1,-1): Delta theta/2pi = -1 - atan(3/sqrt(2))/pi = -1.3597811009962282589
+  z=2 k=2 (1,+1): Delta theta/2pi = 4 - atan(3/sqrt(2))/pi = 3.6402188990037717411
+  z=2 k=2 (1,-1): Delta theta/2pi = 0 - atan(3/sqrt(2))/pi = -0.35978110099622825893
+  z=2 k=3 (1,+1): Delta theta/2pi = 5 - atan(3/sqrt(2))/pi = 4.6402188990037717411
+  z=2 k=3 (1,-1): Delta theta/2pi = 1 - atan(3/sqrt(2))/pi = 0.64021889900377174107
+  z=2 k=4 (1,+1): Delta theta/2pi = 6 - atan(3/sqrt(2))/pi = 5.6402188990037717411
+  z=2 k=4 (1,-1): Delta theta/2pi = 2 - atan(3/sqrt(2))/pi = 1.6402188990037717411
+  z=2 k=5 (1,+1): Delta theta/2pi = 7 - atan(3/sqrt(2))/pi = 6.6402188990037717411
+  z=2 k=5 (1,-1): Delta theta/2pi = 3 - atan(3/sqrt(2))/pi = 2.6402188990037717411
+  z=2 k=6 (1,+1): Delta theta/2pi = 8 - atan(3/sqrt(2))/pi = 7.6402188990037717411
+  z=2 k=6 (1,-1): Delta theta/2pi = 4 - atan(3/sqrt(2))/pi = 3.6402188990037717411
+  z=2 k=7 (1,+1): Delta theta/2pi = 9 - atan(3/sqrt(2))/pi = 8.6402188990037717411
+  z=2 k=7 (1,-1): Delta theta/2pi = 5 - atan(3/sqrt(2))/pi = 4.6402188990037717411
+  z=2 k=8 (1,+1): Delta theta/2pi = 10 - atan(3/sqrt(2))/pi = 9.6402188990037717411
+  z=2 k=8 (1,-1): Delta theta/2pi = 6 - atan(3/sqrt(2))/pi = 5.6402188990037717411
+PASS  b.5 Lichtlinie (1,+-1), k=1..8, z=1,2: nie Null (kleinster Betrag 0.3597811)
+  Ausgang k = 4: z=1: (1,+1) 4.64021889900377 ; (1,-1) 2.64021889900377 ; z=2: (1,+1) 5.64021889900377 ; (1,-1) 1.64021889900377
+PASS  b.6 Lichtlinie am Ausgang k=4, z=1,2 nicht lichtartig (alle |Delta theta/2pi| > 0.6)
+
+Scan p = 1..50, q = -400..400: kleinstes |Delta theta|/2pi je (k,z)
+  z=1 k=1: min = 0.00547247509429 bei p=25, q=-16
+  z=1 k=2: min = 0.00547247509429 bei p=25, q=-41
+  z=1 k=3: min = 0.00547247509429 bei p=25, q=-66
+  z=1 k=4: min = 0.00547247509429 bei p=25, q=-91
+  z=1 k=5: min = 0.00547247509429 bei p=25, q=-116
+  z=1 k=6: min = 0.00547247509429 bei p=25, q=-141
+  z=1 k=7: min = 0.00547247509429 bei p=25, q=-166
+  z=1 k=8: min = 0.00547247509429 bei p=25, q=-191
+  z=2 k=1: min = 0.00547247509429 bei p=25, q=-8
+  z=2 k=2: min = 0.0109449501886 bei p=50, q=-41
+  z=2 k=3: min = 0.00547247509429 bei p=25, q=-33
+  z=2 k=4: min = 0.0109449501886 bei p=50, q=-91
+  z=2 k=5: min = 0.00547247509429 bei p=25, q=-58
+  z=2 k=6: min = 0.0109449501886 bei p=50, q=-141
+  z=2 k=7: min = 0.00547247509429 bei p=25, q=-83
+  z=2 k=8: min = 0.0109449501886 bei p=50, q=-191
+PASS  b.7 Scan: kein (k,z) hat ein Minimum exakt 0 (globales Minimum 0.005472475094)
+  globales Minimum des Scans: 0.00547247509429 (bei [((6, 1), 25, -141), ((7, 1), 25, -166), ((8, 1), 25, -191), ((7, 2), 25, -83)])
+
+======================================================================
+Teil c  k = 4, p in {1,2,3}, |q| <= 12, z in {1,2}: Delta rho = |Delta theta|/2
+======================================================================
+Zahl der Vergleiche: 450 (= 2 z x 3 p x 25 q x 3 Ziele)
+Treffer unter relativ 1e-3 (alle Kurven): 0
+10 naechste Paare (kleinste relative Abweichung):
+  p=1 q=-4 z=1 Ziel ln 3     Delta rho = 1.13028566379  rel = 0.0288303
+  p=1 q=-2 z=2 Ziel ln 3     Delta rho = 1.13028566379  rel = 0.0288303
+  p=2 q=-7 z=1 Ziel 1        Delta rho = 0.881021326009  rel = 0.118979
+  p=1 q=-4 z=1 Ziel 1        Delta rho = 1.13028566379  rel = 0.130286
+  p=1 q=-2 z=2 Ziel 1        Delta rho = 1.13028566379  rel = 0.130286
+  p=2 q=-7 z=1 Ziel ln 3     Delta rho = 0.881021326009  rel = 0.19806
+  p=3 q=-11 z=1 Ziel 1/2 ln 3 Delta rho = 0.249264337781  rel = 0.54622
+  p=2 q=-7 z=1 Ziel 1/2 ln 3 Delta rho = 0.881021326009  rel = 0.60388
+  p=3 q=-11 z=1 Ziel 1        Delta rho = 0.249264337781  rel = 0.750736
+  p=3 q=-11 z=1 Ziel ln 3     Delta rho = 0.249264337781  rel = 0.77311
+Lichtlinie (p=1, q=+-1, z=1,2) mit allen drei Zielen:
+  p=1 q=+1 z=1: Delta rho = 14.5776776042 ; Ziel 1/2 ln 3 = 0.549306144334 ; rel = 25.5383
+  p=1 q=+1 z=1: Delta rho = 14.5776776042 ; Ziel 1        = 1.0 ; rel = 13.5777
+  p=1 q=+1 z=1: Delta rho = 14.5776776042 ; Ziel ln 3     = 1.09861228867 ; rel = 12.2692
+  p=1 q=-1 z=1: Delta rho = 8.29449229698 ; Ziel 1/2 ln 3 = 0.549306144334 ; rel = 14.0999
+  p=1 q=-1 z=1: Delta rho = 8.29449229698 ; Ziel 1        = 1.0 ; rel = 7.29449
+  p=1 q=-1 z=1: Delta rho = 8.29449229698 ; Ziel ln 3     = 1.09861228867 ; rel = 6.54997
+  p=1 q=+1 z=2: Delta rho = 17.7192702577 ; Ziel 1/2 ln 3 = 0.549306144334 ; rel = 31.2575
+  p=1 q=+1 z=2: Delta rho = 17.7192702577 ; Ziel 1        = 1.0 ; rel = 16.7193
+  p=1 q=+1 z=2: Delta rho = 17.7192702577 ; Ziel ln 3     = 1.09861228867 ; rel = 15.1288
+  p=1 q=-1 z=2: Delta rho = 5.15289964339 ; Ziel 1/2 ln 3 = 0.549306144334 ; rel = 8.38074
+  p=1 q=-1 z=2: Delta rho = 5.15289964339 ; Ziel 1        = 1.0 ; rel = 4.1529
+  p=1 q=-1 z=2: Delta rho = 5.15289964339 ; Ziel ln 3     = 1.09861228867 ; rel = 3.69037
+  beste Lichtlinien-Abweichung: 3.69037
+PASS  c.1 Teil c gerechnet (450 Vergleiche)
+
+======================================================================
+Teil d  ohne Schliessgleichung: K 2pi/beta = 2 pi z  =>  beta = 2/z
+======================================================================
+  z=1: beta = 2.0 ; im Fenster [0.54907, 0.54978]: nein
+PASS  d.1 beta(z=1) = 2.0 liegt nicht im Fenster (nur Information)
+  z=2: beta = 1.0 ; im Fenster [0.54907, 0.54978]: nein
+PASS  d.2 beta(z=2) = 1.0 liegt nicht im Fenster (nur Information)
+
+======================================================================
+Auswertung nach Wortlaut der Kriterien (kein Gesamturteil)
+======================================================================
+H555a (Lichtlinie (1,+-1) am Ausgang k=4, z=1 oder 2 exakt lichtartig, Delta theta = 0): NICHT erfuellt
+   Delta theta/2pi: z=1: 4.640218899 / 2.640218899 ; z=2: 5.640218899 / 1.640218899 (nie 0; Irrationalitaet von c, Niven)
+H555b (irgendeine Kurve (p,q) fuer genau ein k <= 8 lichtartig): NICHT erfuellt
+   Scan-Minimum |Delta theta|/2pi = 0.005472475094 (> 0); exakt: keine Kurve mit p != 0 kann Null sein (b.3/b.4).
+H555c (Lichtlinie p=1, q=+-1 trifft eine der drei Laengen unter relativ 1e-3): NICHT erfuellt
+   kleinste Lichtlinien-Abweichung 3.69037 ; andere Kurven zaehlen nicht (Treffer insgesamt: 0 von 450).
+
+Kontrollen: 16 PASS, 0 FAIL

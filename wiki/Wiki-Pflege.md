@@ -1504,3 +1504,25 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **10.12.2026, Vorbereitung v5.13.0 (Runden v5-r44 bis v5-r78, Register v5.13.0):** Forschungsstand, Versionen-und-Quellen, Pruefbare-Vorhersagen und Hinweise-fuer-LLMs ergänzt: Register v5.13.0 übernimmt alle 27 Zeilen unverändert (keine Berichtigung); Companion v5.13.0, Preprint 0.12.0, OOTF 1.9.0 und QAM-Paper 1.6.0 vorbereitet, nicht veröffentlicht.
 
 **11.12.2026, Veröffentlichung v5.13.0:** Forschungsstand (Artikelstand v5-r78), Versionen-und-Quellen, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs und Home von „in Vorbereitung“ auf „veröffentlicht am 11.12.2026“ umgestellt (Companion v5.13.0 10.5281/zenodo.25072237, Preprint 0.12.0 10.5281/zenodo.25072236, OOTF 1.9.0 10.5281/zenodo.25072238, QAM-Paper 1.6.0 10.5281/zenodo.25072241); v5.12.0 als Vorgänger geführt. Register und Seed-Liste unverändert. Englische Seiten ohne Stand-Aussage zu v5.13.0, deshalb unverändert.
+
+**11.12.2026, Companion-Runde v5-r79 (H545–H552):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Offene-Probleme (OP1: H551, H552 nach dem Absatz zu H548–H550), Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt (Forschungsstand zusätzlich Artikelstand); Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
+
+**11.12.2026, H553 (Kern-Kanal der Wand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H551/H552 ergänzt; Urteil nur umbenannt, Register und Seed-Liste unverändert.
+
+**11.12.2026, H554 und H555 („eine Rate“, lichtartige Richtung):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H553 ergänzt; beide Urteile widerlegt, Register und Seed-Liste unverändert.
+
+**11.12.2026, Companion-Runde v5-r80 (H553–H557):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H553 bis H557 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
+
+**11.12.2026, H558 (Tiefe der Wandkette als dritte Querrichtung):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H556 und H557 ergänzt, mit Bilanz H545 bis H558; Urteil nur umbenannt, Register und Seed-Liste unverändert.
+
+**11.12.2026, H559 (Stelle am H74-Deckel als Wand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H558 ergänzt; Urteil trägt teilweise, H543 und OP1 offen, Register und Seed-Liste unverändert.
+
+**11.12.2026, H560 (Wörterbuch Wandkette ↔ Stelle):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H559 ergänzt; Urteil nur umbenannt, H543 und OP1 offen, Register und Seed-Liste unverändert.
+
+**11.12.2026, H561 (Wandprofil in der Feldgleichung D_θ):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H560 ergänzt; Urteil trägt teilweise nach Wortlaut (die Wandkette ist auch mit Profil kein Lösungstyp), H543 und OP1 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
+**11.12.2026, H562 (Potential am Summenfeld, Deckel der Stelle):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H561 ergänzt; Urteil trägt teilweise (für η negativ), H543 und OP1 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
+**11.12.2026, H563 (Ein Band mit einem Kopf aus der Wandkette):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H562 ergänzt; Urteil trägt teilweise (für OP1 negativ), H543 und OP1 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
+**11.12.2026, Companion-Runde v5-r81 (H558–H560):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H558 bis H560 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.

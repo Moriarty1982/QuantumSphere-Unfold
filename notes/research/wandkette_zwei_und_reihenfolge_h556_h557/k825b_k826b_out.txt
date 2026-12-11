@@ -1,0 +1,17 @@
+Ausgabe der Gegenprobe k825b_k826b_gegenprobe.wl (Wolfram-Dienst, ein Lauf, 11.12.2026). Im Dienstlauf ToString[..., InputForm] statt Print.
+Meldungen: Symbol::undefined2 (Symbole vor ihrer Definition genannt), General::messages. Kein Wert betroffen.
+
+H556 Teil a (K_rho = 0, symbolisch in w, k, kp; kap2 = k^2 + kp^2):
+a1 Jm^2 - 1 = {0}; a2 {Jm, Rm} = {0}; a3 (M^2 - (w^2 - kap2/4))(M^2 - (w^2 + 3 kap2/4)) = {0}
+a4 P_U^2 - P_U = {0}; a5 P_U.C = {0}; a6 Spur P_U = 12; a7 (Rm^2 + kap2/4).P_U = {0}; a8 [P_U, Jm] = {0}; a9 [P_U, Rm] = {0}
+Teil b: b0 G.A - L8.A/2 = {0}; det M_g = ((g^2*k^2 + g^2*kp^2 - w^2)^6*(3*g*k^2 + 3*g*kp^2 + 2*w^2)^2)/4
+        b1 u_eff^2 - (1 - g^2 kr^2) = {0}
+Teil c: c1 Mell.A bei K_rho = 2a = {0}; Rang Mell = 2, dim ker Mell^2 = 14 (kein Jordan-Block)
+
+H557:
+h1 d(t): Ad(j) -> d(-t) {0}; Ad(k) -> d(-t) {0}; Transposition -> d(-t) {0}; Ad(i) -> d(t) {0}; adj -> d(-t) {0}
+h2 u(s) = j + s i: Ad(j) -> u(-s) {0}; Transposition -> u(-s) {0}; Ad(k) -> -u(s) {0}; adj -> -u(s) {0}; Ad(i) -> -u(-s) {0}
+h3 Diagonalen von x(x)x auf (B+, B-, B'): i: {1,-1,-1}; j: {1,-1,1}; k: {1,1,-1}
+h4 d(t)(x)d(t): <B-|.|B-> = Cos[t], <B'|.|B-> = -Sin[t], <B+|.|B+> = 1
+
+Vergleich mit k825/k826: alle gemeinsamen Aussagen stimmen ueberein. Teil a hier symbolisch null (Kriterium H556a).

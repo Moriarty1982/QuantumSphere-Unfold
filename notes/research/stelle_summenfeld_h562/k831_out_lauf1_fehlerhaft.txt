@@ -1,0 +1,253 @@
+# Lauf 1 (fehlerhaft: 4 FAIL durch Vergleichsfehler im Pruefcode (Mengenvergleich der Eigenwerte a5/d1, sinh/cosh-Umschreibung a17/a18), nicht durch Rechenfehler; behalten laut Regel)
+# RAM vor dem Lauf (free -g): gesamt 15 GB, frei 14 GB, verfuegbar 15 GB
+
+=== Teil a: L = 1/2(qM'^2 - k^2 qM^2) - 1/2(qT'^2 - k^2 qT^2) - 1/2 m^2 (a qM + b qT)^2 ===
+   Euler-Lagrange: qM'' = -a**2*m**2*qM(t) - a*b*m**2*qT(t) - k**2*qM(t) ; qT'' = a*b*m**2*qM(t) + b**2*m**2*qT(t) - k**2*qT(t)
+[PASS] a1 D = [[k^2+m^2 a^2, m^2 a b],[-m^2 a b, k^2-m^2 b^2]] (aus Euler-Lagrange) 
+[PASS] a2 i^2 = -1, j^2 = 1, k^2 = 1 mit k = j i 
+   Zerlegung: S/2 = a**2*m**2/2 - b**2*m**2/2 + k**2, Delta/2 = m**2*(a**2 + b**2)/2, eps_s = 0, eps = eps_a = a*b*m**2
+[PASS] a3 D = (S/2) 1 + (Delta/2) j + eps_s k + eps i mit S/2 = k^2 + m^2(a^2-b^2)/2, Delta/2 = m^2(a^2+b^2)/2, eps_s = 0, eps = m^2 a b 
+[PASS] a4 u^2 = m^4 (a^2-b^2)^2 / 4 * 1 
+[PASS] a4b u^2 = Delta^2/4 - eps^2 
+[FAIL] a5 Frequenzquadrate k^2 und k^2 + m^2 (a^2-b^2) 
+[PASS] a6 a=b=1: Rang u = 1, u^2 = 0, u != 0 
+[PASS] a7 a=b=1: D - k^2 nilpotent und != 0 (Jordan-Block), N^2 = 0 
+   jordan_form(D, a=b=1): J = [[k**2, 1], [0, k**2]]
+[PASS] a8 a=b=1: Jordan-Form = ein 2x2-Block zum Eigenwert k^2 (nicht diagonalisierbar) 
+[PASS] a9 a=b=1: omega_w = k (S/2 = k^2), eps = m^2, Delta/2 = m^2 
+[PASS] a10 a=1, b=-1: eps = -m^2, u^2 = 0, Rang 1 
+[PASS] a11 a=0: eps = 0, D diagonal, u^2 = m^4 b^4/4 (Rang 2 fuer b != 0), Frequenzen k^2, k^2 - m^2 b^2 
+[PASS] a12 b=0: eps = 0, D diagonal, u^2 = m^4 a^4/4, Frequenzen k^2 + m^2 a^2, k^2 
+[PASS] a13 getrennte Potentiale 1/2 m^2 qM^2 + 1/2 m^2 qT^2: D diagonal, eps = 0, omega^2 = k^2 + m^2 und k^2 - m^2, u^2 = m^4 
+[PASS] a14 Deckel a=b=1: q(t) = e^{ikt}(v0 + t v1) mit v1 = (1,-1), v0 = (-2ik/m^2, 0) loest q'' = -D q (Term t e^{ikt}: lineares Wachstum) 
+[PASS] a15 Phi = qM + i qT: kinetischer Teil 1/2 Re(Phi'^2 - k^2 Phi^2) = 1/2(qM'^2 - k^2 qM^2) - 1/2(qT'^2 - k^2 qT^2) 
+[PASS] a16 (qM + qT)^2 = 2 (Re e^{-i pi/4} Phi)^2, also V = m^2 (Re e^{-i pi/4} Phi)^2 fuer a=b=1 
+[FAIL] a17 omega_M^2/omega_T^2 = (k^2+m^2)/(k^2-m^2) = cosh^2(2 eta) mit tanh eta = beta  =>  x = k^2/m^2 = (1+beta^4)/(2 beta^2) 
+[FAIL] a18 eps/omega_T^2 = m^2/(k^2-m^2) = 1/(x-1) = 2 beta^2/(1-beta^2)^2 = 1/2 sinh^2(2 eta) 
+   Kettenpunkt beta_4 = 0.549417509080936: x = k^2/m^2 = 1.807329004, k/m = 1.34436937, eps/omega_T^2 = m^2/(k^2-m^2) = 1.23865239, 2x = 3.614658007
+[PASS] a19 Kettenpunkt: eps/omega_T^2 = 1,238652 (H560) auf 6 Stellen (1.23865239)
+[PASS] a20 x >= 1 fuer alle beta in (0,1) (AM-GM), x(0,05) und x(0,99) endlich 
+
+=== Teil c: kappa(beta) * L(beta) = 2 pi n + s tau0, kappa nach U2 (k/m = sqrt x) bzw. U1 (2 k^2/m^2 = 2x) ===
+   Zahl aller Loesungen (beta in (0,05; 0,99), 5 L x 2 U x 2 s x n=0..12 = 260 Gleichungen): 189
+   Tabelle (L | U | s | n | beta):
+     Ganghoehe pi    U2 s=+ n= 7  beta = 0.0532444512347
+     Ganghoehe pi    U2 s=- n= 6  beta = 0.055592334612
+     Meridian 2pi    U2 s=- n=12  beta = 0.0572106061566
+     Meridian 2pi    U2 s=+ n=12  beta = 0.0607472764841
+     Meridian 2pi    U2 s=- n=11  beta = 0.0622469819486
+     Ganghoehe pi    U2 s=+ n= 6  beta = 0.0626848224085
+     Ganghoehe pi    U2 s=- n= 5  beta = 0.065964771891
+     Meridian 2pi    U2 s=+ n=11  beta = 0.0664566851549
+     Meridian 2pi    U2 s=- n=10  beta = 0.068255733212
+     Meridian 2pi    U2 s=+ n=10  beta = 0.0733507219245
+     Meridian 2pi    U2 s=- n= 9  beta = 0.0755485936075
+     Ganghoehe pi    U2 s=+ n= 5  beta = 0.0761945409283
+     Ganghoehe pi    U2 s=- n= 4  beta = 0.081096052333
+     Meridian 2pi    U2 s=+ n= 9  beta = 0.0818408249185
+     Tiefe ln3/2     U1 s=- n=12  beta = 0.0841051848737
+     Meridian 2pi    U2 s=- n= 8  beta = 0.0845865306318
+     Tiefe ln3/2     U1 s=+ n=12  beta = 0.0866660435187
+     Tiefe ln3/2     U1 s=- n=11  beta = 0.0877294032653
+     Tiefe ln3/2     U1 s=+ n=11  beta = 0.0906476759506
+     Tiefe ln3/2     U1 s=- n=10  beta = 0.0918665634246
+     Meridian 2pi    U2 s=+ n= 8  beta = 0.0925539875199
+     Tiefe ln3/2     U1 s=+ n=10  beta = 0.0952339301729
+     Meridian 2pi    U2 s=- n= 7  beta = 0.0960812423028
+     Tiefe ln3/2     U2 s=+ n= 1  beta = 0.0965628286811
+     Tiefe ln3/2     U1 s=- n= 9  beta = 0.0966503421222
+     Ganghoehe pi    U2 s=+ n= 4  beta = 0.097128533498
+     Tiefe ln3/2     U1 s=+ n= 9  beta = 0.100595176449
+     Tiefe ln3/2     U1 s=- n= 8  beta = 0.102268902113
+     Ganghoehe pi    U2 s=- n= 3  beta = 0.105237532361
+     Meridian 2pi    U2 s=+ n= 7  beta = 0.106495322812
+     Tiefe ln3/2     U1 s=+ n= 8  beta = 0.106977595288
+     Tiefe ln3/2     U1 s=- n= 7  beta = 0.108997237837
+     Meridian 2pi    U2 s=- n= 6  beta = 0.111192635932
+     Tiefe ln3/2     U1 s=+ n= 7  beta = 0.114752920332
+     Tiefe ln3/2     U1 s=- n= 6  beta = 0.117256588778
+     Tiefe ln3/2     U1 s=+ n= 6  beta = 0.124514951758
+     Meridian 2pi    U2 s=+ n= 6  beta = 0.125384168811
+     Tiefe ln3/2     U1 s=- n= 5  beta = 0.127732544732
+     Meridian 2pi    U2 s=- n= 5  beta = 0.131948288364
+     Ganghoehe pi    U2 s=+ n= 3  beta = 0.133932177679
+     Tiefe ln3/2     U1 s=+ n= 5  beta = 0.137285661896
+     Tiefe ln3/2     U1 s=- n= 4  beta = 0.141635565482
+     Ganghoehe pi    U2 s=- n= 2  beta = 0.149862436208
+     Meridian 2pi    U2 s=+ n= 5  beta = 0.152427639434
+     Tiefe ln3/2     U1 s=+ n= 4  beta = 0.155016847307
+     Tiefe ln3/2     U1 s=- n= 3  beta = 0.16136486572
+     Meridian 2pi    U2 s=- n= 4  beta = 0.162244779381
+     Tiefe ln3/2     U2 s=- n= 0  beta = 0.171897975184
+     Tiefe ln3/2     U1 s=+ n= 3  beta = 0.182068917641
+     Tiefe ln3/2     U1 s=- n= 2  beta = 0.192610560136
+     Meridian 2pi    U2 s=+ n= 4  beta = 0.194387048285
+     Ganghoehe pi    U1 s=- n=12  beta = 0.201296327479
+     Ganghoehe pi    U1 s=+ n=12  beta = 0.207446541237
+     Ganghoehe pi    U1 s=- n=11  beta = 0.210001274764
+     Meridian 2pi    U2 s=- n= 3  beta = 0.210669332243
+     Ganghoehe pi    U2 s=+ n= 2  beta = 0.21578611598
+     Ganghoehe pi    U1 s=+ n=11  beta = 0.217015534086
+     Ganghoehe pi    U1 s=- n=10  beta = 0.219946626851
+     Ganghoehe pi    U1 s=+ n=10  beta = 0.228048946627
+     Tiefe ln3/2     U1 s=+ n= 2  beta = 0.231198994691
+     Ganghoehe pi    U1 s=- n= 9  beta = 0.231459227446
+     Ring 2pi/beta   U2 s=- n=12  beta = 0.23938286353
+     Ganghoehe pi    U1 s=+ n= 9  beta = 0.240964738322
+     Ganghoehe pi    U1 s=- n= 8  beta = 0.245001386741
+     Ring 2pi/beta   U2 s=+ n=12  beta = 0.246696691302
+     Ring 2pi/beta   U2 s=- n=11  beta = 0.249734773956
+     Tiefe ln3/2     U1 s=- n= 1  beta = 0.254089089255
+     Ganghoehe pi    U1 s=+ n= 8  beta = 0.256370548684
+     Ring 2pi/beta   U2 s=+ n=11  beta = 0.258076099796
+     Ganghoehe pi    U2 s=- n= 1  beta = 0.260606537212
+     Ganghoehe pi    U1 s=- n= 7  beta = 0.261253301468
+     Ring 2pi/beta   U2 s=- n=10  beta = 0.261561735433
+     Meridian 2pi    U2 s=+ n= 3  beta = 0.268516512548
+     Ring 2pi/beta   U2 s=+ n=10  beta = 0.271196933936
+     Ganghoehe pi    U1 s=+ n= 7  beta = 0.275191877814
+     Ring 2pi/beta   U2 s=- n= 9  beta = 0.275252393265
+     Ganghoehe pi    U1 s=- n= 6  beta = 0.281266956293
+     Meridian 2pi    U1 s=- n=12  beta = 0.285384399085
+     Ring 2pi/beta   U2 s=+ n= 9  beta = 0.286556166994
+     Ring 2pi/beta   U2 s=- n= 8  beta = 0.29135644669
+     Meridian 2pi    U1 s=+ n=12  beta = 0.294198253578
+     Meridian 2pi    U1 s=- n=11  beta = 0.297863749534
+     Ganghoehe pi    U1 s=+ n= 6  beta = 0.298926200382
+     Meridian 2pi    U2 s=- n= 2  beta = 0.300874599588
+     Ring 2pi/beta   U2 s=+ n= 8  beta = 0.304876258225
+     Ganghoehe pi    U1 s=- n= 5  beta = 0.306779520352
+     Meridian 2pi    U1 s=+ n=11  beta = 0.307941812645
+     Ring 2pi/beta   U2 s=- n= 7  beta = 0.31068259935
+     Meridian 2pi    U1 s=- n=10  beta = 0.312159714739
+     Meridian 2pi    U1 s=+ n=10  beta = 0.32384095627
+     Ring 2pi/beta   U2 s=+ n= 7  beta = 0.327257448115
+     Meridian 2pi    U1 s=- n= 9  beta = 0.32876789331
+     Ganghoehe pi    U1 s=+ n= 5  beta = 0.330203829776
+     Ring 2pi/beta   U2 s=- n= 6  beta = 0.334481390308
+     Blatt 4pi/beta  U2 s=- n=12  beta = 0.339377424906
+     Ganghoehe pi    U1 s=- n= 4  beta = 0.340931207639
+     Meridian 2pi    U1 s=+ n= 9  beta = 0.342536310073
+     Meridian 2pi    U1 s=- n= 8  beta = 0.348400370371
+     Blatt 4pi/beta  U2 s=+ n=12  beta = 0.349857747941
+     Blatt 4pi/beta  U2 s=- n=11  beta = 0.354216203189
+     Ring 2pi/beta   U2 s=+ n= 6  beta = 0.355479498623
+     Ring 2pi/beta   U2 s=- n= 5  beta = 0.364817233277
+     Meridian 2pi    U1 s=+ n= 8  beta = 0.364977843424
+     Blatt 4pi/beta  U2 s=+ n=11  beta = 0.366199191847
+     Blatt 4pi/beta  U2 s=- n=10  beta = 0.371214186882
+     Meridian 2pi    U1 s=- n= 7  beta = 0.372127914083
+     Tiefe ln3/2     U1 s=+ n= 1  beta = 0.373095849834
+     Ganghoehe pi    U1 s=+ n= 4  beta = 0.374230389206
+     Blatt 4pi/beta  U2 s=+ n=10  beta = 0.385102324026
+     Ganghoehe pi    U1 s=- n= 3  beta = 0.390217571545
+     Blatt 4pi/beta  U2 s=- n= 9  beta = 0.390959777626
+     Meridian 2pi    U1 s=+ n= 7  beta = 0.392654096835
+     Ring 2pi/beta   U2 s=+ n= 5  beta = 0.392666869885
+     Meridian 2pi    U1 s=- n= 6  beta = 0.401659860246
+     Ring 2pi/beta   U2 s=- n= 4  beta = 0.405419318829
+     Blatt 4pi/beta  U2 s=+ n= 9  beta = 0.407327319383
+     Blatt 4pi/beta  U2 s=- n= 8  beta = 0.414297716739
+     Meridian 2pi    U1 s=+ n= 6  beta = 0.428079410138
+     Blatt 4pi/beta  U2 s=+ n= 8  beta = 0.434000088793
+     Ring 2pi/beta   U1 s=- n=12  beta = 0.437740232841
+     Meridian 2pi    U2 s=+ n= 2  beta = 0.439040998874
+     Meridian 2pi    U1 s=- n= 5  beta = 0.439960540959
+     Blatt 4pi/beta  U2 s=- n= 7  beta = 0.442496488083
+     Ganghoehe pi    U1 s=+ n= 3  beta = 0.443515375223
+     Ring 2pi/beta   U2 s=+ n= 4  beta = 0.444994651269
+     Ring 2pi/beta   U1 s=+ n=12  beta = 0.447042573885
+     Ring 2pi/beta   U1 s=- n=11  beta = 0.450892660989
+     Ring 2pi/beta   U1 s=+ n=11  beta = 0.46142511381
+     Ring 2pi/beta   U2 s=- n= 3  beta = 0.463987165845
+     Ring 2pi/beta   U1 s=- n=10  beta = 0.465811067627
+     Blatt 4pi/beta  U2 s=+ n= 7  beta = 0.466881107752
+     Ganghoehe pi    U1 s=- n= 2  beta = 0.471551158987
+     Meridian 2pi    U1 s=+ n= 5  beta = 0.475993589298
+     Blatt 4pi/beta  U2 s=- n= 6  beta = 0.477575902528
+     Ring 2pi/beta   U1 s=+ n=10  beta = 0.477893842552
+     Ring 2pi/beta   U1 s=- n= 9  beta = 0.482963414433
+     Meridian 2pi    U1 s=- n= 4  beta = 0.492851370148
+     Ring 2pi/beta   U1 s=+ n= 9  beta = 0.497052462302
+     Ring 2pi/beta   U1 s=- n= 8  beta = 0.503020273592
+     Blatt 4pi/beta  U2 s=+ n= 6  beta = 0.508931660025
+     Tiefe ln3/2     U1 s=- n= 0  beta = 0.509251568419
+     Ring 2pi/beta   U1 s=+ n= 8  beta = 0.51979412409
+     Blatt 4pi/beta  U2 s=- n= 5  beta = 0.523020746112
+     Ring 2pi/beta   U1 s=- n= 7  beta = 0.526987813813
+     Ring 2pi/beta   U2 s=+ n= 3  beta = 0.5272344114
+     Meridian 2pi    U2 s=- n= 1  beta = 0.541986739182
+     Meridian 2pi    U1 s=+ n= 4  beta = 0.547102096589
+     Ring 2pi/beta   U1 s=+ n= 7  beta = 0.547515806757
+     Ring 2pi/beta   U1 s=- n= 6  beta = 0.55646950565
+     Ring 2pi/beta   U2 s=- n= 2  beta = 0.560429782341
+     Blatt 4pi/beta  U1 s=- n=12  beta = 0.562543683573
+     Blatt 4pi/beta  U2 s=+ n= 5  beta = 0.56568266313
+     Meridian 2pi    U1 s=- n= 3  beta = 0.574511791036
+     Blatt 4pi/beta  U1 s=+ n=12  beta = 0.575569172388
+     Blatt 4pi/beta  U1 s=- n=11  beta = 0.580998105536
+     Ring 2pi/beta   U1 s=+ n= 6  beta = 0.582573242501
+     Ganghoehe pi    U1 s=+ n= 2  beta = 0.583178002817
+     Ganghoehe pi    U2 s=+ n= 1  beta = 0.58333461055
+     Blatt 4pi/beta  U2 s=- n= 4  beta = 0.585593379503
+     Ring 2pi/beta   U1 s=- n= 5  beta = 0.594241015661
+     Blatt 4pi/beta  U1 s=+ n=11  beta = 0.595971955361
+     Blatt 4pi/beta  U1 s=- n=10  beta = 0.602263481687
+     Blatt 4pi/beta  U1 s=+ n=10  beta = 0.619781987096
+     Blatt 4pi/beta  U1 s=- n= 9  beta = 0.627219494981
+     Ring 2pi/beta   U1 s=+ n= 5  beta = 0.629393236517
+     Ring 2pi/beta   U1 s=- n= 4  beta = 0.645729596911
+     Blatt 4pi/beta  U1 s=+ n= 9  beta = 0.648189933673
+     Blatt 4pi/beta  U2 s=+ n= 4  beta = 0.649318608349
+     Blatt 4pi/beta  U1 s=- n= 8  beta = 0.657217664547
+     Ganghoehe pi    U1 s=- n= 1  beta = 0.662092608112
+     Meridian 2pi    U1 s=+ n= 3  beta = 0.676989966365
+     Blatt 4pi/beta  U2 s=- n= 3  beta = 0.681201253942
+     Blatt 4pi/beta  U1 s=+ n= 8  beta = 0.683117704845
+     Ring 2pi/beta   U2 s=+ n= 2  beta = 0.691219061815
+     Blatt 4pi/beta  U1 s=- n= 7  beta = 0.694489654083
+     Ring 2pi/beta   U1 s=+ n= 4  beta = 0.697859672131
+     Ring 2pi/beta   U1 s=- n= 3  beta = 0.723923518905
+     Blatt 4pi/beta  U1 s=+ n= 7  beta = 0.727970734693
+     Blatt 4pi/beta  U1 s=- n= 6  beta = 0.743125404989
+     Meridian 2pi    U1 s=- n= 2  beta = 0.744095663947
+     Ring 2pi/beta   U2 s=- n= 1  beta = 0.780259634589
+     Blatt 4pi/beta  U1 s=+ n= 6  beta = 0.789720864556
+     Blatt 4pi/beta  U2 s=+ n= 3  beta = 0.796437849765
+     Blatt 4pi/beta  U1 s=- n= 5  beta = 0.811985778338
+     Ring 2pi/beta   U1 s=+ n= 3  beta = 0.818841885326
+     Blatt 4pi/beta  U2 s=- n= 2  beta = 0.865234922138
+     Ring 2pi/beta   U1 s=- n= 2  beta = 0.876936432549
+     Blatt 4pi/beta  U1 s=+ n= 5  beta = 0.886956925331
+     Blatt 4pi/beta  U1 s=- n= 4  beta = 0.927801094654
+   Fensterbreite 0.00071; Loesungen in (0,3; 0,8): 100 -> Zufallserwartung 0.1420 Treffer
+   Loesungen in beta_4 +- 0,05: 23 (lokale Dichte 230.0 je Einheit) -> Zufallserwartung 0.1633 Treffer
+   Treffer im Fenster (0,54907; 0,54978): 0
+   Fuenf naechste Loesungen zum Fenster:
+     Ring 2pi/beta   U1 s=+ n= 7 beta = 0.5475158068  Abstand zum Fenster 0.001554
+     Meridian 2pi    U1 s=+ n= 4 beta = 0.5471020966  Abstand zum Fenster 0.001968
+     Ring 2pi/beta   U1 s=- n= 6 beta = 0.5564695057  Abstand zum Fenster 0.00669
+     Meridian 2pi    U2 s=- n= 1 beta = 0.5419867392  Abstand zum Fenster 0.007083
+     Ring 2pi/beta   U2 s=- n= 2 beta = 0.5604297823  Abstand zum Fenster 0.01065
+   Kontrollen der Handwerte aus der Vorab-Notiz:
+[PASS] c-Kontrolle Ring U2 s=+1 n=2: Hand 0.691 (Rechnung: [0.69122])
+[PASS] c-Kontrolle Ring U2 s=+1 n=3: Hand 0.527 (Rechnung: [0.52723])
+[PASS] c-Kontrolle Ring U2 s=+1 n=4: Hand 0.445 (Rechnung: [0.44499])
+[PASS] c-Kontrolle Ring U2 s=-1 n=2: Hand 0.56 (Rechnung: [0.56043])
+[PASS] c-Kontrolle Ring U2 s=-1 n=3: Hand 0.464 (Rechnung: [0.46399])
+[PASS] c-Kontrolle Ring U1 s=+1 n=7: Hand 0.5475 (Rechnung: [0.54752])
+[PASS] c-Kontrolle: alle Handwerte ausserhalb des Fensters 
+[KRITERIUM] H562c: Treffer im Fenster: nein (0); Zufallserwartung global 0.1420, lokal 0.1633; Kriterium NICHT erfuellt
+
+=== Teil d (Bericht, kein Kriterium) ===
+   beide kinetischen Vorzeichen positiv, gleiches Potential: D = [[a**2*m**2 + k**2, a*b*m**2], [a*b*m**2, b**2*m**2 + k**2]] ; symmetrisch: True
+[FAIL] d1 D symmetrisch, Frequenzquadrate k^2 und k^2 + m^2 (a^2 + b^2) 
+[PASS] d2 K_St = 4 eps / Delta = 4 m^2 / (2 m^2) = 2 am Deckel (a=b=1, Stelle mit negativem T-Vorzeichen) 
+   eps/omega_T^2 am Kettenpunkt = 1.23865239 (= 1/2 sinh^2 2eta = 1.23865239); k771-Fall (positive Vorzeichen) hat statt dessen
+   omega_2^2 = k^2 + m^2(a^2+b^2) = k^2 + 2m^2 (a=b=1), also omega_2^2/omega_1^2 = 1 + 2/x = 2.1066054 bei beta_4; kein Deckel (D symmetrisch diagonalisierbar, u^2 = Delta^2/4 + eps_s^2 > 0 ausser m = 0).
+   Nebeneinander (keine Suche, kein Urteil):
+     (C) aus H543: C_req = 0,06504 / 0,33483 omega_T^2 (k771-konform, Var. b, eps = 1/2 / 1) bzw. 0,0379 / 0,1814 omega_T^2 (Var. a)
+     (T_U) aus H543: T_U,req = 2,1572 omega_T^-1
+     hier: eps/omega_T^2 = 1.2386524; U2-Zeit 1/sqrt(eps) in 1/omega_T: 0.89851489; U1-Zeit 2k/m^2 mit k=sqrt(x)m, m^2 = eps omega_T^2: 2.2258952
+
+SUMME: 26 PASS, 4 FAIL (Kriteriumszeile H562c getrennt oben; Zaehler enthaelt nur Rechenpruefungen)

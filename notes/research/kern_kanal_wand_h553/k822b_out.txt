@@ -1,0 +1,16 @@
+Ausgabe des Wolfram-Dienstes (ein Lauf, 11.12.2026; die Warnung "Global symbols L undefined" betrifft nur die Definition L[k_]):
+
+{0, 0, 0.359781100996, 0.140218899004,
+ {k, beta_k, g(sigma=+1), g/beta, g(sigma=-1), g/beta}:
+ {1, 3.12393152, 1.12393152, 0.359781101, 0.438034239, 0.140218899}
+ {2, 1.21934944, 0.438698885, 0.359781101, 0.170975836, 0.140218899}
+ {3, 0.757512947, 0.272538842, 0.359781101, 0.106217631, 0.140218899}
+ {4, 0.549417509, 0.197670036, 0.359781101, 0.0770387182, 0.140218899}
+ {5, 0.431014149, 0.155070745, 0.359781101, 0.0604363294, 0.140218899}
+ {6, 0.354596167, 0.127576999, 0.359781101, 0.0497210841, 0.140218899}
+ {7, 0.301194890, 0.108364229, 0.359781101, 0.0422332158, 0.140218899}
+ {8, 0.261772604, 0.0941808359, 0.359781101, 0.0367054664, 0.140218899}}
+
+id1 = id2 = 0: p - K = (2 Pi (m - k) - tau0)/L exakt (mit und ohne Halbverschiebung). Stimmt mit k822 Teil b überein
+(dort nach epsilon geordnet, sigma = epsilon (-1)^k). Das Spektrum der 16x16-Matrix war schon in k814b symbolisch bestätigt;
+das volle Ring-Spektrum (Teil a) und das Schur-Komplement (Teil d) sind nur in Python gerechnet.

@@ -1,0 +1,151 @@
+k818 - Test H549 (Auswahl k = 4 ohne Fenster), sympy exakt + mpmath dps 30
+Freier Speicher (free -g):
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+
+== V0 Kontrollen ==
+   [PASS] V0.1 d(2pi) = -1 exakt
+   [PASS] V0.2 d(4pi) = +1 exakt
+   [PASS] V0.2b d(th) stimmt mit sympy exp(-th*i/2) ueberein (Stuetzstellen)
+   [PASS] V0.3 u_eff^2 = 0 fuer s=+1
+   [PASS] V0.3 u_eff^2 = 0 fuer s=-1
+   [PASS] V0.4 beta_4^+ = 0.549417509080936
+   beta_4^+ (30 Stellen) = 0.549417509080936107578387704769
+   [PASS] V0.5 Kern(u_eff) eindimensional, s=+1
+   s=+1: u_eff = [[1, 1], [-1, -1]], Kernvektor (normiert, bis auf Vorzeichen) = [-sqrt(2)/2, sqrt(2)/2]
+   [PASS] V0.5 Kern(u_eff) eindimensional, s=-1
+   s=-1: u_eff = [[1, -1], [1, -1]], Kernvektor (normiert, bis auf Vorzeichen) = [sqrt(2)/2, sqrt(2)/2]
+   s=+1: Zerlegung psi0 = 0*B+ + -1*B-   (B+- = (e1 +- e2)/sqrt2)
+   s=-1: Zerlegung psi0 = 1*B+ + 0*B-   (B+- = (e1 +- e2)/sqrt2)
+   c = tau0/2pi = -0.359781100996228258933497725294; d_T = (1/2) ln 3 = 0.549306144334055
+   [PASS] V0.6 tau0 = -2*atan(3/sqrt2) = -2.2605713...
+
+== Teil a: Grundbereich, Bild beta' = sqrt(1-beta^2) unter chi -> 90deg - chi ==
+   [PASS] Teil a: alle r >= d_T = 0.5493
+   Leiter K*r*w/(k'+c), K=2: 600 Werte, davon 387 verschiedene in [0,1]
+   Dichte: mittlere Luecke 1/N = 0.00258; erwarteter Abstand eines zufaelligen Punkts zum naechsten Leiterwert (Gleichverteilung) ~ 1/(4N) = 0.00065
+   k=3: beta = 0.757512947413055714706417227151
+          chi = asin(beta) = 49.245432682697655967 Grad ; beta' = 0.652820139473029039136865382136 ; chi' = 90-chi = 40.7545673173023 Grad
+          kleinster Abstand zur Leiter = 0.0062989159 bei (r,w,k') = (3/2,1,5), Leiterwert 0.64652122352333
+          Nullmodell: Anteil von [0,1] innerhalb dieses Abstands um irgendeinen Leiterwert = 0.8909  (Wahrscheinlichkeit eines zufaelligen Punktes, so nah zu liegen)
+   k=4: beta = 0.549417509080936107578387704769
+          chi = asin(beta) = 33.32706083199413097 Grad ; beta' = 0.83554796434154484137373164483 ; chi' = 90-chi = 56.6729391680059 Grad
+          kleinster Abstand zur Leiter = 0.0056912895 bei (r,w,k') = (2,2,10), Leiterwert 0.829856674813341
+          Nullmodell: Anteil von [0,1] innerhalb dieses Abstands um irgendeinen Leiterwert = 0.8719  (Wahrscheinlichkeit eines zufaelligen Punktes, so nah zu liegen)
+   k=5: beta = 0.431014149015553657446951083006
+          chi = asin(beta) = 25.531937815173732361 Grad ; beta' = 0.902345168629166045330470425797 ; chi' = 90-chi = 64.4680621848263 Grad
+          kleinster Abstand zur Leiter = 0.001239501 bei (r,w,k') = (1,3,7), Leiterwert 0.903584669610843
+          Nullmodell: Anteil von [0,1] innerhalb dieses Abstands um irgendeinen Leiterwert = 0.5232  (Wahrscheinlichkeit eines zufaelligen Punktes, so nah zu liegen)
+   k=6: beta = 0.354596166534114256028391603332
+          chi = asin(beta) = 20.768696396220656253 Grad ; beta' = 0.935019549891503984550767134635 ; chi' = 90-chi = 69.2313036037793 Grad
+          kleinster Abstand zur Leiter = 0.0014307907 bei (r,w,k') = (3/2,3,10), Leiterwert 0.933588759165009
+          Nullmodell: Anteil von [0,1] innerhalb dieses Abstands um irgendeinen Leiterwert = 0.5559  (Wahrscheinlichkeit eines zufaelligen Punktes, so nah zu liegen)
+   [PASS] Teil a exakt: Gleichheit beta'=Leiterwert ergibt Polynom in c vom Grad 4 mit Leitkoeffizient 1 (rationale Koeff.)
+   => Gleichheit wuerde c algebraisch machen. c = tau0/2pi = -atan(3/sqrt2)/pi ist irrational (Niven, k786 P2: 2cos(2a) = -14/11);
+      transzendent nach Gelfond-Schneider ((-1)^(a/pi) = (sqrt2+3i)/sqrt11 algebraisch) -> exakte Gleichheit ausgeschlossen,
+      der minimale Abstand ist > 0 fuer jedes (r,w,k',k). (Literatureingabe, nicht im Bestand.)
+   [PASS] Teil a: 2cos(2a) = -14/11 exakt (a=atan(3/sqrt2))
+
+   -- Hopf-Koordinaten (Konvention k791/k792): z1 = cos(chi) e^{i xi1}, z2 = sin(chi) e^{i xi2}, h = z1/z2, |z2| = sin chi = beta --
+   [PASS] swap: |z1|^2+|z2|^2 = 1 bleibt
+   [PASS] swap: h = z1/z2 -> 1/h (Fasern -> Fasern)
+   [PASS] swap: Schicht chi -> pi/2 - chi (|z2|' = cos chi = sin(pi/2-chi))
+   Orientierung: det der reellen 4x4-Matrix des Tauschs = 1 (orientierungserhaltend)
+   Kern (Verzweigungskreis/Ringkern, k780 P1/k791) = {z2 = 0} = Faser ueber h=infty;  swap-Bild = {z1 = 0} = Faser ueber h=0.
+   Lichtlinie als (1,1)-Kurve gamma(t) = (cos chi e^(it), sin chi e^(it)): h = z1/z2 = 1/tan(chi) = const -> eine Hopf-Faser ueber h = cot chi.
+   lk(Lichtlinie, Kern {z2=0}) = Windung von z2 = 1;  lk(Lichtlinie, Faser {z1=0}) = Windung von z1 = 1
+   [PASS] lk(Lichtlinie,{z2=0}) = 1 (k780 P1)
+   [PASS] lk(Lichtlinie,{z1=0}) = 1 (Hopf-Faserpaar)
+   swap(Lichtlinie bei chi) = (sin chi e^(it), cos chi e^(it)) = (1,1)-Kurve/Hopf-Faser bei chi' = 90 - chi (wieder lk = 1 mit beiden Achsen).
+   Schlauch {|z2| <= sin chi} -> {|z1| <= sin chi} (Schlauch um die Faser ueber 0 mit demselben Radius); Torus T_chi = {|z2|=sin chi} = {|z1|=cos chi} -> T_{chi'}.
+   Datenlage im Bestand zu {z1 = 0}: k780 Grenze: 'im jetzigen Ansatz (k776) verzweigt nur der Ring' -> Faser ueber 0 ist im Bestand NICHT verzweigt;
+   die Lichtlinie selbst ist ebenfalls nicht verzweigt (k780 P3: RP^3-Variante = 'auch die Lichtlinie traegt Monodromie', offen).
+   => swap bildet den verzweigten Kern (Faser ueber infty) auf eine unverzweigte Faser (ueber 0) ab; die Daten (Verzweigungskreis, Wand, Naht-Klasse k786 als Meridian des Kern-Torus)
+      liegen nach swap an der anderen Achse. Der Tausch ist Isometrie von S^3 (Symmetrie des Hopf-Links), laesst die verzweigte Struktur des Bestands aber nicht fest.
+   Naht-Klasse (k786): Meridian (0,+-1) des Torus um den Kern {z2=0}, d.h. Schleife mit Windung 1 in z2-Phase; swap -> Schleife mit Windung in z1-Phase, d.h. Meridian um {z1=0} = Longitude (1,0) bzgl. des Kerns.
+
+== Teil b: Zustands-Schliessung des ruhenden Vektors psi0 in Kern(u_eff) ==
+   d(pi) = [[0, -1], [1, 0]]; k = [[0, 1], [1, 0]]
+-- Vektor psi0(s=+1) = [-sqrt(2)/2, sqrt(2)/2] --
+   M=ohne             Basis T1 (k=1..8): - + - + - + - +   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M1=k (sigma_x)   Basis T1 (k=1..8): + - + - + - + -   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M2=d(pi)         Basis T1 (k=1..8): x x x x x x x x   Blatt T2 (k=1..8): - - - - - - - -   Reihenfolge M*d = d*M: True
+-- Vektor psi0(s=-1) = [sqrt(2)/2, sqrt(2)/2] --
+   M=ohne             Basis T1 (k=1..8): - + - + - + - +   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M1=k (sigma_x)   Basis T1 (k=1..8): - + - + - + - +   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M2=d(pi)         Basis T1 (k=1..8): x x x x x x x x   Blatt T2 (k=1..8): - - - - - - - -   Reihenfolge M*d = d*M: True
+-- Vektor B+ = [sqrt(2)/2, sqrt(2)/2] --
+   M=ohne             Basis T1 (k=1..8): - + - + - + - +   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M1=k (sigma_x)   Basis T1 (k=1..8): - + - + - + - +   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M2=d(pi)         Basis T1 (k=1..8): x x x x x x x x   Blatt T2 (k=1..8): - - - - - - - -   Reihenfolge M*d = d*M: True
+-- Vektor B- = [sqrt(2)/2, -sqrt(2)/2] --
+   M=ohne             Basis T1 (k=1..8): - + - + - + - +   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M1=k (sigma_x)   Basis T1 (k=1..8): + - + - + - + -   Blatt T2 (k=1..8): + + + + + + + +   Reihenfolge M*d = d*M: True
+   M=M2=d(pi)         Basis T1 (k=1..8): x x x x x x x x   Blatt T2 (k=1..8): - - - - - - - -   Reihenfolge M*d = d*M: True
+   Legende: + = Eigenwert +1 (Vektor kehrt exakt zurueck), - = Eigenwert -1 (nur bis auf Vorzeichen), x = kein Eigenvektor (T v nicht parallel v).
+
+   Detail Beispiel k=3 und k=4 (Reihenfolge M*d):
+   psi0(s=+1)  M=ohne            k=3: T1: -1 (nur bis auf Vorzeichen)  |  T2: +1 (kehrt zurueck)
+   psi0(s=+1)  M=ohne            k=4: T1: +1 (kehrt zurueck)  |  T2: +1 (kehrt zurueck)
+   psi0(s=+1)  M=M1=k (sigma_x)  k=3: T1: +1 (kehrt zurueck)  |  T2: +1 (kehrt zurueck)
+   psi0(s=+1)  M=M1=k (sigma_x)  k=4: T1: -1 (nur bis auf Vorzeichen)  |  T2: +1 (kehrt zurueck)
+   psi0(s=+1)  M=M2=d(pi)        k=3: T1: KEIN Eigenvektor, T v = [sqrt(2)/2, sqrt(2)/2]  |  T2: -1 (nur bis auf Vorzeichen)
+   psi0(s=+1)  M=M2=d(pi)        k=4: T1: KEIN Eigenvektor, T v = [-sqrt(2)/2, -sqrt(2)/2]  |  T2: -1 (nur bis auf Vorzeichen)
+   psi0(s=-1)  M=ohne            k=3: T1: -1 (nur bis auf Vorzeichen)  |  T2: +1 (kehrt zurueck)
+   psi0(s=-1)  M=ohne            k=4: T1: +1 (kehrt zurueck)  |  T2: +1 (kehrt zurueck)
+   psi0(s=-1)  M=M1=k (sigma_x)  k=3: T1: -1 (nur bis auf Vorzeichen)  |  T2: +1 (kehrt zurueck)
+   psi0(s=-1)  M=M1=k (sigma_x)  k=4: T1: +1 (kehrt zurueck)  |  T2: +1 (kehrt zurueck)
+   psi0(s=-1)  M=M2=d(pi)        k=3: T1: KEIN Eigenvektor, T v = [sqrt(2)/2, -sqrt(2)/2]  |  T2: -1 (nur bis auf Vorzeichen)
+   psi0(s=-1)  M=M2=d(pi)        k=4: T1: KEIN Eigenvektor, T v = [-sqrt(2)/2, sqrt(2)/2]  |  T2: -1 (nur bis auf Vorzeichen)
+
+   Zusatz: M2 = d(pi) hat Eigenwerte +-i (komplex) auf C^2; reeller Kernvektor ist kein Eigenvektor; T2 = d(2pi)*d(4pi k)... = d(2pi) = -1:
+   k=3: T1 = [[0, 1], [-1, 0]], T1^2 = [[-1, 0], [0, -1]], Eigenwerte T1 = {-I: 1, I: 1}
+   k=4: T1 = [[0, -1], [1, 0]], T1^2 = [[-1, 0], [0, -1]], Eigenwerte T1 = {-I: 1, I: 1}
+   [PASS] Teil b: d(2pi k) = (-1)^k * 1 fuer k=1..8
+   [PASS] Teil b: B+- sind Eigenvektoren von k zu +-1
+   [PASS] Teil b: k778-Konvention M=sigma_x auf (CC,AA)=(e1,e2): M*B+=B+, M*B-=-B-
+
+== Kompakte Tabelle: fuer welche k kehrt psi0 exakt (Eigenwert +1) zurueck (Reihenfolge egal) ==
+     s M                Basis (T1)                   Blatt (T2)                  
+    +1 ohne             +1 bei k=[2, 4, 6, 8]             +1 bei k=[1, 2, 3, 4, 5, 6, 7, 8]  (T1: -1 bei k=[1, 3, 5, 7])
+    +1 M1=k (sigma_x)   +1 bei k=[1, 3, 5, 7]             +1 bei k=[1, 2, 3, 4, 5, 6, 7, 8]  (T1: -1 bei k=[2, 4, 6, 8])
+    +1 M2=d(pi)         +1 bei k=[]                       +1 bei k=[]                        (T1: -1 bei k=[])
+    -1 ohne             +1 bei k=[2, 4, 6, 8]             +1 bei k=[1, 2, 3, 4, 5, 6, 7, 8]  (T1: -1 bei k=[1, 3, 5, 7])
+    -1 M1=k (sigma_x)   +1 bei k=[2, 4, 6, 8]             +1 bei k=[1, 2, 3, 4, 5, 6, 7, 8]  (T1: -1 bei k=[1, 3, 5, 7])
+    -1 M2=d(pi)         +1 bei k=[]                       +1 bei k=[]                        (T1: -1 bei k=[])
+
+== Teil c: beta_k^+ = 2/(k+c), k = 1..8 ==
+   k=1: beta = 3.1239315226591230934   beta > 1 (geometrisch ausgeschlossen, sin chi <= 1)
+   k=2: beta = 1.2193494424523155855   beta > 1 (geometrisch ausgeschlossen, sin chi <= 1)
+   k=3: beta = 0.75751294741305571471   
+   k=4: beta = 0.54941750908093610758   
+   k=5: beta = 0.43101414901555365745   
+   k=6: beta = 0.35459616653411425603   
+   k=7: beta = 0.30119488987028106268   
+   k=8: beta = 0.26177260448136967201   
+   [PASS] Teil c: beta_1, beta_2 > 1; beta_3 < 1
+
+== Kontrollen Zusammenfassung ==
+   PASS  V0.1 d(2pi) = -1 exakt
+   PASS  V0.2 d(4pi) = +1 exakt
+   PASS  V0.2b d(th) stimmt mit sympy exp(-th*i/2) ueberein (Stuetzstellen)
+   PASS  V0.3 u_eff^2 = 0 fuer s=+1
+   PASS  V0.3 u_eff^2 = 0 fuer s=-1
+   PASS  V0.4 beta_4^+ = 0.549417509080936
+   PASS  V0.5 Kern(u_eff) eindimensional, s=+1
+   PASS  V0.5 Kern(u_eff) eindimensional, s=-1
+   PASS  V0.6 tau0 = -2*atan(3/sqrt2) = -2.2605713...
+   PASS  Teil a: alle r >= d_T = 0.5493
+   PASS  Teil a exakt: Gleichheit beta'=Leiterwert ergibt Polynom in c vom Grad 4 mit Leitkoeffizient 1 (rationale Koeff.)
+   PASS  Teil a: 2cos(2a) = -14/11 exakt (a=atan(3/sqrt2))
+   PASS  swap: |z1|^2+|z2|^2 = 1 bleibt
+   PASS  swap: h = z1/z2 -> 1/h (Fasern -> Fasern)
+   PASS  swap: Schicht chi -> pi/2 - chi (|z2|' = cos chi = sin(pi/2-chi))
+   PASS  lk(Lichtlinie,{z2=0}) = 1 (k780 P1)
+   PASS  lk(Lichtlinie,{z1=0}) = 1 (Hopf-Faserpaar)
+   PASS  Teil b: d(2pi k) = (-1)^k * 1 fuer k=1..8
+   PASS  Teil b: B+- sind Eigenvektoren von k zu +-1
+   PASS  Teil b: k778-Konvention M=sigma_x auf (CC,AA)=(e1,e2): M*B+=B+, M*B-=-B-
+   PASS  Teil c: beta_1, beta_2 > 1; beta_3 < 1
+   Gesamt: 21/21 PASS
