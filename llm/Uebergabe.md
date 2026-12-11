@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H547 (k816): Blattvertauschung der Wand und Kern bei 45° (Z2), nur umbenannt · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“, Cloud-Container), Denktiefe nicht dokumentiert, für Hypothese, Kriterium und Urteil; Rechnung k816, Auszählung und Wolfram-Gegenprobe k816b von Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H547 (Vorab f375627, überwiegend nicht blind; nur umbenannt, nach Wortlaut widerlegt):** Test des Kandidaten aus `op1_topologie_pruefung_2026_12_09/README.md` („Z2 der Kern-Spiegelung als Monodromie hergeleitet statt gesetzt“). (L8, C, J_B) und (R8, C, X) tragen auf 𝕊 die Wandalgebra; invariante Kernstrahlen von J_B sind ±45° (K = ⅔), unter der Lesart e₀ ≙ CC, e₈ ≙ AA die Zustände B±. Gleichwertig mit T1, kein Grund: Zustandswirkung nicht eindeutig (J_B gegen d(π) = −L8, die B± tauscht), Forderung „Kernstrahl eindeutig“ steht nirgends, Kopien-Tripel nicht J_B-invariant. Kompensator-Weggabel und Vorzeichen β > 0 nicht entschieden. Ordner `notes/research/deck_kern_z2_h547/`.
+- **Hinweis für die Wandkette (nicht begonnen):** „Blattvertauschung = Konjugation mit k“ (k776 P2) und „Monodromie = Ad_d(π)“ (k787 P1) unterscheiden sich auf k und, als Zustandswirkung gelesen, auf B±. Ein Abgleich wäre eine Präzisierung in einer künftigen Runde.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), `Seed_Liste.md` nicht geändert, Register v5.13.0 unverändert, OP1 bis OP5 offen; Strang Z2 bleibt angehalten. H545 bis H547 noch nicht in einer Companion-Runde → Runde v5-r79. Wiki (Offene-Probleme, OP3) und Issue #131 nachgezogen. Artikel nicht geändert.
+- **Nächster Schritt:** Entscheidung des Autors: Runde v5-r79 aus H545 bis H547, oder Folgetest zu H546 (Reihenfolge-Umkehr in k787/k788). Zuletzt vergebene Hypothese H547; freie Nummern: v5-r79, H548, k817, Punkt 132.
+
 ## 11.12.2026 · H546 (k815): Wand-Bit H540 gegen relative Orientierung (B4), trägt teilweise · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“, Cloud-Container), Denktiefe nicht dokumentiert, für Hypothese, Kriterium und Urteil; Rechnung k815 und Wolfram-Gegenprobe k815b von Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.

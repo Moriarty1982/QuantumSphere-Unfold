@@ -1,0 +1,25 @@
+# k816b_out.txt - tatsaechliche Ausgabe von k816b_gegenprobe.wl, ausgefuehrt ueber das MCP-Werkzeug WolframLanguageEvaluator (wolframscript lokal nicht installiert), 11.12.2026.
+# Vorherige Laeufe (fehlerhaft, nicht verwendet): Lauf 1 scheiterte, weil C in Wolfram geschuetzt ist (Set::wrsym) und Tabellen-Iteratoren falsch geschrieben waren; Lauf 2 gab die Phasen in S6 nur als unvereinfachte Pi/(n Degree)-Ausdruecke aus. Beide durch diese Fassung (C -> Cm, Winkel als ganze Grad) ersetzt; Logik unveraendert.
+# Einzige Warnung: Symbol::undefined2 (Stilwarnung des Evaluators zu globalen Symbolen), General::messages.
+Symbol::undefined2: Warning: Global symbols are undefined (Stilwarnung).
+V0: L8^2+1=0: True; [L8,R8]=0: True; JB^2=1: True; JL^2=1: True; Kern JB=sx: True; Kern JL=1: True; Kern Cm=sz: True; JB G JB^-1 = -G: True
+Eigenwerte JB (+1,-1): 8,8; JL: 2,14
+S1 (L8,Cm,JB): i^2=-1: True; j^2=1: True; k^2=1: True; {i,j}=0: True; {i,k}=0: True; {j,k}=0: True; k=+i.j: True; k=-i.j(=j.i): False; k e+ k^-1 = e-: True; i e+ i^-1 = e-: True
+S1 (R8,Cm,X): i^2=-1: True; j^2=1: True; k^2=1: True; {i,j}=0: True; {i,k}=0: True; {j,k}=0: True; k=+i.j: True; k=-i.j(=j.i): False; k e+ k^-1 = e-: True; i e+ i^-1 = e-: True
+S1 (-L8,Cm,JB) k776-Konv.: i^2=-1: True; j^2=1: True; k^2=1: True; {i,j}=0: True; {i,k}=0: True; {j,k}=0: True; k=+i.j: False; k=-i.j(=j.i): True; k e+ k^-1 = e-: True; i e+ i^-1 = e-: True
+S1 J_L: [JL,Cm]=0: True; JL e+ JL^-1 = e+: True; = e-: False; Kern JL: {{1, 0}, {0, 1}}
+S1 L8 e_a=-e_(a+8) (a=1..7): True; L8 e0=e8: True; R8 e_a=+e_(a+8): True; R8 e0=e8: True
+S2 Ad_d (theta=Pi/2,Pi,1/3,2): {theta, AdC, AdJB} {{Pi/2, True, True}, {Pi, True, True}, {1/3, True, True}, {2, True, True}}
+S2 d(Pi) = -L8: True; d(Pi/2) = (1-L8)/Sqrt2: True; d(Pi/2)^2 = d(Pi): True
+S2 d(Pi) Cm d^-1 = -Cm: True; d(Pi) JB d^-1 = -JB: True
+S2 Kernblock d(Pi/2): {{1/Sqrt[2], 1/Sqrt[2]}, {-(1/Sqrt[2]), 1/Sqrt[2]}}; d(Pi): {{0, 1}, {-1, 0}}; Kern G: {{0, 3/2}, {-3/2, 0}}; Richtungen G = L8/2: True
+S2 Kern: S(t)=(cos(t/2)-sin(t/2)L8)(cos t - sin t R8) minus exp(-3t/2 L8) = {{0, 0}, {0, 0}}  => d(th)=S(t) auf dem Kern bei t=th/3; Richtungen (G=+L8/2) bei t'=-th
+S3 Ordnung JB: 2; X: 2; d(Pi)(=-L8): 4
+S3 Eigensystem JB|Kern: {{-1, 1}, {{-1, 1}, {1, 1}}}; d(Pi)|Kern Eigenwerte {I, -I}
+S3 dim ker(M-1), dim ker(M+1) auf S: JB 8,8; X 8,8; -L8 0,0
+S3 JB Cm JB^-1 = -Cm: True; (-L8) Cm (-L8)^-1 = -Cm: True; (-L8) JB (-L8)^-1 = -JB: True
+S3 K(t)=1/(3cos^2 t) bei t=0, Pi/4, -Pi/4: {1/3, 2/3, 2/3}; t=Pi/2: cos=0 (unendlich)
+S4 JB in B+-Basis: {{1, 0}, {0, -1}}; d(Pi)|Kern in B+-Basis: {{0, -1}, {1, 0}}
+S6 Tripel {0, 60, 120} Grad (Auftrag-Phase, exp(al L8)): {{"JB", {{0, {90}}, {60, {30}}, {120, {150}}}}, {"X", {{0, {90}}, {60, {30}}, {120, {150}}}}, {"Cm", {{0, {0}}, {60, {120}}, {120, {60}}}}, {"d(Pi)=-L8", {{0, {90}}, {60, {150}}, {120, {30}}}}, {"d(Pi/2)", {{0, {135}}, {60, {15}}, {120, {75}}}}}
+S6 Tripel {30, 90, 150} Grad (Auftrag-Phase, exp(al L8)): {{"JB", {{30, {60}}, {90, {0}}, {150, {120}}}}, {"X", {{30, {60}}, {90, {0}}, {150, {120}}}}, {"Cm", {{30, {150}}, {90, {90}}, {150, {30}}}}, {"d(Pi)=-L8", {{30, {120}}, {90, {0}}, {150, {60}}}}, {"d(Pi/2)", {{30, {165}}, {90, {45}}, {150, {105}}}}}
+S6 Tripel {15, 75, 135} Grad (Auftrag-Phase, exp(al L8)): {{"JB", {{15, {75}}, {75, {15}}, {135, {135}}}}, {"X", {{15, {75}}, {75, {15}}, {135, {135}}}}, {"Cm", {{15, {165}}, {75, {105}}, {135, {45}}}}, {"d(Pi)=-L8", {{15, {105}}, {75, {165}}, {135, {45}}}}, {"d(Pi/2)", {{15, {150}}, {75, {30}}, {135, {90}}}}}

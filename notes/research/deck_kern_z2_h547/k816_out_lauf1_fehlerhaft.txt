@@ -1,0 +1,168 @@
+k816 - H547: Blattvertauschung (Deck-Transformation) und Kern bei 45 Grad
+Rechnung: reelle 16x16-Matrizen; Ganzzahl-Reste exakt (int), Float-Reste in Klammern mit Grenzwert 1e-12.
+Freier RAM (free -g):
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+
+=== V0 Kontrollen (Schranke 1e-12; Abbruch bei Verletzung) ===
+  Rest L8^2+1             = 0.000e+00
+  Rest [L8,R8]            = 0.000e+00
+  Rest J_B^2-1            = 0.000e+00
+  Rest J_L^2-1            = 0.000e+00
+  Rest X^2-1              = 0.000e+00
+  Rest R8^2+1             = 0.000e+00
+  Rest C^2-1              = 0.000e+00
+  Rest Kern J_B - sx      = 0.000e+00
+  Rest Kern J_L - 1       = 0.000e+00
+  Rest Kern C - sz        = 0.000e+00
+  Rest J_B G J_B^-1 + G   = 0.000e+00
+  Eigenwerte J_B (+1,-1,andere) = (8, 8, 0) (erwartet (8,8,0)); J_L = (2, 14, 0) (erwartet (2,14,0), d.h. 2 gegen 14)
+  V0: BESTANDEN
+
+=== Schritt 1: Traeger - Relationen der Wandalgebra auf ganz S (exakt, ganzzahlig) ===
+[(L8, C, J_B)  i = L8, j = C, k = J_B]
+   i^2+1: 0;  j^2-1: 0;  k^2-1: 0
+   {i,j}: 0;  {i,k}: 0;  {j,k}: 0  (0 = antivertauschend)
+   k - i.j: 0;  k + i.j: 2;  k - j.i: 2;  k + j.i: 0
+   => k = +i.j
+   Konjugation k e+ k^-1 = e-: Rest 0.0e+00;  k e- k^-1 = e+: Rest 0.0e+00
+   Konjugation i e+ i^-1 = e-: Rest 0.0e+00
+[(R8, C, X)    i = R8, j = C, k = X]
+   i^2+1: 0;  j^2-1: 0;  k^2-1: 0
+   {i,j}: 0;  {i,k}: 0;  {j,k}: 0  (0 = antivertauschend)
+   k - i.j: 0;  k + i.j: 2;  k - j.i: 2;  k + j.i: 0
+   => k = +i.j
+   Konjugation k e+ k^-1 = e-: Rest 0.0e+00;  k e- k^-1 = e+: Rest 0.0e+00
+   Konjugation i e+ i^-1 = e-: Rest 0.0e+00
+   Wand-Konvention k776 (k = j.i, i_g = [[0,1],[-1,0]] = -L8|Kern): i_w := -L8:
+[(-L8, C, J_B) i = -L8 (k776-Konvention), j = C, k = J_B]
+   i^2+1: 0;  j^2-1: 0;  k^2-1: 0
+   {i,j}: 0;  {i,k}: 0;  {j,k}: 0  (0 = antivertauschend)
+   k - i.j: 2;  k + i.j: 0;  k - j.i: 0;  k + j.i: 2
+   => k = -i.j (= +j.i)
+   Konjugation k e+ k^-1 = e-: Rest 0.0e+00;  k e- k^-1 = e+: Rest 0.0e+00
+   Konjugation i e+ i^-1 = e-: Rest 0.0e+00
+[Gegenprobe J_L]
+   J_L^2-1: 0; Kern J_L = [[1, 0], [0, 1]]; [J_L, C] Rest: 0; {J_L, C} Rest: 2
+   J_L e+ J_L^-1 = e+ (Rest 0.0e+00); = e- (Rest 1.0e+00);  J_L C J_L^-1 = C: True
+   J_L auf den Richtungen: Block-Wert = -1 ? Rest 0; auf dem Kern +1 ? Rest 0
+   J_L (-1 auf Richtungen, +1 auf Kern) = Konjugation mit C? J_L - diag(+1 Kern, -1 Richtungen) Rest 0
+   J_L erfuellt (i,j,k)-Relationen nicht als Deck-Element: es vertauscht e+ und e- nicht (siehe Rest oben).
+   L8 e+ L8^-1 = e-: Rest 0.0e+00;  R8 e+ R8^-1 = e-: Rest 0.0e+00
+   L8 e_a (a=1..7) = -e_(a+8)? Rest 0;  L8 e0 = +e8? Rest 0
+   R8 e_a (a=1..7) = +e_(a+8)? Rest 0;  R8 e0 = +e8? Rest 0
+   => R8 = -L8 auf den 14 Richtungen: Rest 0;  R8 = +L8 auf dem Kern: Rest 0
+   C J_B C = -J_B (J_B antivertauscht mit C): 0;  J_B = L8.C, C.L8 = -J_B: Rest 0
+
+=== Schritt 2: Dualitaet Ad_d(theta), d = exp(-theta L8/2) = cos(theta/2) 1 - sin(theta/2) L8 ===
+Formel (Auftrag-Konvention d = exp(-theta L8/2)): d C d^-1 = cos(th) C - sin(th) J_B ; d J_B d^-1 = cos(th) J_B + sin(th) C   [Pruefung unten]
+Formel (k776-Konvention d_w = exp(+theta L8/2), i_w = -L8): d_w C d_w^-1 = cos(th) C + sin(th) J_B ; d_w J_B d_w^-1 = cos(th) J_B - sin(th) C
+     theta |   Rest AdC(Auftrag: cos C - sin J_B)   Rest AdJB(cos J_B + sin C) |  Rest AdC(k776: cos C + sin J_B)   Rest AdJB(cos J_B - sin C)
+       0.3 |                            3.140e-16                    3.140e-16 |                        3.140e-16                    3.140e-16
+       1.1 |                            3.846e-16                    3.846e-16 |                        3.846e-16                    3.846e-16
+       2.0 |                            6.280e-16                    6.280e-16 |                        6.280e-16                    6.280e-16
+      pi/2 |                            5.148e-16                    5.148e-16 |                        5.148e-16                    5.148e-16
+        pi |                            0.000e+00                    0.000e+00 |                        0.000e+00                    0.000e+00
+       3.7 |                            3.140e-16                    3.140e-16 |                        3.140e-16                    3.140e-16
+exakt bei theta = pi/2 (Auftrag-Konvention, ganzzahlig nach Multiplikation mit 2): 2 d(pi/2) C d(pi/2)^-1 ... siehe Rest oben (1e-16-Bereich); d(pi/2): C -> -J_B, J_B -> C;  d_w(pi/2): C -> +J_B, J_B -> -C
+d(pi) + L8 : Rest 6.123e-17  (d(pi) = -L8 exakt;  d_w(pi) = +L8)
+d(pi) C d(pi)^-1 = -C: Rest 1.2e-16;  d(pi) J_B d(pi)^-1 = -J_B: Rest 1.2e-16
+d(pi/2) = (1 - L8)/sqrt2: Rest 1.1e-16;  d(pi/2)^2 = d(pi): Rest 1.4e-16
+d(pi) ist Vielfaches von L8: d(pi) = c.L8 mit c = -1.0 (Eintrag [8,0]; L8[8,0] = 1); Rest 6.1e-17
+Matrizen d(pi/2)|Kern, d(pi)|Kern (e0,e8): [[0.707107, 0.707107], [-0.707107, 0.707107]] [[0.0, 1.0], [-1.0, 0.0]]
+S(t) = exp(tG) in geschlossener Form: Pruefung d/dt bei t=0.4 (Differenz, h=1e-6) gegen G S: Rest 2.11e-10
+G-Kernblock: [[-0.0, 1.5], [-1.5, -0.0]]  = -3/2 L8|Kern: Rest 0.0
+Wirkung von d(theta) auf den Kernstrahl (cos t, sin t): Drehung t -> t - theta/2 (L8|Kern e0 = +e8, d = exp(-theta L8/2)):
+   theta =   90.0 Grad: t -> t - 45.0 Grad (4 Teststrahlen, Rest < 1e-12: True); 45 Grad -> +0.0 Grad (mod 180: 0.0)
+   theta =  180.0 Grad: t -> t - 90.0 Grad (4 Teststrahlen, Rest < 1e-12: True); 45 Grad -> -45.0 Grad (mod 180: 135.0)
+Vergleich d(theta) mit S(t) = exp(tG):
+   theta = 0.300000: Kern: g = -3/2, t = theta/3 = 0.100000, Rest ||d - S(t)|_Kern|| = 1.57e-16; Richtungen a=1..7: g = [0.5], G_Block prop. L8_Block max Rest 0.0e+00, t' = [-0.3] (= -theta), max Rest ||d - S(t')|_Block|| = 3.93e-17
+           volle 16x16: min_t ||d(theta) - S(t)|| = 5.604e-01 bei t = -0.07590  (Kern verlangt t = +0.10000, Richtungen t' = -0.30000)
+   theta = 1.570796: Kern: g = -3/2, t = theta/3 = 0.523599, Rest ||d - S(t)|_Kern|| = 1.11e-16; Richtungen a=1..7: g = [0.5], G_Block prop. L8_Block max Rest 0.0e+00, t' = [-1.570796327] (= -theta), max Rest ||d - S(t')|_Block|| = 2.22e-16
+           volle 16x16: min_t ||d(theta) - S(t)|| = 2.767e+00 bei t = -0.72970  (Kern verlangt t = +0.52360, Richtungen t' = -1.57080)
+   theta = 3.141593: Kern: g = -3/2, t = theta/3 = 1.047198, Rest ||d - S(t)|_Kern|| = 2.12e-16; Richtungen a=1..7: g = [0.5], G_Block prop. L8_Block max Rest 0.0e+00, t' = [-3.141592654] (= -theta), max Rest ||d - S(t')|_Block|| = 0.00e+00
+           volle 16x16: min_t ||d(theta) - S(t)|| = 2.078e-05 bei t = -3.14160  (Kern verlangt t = +1.04720, Richtungen t' = -3.14159)
+   theta = 2.000000: Kern: g = -3/2, t = theta/3 = 0.666667, Rest ||d - S(t)|_Kern|| = 1.11e-16; Richtungen a=1..7: g = [0.5], G_Block prop. L8_Block max Rest 0.0e+00, t' = [-2.0] (= -theta), max Rest ||d - S(t')|_Block|| = 1.92e-16
+           volle 16x16: min_t ||d(theta) - S(t)|| = 2.082e+00 bei t = -2.78570  (Kern verlangt t = +0.66667, Richtungen t' = -2.00000)
+   d(theta) ist ein S(t)? Kern: t = theta/3 (1/3-Faktor, G-Gewicht 3/2 gegen 1/2); Richtungen: t' = -theta (G|Richtung = +L8/2, entgegengesetzter Drehsinn).
+
+=== Schritt 3: Zustandswirkungen M_k = J_B (auch X) und M_i = d(pi) ===
+[M_k = J_B]
+   Ordnung (kleinstes n mit M^n = 1): 2;  M^2 = +-1 ? M^2-1 Rest 0.0e+00, M^2+1 Rest 2.0e+00
+   Konjugation: M C M^-1 = -C  (Rest -C 0.0e+00);  M J_B M^-1 = +J_B  (Rest +J_B 0.0e+00, -J_B 8.0e+00)
+   Kernblock: [[0, 1], [1, 0]];  reelle Eigenwerte des Kernblocks: [(1+0j), (-1+0j)]
+   invariante reelle Kernstrahlen (Eigenwert, Winkel t in Grad mod 180): [(np.float64(1.0), np.float64(45.0)), (np.float64(-1.0), np.float64(135.0))]
+   Dimension reeller Eigenraeume auf S (16): Eigenwert +1: 8;  Eigenwert -1: 8;  Summe 16 von 16
+   Wirkung auf Kernstrahl t (Grad): +0->+90.0, +45->+45.0, -45->+135.0, +90->+0.0, +30->+60.0
+[M_k' = X = R8.C]
+   Ordnung (kleinstes n mit M^n = 1): 2;  M^2 = +-1 ? M^2-1 Rest 0.0e+00, M^2+1 Rest 2.0e+00
+   Konjugation: M C M^-1 = -C  (Rest -C 0.0e+00);  M J_B M^-1 = +J_B  (Rest +J_B 0.0e+00, -J_B 8.0e+00)
+   Kernblock: [[0, 1], [1, 0]];  reelle Eigenwerte des Kernblocks: [(1+0j), (-1+0j)]
+   invariante reelle Kernstrahlen (Eigenwert, Winkel t in Grad mod 180): [(np.float64(1.0), np.float64(45.0)), (np.float64(-1.0), np.float64(135.0))]
+   Dimension reeller Eigenraeume auf S (16): Eigenwert +1: 8;  Eigenwert -1: 8;  Summe 16 von 16
+   Wirkung auf Kernstrahl t (Grad): +0->+90.0, +45->+45.0, -45->+135.0, +90->+0.0, +30->+60.0
+[M_i = d(pi) (Auftrag, exp(-pi L8/2) = -L8)]
+   Ordnung (kleinstes n mit M^n = 1): 4;  M^2 = +-1 ? M^2-1 Rest 2.0e+00, M^2+1 Rest 1.2e-16
+   Konjugation: M C M^-1 = -C  (Rest -C 4.9e-16);  M J_B M^-1 = -J_B  (Rest +J_B 8.0e+00, -J_B 4.9e-16)
+   Kernblock: [[0.0, 1.0], [-1.0, 0.0]];  reelle Eigenwerte des Kernblocks: [1j, -1j]
+   invariante reelle Kernstrahlen (Eigenwert, Winkel t in Grad mod 180): KEINE
+   Dimension reeller Eigenraeume auf S (16): Eigenwert +1: 0;  Eigenwert -1: 0;  Summe 0 von 16
+   Wirkung auf Kernstrahl t (Grad): +0->-90.0, +45->-45.0, -45->-135.0, +90->+0.0, +30->-60.0
+[M_i,w = d_w(pi) (k776-Konv., = +L8)]
+   Ordnung (kleinstes n mit M^n = 1): 4;  M^2 = +-1 ? M^2-1 Rest 2.0e+00, M^2+1 Rest 1.2e-16
+   Konjugation: M C M^-1 = -C  (Rest -C 4.9e-16);  M J_B M^-1 = -J_B  (Rest +J_B 8.0e+00, -J_B 4.9e-16)
+   Kernblock: [[0.0, -1.0], [1.0, 0.0]];  reelle Eigenwerte des Kernblocks: [1j, -1j]
+   invariante reelle Kernstrahlen (Eigenwert, Winkel t in Grad mod 180): KEINE
+   Dimension reeller Eigenraeume auf S (16): Eigenwert +1: 0;  Eigenwert -1: 0;  Summe 0 von 16
+   Wirkung auf Kernstrahl t (Grad): +0->+90.0, +45->+135.0, -45->+45.0, +90->+180.0, +30->+120.0
+K-Formel: K(t) = 1/(3 cos^2 t) (r63.1, v4_10_0_r62_r63/README.md:29; K = 2/3 <=> t = +-45 Grad; k614 definiert K nicht als Funktion des Kernwinkels, sondern als Fixpunktwert (1+sqrt(lA/lB))/3 des Flusses (k614 Zeile ~Fluss), K = 2/3 bei 1 gegen 1)
+K(t) fuer t = 0, +-45, 90 Grad: {0: np.float64(0.333333333333), 45: np.float64(0.666666666667), -45: np.float64(0.666666666667), 90: 'inf (cos t = 0)'}
+Ersatzgroessen (gekennzeichnet; <C> = cos 2t, <J_B> = sin 2t, reelles Skalarprodukt im Kern):
+   t =   +0: <C> = +1.000000 (cos 2t = +1.000000); <J_B> = +0.000000 (sin 2t = +0.000000); <X> = +0.000000
+   t =  +45: <C> = +0.000000 (cos 2t = +0.000000); <J_B> = +1.000000 (sin 2t = +1.000000); <X> = +1.000000
+   t =  -45: <C> = +0.000000 (cos 2t = +0.000000); <J_B> = -1.000000 (sin 2t = -1.000000); <X> = -1.000000
+   t =  +90: <C> = -1.000000 (cos 2t = -1.000000); <J_B> = +0.000000 (sin 2t = +0.000000); <X> = +0.000000
+K auf den invarianten Kernstrahlen von M_k (J_B, X): t = +45 (Eigenwert +1) und t = -45 (Eigenwert -1): 0.666666666667 0.666666666667
+K auf Bildern des 45-Grad-Strahls unter d(pi/2): t = 0 -> 0.333333333333 ; unter d(pi): t = -45 -> 0.666666666667 (Strahl nicht fix: -45 != 45 mod 180)
+
+=== Schritt 4: Lesart LK (e0 = CC, e8 = AA): B+- = (e0 +- e8)/sqrt2 ===
+   M_k = J_B|Kern: in (CC,AA)-Basis [[0, 1], [1, 0]]; in B+-Basis [[1.0, -0.0], [0.0, -1.0]]
+   X|Kern: in (CC,AA)-Basis [[0, 1], [1, 0]]; in B+-Basis [[1.0, -0.0], [0.0, -1.0]]
+   M_i = d(pi)|Kern (Auftrag: -L8): in (CC,AA)-Basis [[0.0, 1.0], [-1.0, 0.0]]; in B+-Basis [[0.0, -1.0], [1.0, -0.0]]
+   M_i,w = d_w(pi)|Kern (+L8): in (CC,AA)-Basis [[0.0, -1.0], [1.0, 0.0]]; in B+-Basis [[-0.0, 1.0], [-1.0, 0.0]]
+   M_k B+ = +B+: Rest 0.0e+00;  M_k B- = -B-: Rest 0.0e+00  => diag(+1,-1) in B+-Basis (k778 P8): Rest 3.2e-16
+   B+- sind genau die Kernstrahlen bei +45 / -45 Grad (invariante Strahlen von M_k): B+ Winkel 45.0, B- Winkel -45.0 (= 135.0 mod 180)
+   k778 M = sx in (CC,AA) = J_B|Kern: Rest 0.0e+00
+   M_i = d(pi)|Kern in B+-Basis ist nicht diagonal (ordnet B+ -> B-): d(pi) B+ = [0.707107, -0.707107] ( = B- ? Rest 0.0e+00),  d(pi) B- = [-0.707107, -0.707107] ( = -B+ ? Rest 0.0e+00)
+   e0 = CC und e8 = AA: M_k tauscht sie (M_k e0 = e8); M_i = -L8: e0 -> -e8, e8 -> +e0 (Auftrag-Konvention).
+
+=== Schritt 6: Kopien-Tripel als reelle Formen von C^7 (Phase alpha), Bild unter J_B, X, C, d(pi), d(pi/2) ===
+Definition der Kopien (Fundstelle): sources/research/parts/v4100-post-release-layers.tex:12438-12447 (r82.9, H290): Kern span{1,e8} = C (e8 = i), 14 Richtungen = C^7, (a,b) <-> a + i b, u_alpha(p) = e^{i alpha} p;
+   (a) 'the copies of r76 are the real forms e^{i theta} R^7 at theta = k pi/3' (Zeile 12447). Auf den Richtungen gilt L8 e_a = -e_(a+8), also i = -L8 auf den Richtungen (G = -i/2 = +L8/2 dort, G = -3i/2 = -3/2 L8 auf dem Kern -> i = +L8 auf dem Kern).
+   Hier: F_alpha = {exp(alpha L8) v : v in span{e1..e7}} (Auftrag); die Papier-Phase ist alpha_paper = -alpha (i = -L8 auf den Richtungen). Beide Zuordnungen werden gezeigt.
+--- Tripel {0,60,120} = [0, 60, 120] Grad (Auftrag-Phase alpha: F_alpha = exp(alpha L8) R^7) ---
+   J_B                       : 0 -> 90.0000, 60 -> 30.0000, 120 -> 150.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 9.2e-16); Bildmenge [np.float64(30.0), np.float64(90.0), np.float64(150.0)]  Tripel als Menge invariant: False
+   X = R8.C                  : 0 -> 90.0000, 60 -> 30.0000, 120 -> 150.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.4e-15); Bildmenge [np.float64(30.0), np.float64(90.0), np.float64(150.0)]  Tripel als Menge invariant: False
+   C                         : 0 -> 0.0000, 60 -> 120.0000, 120 -> 60.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.6e-15); Bildmenge [np.float64(0.0), np.float64(60.0), np.float64(120.0)]  Tripel als Menge invariant: True
+   d(pi) = -L8 (M_i)         : 0 -> 90.0000, 60 -> 150.0000, 120 -> 30.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 8.4e-16); Bildmenge [np.float64(30.0), np.float64(90.0), np.float64(150.0)]  Tripel als Menge invariant: False
+   d(pi/2)                   : 0 -> 135.0000, 60 -> 15.0000, 120 -> 75.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 8.3e-16); Bildmenge [np.float64(15.0), np.float64(75.0), np.float64(135.0)]  Tripel als Menge invariant: False
+   d_w(pi) = +L8             : 0 -> 90.0000, 60 -> 150.0000, 120 -> 30.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.1e-15); Bildmenge [np.float64(30.0), np.float64(90.0), np.float64(150.0)]  Tripel als Menge invariant: False
+--- Tripel {30,90,150} = [30, 90, 150] Grad (Auftrag-Phase alpha: F_alpha = exp(alpha L8) R^7) ---
+   J_B                       : 30 -> 60.0000, 90 -> 0.0000, 150 -> 120.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 9.2e-16); Bildmenge [np.float64(0.0), np.float64(60.0), np.float64(120.0)]  Tripel als Menge invariant: False
+   X = R8.C                  : 30 -> 60.0000, 90 -> 0.0000, 150 -> 120.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.8e-15); Bildmenge [np.float64(0.0), np.float64(60.0), np.float64(120.0)]  Tripel als Menge invariant: False
+   C                         : 30 -> 150.0000, 90 -> 90.0000, 150 -> 30.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 4.6e-16); Bildmenge [np.float64(30.0), np.float64(90.0), np.float64(150.0)]  Tripel als Menge invariant: True
+   d(pi) = -L8 (M_i)         : 30 -> 120.0000, 90 -> 0.0000, 150 -> 60.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 9.3e-16); Bildmenge [np.float64(0.0), np.float64(60.0), np.float64(120.0)]  Tripel als Menge invariant: False
+   d(pi/2)                   : 30 -> 165.0000, 90 -> 45.0000, 150 -> 105.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.2e-15); Bildmenge [np.float64(45.0), np.float64(105.0), np.float64(165.0)]  Tripel als Menge invariant: False
+   d_w(pi) = +L8             : 30 -> 120.0000, 90 -> 0.0000, 150 -> 60.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.6e-15); Bildmenge [np.float64(0.0), np.float64(60.0), np.float64(120.0)]  Tripel als Menge invariant: False
+--- Tripel {15,75,135} = [15, 75, 135] Grad (Auftrag-Phase alpha: F_alpha = exp(alpha L8) R^7) ---
+   J_B                       : 15 -> 75.0000, 75 -> 15.0000, 135 -> 135.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 8.3e-16); Bildmenge [np.float64(15.0), np.float64(75.0), np.float64(135.0)]  Tripel als Menge invariant: True
+   X = R8.C                  : 15 -> 75.0000, 75 -> 15.0000, 135 -> 135.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.7e-15); Bildmenge [np.float64(15.0), np.float64(75.0), np.float64(135.0)]  Tripel als Menge invariant: True
+   C                         : 15 -> 165.0000, 75 -> 105.0000, 135 -> 45.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.2e-15); Bildmenge [np.float64(45.0), np.float64(105.0), np.float64(165.0)]  Tripel als Menge invariant: False
+   d(pi) = -L8 (M_i)         : 15 -> 105.0000, 75 -> 165.0000, 135 -> 45.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 1.3e-15); Bildmenge [np.float64(45.0), np.float64(105.0), np.float64(165.0)]  Tripel als Menge invariant: False
+   d(pi/2)                   : 15 -> 150.0000, 75 -> 30.0000, 135 -> 90.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 2.7e-16); Bildmenge [np.float64(30.0), np.float64(90.0), np.float64(150.0)]  Tripel als Menge invariant: False
+   d_w(pi) = +L8             : 15 -> 105.0000, 75 -> 165.0000, 135 -> 45.0000  (Bildform = F_beta: True; max Leck 0.0e+00, max Projektor-Rest 2.6e-15); Bildmenge [np.float64(45.0), np.float64(105.0), np.float64(165.0)]  Tripel als Menge invariant: False
+Analytisch (Kontrolle gegen obige Zahlen): C: alpha -> -alpha; J_B: alpha -> 90 - alpha; d(pi) = -L8: alpha -> alpha + 90; d(pi/2): alpha -> alpha + 45 (jeweils mod 180, Auftrag-Phase; Paper-Phase mit umgekehrtem Vorzeichen).
+Zusatz: Wirkung von X = R8.C auf alpha (numerisch oben) und Einzelwerte fuer k*pi/3-Tripel in Papier-Phase = -alpha: Mengen {0,60,120}, {30,90,150} sind unter alpha -> -alpha invariant, {15,75,135} geht auf {165,105,45} = {45,105,165} ueber.
+
+FERTIG
