@@ -8,7 +8,7 @@
 - **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), `Seed_Liste.md` nicht geändert, Register v5.13.0 unverändert (eingefroren), OP1 bis OP5 und H543 offen, keine Veröffentlichung, kein Zenodo-Schritt. Issues (OP-Register #17, OP1) nach der Runde nachzuziehen, soweit noch nicht geschehen. Vorab-Commit von H558 ist nach dem Squash-Merge a382e0ef nicht mehr im Verlauf von `main` (im Rundentext so vermerkt).
 - **Prüfung:** Der Rundentext wurde im Cloud-Container **nicht mit LaTeX gebaut** (kein pdflatex); geprüft wurden Klammer- und Umgebungs-Balance und die Eindeutigkeit des Labels, dazu `tools/release_check.py` und `tools/qs.py` (Ergebnisse im Commit-Bericht).
 - **Artikelstand:** Preprint 0.12.0, „One Object, Three Frames“ 1.9.0 und QAM-Paper 1.6.0 auf Stand v5.13.0/v5-r78; v5-r79, v5-r80 und v5-r81 ändern keine Aussage der Artikel (kein Seed-Eintrag, keine Vorhersage) und sind in ihnen nicht nachgezogen; Nachzug mit der nächsten Fassung nur auf Entscheidung des Autors.
-- **Stand:** PR folgt. Nächste Runde v5-r82; nächste freie Nummern H561, k830, Punkt 132. Mögliche Folgefragen (nur Kandidaten, keine Entscheidung): ein Bestandsgrund für ε (= Verhältnis von Wandeinheit und ω_T), ein Wandprofil in der Feldgleichung (Winkel nicht linear), Vermittler am Deckel.
+- **Stand:** PR #920. Nächste Runde v5-r82; nächste freie Nummern H561, k830, Punkt 132. Mögliche Folgefragen (nur Kandidaten, keine Entscheidung): ein Bestandsgrund für ε (= Verhältnis von Wandeinheit und ω_T), ein Wandprofil in der Feldgleichung (Winkel nicht linear), Vermittler am Deckel.
 
 ## 11.12.2026 · H560 (k829): Wörterbuch Wandkette ↔ Stelle, keine zweite Gleichung für η · Claude-Thread
 
