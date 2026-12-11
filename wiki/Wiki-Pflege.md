@@ -1527,6 +1527,10 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 **11.12.2026, H564 (Weil–Deligne-Anbindung, Shtuka-Recherche):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H563 ergänzt; Urteil nur umbenannt, H543 und OP1 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
 
+**11.12.2026, H565 (Das Band rückwärts, Viertelzelle je Umlauf):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H564 ergänzt; Urteil trägt teilweise nach Wortlaut (für OP1 und OP4 negativ), OP1 bis OP5 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
+**11.12.2026, H566 (Kopien als zahme Trägheit):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H565 ergänzt; Urteil widerlegt, H543 und OP1 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
 **11.12.2026, H570 (Heisenberg-Kompensator neu entworfen):** Abschnitt in Forschungsstand vor „OP1: Selbststabilisierung des Seeds“ ergänzt; Urteil trägt teilweise, Z2 umgeschrieben auf „Abschluss-Sektor = Strahl des Zustands“, Register und Seed-Zahl unverändert. Noch in keiner Companion-Runde.
 
 **11.12.2026, Companion-Runde v5-r81 (H558–H560):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H558 bis H560 in Offene-Probleme (OP1) waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
