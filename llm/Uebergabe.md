@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 11.12.2026 · H545 (k814): Dirac-Operator D₋ auf der geschlossenen Wand, widerlegt · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Projekt-Thread „OP2 bis OP4 mit neuen Ergebnissen prüfen“, Cloud-Container), Denktiefe nicht dokumentiert, für Abgleich, Hypothese, Kriterium und Urteil; Rechnung k814 und Wolfram-Gegenprobe k814b von Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **Anlass:** Frage des Autors, ob die Runden v5-r44 bis v5-r78 OP2 bis OP4 lösen. Abgleich ohne Rechnung: kein OP gelöst; die Runden nennen OP2 bis OP4 nicht. Drei Testkandidaten, der Autor wählte den zu OP2.
+- **H545 (Vorab baaeec9, teilweise nicht blind; widerlegt nach der Vorab-Regel):** D₋ aus H270 auf dem Ring der Wandkette. Teil a erfüllt (Koeffizienten eindeutig ⇔ K·L ≡ τ₀ mod 2π, kein additives π; nur umbenannt). Teil b: Spin-Lift ε bleibt gesetzt. Teil c nicht erfüllt: A{Γ, G}A = 0, Spektrum ±|p|, β nur über die Ringlänge; kein 2β − 1. D3 bleibt beim Rest von OP1. Ordner `notes/research/dirac_wand_h545/`.
+- **Nicht geprüft (Kandidaten aus dem Abgleich):** OP4: Bit H540 = relative Orientierung Re gegen Im aus B4 (H461)? OP3: Blattvertauschung der Wand als zweite 45°-Spiegelung aus H380 (Z2)? Nachträglich aus k814: Kern-Kanal ±|p ± 2| der vollen Matrix.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert, OP1 bis OP5 offen. Noch nicht in einer Companion-Runde → Runde v5-r79. Wiki (Offene-Probleme, OP2) und Issue #189 nachgezogen. Artikel nicht geändert (negativer Befund, kein neuer Stand für den Haupttext).
+- **Nächster Schritt:** Entscheidung des Autors, ob einer der zwei übrigen Kandidaten getestet wird. Zuletzt vergebene Hypothese H545; freie Nummern: v5-r79, H546, k815, Punkt 132.
+
 ## 11.12.2026 · v5.13.0 veröffentlicht (alle vier Werke) · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Vermerke von Claude Sonnet (Subagent). Die Prüfung und Berichtigung (PR #905) lief in einem anderen Thread mit Claude Fable (Denktiefe nicht dokumentiert).

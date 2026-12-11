@@ -1,0 +1,189 @@
+====================================================================================================
+k814 (Test H545): D_- auf dem geschlossenen Ring der Wandkette
+====================================================================================================
+Freier Arbeitsspeicher vor dem Lauf (free -m):
+               total        used        free      shared  buff/cache   available
+Mem:           16087         386       15705          15         224       15700
+Swap:              0           0           0
+
+K = 2.0, tau0 = -2.260571327580396, beta_4 = 0.549417509080936 (Soll 0.549417509080936; Diff 1.1e-16)
+  beta_3 = 0.757512947413056
+  beta_4 = 0.549417509080936
+  beta_5 = 0.431014149015554
+  beta_6 = 0.354596166534114
+
+--- V0 Kontrollen (Schranke 1e-12; Kollokation 1e-8) ---
+  cliff      = 4.5e-17
+  anti       = 0.0e+00
+  J2         = 0.0e+00
+  JdiagRang  = (np.int64(2), np.int64(14))
+  Gam_S      = 2.7e-15
+  AS         = 0.0e+00
+  AG         = 0.0e+00
+  Gantisym   = 0.0e+00
+  herm       = 0.0e+00
+  V0 (ohne Kollokation) alle < 1e-12: True; Rang C, A = (np.int64(2), np.int64(14))
+
+--- V0 Kollokation (direkt im psi-Rahmen, Fourier-Galerkin |m|<=40 mit exakten Faltungsmatrizen, M(l) = exp(l/L * log(eps S(tau0)))) ---
+  n=e1 k=3 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 5.3e-15; #|ev|<5.0: Kollokation 168 vs Formel 168; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 1.1e-13; Nullmoden 198
+  n=e1 k=3 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.8e-15; #|ev|<5.0: Kollokation 144 vs Formel 144; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 4.4e-14; Nullmoden 210
+  n=e1 k=4 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.7e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.3e-14; Nullmoden 222
+  n=e1 k=4 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.7e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 8.7e-14; Nullmoden 210
+  n=e1 k=5 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 288 vs Formel 288; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.5e-14; Nullmoden 222
+  n=e1 k=5 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 264 vs Formel 264; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.9e-14; Nullmoden 234
+  n=e1 k=6 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 7.2e-14; Nullmoden 246
+  n=e1 k=6 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.2e-14; Nullmoden 234
+  n=e4 k=3 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 5.3e-15; #|ev|<5.0: Kollokation 168 vs Formel 168; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 5.1e-14; Nullmoden 198
+  n=e4 k=3 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.8e-15; #|ev|<5.0: Kollokation 144 vs Formel 144; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 9.4e-14; Nullmoden 210
+  n=e4 k=4 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.7e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.9e-14; Nullmoden 222
+  n=e4 k=4 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.7e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 9.9e-14; Nullmoden 210
+  n=e4 k=5 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 288 vs Formel 288; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.6e-14; Nullmoden 222
+  n=e4 k=5 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 264 vs Formel 264; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 5.2e-14; Nullmoden 234
+  n=e4 k=6 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.5e-14; Nullmoden 246
+  n=e4 k=6 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 2.8e-14; Nullmoden 234
+  n=r04 k=3 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 168 vs Formel 168; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 9.0e-14; Nullmoden 198
+  n=r04 k=3 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 4.4e-15; #|ev|<5.0: Kollokation 144 vs Formel 144; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 1.0e-13; Nullmoden 210
+  n=r04 k=4 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 4.4e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 7.2e-14; Nullmoden 222
+  n=r04 k=4 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 4.4e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 1.0e-13; Nullmoden 210
+  n=r04 k=5 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 2.7e-15; #|ev|<5.0: Kollokation 288 vs Formel 288; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 5.6e-14; Nullmoden 222
+  n=r04 k=5 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 264 vs Formel 264; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 6.0e-14; Nullmoden 234
+  n=r04 k=6 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 1.9e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 5.0e-14; Nullmoden 246
+  n=r04 k=6 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 1.9e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 7.1e-14; Nullmoden 234
+  n=r14 k=3 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 168 vs Formel 168; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.5e-14; Nullmoden 198
+  n=r14 k=3 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 4.5e-15; #|ev|<5.0: Kollokation 144 vs Formel 144; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.7e-14; Nullmoden 210
+  n=r14 k=4 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 2.7e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 4.2e-14; Nullmoden 222
+  n=r14 k=4 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 3.1e-15; #|ev|<5.0: Kollokation 216 vs Formel 216; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.2e-14; Nullmoden 210
+  n=r14 k=5 eps=+1 sigma=-1: |H herm| (Galerkin, trunkiert) 2.7e-15; #|ev|<5.0: Kollokation 288 vs Formel 288; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 4.3e-14; Nullmoden 222
+  n=r14 k=5 eps=-1 sigma=+1: |H herm| (Galerkin, trunkiert) 3.6e-15; #|ev|<5.0: Kollokation 264 vs Formel 264; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 4.2e-14; Nullmoden 234
+  n=r14 k=6 eps=+1 sigma=+1: |H herm| (Galerkin, trunkiert) 1.4e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 3.4e-14; Nullmoden 246
+  n=r14 k=6 eps=-1 sigma=-1: |H herm| (Galerkin, trunkiert) 1.8e-15; #|ev|<5.0: Kollokation 336 vs Formel 336; max Abw. dieser Eigenwerte gegen +-|p_m| (je 6): 7.3e-14; Nullmoden 234
+  Kollokation max Abweichung = 1.1e-13; Schranke 1e-8 -> BESTAETIGT
+
+--- H545a: Periode P und Naht ---
+  Rest ||S X S^T - X|| bei theta = pi, 2pi, 4pi und kleinste Periode P auf dem Raster pi/360 (beide X gemeinsam):
+   e1: gemeinsam pi 2.0e+00, 2pi 7.8e-15, 4pi 1.6e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 2.0e+00 | 2.0e+00, bei 2pi: 4.4e-16 | 7.8e-15
+   e2: gemeinsam pi 2.0e+00, 2pi 7.8e-15, 4pi 1.6e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 2.0e+00 | 2.0e+00, bei 2pi: 4.4e-16 | 7.8e-15
+   e3: gemeinsam pi 2.0e+00, 2pi 7.8e-15, 4pi 1.6e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 2.0e+00 | 2.0e+00, bei 2pi: 4.4e-16 | 7.8e-15
+   e4: gemeinsam pi 2.0e+00, 2pi 7.8e-15, 4pi 1.6e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 2.0e+00 | 2.0e+00, bei 2pi: 4.4e-16 | 7.8e-15
+   e5: gemeinsam pi 2.0e+00, 2pi 7.8e-15, 4pi 1.6e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 2.0e+00 | 2.0e+00, bei 2pi: 4.4e-16 | 7.8e-15
+   e6: gemeinsam pi 2.0e+00, 2pi 7.8e-15, 4pi 1.6e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 2.0e+00 | 2.0e+00, bei 2pi: 4.4e-16 | 7.8e-15
+   e7: gemeinsam pi 2.0e+00, 2pi 7.8e-15, 4pi 1.6e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 2.0e+00 | 2.0e+00, bei 2pi: 4.4e-16 | 7.8e-15
+   r01: gemeinsam pi 1.6e+00, 2pi 6.1e-15, 4pi 1.2e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.6e+00 | 1.6e+00, bei 2pi: 4.4e-16 | 6.1e-15
+   r02: gemeinsam pi 1.1e+00, 2pi 4.3e-15, 4pi 8.8e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.1e+00 | 1.1e+00, bei 2pi: 2.2e-16 | 4.3e-15
+   r03: gemeinsam pi 1.2e+00, 2pi 4.6e-15, 4pi 9.2e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.2e+00 | 1.2e+00, bei 2pi: 2.2e-16 | 4.6e-15
+   r04: gemeinsam pi 1.4e+00, 2pi 5.6e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.4e+00 | 1.4e+00, bei 2pi: 2.7e-16 | 5.6e-15
+   r05: gemeinsam pi 1.1e+00, 2pi 4.1e-15, 4pi 8.2e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.1e+00 | 1.1e+00, bei 2pi: 2.2e-16 | 4.1e-15
+   r06: gemeinsam pi 1.4e+00, 2pi 5.6e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.4e+00 | 1.4e+00, bei 2pi: 2.7e-16 | 5.6e-15
+   r07: gemeinsam pi 1.6e+00, 2pi 6.1e-15, 4pi 1.2e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.6e+00 | 1.6e+00, bei 2pi: 4.4e-16 | 6.1e-15
+   r08: gemeinsam pi 1.4e+00, 2pi 5.6e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.4e+00 | 1.4e+00, bei 2pi: 2.7e-16 | 5.6e-15
+   r09: gemeinsam pi 1.5e+00, 2pi 5.7e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.5e+00 | 1.5e+00, bei 2pi: 2.8e-16 | 5.7e-15
+   r10: gemeinsam pi 1.2e+00, 2pi 4.7e-15, 4pi 9.3e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.2e+00 | 1.2e+00, bei 2pi: 2.3e-16 | 4.7e-15
+   r11: gemeinsam pi 1.2e+00, 2pi 4.8e-15, 4pi 9.5e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.2e+00 | 1.2e+00, bei 2pi: 2.3e-16 | 4.8e-15
+   r12: gemeinsam pi 1.4e+00, 2pi 5.3e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.4e+00 | 1.4e+00, bei 2pi: 2.6e-16 | 5.3e-15
+   r13: gemeinsam pi 1.6e+00, 2pi 6.4e-15, 4pi 1.3e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.6e+00 | 1.6e+00, bei 2pi: 4.4e-16 | 6.4e-15
+   r14: gemeinsam pi 1.2e+00, 2pi 4.7e-15, 4pi 9.3e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.2e+00 | 1.2e+00, bei 2pi: 2.3e-16 | 4.7e-15
+   r15: gemeinsam pi 1.4e+00, 2pi 5.3e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.4e+00 | 1.4e+00, bei 2pi: 2.6e-16 | 5.3e-15
+   r16: gemeinsam pi 1.4e+00, 2pi 5.4e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.4e+00 | 1.4e+00, bei 2pi: 2.7e-16 | 5.4e-15
+   r17: gemeinsam pi 1.6e+00, 2pi 6.3e-15, 4pi 1.2e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.6e+00 | 1.6e+00, bei 2pi: 4.4e-16 | 6.3e-15
+   r18: gemeinsam pi 1.4e+00, 2pi 5.3e-15, 4pi 1.1e-14; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.4e+00 | 1.4e+00, bei 2pi: 2.6e-16 | 5.3e-15
+   r19: gemeinsam pi 1.0e+00, 2pi 4.0e-15, 4pi 8.1e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 1.0e+00 | 1.0e+00, bei 2pi: 2.2e-16 | 4.0e-15
+   r20: gemeinsam pi 8.8e-01, 2pi 3.4e-15, 4pi 6.9e-15; P = 2.0 pi;  einzeln (A G A | C G A) bei pi: 8.8e-01 | 8.8e-01, bei 2pi: 2.2e-16 | 3.4e-15
+  Menge der P/pi ueber alle 27 Richtungen: [np.float64(2.0)]; Richtungen ohne Periode <= 4pi: []
+  Naht der Koeffizienten: Gamma_n(theta + K L) = S(tau0) Gamma_n(theta) S(tau0)^T, K L = 2 pi k + tau0:
+   k=3: max Rest Gamma 6.2e-15; auf A.A und C.A-Bloecken 6.2e-15
+   k=4: max Rest Gamma 6.3e-15; auf A.A und C.A-Bloecken 6.2e-15
+   k=5: max Rest Gamma 6.4e-15; auf A.A und C.A-Bloecken 6.3e-15
+   k=6: max Rest Gamma 5.4e-15; auf A.A und C.A-Bloecken 5.4e-15
+  Gegenprobe: bei einer Verfehlung K L = 2 pi k + tau0 + d (d = pi, pi/2) ist der Rest:
+   d=3.1416: max Rest 1.92e+00
+   d=1.5708: max Rest 1.24e+00
+   d=0.0100: max Rest 9.60e-03
+
+--- H545b: Spinor-Vorzeichen sigma = eps (-1)^k ---
+  k=3: S(tau0 - K L) auf H_- = -1.000000000000 * 1 (Rest 2.2e-16); (-1)^k = -1; sigma(eps=+1) = -1, sigma(eps=-1) = +1; Kontrolle sigma = eps (-1)^k: True
+  k=4: S(tau0 - K L) auf H_- = +1.000000000000 * 1 (Rest 7.6e-16); (-1)^k = +1; sigma(eps=+1) = +1, sigma(eps=-1) = -1; Kontrolle sigma = eps (-1)^k: True
+  k=5: S(tau0 - K L) auf H_- = -1.000000000000 * 1 (Rest 4.7e-15); (-1)^k = -1; sigma(eps=+1) = -1, sigma(eps=-1) = +1; Kontrolle sigma = eps (-1)^k: True
+  k=6: S(tau0 - K L) auf H_- = +1.000000000000 * 1 (Rest 3.3e-16); (-1)^k = +1; sigma(eps=+1) = +1, sigma(eps=-1) = -1; Kontrolle sigma = eps (-1)^k: True
+
+  Kandidaten-Fakten (i)-(iii), nur berechenbare Groessen:
+   (i)  t -> S(t tau0), t in [0,1]: S(0) = 1 (Rest 0.0e+00); det = 1.0..1.0; stetiger Pfad ab 1 endet in +S(tau0) (eps = +1 per Konstruktion); -S(tau0) liegt nicht auf diesem Pfad, ||S(tau0) + 1|| = 1.426
+        tr S(tau0) auf H_- = 5.969620058, auf Kern = -1.938188331
+        Ladungen (Eigenwerte i*q von G): H_-: q in [np.float64(-0.5), np.float64(0.5)]; Kern: q in [np.float64(-1.5), np.float64(1.5)]
+        Eigenphasen S(tau0) = e^(i q tau0): H_-: [1.130285664, -1.130285664] rad; Kern: [3.390856991, -3.390856991] rad
+   (ii) S(2 pi) = [-1.] (Diagonale, alle 16); Rest ||S(2pi)+1|| = 7.5e-15; S(pi) auf H_-: Eigenphasen [np.float64(-1.570796), np.float64(1.570796)]
+   (iii) Versatz 1/2: q in H_- ist halbzahlig ([np.float64(-0.5), np.float64(0.5)]), also S(2 pi) = -1 auf H_- (Versatz 1/2 des Kopien-Kreises, H270 P5); auf dem Kern q = [np.float64(-1.5), np.float64(1.5)], S(2pi) = [-1.-0.j -1.+0.j]
+   Ob (i), (ii), (iii) dasselbe eps geben: (i) liefert eps=+1 (Pfadanschluss); (ii) und (iii) liefern als Zahl nur S(2pi)=-1 auf H_- bzw. Versatz 1/2, keine Aussage ueber eps ohne weitere Setzung.
+
+  Spektrum von D_-(p) = A H(p) A auf H_- (14 Richtungen), alle 27 Richtungen, alle k, beide eps, m = -40..40:
+   k=3 eps=+1 sigma=-1 delta=1: beta=0.757512947413; max |spec - {+-|p| (6 je), 0 (2)}| = 4.6e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.378756473707
+   k=3 eps=-1 sigma=+1 delta=0: beta=0.757512947413; max |spec - {+-|p| (6 je), 0 (2)}| = 4.6e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.757512947413
+   k=4 eps=+1 sigma=+1 delta=0: beta=0.549417509081; max |spec - {+-|p| (6 je), 0 (2)}| = 3.6e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.549417509081
+   k=4 eps=-1 sigma=-1 delta=1: beta=0.549417509081; max |spec - {+-|p| (6 je), 0 (2)}| = 3.6e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.274708754540
+   k=5 eps=+1 sigma=-1 delta=1: beta=0.431014149016; max |spec - {+-|p| (6 je), 0 (2)}| = 2.5e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.215507074508
+   k=5 eps=-1 sigma=+1 delta=0: beta=0.431014149016; max |spec - {+-|p| (6 je), 0 (2)}| = 2.5e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.431014149016
+   k=6 eps=+1 sigma=+1 delta=0: beta=0.354596166534; max |spec - {+-|p| (6 je), 0 (2)}| = 2.1e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.354596166534
+   k=6 eps=-1 sigma=-1 delta=1: beta=0.354596166534; max |spec - {+-|p| (6 je), 0 (2)}| = 2.0e-14; kleinste |ev| (alle) = 0.000e+00; kleinste |ev|>1e-9 = 0.177298083267
+  Dispersion D_-(p): max Abweichung ueber alle: 4.6e-14
+
+  Dispersionstabelle D_-(p), Richtung e1 und r01 (sortiert, Vielfachheit):
+   e1 p=0: +0.000000 x14
+   e1 p=0.25: -0.250000 x6, +0.000000 x2, +0.250000 x6
+   e1 p=0.5: -0.500000 x6, +0.000000 x2, +0.500000 x6
+   e1 p=1: -1.000000 x6, +0.000000 x2, +1.000000 x6
+   e1 p=1.5: -1.500000 x6, +0.000000 x2, +1.500000 x6
+   e1 p=2: -2.000000 x6, +0.000000 x2, +2.000000 x6
+   e1 p=3: -3.000000 x6, +0.000000 x2, +3.000000 x6
+   r01 p=0: +0.000000 x14
+   r01 p=0.25: -0.250000 x6, +0.000000 x2, +0.250000 x6
+   r01 p=0.5: -0.500000 x6, +0.000000 x2, +0.500000 x6
+   r01 p=1: -1.000000 x6, +0.000000 x2, +1.000000 x6
+   r01 p=1.5: -1.500000 x6, +0.000000 x2, +1.500000 x6
+   r01 p=2: -2.000000 x6, +0.000000 x2, +2.000000 x6
+   r01 p=3: -3.000000 x6, +0.000000 x2, +3.000000 x6
+  Insbes. A {Gamma_n(0), G} A = 0 ? max Rest ueber 27 Richtungen: 0.0
+  A Gamma A bei p: Spektrum von i*A Gamma A auf H_- :  [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  Nullmoden (p=1, n=e1) liegen auf den H_--Koordinaten (idx): [1, 9]
+
+--- H545c: Ort von beta im Spektrum ---
+  lambda_min (a) wortlich = kleinster Betrag ALLER Eigenwerte von D_-,Ring; (b) ohne die p-unabhaengigen Nullmoden (|ev|>1e-9).
+  Vorhersage: min_m |m beta - 1| (sigma=+1) bzw. min_m |(m+1/2) beta - 1| (sigma=-1), m in Z.
+  k=3 eps=+1 sigma=-1: beta=0.757512947413; lambda_min(a)=0.000e+00; lambda_min(b) in [0.378756473707, 0.378756473707] (alle 27 n); Vorhersage 0.136269421120; Rest (a) 1.363e-01, Rest (b, n-Spanne) 2.425e-01/2.425e-01; min|p_m| = 0.378756473707
+  k=3 eps=-1 sigma=+1: beta=0.757512947413; lambda_min(a)=0.000e+00; lambda_min(b) in [0.757512947413, 0.757512947413] (alle 27 n); Vorhersage 0.242487052587; Rest (a) 2.425e-01, Rest (b, n-Spanne) 5.150e-01/5.150e-01; min|p_m| = 0.000000000000
+  k=4 eps=+1 sigma=+1: beta=0.549417509081; lambda_min(a)=0.000e+00; lambda_min(b) in [0.549417509081, 0.549417509081] (alle 27 n); Vorhersage 0.098835018162; Rest (a) 9.884e-02, Rest (b, n-Spanne) 4.506e-01/4.506e-01; min|p_m| = 0.000000000000
+  k=4 eps=-1 sigma=-1: beta=0.549417509081; lambda_min(a)=0.000e+00; lambda_min(b) in [0.274708754540, 0.274708754540] (alle 27 n); Vorhersage 0.175873736379; Rest (a) 1.759e-01, Rest (b, n-Spanne) 9.884e-02/9.884e-02; min|p_m| = 0.274708754540
+  k=5 eps=+1 sigma=-1: beta=0.431014149016; lambda_min(a)=0.000e+00; lambda_min(b) in [0.215507074508, 0.215507074508] (alle 27 n); Vorhersage 0.077535372539; Rest (a) 7.754e-02, Rest (b, n-Spanne) 1.380e-01/1.380e-01; min|p_m| = 0.215507074508
+  k=5 eps=-1 sigma=+1: beta=0.431014149016; lambda_min(a)=0.000e+00; lambda_min(b) in [0.431014149016, 0.431014149016] (alle 27 n); Vorhersage 0.137971701969; Rest (a) 1.380e-01, Rest (b, n-Spanne) 2.930e-01/2.930e-01; min|p_m| = 0.000000000000
+  k=6 eps=+1 sigma=+1: beta=0.354596166534; lambda_min(a)=0.000e+00; lambda_min(b) in [0.354596166534, 0.354596166534] (alle 27 n); Vorhersage 0.063788499602; Rest (a) 6.379e-02, Rest (b, n-Spanne) 2.908e-01/2.908e-01; min|p_m| = 0.000000000000
+  k=6 eps=-1 sigma=-1: beta=0.354596166534; lambda_min(a)=0.000e+00; lambda_min(b) in [0.177298083267, 0.177298083267] (alle 27 n); Vorhersage 0.113509583665; Rest (a) 1.135e-01, Rest (b, n-Spanne) 6.379e-02/6.379e-02; min|p_m| = 0.177298083267
+  Kriterium c woertlich (a) erfuellt: False; mit Nullmoden abgetrennt (b): False
+  Ausgang: lambda_min Vorhersage 2 beta_4 - 1 = 0.098835018161872; beta_4 - 1/2 = 0.049417509080936
+
+  Vorab festgelegte Suche: 20 Formen |a beta - b| (a in {1/2,1,3/2,2,3}, b in {1/2,1,3/2,3}); Look-elsewhere-Zahl 20.
+   alle vier k, eps=+1 [(a) literal]: Treffer keine
+   alle vier k, eps=-1 [(a) literal]: Treffer keine
+   alle (k,eps) mit sigma=+1 [(a) literal]: Treffer keine
+   alle (k,eps) mit sigma=-1 [(a) literal]: Treffer keine
+   alle vier k, eps=+1 [(b) ohne Nullmoden, n=e1]: Treffer keine
+   alle vier k, eps=-1 [(b) ohne Nullmoden, n=e1]: Treffer keine
+   alle (k,eps) mit sigma=+1 [(b) ohne Nullmoden, n=e1]: Treffer keine
+   alle (k,eps) mit sigma=-1 [(b) ohne Nullmoden, n=e1]: Treffer keine
+  Zusatz: bester Rest je Form ueber alle Eintraege (b), kleinster max-Abstand:
+    [('3.227e-01', 1.5, 0.5), ('4.012e-01', 3, 1.5), ('4.506e-01', 2, 1), ('5.000e-01', 1, 0.5)]
+  Richtungsabhaengigkeit von lambda_min(b): max Spanne ueber 27 Richtungen = 1.1102230246251565e-15
+
+--- Bericht ohne Kriterium: Kern-Block C H(p) C und volle 16x16-Matrix H(p) ---
+  p=0: Kern-Block [0.0, 0.0]; volle H(p): -2.00000x2, +0.00000x12, +2.00000x2; Nullmoden voll: 12
+  p=0.25: Kern-Block [0.0, 0.0]; volle H(p): -2.25000x1, -1.75000x1, -0.25000x6, +0.25000x6, +1.75000x1, +2.25000x1; Nullmoden voll: 0
+  p=0.5: Kern-Block [0.0, 0.0]; volle H(p): -2.50000x1, -1.50000x1, -0.50000x6, +0.50000x6, +1.50000x1, +2.50000x1; Nullmoden voll: 0
+  p=1: Kern-Block [0.0, 0.0]; volle H(p): -3.00000x1, -1.00000x7, +1.00000x7, +3.00000x1; Nullmoden voll: 0
+  p=1.5: Kern-Block [0.0, 0.0]; volle H(p): -3.50000x1, -1.50000x6, -0.50000x1, +0.50000x1, +1.50000x6, +3.50000x1; Nullmoden voll: 0
+  p=2: Kern-Block [0.0, 0.0]; volle H(p): -4.00000x1, -2.00000x6, +0.00000x2, +2.00000x6, +4.00000x1; Nullmoden voll: 2
+  p=3: Kern-Block [0.0, 0.0]; volle H(p): -5.00000x1, -3.00000x6, -1.00000x1, +1.00000x1, +3.00000x6, +5.00000x1; Nullmoden voll: 0
+  Richtungsabhaengigkeit der vollen/Kern-Spektren: max Abweichung ueber 27 Richtungen 3.6e-15
+  Kern-Block C H C: ist er nur ein Teil von G? (C {Gam,G} C) max 0.0e+00
+
+--- Zusammenfassung nach Wortlaut (kein Urteil) ---
+  Formel H(p) durch Kollokation bestaetigt: True
+  H545a: P/pi ueber alle Richtungen = [np.float64(2.0)]
+  H545c (a) woertlich: False; (b) ohne Nullmoden: False
+Ende k814.
