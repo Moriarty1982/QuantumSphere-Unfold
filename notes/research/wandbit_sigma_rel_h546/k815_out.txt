@@ -1,0 +1,402 @@
+============================================================================================================================================
+H546 (k815)  Wand-Bit H540 und relative Orientierung sigma_rel  (Rechnung ohne Urteil)
+============================================================================================================================================
+RAM-Check vor dem Lauf (free -g):
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          15           0           0          15
+Swap:              0           0           0
+
+
+============================================================================================================================================
+V0  Kontrollen (Schranke 1e-12; Abbruch bei Verletzung)
+============================================================================================================================================
+  i^2+1                                                                       0.000e+00
+  j^2-1                                                                       0.000e+00
+  k^2-1                                                                       0.000e+00
+  j.i - k                                                                     0.000e+00
+  i.j + k (k498-Konvention)                                                   0.000e+00
+  (i+j)^2                                                                     0.000e+00
+  Raenge EMB (min)                                                            4.000e+00
+  E1: E S E^-1 - Ad(k)                                                        0.000e+00
+  E2: E S E^-1 - L_j                                                          0.000e+00
+  Familie psi_phi = -e^{-2i phi}(i+j): Darstellung c_Im + c_Re j = c (i+j)    0.000e+00
+  u^2 = c_Im^2+|c_Re|^2 + 2Re(c_Im) c_Re j                                    3.553e-15
+  V0 bestanden (i.j + k = 0: Konvention k = j@i wie k498, kein Test).
+
+============================================================================================================================================
+Schritt 3  Klasse je (Einbettung, F)  [T gleich, G beide antilinear, E einseitig, S Sektortausch, L beide linear, O sonstige, X Bild nicht invariant]
+============================================================================================================================================
+Einbettung                    F1 Ad(j)          F2 Ad(k)           F3 Adj.        F4 Transp.             F5 id            Ad(i)*
+(1, j) links                         G                 G                 E                 E                 T                 L   [E2]
+(1, j) rechts                        G                 G                 E                 E                 T                 L
+(j, 1) links                         G                 G                 E                 E                 T                 L
+(j, 1) rechts                        G                 G                 E                 E                 T                 L
+(1, k) links                         G                 G                 E                 E                 T                 L
+(1, k) rechts                        G                 G                 E                 E                 T                 L
+(k, 1) links                         G                 G                 E                 E                 T                 L
+(k, 1) rechts                        G                 G                 E                 E                 T                 L
+(e+, e-) links                       G      S(anti,anti)                 O                 O                 T        S(lin,lin)   [E1]
+(e+, e-) rechts                      G      S(anti,anti)                 O                 O                 T        S(lin,lin)
+(e-, e+) links                       G      S(anti,anti)                 O                 O                 T        S(lin,lin)
+(e-, e+) rechts                      G      S(anti,anti)                 O                 O                 T        S(lin,lin)
+(f+, f-) links            S(anti,anti)                 G                 O                 O                 T        S(lin,lin)
+(f+, f-) rechts           S(anti,anti)                 G                 O                 O                 T        S(lin,lin)
+(f-, f+) links            S(anti,anti)                 G                 O                 O                 T        S(lin,lin)
+(f-, f+) rechts           S(anti,anti)                 G                 O                 O                 T        S(lin,lin)
+
+Details (Formeln der induzierten Abbildungen) fuer alle Paare:
+  (1, j) links       F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (1, j) links       F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> -1+0iconj(c)
+  (1, j) links       F3 Adj.     E       Im: c -> +1+0iconj(c); Re: c -> -1+0i c
+  (1, j) links       F4 Transp.  E       Im: c -> +1+0iconj(c); Re: c -> +1+0i c
+  (1, j) links       F5 id       T       c -> +c
+  (1, j) links       Ad(i)*      L       Im: c -> +1+0i c; Re: c -> -1+0i c
+  (1, j) rechts      F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (1, j) rechts      F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> -1+0iconj(c)
+  (1, j) rechts      F3 Adj.     E       Im: c -> +1+0iconj(c); Re: c -> -1+0i c
+  (1, j) rechts      F4 Transp.  E       Im: c -> +1+0iconj(c); Re: c -> +1+0i c
+  (1, j) rechts      F5 id       T       c -> +c
+  (1, j) rechts      Ad(i)*      L       Im: c -> +1+0i c; Re: c -> -1+0i c
+  (j, 1) links       F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (j, 1) links       F2 Ad(k)    G       Im: c -> -1+0iconj(c); Re: c -> +1+0iconj(c)
+  (j, 1) links       F3 Adj.     E       Im: c -> -1+0i c; Re: c -> +1+0iconj(c)
+  (j, 1) links       F4 Transp.  E       Im: c -> +1+0i c; Re: c -> +1+0iconj(c)
+  (j, 1) links       F5 id       T       c -> +c
+  (j, 1) links       Ad(i)*      L       Im: c -> -1+0i c; Re: c -> +1+0i c
+  (j, 1) rechts      F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (j, 1) rechts      F2 Ad(k)    G       Im: c -> -1+0iconj(c); Re: c -> +1+0iconj(c)
+  (j, 1) rechts      F3 Adj.     E       Im: c -> -1+0i c; Re: c -> +1+0iconj(c)
+  (j, 1) rechts      F4 Transp.  E       Im: c -> +1+0i c; Re: c -> +1+0iconj(c)
+  (j, 1) rechts      F5 id       T       c -> +c
+  (j, 1) rechts      Ad(i)*      L       Im: c -> -1+0i c; Re: c -> +1+0i c
+  (1, k) links       F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> -1+0iconj(c)
+  (1, k) links       F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (1, k) links       F3 Adj.     E       Im: c -> +1+0iconj(c); Re: c -> -1+0i c
+  (1, k) links       F4 Transp.  E       Im: c -> +1+0iconj(c); Re: c -> +1+0i c
+  (1, k) links       F5 id       T       c -> +c
+  (1, k) links       Ad(i)*      L       Im: c -> +1+0i c; Re: c -> -1+0i c
+  (1, k) rechts      F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> -1+0iconj(c)
+  (1, k) rechts      F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (1, k) rechts      F3 Adj.     E       Im: c -> +1+0iconj(c); Re: c -> -1+0i c
+  (1, k) rechts      F4 Transp.  E       Im: c -> +1+0iconj(c); Re: c -> +1+0i c
+  (1, k) rechts      F5 id       T       c -> +c
+  (1, k) rechts      Ad(i)*      L       Im: c -> +1+0i c; Re: c -> -1+0i c
+  (k, 1) links       F1 Ad(j)    G       Im: c -> -1+0iconj(c); Re: c -> +1+0iconj(c)
+  (k, 1) links       F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (k, 1) links       F3 Adj.     E       Im: c -> -1+0i c; Re: c -> +1+0iconj(c)
+  (k, 1) links       F4 Transp.  E       Im: c -> +1+0i c; Re: c -> +1+0iconj(c)
+  (k, 1) links       F5 id       T       c -> +c
+  (k, 1) links       Ad(i)*      L       Im: c -> -1+0i c; Re: c -> +1+0i c
+  (k, 1) rechts      F1 Ad(j)    G       Im: c -> -1+0iconj(c); Re: c -> +1+0iconj(c)
+  (k, 1) rechts      F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (k, 1) rechts      F3 Adj.     E       Im: c -> -1+0i c; Re: c -> +1+0iconj(c)
+  (k, 1) rechts      F4 Transp.  E       Im: c -> +1+0i c; Re: c -> +1+0iconj(c)
+  (k, 1) rechts      F5 id       T       c -> +c
+  (k, 1) rechts      Ad(i)*      L       Im: c -> -1+0i c; Re: c -> +1+0i c
+  (e+, e-) links     F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (e+, e-) links     F2 Ad(k)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (e+, e-) links     F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, -0.0, 0.0, -1.0]]
+  (e+, e-) links     F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, 0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0]]
+  (e+, e-) links     F5 id       T       c -> +c
+  (e+, e-) links     Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+  (e+, e-) rechts    F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (e+, e-) rechts    F2 Ad(k)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (e+, e-) rechts    F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, -0.0, 0.0, -1.0]]
+  (e+, e-) rechts    F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, 0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0]]
+  (e+, e-) rechts    F5 id       T       c -> +c
+  (e+, e-) rechts    Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+  (e-, e+) links     F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (e-, e+) links     F2 Ad(k)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (e-, e+) links     F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, -0.0, 0.0, -1.0]]
+  (e-, e+) links     F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, 0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0]]
+  (e-, e+) links     F5 id       T       c -> +c
+  (e-, e+) links     Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+  (e-, e+) rechts    F1 Ad(j)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (e-, e+) rechts    F2 Ad(k)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (e-, e+) rechts    F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, -0.0, 0.0, -1.0]]
+  (e-, e+) rechts    F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, 0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0]]
+  (e-, e+) rechts    F5 id       T       c -> +c
+  (e-, e+) rechts    Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+  (f+, f-) links     F1 Ad(j)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (f+, f-) links     F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (f+, f-) links     F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, -1.0]]
+  (f+, f-) links     F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, -0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0]]
+  (f+, f-) links     F5 id       T       c -> +c
+  (f+, f-) links     Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+  (f+, f-) rechts    F1 Ad(j)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (f+, f-) rechts    F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (f+, f-) rechts    F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, -1.0]]
+  (f+, f-) rechts    F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, -0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0]]
+  (f+, f-) rechts    F5 id       T       c -> +c
+  (f+, f-) rechts    Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+  (f-, f+) links     F1 Ad(j)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (f-, f+) links     F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (f-, f+) links     F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, -1.0]]
+  (f-, f+) links     F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, -0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0]]
+  (f-, f+) links     F5 id       T       c -> +c
+  (f-, f+) links     Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+  (f-, f+) rechts    F1 Ad(j)    S(anti,anti) Im <- Re: +1+0iconj(c_Re); Re <- Im: +1+0iconj(c_Im)
+  (f-, f+) rechts    F2 Ad(k)    G       Im: c -> +1+0iconj(c); Re: c -> +1+0iconj(c)
+  (f-, f+) rechts    F3 Adj.     O       [[-0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, -1.0]]
+  (f-, f+) rechts    F4 Transp.  O       [[1.0, 0.0, -0.0, 0.0], [0.0, -0.0, 0.0, -1.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0]]
+  (f-, f+) rechts    F5 id       T       c -> +c
+  (f-, f+) rechts    Ad(i)*      S(lin,lin) Im <- Re: +1+0i c_Re; Re <- Im: +1+0i c_Im
+
+Induzierte 4x4-Matrizen auf (Re c_Im, Im c_Im, Re c_Re, Im c_Re) fuer E1 und E2:
+  E1 = (e+, e-) links;  E-Matrix (Spalten = Bilder von a_Im,b_Im,a_Re,b_Re in Koordinaten 1,i,j,k):
+[[ 0.5  0.   0.5  0. ]
+ [-0.   0.5 -0.   0.5]
+ [ 0.5 -0.  -0.5 -0. ]
+ [-0.  -0.5 -0.   0.5]]
+   E1 F1 Ad(j): Klasse G
+[[ 1.  0. -0.  0.]
+ [ 0. -1.  0.  0.]
+ [ 0.  0.  1.  0.]
+ [ 0. -0.  0. -1.]]
+   E1 F2 Ad(k): Klasse S(anti,anti)
+[[-0.  0.  1.  0.]
+ [ 0.  0.  0. -1.]
+ [ 1.  0.  0.  0.]
+ [ 0. -1.  0. -0.]]
+   E1 F3 Adj.: Klasse O
+[[-0.  0.  1.  0.]
+ [ 0. -1.  0.  0.]
+ [ 1.  0.  0.  0.]
+ [ 0. -0.  0. -1.]]
+   E1 F4 Transp.: Klasse O
+[[ 1.  0. -0.  0.]
+ [ 0.  0.  0. -1.]
+ [ 0.  0.  1.  0.]
+ [ 0. -1.  0. -0.]]
+   E1 F5 id: Klasse T
+[[ 1.  0. -0.  0.]
+ [ 0.  1.  0. -0.]
+ [ 0.  0.  1.  0.]
+ [ 0.  0.  0.  1.]]
+   E1 Ad(i)*: Klasse S(lin,lin)
+[[-0.  0.  1.  0.]
+ [ 0. -0.  0.  1.]
+ [ 1.  0.  0.  0.]
+ [ 0.  1.  0.  0.]]
+  E2 = (1, j) links;  E-Matrix (Spalten = Bilder von a_Im,b_Im,a_Re,b_Re in Koordinaten 1,i,j,k):
+[[ 1.  0.  0.  0.]
+ [-0.  1. -0. -0.]
+ [-0. -0.  1. -0.]
+ [-0. -0. -0. -1.]]
+   E2 F1 Ad(j): Klasse G
+[[ 1.  0.  0.  0.]
+ [ 0. -1.  0.  0.]
+ [ 0.  0.  1.  0.]
+ [ 0.  0.  0. -1.]]
+   E2 F2 Ad(k): Klasse G
+[[ 1.  0.  0.  0.]
+ [ 0. -1.  0.  0.]
+ [ 0.  0. -1.  0.]
+ [ 0.  0.  0.  1.]]
+   E2 F3 Adj.: Klasse E
+[[ 1.  0.  0.  0.]
+ [ 0. -1.  0.  0.]
+ [ 0.  0. -1.  0.]
+ [ 0.  0.  0. -1.]]
+   E2 F4 Transp.: Klasse E
+[[ 1.  0.  0.  0.]
+ [ 0. -1.  0.  0.]
+ [ 0.  0.  1.  0.]
+ [ 0.  0.  0.  1.]]
+   E2 F5 id: Klasse T
+[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]]
+   E2 Ad(i)*: Klasse L
+[[ 1.  0.  0.  0.]
+ [ 0.  1.  0.  0.]
+ [ 0.  0. -1.  0.]
+ [ 0.  0.  0. -1.]]
+
+Klasse E: Treffer je F: {'F1 Ad(j)': 0, 'F2 Ad(k)': 0, 'F3 Adj.': 8, 'F4 Transp.': 8, 'F5 id': 0, 'Ad(i)*': 0}; Paare (Einbettung x F1..F5) mit Klasse E: 16 von 80 = 0.2000; mit Kontrolle Ad(i): 16 von 96
+Klassenzaehlung F1..F5 (80 Paare): {'E': 16, 'G': 24, 'L': 0, 'O': 16, 'S(anti,anti)': 8, 'S(lin,lin)': 0, 'T': 16}
+E1 Klassen: {'F1 Ad(j)': 'G', 'F2 Ad(k)': 'S(anti,anti)', 'F3 Adj.': 'O', 'F4 Transp.': 'O', 'F5 id': 'T', 'Ad(i)*': 'S(lin,lin)'} | E2 Klassen: {'F1 Ad(j)': 'G', 'F2 Ad(k)': 'G', 'F3 Adj.': 'E', 'F4 Transp.': 'E', 'F5 id': 'T', 'Ad(i)*': 'L'}
+F5 auf der reellen Algebra = Identitaet (Klasse T fuer alle Einbettungen): True
+
+============================================================================================================================================
+Schritt 4  sigma_rel vor/nach F  (Kopienphasen c_k = c e^{i eps 2 pi k/3}; w = sum_k conj(c_Re,k) c_Im,k)
+============================================================================================================================================
+Vorher (Kontrolle): sigma_rel aus |w| bzw. Drehsinn:  [(1, 1, 1, 1), (-1, -1, 1, 1), (1, -1, -1, -1), (-1, 1, -1, -1)]
+sigma_rel nach F fuer E1 und E2 (je Zeile: Tripel (vorher, nach nach |w|, nach nach Drehsinn) ueber alle vier (eps_R, eps_I) x 2 Amplitudensaetze):
+  E1 F1 Ad(j)    Klasse G       [(-1, -1, -1), (1, 1, 1)]
+  E1 F2 Ad(k)    Klasse S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  E1 F3 Adj.     Klasse O       [(-1, -1, 0), (1, 9, 0)]
+  E1 F4 Transp.  Klasse O       [(-1, -1, 0), (1, 9, 0)]
+  E1 F5 id       Klasse T       [(-1, -1, -1), (1, 1, 1)]
+  E1 Ad(i)*      Klasse S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  E2 F1 Ad(j)    Klasse G       [(-1, -1, -1), (1, 1, 1)]
+  E2 F2 Ad(k)    Klasse G       [(-1, -1, -1), (1, 1, 1)]
+  E2 F3 Adj.     Klasse E       [(-1, 1, 1), (1, -1, -1)]
+  E2 F4 Transp.  Klasse E       [(-1, 1, 1), (1, -1, -1)]
+  E2 F5 id       Klasse T       [(-1, -1, -1), (1, 1, 1)]
+  E2 Ad(i)*      Klasse L       [(-1, -1, -1), (1, 1, 1)]
+
+Alle 16 x 6: (vorher, |w|, Drehsinn) Menge:
+  (1, j) links       F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, j) links       F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, j) links       F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (1, j) links       F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (1, j) links       F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (1, j) links       Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (1, j) rechts      F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, j) rechts      F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, j) rechts      F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (1, j) rechts      F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (1, j) rechts      F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (1, j) rechts      Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) links       F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) links       F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) links       F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (j, 1) links       F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (j, 1) links       F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) links       Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) rechts      F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) rechts      F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) rechts      F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (j, 1) rechts      F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (j, 1) rechts      F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (j, 1) rechts      Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) links       F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) links       F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) links       F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (1, k) links       F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (1, k) links       F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) links       Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) rechts      F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) rechts      F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) rechts      F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (1, k) rechts      F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (1, k) rechts      F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (1, k) rechts      Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) links       F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) links       F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) links       F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (k, 1) links       F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (k, 1) links       F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) links       Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) rechts      F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) rechts      F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) rechts      F3 Adj.     E       [(-1, 1, 1), (1, -1, -1)]
+  (k, 1) rechts      F4 Transp.  E       [(-1, 1, 1), (1, -1, -1)]
+  (k, 1) rechts      F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (k, 1) rechts      Ad(i)*      L       [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) links     F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) links     F2 Ad(k)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) links     F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (e+, e-) links     F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (e+, e-) links     F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) links     Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) rechts    F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) rechts    F2 Ad(k)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) rechts    F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (e+, e-) rechts    F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (e+, e-) rechts    F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (e+, e-) rechts    Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) links     F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) links     F2 Ad(k)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) links     F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (e-, e+) links     F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (e-, e+) links     F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) links     Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) rechts    F1 Ad(j)    G       [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) rechts    F2 Ad(k)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) rechts    F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (e-, e+) rechts    F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (e-, e+) rechts    F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (e-, e+) rechts    Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) links     F1 Ad(j)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) links     F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) links     F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (f+, f-) links     F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (f+, f-) links     F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) links     Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) rechts    F1 Ad(j)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) rechts    F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) rechts    F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (f+, f-) rechts    F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (f+, f-) rechts    F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (f+, f-) rechts    Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) links     F1 Ad(j)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) links     F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) links     F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (f-, f+) links     F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (f-, f+) links     F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) links     Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) rechts    F1 Ad(j)    S(anti,anti) [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) rechts    F2 Ad(k)    G       [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) rechts    F3 Adj.     O       [(-1, -1, 0), (1, 9, 0)]
+  (f-, f+) rechts    F4 Transp.  O       [(-1, -1, 0), (1, 9, 0)]
+  (f-, f+) rechts    F5 id       T       [(-1, -1, -1), (1, 1, 1)]
+  (f-, f+) rechts    Ad(i)*      S(lin,lin) [(-1, -1, -1), (1, 1, 1)]
+
+H546b Abweichungen (T,G,L: sigma gleich; E: sigma wechselt): 0
+Klassen S/O: sigma_rel nach F nicht vorab festgelegt; Werte oben (9 = |w| weder 3|c||c| noch 0, 0 = Drehsinn nicht definiert).
+
+============================================================================================================================================
+Zusatz H546a  u^2 fuer u_k = c_Im,k + c_Re,k j in E2 (k = 0,1,2), beide Orientierungen (eps_I = +1, eps_R = +-1)
+============================================================================================================================================
+  eps_R = +1 (sigma_rel = +1):
+    k=0: u^2 = (+2.094414+0.276675i) + (+0.788673-1.549553i) j ; ||u^2||_F = 3.869429; |skalar| = 2.112610; |j-Teil| = 1.738712; Rest gegen Formel 4.4e-16
+    k=1: u^2 = (+1.727400-0.488571i) + (-0.727668-1.119425i) j ; ||u^2||_F = 3.163930; |skalar| = 1.795164; |j-Teil| = 1.335145; Rest gegen Formel 4.4e-16
+    k=2: u^2 = (+1.248185+0.211896i) + (+0.403005-0.021299i) j ; ||u^2||_F = 1.879220; |skalar| = 1.266044; |j-Teil| = 0.403567; Rest gegen Formel 6.7e-16
+  eps_R = -1 (sigma_rel = -1):
+    k=0: u^2 = (+2.094414+0.276675i) + (+0.788673-1.549553i) j ; ||u^2||_F = 3.869429; |skalar| = 2.112610; |j-Teil| = 1.738712; Rest gegen Formel 4.4e-16
+    k=1: u^2 = (+1.727400-0.488571i) + (+1.333284-0.070466i) j ; ||u^2||_F = 3.163930; |skalar| = 1.795164; |j-Teil| = 1.335145; Rest gegen Formel 1.1e-16
+    k=2: u^2 = (+1.248185+0.211896i) + (-0.219948-0.338363i) j ; ||u^2||_F = 1.879220; |skalar| = 1.266044; |j-Teil| = 0.403567; Rest gegen Formel 2.2e-16
+  sortierte ||u_k^2||_F: sigma=+1 [np.float64(1.879219532), np.float64(3.163929609), np.float64(3.869429335)]; sigma=-1 [np.float64(1.879219532), np.float64(3.163929609), np.float64(3.869429335)]; gleich: True
+  Abstand der Menge der Skalar-Anteile: sigma=+1 [np.float64(2.112609961), np.float64(1.795163681), np.float64(1.266043645)], sigma=-1 [np.float64(2.112609961), np.float64(1.795163681), np.float64(1.266043645)]
+  (Betrag und Skalar-Anteil von u_k^2 haengen nur an c_Im,k und |c_Re|; die Phase des j-Teils c_Re,k tragt eps_R.)
+
+============================================================================================================================================
+Schritt 5  Sedenionen-Kontrolle: |W| = |<V_Re, G V_Im>| der Bestandsfelder (k691) nach C bzw. J_B
+============================================================================================================================================
+Import ok in 23 s. C^2-1: 0.0e+00; J_B^2-1: 0.0e+00; [C,G]: 3.0e+00; {C,L8}: 0.0e+00
+Basis-Konfiguration: Tripel tN (kanonisch), delta = pi/12, s_Re = +1, j = 0; (eps_R, eps_I) wie angegeben.
+  (eps_R,eps_I)=(+1,+1) sigma_rel=+1: |W| unveraendert 1.500000;  C: gemeinsam 1.500000, nur Im 0.000000, nur Re 0.000000;  J_B: gemeinsam 1.500000, nur Im 0.000000, nur Re 0.000000
+  (eps_R,eps_I)=(-1,-1) sigma_rel=+1: |W| unveraendert 1.500000;  C: gemeinsam 1.500000, nur Im 0.000000, nur Re 0.000000;  J_B: gemeinsam 1.500000, nur Im 0.000000, nur Re 0.000000
+  (eps_R,eps_I)=(+1,-1) sigma_rel=-1: |W| unveraendert 0.000000;  C: gemeinsam 0.000000, nur Im 1.500000, nur Re 1.500000;  J_B: gemeinsam 0.000000, nur Im 1.500000, nur Re 1.500000
+  (eps_R,eps_I)=(-1,+1) sigma_rel=-1: |W| unveraendert 0.000000;  C: gemeinsam 0.000000, nur Im 1.500000, nur Re 1.500000;  J_B: gemeinsam 0.000000, nur Im 1.500000, nur Re 1.500000
+  Zeit 23 s
+
+============================================================================================================================================
+Schritt 6  Kern span{e0,e8}: (i,j,k) = (L8, C, J_B); d(theta) = exp(-theta L8/2) gegen S(t) = exp(t G)
+============================================================================================================================================
+Konstruktion: L8^2+1 0.0e+00; [L8,R8] 0.0e+00; J_B^2-1 0.0e+00
+Kernbloecke (e0,e8): L8 = [[0.0, -1.0], [1.0, 0.0]] R8 = [[0.0, -1.0], [1.0, 0.0]] C = [[1.0, 0.0], [0.0, -1.0]] J_B = [[0.0, 1.0], [1.0, 0.0]] G = [[-0.0, 1.5], [-1.5, -0.0]]
+Kern-Algebra: L8 C - (-C L8) (i j = -j i): 0.0e+00;  J_B = i.j = L8 C auf dem Kern; G|Kern = -(3/2) L8: 0.0e+00
+Kern invariant unter L8, R8, C, J_B, G: [True, True, True, True, True]
+
+(a) d(theta) gegen S(t) auf dem Kern: S(t) = exp(-3t/2 L8) = d(theta) mit theta = 3 t
+   theta=0.3: max|d(theta)-S(t=theta/3)| = 0.00e+00;  max|d(theta)-S(t=theta)| = 2.86e-01
+   theta=1.0: max|d(theta)-S(t=theta/3)| = 0.00e+00;  max|d(theta)-S(t=theta)| = 8.07e-01
+   theta=2.5: max|d(theta)-S(t=theta/3)| = 0.00e+00;  max|d(theta)-S(t=theta)| = 1.52e+00
+   auf R^16 (G = -L8/2 - R8, R8 != L8 ausserhalb des Kerns): max|d(theta)-S(theta/3)| (voll) = ['1.99e-01', '6.45e-01'] ; Rest ausserhalb des Kerns: Eigenwerte G (verschiedene): [(-0-1.5j), (-0-0.5j), (-0+0.5j), (-0+1.5j)]
+
+(b) Ad_d(theta) auf C und J_B (Kern, Matrixrechnung d X d^-1):
+   theta=0.3: Ad_d C - (cos th C + sin th s J_B) mit s=+1: 5.9e-01, mit s=-1: 1.1e-16;  Ad_d J_B - (cos th J_B + s sin th C): s=-1: 5.9e-01, s=+1: 1.1e-16
+   theta=1.0: Ad_d C - (cos th C + sin th s J_B) mit s=+1: 1.7e+00, mit s=-1: 0.0e+00;  Ad_d J_B - (cos th J_B + s sin th C): s=-1: 1.7e+00, s=+1: 1.1e-16
+   theta=2.5: Ad_d C - (cos th C + sin th s J_B) mit s=+1: 1.2e+00, mit s=-1: 1.1e-16;  Ad_d J_B - (cos th J_B + s sin th C): s=-1: 1.2e+00, s=+1: 1.1e-16
+   => Ad_d(theta) dreht (C, J_B) um den Winkel theta (Vorzeichen siehe Reste); Kraeuselung Ad_d(K l) = Fluss e^{tG} mit t = K l/3.
+
+(c) Ersetzungen:  d(theta) -> d(-theta)?
+   theta=0.3: (G->-G, ell fest) Rest 0.0e+00; (ell->-ell, G fest) Rest 0.0e+00; (beide) Rest vs d(theta): 0.0e+00; (L8 -> -L8) vs d(-theta): 0.0e+00; unter G->-G oder ell->-ell steht vorher/nachher als Operator gleich (nur Produkt t G zaehlt): 0.0e+00
+   theta=1.0: (G->-G, ell fest) Rest 0.0e+00; (ell->-ell, G fest) Rest 0.0e+00; (beide) Rest vs d(theta): 0.0e+00; (L8 -> -L8) vs d(-theta): 0.0e+00; unter G->-G oder ell->-ell steht vorher/nachher als Operator gleich (nur Produkt t G zaehlt): 0.0e+00
+
+(d) Konjugation von d(theta):
+   C d(0.3) C^-1 (Kern): Rest gegen d(-theta) 0.0e+00; gegen d(+theta) 3.0e-01
+   C d(0.3) C^-1 (R^16): Rest gegen d(-theta) 0.0e+00; gegen d(+theta) 3.0e-01
+   C d(1.0) C^-1 (Kern): Rest gegen d(-theta) 0.0e+00; gegen d(+theta) 9.6e-01
+   C d(1.0) C^-1 (R^16): Rest gegen d(-theta) 0.0e+00; gegen d(+theta) 9.6e-01
+   J_B d(0.3) J_B^-1 (Kern): Rest gegen d(-theta) 0.0e+00; gegen d(+theta) 3.0e-01
+   J_B d(0.3) J_B^-1 (R^16): Rest gegen d(-theta) 0.0e+00; gegen d(+theta) 3.0e-01
+   J_B d(1.0) J_B^-1 (Kern): Rest gegen d(-theta) 5.6e-17; gegen d(+theta) 9.6e-01
+   J_B d(1.0) J_B^-1 (R^16): Rest gegen d(-theta) 5.6e-17; gegen d(+theta) 9.6e-01
+   Kommutatoren: ||[C,L8]|| 2.00e+00, ||{C,L8}|| 0.00e+00, ||[J_B,L8]|| 2.00e+00, ||{J_B,L8}|| 0.00e+00; [C,G] 3.00e+00, {C,G} 0.00e+00, [J_B,G] 3.00e+00, {J_B,G} 0.00e+00
+
+FERTIG
