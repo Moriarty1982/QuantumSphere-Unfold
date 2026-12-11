@@ -82,3 +82,5 @@ nicht ausgeführt; ausgeführt wurde `k830b_gegenprobe_kurz.wl`, 2×2-Bild); die
 sind aufbewahrt und nicht in die Auswertung eingegangen.
 
 **Modelle:** Hypothese, Kriterien, Gegenprobe und Urteil: Claude Fable 5.2; Rechnung k830 und Buchführung: Claude Sonnet (Subagenten); Denktiefe nicht dokumentiert.
+
+**Nachprüfung zu c2 (nach dem Lauf, eigene kurze Rechnung, kein neues Kriterium).** Die Ausgabe nennt für die zentrierte Form von W2 bei K_ρ = 2 ein kleinstes |F| von 1,6·10⁻⁹ (κ² = 5) bzw. 2,8·10⁻⁹ (κ² = 8), obwohl keine Nullstelle gelistet ist. Das ist der Rand des abgesuchten Bereichs bei d = 0,05: Für d → 0 geht die Übertragung gegen die Einheit, die relative Diskriminante fällt dort glatt gegen null (7·10⁻²⁰ bei d = 0,001) und steigt mit d monoton an (1·10⁻⁷ bei d = 0,1; 7·10⁻⁵ bei 0,3; 2,6·10⁻³ bei ½ ln 3; 0,08 bei d = 1). Es gibt dort keine Nullstelle bei endlicher Tiefe und keinen Treffer.
