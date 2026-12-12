@@ -13488,3 +13488,87 @@ R_{\rm glob}^{(v5\text{-}r90,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+% ============================================================================
+\clearpage
+\section*{v5-r91: The States Dictionary Carries the Frames except the Boost (H582)}
+\addcontentsline{toc}{section}{v5-r91: The States Dictionary Carries the Frames except the Boost (H582)}
+\label{sec:v5-r91-states-dictionary-frames}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r90 (Section~\ref{sec:v5-r90-time-reversal-crimp-preimage}) recorded the test H581 on the strand Z2.  The result note of H579 (Section~\ref{sec:v5-r89-hc-measurement-time-reversal-wall}, addendum k852c) had left a follow-up question, marked as the decision of the author: does the complex core \(\psi(\chi)=(1,e^{i\chi})/\sqrt2\) carry the frames R, M, P, T so that the frame maps of the stock (boost, duality rotation, \(J_B\), time reversal) have the known actions on it; if so, Z2 would be bound to the frame sphere instead of being a bit of its own.  One further test of 12 December 2026 answers it: H582 (k855), with an advance note.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers, including v5-r90, and the earlier notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H582 and k855, fixed in advance against main and open branches (advance note commit 1e1235fa of 12 December 2026, before the calculation).  This layer is v5-r91, after v5-r90.
+
+\noindent\textbf{Source-only status.}
+This v5-r91 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) and of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) are not touched: no row moves, no value moves.  The exchange of the setting Z4 of Section~\ref{sec:v5-r83-seed-order-z4} is not touched either.  H582 is an exploration H-number like H538 and H539, not a register row.
+
+Notation as in v5-r88 and v5-r89: \(\mathbb S=\mathbb R^{16}\) with real matrices; \(L_8\), \(R_8\) the left and right multiplications by \(e_8\), \(C=C_{16}\), \(J_B=L_8C\), \(X=R_8C\), \(J_L=L_8^{-1}R_8\); the core plane \(V=\mathrm{span}\{e_0,e_8\}\).  On \(V\): \(J_B|_V=\sigma_x\), \(C|_V=\sigma_z\), \(R_8|_V=L_8|_V=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\), so the duality generator on the core is \(-R_8\) (equivalently \(-(L_8+R_8)/2\)) with square \(-1\); the clock generator of the stock, \(G=-L_8/2-R_8\) (H570/k840), is \(-\tfrac32 R_8\) on \(V\), the same eigenvectors with the eigenvalues \(\pm\tfrac{3i}{2}\) of H489.  The complexification is formal: states \(\psi=a\,e_0+b\,e_8\) with \((a,b)\in\mathbb C^2\), \(|a|^2+|b|^2=1\), the outer \(i\) as in H489; an embedding with \(i\) as the left multiplication by \(e_1\) would not make the generator complex-linear (\(Ge_1=0\), not \(-e_1e_8\)).  The heights dictionary is the set one of k852c: \((b_C,b_S,b_3)=(2\,\mathrm{Re}(\bar a b),\,|a|^2-|b|^2,\,2\,|\mathrm{Im}(\bar a b)|)\); \(\beta_{\rm sym}=0.5494056\) (machine input as in k852), \(\varepsilon=\operatorname{artanh}\beta_{\rm sym}\), \(\gamma_L=\cosh 2\varepsilon\), \(\alpha=\arctan\beta_{\rm sym}\).
+
+\subsection*{v5-r91 strand: the states dictionary and the frames (H582)}
+\label{subsec:v5-r91-strand}
+
+\paragraph{Test H582 / v5-r91.1 (strand Z2, OP1 to OP3 open, k855, \texttt{k855\_\allowbreak test\_\allowbreak h582.py}, \texttt{k855b\_\allowbreak gegenprobe.wl}; folder \texttt{woerterbuch\_\allowbreak zustaende\_\allowbreak h582/}; advance note \texttt{Vorab\_\allowbreak H582.md} commit 1e1235fa before the calculation; dated 12 December 2026).  Holds in part by the advance rule.  The heights and the actions of \(J_B\), the duality rotation and the time reversal are exact and not blind; the two boost parts are blind.}
+The dictionary maps the family \(\psi(\chi)=(1,e^{i\chi})/\sqrt2\) to \((\cos\chi,0,|\sin\chi|)\), the meridian of the field sphere of r70.1 (part a met, exact, not blind): the frames sit at \(\chi\in\{0,\,2\alpha,\,\pi/2,\,\pi-2\alpha\}\) and give exactly the positions of r70.1(c), \(R=(1,0,0)\), \(M=(1/\gamma_L,0,\tanh 2\varepsilon)\), \(P=(0,0,1)\), \(T=(-1/\gamma_L,0,\tanh 2\varepsilon)\), all \(b_S=0\), norm \(1\) on a \(3601\)-point raster with residuals below \(3.3\cdot10^{-16}\); the identities \(\cos 2\alpha=\operatorname{sech}2\varepsilon=1/\gamma_L\) and \(\sin 2\alpha=\tanh 2\varepsilon\) are exact (\(2\alpha=57.569280139863986705^{\circ}\), \(\gamma_L=1.8646995798675325691\), \(1/\gamma_L=0.53627941508467522494\), mpmath dps 30; the Koide reading \(K=1/(3\cos^2\theta)\) gives \(2/3\) at the \(45^{\circ}\) ray exactly).  \(J_B=\sigma_x\) on \(V\) acts as \((b_C,b_S,b_3)\mapsto(b_C,-b_S,b_3)\) and fixes all four frames (part b met, exact).  The flow \(e^{\theta(-R_8)}\) rotates the dictionary sphere about the \(b_3\) axis by \(2\theta\) (sympy exact, \(2000\) random states, residual below \(6.7\cdot10^{-16}\)), and \(e^{\alpha(-R_8)}\) carries \(R\) along the rim \(b_3=0\) by \(2\alpha\) to \((\cos 2\alpha,\sin 2\alpha,0)\), exactly the route 2 of r70.2(d); the clock normalization of the stock would rotate by \(3\theta\) and is included in the scan (part c met, exact).  The time reversal \(C=\sigma_z\) acts as \((b_C,b_S,b_3)\mapsto(-b_C,b_S,b_3)\), exchanges \(M\) and \(T\) exactly, and \(C(R)=(-1,0,0)\) is the opposite pole, not a frame (part e met, exact).  The boost is no core algebra map (part d1 not met, blind): every candidate of the stock maps on \(V\) --- rotations about \(b_3\) with rate \(2\) and with rate \(3\), \(J_B\), \(C\), all products, the non-selective step as the projection onto the \(b_C\) axis (r70.2(c)) --- preserves \(b_3\), while the radial boost of r04.2(c) and r70.1(b) changes it (\(R\): \(0\mapsto\tanh 2\varepsilon=0.844041\)); the smallest maximal distance of any candidate to the boost images of all four frames is \(0.9630\), and \(P\) is the only fixed point of the boost.  The set boost of r66.2(b) carries \(R\) to \(M\) on the dictionary through the exact identities above, with the dephasing of r66.4(b) as a further set step and the populations \((1/(1+\beta^2),\beta^2/(1+\beta^2))=(0.7681,0.2319)\) of the matter state (part d2 met with set ingredients, blind).  The heights dictionary is therefore compatible with the stock, but Z2 is not bound to the frame sphere: the boost stays a set ingredient, and Z2 remains its own bit (``the core state is an outcome of the HC measurement in the \(J_B\) channel'', H579) beside the meridian reading (``the core lies on the meridian of the frames'', k852c); the two readings are compatible.
+\emph{Tools.}  Python as the main computation (numpy raster and random states, sympy exact identities, mpmath dps 30), Wolfram|Alpha as a partial independent cross-check: the local Wolfram Engine is not activated (licence; one-time interactive activation pending), the WA API returns exactly \(0\) for \((1-\tanh^2u)/(1+\tanh^2u)-\operatorname{sech}2u\) and itself rewrites \((1-\tanh^2u)/(1+\tanh^2u)\) as \(\operatorname{sech}2u\), the remaining queries ran into the API timeout and were not retried; the full Wolfram script (W1 to W11, exact) is ready and its run stays open until the engine is reactivated.
+
+\subsection*{v5-r91 frames}
+\label{subsec:v5-r91-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H582 (states dictionary, core doublet \((e_0,e_8)\leftrightarrow\) field doublet \((\mathbf E,\mathbf B)\)) & calculation in the algebra on the complexified core plane; the heights \(b_C\) from r70.1, the frame maps of the stock on the dictionary; no measured value, no comparison of quantities across frames beyond the set dictionary & compared with H579 (k852, k852c), r04.1, r04.2(b,c), r27.1, r66.2, r66.4, r70.1 to r70.3, H388, H489, H297, H379\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r91 status}
+\label{subsec:v5-r91-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r91\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set, nothing derived that lowers an entry\\
+H582 (k855, states dictionary carries the frames) & holds in part: parts a, b, c and e met (exact, not blind; two tools, the third open), part d1 not met (blind), part d2 met with set ingredients (blind); the dictionary of heights is compatible with the stock, the boost stays the set mask of r66.2(b) with the set dephasing of r66.4(b); Z2 not bound to the frame sphere, remains its own bit beside the meridian reading; clarified: the complexification is formal (outer \(i\)), no sedenion embedding with \(i=e_1\) (the generator would not be complex-linear)\\
+residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r92, free numbers probably H583, k856 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r91 notes}
+\label{subsec:v5-r91-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{woerterbuch\_\allowbreak zustaende\_\allowbreak h582/\allowbreak} (H582, k855, k855b, advance note commit 1e1235fa before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (not changed by this layer) and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation (\texttt{k855\_\allowbreak test\_\allowbreak h582.py} with output \texttt{k855\_\allowbreak out.txt}; numpy, exact sympy, mpmath dps 30) and the Wolfram|Alpha API as a partial cross-check (\texttt{run/\allowbreak k855b\_\allowbreak out.txt} documents the state; the local engine is not activated, the full script \texttt{k855b\_\allowbreak gegenprobe.wl} with W1 to W11 is ready and stays open); Qiskit not used (no circuit), the HDL/MMA comparison is not applicable (\texttt{RUN\_\allowbreak TAPE} unchanged, no finite selection procedure for the hardware), no stored MMA receipts were retrieved.  Model attribution: hypothesis, criteria, prior-knowledge review, advance note, calculation, cross-check, verdict and text of this layer by Claude Fable 5.2; depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits: the candidate list of part d1 is the stock maps on \(V\), not arbitrary operators (the \(b_3\) invariance is the reason, the list its verification); the dictionary of states and the axis choice stay set (H297, H579); the full Wolfram run is open.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak woerterbuch\_\allowbreak zustaende\_\allowbreak h582/}.
+\par}
+
+\subsection*{v5-r91 ledger and guard update}
+\label{subsec:v5-r91-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r91}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools with the third open; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r91,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r91}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

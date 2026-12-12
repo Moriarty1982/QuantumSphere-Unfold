@@ -1,0 +1,28 @@
+H582 (k855b) · Wolfram-Gegenprobe — Stand 12.12.2026
+=====================================================
+
+STATUS: Die lokale Wolfram Engine ist nicht aktiviert (wolframscript meldet Lizenzproblem,
+beide Installationen; Freischaltung braucht das Wolfram-ID-Passwort des Autors, interaktiv).
+Die vollständige Gegenprobe k855b_gegenprobe.wl liegt fertig bereit und läuft, sobald die
+Engine wieder aktiviert ist (Aufruf über den Wolfram-Evaluator, wie k852b).
+
+Autor-Entscheidung heute: Ersatz über die Wolfram|Alpha-API (mcp_wolfram.wolfram_wa_query).
+
+WA-API-Ergebnisse (Full Results API, 12.12.2026):
+- Simplify[(1-Tanh[u]^2)/(1+Tanh[u]^2) - Sech[2 u]]  ->  0            (exakt; Kern-Identität der
+  Meridian-Höhe: (1-b^2)/(1+b^2) = sech(2 eps) mit b = tanh eps)
+- Simplify[(1-Tanh[u]^2)/(1+Tanh[u]^2) - Cos[2 u]]   ->  sech(2u) - cos(2u)
+  (WA identifiziert (1-tanh^2 u)/(1+tanh^2 u) selbst mit sech(2u); mit u = arctan b folgt
+  cos(2 arctan b) = (1-b^2)/(1+b^2))
+- Zeitlimit der API: Simplify[2 Tanh[u]/(1+Tanh[u]^2) - Tanh[2 u]] sowie die Zahlen- und
+  Instanz-Abfragen liefen mehrfach in den 60-s-Timeout der API (Dienstseite); nicht erneut
+  versucht. Diese Identitäten sind in sympy exakt 0 und in mpmath (dps 30) auf 20 Stellen 0
+  (siehe run/k855_out.txt, Abschnitt H582-mpmath).
+
+Deckungsgleichheit Python/Wolfram damit teilweise:
+- Die strukturellen Identitäten (Norm des Wörterbuchs, J_B-, C-, e^{theta G}-Wirkung mit
+  Faktor 2, Familie -> Meridian) sind in sympy symbolisch exakt 0 und in numpy (2000
+  Zufallszustände + 3601-Raster) < 1e-15; dieselben Formeln stehen in k855b_gegenprobe.wl.
+- WA bestätigt unabhängig die zentrale hyperbolische Identität exakt.
+- Offen bis zur Reaktivierung der Engine: der vollständige WL-Lauf (W1-W11) gegen dieselbe
+  Datei k855b_gegenprobe.wl. Nachholen, sobald wolframscript wieder aktiviert ist.
