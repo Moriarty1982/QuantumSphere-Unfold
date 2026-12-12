@@ -93,3 +93,29 @@ obere Schranke eines Zufalls. Drei Einkleidungen:
 Konsequenz heute: Intervallbreite in jeder Register-Zeile klein gegen Daten-σ (m_W-Spreizung
 ≈ 7,1 MeV vs. σ(m_W) = 13 MeV; Ω_M-Breite 1,1·10⁻⁴ vs. σ(Ω_m) = 7,5·10⁻³). Erst FCC-ee-m_W
 (±1 MeV) würde die Schranke auflösen. Status: Interpretation/Erkundung, nichts hergeleitet.
+
+## 8. Intervall-Seed als Spin-Gleichung (Ergänzung des Autors, 12.12.2026)
+
+Klassisch (exakt, in Lean formalisiert in `formal/QSFormal/Zaehlung.lean`):
+$\Delta J_x\,\Delta J_y \ge \tfrac12\,|\langle J_z\rangle|$ (Robertson; Gleichheit genau für $|m|=j$).
+
+Mit Intervall-Seed — Koeffizient der Schranke intervallwertig statt fest ½:
+$\Delta J_x\,\Delta J_y \ge \beta_{\rm sym}\,|\langle J_z\rangle|$,
+$\beta_{\rm sym}\in[\beta_-,\beta_+]=[\tfrac12\ln 3,\;0{,}5494056410]$,
+als Intervall-Aussage $\Delta J_x\,\Delta J_y \ge [0{,}5493061443,\;0{,}5494056410]\cdot|\langle J_z\rangle|$.
+
+Auf dem Kern-Dublett (Pauli, $J_i=\sigma_i/2$, ħ=1; Bloch-Kugel = Field-Sphere von r70.1 mit
+$(b_C,b_S,b_3)=(\langle\sigma_x\rangle,\langle\sigma_z\rangle,|\langle\sigma_y\rangle|)$):
+$\Delta\sigma_x\,\Delta\sigma_y \ge 2\,\beta_{\rm sym}\,|\langle\sigma_z\rangle|$,
+$2\beta_{\rm sym}\in[1{,}0986122887,\;1{,}0988112820]$.
+
+Konkrete Zahlen (Spin-½ am Pol, $|\langle J_z\rangle|=\tfrac12$): Schranke
+$\beta_{\rm sym}/2 \in [0{,}2746531,\;0{,}2747028]$ statt klassisch $\tfrac14 = 0{,}25$ —
+Lift ~10 %, intrinsisches $\sigma = 2{,}87\cdot10^{-5}\cdot\tfrac12 = 1{,}4\cdot10^{-5}$.
+
+In Lean: `hβ : β ∈ Set.Icc ((1/2) * Real.log 3) 0.5494056410` und
+`∀ β ∈ [β₋, β₊]: ΔJx * ΔJy ≥ β * |⟨Jz⟩|`.
+
+Einordnung: Unschärfe-Lift-Lesart (Minimum ½ → β_sym, GUP-artig). Im Modell selbst wird β_sym
+über Ω_M = β_sym² gelesen; die Spin-Ungleichung wäre eine alternative Lesart, kein
+Register-Eintrag. Status: Erkundung, nichts hergeleitet.
