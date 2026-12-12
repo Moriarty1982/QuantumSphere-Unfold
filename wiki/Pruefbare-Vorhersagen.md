@@ -192,3 +192,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 „Offene Vorhersagen“ auf [Vorhersagen und Tests](Vorhersagen-und-Tests). Alle unter `notes/research/hilbert_shift_felder_2026_11_24/`.
 
 **Nachtrag vom 12.12.2026, v5-r93.** H584/H585 (Vorab 6d46462e) als Runde v5-r93 im Companion: keine neue testbare Vorhersage — keine Register-Zeile ist sensitiv auf die Intervall-Breite 1,11·10⁻⁴ (m_W-Spreizung 7,91 MeV < 13 MeV σ_PDG; Ω_M 1,22·10⁻⁴ << 7,5·10⁻³ σ_DESI). Neue Auflösungsgrenze notiert: FCC-ee (±1 MeV bei m_W) würde die m_W-Zeile innerhalb des Intervalls auflösen. Register v5.13.0 unverändert.
+
+**Nachtrag vom 12.12.2026, v5-r94.** H586 (k859/k859b) als Runde v5-r94 im Companion: keine neue testbare Vorhersage — strukturelle Aussage (Brücke zu externen Sedenion-Papieren ja, kanonische Bijektion nein). Register v5.13.0 unverändert.
