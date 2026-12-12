@@ -1,0 +1,19 @@
+k853b · Ausgabe der Gegenprobe (Wolfram Language über den Evaluator des Wolfram-Dienstes, 11.12.2026; von Hand aus der
+Evaluator-Ausgabe übertragen). Warnung des Dienstes: Symbol::undefined2 (Global symbols "M, M" are undefined), ohne Einfluss.
+Im ersten Aufruf war W7 falsch geklammert (Reduce::naqs, keine Auswertung); W7 wurde mit And @@ Thread[...] wiederholt, das Skript
+enthält die berichtigte Zeile.
+
+W1 Ruhestellen s=+1: True
+W2 Ruhestellen s=-1: True
+W3 Ad(i): u(s,t) -> u(s,t+Pi), jc -> -jc: True
+W4 Ad(kc): u(s,t) -> u(-s, 2ch+Pi-t), jc -> -jc: True
+W5 Ad(jc): jc fest, u(s,t) -> u(-s, 2ch-t): True
+W6 det m(a) = Cos[2a]: True
+W7 keine weiteren Ruhestellen: Loesungen von u.m = 0 mit s^2 = 1 (ch = 0):
+   (s == -1 && c == 0 && ((d == -1 && a == -2 ArcTan[1 - Sqrt[2]]) || (d == 1 && a == 2 ArcTan[1 + Sqrt[2]]))) ||
+   (s == 1 && c == 0 && ((d == 1 && a == -2 ArcTan[1 - Sqrt[2]]) || (d == -1 && a == 2 ArcTan[1 + Sqrt[2]])))
+   [a = -2 ArcTan[1 - Sqrt[2]] = 45 Grad, a = 2 ArcTan[1 + Sqrt[2]] = 135 Grad; also genau vier Ruhestellen:
+    45 Grad bei theta = s*90 Grad, 135 Grad bei theta = -s*90 Grad]
+W8 Ad(p i + q kc) kehrt jc um fuer q^2 != p^2: True
+W9 Bild von i unter Ad(p i + q kc) (Koeffizient von i): (p^2 + q^2)/(p^2 - q^2)
+   [= +1 nur bei q = 0 (Art M), = -1 nur bei p = 0 (Art U); sonst liegt das Bild der Wand nicht in der Familie]

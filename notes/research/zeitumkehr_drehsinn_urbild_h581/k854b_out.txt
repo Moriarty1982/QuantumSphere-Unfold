@@ -1,0 +1,53 @@
+k851b - Ausgabe der Wolfram-Gegenprobe (Wolfram Language, MCP-Kernel, Aufrufe in drei Stuecken wegen der 60-s-Grenze; die Ausgaben stehen hier so, wie der Kernel sie geliefert hat; ausgefuehrt am 11.12.2026).
+Das Skript k851b_gegenprobe.wl enthaelt die Teile 1 und 2 (H578a, Urbilder, Y1-Blocksatz); der Pencil-Versuch (Teil 3) steht unten im Wortlaut der Eingabe beschrieben.
+
+=== Stueck 1: H578a (exakt) ===
+Ad(i) u = {0, s, -Cos[th], -Sin[th]}
+Ad(j) u = {0, -s, Cos[th], -Sin[th]}
+Ad(k) u = {0, -s, -Cos[th], Sin[th]}
+Ad_d(theta) = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, Cos[th], -Sin[th]}, {0, 0, Sin[th], Cos[th]}}
+Ad_d(Pi) == Ad(i): True
+Ad_d == MatrixExp[-theta Kw]: True
+beta(+1) = 0.54941750908093610758  beta(-1) = 0.45873862785060277808
+dim V_i = 8, dim V_k = 8, dim Klein16 = 16
+dim V_i cap V_k = 1
+V_i: D C JL = Ad(k) D: True; V_k: D C JL = Ad(i) D: True; D JL = Ad(j) D: True
+V_i: D G = Gj Ad(i) D: True; V_k: D G = Gj Ad(k) D: True
+Gj.Ad(i) = {{0, 0, 3/2, 0}, {0, 0, 0, -1/2}, {-3/2, 0, 0, 0}, {0, 1/2, 0, 0}}  Gj.Ad(k) = {{0, 0, 3/2, 0}, {0, 0, 0, 1/2}, {-3/2, 0, 0, 0}, {0, -1/2, 0, 0}}
+Eigenwerte (beide): {3 I/2, -3 I/2, I/2, -I/2}
+Sigma {1, 1, -1, 1} bildet V_i auf V_k ab
+Sigma {1, -1, 1, 1} bildet V_i auf V_k ab
+Sigma {-1, 1, -1, -1} bildet V_i auf V_k ab
+Sigma {-1, -1, 1, -1} bildet V_i auf V_k ab
+(Sektorreihenfolge (J_B,X) = (1,1), (1,-1), (-1,1), (-1,-1); Warnung des Kernels nur 'Global symbols undefined' fuer Funktionsnamen, kein Fehler.)
+
+=== Stueck 2: Urbilder der Kraeuselung, exakte Nullraeume von {Raum, D Y = Kw D} (Ausgabe {Dimension, Rang, Kern-Rang, Kw D != 0}) ===
+V_i a=1 (1/2,-1/2): {1, 4, 2, True} (-1/2,1/2): {1, 4, 2, True} (1/2,1/2): {0, 0, 0}
+V_i a=3 (1/2,-1/2): {1, 4, 2, True} (-1/2,1/2): {1, 4, 2, True} (1/2,1/2): {0, 0, 0}
+V_i a=7 (1/2,-1/2): {1, 4, 2, True} (-1/2,1/2): {1, 4, 2, True} (1/2,1/2): {0, 0, 0}
+V_i a=9 (1/2,-1/2): {0, 0, 0} (-1/2,1/2): {0, 0, 0} (1/2,1/2): {0, 0, 0}
+V_i a=15 (1/2,-1/2): {0, 0, 0} (-1/2,1/2): {0, 0, 0} (1/2,1/2): {0, 0, 0}
+V_k a=1 (1/2,-1/2): {0, 0, 0} (-1/2,1/2): {0, 0, 0} (1/2,1/2): {0, 0, 0}
+V_k a=7 (1/2,-1/2): {0, 0, 0} (-1/2,1/2): {0, 0, 0} (1/2,1/2): {0, 0, 0}
+V_k a=9 (1/2,-1/2): {1, 4, 2, True} (-1/2,1/2): {1, 4, 2, True} (1/2,1/2): {0, 0, 0}
+V_k a=10 (1/2,-1/2): {1, 4, 2, True} (-1/2,1/2): {1, 4, 2, True} (1/2,1/2): {0, 0, 0}
+V_k a=15 (1/2,-1/2): {1, 4, 2, True} (-1/2,1/2): {1, 4, 2, True} (1/2,1/2): {0, 0, 0}
+K23: Y=(L8-R8)/2: {8, 4, 2, True}
+K24: Y=(L8-R8)/2: {8, 4, 2, True}
+U-Invarianz V_i: rank U = 2, rank [U, Kw U] = 3  (K_w U nicht in U: Y1 hat hier nach dem Blocksatz kein Urbild)
+U-Invarianz V_k: rank U = 2, rank [U, Kw U] = 3
+
+=== Stueck 3: Pencil-Versuch fuer 'kein Urbild fuer beliebiges (x:y)' (Resultante zweier zufaelliger Determinanten, numerische Wurzeln mit 60 Stellen) ===
+V_i a=1 (Kontrolle, erwartet Treffer bei (+-1/2, -+1/2)): kein Kandidat mit sigma_min < 1e-15, kleinstes sigma_min 0.006642  -> die Kontrolle SCHLAEGT FEHL (die Methode verfehlt die bekannte Loesung; Mehrfachwurzeln/Praezision)
+V_i a=9: 4 reelle x-Wurzeln der Resultante, kleinstes sigma_min 1.002 (kein Treffer, aber ohne bestandene Kontrolle nicht beweiskraeftig)
+V_k a=1: 10 reelle x-Wurzeln, kleinstes sigma_min 1.003 (dito)
+V_k a=9 (Kontrolle): kein Kandidat < 1e-15, kleinstes sigma_min 0.1699  -> Kontrolle SCHLAEGT FEHL
+Folgerung: Teil 3 liefert in Wolfram KEINE belastbare Aussage ueber das Fehlen; das Fehlen fuer allgemeines (x:y) ist hier nur numerisch (Python) und fuer die C-Paritaet exakt begruendet (siehe k851_out.txt, b0.3 und die Folgerung D(CYC - zeta Y) = 0).
+
+=== Stueck 4: Y3 (Summen ueber Fano-Geraden bzw. alle sieben a), exakt mit Sqrt[n] im Koeffizienten (Ausgabe {Dimension, Rang, Kern-Rang}) ===
+V_i T={1,2,3} Y=(L-R)/(2 Sqrt[3]): {1, 4, 2}   (L+R): {0, 0, 0}
+V_i T={3,5,6} Y=(L-R)/(2 Sqrt[3]): {1, 4, 2}   (L+R): {0, 0, 0}
+V_i T={1..7}  Y=(L-R)/(2 Sqrt[7]): {1, 4, 2}   (L+R): {0, 0, 0}
+V_k T={9,10,11}: {1, 4, 2};  T={11,13,14}: {1, 4, 2};  T={9..15}: {1, 4, 2}
+V_i oben T={9,10,11}: {0, 0, 0};  T={9..15}: {0, 0, 0}
+V_k unten T={1,2,3}: {0, 0, 0};  T={1..7}: {0, 0, 0}
