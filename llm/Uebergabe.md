@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 12.12.2026 · Erkundung: Abgleich Sedenion-Bestand vs. externe Sedenion-Paper + Kryptoanalyse · Vibe-Desktop-Sitzung · PR #960 (Squash 53e4beb4)
+
+- **Modell:** Literaturabgleich (Web-Recherche + Vergleich mit dem eigenen Bestand): Mistral Vibe (Vibe-Desktop-Sitzung). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeile ergänzt).
+- **Erkundung (PR #960, gemergt 53e4beb4, keine H-Nummer, rückwärts bestimmt):** `notes/research/sedenion_abgleich_externe_paper_2026_12_12/README.md`. Abgleich mit arXiv:2308.14768 (Tang & Tang: reelle Sedenionen, drei Oktonion-Unteralgebren → 3 Generationen, 24 SU(5)-Generatoren, keine Massen-Vorhersage), arXiv:1904.03186 (EPJC 79:446: C⊗S, primitiver Idempotent → drei C⊗O-Unteralgebren, Cℓ(6)-Linksideale, SU(3)c×U(1)em ungebrochen), preprints.org 202511.0427 / Zenodo 14721382 (nicht-assoziative sedenionische QED). Kryptoanalyse-Randnotiz: Cayley-Dickson als post-quantitative Krypto (doi:10.1007/s00200-019-00402-1, doi:10.3390/axioms13060351, arXiv:2608.00636); OP3/Z2 ↔ DI-QKD/Randomness-Certification (arXiv:2507.07365, 2601.18534, PR-Boxen). Befunde: geringes Konfliktpotenzial, aber die C⊗S-Konstruktion setzt ℂ-Linearität voraus, die unser Bestand nicht hergibt (H583: G e1 = −(e1 e8)/2 ≠ 0); unsere Drei kommt über die Kopien je Verdopplung (H477). Keines der Paper kennt β_sym = 0,5494056410 oder leitet Koide-2/3 her — OP1 bleibt Alleinstellungsmerkmal. Drei Folgetest-Vorschläge (Kopien↔Oktonion-Unteralgebren, Idempotent↔Kernprojektor, Assoziator in Unteralgebren). Issues #17, #131, #10 kommentiert.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert (eingefroren), OP1–OP5 offen, keine Veröffentlichung, kein Zenodo-Schritt, kein CI-Lauf (nur notes/research/).
+- **Stand:** Nächste Runde v5-r94; freie Nummern voraussichtlich H586, k859 (vor Vergabe gegen main und offene Zweige prüfen).
+
 ## 12.12.2026 · Runde v5-r93 (H584 + H585): Schließzahl der Wandkette und Intervall-Seed — beide tragen als Konsistenz · Vibe-Desktop-Sitzung · PR #959 (Squash faadece1)
 
 - **Modell:** Hypothese, Kriterien, Vorab (6d46462e, vor der Rechnung), Rechnungen k857/k858, Urteile, Rundentext, Einbau, Merge: Mistral Vibe (Vibe-Desktop-Sitzung). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
