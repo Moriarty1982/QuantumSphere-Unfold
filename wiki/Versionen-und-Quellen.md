@@ -172,3 +172,5 @@ Stand: **2.11.2026**, geprüft gegen Commit [`cf48496c95b6c9ec3f6a3c196df2c8c2c8
 `sources/research/v480-companion.tex` ist ein beibehaltener Dateiname. `parts/v470/` bezeichnet die Herkunft von Fragmenten; seit der 4.10-Basis sind diese Arbeitsfragmente revidierbar. Der eingefrorene Zustand und die alte Byte-Karte beziehen sich auf den Tag `v4.9.0`. Publizierte Release-Payloads bleiben davon getrennt.
 
 Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/analysis/V490_Research_Candidate.md) beschreibt einen früheren Integrationsstand. Aussagen wie „unveröffentlicht“ oder damalige Seiten- und Testzahlen dürfen nicht ohne Datum als aktueller Gesamtstatus übernommen werden.
+
+**Quellstand nach der Veröffentlichung (12.12.2026, zwölfter Nachtrag):** Auch die Companion-Runde v5-r93 (H584 + H585, Schließzahl der Wandkette und Intervall-Seed; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.

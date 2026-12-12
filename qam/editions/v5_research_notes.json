@@ -1883,5 +1883,17 @@
       "Source-only layer; registers v5.9.0–v5.13.0 unchanged; seed list 6 numbers, 1 bit, 8 settings unchanged; OP1–OP5 open; no release, no DOI"
     ],
     "status": "recorded; parts a and b not met (exact, not blind), part c confirmed; no comparison with new data"
+  },
+  {
+    "id": "layer-v5-r93-schliesszahl-intervall",
+    "path": "notes/research/schliesszahl_intervall_h584_h585/Ergebnis_H584_H585.md",
+    "title": "Layer v5-r93: Closing number of the wall chain and the interval seed (H584, H585)",
+    "excerpt": "Zwei Tests vom 12.12.2026 (Vorab-Notiz Commit 6d46462e vor der Rechnung): H584 (k857) traegt als Konsistenz — Schliesszahl beta_S = 0,549417509080936 (k581/H545) liegt Delta = 1,19e-5 = 0,19 sigma (kombinierte Messung k526/k527, sigma = 6,1e-5) vom Register 0,5494056410 entfernt, folgt aus dem Bestand (tau_0 = -2 arctan(3/sqrt2), k581(i)), kein zweiter Wert. H585 (k858) traegt als Konsistenz — Intervall-Seed [1/2 ln3, beta_S] = [0,5493061443, 0,5494175091], Breite 1,11e-4: keine Register-Zeile sensitiv (m_W-Spreizung 7,91 MeV < 13 MeV sigma_PDG; Omega_M = beta^2 Spreizung 1,22e-4 << 7,5e-3 sigma_DESI); FCC-ee (+-1 MeV) wuerde die m_W-Zeile aufloesen. Wolfram-MCP am 12.12.2026 getestet und down (k855b/k856b bleiben offen; exakte Identitaeten per sympy/mpmath gedeckt).",
+    "assumptions": [
+      "Two tests of 12 December 2026 (H584, H585; k857, k858; advance note commit 6d46462e of 12 December 2026 before the calculation; numbers fixed against main dc943ee8 and open branches).",
+      "Python (numpy) as main computation; Wolfram MCP down (even '2+2' hangs; local engine not activated); exact identities covered by sympy/mpmath; k855b/k856b open.",
+      "Sensitivity test uses the documented beta-dependences (dm_W/dbeta ~ 71 GeV, Omega_M = beta^2) and measured sigma scales (PDG m_W 13 MeV, DESI Omega_m 7.5e-3, k526/k527 sigma(beta) = 6.1e-5) fixed in advance; no new measurement enters."
+    ],
+    "status": "holds as consistency statement for both tests; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r94 (free numbers probably H586, k859); source-only, no DOI, no release; label sec:v5-r93-schliesszahl-intervall."
   }
 ]

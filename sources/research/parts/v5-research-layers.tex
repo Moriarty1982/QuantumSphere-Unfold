@@ -13656,3 +13656,89 @@ R_{\rm glob}^{(v5\text{-}r92,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r93: Closing Number of the Wall Chain and the Interval Seed (H584, H585)}
+\addcontentsline{toc}{section}{v5-r93: Closing Number of the Wall Chain and the Interval Seed (H584, H585)}
+\label{sec:v5-r93-schliesszahl-intervall}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r92 closed the follow-up of H582 and left one open follow-up in the wiki note: whether the wall-chain closing number \(\beta_S=0.5494175\) (k581/H545) can be derived exactly against the register \(\beta_{\rm sym}=0.5494056\) (OP1/OP2).  The interval seed Z1 of the Koide/PDG exploration (\(\beta\in[\tfrac12\ln3,\beta_{\rm sym}]\)) raises the same question in interval form.  Two tests of 12 December 2026 answer both: H584 (k857) and H585 (k858), each with an advance note.  They are recorded here as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers, including v5-r92, and the earlier notes are not rewritten.
+\emph{Numbers.}  The tests carry their own numbers H584, H585 and k857, k858, fixed in advance against main (dc943ee8) and open branches (advance note commit 6d46462e of 12 December 2026, before the calculation).  This layer is v5-r93, after v5-r92.
+
+\noindent\textbf{Source-only status.}
+This v5-r93 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) and of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) are not touched: no row moves, no value moves.  The exchange of the setting Z4 of Section~\ref{sec:v5-r83-seed-order-z4} is not touched either.  H584 and H585 are exploration H-numbers like H583, not register rows.
+
+Notation as in v5-r92: \(\beta_{\rm sym}=0.5494056410\), \(\tfrac12\ln3=0.5493061443\), \(\varepsilon=\operatorname{artanh}\beta_{\rm sym}\), \(2\alpha=57.569280139863986705^{\circ}\); the wall-chain closing number \(\beta_S\) of k581/H545 from \(1/\beta_S=2-\arctan(3/\sqrt2)/(2\pi)\) with the twist \(\tau_0=-2\arctan(3/\sqrt2)\) of k581(i) and the Hopf-layer ratio \(r/R=\beta\).  Measurement scales: \(dm_W/d\beta\approx71\,\mathrm{GeV}\) (H15), \(\sigma_{\rm PDG}(m_W)=13\,\mathrm{MeV}\), \(\sigma_{\rm DESI}(\Omega_m)=7.5\cdot10^{-3}\), combined \(\sigma(\beta)=6.1\cdot10^{-5}\) (k526/k527).
+
+\subsection*{v5-r93 strand: closing number and interval seed (H584, H585)}
+\label{subsec:v5-r93-strand}
+
+\paragraph{Test H584 / v5-r93.1 (follow-up of k581/H545, OP1/OP2 open, k857; folder \texttt{schliesszahl\_\allowbreak intervall\_\allowbreak h584\_\allowbreak h585/}; advance note \texttt{Vorab\_\allowbreak H584.md} commit 6d46462e before the calculation; dated 12 December 2026).  Holds as a consistency statement.  Exact, not blind.}
+The wall chain closes with \(1/\beta_S=2-\arctan(3/\sqrt2)/(2\pi)=1.820109449501886\), i.e. \(\beta_S=0.549417509080936\).  Against the register: \(\Delta=\beta_S-\beta_{\rm sym}=1.19\cdot10^{-5}=0.19\,\sigma\) of the combined measurement (k526/k527, \(\sigma(\beta)=6.1\cdot10^{-5}\)).  The twist \(\tau_0=-2\arctan(3/\sqrt2)=-2.2605713275803962\) comes from the stock (k581(i), Hopf layer \(r/R=\beta\)), so the closing number follows from the stock and is no second value beside the register — it is a consistency requirement, lying inside the measurement resolution of the register.  \(\Delta(\beta_S-\tfrac12\ln3)=1.11\cdot10^{-4}\), \(\Delta(\beta_{\rm sym}-\tfrac12\ln3)=9.95\cdot10^{-5}\).
+
+\paragraph{Test H585 / v5-r93.2 (interval seed Z1, k858; advance note \texttt{Vorab\_\allowbreak H585.md} commit 6d46462e before the calculation; dated 12 December 2026).  Holds as a consistency statement.  Exact, not blind.}
+With both \(\beta\) values admissible, the interval seed extends to \(\beta\in[0.5493061443,\,0.549417509080936]\), width \(1.11\cdot10^{-4}\).  Sensitivity of the register rows to this width: \(m_W\) (H15): spread \(71\,\mathrm{GeV}\times1.11\cdot10^{-4}=7.91\,\mathrm{MeV}<\sigma_{\rm PDG}=13\,\mathrm{MeV}\) --- not sensitive (restricted to \([\tfrac12\ln3,\beta_{\rm sym}]\): 7.06 MeV, also not sensitive); \(\Omega_M=\beta^2\): \([0.30173724,0.30185960]\), spread \(1.22\cdot10^{-4}\ll\sigma_{\rm DESI}=7.5\cdot10^{-3}\) --- not sensitive; Koide: \(\beta_S\) deviates \(1.19\cdot10^{-5}\) from the register, inside the combined resolution \(6.1\cdot10^{-5}\).  No register row is sensitive today; FCC-ee (\(\pm1\,\mathrm{MeV}\) at \(m_W\)) would resolve the \(m_W\) row (spread 7.9 MeV).  The interval seed is recorded for future precision measurements; it changes no testable prediction today.
+\emph{Tools.}  Python as the main computation (numpy; script and output in the layer folder).  Wolfram MCP tested on 12 December 2026 and down (\texttt{wolfram\_eval} hangs, local engine not activated; \texttt{wolfram\_status}/\texttt{wa\_short}/\texttt{wa\_query} fail against the 60 s program budget, even ``2+2''); the exact identities stay covered by sympy/mpmath, and the earlier WA-API success (\((1-\tanh^2u)/(1+\tanh^2u)-\operatorname{sech}2u=0\)) stands; k855b/k856b remain open.
+
+\subsection*{v5-r93 frames}
+\label{subsec:v5-r93-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H584 (k857, closing number of the wall chain) + H585 (k858, interval seed) & exact arithmetic on the register values; interval propagation through the \(\beta\)-dependent rows; measured values only as \(\sigma\) scales (PDG, DESI, NuFIT, k526/k527) & follow-up of k581/H545 and of the Koide/PDG exploration (Z1); compared with H15, H102, H9, H96, H112, k526/k527\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r93 status}
+\label{subsec:v5-r93-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r93\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set\\
+H584 (k857, closing number \(\beta_S=0.549417509080936\) of the wall chain) & holds as consistency: follows from the stock (k581(i)), \(\Delta=1.19\cdot10^{-5}=0.19\,\sigma\) of the combined measurement (k526/k527); no second value\\
+H585 (k858, interval seed \(\beta\in[\tfrac12\ln3,\beta_S]\), width \(1.11\cdot10^{-4}\)) & holds as consistency: no register row sensitive today (\(m_W\) spread 7.91 MeV \(<13\) MeV \(\sigma\); \(\Omega_M\) spread \(1.22\cdot10^{-4}\ll7.5\cdot10^{-3}\)); FCC-ee \(\pm1\,\)MeV would resolve the \(m_W\) row\\
+residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r94, free numbers probably H586, k859 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r93 notes}
+\label{subsec:v5-r93-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{schliesszahl\_\allowbreak intervall\_\allowbreak h584\_\allowbreak h585/\allowbreak} (H584, H585, k857, k858, advance note commit 6d46462e before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (not changed by this layer) and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation (numpy; small exact arithmetic, no sampling).  Wolfram MCP tested and down (see strand); k855b/k856b stay open; exact identities covered by sympy/mpmath.  Qiskit not used, the HDL/MMA comparison is not applicable (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, criteria, prior-knowledge review, advance note, calculation and verdict by Mistral Vibe (Vibe Desktop session); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits: the sensitivity test uses the documented \(\beta\)-dependences (\(dm_W/d\beta\approx71\,\mathrm{GeV}\), \(\Omega_M=\beta^2\)) and the measured \(\sigma\) scales as fixed in advance; no new measurement enters.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak schliesszahl\_\allowbreak intervall\_\allowbreak h584\_\allowbreak h585/}.
+\par}
+
+\subsection*{v5-r93 ledger and guard update}
+\label{subsec:v5-r93-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r93}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools with the third open; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r93,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r93}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
