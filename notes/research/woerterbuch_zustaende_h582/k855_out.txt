@@ -1,0 +1,96 @@
+====================================================================================================
+H582-0  reelle Einschraenkungen auf V = span{e0,e8} (nicht blind, Handrechnung)
+====================================================================================================
+JB|V   = [[0,1],[1,0]] (sigma_x, H388):        max Rest 0.0e+00
+C|V    = [[1,0],[0,-1]] (sigma_z):              max Rest 0.0e+00
+G_dial|V = [[0,1],[-1,0]] = -R8|V:              max Rest 0.0e+00
+L8|V = R8|V = [[0,-1],[1,0]]:                   max Rest 0.0e+00
+L8^-1 R8|V = Identitaet (Kern-Projektor):       max Rest 0.0e+00
+G_clock = -(3/2)R8 (H489) hat dieselben Eigenvektoren wie G_dial auf V (Faktor 3/2): Rest 0.0e+00
+JB e0 = e8, JB e8 = e0, C e0 = e0, C e8 = -e8:  max Rest 0.0e+00
+G_dial^2|V = -1 (Drehgenerator):                max Rest 0.0e+00
+
+Konstanten: beta_sym = 0.5494056, eps = artanh(beta_sym) = 0.6175295, gamma_L = cosh 2eps = 1.8646996
+            sech 2eps = 1/gamma_L = 0.536279415, chi_M = arccos(1/gamma_L) = 57.5693 Grad, 2*alpha (tan alpha = beta_sym) = 57.5693 Grad
+
+====================================================================================================
+H582a  Hoehen: Familie psi(chi) = (1, e^{i chi})/sqrt2 auf der Feld-Kugel r70.1 (nicht blind)
+====================================================================================================
+Raster 3601 Punkte: max |Norm - 1| = 3.3e-16;  max Abstand zum Meridian (cos chi, 0, |sin chi|) = 3.3e-16
+  Frame R  bei chi =    0.0000 Grad: (b_C, b_S, b_3) = ( 1.000000, +0.0e+00,  0.000000)   Soll r70.1(c): ( 1.000000, 0,  0.000000)   Rest 2.2e-16
+  Frame M  bei chi =   57.5693 Grad: (b_C, b_S, b_3) = ( 0.536279, +0.0e+00,  0.844041)   Soll r70.1(c): ( 0.536279, 0,  0.844041)   Rest 1.6e-16
+  Frame P  bei chi =   90.0000 Grad: (b_C, b_S, b_3) = ( 0.000000, +0.0e+00,  1.000000)   Soll r70.1(c): ( 0.000000, 0,  1.000000)   Rest 2.3e-16
+  Frame T  bei chi =  122.4307 Grad: (b_C, b_S, b_3) = (-0.536279, +0.0e+00,  0.844041)   Soll r70.1(c): (-0.536279, 0,  0.844041)   Rest 2.2e-16
+  Identitaeten numerisch: cos 2alpha - sech 2eps = 2.2e-16, sin 2alpha - tanh 2eps = 1.1e-16 (exakt unten in sympy)
+
+====================================================================================================
+H582b  J_B (sigma_x auf V): (b_C,b_S,b_3) -> (b_C,-b_S,b_3), Frames fix (r70.1(d)) (nicht blind)
+====================================================================================================
+  2000 Zufallszustaende: max ||D(J_B psi) - (b_C,-b_S,b_3)|| = 0.0e+00
+  Alle vier Frames fix unter J_B:                max Rest 2.3e-16
+
+====================================================================================================
+H582c  Dualitaetsdrehung e^{theta G}: Rotation der Kugel um die b_3-Achse um 2*theta (r04.2(b), r70.2(d)) (nicht blind)
+====================================================================================================
+  2000 Zufallszustaende x Zufallstheta: max ||D(e^{th G} psi) - R_{b3}(2th) D(psi)|| = 6.7e-16
+  Frame R  unter e^{alpha G} (alpha = 28.7846 Grad): ( 0.536279,  0.844041,  0.000000)   b_3 erhalten: Rest 0.0e+00
+  Frame M  unter e^{alpha G} (alpha = 28.7846 Grad): ( 0.287596,  0.452642,  0.844041)   b_3 erhalten: Rest 0.0e+00
+  Frame P  unter e^{alpha G} (alpha = 28.7846 Grad): ( 0.000000,  0.000000,  1.000000)   b_3 erhalten: Rest 2.2e-16
+  Frame T  unter e^{alpha G} (alpha = 28.7846 Grad): (-0.287596, -0.452642,  0.844041)   b_3 erhalten: Rest 1.1e-16
+  R unter e^{alpha G} -> (cos 2alpha, sin 2alpha, 0), der Wandpunkt von r70.2(d) Route 2: Rest 0.0e+00
+
+====================================================================================================
+H582e  Zeitumkehr C (sigma_z auf V): (b_C,b_S,b_3) -> (-b_C,b_S,b_3), M<->T (r70.1(d)) (nicht blind)
+====================================================================================================
+  2000 Zufallszustaende: max ||D(C psi) - (-b_C,b_S,b_3)|| = 0.0e+00
+  C(M-Zustand) = T-Punkt: Rest 1.6e-16;  C(R) = Gegenpol (-1,0,0) (kein Frame): Rest 2.2e-16
+
+====================================================================================================
+H582d1  Schub aus der Kern-Algebra? (BLIND) Kandidaten gegen den radialen Schub r04.2(c)/r70.1(b)
+====================================================================================================
+Bekannte Wirkung (Feldseite): Scheibe b -> b/cosh 2eta (r04.2(c)); Kugel-Meridian: (b_C,0,b_3) -> (b_C sech 2eta, 0, sqrt(1-b_C^2 sech^2 2eta));
+aus dem Pol R mit eta = eps: R -> (sech 2eps, 0, tanh 2eps) = M-Punkt (r70.1(b,c)).
+  Kontrolle: nichtselektiver Schritt = Projektion auf die b_C-Achse (r70.2(c)), 100 Zufallszustaende: max Rest 2.2e-16
+  Kandidat bildet ALLE vier Frames zugleich auf ihre Boost-Bilder ab? Kleinste Maximal-Abstaende:
+    C e^{1.5708 G}                       max-Abstand 0.963037
+    J_B C e^{1.5708 G}                   max-Abstand 0.963037
+    e^{3.1416 G}                         max-Abstand 0.963037
+    J_B e^{3.1416 G}                     max-Abstand 0.963037
+    1                                    max-Abstand 0.963037
+  Invariante: alle Gruppen-Kandidaten (Drehungen um b_3 inkl. Rate 3, J_B, C, Produkte) erhalten b_3: bestaetigt
+  Der Schub veraendert b_3 (R: 0 -> tanh 2eps = 0.844041) und ist keine Drehung; P ist sein einziger Fixpunkt.
+  Fazit d1: keine Kern-Algebra-Abbildung reproduziert den Schub (kleinster Maximal-Abstand 0.9630)
+
+====================================================================================================
+H582d2  Gesetzter Boost r66.2(b) (Rapiditaet eps, Maske H45) auf dem Woerterbuch (BLIND)
+====================================================================================================
+  r66.2(b): Boost mit Geschwindigkeit beta_sym, Rapiditaet eps (Maske H45); r66.4(a): Bildwinkel 2alpha, cos 2alpha = 1/gamma_L;
+  r66.4(b): Populationen (1/(1+b^2), b^2/(1+b^2)) = (0.7681, 0.2319), nach gesetzter Entphasung Bloch-Laenge 1/gamma_L = 0.536279.
+  Auf dem Meridian entspricht der gesetzten Rapiditaet eps genau der Familienpunkt chi = 2alpha (Identitaeten exakt unten):
+  R -> M auf der Kugel des Woerterbuchs. Jede gesetzte Zutat genannt: Boost-Maske (r66.2(b)), Entphasung (r66.4(b)).
+
+====================================================================================================
+H582-sympy  Exakte Pruefung (b = beta_sym symbolisch)
+====================================================================================================
+  Norm: b_C^2+b_S^2+4(Im ab*)^2 - (|a|^2+|b|^2)^2 -> 0
+  e^{th G}: b_C' - (b_C cos 2th - b_S sin 2th) -> 0
+  e^{th G}: b_S' - (b_S cos 2th + b_C sin 2th) -> 0
+  e^{th G}: (Im ab*)' - Im ab*               -> 0
+  J_B: b_C'-b_C -> 0; b_S'+b_S -> 0; (Im ab*)'+Im ab* -> 0
+  C  : b_C'+b_C -> 0; b_S'-b_S -> 0; (Im ab*)'+Im ab* -> 0
+  cos 2alpha - (1-b^2)/(1+b^2) -> 0 ; sin 2alpha - 2b/(1+b^2) -> 0
+  mit b = tanh(u):  (1-b^2)/(1+b^2) - sech(2u) -> 0 ; 2b/(1+b^2) - tanh(2u) -> 0
+  Familie (1, e^{i chi})/sqrt2: b_C -> cos(chi) ; b_S -> 0 ; b_3 = |sin chi| (Kugel, Nordhalbkugel)
+
+H582-mpmath  Unabhaengige Zahlen-Gegenprobe (mpmath, dps 30, andere Bibliothek als numpy)
+  gamma_L = 1.8646995798675325691
+  1/gamma_L = 0.53627941508467522494   (numpy: 0.536279415084675)
+  2*alpha = 57.569280139863986705 Grad   (numpy: 57.5692801399)
+  cos(2 alpha) - sech(2 eps) = 0.0 ; sin(2 alpha) - tanh(2 eps) = 0.0
+  K = 1/(3 cos^2 th) am 45-Strahl: 0.66666666666666666667 (Soll 2/3)
+
+URTEIL (Vorab-Regel): a, b, c, e erfuehlt (exakt erwartet, Reste < 1e-10); d1 nicht erfuehlt (Invariante b_3, kein
+Kandidat bildet alle Frames zugleich auf ihre Boost-Bilder ab, kleinster Maximal-Abstand 0.9630); d2 erfuehlt mit
+gesetzter Zutat (Rapiditaet eps = Maske H45, Entphasung r66.4(b) gesetzt).
+=> 'traegt teilweise': Woerterbuch vertraeglich (Hoehen, J_B, Drehung, Zeitumkehr tragen); der Schub kommt weiterhin
+   aus der gesetzten Maske r66.2(b). Z2 bleibt Bit neben der Kugel-Lesart; Seed-Liste unveraendert.
