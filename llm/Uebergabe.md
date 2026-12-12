@@ -1,6 +1,6 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 12.12.2026 · H581 (k854, festgeschrieben als H578/k851): Die Zeitumkehr C auf der Wand, Urbild der Kräuselung und Drehsinn, nur umbenannt · Claude-Thread · PR #NNN
+## 12.12.2026 · H581 (k854, festgeschrieben als H578/k851): Die Zeitumkehr C auf der Wand, Urbild der Kräuselung und Drehsinn, nur umbenannt · Claude-Thread · PR #952
 
 - **Modell:** Hypothese, Kriterium, Vorwissen, Vorab und Urteil: Claude Fable 5.2 (Claude Code Cloud-Thread), Denktiefe nicht dokumentiert; Rechnung k854, Gegenprobe, Notizen und Umnummerierung: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
 - **Nummern:** Der Test wurde als H578/k851 festgeschrieben (Vorab Commit e03fce80, 11.12.2026 22:47 UTC; Rechnung Commit 96993274). Während der Rechnung belegte der offene PR 948 (Quasikristall, Lichtlinie) die Nummer H578 (und k851), und H580 (k853, Runde v5-r89, Merge 23:04 UTC) beantwortete dieselbe Frage parallel. Der Test wird deshalb als **H581/k854** geführt: Ordner `notes/research/zeitumkehr_drehsinn_urbild_h581/`, k851* zu k854* umbenannt, Skript nicht neu ausgeführt, die Ausgaben tragen im Text noch k851/H578, die Vorab-Notiz behält ihren Dateinamen `Vorab_H578_Zeitumkehr_Blattwechsel.md` und ist inhaltlich unverändert. Die Vorwissen-Prüfung der Vorab-Notiz konnte H580 nicht finden, weil H580 parallel entstand; H581 ist insoweit eine Doppelung und bestätigt H580 unabhängig (komplexe Räume V_i und V_k statt des reellen Rasters; Art M = V_i, Art U = V_k).
