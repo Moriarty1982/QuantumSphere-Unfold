@@ -1,0 +1,33 @@
+=== Restriktionen auf V = span(e0,e8) ===
+L8|V = [[0.0, -1.0], [1.0, 0.0]]
+R8|V = [[0.0, -1.0], [1.0, 0.0]]
+C|V = [[1.0, 0.0], [0.0, -1.0]]
+JB|V = [[0.0, 1.0], [1.0, 0.0]]
+X|V = [[0.0, 1.0], [1.0, 0.0]]
+JL|V = [[1.0, 0.0], [0.0, 1.0]]
+G|V = [[-0.0, 1.5], [-1.5, -0.0]]
+Gdial|V = [[-0.0, 1.0], [-1.0, -0.0]]
+
+Algebra auf V: Dimension 4 (M_2(R) = 4; Basis z. B. I, sx, sz, sx*sz)
+(a) Algebra auf V = M_2(R); schiefsymmetrischer Anteil 1-dim = span{Jm}, Jm = [[0.0, -1.0], [1.0, 0.0]]
+    -> Drehung e^{th x} genau fuer x = c*Jm: NUR um die b_3-Achse. KEINE Drehung um b_C oder b_S.
+    symmetrische spurfreie Elemente (sx, sz; Boost-Typ) existieren, sind aber keine Drehungen. Kriterium (a): NICHT erfuellt.
+
+Kontrolle: e^(alpha*Gdial) R = [-0.84404051  0.53627942  0.        ]  (Soll A = [0.53627942, 0.84404051, 0] = Route 2, Randscheibe)
+Kontrolle: e^(0.5 sx) R = [1.17520119 1.         0.        ]  (Boost-Typ: bewegt in b_S-Richtung, b_3 bleibt 0)
+    numerischer Check: Drehungen der Algebra mit R->M: 0 Treffer (erwartet 0, da b_3 erhalten bleibt)
+
+(b) G e1 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] (Norm 5.00e-01); G e8 = [1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    i = L_e1 wuerde fordern: G(e1*e8) = e1*(G e8) = [0.0, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], aber G(e1 e8) = G @ mul(E[1], E[8]) = [0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    -> Berichtigung zur H582-Notiz: G e1 = -0.5*e9 = -(e1 e8)/2 (NICHT 0); C-Linearitaet scheitert trotzdem:
+       G(e1 e8) = 0.5 e1 != 1.5 e1 = e1 (G e8). Das aeussere i ist kein Algebra-Element. Kriterium (b): NICHT erfuellt.
+
+(c) Randscheibe (b_3=0) und Meridian (b_S=0) sind Grosskreise durch R=(1,0,0) und C(R)=(-1,0,0).
+    Schub R->M = (1,0,0)->(0.536279,0,0.844041) = Drehung um b_S-Achse um -57.5693 deg.
+    A->M = Drehung um b_C-Achse um +90 deg. Beides nicht im Bestand (nur b_3). Kriterium (c): Geometrie bestaetigt.
+
+=== Urteil nach Vorab-Regel ===
+(a) nicht erfuellt: keine Drehung um b_C/b_S im Bestand (nur b_3, e^{th Gdial}).
+(b) nicht erfuellt: aeusseres i kein Algebra-Element (Berichtigung zu H582: G e1 = -(e1 e8)/2 != 0, und G(e1 e8) != e1 G e8).
+(c) bestaetigt: Schub R->M braucht b_S-Drehung; Randscheibe und Meridian bleiben verschiedene Grosskreise.
+=> Schub bleibt gesetzte Maske r66.2(b); Z2 bleibt eigenes Bit (OP3 offen).
