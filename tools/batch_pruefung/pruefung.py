@@ -51,6 +51,9 @@ Regeln des Repos (Auszug):
 - Das Vorhersage-Register der veröffentlichten Version bleibt eingefroren; Änderungen stehen nur in einer neuen Version mit Begründung. Offene Probleme OP1–OP5 dürfen nicht als geschlossen dargestellt werden.
 - H-Nummern (Hypothesen) und k-Nummern (Rechnungen) sind je einmalig; Doppelvergaben sind Fehler. Notizen nennen Rechenwerkzeug, Ausgabe-Dateien und Grenzen des Ergebnisses.
 - Nachträglich Hinzugefügtes (Nachtrag, „c“-Teile) muss als nachträglich gekennzeichnet sein.
+- Die Seed-Liste unten ist der HEUTIGE Stand. Eine Notiz nennt den Stand ihrer eigenen Runde (die Zahl der Setzungen, Bits und Zahlen war früher größer, z. B. 7/2/11 bis v5-r08, 7/2/9 bis v5-r22, 6/1/9 in v5-r23 bis v5-r25, 6/1/8 ab v5-r26). Melde eine abweichende Zählung nur, wenn sie innerhalb der Notiz selbst nicht zu ihrem Datum passt, nicht als Abweichung zur heutigen Liste.
+- Mehrere Zähler in einer Notiz (z. B. Prüfungen je Werkzeug oder Teil) sind kein Widerspruch, wenn sie verschiedene Läufe oder Formulierungen betreffen.
+- Schwere „hoch“ nur bei einem belegbaren Widerspruch in Zahlen oder Urteil, den das Kurzzitat zeigt. Auslegungsfragen, die die Notiz selbst offen benennt (z. B. „Urteilsvorschlag“ gegen „Urteil“), sind höchstens „niedrig“.
 
 Prüfpunkte:
 1. widerspruch: Widerspruch zwischen Vorab-Kriterium (Teile a, b, c; erfüllt/nicht erfüllt) und dem Urteil bzw. der Zusammenfassung in der Ergebnis-Notiz; interne Widersprüche (Zahlen, Zähler wie „3 von 5“, Teilurteile gegen Gesamturteil).
