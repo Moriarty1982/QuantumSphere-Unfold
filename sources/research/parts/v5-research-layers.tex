@@ -13204,6 +13204,90 @@ R_{\rm glob}^{(v5\text{-}r87,+)}=(0,1,1,1,1),
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 
+\label{sec:v5-r88-core-axis-dictionary-types}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r87 (Section~\ref{sec:v5-r87-core-word-marks-copy-z3}) closed the strand Z2 from the word side: the marks of the core words are not an orbit of the copy \(\mathbb Z_3\) (H576).  Two further tests with an advance note, both of 11 December 2026, ask the neighbouring question from the dictionary side, the choice of the dictionary of the core axis to the wall: H575 (does G, the time reversal C and the frame exchange \(J_B\) together fix the dictionary D1 against DW?) and H577 (does a single dictionary on core and directions, 16 dimensions, carry L8, R8 and C, and does it fix the position of the core axis?).  Both are recorded here as they stand.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers, including v5-r87, and the earlier notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r88 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) and of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) are not touched: no row moves, no value moves.  The exchange of the setting Z4 of Section~\ref{sec:v5-r83-seed-order-z4} is not touched either.  H575 and H577 are exploration H-numbers like H538 and H539, not register rows.
+
+Notation as in v5-r87 and v5-r85: \(\mathbb S=\mathbb R^{16}\) with real matrices, the sedenions with L8, R8, \(C=C_{16}\), \(J_B=L8\cdot C\), \(X=R8\cdot C\), \(J_L=L8^{-1}R8\), \(G=-L8/2-R8\) (H570/k840); the core (plane \(\mathrm{span}\{e_0,e_8\}\)), the wall algebra (real \(2\times2\) matrices with \(i,j,k\), complexified, \(e_\pm=(1\pm j)/2\), the nilpotent matrix units \(n_\pm\), \(G_j=-L(j)/2-R(j)\), the conjugation \(\kappa\)); a dictionary D is a \(\mathbb C\)-linear map from the complexified core plane (resp.\ sedenions) into the complexified wall algebra.  W$'$ as in H575: a real core ray and a real zero element \(u\neq0\) with \(u\cdot D(v)=0\).  The Wolfram output is transferred by hand from the evaluator.
+
+\subsection*{v5-r88 strand: the dictionary of the core axis and the core types (H575, H577)}
+\label{subsec:v5-r88-strand}
+
+\paragraph{Test H575 / v5-r88.1 (strand Z2, OP3 open, k848, \texttt{k848\_\allowbreak test\_\allowbreak h575.py}, \texttt{k848b\_\allowbreak gegenprobe.wl}; folder \texttt{kern\_\allowbreak achse\_\allowbreak woerterbuch\_\allowbreak h575/}; advance note \texttt{Vorab\_\allowbreak H575.md} commit ace0f438 before the calculation; dated 11 December 2026).  Renamed only, by the advance rule.  Part a met (exact, not blind in the core), parts b and c not met (blind).}
+Question: do \(G\), the time reversal \(C\) and the frame exchange \(J_B\) together fix the dictionary core \(\to\) wall (D1 against DW)?  Follower of H479 and H567.
+\emph{Result:} renamed only: the choice D1 against DW is the choice between two stock counter-images, \(J_B\) on the wall (J1, H276/H488) against \(G\) on the wall (H479); the time reversal \(C\) does not separate them.  \textbf{(a) met (exact, two tools, 54 PASS, 0 FAIL):} E\_G with \(\lambda=\pm i\) has complex dimension \(2\) (\(D(1\mp i\cdot e_8)=\alpha\,e_\pm\), \(D(1\pm i\cdot e_8)=\beta\,e_\mp\); DW is \(\alpha=\beta\)), with \(\lambda=\pm1\) dimension \(0\); E\_C with \(C_w=\kappa\) linear has complex dimension \(4\) and is met by D1, D2, D3, D(\(\chi\)) and DW alike, it separates D1 from DW not; J1 with \(D(1)=1\) demands \(S^2=1\) and hits D1, D3, D(\(\chi\)), not D2 and not DW.  \textbf{(b) not met (blind):} of 968 combinations of \(\lambda\), \(C_w\) and \(J_w\), 956 are the zero space; the 12 remaining have \(C_w\in\{L(j),R(j)\}\) antilinear and are DW with twisted phase and no W$'$, no stock counter-images.  With the stock counter-images: E\_G + E\_C(\(\kappa\) linear) is the line \(\alpha\cdot\)DW; adding J1 or J2 leaves only \(D=0\); E\_C + J1 without G contains D1.  No rank-2 dictionary carries G, C and J\_B at once.  \textbf{(c) not met (blind):} no rank-2 D has E\_G and W$'$; for D1, D3, D(\(\chi\)) no \(a\cdot L(x)+b\cdot R(x)\) intertwines \(D\circ G_K=\Omega\circ D\) (every solution needs \(S^2=-1\), never W$'$); D2 solves with \(a+b=-3/2\) without W$'$.  \emph{After the fact, noted (no finding of the advance rule):} on the core, \(C\) and \(J_B\) anticommute, on the wall the counter-images commute; this is the reason for ``no D carries all three''.  \emph{Reading:} D1 against DW = J\_B on the wall against G on the wall, both stock counter-images, mutually exclusive; Z2 (``core at \(45^\circ\)'') and the mirror reading stay set; confirms H479 on the level of counter-images.
+
+\paragraph{Test H577 / v5-r88.2 (strand Z2, OP3 open, k850, \texttt{k850\_\allowbreak test\_\allowbreak h577.py}, \texttt{k850b\_\allowbreak gegenprobe.wl}, \texttt{k850c\_\allowbreak stichprobe.py}; folder \texttt{woerterbuch\_\allowbreak kern\_\allowbreak richtungen\_\allowbreak h577/}; advance note \texttt{Vorab\_\allowbreak H577.md} commit acd51bbf before the calculation; dated 11 December 2026).  Renamed only, by the advance rule.  Part a met (exact, not blind, two tools), parts b and c not met (blind), part d an addition without influence on the verdict.}
+Question: does a single dictionary on core and directions (16 dimensions) carry L8, R8 and C, and does it fix the position of the core axis (mirror type D1 against rotation type DW or D2)?  Follower of H575.
+\emph{Result:} renamed only: the dictionary on core and directions knows three core types, also real; each type is characterized by which stock operator has a simple counter-image, and no stock statement chooses among them.  \textbf{(a) met (exact, not blind, two tools, 63 PASS, 0 FAIL):} the Klein-equivariant dictionaries \(\{D: D\circ J_B=L(j)\circ D,\ D\circ X=R(j)\circ D\}\) have complex dimension \(16=1+1+7+7\), the four character sectors of H570 go to the four matrix units of the wall algebra; with \(D\circ C=A'\circ D\) the dimension is \(8\) for \(A'=\mathrm{Ad}(k)\) \emph{and} for \(A'=\mathrm{Ad}(i)\), and then \(D\circ L8=L(j)\cdot A'\circ D\), \(D\circ R8=R(j)\cdot A'\circ D\) and \(D\circ G=+G_j\cdot A'\circ D=-A'\cdot G_j\circ D\) hold by themselves; with the simple counter-images of H575 also on 16 dimensions only \(D=0\) remains.  \textbf{(b) not met (blind):} of 73\,728 assignments (\(\ell,r,c\)) 3072 have a solution \(\neq0\); 288 have rank 4 and core rank 2 (all dimension 8, rank 2 on the directions), among them mirror type 96, rotation type 96, ``D(1) singular'' 96 (the third entry was not foreseen in the advance note; without it two types remain, so the criterion is not met in either reading); 31 classes.  \textbf{(c) not met (blind):} real solutions (without \(i_c\)): 96 assignments, mirror 48 (W$'$ at \(45^\circ\) and \(135^\circ\), i.e.\ Z2), rotation 16 (\(e_8\mapsto i\), no W$'$), singular 32 (W$'$ for every ray) -- three types, not one.  \textbf{(d) addition:} a D with \(D(1)=1\) multiplicative on a quaternion subalgebra exists only in the rotation type (numerical, the exclusions exact).  \emph{Characterization of the types:} mirror type: J\_B and X simple, L8, R8, G composed, W$'$ at \(45^\circ\) and \(135^\circ\); rotation type: L8, R8, G simple, J\_B and X composed, no W$'$; singular: D(1) of rank 1, W$'$ for every ray.  No class has J\_B and G simple at once (0 of 31).  In all 288 assignments the time reversal C appears on the wall as \(\mathrm{Ad}(x)\), \(x\in\{i,j,k\}\), never as \(\kappa\) or \(1\) (finding of the computation in this grid, no derivation).  \emph{Reading:} the choice of H575 in a new form -- the mirror type is D1 (J\_B simple), the rotation type is the G-compatible type (G simple); both carry all operators L8, R8, C, J\_B, X, J\_L, G with composed counter-images; no stock statement chooses, and the demand ``real'' does not separate them (it leaves three types standing).  \emph{Refinement to H575:} ``no dictionary carries G, C and J\_B at once'' holds only for simple counter-images; with composed counter-images mirror and rotation type carry all operators; the verdict of H575 stays.
+
+\subsection*{v5-r88 frames}
+\label{subsec:v5-r88-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H575 (D1 against DW, dictionary core $\to$ wall) & frame-free linear algebra on the core plane and the wall algebra; no measurement, no window; tachyon map (factor \(i_c\) in E\_G) and time reversal (\(C\)) carried separately & compared with the stock dictionaries D1, D2, D3, D(\(\chi\)), DW of H479, the counter-images of H276/H488 and H479, H567\\
+H577 (dictionary on core and directions) & matter frame at the wall to M, sedenions without frame map; \(i_c\) is neither the tachyon map nor the time reversal, \(C\) is \(C_{16}\) & compared with the character sectors of H570/k840, the simple counter-images of H575, the leaf change of k776, H546, H551 (winding sense H540)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r88 status}
+\label{subsec:v5-r88-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r88\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set, nothing derived that lowers an entry\\
+H575 (k848, choice D1 against DW) & renamed only: D1 against DW = J\_B on the wall (J1, H276/H488) against G on the wall (H479), both stock counter-images; C separates not (a met, exact; b and c not met; no rank-2 dictionary carries G, C and J\_B at once); Z2 and the mirror reading stay set\\
+H577 (k850, dictionary on core and directions) & renamed only: three core types (mirror 96, rotation 96, singular 96 of 288; real 48/16/32 of 96), each characterized by the simple counter-image; no class has J\_B and G simple at once; C appears in all 288 assignments as \(\mathrm{Ad}(x)\), never as \(\kappa\); refinement to H575 (``all three at once'' only for simple counter-images); a met (exact, dimension \(16=1+1+7+7\), then \(8\) for \(\mathrm{Ad}(i)\) and \(\mathrm{Ad}(k)\)), b and c not met, d addition (multiplicative only in the rotation type)\\
+residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r89, free numbers probably H578, k851 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r88 notes}
+\label{subsec:v5-r88-notes}
+
+{\raggedright
+Folders under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{kern\_\allowbreak achse\_\allowbreak woerterbuch\_\allowbreak h575/\allowbreak} (H575, k848, k848b, advance note commit ace0f438 before the calculation; the first run \texttt{k848\_\allowbreak out\_\allowbreak lauf1\_\allowbreak fehlerhaft.txt} stays filed, corrected afterwards) and \texttt{woerterbuch\_\allowbreak kern\_\allowbreak richtungen\_\allowbreak h577/\allowbreak} (H577, k850, k850b, k850c, advance note commit acd51bbf before the calculation; the two faulty runs \texttt{k850\_\allowbreak out\_\allowbreak lauf1\_\allowbreak fehlerhaft.txt} and \texttt{k850\_\allowbreak out\_\allowbreak lauf2\_\allowbreak fehlerhaft.txt} stay filed, corrected afterwards).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (not changed by this layer) and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python/sympy as the main computation (exact) and Wolfram Language as the independent cross-check (H575: all dimensions, the twelve combinations, the stock cells, the J1 results and H575c(2) agree; H577: H577a, 55 grid assignments with 0 deviations, the 31 class representatives); Qiskit not used (no circuit), the HDL/MMA comparison is not applicable (\texttt{RUN\_\allowbreak TAPE} unchanged, no finite selection procedure for the hardware), no stored MMA receipts were retrieved.  Model attribution: hypothesis, criteria, prior knowledge and verdict by Claude Fable 5.2, calculation, cross-check and notes by Claude Sonnet (subagent), layer text by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits: only \(\mathbb C\)-linear dictionaries into a single copy of the wall algebra, finite grid of counter-images, \(S\) only from \(\{i,j,k\}\) (no rotated axis \(\chi\)), antilinear counter-images not in the grid of H577; H575c(2) only for \(D(1)=1\); W$'$ rays and H577d not recomputed in Wolfram.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments, the uniqueness of the labels and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r88\_\allowbreak kern\_\allowbreak achse\_\allowbreak woerterbuch/\allowbreak}.
+\par}
+
+\subsection*{v5-r88 ledger and guard update}
+\label{subsec:v5-r88-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r88}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r88,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r88}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 % ============================================================================
 \clearpage
 \section*{v5-r89 Source-Only: The HC Measurement and Time Reversal on the Wall (H579, H580)}

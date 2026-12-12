@@ -16,6 +16,8 @@
 
 **Quellstand nach der Veröffentlichung (11.12.2026, sechster Nachtrag):** Auch die Companion-Runde v5-r86 (H572, H573, das Band mit mehreren Köpfen und der mitwachsende Automat; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
+**Quellstand nach der Veröffentlichung (11.12.2026, achter Nachtrag):** Auch die Companion-Runde v5-r88 (H575, H577, Wörterbuch der Kern-Achse und Kern-Typen auf Kern und Richtungen; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
+
 **Quellstand nach der Veröffentlichung (11.12.2026, siebter Nachtrag):** Auch die Companion-Runde v5-r87 (H576, die Marken der Kernwörter gegen die Kopien-ℤ₃; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
 **Quellstand nach der Veröffentlichung (11.12.2026, achter Nachtrag):** Auch die Companion-Runde v5-r89 (H579, H580, die HC-Messung und die Zeitumkehr auf der Wand; keine neue Vorhersage, Register v5.13.0 unverändert; v5-r88 ist vom offenen PR 946 belegt) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
