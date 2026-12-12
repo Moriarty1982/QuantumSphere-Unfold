@@ -7318,3 +7318,5 @@ Zitation, README und DOI-Rollen werden auf die veröffentlichte v5.0.0
 umgestellt. Der Tag bezeichnet den tatsächlichen Paketquellstand 539b75b;
 der GitHub-Release verweist auf DOI und Dateien bei Zenodo. Historische
 Vorbereitungsvermerke oben bleiben als datierte Entwicklungsgeschichte erhalten.
+
+**12.12.2026, v5-r93 (H584 + H585, Schließzahl und Intervall-Seed):** Beide Tests (Vorab 6d46462e) tragen als Konsistenz — Schließzahl β_S = 0,549417509080936 liegt 0,19σ (k526/k527) vom Register entfernt; Intervall-Breite 1,11·10⁻⁴ ohne sensitiv register row (m_W 7,91 MeV < 13 MeV σ; Ω_M 1,22·10⁻⁴ << 7,5·10⁻³); FCC-ee ±1 MeV würde m_W auflösen. Companion-Runde v5-r93, Label `sec:v5-r93-schliesszahl-intervall`, Ordner `notes/research/schliesszahl_intervall_h584_h585/`; Register v5.13.0 und Seed-Liste unverändert, OP1–OP5 offen, keine neue Vorhersage, nicht veröffentlicht, keine DOI; Baseline bleibt v5.13.0. Wolfram-MCP getestet und down (k855b/k856b offen).
