@@ -13589,7 +13589,7 @@ This v5-r92 layer is source-only.  It does not build a PDF, does not assign a ne
 \href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
 \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) and of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) are not touched: no row moves, no value moves.  The exchange of the setting Z4 of Section~\ref{sec:v5-r83-seed-order-z4} is not touched either.  H583 is an exploration H-number like H538 and H539, not a register row.
 
-Notation as in v5-r91: \(\mathbb S=\mathbb R^{16}\) with real matrices; \(L_8\), \(R_8\) the left and right multiplications by \(e_8\), \(C=C_{16}\), \(J_B=L_8C\), \(X=R_8C\), \(J_L=L_8^{-1}R_8\); the core plane \(V=\mathrm{span}\{e_0,e_8\}\).  On \(V\): \(J_B|_V=\sigma_x\), \(C|_V=\sigma_z\), \(L_8|_V=R_8|_V=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\), \(G_{\rm dial}=-R_8\) with square \(-1\); \(G=-L_8/2-R_8=\tfrac32 G_{\rm dial}\) on \(V\).  The heights dictionary is the one of v5-r91: \((b_C,b_S,b_3)=(2\,\mathrm{Re}(\bar a b),\,|a|^2-|b|^2,\,2\,|\mathrm{Im}(\bar a b)|)\); the meridian is \(b_S=0\), the rim disc is \(b_3=0\); \(\beta_{\rm sym}=0.5494056\), \(\varepsilon=\operatorname{artanh}\beta_{\rm sym}\), \(\alpha=\arctan\beta_{\rm sym}\), \(2\alpha=57.569280139863986705^{\circ}\).
+Notation as in v5-r91: \(\mathbb S=\mathbb R^{16}\) with real matrices; \(L_8\), \(R_8\) the left and right multiplications by \(e_8\), \(C=C_{16}\), \(J_B=L_8C\), \(X=R_8C\), \(J_L=L_8^{-1}R_8\); the core plane \(V=\mathrm{span}\{e_0,e_8\}\).  On \(V\): \(J_B|_V=\sigma_x\), \(C|_V=\sigma_z\), \(L_8|_V=R_8|_V=\left(\begin{smallmatrix}0&-1\1&0\end{smallmatrix}\right)\), \(G_{\rm dial}=-R_8\) with square \(-1\); \(G=-L_8/2-R_8=\tfrac32 G_{\rm dial}\) on \(V\).  The heights dictionary is the one of v5-r91: \((b_C,b_S,b_3)=(2\,\mathrm{Re}(\bar a b),\,|a|^2-|b|^2,\,2\,|\mathrm{Im}(\bar a b)|)\); the meridian is \(b_S=0\), the rim disc is \(b_3=0\); \(\beta_{\rm sym}=0.5494056\), \(\varepsilon=\operatorname{artanh}\beta_{\rm sym}\), \(\alpha=\arctan\beta_{\rm sym}\), \(2\alpha=57.569280139863986705^{\circ}\).
 
 \subsection*{v5-r92 strand: the meridian reading and the boost as rotation (H583)}
 \label{subsec:v5-r92-strand}
@@ -13605,9 +13605,9 @@ The follow-up question of H582: can the meridian reading read the boost as a rot
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
 \toprule
-item & frame & comparison\\
+item & frame & comparison\
 \midrule
-H583 (meridian reading vs.\ boost as rotation; core doublet \((e_0,e_8)\)) & calculation in the algebra on the core plane; rim disc vs.\ meridian of the dictionary sphere; no measured value & follow-up of H582 (k855), compared with r70.2(d), r04.2(b,c), H489, H579, H582\\
+H583 (meridian reading vs.\ boost as rotation; core doublet \((e_0,e_8)\)) & calculation in the algebra on the core plane; rim disc vs.\ meridian of the dictionary sphere; no measured value & follow-up of H582 (k855), compared with r70.2(d), r04.2(b,c), H489, H579, H582\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -13619,13 +13619,13 @@ H583 (meridian reading vs.\ boost as rotation; core doublet \((e_0,e_8)\)) & cal
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
 \toprule
-statement & status after v5-r92\\
+statement & status after v5-r92\
 \midrule
-registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
-seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set\\
-H583 (k856, meridian reading cannot read the boost as a rotation) & does not hold: (a) and (b) not met (exact, not blind; algebra on \(V\) is \(M_2(\mathbb R)\), skew part 1-dimensional, only \(b_3\) rotations; outer \(i\) no algebra element), (c) confirmed; correction to v5-r91: \(Ge_1=-(e_1e_8)/2\), not \(0\\
-residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\\
-OP1 to OP5, C5, C6/T2 & open; next round v5-r93, free numbers probably H584, k857 (check against main and open branches before assigning)\\
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set\
+H583 (k856, meridian reading cannot read the boost as a rotation) & does not hold: (a) and (b) not met (exact, not blind; algebra on \(V\) is \(M_2(\mathbb R)\), skew part 1-dimensional, only \(b_3\) rotations; outer \(i\) no algebra element), (c) confirmed; correction to v5-r91: \(Ge_1=-(e_1e_8)/2\), not \(0\
+residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r93, free numbers probably H584, k857 (check against main and open branches before assigning)\
 \bottomrule
 \end{tabular}
 \end{center}
