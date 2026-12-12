@@ -71,3 +71,25 @@ bei 0,4 σ, H9-s12 bei 0,1 σ, Neutrino-Summe nähert sich der Refutationsschwel
 Trennung Register-β (0,5494056) vs. ½ ln 3 (0,5493061) bleibt mit heutiger Daten bei ~1,6 σ und
 wird allein von der Frage entschieden, welcher Massen-Brücke (H15 vs. H102) man vertraut —
 dafür braucht es eine unabhängige Brücke mit σ_β ≲ 3·10⁻⁵ (z. B. m_W vom FCC-ee).
+
+## 7. Intervall-Seed: mathematische Notation (Ergänzung des Autors, 12.12.2026)
+
+Annahme des Autors (zum Weiterrechnen): beide Registerarten für β_sym zulässig, als untere und
+obere Schranke eines Zufalls. Drei Einkleidungen:
+
+1. **Intervallarithmetik:** $\beta_{\rm sym} = [\beta^-, \beta^+] = [\tfrac12\ln 3,\ 0{,}5494056410] =
+   [0{,}5493061443,\ 0{,}5494056410]$. Für monotone $g$ (β > 0): $g([\beta^-,\beta^+]) =
+   [g(\beta^-), g(\beta^+)]$. Konkret: Ω_M = β² = [0,3017372402, 0,3018465584];
+   γ_L = (1+β²)/(1−β²) = [1,8642512750, 1,8646997647]; 2α = 2 arctan β =
+   [57,560525°, 57,569284°]. Register-Format: `{"kind": "interval", "low": "0.5493061443",
+   "high": "0.5494056410"}` (Vorbild H227-m-betabeta); Seed-Liste bleibt (6, 1, 8).
+2. **Zufallsvariable:** $\beta_{\rm sym} \sim U[\beta^-, \beta^+]$: E = μ = 0,5493558927,
+   Var = (β⁺−β⁻)²/12 = 8,25·10⁻¹⁰, σ = 2,87·10⁻⁵. Propagation in Vorhersage y = f(β_sym):
+   Var(y) ≈ f′(μ)²·Var(β_sym); intervallwertig y ∈ [f(β⁻), f(β⁺)]. Test: Daten x ± σ gegen
+   Intervall, erfüllt wenn Abstand ≤ kσ. H96 bekäme intrinsisches σ(Ω_M) ≈ 3,2·10⁻⁵.
+3. **Unpräzise Wahrscheinlichkeit (ohne Verteilungsannahme):** Aussagen gelten ∀β ∈ [β⁻, β⁺];
+   untere/obere Schranke E̠[f] = f(β⁻), Ē[f] = f(β⁺) (Endpunkte wegen Monotonie).
+
+Konsequenz heute: Intervallbreite in jeder Register-Zeile klein gegen Daten-σ (m_W-Spreizung
+≈ 7,1 MeV vs. σ(m_W) = 13 MeV; Ω_M-Breite 1,1·10⁻⁴ vs. σ(Ω_m) = 7,5·10⁻³). Erst FCC-ee-m_W
+(±1 MeV) würde die Schranke auflösen. Status: Interpretation/Erkundung, nichts hergeleitet.
