@@ -1,0 +1,17 @@
+=== (a) w^2 = +1 in reellen Sedenionen, w != +/-e0 ? ===
+Zufalls-Stichprobe (10000): w^2 = +e0 Treffer: 0 -> nur w = +/- e0 erwartet (analytisch)
+
+=== (b) C x S: f = (1 + i*u)/2 mit u^2 = -1, z.B. u = e1 ===
+f^2 == f: True
+Rang von L_f auf C(x)S (ueber R): 16 (erwarte 16 = minimales Linksideal 8 ueber C)
+
+=== (c) Kernprojektor P = (1+J_B)/2 auf V = span{e0,e8} ===
+J_B|_V = [[0.0, 1.0], [1.0, 0.0]] (erwarte sigma_x)
+P = (1+J_B|_V)/2 = [[0.5, 0.5], [0.5, 0.5]]
+P^2 == P: True | Rang: 1 | Eigenwerte: [0. 1.]
+Eigenvektor zum Eigenwert 1: [0.70710678 0.70710678] -> (e0+e8)/sqrt2 Richtung: True
+
+=== (d) Strukturvergleich ===
+Idempotent f in C(x)S braucht i*u mit (i*u)^2 = +1 -> nichttriviales w^2=+1 in C(x)S.
+In reellen S: w^2=+1 nur w=+/-e0 -> kein nichttrivialer reeller Idempotent (1+w)/2.
+Kernprojektor P=(1+J_B)/2 auf V: Rang 1, idempotent, projiziert auf Kern-Zustand (1+sigma_x)/2.
