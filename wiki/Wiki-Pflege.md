@@ -1539,6 +1539,10 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, H571 (Kopienschritt, Kernladung):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; trägt teilweise, Register und Seed-Zahl unverändert.
 **11.12.2026, H574 (R8 allein als Trägheit):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; nur umbenannt, Register und Seed-Zahl unverändert.
 **11.12.2026, H576 (Marken der Kernwörter gegen die Kopien-ℤ₃):** Absatz im Forschungsstand-Abschnitt zu H570 ergänzt; widerlegt, Präzisierung zu k842/H571, Register und Seed-Zahl unverändert.
+
+**11.12.2026, H579 (D2 aus der Messungs-Lesart des Heisenberg-Kompensators):** Absatz im Forschungsstand-Abschnitt zu H570 nach dem Absatz zu H576 ergänzt; trägt teilweise, in der Sache umbenannt, Register und Seed-Zahl unverändert.
+
+**11.12.2026, H580 (Zeitumkehr C auf der Wand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H577 ergänzt; Urteil nur umbenannt, OP1 bis OP3 offen, Register und Seed-Zahl unverändert.
 **11.12.2026, H567 (Die Viertelzelle im Bestand):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H566 ergänzt; Urteil nur umbenannt, OP1 bis OP3 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
 
 **11.12.2026, H568 (Das Band mit zwei freien Zahlen):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H567 ergänzt; Urteil widerlegt, OP1 bis OP5 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
@@ -1564,3 +1568,9 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **11.12.2026, Companion-Runde v5-r86 (H572, H573):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
 
 **11.12.2026, Companion-Runde v5-r87 (H576):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; der Absatz zu H576 im Forschungsstand (Abschnitt zu H570) war bereits vorhanden und bleibt unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
+
+**11.12.2026, Companion-Runde v5-r89 (H579, H580):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; die Absätze zu H579 und H580 in Forschungsstand und Offene-Probleme waren bereits vorhanden und bleiben unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
+
+**12.12.2026, H581 (Die Zeitumkehr C auf der Wand, Urbild der Kräuselung und Drehsinn; festgeschrieben als H578/k851):** Absatz in Offene-Probleme unter OP1 nach dem Absatz zu H580 ergänzt; Urteil nur umbenannt, Doppelung zu H580, OP1 bis OP5 offen, Register und Seed-Liste unverändert. Noch in keiner Companion-Runde.
+
+**12.12.2026, Companion-Runde v5-r90 (H581):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand (zusätzlich Artikelstand) und Versionen-und-Quellen ergänzt; der Absatz zu H581 in Offene-Probleme (unter OP1, nach dem Absatz zu H580) war bereits vorhanden und bleibt unverändert; Register v5.13.0 und Seed-Liste unverändert; Baseline bleibt v5.13.0.
