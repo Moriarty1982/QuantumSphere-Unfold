@@ -13572,3 +13572,87 @@ R_{\rm glob}^{(v5\text{-}r91,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+% ============================================================================
+\clearpage
+\section*{v5-r92: The Meridian Reading Cannot Read the Boost as a Rotation (H583)}
+\addcontentsline{toc}{section}{v5-r92: The Meridian Reading Cannot Read the Boost as a Rotation (H583)}
+\label{sec:v5-r92-meridian-boost-rotation}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r91 (Section~\ref{sec:v5-r91-states-dictionary-frames}) answered the follow-up question of H579 with H582 and left one open follow-up in its result note: whether the meridian reading can read the boost as a rotation (rim disc and meridian are two different great circles; r70.2(d) says the compensator does not distinguish the two routes; whether the core can either was not checked).  One further test of 12 December 2026 answers it: H583 (k856), with an advance note.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers, including v5-r91, and the earlier notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H583 and k856, fixed in advance against main (8a02e7ac) and open branches (advance note commit d26a62e9 of 12 December 2026, before the calculation).  This layer is v5-r92, after v5-r91.
+
+\noindent\textbf{Source-only status.}
+This v5-r92 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}) and of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) are not touched: no row moves, no value moves.  The exchange of the setting Z4 of Section~\ref{sec:v5-r83-seed-order-z4} is not touched either.  H583 is an exploration H-number like H538 and H539, not a register row.
+
+Notation as in v5-r91: \(\mathbb S=\mathbb R^{16}\) with real matrices; \(L_8\), \(R_8\) the left and right multiplications by \(e_8\), \(C=C_{16}\), \(J_B=L_8C\), \(X=R_8C\), \(J_L=L_8^{-1}R_8\); the core plane \(V=\mathrm{span}\{e_0,e_8\}\).  On \(V\): \(J_B|_V=\sigma_x\), \(C|_V=\sigma_z\), \(L_8|_V=R_8|_V=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\), \(G_{\rm dial}=-R_8\) with square \(-1\); \(G=-L_8/2-R_8=\tfrac32 G_{\rm dial}\) on \(V\).  The heights dictionary is the one of v5-r91: \((b_C,b_S,b_3)=(2\,\mathrm{Re}(\bar a b),\,|a|^2-|b|^2,\,2\,|\mathrm{Im}(\bar a b)|)\); the meridian is \(b_S=0\), the rim disc is \(b_3=0\); \(\beta_{\rm sym}=0.5494056\), \(\varepsilon=\operatorname{artanh}\beta_{\rm sym}\), \(\alpha=\arctan\beta_{\rm sym}\), \(2\alpha=57.569280139863986705^{\circ}\).
+
+\subsection*{v5-r92 strand: the meridian reading and the boost as rotation (H583)}
+\label{subsec:v5-r92-strand}
+
+\paragraph{Test H583 / v5-r92.1 (strand Z2, OP3 open, k856, \texttt{k856\_\allowbreak test\_\allowbreak h583.py}, \texttt{k856b\_\allowbreak gegenprobe.wl}; folder \texttt{meridian\_\allowbreak schub\_\allowbreak drehung\_\allowbreak h583/}; advance note \texttt{Vorab\_\allowbreak H583.md} commit d26a62e9 before the calculation; dated 12 December 2026).  Does not hold by the advance rule.  All three parts are exact and not blind.}
+The follow-up question of H582: can the meridian reading read the boost as a rotation?  (a) Not met (exact): the stock algebra restricted to \(V\) is all of \(M_2(\mathbb R)\) (dimension 4, basis \(I,\sigma_x,\sigma_z,\sigma_x\sigma_z\)); \(e^{\theta x}\) is orthogonal exactly for skew-symmetric \(x\), and the skew part of \(M_2(\mathbb R)\) is one-dimensional, \(\mathrm{span}\{G_{\rm dial}|_V\}\).  Hence the stock provides **only rotations about the \(b_3\) axis** — none about \(b_C\) or \(b_S\).  Numerical check (2000 random algebra elements \(\times\) 241 angles): 0 hits for a stock rotation carrying \(R\) to \(M\) (\(b_3\) is preserved, but \(M\) has \(b_3=\sin 2\alpha\neq0\)).  (b) Not met (exact): in the full sedenions \(Ge_1=-\tfrac12 e_9=-\tfrac12(e_1e_8)\neq0\) and \(G(e_1e_8)=\tfrac12 e_1\neq\tfrac32 e_1=e_1(Ge_8)\), so \(i\) as left multiplication by \(e_1\) does not make \(G\) complex-linear; the outer \(i\) is no algebra element.  Correction to the v5-r91 note: the parenthetical there wrote \(Ge_1=0\); the correct value is \(Ge_1=-(e_1e_8)/2\) — the conclusion (formal complexification, outer \(i\)) is unchanged.  (c) Confirmed (geometry, not blind): the rim disc \(b_3=0\) and the meridian \(b_S=0\) are great circles through \(R=(1,0,0)\) and \(C(R)=(-1,0,0)\); the boost \(R\to M=(\cos2\alpha,0,\sin2\alpha)\) is a rotation about the \(b_S\) axis by \(-2\alpha\), and \(A=(\cos2\alpha,\sin2\alpha,0)\to M\) a rotation about the \(b_C\) axis by \(+90^{\circ}\); neither is in the stock.  Controls: \(e^{\alpha G_{\rm dial}}\) keeps \(R\) on the rim (\(b_3=0\) invariant), and the boost-type \(e^{\theta\sigma_x}\) moves \(R\) along \(b_S\) with \(b_3=0\) invariant.  Therefore the boost stays the set mask of r66.2(b) with the set dephasing of r66.4(b); Z2 remains its own bit beside the meridian reading; rim disc and meridian remain two different great circles — the follow-up question of H582 is answered (no).
+\emph{Tools.}  Python as the main computation (numpy, sedenion multiplication by Cayley--Dickson recursion as in k852, exact algebra classification); the Wolfram script \texttt{k856b\_\allowbreak gegenprobe.wl} (W1--W5) is ready and its run stays open until the local engine is reactivated (licence; same open item as k855b).
+
+\subsection*{v5-r92 frames}
+\label{subsec:v5-r92-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H583 (meridian reading vs.\ boost as rotation; core doublet \((e_0,e_8)\)) & calculation in the algebra on the core plane; rim disc vs.\ meridian of the dictionary sphere; no measured value & follow-up of H582 (k855), compared with r70.2(d), r04.2(b,c), H489, H579, H582\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r92 status}
+\label{subsec:v5-r92-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r92\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set\\
+H583 (k856, meridian reading cannot read the boost as a rotation) & does not hold: (a) and (b) not met (exact, not blind; algebra on \(V\) is \(M_2(\mathbb R)\), skew part 1-dimensional, only \(b_3\) rotations; outer \(i\) no algebra element), (c) confirmed; correction to v5-r91: \(Ge_1=-(e_1e_8)/2\), not \(0\\
+residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r93, free numbers probably H584, k857 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r92 notes}
+\label{subsec:v5-r92-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{meridian\_\allowbreak schub\_\allowbreak drehung\_\allowbreak h583/\allowbreak} (H583, k856, k856b, advance note commit d26a62e9 before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (not changed by this layer) and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation (\texttt{k856\_\allowbreak test\_\allowbreak h583.py} with output \texttt{k856\_\allowbreak out.txt}; numpy, sedenion multiplication by Cayley--Dickson recursion as in k852, exact algebra classification on \(V\)) and the Wolfram script \texttt{k856b\_\allowbreak gegenprobe.wl} (W1--W5) ready, run open until the engine is reactivated (\texttt{k856b\_\allowbreak out.txt} documents the state; same open item as k855b); Qiskit not used, the HDL/MMA comparison is not applicable (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, criteria, prior-knowledge review, advance note, calculation and verdict by Mistral Vibe (Vibe Desktop session); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits: the candidate set of (a) is the stock algebra on \(V\) (= \(M_2(\mathbb R)\), so the classification is exhaustive, not a sample); the complexification question (b) is settled in the full sedenions; the full Wolfram run is open.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak meridian\_\allowbreak schub\_\allowbreak drehung\_\allowbreak h583/}.
+\par}
+
+\subsection*{v5-r92 ledger and guard update}
+\label{subsec:v5-r92-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r92}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools with the third open; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r92,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r92}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
