@@ -1,5 +1,6 @@
-(* k851b - unabhaengige Gegenprobe in Wolfram Language zu k851 (Test H578).
-   Aufruf: wolframscript -file k851b_gegenprobe.wl  (oder Stuecke ueber den MCP-Kernel). Alle Rechnungen exakt (ganzzahlig/rational/Gauss-Zahlen). *)
+(* HINWEIS: unter der Bezeichnung k851b/H578 erzeugt (siehe Kopf von k854_test_h578.py), als k854b/H581 umbenannt, nicht neu ausgefuehrt.
+   k851b - unabhaengige Gegenprobe in Wolfram Language zu k851 (Test H578).
+   Aufruf: wolframscript -file k854b_gegenprobe.wl  (oder Stuecke ueber den MCP-Kernel). Alle Rechnungen exakt (ganzzahlig/rational/Gauss-Zahlen). *)
 conj[x_] := Join[{First[x]}, -Rest[x]];
 mul[x_, y_] := Module[{n = Length[x], h, a, b, c, d},
   If[n == 1, x*y,

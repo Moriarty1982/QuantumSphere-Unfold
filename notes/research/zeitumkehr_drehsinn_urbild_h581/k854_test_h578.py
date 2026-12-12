@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-"""k851 - Test H578 (Vorab_H578_Zeitumkehr_Blattwechsel.md): Kehrt die Zeitumkehr C des Bestands, auf die Wand getragen,
+"""HINWEIS (Umnummerierung): Dieses Skript und seine Ausgaben wurden unter der Bezeichnung k851/H578 erzeugt und committet
+(Vorab-Notiz Commit e03fce80, Rechnung Commit 96993274). Wegen einer Nummernkollision (H578 belegt der offene PR 948) wird der Test als
+H581/k854 gefuehrt; Dateien und Ordner wurden nur umbenannt. Das Skript wurde danach NICHT neu ausgefuehrt, die Ausgaben (k854_out.txt,
+k854b_out.txt) tragen im Text noch k851/H578 und sind unveraendert.
+k851 - Test H578 (Vorab_H578_Zeitumkehr_Blattwechsel.md): Kehrt die Zeitumkehr C des Bestands, auf die Wand getragen,
 den Drehsinn um (Blattwechsel), oder ist C nur die Monodromie? Teile H578a (exakt), H578b (Urbild der Kraeuselung K_w = ad(i)/2),
 H578c (F1 bis F4: trennt eine Bestandsforderung V_i von V_k).
-Aufruf: python3 k851_test_h578.py > k851_out.txt        (Teilauswahl fuer Entwicklung: python3 k851_test_h578.py a|b|c)
+Aufruf: python3 k854_test_h578.py > k854_out.txt        (Teilauswahl fuer Entwicklung: python3 k854_test_h578.py a|b|c)
 Das Skript rechnet nur und wertet nach Wortlaut aus; KEIN Gesamturteil. Detailentscheidungen G1 ... stehen am Ende der Ausgabe.
 Definitionen: Sedenionen, L8, R8, C16, J_B, X, J_L, G wie in k850 (und k840); Wandalgebra, L(x), R(x), Ad(x), kappa, G_j, e+-, n+- wie in k850 (und k848);
 das Raster der 73 728 Zuordnungen und die 31 Klassenvertreter wie in k850 (Vertreter-Indizes dort aus der Ausgabe uebernommen)."""
