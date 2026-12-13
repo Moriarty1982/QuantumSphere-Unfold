@@ -202,3 +202,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 12.12.2026, v5-r97.** H589 (k862) als Runde v5-r97 im Companion: keine neue testbare Vorhersage — strukturelle Aussage (Wandtiefe = artanh(1/dim Kern)). Register v5.13.0 unverändert.
 
 **Nachtrag vom 12.12.2026, v5-r98.** H590 (k863) als Runde v5-r98 im Companion: keine neue testbare Vorhersage — Konsistenz-Aussage (k_eff = 4 + 0,19σ). Register v5.13.0 unverändert.
+
+**Nachtrag vom 12.12.2026, v5-r99.** H591 (k864) als Runde v5-r99 im Companion: keine neue testbare Vorhersage — Verifikation des algebraischen Kerns in Lean. Register v5.13.0 unverändert.
