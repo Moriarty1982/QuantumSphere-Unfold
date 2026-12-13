@@ -182,3 +182,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (12.12.2026, fünfzehnter Nachtrag):** Auch die Companion-Runde v5-r96 (H588, Assoziator in den Unteralgebren; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
 **Quellstand nach der Veröffentlichung (12.12.2026, sechzehnter Nachtrag):** Auch die Companion-Runde v5-r97 (H589, Wandtiefe = artanh(1/2); keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
+
+**Quellstand nach der Veröffentlichung (12.12.2026, siebzehnter Nachtrag):** Auch die Companion-Runde v5-r98 (H590, k_eff der Wandkette; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
