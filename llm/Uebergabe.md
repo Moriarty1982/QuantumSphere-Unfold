@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 12.12.2026 · Runde v5-r96 (H588): Assoziator in den Unteralgebren — Tang-Lesart verträglich · Vibe-Desktop-Sitzung · PR #963 (Squash 72ef634e)
+
+- **Modell:** Hypothese, Kriterien, Vorab (vor der Rechnung), Rechnung k861, Urteil, Rundentext, Einbau, Merge: Mistral Vibe (Vibe-Desktop-Sitzung). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
+- **Runde v5-r96 (PR #963, gemergt 72ef634e, CI grün Run 49046644844):** H588 (k861, Folgetest 3 aus der Erkundung sedenion_abgleich_externe_paper_2026_12_12; Nummern gegen main e27a03a7 fixiert): **trägt** — Assoziator-Verteilung in den Sedenionen: Kern V = span{e0,e8} assoziativ (max |[x,y,z]| ≈ 1,8·10⁻¹⁵, M₂(R) wie H583); ℂ und ℍ assoziativ; 𝕆 alternativ (generic ≠ 0, [x,x,y]=0); 𝕊 weder assoziativ noch alternativ; 2248 von 4096 Basis-Tripeln mit Assoziator 0, 1848 nicht (z. B. [e1,e2,e4] = ±2·e6). Tang-Lesart (Assoziator physikalisch in sedenionischer QED, preprints.org 202511.0427) ist ein Effekt der 𝕊-Stufe, nicht des Kerns — verträglich mit dem Bestand. **Alle drei Abgleich-Folgetests erledigt** (H586 Kopien↔Unteralgebren, H587 Idempotent↔Kernprojektor, H588 Assoziator). Label `sec:v5-r96-associator-subalgebras`, Ordner `notes/research/assoziator_unteralgebren_h588/`, JSON-Eintrag `layer-v5-r96-associator-subalgebras` (175), AGENTS.md (Nächste Runde v5-r97, H589/k862), Wiki (9 Dateien). Issues #17, #131, #10 kommentiert.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert (eingefroren), OP1–OP5 offen, R_chk v5-r96 = (1,1,0), kein Guard, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Stand:** Nächste Runde v5-r97; freie Nummern voraussichtlich H589, k862 (vor Vergabe prüfen). Abgleich-Folgetests abgeschlossen; nächste Kandidaten: OP1 (β_sym-Herkunft), OP3 (Hüllen-Übergänge/Z2), Wolfram-Nachhol-Läufe k855b/k856b (MCP weiterhin down).
+
 ## 12.12.2026 · Runde v5-r95 (H587): Idempotent in C⊗S vs. Kernprojektor — trägt teilweise (nur formal) · Vibe-Desktop-Sitzung · PR #962 (Squash 118042d1)
 
 - **Modell:** Hypothese, Kriterien, Vorab (vor der Rechnung), Rechnung k860, Urteil, Rundentext, Einbau, Merge: Mistral Vibe (Vibe-Desktop-Sitzung). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
