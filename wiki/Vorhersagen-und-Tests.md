@@ -626,3 +626,5 @@ Manche Fragen lassen sich nicht blind testen, weil die Zielzahl schon bekannt is
 **12.12.2026, Companion-Runde v5-r95 (H587 k860):** Idempotent in C⊗S (f=(1+i·e1)/2, Rang-16-Linkswirkung) vs. Kernprojektor P=(1+J_B)/2 (Rang 1 auf V, Projektion auf (e0+e8)/√2) getestet; trägt teilweise (nur formal). Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
 
 **12.12.2026, Companion-Runde v5-r96 (H588 k861):** Assoziator-Verteilung in den Sedenionen gemessen: 2248/4096 Basis-Tripel null, Kern V assoziativ, 𝕆 alternativ, 𝕊 weder noch — Tang-Lesart verträglich. Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
+
+**12.12.2026, Companion-Runde v5-r97 (H589 k862):** Wandtiefe ½ ln 3 = artanh(1/2) exakt bestätigt; 1/2 = 1/dim V (Kern-Dimension 2); tanh(½ ln 3) = ½ ≠ β_sym — Tiefe geankert, β_sym gesetzt, OP1 offen. Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
