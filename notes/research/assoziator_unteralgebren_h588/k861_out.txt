@@ -1,0 +1,16 @@
+=== (a) Assoziator auf V = span{e0,e8} ===
+max |[x,y,z]| auf V: 1.7763568394002505e-15 -> assoziativ: True
+
+=== (b) Assoziator auf allen Basis-Tripeln (e_i,e_j,e_k) ===
+Tripel gesamt: 4096 | Assoziator = 0: 2248 | != 0: 1848
+Beispiele != 0 (i,j,k,|.|): [(1, 2, 4, np.float64(2.0)), (1, 2, 5, np.float64(2.0)), (1, 2, 6, np.float64(2.0)), (1, 2, 7, np.float64(2.0)), (1, 2, 8, np.float64(2.0)), (1, 2, 9, np.float64(2.0))]
+
+=== (c) Oktonion-Unteralgebra O = span{e0..e7}: Alternativitaet ===
+max |[x,y,z]| generic in O: 93.187 | max |[x,x,y]|,|[y,x,x]: 0.0 -> alternativity: True
+
+=== (d) assoziative Unteralgebren: H = span{e0,e1,e2,e3} (Quaternionen) und C = span{e0,e1} ===
+C = span{e0,e1} max |[x,y,z]| = 0.0 -> assoziativ: True
+H = span{e0..e3} max |[x,y,z]| = 0.0 -> assoziativ: True
+
+=== (e) Sedenionen gesamt: Assoziator und Alternativitaet ===
+S: max |[x,y,z]| generic: 210.486 | max |[x,x,y]|: 106.834 -> alternativity verletzt: True
