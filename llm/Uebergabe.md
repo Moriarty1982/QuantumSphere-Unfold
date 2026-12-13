@@ -1,5 +1,10 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 12.12.2026 · Entscheidung des Autors: Wolfram-Nachhol-Läufe k855b/k856b gestrichen · Vibe-Desktop-Sitzung
+
+- **Entscheidung:** Der Wolfram-Test wird gestrichen — der Free Account der Wolfram-MCP darf keine Queries ausführen (MCP komplett down: lokale Engine nicht aktiviert, WA-API antwortet nicht, sogar „2+2" scheitert am 60-s-Budget). k855b (W1–W11) und k856b (W1–W5) werden geschlossen mit dem Grund „nicht durchführbar mit Free Account", nicht als offen weitergeführt. Exakte Identitäten bleiben per sympy/mpmath in Python gedeckt; der frühere WA-API-Erfolg ((1−tanh²u)/(1+tanh²u) − sech 2u = 0) steht. R_chk-Werte (1,1,0) der betroffenen Runden bleiben bestehen (zwei Werkzeuge: Python + sympy/mpmath; Wolfram war das dritte, offene). Keine H-Nummer, keine Rechnung, Register v5.13.0 und Seed-Liste unverändert, OP1–OP5 offen.
+- **Stand:** Nächste Runde v5-r97; freie Nummern voraussichtlich H589, k862. Kandidaten: OP1 (β_sym-Herkunft) oder OP3 (Hüllen-Übergänge/Z2).
+
 ## 12.12.2026 · Runde v5-r96 (H588): Assoziator in den Unteralgebren — Tang-Lesart verträglich · Vibe-Desktop-Sitzung · PR #963 (Squash 72ef634e)
 
 - **Modell:** Hypothese, Kriterien, Vorab (vor der Rechnung), Rechnung k861, Urteil, Rundentext, Einbau, Merge: Mistral Vibe (Vibe-Desktop-Sitzung). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
