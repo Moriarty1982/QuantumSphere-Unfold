@@ -196,3 +196,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 12.12.2026, v5-r94.** H586 (k859/k859b) als Runde v5-r94 im Companion: keine neue testbare Vorhersage — strukturelle Aussage (Brücke zu externen Sedenion-Papieren ja, kanonische Bijektion nein). Register v5.13.0 unverändert.
 
 **Nachtrag vom 12.12.2026, v5-r95.** H587 (k860) als Runde v5-r95 im Companion: keine neue testbare Vorhersage — strukturelle Aussage (Idempotent-Spaltung lebt in C⊗S, Kernprojektor ist reell Rang 1 auf V). Register v5.13.0 unverändert.
+
+**Nachtrag vom 12.12.2026, v5-r96.** H588 (k861) als Runde v5-r96 im Companion: keine neue testbare Vorhersage — strukturelle Aussage (Assoziator lokalisiert: assoziativ bis ℍ und auf V, alternativ in 𝕆, sonst in 𝕊). Register v5.13.0 unverändert.

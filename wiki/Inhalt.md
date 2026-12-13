@@ -319,3 +319,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 12.12.2026, v5-r94.** Companion-Runde v5-r94 (H586 k859/k859b: Kopien je Verdopplung vs. Oktonion-Unteralgebren; Vorab-Notiz vor der Rechnung; trägt teilweise — Brücke ja, kanonische Bijektion nein, basisabhängig wie B4) ergänzt; Label `sec:v5-r94-copies-octonion-subalgebras`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 12.12.2026, v5-r95.** Companion-Runde v5-r95 (H587 k860: Idempotent in C⊗S vs. Kernprojektor; Vorab-Notiz vor der Rechnung; trägt teilweise — analog, aber formal verschieden) ergänzt; Label `sec:v5-r95-idempotent-core-projector`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 12.12.2026, v5-r96.** Companion-Runde v5-r96 (H588 k861: Assoziator in den Unteralgebren; Vorab-Notiz vor der Rechnung; trägt — V/ℂ/ℍ assoziativ, 𝕆 alternativ, 𝕊 weder noch) ergänzt; Label `sec:v5-r96-associator-subalgebras`; Register und Seed-Liste unverändert, OP1–OP5 offen.
