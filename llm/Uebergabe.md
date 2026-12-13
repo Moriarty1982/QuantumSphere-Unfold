@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 12.12.2026 · Runde v5-r95 (H587): Idempotent in C⊗S vs. Kernprojektor — trägt teilweise (nur formal) · Vibe-Desktop-Sitzung · PR #962 (Squash 118042d1)
+
+- **Modell:** Hypothese, Kriterien, Vorab (vor der Rechnung), Rechnung k860, Urteil, Rundentext, Einbau, Merge: Mistral Vibe (Vibe-Desktop-Sitzung). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
+- **Runde v5-r95 (PR #962, gemergt 118042d1, CI grün Run 49024107781 nach einem LaTeX-Fix-Commit 2043681e: Mathe-Modus in der Status-Tabelle):** H587 (k860, Folgetest 2 aus der Erkundung sedenion_abgleich_externe_paper_2026_12_12; Nummern gegen main eac45273 fixiert): **trägt teilweise (nur formal)** — reelle Sedenionen: w²=+1 nur w=±e0 (analytisch + 10000er-Stichprobe 0 Treffer), kein nichttrivialer reeller Idempotent; C⊗S: f=(1+i·e1)/2 idempotent, L_f Rang 16 über ℝ (minimales Linksideal, drei C⊗O wie in arXiv:1904.03186); Kernprojektor P=(1+J_B)/2 auf V: Rang 1, Eigenwerte {0,1}, projiziert auf (e0+e8)/√2. Beides Projektion auf den Kern, aber formal verschieden — die Idempotent-Spaltung braucht das äußere i (H583). Label `sec:v5-r95-idempotent-core-projector`, Ordner `notes/research/idempotent_kernprojektor_h587/`, JSON-Eintrag `layer-v5-r95-idempotent-core-projector` (174), AGENTS.md (Nächste Runde v5-r96, H588/k861), Wiki (9 Dateien). Issues #17, #131, #10 kommentiert.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.13.0 unverändert (eingefroren), OP1–OP5 offen, R_chk v5-r95 = (1,1,0), kein Guard, keine Veröffentlichung, kein Zenodo-Schritt.
+- **Stand:** Nächste Runde v5-r96; freie Nummern voraussichtlich H588, k861 (vor Vergabe prüfen). Folgetest 3 aus dem Abgleich: Assoziator in den Unteralgebren (Tang-Gruppe: Assoziator physikalisch in sedenionischer QED; bei uns Algebra auf V = M₂(R) assoziativ). Wolfram-Nachhol-Läufe k855b/k856b offen.
+
 ## 12.12.2026 · Runde v5-r94 (H586): Kopien je Verdopplung vs. Oktonion-Unteralgebren — trägt teilweise · Vibe-Desktop-Sitzung · PR #961 (Squash 2594bf79)
 
 - **Modell:** Hypothese, Kriterien, Vorab (vor der Rechnung), Rechnungen k859/k859b, Urteil, Rundentext, Einbau, Merge: Mistral Vibe (Vibe-Desktop-Sitzung). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
