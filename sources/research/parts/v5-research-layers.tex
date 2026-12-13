@@ -13825,3 +13825,86 @@ R_{\rm glob}^{(v5\text{-}r94,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r95: Primitive Idempotent in \(\mathbb C\otimes\mathbb S\) vs.\ Core Projector (H587)}
+\addcontentsline{toc}{section}{v5-r95: Primitive Idempotent in C(x)S vs.\ Core Projector (H587)}
+\label{sec:v5-r95-idempotent-core-projector}
+% ============================================================================
+
+\paragraph{Purpose.}
+The exploration of 12 December 2026 (external sedenion papers) raised as second follow-up test whether the primitive idempotent that arXiv:1904.03186 chooses in \(\mathbb C\otimes\mathbb S\) to split the complexified sedenions into three \(\mathbb C\otimes\mathbb O\) subalgebras is structurally the same mechanism as our core projector \(P=(1+J)/2\) (the side \((1+J)/2\) of the lightlike rim, H475/H476).  One test of 12 December 2026 answers it: H587 (k860), with an advance note.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H587 and k860, fixed in advance against main (eac45273) and open branches (advance note commit before the calculation).  This layer is v5-r95, after v5-r94.
+
+\noindent\textbf{Source-only status.}
+This v5-r95 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43) and of v5.13.0 (v5-r78) are not touched: no row moves, no value moves.  H587 is an exploration H-number, not a register row.
+
+Notation as in v5-r92--v5-r94: real sedenions \(\mathbb S=\mathbb R^{16}\) with Cayley--Dickson multiplication as in k852/k859; core plane \(V=\mathrm{span}\{e_0,e_8\}\), \(J_B|_V=\sigma_x\); complexified sedenions \(\mathbb C\otimes\mathbb S\) modelled as pairs \((a,b)=a+ib\).
+
+\subsection*{v5-r95 strand: idempotent vs.\ core projector (H587)}
+\label{subsec:v5-r95-strand}
+
+\paragraph{Test H587 / v5-r95.1 (follow-up 2 of the exploration sedenion\_\allowbreak abgleich\_\allowbreak externe\_\allowbreak paper\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 12, k860; folder \texttt{idempotent\_\allowbreak kernprojektor\_\allowbreak h587/}; advance note \texttt{Vorab\_\allowbreak H587.md} before the calculation; dated 12 December 2026).  Holds in part (formal only).  Exact, not blind.}
+(a) In the real sedenions, \(w^2=+1\) only for \(w=\pm e_0\) (analytic: \(w=a+v\) with \(v\neq0\) forces \(a=0\), then \(w^2=-|v|^2<0\); numerical sample of 10000: 0 hits) --- there is **no nontrivial real idempotent** of the form \((1+w)/2\).  (b) In \(\mathbb C\otimes\mathbb S\): \(f=(1+i\,e_1)/2\) is idempotent (\(f^2=f\)), and the left action \(L_f\) has rank 16 over \(\mathbb R\) (= 8 over \(\mathbb C\), a minimal left ideal) --- the splitting used by arXiv:1904.03186 into three \(\mathbb C\otimes\mathbb O\) subalgebras.  (c) Our core projector \(P=(1+J_B)/2\) on \(V\) is idempotent, rank 1, eigenvalues \(\{0,1\}\), projecting onto \((e_0+e_8)/\sqrt2\) --- the core state.  (d) Comparison: the idempotent \(f\) needs \(i\cdot u\) with \((i u)^2=+1\), i.e. a nontrivial \(w^2=+1\) in \(\mathbb C\otimes\mathbb S\) --- not available in our real stock (outer \(i\) no algebra element, H583); our core projection is a rank-1 projection on the real core \(V\).
+\emph{Verdict.}  Both are a ``projection onto the core / outgoing state'', but the mechanisms differ: the \(\mathbb C\otimes\mathbb S\) idempotent splitting into three subalgebras lives in the complexified algebra and is not in the stock without the outer \(i\); our core projector is a rank-1 projection on \(V\).  Structurally analogous (choice of the core), formally different.  Follow-up test 2 of the exploration is answered.
+\emph{Tools.}  Python (numpy; real and complexified Cayley--Dickson multiplication; script \texttt{k860\_\allowbreak test\_\allowbreak h587.py} with output in the layer folder).  Wolfram MCP still down (k855b/k856b open); exact identities covered by sympy/mpmath.
+
+\subsection*{v5-r95 frames}
+\label{subsec:v5-r95-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H587 (k860, idempotent in \(\mathbb C\otimes\mathbb S\) vs.\ core projector) & exact algebra, real and complexified sedenions; no measured value & follow-up of the exploration \texttt{sedenion\_\allowbreak abgleich\_\allowbreak externe\_\allowbreak paper\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 12}; compared with H475/H476, H583, arXiv:1904.03186\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r95 status}
+\label{subsec:v5-r95-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r95\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer); Z2 stays set\\
+H587 (k860, idempotent in \(\mathbb C\otimes\mathbb S\) vs.\ core projector) & holds in part (formal only): no nontrivial real idempotent (\(w^2=+1\) only \(w=\pm e_0\)); \(f=(1+i e_1)/2\) idempotent in \(\mathbb C\otimes\mathbb S\) with rank-16 left action; core projector \(P=(1+J_B)/2\) rank 1 on \(V\); analogous (choice of core) but formally different (needs outer \(i\), H583)\\
+residual assumptions of the wall chain & unchanged: branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); depth \(\tfrac12\ln3\) with \(u^2=0\); selection \(k=4\) (window); winding sense H540 (window); \(\eta\) not built (H543); not touched by this layer\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r96, free numbers probably H588, k861 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r95 notes}
+\label{subsec:v5-r95-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{idempotent\_\allowbreak kernprojektor\_\allowbreak h587/\allowbreak} (H587, k860, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (not changed by this layer) and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation (numpy; real and complexified Cayley--Dickson multiplication).  Wolfram MCP down (k855b/k856b open); exact identities covered by sympy/mpmath.  Qiskit not used (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, criteria, prior-knowledge review, advance note, calculation and verdict by Mistral Vibe (Vibe Desktop session); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits: analytic argument for (a) plus 10000-sample numerical check; (b) and (c) exact on the basis.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak idempotent\_\allowbreak kernprojektor\_\allowbreak h587/}.
+\par}
+
+\subsection*{v5-r95 ledger and guard update}
+\label{subsec:v5-r95-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r95}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools with the third open; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r95,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r95}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

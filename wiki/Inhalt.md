@@ -317,3 +317,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 12.12.2026, v5-r93.** Companion-Runde v5-r93 (H584 k857 + H585 k858: Schließzahl der Wandkette und Intervall-Seed; Vorab-Notiz 6d46462e vor der Rechnung; beide tragen als Konsistenz, β_S = 0,549417509080936 liegt 0,19σ vom Register entfernt, keine Register-Zeile sensitiv auf die Intervall-Breite; FCC-ee würde m_W auflösen) ergänzt; Label `sec:v5-r93-schliesszahl-intervall`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 12.12.2026, v5-r94.** Companion-Runde v5-r94 (H586 k859/k859b: Kopien je Verdopplung vs. Oktonion-Unteralgebren; Vorab-Notiz vor der Rechnung; trägt teilweise — Brücke ja, kanonische Bijektion nein, basisabhängig wie B4) ergänzt; Label `sec:v5-r94-copies-octonion-subalgebras`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 12.12.2026, v5-r95.** Companion-Runde v5-r95 (H587 k860: Idempotent in C⊗S vs. Kernprojektor; Vorab-Notiz vor der Rechnung; trägt teilweise — analog, aber formal verschieden) ergänzt; Label `sec:v5-r95-idempotent-core-projector`; Register und Seed-Liste unverändert, OP1–OP5 offen.
