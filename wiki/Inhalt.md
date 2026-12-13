@@ -323,3 +323,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 12.12.2026, v5-r96.** Companion-Runde v5-r96 (H588 k861: Assoziator in den Unteralgebren; Vorab-Notiz vor der Rechnung; trägt — V/ℂ/ℍ assoziativ, 𝕆 alternativ, 𝕊 weder noch) ergänzt; Label `sec:v5-r96-associator-subalgebras`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 12.12.2026, v5-r97.** Companion-Runde v5-r97 (H589 k862: Wandtiefe ½ ln 3 = artanh(1/2) an Kern-Dimension 2; Vorab-Notiz vor der Rechnung; trägt teilweise — Tiefe geankert, β_sym bleibt gesetzt, OP1 offen) ergänzt; Label `sec:v5-r97-wall-depth-artanh`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 12.12.2026, v5-r98.** Companion-Runde v5-r98 (H590 k863: k_eff = 4,0000786, 0,19σ von 4 — k=4 abgesichert, β_sym gesetzt, OP1 offen; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r98-keff-wall-chain`; Register und Seed-Liste unverändert, OP1–OP5 offen.

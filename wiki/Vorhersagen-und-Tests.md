@@ -628,3 +628,5 @@ Manche Fragen lassen sich nicht blind testen, weil die Zielzahl schon bekannt is
 **12.12.2026, Companion-Runde v5-r96 (H588 k861):** Assoziator-Verteilung in den Sedenionen gemessen: 2248/4096 Basis-Tripel null, Kern V assoziativ, 𝕆 alternativ, 𝕊 weder noch — Tang-Lesart verträglich. Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
 
 **12.12.2026, Companion-Runde v5-r97 (H589 k862):** Wandtiefe ½ ln 3 = artanh(1/2) exakt bestätigt; 1/2 = 1/dim V (Kern-Dimension 2); tanh(½ ln 3) = ½ ≠ β_sym — Tiefe geankert, β_sym gesetzt, OP1 offen. Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
+
+**12.12.2026, Companion-Runde v5-r98 (H590 k863):** k_eff = 2/β_sym − τ₀/2π = 4,0000786 (0,19σ von 4, σ aus k526/k527); k_eff(β_S) = 4 exakt; β₄ nächster Leiterwert. Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
