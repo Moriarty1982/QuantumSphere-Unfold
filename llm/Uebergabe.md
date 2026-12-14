@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 14.12.2026 · Runde v5-r105 (H597, k870, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #975 (gemergt 30c66c7d, CI grün)
+
+- **Modell:** Hypothese, Vorab-Notiz (Commit 6693a088, vor der Rechnung), Kriterien, Rechnung k870, Wolfram-Gegenprobe k870b, Urteil: Claude Opus 5.5 (Claude-Code-Cloud-Thread, Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki, Buchführung: Claude Sonnet (Subagent, Version/Denktiefe nicht dokumentiert). Tabelle: `llm/Modell-Einsatz.md`.
+- **H597 (k870, OP1, Folgetest aus H596):** **nur umbenannt** (a nur bei θ = 0 und π, d nicht erfüllt). {J_B, L(u_θ)} = 2 sin θ·J_B L(e_{i+8}); J_B antikommutiert mit allen acht Einheiten von D_θ nur bei θ = 0, π, sonst nur J_B(θ) = S(θ) J_B S(θ)ᵀ. Bei θ = 0 bildet J_B den Zweig +|k| auf −|k| ab; unter F = J_B F̄ ist E₁ ≡ 0. 0 von 13 Fundstellen legen Energieform E₁, komplexes Feld ohne Bedingung und „T = negativer Zweig“ zugleich fest. Hermitesche Kopplung gibt nie einen Jordan-Block. 14 PASS, 0 FAIL, Wolfram W1–W11 gleich.
+- **Dateien:** `notes/research/t_eigenes_feld_h597/`, Label `sec:v5-r105-t-negative-branch`.
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), T-Vorzeichen und u² = 0 gesetzt, Register v5.13.0 unverändert, OP1–OP5 offen, kein Zenodo-Schritt, Artikel nicht nachgezogen, LaTeX nicht gebaut.
+- **Stand:** Marc (über Koordinator, 14.12.): „dann schau mal ob es ein feld ist“ ⇒ H598 (k871) läuft: T als eigenes Feld unter der Zeit S6 (Einheit I = R(e₈), Energie H_S). Nächste Runde v5-r106.
+
 ## 14.12.2026 · Runde v5-r104 (H596, k869, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #974 (gemergt 6e105af8, CI grün)
 
 - **Modell:** Hypothese, Vorab-Notiz (Commit cc603a03, vor der Rechnung), Kriterien, Rechnung k869, Wolfram-Gegenprobe k869b, Urteil: Claude Opus 5.5 (Claude-Code-Cloud-Thread, Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki, Buchführung: Claude Sonnet (Subagent, Version/Denktiefe nicht dokumentiert). Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
