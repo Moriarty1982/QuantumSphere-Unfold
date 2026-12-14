@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 14.12.2026 · Runde v5-r106 (H598, k871, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #976 (gemergt, CI grün)
+
+- **Modell:** Hypothese, Vorab (Commit 257b224b, vor der Rechnung), Rechnung k871, Wolfram k871b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H598 (k871, OP1, Auftrag Marc „dann schau mal ob es ein feld ist“):** **widerlegt.** Unter der Bestandszeit S6 (I = R(e₈), H_S = I·G) ist J_B I-antilinear, H_S J_B-gerade und positiv definit (½ ×14, 3/2 ×2); T ist Zustand desselben Felds mit positiver Energie. Neu: Kommutant der acht Einheiten von D_θ ist ℝ (keine innere komplexe Struktur, Minkowski-Lesart braucht äußeres ℂ). Spannung H77 Lesart B gegen S6; Deckel u² = 0 unter S6 ohne Träger. 10 PASS, 0 FAIL; Wolfram W1–W8 gleich.
+- **Dateien:** `notes/research/t_feld_s6_h598/`, Label `sec:v5-r106-t-field-s6`.
+- **Buchführung:** Seed-Liste gleich (6/1/8), Spannung vermerkt; Register v5.13.0 unverändert; OP1–OP5 offen; kein Zenodo-Schritt; Artikel nicht nachgezogen; LaTeX nicht gebaut.
+- **Stand:** Nächste Runde v5-r107; freie Nummern voraussichtlich H599, k872. Möglicher Folgetest: welche Zeit nimmt die Stelle (∂₀ von D_θ mit äußerem ℂ oder Fluss von G)?
+
 ## 14.12.2026 · Runde v5-r105 (H597, k870, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #975 (gemergt 30c66c7d, CI grün)
 
 - **Modell:** Hypothese, Vorab-Notiz (Commit 6693a088, vor der Rechnung), Kriterien, Rechnung k870, Wolfram-Gegenprobe k870b, Urteil: Claude Opus 5.5 (Claude-Code-Cloud-Thread, Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki, Buchführung: Claude Sonnet (Subagent, Version/Denktiefe nicht dokumentiert). Tabelle: `llm/Modell-Einsatz.md`.
