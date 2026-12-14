@@ -1,0 +1,43 @@
+==========================================================================================
+Teil a: Strafe auf den Kompensator-Kanal P = lam ||F - J_B conj(F)||^2 in Z2
+==========================================================================================
+PASS J_B reell, symmetrisch, orthogonal, J_B^2 = 1 (antilineare Involution J_B K)
+PASS a: P_lam = 2 lam |F|^2 + Vanti(J_B, g = -2 lam) exakt (mu = 2 lam, |g| = 2 lam = mu) | Abw 0.0e+00
+PASS a: Paarteil der Strafe antivertauscht mit i (antilinear), Verstimmungsteil vertauscht (linear)
+   Eigenwerte der Strafe (lam = 1): [np.float64(0.0), np.float64(4.0)] Vielfachheiten [32, 32]
+PASS a: Strafe positiv semidefinit mit Kern Dimension 32 (Felder mit F = J_B conj F)
+
+==========================================================================================
+Teil b: Z2-Paar + Strafe, Stabilitaet und Jordan-Struktur
+==========================================================================================
+FAIL b: theta = 0, lam in {0.05,0.2,0.5,1,3}, 40 Richtungen: max Re <= 1e-7 (Stelle stabil) | max Re 1.7e-07
+PASS b: theta = 0: in allen 200 Faellen Jordan-Block (algebraische > geometrische Vielfachheit)
+   theta=0, lam=0.2, eine Richtung: (Frequenz, alg, geo) = [(np.float64(1.0), 32, 16)]
+   theta=0, lam=1.0, eine Richtung: (Frequenz, alg, geo) = [(np.float64(1.0), 32, 16)]
+   Kontrolle lam = 0.5, |g| = mu (1-0.05): max Re = 2.58e-15
+   Kontrolle lam = 0.5, |g| = mu (1+0.05): max Re = 3.20e-01
+   theta = 0.5236, lam = 0.5: max Re ueber 40 Richtungen  max 9.4317e-15  median 1.3609e-15  Anteil instabil 0.00
+   theta = 0.7854, lam = 0.5: max Re ueber 40 Richtungen  max 6.4297e-01  median 6.0009e-01  Anteil instabil 0.93
+   theta = 1.5708, lam = 0.5: max Re ueber 40 Richtungen  max 9.9971e-01  median 9.6113e-01  Anteil instabil 1.00
+   theta = 0.5236, mitgedrehtes J_B(theta) = e^{theta G} J_B e^{-theta G}: max Re ueber 40 Richtungen 3.51e-08
+   theta = 0.7854, mitgedrehtes J_B(theta) = e^{theta G} J_B e^{-theta G}: max Re ueber 40 Richtungen 3.29e-08
+
+==========================================================================================
+Teil d: HC-Schritt H345, Psi = (1 - eps i I) F, als Abbildung auf dem komplexen Z2-Feld
+==========================================================================================
+   eps = 0.3: |antilinearer Anteil| = 0.00e+00, |linearer Anteil| = 5.906
+   eps = 0.7: |antilinearer Anteil| = 0.00e+00, |linearer Anteil| = 6.905
+PASS d (Erwartung): HC-Schritt ist auf dem komplexen Feld C-linear (antilinearer Anteil 0) -> keine Paarkopplung in Z2
+PASS d: auf reellem Eingang Psi = (1+eps) psi + (1-eps) conj(psi), Bogoljubow relativ zur I-Aufteilung (Z1), tanh r = (1-eps)/(1+eps) | eps = 0.4: r = 0.458145, tanh r = 0.428571 = e^{-mu} mit eps = tanh(mu/2): 0.428571
+
+Zusammenfassung: 7 PASS, 1 FAIL
+
+==========================================================================================
+Nachtrag k873 (nach dem ersten Lauf, Diagnose zum FAIL in Teil b): Groesse von max Re gegen Rundungsgrenze am Jordan-Block
+==========================================================================================
+   lam = 0.05: max Re ueber 40 Richtungen 9.72e-09 ; sqrt(eps_mach * ||A||) = 1.56e-08
+   lam = 0.20: max Re ueber 40 Richtungen 1.80e-08 ; sqrt(eps_mach * ||A||) = 1.80e-08
+   lam = 0.50: max Re ueber 40 Richtungen 3.25e-08 ; sqrt(eps_mach * ||A||) = 2.30e-08
+   lam = 1.00: max Re ueber 40 Richtungen 6.21e-08 ; sqrt(eps_mach * ||A||) = 3.05e-08
+   lam = 3.00: max Re ueber 40 Richtungen 1.80e-07 ; sqrt(eps_mach * ||A||) = 5.16e-08
+   lam = 1: dim Kern (A - i) = 16, dim Kern (A - i)^2 = 32, dim Kern (A + i)^2 = 32 (Summe 64 => Spektrum genau +-i, rein imaginaer)
