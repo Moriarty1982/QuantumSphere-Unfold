@@ -1866,7 +1866,7 @@
     "id": "layer-v5-r91-states-dictionary-frames",
     "path": "notes/research/woerterbuch_zustaende_h582/README.md",
     "title": "Layer v5-r91: The states dictionary carries the frames except the boost (H582)",
-    "excerpt": "Test H582 (k855) trägt teilweise: Höhen, J_B, Dualitätsdrehung und Zeitumkehr tragen exakt; der Schub bleibt gesetzte Zutat (r66.2(b)).",
+    "excerpt": "Urteil: trägt teilweise nach Vorab-Regel.",
     "assumptions": [
       "One test of 12 December 2026 on the strand Z2 (H582, k855, with advance note, commit 1e1235fa of 12 December 2026 before the calculation); Python (numpy, exact sympy, mpmath dps 30) as main computation, Wolfram|Alpha API as partial independent cross-check because the local Wolfram Engine is not activated (the full script k855b_gegenprobe.wl is ready and its run stays open); follow-up of H579 (section 'Folgen', decision of the author); seed list and registers unchanged."
     ],
@@ -1877,83 +1877,142 @@
     "id": "layer-v5-r92-meridian-boost-rotation",
     "path": "notes/research/meridian_schub_drehung_h583/README.md",
     "title": "Layer v5-r92: The meridian reading cannot read the boost as a rotation (H583)",
-    "excerpt": "Test H583 (k856) trägt nicht: Algebra auf V = M2(R), schiefsymmetrischer Anteil 1-dim — nur b3-Drehungen im Bestand; Schub R→M braucht bS-Drehung; äußeres i kein Algebra-Element (Berichtigung zu H582: G e1 = −(e1 e8)/2 ≠ 0). Schub bleibt gesetzte Maske r66.2(b), Z2 bleibt eigenes Bit.",
+    "excerpt": "Urteil: trägt nicht; Schub bleibt gesetzte Maske r66.2(b)",
     "assumptions": [
       "One test of 12 December 2026 on the strand Z2 (H583, k856, advance note commit d26a62e9 of 12 December 2026 before the calculation); Python (numpy, sedenion Cayley-Dickson multiplication as in k852, exact algebra classification) as main computation, Wolfram script k856b_gegenprobe.wl (W1–W5) ready, run open (local engine not activated, licence, same open item as k855b)",
       "Source-only layer; registers v5.9.0–v5.13.0 unchanged; seed list 6 numbers, 1 bit, 8 settings unchanged; OP1–OP5 open; no release, no DOI"
     ],
-    "status": "recorded; parts a and b not met (exact, not blind), part c confirmed; no comparison with new data"
+    "guard": "Status of the meridian reading of the boost (H583) after layer v5-r92",
+    "obligation": "recorded; parts a and b not met (exact, not blind), part c confirmed; no comparison with new data"
   },
   {
     "id": "layer-v5-r93-schliesszahl-intervall",
     "path": "notes/research/schliesszahl_intervall_h584_h585/Ergebnis_H584_H585.md",
     "title": "Layer v5-r93: Closing number of the wall chain and the interval seed (H584, H585)",
-    "excerpt": "Zwei Tests vom 12.12.2026 (Vorab-Notiz Commit 6d46462e vor der Rechnung): H584 (k857) traegt als Konsistenz — Schliesszahl beta_S = 0,549417509080936 (k581/H545) liegt Delta = 1,19e-5 = 0,19 sigma (kombinierte Messung k526/k527, sigma = 6,1e-5) vom Register 0,5494056410 entfernt, folgt aus dem Bestand (tau_0 = -2 arctan(3/sqrt2), k581(i)), kein zweiter Wert. H585 (k858) traegt als Konsistenz — Intervall-Seed [1/2 ln3, beta_S] = [0,5493061443, 0,5494175091], Breite 1,11e-4: keine Register-Zeile sensitiv (m_W-Spreizung 7,91 MeV < 13 MeV sigma_PDG; Omega_M = beta^2 Spreizung 1,22e-4 << 7,5e-3 sigma_DESI); FCC-ee (+-1 MeV) wuerde die m_W-Zeile aufloesen. Wolfram-MCP am 12.12.2026 getestet und down (k855b/k856b bleiben offen; exakte Identitaeten per sympy/mpmath gedeckt).",
+    "excerpt": "Die Schließzahl folgt aus dem Bestand",
     "assumptions": [
       "Two tests of 12 December 2026 (H584, H585; k857, k858; advance note commit 6d46462e of 12 December 2026 before the calculation; numbers fixed against main dc943ee8 and open branches).",
       "Python (numpy) as main computation; Wolfram MCP down (even '2+2' hangs; local engine not activated); exact identities covered by sympy/mpmath; k855b/k856b open.",
       "Sensitivity test uses the documented beta-dependences (dm_W/dbeta ~ 71 GeV, Omega_M = beta^2) and measured sigma scales (PDG m_W 13 MeV, DESI Omega_m 7.5e-3, k526/k527 sigma(beta) = 6.1e-5) fixed in advance; no new measurement enters."
     ],
-    "status": "holds as consistency statement for both tests; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r94 (free numbers probably H586, k859); source-only, no DOI, no release; label sec:v5-r93-schliesszahl-intervall."
+    "guard": "Status of the closing number of the wall chain and the interval seed (H584, H585) after layer v5-r93",
+    "obligation": "holds as consistency statement for both tests; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r94 (free numbers probably H586, k859); source-only, no DOI, no release; label sec:v5-r93-schliesszahl-intervall."
   },
   {
     "id": "layer-v5-r94-copies-octonion-subalgebras",
     "path": "notes/research/oktonion_unteralgebren_kopien_h586/Ergebnis_H586.md",
     "title": "Layer v5-r94: Copies per doubling vs. octonion subalgebras (H586)",
-    "excerpt": "H586 (k859/k859b) traegt teilweise: Strukturbruecke zu den externen Sedenion-Papieren (arXiv:1904.03186, 2308.14768) existiert — unsere drei Kopien je Verdopplung (H477) und deren drei Oktonion-Unteralgebren mit gemeinsamem Quaternion-Anteil sind Dreier aus derselben Familie; aber die Bijektion ist basis-/idempotent-abhaengig, nicht kanonisch (wie das relative S3-Element B4, H466). Abgeschlossenheit allein liefert ein Kontinuum, Alternativitaet 8 basisnahe Unteralgebren (l in {e4..e11}); {e4,e8,e12} schliesst wie Quaternionen, aber H+H*e12 ist nicht alternativ.",
+    "excerpt": "Die Strukturbrücke existiert",
     "assumptions": [
       "One test of 12 December 2026 (H586, k859 + refinement k859b; advance note before the calculation; numbers fixed against main 2e7a6406 and open branches).",
       "Python (numpy, Cayley-Dickson multiplication as in k852/k859) as main computation; subalgebra tests exact on basis directions, sampled (50 random elements each) for alternativity/norm, continuum norm test with 200 random directions; Wolfram MCP down (k855b/k856b open).",
       "Follow-up of the exploration notes/research/sedenion_abgleich_externe_paper_2026_12_12/ (external papers arXiv:2308.14768, arXiv:1904.03186)."
     ],
-    "status": "holds in part (structural bridge yes, canonical bijection no); register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r95 (free numbers probably H587, k860); source-only, no DOI, no release; label sec:v5-r94-copies-octonion-subalgebras."
+    "guard": "Status of the copies per doubling against octonion subalgebras (H586) after layer v5-r94",
+    "obligation": "holds in part (structural bridge yes, canonical bijection no); register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r95 (free numbers probably H587, k860); source-only, no DOI, no release; label sec:v5-r94-copies-octonion-subalgebras."
   },
   {
     "id": "layer-v5-r95-idempotent-core-projector",
     "path": "notes/research/idempotent_kernprojektor_h587/Ergebnis_H587.md",
     "title": "Layer v5-r95: Primitive idempotent in C(x)S vs. core projector (H587)",
-    "excerpt": "H587 (k860) traegt teilweise (nur formal): in reellen Sedenionen w^2=+1 nur fuer w=+/-e0 — kein nichttrivialer reeller Idempotent; in C(x)S ist f=(1+i e1)/2 idempotent mit Rang-16-Linkswirkung (minimales Linksideal, Spaltung in drei C(x)O wie in arXiv:1904.03186); unser Kernprojektor P=(1+J_B)/2 auf V ist Rang-1-Projektion auf (e0+e8)/sqrt2. Beides Projektion auf den Kern, aber formal verschieden: der Idempotent braucht das aeussere i (H583).",
+    "excerpt": "Urteil: trägt teilweise (nur formal)",
     "assumptions": [
       "One test of 12 December 2026 (H587, k860; advance note before the calculation; numbers fixed against main eac45273 and open branches).",
       "Python (numpy; real and complexified Cayley-Dickson multiplication) as main computation; (a) analytic plus 10000-sample numerical check, (b)/(c) exact on the basis; Wolfram MCP down (k855b/k856b open).",
       "Follow-up test 2 of the exploration notes/research/sedenion_abgleich_externe_paper_2026_12_12/ (arXiv:1904.03186)."
     ],
-    "status": "holds in part (formal only); register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r96 (free numbers probably H588, k861); source-only, no DOI, no release; label sec:v5-r95-idempotent-core-projector."
+    "guard": "Status of the primitive idempotent in C(x)S against the core projector (H587) after layer v5-r95",
+    "obligation": "holds in part (formal only); register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r96 (free numbers probably H588, k861); source-only, no DOI, no release; label sec:v5-r95-idempotent-core-projector."
   },
   {
     "id": "layer-v5-r96-associator-subalgebras",
     "path": "notes/research/assoziator_unteralgebren_h588/Ergebnis_H588.md",
     "title": "Layer v5-r96: Associator in the subalgebras (H588)",
-    "excerpt": "H588 (k861) traegt: Assoziator lebt genau in den nicht-assoziativen Stufen — Kern V assoziativ (M2(R), max |[x,y,z]| ~ 1.8e-15), C und H assoziativ, O alternativ (generic Assoziator != 0, [x,x,y] = 0), S weder assoziativ noch alternativ; 2248 von 4096 Basis-Tripeln mit verschwindendem Assoziator. Tang-Lesart (Assoziator physikalisch in sedenionischer QED, preprints.org 202511.0427) ist ein Effekt der S-Stufe, nicht des Kerns — verträglich mit dem Bestand. Alle drei Folgetests des Abgleichs erledigt.",
+    "excerpt": "Urteil: trägt (Tang-Lesart verträglich)",
     "assumptions": [
       "One test of 12 December 2026 (H588, k861; advance note before the calculation; numbers fixed against main e27a03a7 and open branches).",
       "Python (numpy; Cayley-Dickson multiplication as in k852/k859) as main computation; basis-triple count exact, subalgebra associativity/alternativity sampled with 100-300 random elements plus exact basis checks; Wolfram MCP down (k855b/k856b open).",
       "Follow-up test 3 of the exploration notes/research/sedenion_abgleich_externe_paper_2026_12_12/."
     ],
-    "status": "holds; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r97 (free numbers probably H589, k862); source-only, no DOI, no release; label sec:v5-r96-associator-subalgebras."
+    "guard": "Status of the associator in the subalgebras (H588) after layer v5-r96",
+    "obligation": "holds; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r97 (free numbers probably H589, k862); source-only, no DOI, no release; label sec:v5-r96-associator-subalgebras."
   },
   {
     "id": "layer-v5-r97-wall-depth-artanh",
     "path": "notes/research/wandtiefe_artanh_h589/Ergebnis_H589.md",
     "title": "Layer v5-r97: Wall depth 1/2 ln 3 = artanh(1/2) and the core dimension (H589)",
-    "excerpt": "H589 (k862, OP1) traegt teilweise: 1/2 ln 3 = artanh(1/2) exakt; die 1/2 ist dieselbe Kern-Dimension 2 (dim V = 2), aus der H474 das Gewicht 2 herleitete — die Wandtiefe liest sich als artanh(1/dim V). Aber beta_sym ist nicht tanh der Tiefe (tanh(1/2 ln 3) = 1/2 != 0,5494056410); beta_sym bleibt gesetzt, OP1 offen. eps - 1/2 ln 3 = 0,0682234 ohne Stock-Anker (pi/46 weicht 7,2e-5 ab — keine Signifikanz).",
+    "excerpt": "der Wandkette bekommt einen strukturellen Anker",
     "assumptions": [
       "One test of 12 December 2026 (H589, k862; advance note before the calculation; numbers fixed against main eb4a56aa and open branches).",
       "Python (sympy/mpmath) as main computation; Wolfram dropped by author decision (free account, no queries; Uebergabe eb4a56aa).",
       "OP1 residual assumption 'depth 1/2 ln 3' of the wall chain; compared with H474 (weight 2), H490, H584/H585, H549."
     ],
-    "status": "holds in part; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r98 (free numbers probably H590, k863); source-only, no DOI, no release; label sec:v5-r97-wall-depth-artanh."
+    "guard": "Status of the wall depth 1/2 ln 3 = artanh(1/2) (H589) after layer v5-r97",
+    "obligation": "holds in part; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r98 (free numbers probably H590, k863); source-only, no DOI, no release; label sec:v5-r97-wall-depth-artanh."
   },
   {
     "id": "layer-v5-r98-keff-wall-chain",
     "path": "notes/research/keff_wandkette_h590/Ergebnis_H590.md",
     "title": "Layer v5-r98: Effective ring number k_eff of the wall chain (H590)",
-    "excerpt": "H590 (k863, OP1) traegt: k_eff(beta_sym) = 2/beta_sym - tau0/(2 pi) = 4,0000786; sigma(k_eff) = 4,04e-4 (k526/k527) -> k_eff - 4 = 0,19 sigma, konsistent mit k=4. Intervall [1/2 ln 3, beta_S] mappt auf k_eff in [4, 4,00074]; beta_4 ist der naechste Leiterwert. Fenster-Wahl k=4 quantitativ abgesichert (H549), beta_sym bleibt gesetzt, OP1 offen.",
+    "excerpt": "ist quantitativ abgesichert",
     "assumptions": [
       "One test of 12 December 2026 (H590, k863; advance note before the calculation; numbers fixed against main eb4a56aa and open branches).",
       "Python as main computation; exact arithmetic on fixed register/ladder values, sigma_beta from k526/k527; Wolfram dropped by author decision (free account).",
       "OP1 window choice k=4 (H549); compared with H584/H585 and k581(i)."
     ],
-    "status": "holds; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r99 (free numbers probably H591, k864); source-only, no DOI, no release; label sec:v5-r98-keff-wall-chain."
+    "guard": "Status of the effective ring number k_eff of the wall chain (H590) after layer v5-r98",
+    "obligation": "holds; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r99 (free numbers probably H591, k864); source-only, no DOI, no release; label sec:v5-r98-keff-wall-chain."
+  },
+  {
+    "id": "layer-v5-r99-lean-sedenion",
+    "path": "notes/research/lean_sedenion_h591/Ergebnis_H591.md",
+    "title": "Layer v5-r99: Sedenion findings formalized in Lean (H591)",
+    "excerpt": "unabhängig vom Python-Code in Lean verifiziert",
+    "assumptions": [
+      "One formalization of 12 December 2026 (H591, k864; advance note; numbers fixed against main a18b8363 and open branches).",
+      "Lean 4.35 + mathlib pinned; kernel decide only (rule: no sorry/admit/native_decide); local build via build.ps1 mirror, CI 'Lean build (formal/)'; Python stays main computation for the register.",
+      "Basis-level identities of H583/H586/H588; sampled random-element checks of k859b/k861 remain Python-only."
+    ],
+    "guard": "Status of the Lean formalisation of the sedenion findings (H591) after layer v5-r99",
+    "obligation": "holds; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r100 (free numbers probably H592, k865); source-only, no DOI, no release; label sec:v5-r99-lean-sedenion."
+  },
+  {
+    "id": "layer-v5-r100-hc-potential-site",
+    "path": "notes/research/hc_potential_stelle_h592/Ergebnis_H592_HC_Potential_Stelle.md",
+    "title": "Layer v5-r100: The HC potential at the site gives rank 1 but no lid (H592)",
+    "excerpt": "liefert den Rang 1 mit gleichen Gewichten",
+    "assumptions": [
+      "One test of 14 December 2026 (H592, k865; advance note commit a1d00432 before the calculation; numbers fixed against main 8655c04 and all remote branches).",
+      "Python/sympy (exact, numpy raster) as main computation, Wolfram Language as independent cross-check (determinants, discriminant, Jordan numbers; Krein signs not covered).",
+      "OP1 residual assumption 'u^2 = 0' of the wall chain; follow-up of H562; compared with H74, H77 reading B, H559/H560, k297, H159."
+    ],
+    "guard": "Status of the HC potential as carrier of rank 1 and u^2 = 0 at the site (H592) after layer v5-r100",
+    "obligation": "refuted; part a met, parts b and c not met; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), Z2 stays set, u^2 = 0 stays set, OP1-OP5, C5, C6/T2 open; next round v5-r101 (free numbers probably H593, k866); source-only, no DOI, no release; label sec:v5-r100-hc-potential-site."
+  },
+  {
+    "id": "layer-v5-r101-crimp-direction-half",
+    "path": "notes/research/kraeuselung_richtung_h593/Ergebnis_H593_Kraeuselung_Richtung.md",
+    "title": "Layer v5-r101: The direction of the crimp: the half is type M/U, only renamed (H593)",
+    "excerpt": "genau die C-Parität der erzeugenden Richtung",
+    "assumptions": [
+      "One test of 14 December 2026 (H593, k866; advance note commit 8714d2f1 before the calculation; follow-up (i) of H581; numbers fixed against main and open branches).",
+      "Python (exact sympy, numpy) as main computation, Wolfram Language as independent cross-check (part a symbolic and exact over Q, part b for the stock angles with 40 digits; parts c and d not covered).",
+      "OP1 strand Z2 / bit H540; compared with H581 (k854), H580 (k853), H577 (k850), H550 (k819), H570 (k840)."
+    ],
+    "guard": "Status of the generating direction of the crimp in the mirror type (H593) after layer v5-r101",
+    "obligation": "only renamed; part a met, parts b, c, d not met; half = type M/U (C against C.J_L), not chosen by the stock; register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), bit H540 and Z2 stay set, OP1-OP5, C5, C6/T2 open; next round v5-r102 (free numbers probably H594, k867); source-only, no DOI, no release; label sec:v5-r101-crimp-direction-half."
+  },
+  {
+    "id": "layer-v5-r102-corotating-t-mode",
+    "path": "notes/research/mitdrehender_rahmen_t_mode_h594/Ergebnis_H594_Mitdrehender_Rahmen_T_Mode.md",
+    "title": "Layer v5-r102: The negative-energy mode of the co-rotating frame is not the T mode of the site (H594)",
+    "excerpt": "ist nicht die T-Mode der Stelle",
+    "assumptions": [
+      "One test of 14 December 2026 (H594, k867; advance note commit 1f21ed1c before the calculation; follow-up named in H592; numbers fixed against main and open branches).",
+      "Python (exact sympy, numpy) as main computation, Wolfram Language as independent cross-check via the Wolfram MCP (W1-W9 agree).",
+      "OP1 residual assumption u^2 = 0 and the set sign of the T mode (H77 reading B); compared with H77 (k192), H74 (k188), H562 (k831), H592 (k865), H559, H560."
+    ],
+    "guard": "Status of the co-rotating picture of the T mode of the site (H594) after layer v5-r102",
+    "obligation": "refuted; part a met (exact normal form, reading-B oscillator only relative to a free rate), parts b, c, d not met (falling dispersion in a compact band; no Krein collision at nu != 0 for g > 0, Jordan only at nu = 0; self-consistent rotating background without negative mode; no stock statement); register v5.13.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), sign of the T mode and u^2 = 0 stay set, OP1-OP5, C5, C6/T2 open; next round v5-r103 (free numbers probably H595, k868); source-only, no DOI, no release; label sec:v5-r102-corotating-t-mode."
   }
 ]

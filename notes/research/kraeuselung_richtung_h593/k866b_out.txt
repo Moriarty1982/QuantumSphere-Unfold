@@ -1,0 +1,69 @@
+k866b - tatsaechliche Ausgaben der Wolfram-Aufrufe (MCP WolframLanguageEvaluator, Wolfram Language des MCP-Kernels, 14.12.2026); das Praefix "During evaluation of In[1]:=" der Ausgabe ist entfernt, sonst woertlich.
+Hinweis zu Fehlversuchen: (1) erster Aufruf A lief in ein 60-s-Timeout: Ursache war der geschuetzte Symbolname C (Set::wrsym), die Folgeberechnung lief in eine Endlosauswertung; Umbenennung C -> Cc. (2) Aufruf C/D in der ersten Fassung ohne Tolerance->0 in SingularValueList: Wolfram verwirft dort kleine Singulaerwerte, sodass auch bei delta = 0 'kein Urbild' gemeldet wurde (min sigma_min 0.16); mit Tolerance->0 behoben. Erste Fassungen sind nicht erhalten (nur im Gespraechsverlauf).
+Die Klammern "(= pi/12)" usw. sind von Hand zur Lesbarkeit ergaenzt (Wolfram gab Pi/12 als Bruch aus). Wolframs Warnung 'Symbol::undefined2 / General::messages' betrifft nur Namen im Print-Kontext und ist ohne Folgen.
+
+== Aufruf A: Grunddaten, Teil a (rationale n, exakt ueber Q) ==
+L8^2=-1:True R8^2:True C anticomm L8:True
+dims Vi,Vk,Vj,K16: {8, 8, 0, 16}
+unten {1, 2, 2, 0, 0, 0, 0}/3 Raum Vi c=1 dim=1 Rang/Kern={4, 2}
+unten {1, 2, 2, 0, 0, 0, 0}/3 Raum Vi c=-1 dim=1 Rang/Kern={4, 2}
+unten {1, 2, 2, 0, 0, 0, 0}/3 Raum Vk c=1 dim=0 Rang/Kern=-
+unten {1, 2, 2, 0, 0, 0, 0}/3 Raum Vk c=-1 dim=0 Rang/Kern=-
+oben {1, 2, 2, 0, 0, 0, 0}/3 Raum Vi c=1 dim=0 Rang/Kern=-
+oben {1, 2, 2, 0, 0, 0, 0}/3 Raum Vi c=-1 dim=0 Rang/Kern=-
+oben {1, 2, 2, 0, 0, 0, 0}/3 Raum Vk c=1 dim=1 Rang/Kern={4, 2}
+oben {1, 2, 2, 0, 0, 0, 0}/3 Raum Vk c=-1 dim=1 Rang/Kern={4, 2}
+unten {2, 3, 6, 0, 0, 0, 0}/7 Raum Vi c=1 dim=1 Rang/Kern={4, 2}
+unten {2, 3, 6, 0, 0, 0, 0}/7 Raum Vi c=-1 dim=1 Rang/Kern={4, 2}
+unten {2, 3, 6, 0, 0, 0, 0}/7 Raum Vk c=1 dim=0 Rang/Kern=-
+unten {2, 3, 6, 0, 0, 0, 0}/7 Raum Vk c=-1 dim=0 Rang/Kern=-
+oben {2, 3, 6, 0, 0, 0, 0}/7 Raum Vi c=1 dim=0 Rang/Kern=-
+oben {2, 3, 6, 0, 0, 0, 0}/7 Raum Vi c=-1 dim=0 Rang/Kern=-
+oben {2, 3, 6, 0, 0, 0, 0}/7 Raum Vk c=1 dim=1 Rang/Kern={4, 2}
+oben {2, 3, 6, 0, 0, 0, 0}/7 Raum Vk c=-1 dim=1 Rang/Kern={4, 2}
+unten {1, 1, 1, 1, 2, 2, 2}/4 Raum Vi c=1 dim=1 Rang/Kern={4, 2}
+unten {1, 1, 1, 1, 2, 2, 2}/4 Raum Vi c=-1 dim=1 Rang/Kern={4, 2}
+unten {1, 1, 1, 1, 2, 2, 2}/4 Raum Vk c=1 dim=0 Rang/Kern=-
+unten {1, 1, 1, 1, 2, 2, 2}/4 Raum Vk c=-1 dim=0 Rang/Kern=-
+oben {1, 1, 1, 1, 2, 2, 2}/4 Raum Vi c=1 dim=0 Rang/Kern=-
+oben {1, 1, 1, 1, 2, 2, 2}/4 Raum Vi c=-1 dim=0 Rang/Kern=-
+oben {1, 1, 1, 1, 2, 2, 2}/4 Raum Vk c=1 dim=1 Rang/Kern={4, 2}
+oben {1, 1, 1, 1, 2, 2, 2}/4 Raum Vk c=-1 dim=1 Rang/Kern={4, 2}
+unten {1, 2, 2, 4, 0, 0, 0}/5 Raum Vi c=1 dim=1 Rang/Kern={4, 2}
+unten {1, 2, 2, 4, 0, 0, 0}/5 Raum Vi c=-1 dim=1 Rang/Kern={4, 2}
+unten {1, 2, 2, 4, 0, 0, 0}/5 Raum Vk c=1 dim=0 Rang/Kern=-
+unten {1, 2, 2, 4, 0, 0, 0}/5 Raum Vk c=-1 dim=0 Rang/Kern=-
+oben {1, 2, 2, 4, 0, 0, 0}/5 Raum Vi c=1 dim=0 Rang/Kern=-
+oben {1, 2, 2, 4, 0, 0, 0}/5 Raum Vi c=-1 dim=0 Rang/Kern=-
+oben {1, 2, 2, 4, 0, 0, 0}/5 Raum Vk c=1 dim=1 Rang/Kern={4, 2}
+oben {1, 2, 2, 4, 0, 0, 0}/5 Raum Vk c=-1 dim=1 Rang/Kern={4, 2}
+
+== Aufruf B: Teil a symbolisch ==
+Vi D0 unabhaengig von a: True D0 Rang 2 Kernteil D_a null: True
+Vi (i) D0.y_b=Kw.D_b: True (ii) Da y_b+Db y_a=2 delta Kw D0: True
+Vi SYMBOLISCH D(n)=D0+c sum n_a D_a loest D Y(n)=c Kw D modulo n.n=1 (c=+-1): True
+Vi Rang der sieben D_a (als Vektoren): 7
+Vk D0 unabhaengig von a: True D0 Rang 2 Kernteil D_a null: True
+Vk (i) D0.y_b=Kw.D_b: True (ii) Da y_b+Db y_a=2 delta Kw D0: True
+Vk SYMBOLISCH D(n)=D0+c sum n_a D_a loest D Y(n)=c Kw D modulo n.n=1 (c=+-1): True
+Vk Rang der sieben D_a (als Vektoren): 7
+D0(Vi)==D0(Vk): True
+
+== Aufruf C: Teil b, Klein16, 40 Stellen (Format: delta, a, dimT-Komplement, Kandidaten-c-Zahl, min sigma_min (relativ), Zahl der Loesungen <1e-25, c-Werte) ==
+{0, 1, dimT-Kompl, 16, Kand, 16, min sigma_min, 0, Loesungen(<1e-25):, 2, c:, {-1.00000, 1.00000}}
+{0.261799 (= pi/12), 1, dimT-Kompl, 16, Kand, 16, min sigma_min, 0.11022, Loesungen(<1e-25):, 0, c:, {}}
+{0.523599 (= pi/6), 1, dimT-Kompl, 16, Kand, 16, min sigma_min, 0.17272, Loesungen(<1e-25):, 0, c:, {}}
+{0.785398 (= pi/4), 1, dimT-Kompl, 16, Kand, 15, min sigma_min, 0.026037, Loesungen(<1e-25):, 0, c:, {}}
+
+== Aufruf D ==
+{1.04720 (= pi/3), 1, dimT-Kompl, 16, Kand, 16, min sigma_min, 0.20153, Loesungen(<1e-25):, 0, c:, {}}
+{1.57080 (= pi/2), 1, dimT-Kompl, 16, Kand, 16, min sigma_min, 0, Loesungen(<1e-25):, 2, c:, {-1.00000, 1.00000}}
+{2.09440 (= 2pi/3), 1, dimT-Kompl, 16, Kand, 16, min sigma_min, 0.16761, Loesungen(<1e-25):, 0, c:, {}}
+{0.222222 (= 2/9), 1, dimT-Kompl, 16, Kand, 16, min sigma_min, 0.092781, Loesungen(<1e-25):, 0, c:, {}}
+{0.785398 (= pi/4), 3, dimT-Kompl, 16, Kand, 15, min sigma_min, 0.13271, Loesungen(<1e-25):, 0, c:, {}}
+{0.785398 (= pi/4), 7, dimT-Kompl, 16, Kand, 15, min sigma_min, 0.076743, Loesungen(<1e-25):, 0, c:, {}}
+{0.523599 (= pi/6), 3, dimT-Kompl, 16, Kand, 16, min sigma_min, 0.17446, Loesungen(<1e-25):, 0, c:, {}}
+{0.523599 (= pi/6), 7, dimT-Kompl, 16, Kand, 16, min sigma_min, 0.21294, Loesungen(<1e-25):, 0, c:, {}}
+
+== Grenzen ==
+Wolfram bestaetigt: Teil a (exakt ueber Q fuer vier rationale n je Haelfte, symbolisch fuer n.n = 1 inkl. Identitaeten (i),(ii), Rang 7 der D_a, D_0 gleich in V_i und V_k) und Teil b fuer alle acht Winkel bei a = 1 (und pi/4, pi/6 bei a = 3, 7): Urbild nur bei delta = 0 und pi/2 (c = +-1). Nicht in Wolfram: Teil c (Operationen), Teil d (Zufallskontrolle, Tripel, Summen), Raster 721 x 7, C-Gleichungs-Schnitte. Teil b ist numerisch (40 Stellen, Schwelle 1e-25); die Nicht-Loesungen haben sigma_min >= 0.026.

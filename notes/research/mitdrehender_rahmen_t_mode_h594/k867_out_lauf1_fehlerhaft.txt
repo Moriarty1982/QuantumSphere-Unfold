@@ -1,0 +1,64 @@
+# RAM vor dem Lauf (free -m): gesamt 16087 MB, frei 15564 MB, verfuegbar 15674 MB
+
+=== Teil a: M1, freies komplexes Feld im mitdrehenden Rahmen, psi = e^{i w t} phi, phi = x + i y (eine Impulsmode, Omega^2 = k^2 + m^2) ===
+   M = [[2, 0], [0, 2]]  G = [[0, -2*omega], [2*omega, 0]]  K = [[2*k**2 + 2*m**2 - 2*omega**2, 0], [0, 2*k**2 + 2*m**2 - 2*omega**2]]
+   char. Polynom des Zustandsraums: Lambda**4 + 2*Lambda**2*k**2 + 2*Lambda**2*m**2 + 2*Lambda**2*omega**2 + k**4 + 2*k**2*m**2 - 2*k**2*omega**2 + m**4 - 2*m**2*omega**2 + omega**4
+[PASS] a1 Eigenwerte i*nu mit nu = +-(Omega - w), +-(Omega + w) 
+[PASS] a2 Jacobi-Integral = E_lab - w Q (Q = Ladung mit Normierung 2 Im(conj psi psi_dot)) 
+   N+ Teilchen: Loesung ok = True, E_rot = 2*c1**2*(k**2 + m**2 - omega*sqrt(k**2 + m**2))
+[PASS] a3 N+ Teilchen loest EL 
+[PASS] a4 E_rot(N+) = 2 c^2 Omega (Omega - w): negativ genau fuer Omega < w 
+   N- Antiteilchen: Loesung ok = True, E_rot = 2*c1**2*(k**2 + m**2 + omega*sqrt(k**2 + m**2))
+[PASS] a3 N- Antiteilchen loest EL 
+[PASS] a5 E_rot(N-) = 2 c^2 Omega (Omega + w) > 0 
+[PASS] a6 Lesart-B-Oszillator: Zustandsmatrix mit Eigenwerten +-i nu, Energieform negativ definit 
+[PASS] a7 numerisch (Raster ohne entartete Punkte): genau eine Mode negativer Krein-Signatur genau fuer Omega < w (364 Punkte)
+   Normalform: im Band Omega < w ist der N+-Oszillator ein Oszillator negativer Energie mit Frequenz nu = w - Omega;
+   zweidimensionale lineare Hamiltonsysteme sind durch (Frequenz, Krein-Zeichen) klassifiziert -> symplektisch aequivalent zum Lesart-B-Oszillator.
+
+=== Teil b: Dispersion der negativen Mode gegen die T-Mode aus H77 (omega_T^2 = k^2 - m_T^2) ===
+   d/dk (nu^2 - k^2) = -2*kp*wp/sqrt(kp**2 + mp**2)
+[PASS] b1 nu^2 - k^2 ist nicht konstant in k (keine Identitaet nu^2 = k^2 - m_T^2) 
+[PASS] b2 Monotonie: d nu/dk = -k/Omega < 0 (fallend), T-Mode d omega_T/dk = k/omega_T > 0 (steigend) 
+   Band der negativen Mode: 0 <= k < sqrt(w^2 - m^2) (kompakt, endet an der Bandkante nu = 0);
+   laufende T-Moden (H77 Lesart B): k > m_T (nach oben offen). Die Baender sind gegenlaeufig.
+   Gleichheit nu(k)^2 = k^2 - m^2 bei gleichem m (Loesungen k): [sqrt(4*mp**4 + wp**4)/(2*wp)]
+   m = 0.5, w = 2.0: Schnittpunkte im Band (k > m) bei k ~ [np.float64(1.00744)]
+   m = 1.0, w = 3.0: Schnittpunkte im Band (k > m) bei k ~ [np.float64(1.53619)]
+   m = 0.3, w = 1.0: Schnittpunkte im Band (k > m) bei k ~ [np.float64(0.50795)]
+   Exakt: (w - Omega)^2 = k^2 - m^2  <=>  w^2 - 2 w Omega + 2 m^2 = 0  <=>  Omega = (w^2 + 2 m^2)/(2 w): genau ein isoliertes k je (m, w), abhaengig von der freien Rate w.
+[PASS] b3 isolierter Schnitt exakt: Omega_iso = (w^2 + 2m^2)/(2w) erfuellt (w - Omega)^2 = Omega^2 - 2 m^2 
+
+=== Teil c: M1g = M1 + g (Re phi)^2 (im mitdrehenden Rahmen ruhend); M2 selbstkonsistent ===
+[PASS] c1 Dispersion M1g: (A + g - nu^2)(A - nu^2) - 4 w^2 nu^2 = 0 mit A = Omega^2 - w^2 
+   Diskriminante in nu^2: 16*A*omega**2 + g**2 + 8*g*omega**2 + 16*omega**4  =  g**2 + 8*g*omega**2 + 16*k**2*omega**2 + 16*m**2*omega**2
+[PASS] c2 Diskriminante = g^2 + 8 g w^2 + 16 w^2 Omega^2 (> 0 fuer g > 0) 
+   Folge: fuer g > 0 nie ein doppeltes nu^2 != 0, also kein Krein-Zusammenstoss bei nu != 0.
+   nu^2-Produkt = A (A + g): nu = 0 doppelt genau bei A = 0 (Omega = w, Bandkante) oder A = -g.
+   A (A + g) < 0, d.h. w^2 - g < Omega^2 < w^2 (fuer g > 0): ein nu^2 < 0, rein imaginaeres nu -> exponentielles Wachstum (Instabilitaet, nicht Deckel).
+   Jordan-Form bei Omega = w (w=2, k=1, g=1/2): [[0, 1, 0, 0], [0, 0, 0, 0], [0, 0, -sqrt(66)*I/2, 0], [0, 0, 0, sqrt(66)*I/2]]
+[PASS] c3 Bandkante Omega = w: 2x2-Jordan-Block bei nu = 0 (Nullmode mit linearem Wachstum) 
+[PASS] c4 Raster g > 0 (1200 Punkte): kein doppeltes nu^2 > 0 (kein Jordan-Block bei nu != 0) (kleinster Abstand der nu^2-Wurzeln 2.419e-01; instabile Punkte 170)
+   Kontrolle g < 0: Zusammenstoss bei g = [-4*omega*(omega + sqrt(-k**2 - m**2 + omega**2)), 4*omega*(-omega + sqrt(-k**2 - m**2 + omega**2))]
+   Beispiel k=0, m=1/2, w=1: g_c = -4 - 2*sqrt(3) = -7.4641016, nu^2 = [-2.4820508]
+[FAIL] c5 Kontrolle: nur fuer g < 0 doppeltes nu^2 > 0 (Krein-Zusammenstoss), Vorzeichen gegen eta > 0 
+
+   M2: V = m^2|psi|^2 + lambda|psi|^4, psi = e^{iwt}(f + x + i y), Hintergrund w^2 = m^2 + 2 lambda f^2
+[PASS] c6 M2: Hintergrund ist Loesung genau fuer w^2 = m^2 + 2 lambda f^2 (lineare Terme verschwinden) 
+   M2: Steifigkeit (x, y) = [[8*f**2*lambda + 2*k**2, 0], [0, 2*k**2]]
+[FAIL] c7 M2 = M1g mit A = k^2 (Goldstone) und g = 4 lambda f^2 > 0 
+   Energieform E_rot = xd^2 + yd^2 + (k^2 + 4 lambda f^2) x^2 + k^2 y^2 >= 0: keine Mode negativer Energie (der Hintergrund minimiert E - wQ).
+[PASS] c8 M2: A (A + g) = k^2 (k^2 + 4 lambda f^2) >= 0 -> stabil, Jordan nur bei k = 0, nu = 0 (Goldstone) 
+
+=== Kontrolle: H562 (M positiv, T nach Lesart B negativ, gleiches k, Kopplung 1/2 m^2 (q_M - q_T)^2) ===
+   Jordan-Form (k=2, m=1): [[-2*I, 1, 0, 0], [0, -2*I, 0, 0], [0, 0, 2*I, 1], [0, 0, 0, 2*I]]
+[PASS] c9 Kontrolle H562: zwei 2x2-Jordan-Bloecke bei Omega = +-i k (Deckel), mit demselben Rechenweg 
+
+=== Kriterien ===
+H594a: erfuellt (a1-a7): E_rot = (Omega - w)N+ + (Omega + w)N-, negative Mode genau fuer Omega < w, Normalform = Lesart-B-Oszillator mit nu = w - Omega.
+H594b: nicht erfuellt (b1-b3): nu^2 - k^2 nicht konstant, nu faellt mit k, Band kompakt (k < sqrt(w^2 - m^2)); Gleichheit nur an einem isolierten k,
+       das von der frei gewaehlten Rate w abhaengt (kein Strukturtreffer).
+H594c: nicht erfuellt (c1-c8): fuer g > 0 kein Krein-Zusammenstoss bei nu != 0; Jordan nur bei nu = 0 (Bandkante bzw. Goldstone);
+       zwischen w^2 - g und w^2 exponentielle Instabilitaet; Zusammenstoss bei nu != 0 nur fuer g < 0; M2 hat keine Mode negativer Energie.
+
+PASS 18, FAIL 2

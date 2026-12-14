@@ -1,0 +1,27 @@
+# Ausgabe des WolframLanguageEvaluator (Wolfram, MCP-Kernel), Lauf vom 14.12.2026, Code = k865b_gegenprobe.wl. Die Ausgabe wurde vom Werkzeug als 2D-Text geliefert;
+# unten die wesentlichen Zeilen, in eine Zeile je Ausgabe gesetzt (Wurzelausdruecke der Kubik als "Kubik-Wurzeln" abgekuerzt). Warnung des Kernels: "Symbol::undefined2: Global symbols ... are undefined" (harmlos, Module-Hilfsnamen).
+Fall I: 16 (k - Om)^3 (k + Om)^3 (2 g + k^2 - Om^2)
+Fall II: 16 (k - Om)^3 (k + Om - 2 w) (k + Om + 2 w) (2 g k + k^3 + 2 g Om + k^2 Om - k Om^2 - Om^3 - 4 k w^2 + 4 Om w^2)
+Fall III: 16 (k + Om)^3 (k - Om - 2 w) (k - Om + 2 w) (2 g k + k^3 - 2 g Om - k^2 Om - k Om^2 + Om^3 - 4 k w^2 - 4 Om w^2)
+Fall II w=1 g=2 (k: Eigenwerte, Zahl der Jordan-Einsen)
+  k=0: {{-2, 0, 0, 0, 0, 2, -2 Sqrt[1 + f^2], 2 Sqrt[1 + f^2]}, 1}
+  k=1: {{-3, 1, 1, 1, 1, Kubik-Wurzeln x3}, 1}
+  k=-1: {{-1, -1, -1, -1, 3, Kubik-Wurzeln x3}, 1}
+  k=3/2: {Eigenwerte im 2D-Satz der Werkzeugausgabe nicht sicher lesbar (nicht wiedergegeben), Zahl der Jordan-Einsen = 0}
+  k=1/3: {Eigenwerte wie oben nicht sicher lesbar, Zahl der Jordan-Einsen = 0}
+  k=5: {{-7, -3, 5, 5, 5, Kubik-Wurzeln x3}, 0}
+Fall III
+  k=0: {{-2, 0, 0, 0, 0, 2, -2 Sqrt[1 + f^2], 2 Sqrt[1 + f^2]}, 1}
+  k=1: {{-1, -1, -1, -1, 3, Kubik-Wurzeln x3}, 1}
+  k=-1: {{-3, 1, 1, 1, 1, Kubik-Wurzeln x3}, 1}
+  k=3/2: {Eigenwerte nicht sicher lesbar, Zahl der Jordan-Einsen = 0}
+Fall I
+  k=0: {{0, 0, 0, 0, 0, 0, -2 f, 2 f}, 3}
+  k=3/2: {Eigenwerte nicht sicher lesbar, Zahl der Jordan-Einsen = 0}
+g=0 Fall II
+  k=0: {{-2, -2, 0, 0, 0, 0, 2, 2}, 0}
+  k=1: {{-3, -3, 1, 1, 1, 1, 1, 1}, 2}
+Disc: 16 (2 g^3 + g^2 k^2 + 12 g^2 w^2 + 40 g k^2 w^2 + 16 k^4 w^2 + 24 g w^4 - 32 k^2 w^4 + 16 w^6)
+Kontrolle sT=-1: Eigenwerte {-3/2, -3/2, 3/2, 3/2} Superdiag {1, 0, 1} detM -((k - Om)^2 (k + Om)^2)
+Kontrolle sT=1: Eigenwerte {-Sqrt[17]/2, Sqrt[17]/2, -3/2, 3/2} Superdiag {0, 0, 0} detM (k - Om)(k + Om)(k^2 + 2 m^2 - Om^2)
+# Abgleich mit Python (k865_out.txt): alle Determinanten, die Diskriminante, die Jordan-Zahlen (Fall II k=0: ein 2er-Block, k=+-w: ein 2er-Block, bei g=0 k=0 keiner und k=w zwei, Fall I k=0 drei, Kontrolle T negativ zwei, positiv keine) stimmen ueberein.

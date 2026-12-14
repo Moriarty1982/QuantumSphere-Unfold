@@ -1,0 +1,15 @@
+(* k867b_out -- Ausgabe der Wolfram-Gegenprobe (Wolfram-MCP WolframLanguageEvaluator, 14.12.2026), Print-Zeilen wörtlich in eine Zeile gesetzt *)
+Warnung: Symbol::undefined2 (nur Hinweis auf globale Symbole, keine Fehlrechnung), General::messages
+W1 det (g=0) = 4 (k^2 + m^2 - nu^2 - 2 nu w - w^2) (k^2 + m^2 - nu^2 + 2 nu w - w^2)
+W1 Wurzeln nu (g=0): {-Sqrt[k^2 + m^2] - w, Sqrt[k^2 + m^2] - w, -Sqrt[k^2 + m^2] + w, Sqrt[k^2 + m^2] + w}
+W2 Polynom in X = nu^2: g k^2 + k^4 + g m^2 + 2 k^2 m^2 + m^4 - g w^2 - 2 k^2 w^2 - 2 m^2 w^2 + w^4 + (-g - 2 k^2 - 2 m^2 - 2 w^2) X + X^2
+W3 Diskriminante: g^2 + 8 g w^2 + 16 k^2 w^2 + 16 m^2 w^2
+W4 E_rot(N+) = 2 (k^2 + m^2 - Sqrt[k^2 + m^2] w)
+W5 dnu/dk der negativen Mode: -(k/Sqrt[k^2 + m^2])
+W6 Zusammenstoss nur g<0: g = {{g -> 4 (-w - Sqrt[-(k^2 w^2) - m^2 w^2 + w^4])}, {g -> 4 (-w + Sqrt[-(k^2 w^2) - m^2 w^2 + w^4])}}
+W7 Jordan-Form an der Bandkante: {{0, 1, 0, 0}, {0, 0, 0, 0}, {0, 0, -I Sqrt[33/2], 0}, {0, 0, 0, I Sqrt[33/2]}}
+W8 EL H562: {5 qM[t] - qT[t] + qM''[t], -qM[t] - 3 qT[t] - qT''[t]}
+W8 Jordan-Form H562 (k=2, m=1): {{-2 I, 1, 0, 0}, {0, -2 I, 0, 0}, {0, 0, 2 I, 1}, {0, 0, 0, 2 I}}
+W9 lineare Terme: 2 f Sqrt[2 f^2 lam + m^2] W1   (linear nur in der Geschwindigkeit: totale Ableitung 2 f w y', ohne Einfluss auf die Bewegungsgleichung)
+W9 Steifigkeit: {{2 (k^2 + 4 f^2 lam), 0}, {0, 2 k^2}}
+Out[1]= Null
