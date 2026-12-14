@@ -1,0 +1,51 @@
+H595 (k868) Phasenformel Grad 8, direkte Produkte. Saat 595, EPS = 0.001
+PASS K1 e1*e2 = e3
+PASS K2 Oktonionen alternativ (x x) y = x (x y)
+PASS K3 Sedenionen nicht alternativ
+PASS K4 Nullteiler (e3+e10)(e6-e15) = 0
+PASS K5 Zahl der Klammerungen Grad 8 = Catalan(7) = 429
+
+Lage N (Felder auf e1, e2, e4)
+  [N] Grad 1: Woerter 3, Kernwoerter 0, 0.0s, Klassen []
+  [N] Grad 2: Woerter 9, Kernwoerter 3, 0.0s, Klassen [((0, 0), 3)]
+  [N] Grad 3: Woerter 54, Kernwoerter 0, 0.0s, Klassen []
+  [N] Grad 4: Woerter 405, Kernwoerter 105, 0.0s, Klassen [((0, 0), 105)]
+  [N] Grad 5: Woerter 3402, Kernwoerter 0, 0.1s, Klassen []
+  [N] Grad 6: Woerter 30618, Kernwoerter 7686, 0.8s, Klassen [((-1, 0), 144), ((0, 0), 6534), ((0, 1), 432), ((0, 2), 432), ((1, 0), 144)]
+  [N] Grad 7: Woerter 288684, Kernwoerter 0, 11.0s, Klassen []
+  [N] Grad 8: Woerter 2814669, Kernwoerter 703989, 256.2s, Klassen [((-1, 0), 23712), ((-1, 1), 2496), ((-1, 2), 2496), ((0, 0), 504309), ((0, 1), 71136), ((0, 2), 71136), ((1, 0), 23712), ((1, 1), 2496), ((1, 2), 2496)]
+PASS A0 Ablesung ganzzahlig (max |n - rint| < 1e-3) | 1.78e-12
+PASS A1 Form: alle n_j gerade, Summe = 0 mod 6, |m| <= 1 | Abweichungen 0
+PASS A2 Strahl = r pi/3 - 6 m delta (Baum und gemessen, < 1e-8) | Abweichungen 0
+PASS B1 Zaehlung Grad 1 = Rekursion | direkt []
+PASS B2 Zaehlung Grad 2 = Rekursion | direkt [((0, 0), 3)]
+PASS B3 Zaehlung Grad 3 = Rekursion | direkt []
+PASS B4 Zaehlung Grad 4 = Rekursion | direkt [((0, 0), 105)]
+PASS B5 Zaehlung Grad 5 = Rekursion | direkt []
+PASS B6 Zaehlung Grad 6 = Rekursion | direkt [((-1, 0), 144), ((0, 0), 6534), ((0, 1), 432), ((0, 2), 432), ((1, 0), 144)]
+PASS B7 Zaehlung Grad 7 = Rekursion | direkt []
+PASS B8 Zaehlung Grad 8 = Rekursion | direkt [((-1, 0), 23712), ((-1, 1), 2496), ((-1, 2), 2496), ((0, 0), 504309), ((0, 1), 71136), ((0, 2), 71136), ((1, 0), 23712), ((1, 1), 2496), ((1, 2), 2496)]
+PASS B9 Summe Grad 8 = 703989 | 703989
+  Formen n in Lage N (Grad <= 8): 21 verschiedene; Beispiele [((np.int64(0), np.int64(0), np.int64(0)), 510951), ((np.int64(-2), np.int64(0), np.int64(2)), 23856), ((np.int64(0), np.int64(-2), np.int64(2)), 23856), ((np.int64(-2), np.int64(2), np.int64(0)), 23856), ((np.int64(0), np.int64(2), np.int64(-2)), 23856), ((np.int64(2), np.int64(-2), np.int64(0)), 23856), ((np.int64(2), np.int64(0), np.int64(-2)), 23856), ((np.int64(-2), np.int64(-2), np.int64(-2)), 23856), ((np.int64(2), np.int64(2), np.int64(2)), 23856), ((np.int64(-4), np.int64(-2), np.int64(0)), 832), ((np.int64(-2), np.int64(-4), np.int64(0)), 832), ((np.int64(-4), np.int64(0), np.int64(-2)), 832)]
+PASS C1 Lage N: kein Kernwort bei 45 Grad (Abstand > 1e-6 rad), Baum und gemessen | naechster 1.394326 Grad, Grad 8, gemessen, n = (np.int64(0), np.int64(2), np.int64(4))
+  naechster Abstand zu 45 Grad: Baum 15.000000 Grad (n=(np.int64(0), np.int64(-2), np.int64(2))), gemessen 1.394326 Grad (n=(np.int64(0), np.int64(2), np.int64(4)))
+PASS C2 gemessen: naechster Strahl 43,606 Grad (Abstand 1,394 Grad, wie von Hand) | 1.39432647
+PASS A3 direkte Auswertung bei delta Baum = n.alpha (Stichprobe 25 Klammerungen je Grad) | 45708 Kernwoerter, max 2.22e-15
+PASS A3 direkte Auswertung bei delta gemessen = n.alpha (Stichprobe 25 Klammerungen je Grad) | 45708 Kernwoerter, max 1.78e-15
+
+Lage G (Felder auf e1, e2, e3, Fano-Gerade) - Kontrolle
+  [G] Grad 1: Woerter 3, Kernwoerter 0, 0.0s, Klassen 
+  [G] Grad 2: Woerter 9, Kernwoerter 3, 0.0s, Klassen 
+  [G] Grad 3: Woerter 54, Kernwoerter 12, 0.0s, Klassen 
+  [G] Grad 4: Woerter 405, Kernwoerter 105, 0.0s, Klassen 
+  [G] Grad 5: Woerter 3402, Kernwoerter 840, 0.1s, Klassen 
+  [G] Grad 6: Woerter 30618, Kernwoerter 7686, 0.7s, Klassen 
+  [G] Grad 7: Woerter 288684, Kernwoerter 72072, 12.7s, Klassen 
+  [G] Grad 8: Woerter 2814669, Kernwoerter 703989, 244.0s, Klassen 
+PASS D0 Ablesung ganzzahlig | 1.11e-12
+PASS D1 Lage G: Kernwort bei 45 Grad am Baumwert | Abstand 8.88e-16, Grad 3, n = (np.int64(-1), np.int64(-1), np.int64(-1))
+  Lage G: Formen 5 ; Verteilung von Sigma n: [(np.int64(-6), 78780), (np.int64(-3), 36462), (np.int64(0), 554223), (np.int64(3), 36462), (np.int64(6), 78780)]
+  Lage G: haeufigste Formen [((np.int64(0), np.int64(0), np.int64(0)), 554223), ((np.int64(-2), np.int64(-2), np.int64(-2)), 78780), ((np.int64(2), np.int64(2), np.int64(2)), 78780), ((np.int64(-1), np.int64(-1), np.int64(-1)), 36462), ((np.int64(1), np.int64(1), np.int64(1)), 36462)]
+  Lage G: Kernwoerter bei 45 Grad am Baumwert nach Sigma n: [(np.int64(-3), 36462)]
+
+ERGEBNIS: 23 PASS, 0 FAIL

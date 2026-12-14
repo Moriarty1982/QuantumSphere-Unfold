@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 14.12.2026 · Runde v5-r103 (H595, k868, Z2/OP3) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #973
+
+- **Modell:** Hypothese, Vorab-Notiz (Commit 3cb85517, vor der Rechnung), Kriterien, Rechnung k868, Wolfram-Gegenprobe k868b, Urteil: Claude Opus 5.5 (Claude-Code-Cloud-Thread, Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki, Buchführung: Claude Sonnet (Subagent, Version/Denktiefe nicht dokumentiert). Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
+- **H595 (k868, Z2/OP3, Folge der Pleccative-Erkundung PR #971/#968):** **trägt als unabhängige Nachrechnung, nicht blind.** a: die Phasenformel θ ≡ rπ/3 − 6mδ gilt in Grad 8 für alle 703 989 Kernwörter (429 Klammerungen × 6561 Buchstabenfolgen, 2 814 669 Wörter, direkte Sedenionen-Produkte; 0 Abweichungen über 10⁻⁸ rad; Wolfram-Stichprobe 200 Wörter exakt). b: Zählung je (m, r) gleich der Rekursion in Grad 1–8 (Grad 8 Summe 703 989). c: kein Kernwort der Lage (N) bei 45° (Baumwert: Vielfache von 30°; gemessenes δ: nächster Strahl 43,606°, Abstand 1,394°). d: Lage (G) hat Kernwörter genau bei 45° am Baumwert (θ = −3kδ, nur fünf Formen). Präzisierung der Vorab-Notiz: 45°-δ-Klassen 2,5° und 7,5° (mod 10°).
+- **Dateien:** `notes/research/phasenformel_grad8_h595/` (Vorab, k868_test_h595.py, k868_out.txt 23 PASS/0 FAIL, k868b Wolfram, Ergebnis, README), Label `sec:v5-r103-phase-formula-degree-eight`, `sources/research/parts/v5-research-layers.tex`, `qam/editions/v5_research_notes.json` (Eintrag layer-v5-r103-phase-formula-degree-eight), AGENTS.md (Stand-Stelle), Seed_Liste.md (Änderungszeile), Wiki (9 Seiten).
+- **Buchführung:** Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Z2 bleibt gesetzt (die Kernwörter der Lage (N) tragen es nicht, die Wahl der Lage ist die Setzung SÂ), Register v5.13.0 unverändert, OP3 und Z2 offen, OP1–OP5 offen, R_chk v5-r103 = (1,1,0), kein Guard, keine Veröffentlichung, kein Zenodo-Schritt. Artikel nicht nachgezogen. LaTeX nicht gebaut (Klammer- und Umgebungsbalance geprüft).
+- **Grenzen:** nur Grad ≤ 8 direkt, Felder je Lage fest, nur reine Kernwörter, Wolfram nur Stichprobe, kein Frame-Bezug.
+- **Stand:** Nächste Runde v5-r104; freie Nummern voraussichtlich H596, k869 (vor Vergabe gegen main und offene Zweige prüfen). PR-Nummer folgt.
+
 ## 14.12.2026 · Runde v5-r102 (H594, k867, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #972 (gemergt 976f4933, CI grün)
 
 - **Modell:** Hypothese, Vorab-Notiz (Commit 1f21ed1c, vor der Rechnung), Kriterien, Vorwissen, Rechnung k867, Wolfram-Gegenprobe k867b, Urteil, Rundentext, Einbau, Wiki, Buchführung: Claude Opus 5.5 (Claude-Code-Cloud-Thread, Denktiefe nicht dokumentiert). Tabelle: `llm/Modell-Einsatz.md` (Zeile ergänzt).

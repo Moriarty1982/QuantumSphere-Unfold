@@ -333,3 +333,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 14.12.2026, v5-r101.** Companion-Runde v5-r101 (H593 k866: Richtung der Kräuselung im Spiegel-Typ, Hälfte = Art M/U — nur umbenannt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r101-crimp-direction-half`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 14.12.2026, v5-r102.** Companion-Runde v5-r102 (H594 k867: Moden negativer Energie im mitdrehenden Rahmen sind nicht die T-Mode der Stelle — widerlegt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r102-corotating-t-mode`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 14.12.2026, v5-r103.** Companion-Runde v5-r103 (H595 k868: Phasenformel der Kernwörter in Grad 8 durch direkte Sedenionen-Produkte aller Klammerungen bestätigt, kein Kernwort der Lage (N) bei 45° — trägt als unabhängige Nachrechnung, nicht blind; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r103-phase-formula-degree-eight`; Register und Seed-Liste unverändert, OP1–OP5 offen.

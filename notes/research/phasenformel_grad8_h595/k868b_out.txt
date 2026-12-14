@@ -1,0 +1,11 @@
+(* k868b_gegenprobe.wl, ausgefuehrt 14.12.2026 ueber den Wolfram-MCP-Kernel (WolframLanguageEvaluator), Saat 5952 *)
+(* Erster Lauf mit 80 Woertern: 15 von 19 Kernwoertern als falsch gemeldet; Ursache Pruefcode (Cos gerade, Vorzeichen von th
+   nicht aus dem Sin-Anteil bestimmt); behoben, danach dieser Lauf mit 200 Woertern. *)
+Stichproben Grad 8: 200, Kernwoerter: 48
+Kernwoerter mit exakter Form s(Cos th, Sin th), n gerade, |m|<=1: 48
+Differenz th(delta) - (r Pi/3 - 6 m delta) (muss ganzzahliges Vielfaches von Pi sein): {0, -4 Pi, -3 Pi, -2 Pi, Pi, 2 Pi, 4 Pi}
+Formen n: {{{-2, 0, 2}, 3}, {{2, -2, 0}, 1}, {{0, 0, 0}, 33}, {{2, 0, -2}, 2}, {{2, 2, 2}, 3}, {{-2, -2, -2}, 3}, {{-4, -2, 0}, 1}, {{-2, 2, 0}, 1}, {{-4, 0, -2}, 1}}
+45 Grad bei m = 0: False
+delta-Werte (mod 10 Grad), bei denen ein m = +-1-Wort bei 45 Grad liegt (Grad): {5/2, 15/2}
+gemessenes delta (Grad): 12.732387745476887062; naechster 45-Grad-Wert Abstand (Grad): 0.232387745476887062
+Strahl (r,m) = (2,1) am gemessenen delta (Grad): 43.605673527138677628
