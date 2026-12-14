@@ -1,6 +1,6 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 14.12.2026 · Runde v5-r104 (H596, k869, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #974
+## 14.12.2026 · Runde v5-r104 (H596, k869, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #974 (gemergt 6e105af8, CI grün)
 
 - **Modell:** Hypothese, Vorab-Notiz (Commit cc603a03, vor der Rechnung), Kriterien, Rechnung k869, Wolfram-Gegenprobe k869b, Urteil: Claude Opus 5.5 (Claude-Code-Cloud-Thread, Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki, Buchführung: Claude Sonnet (Subagent, Version/Denktiefe nicht dokumentiert). Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
 - **H596 (k869, OP1, Folge von H592/H594):** **nur umbenannt** (a und c erfüllt, b und d nicht). a: J_B kehrt s = E² − B² und die Lagrange-Dichte um (L_T = −L_M), die Energiedichte u bleibt fest (exakt, zwei Werkzeuge). b nicht: das J_B-Bild einer Kastenmode hat dieselbe positive Energie, ein Freiheitsgrad mit L_T = −L_M hat H_T = −H_M, 0 von 13 Bestandsfundstellen legen T als eigenen Freiheitsgrad fest. c: Proca, D(π/2) keine Symmetrie, Lesart B gibt ν² = k² − m² und Energie −A²(k² − m²)/2. d nicht: zweite Lesart (H78/H79) je Impuls ein Oszillator, kein Krein-Paar, kein Deckel; Variante 1 (+,−) Jordan bei g = |ω_M² − ω_T²|/2, Kontrolle (+,+) nie. Nachträglich: H436 (T4) hatte Teil a schon. Offenlegung: Lauf 1 hatte im Testfeld das falsche Vorzeichen von B_y (korrigiert, Lauf 2 22 PASS, 0 FAIL).
