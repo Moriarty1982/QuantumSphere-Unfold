@@ -327,3 +327,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 12.12.2026, v5-r98.** Companion-Runde v5-r98 (H590 k863: k_eff = 4,0000786, 0,19σ von 4 — k=4 abgesichert, β_sym gesetzt, OP1 offen; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r98-keff-wall-chain`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 12.12.2026, v5-r99.** Companion-Runde v5-r99 (H591 k864: Lean-Formalisierung der Sedenion-Befunde; Vorab-Notiz; trägt — Kernel-decide, Build grün) ergänzt; Label `sec:v5-r99-lean-sedenion`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 14.12.2026, v5-r100.** Companion-Runde v5-r100 (H592 k865: HC-Potential an der Stelle gibt Rang 1, aber keinen Deckel u² = 0 — widerlegt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r100-hc-potential-site`; Register und Seed-Liste unverändert, OP1–OP5 offen.
