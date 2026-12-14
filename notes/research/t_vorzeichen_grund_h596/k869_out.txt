@@ -1,0 +1,39 @@
+== Teil a: Wirkung unter D(theta), J_B = D(pi/2)
+PASS a1 u invariant fuer alle theta
+PASS a2 s + 2i p dreht mit e^{-2i theta}
+PASS a3 J_B: s -> -s
+PASS a4 J_B: E.B -> -E.B
+PASS a5 J_B: u fest
+PASS a6 J_B: Poynting E x B fest
+PASS a7 Spinorform: f -> -i f
+PASS a8 f^2 = (s+2ip)/4 * 1
+PASS a9 f^2 -> -f^2
+   Lagrange-Dichte L = s/2 wechselt das Vorzeichen (L_T = -L_M, r81), Energiedichte u nicht.
+== Teil b: Kastenmode und kanonische Energie
+PASS b1 Original loest Maxwell (Vakuum, c=1)
+PASS b2 J_B-Bild loest Maxwell
+   Energie Original: pi*E0**2/(4*k)  Bild: pi*E0**2/(4*k)
+PASS b3 Energie des Bildes = Energie des Originals (> 0, zeitlos)
+PASS b4 Wirkung des Bildes = - Wirkung des Originals (punktweise in t)
+   L_M: p = qdot, H = omega**2*q**2/2 + qdot**2/2
+   L_T = -L_M: p = -qdot, H = -omega**2*q**2/2 - qdot**2/2
+PASS b5 Freiheitsgrad mit L_T = -L_M hat H_T = -H_M
+   b-Kriterium (Bestandsaussage 'T als eigener Freiheitsgrad') -> Belegtabelle k869_belege_teil_b.md
+== Teil c: massives Vektorfeld
+PASS c0 Yukawa phi loest (-Lap+m^2)phi = 0 (r>0)
+PASS c1 Proca: div E = -m^2 phi != 0 (Gauss mit Masse)
+PASS c2 D(pi/2) keine Symmetrie: div B' = m^2 phi != 0
+   Proca nu^2 = [k**2 + m**2]   Lesart B nu^2 = [k**2 - m**2]
+PASS c3 Lesart B: nu^2 = k^2 - m^2 (tachyonisch, K1)
+   H_B = -a**2*k**2/2 + a**2*m**2/2 - adot**2/2
+PASS c4 Energie der laufenden Mode (k>m) = -A^2 (k^2-m^2)/2 < 0, konstant
+== Teil d: Krein-Signaturen
+   Variante 2: ein Freiheitsgrad je Impuls, nu^2 = [omega**2*(a + b)/(a - b)]
+PASS d1 Variante 2: genau eine positive Frequenz je Impuls -> kein Paar entgegengesetzter Signatur
+   Variante 1 (Signaturen +,-): Diskriminante in nu^2: -(2*g - omega_M**2 + omega_T**2)*(2*g + omega_M**2 - omega_T**2)
+PASS d2 Variante 1: Jordan-Punkt (Krein-Kollision) bei g = |wM^2 - wT^2|/2
+   Kontrolle gleiche Signaturen: Diskriminante: 4*g**2 + omega_M**4 - 2*omega_M**2*omega_T**2 + omega_T**4
+PASS d3 Kontrolle (+,+): Diskriminante >= 0, keine Kollision bei g>0
+   d: Variante 2 hat je Impuls nur einen Oszillator -> kein M-T-Paar, kein Deckel (Kriterium d nicht erfuellt)
+
+SUMME: 22 PASS, 0 FAIL

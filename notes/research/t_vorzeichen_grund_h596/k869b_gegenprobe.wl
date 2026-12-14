@@ -1,0 +1,25 @@
+(* k869b / H596: Gegenprobe zu k869 in Wolfram Language *)
+e = Array[ee, 3]; b = Array[bb, 3]; $Assumptions = Element[Join[e, b, {th}], Reals];
+d[t_, e_, b_] := {Cos[t] e + Sin[t] b, -Sin[t] e + Cos[t] b};
+s = e.e - b.b; p = e.b; u = (e.e + b.b)/2;
+{et, bt} = d[th, e, b];
+Print["W1 u invariant: ", Simplify[(et.et + bt.bt)/2 - u] == 0];
+Print["W2 s+2ip -> e^{-2i th}: ", Simplify[ComplexExpand[et.et - bt.bt + 2 I et.bt - Exp[-2 I th] (s + 2 I p)]] == 0];
+{ej, bj} = d[Pi/2, e, b];
+Print["W3 J_B: s->-s, p->-p, u fest: ", Simplify[{ej.ej - bj.bj + s, ej.bj + p, (ej.ej + bj.bj)/2 - u}] == {0, 0, 0}];
+sig = Table[PauliMatrix[i], {i, 3}]; f[e_, b_] := Sum[(e[[i]] + I b[[i]])/2 sig[[i]], {i, 3}];
+Print["W4 f->-i f, f^2->-f^2: ", Simplify[{f[ej, bj] + I f[e, b], f[ej, bj].f[ej, bj] + f[e, b].f[e, b]}] == {ConstantArray[0, {2, 2}], ConstantArray[0, {2, 2}]}];
+ev = {E0 Sin[k z] Cos[k t], 0, 0}; bv = {0, -E0 Cos[k z] Sin[k t], 0};
+mx[ev_, bv_] := Simplify[{Curl[ev, {x, y, z}] + D[bv, t], Curl[bv, {x, y, z}] - D[ev, t]}] == {{0, 0, 0}, {0, 0, 0}};
+{ed, bd} = d[Pi/2, ev, bv];
+Print["W5 Maxwell Original/Bild: ", {mx[ev, bv], mx[ed, bd]}];
+h0 = Integrate[(ev.ev + bv.bv)/2, {z, 0, Pi/k}, Assumptions -> k > 0]; hd = Integrate[(ed.ed + bd.bd)/2, {z, 0, Pi/k}, Assumptions -> k > 0];
+Print["W6 Energie Original, Bild: ", Simplify[{h0, hd}, k > 0]];
+lt = -(qd^2 - w^2 q^2)/2; Print["W7 H zu L_T=-L_M: ", Expand[D[lt, qd] qd - lt]];
+lB = -(ad^2 - k^2 a^2)/2 - m^2 a^2/2;
+Print["W8 Lesart B Dispersion nu^2: ", Solve[-D[lB, {ad, 2}] nu2 - D[lB, {a, 2}] == 0, nu2]];
+hB = D[lB, ad] ad - lB; Print["W9 Energie laufende Mode: ", Simplify[hB /. {a -> A Cos[Sqrt[k^2 - m^2] t], ad -> -A Sqrt[k^2 - m^2] Sin[Sqrt[k^2 - m^2] t]}]];
+ph = Exp[-m Sqrt[x^2 + y^2 + z^2]]/Sqrt[x^2 + y^2 + z^2];
+Print["W10 Proca div E + m^2 phi: ", Simplify[Div[-Grad[ph, {x, y, z}], {x, y, z}] + m^2 ph]];
+cp[sg_] := Discriminant[(wM^2 - X) (wT^2 - X) + sg g^2, X];
+Print["W11 Diskriminante (+,-), (+,+): ", Factor[{cp[1], cp[-1]}]];
