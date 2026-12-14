@@ -1,0 +1,62 @@
+==========================================================================================
+Teil a: Antikommutation mit den acht Einheiten von D_theta
+==========================================================================================
+PASS J_B symmetrisch, J_B^2 = 1, reell
+theta = 0.0000  Clifford 0.0e+00  ||  J_B: max|{g,L}| 0.0e+00, max|[g,L]| 8.0e+00 ; X: max|{g,L}| 4.0e+00, max|[g,L]| 8.0e+00 ; J_L: max|{g,L}| 8.0e+00, max|[g,L]| 4.0e+00 ; C16: max|{g,L}| 8.0e+00, max|[g,L]| 8.0e+00 ; G: max|{g,L}| 5.7e+00, max|[g,L]| 4.0e+00
+theta = 0.2618  Clifford 9.8e-17  ||  J_B: max|{g,L}| 2.1e+00, max|[g,L]| 8.0e+00 ; X: max|{g,L}| 4.3e+00, max|[g,L]| 8.0e+00 ; J_L: max|{g,L}| 8.0e+00, max|[g,L]| 4.0e+00 ; C16: max|{g,L}| 7.7e+00, max|[g,L]| 8.0e+00 ; G: max|{g,L}| 5.7e+00, max|[g,L]| 4.0e+00
+theta = 0.5236  Clifford 5.9e-17  ||  J_B: max|{g,L}| 4.0e+00, max|[g,L]| 8.0e+00 ; X: max|{g,L}| 4.9e+00, max|[g,L]| 8.0e+00 ; J_L: max|{g,L}| 8.0e+00, max|[g,L]| 4.0e+00 ; C16: max|{g,L}| 6.9e+00, max|[g,L]| 8.0e+00 ; G: max|{g,L}| 5.7e+00, max|[g,L]| 4.0e+00
+theta = 0.7854  Clifford 8.1e-17  ||  J_B: max|{g,L}| 5.7e+00, max|[g,L]| 8.0e+00 ; X: max|{g,L}| 5.7e+00, max|[g,L]| 8.0e+00 ; J_L: max|{g,L}| 8.0e+00, max|[g,L]| 4.0e+00 ; C16: max|{g,L}| 5.7e+00, max|[g,L]| 8.0e+00 ; G: max|{g,L}| 5.7e+00, max|[g,L]| 4.0e+00
+theta = 1.0472  Clifford 1.2e-16  ||  J_B: max|{g,L}| 6.9e+00, max|[g,L]| 8.0e+00 ; X: max|{g,L}| 6.3e+00, max|[g,L]| 8.0e+00 ; J_L: max|{g,L}| 8.0e+00, max|[g,L]| 4.0e+00 ; C16: max|{g,L}| 4.0e+00, max|[g,L]| 8.0e+00 ; G: max|{g,L}| 5.7e+00, max|[g,L]| 4.0e+00
+theta = 0.7000  Clifford 1.7e-16  ||  J_B: max|{g,L}| 5.2e+00, max|[g,L]| 8.0e+00 ; X: max|{g,L}| 5.4e+00, max|[g,L]| 8.0e+00 ; J_L: max|{g,L}| 8.0e+00, max|[g,L]| 4.0e+00 ; C16: max|{g,L}| 6.1e+00, max|[g,L]| 8.0e+00 ; G: max|{g,L}| 5.7e+00, max|[g,L]| 4.0e+00
+theta = 2.0944  Clifford 9.1e-16  ||  J_B: max|{g,L}| 6.9e+00, max|[g,L]| 8.0e+00 ; X: max|{g,L}| 6.3e+00, max|[g,L]| 8.0e+00 ; J_L: max|{g,L}| 8.0e+00, max|[g,L]| 4.0e+00 ; C16: max|{g,L}| 4.0e+00, max|[g,L]| 8.0e+00 ; G: max|{g,L}| 5.7e+00, max|[g,L]| 4.0e+00
+theta = pi/6 je Einheit {J_B,L_j}: [4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 0.0]
+Einzelteile: {J_B, L(e_i)} (i=1..7): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] ; {J_B, L(e_{i+8})} (i=1..7): [8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0] ; [J_B, L(e_{i+8})]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS a(0): J_B antikommutiert mit allen acht Einheiten bei theta = 0
+INFO a (alle theta): False
+Antikommutation auf Gitter 0..pi (721 Punkte) erfuellt bei theta/pi = [np.float64(0.0), np.float64(1.0)]
+Dimension der Matrizen S mit {S, L_j(theta)} = 0 fuer theta = 0; 0,3; 1,1 zugleich: 0
+Dimension bei theta = 0 allein: 1
+
+Nachtrag a (Spin-Lift S(theta) = exp(theta G), H247): fuer jedes theta gibt es genau ein S mit {S, L_j(theta)} = 0?
+theta = 0.0000: Dimension 1; J_B(theta) = S J_B S^T antikommutiert: 0.0e+00; ||J_B(theta) - J_B|| = 0.000; J_B(theta) in span{1,J_B,X,J_L,C16}? Rest 0.000
+theta = 0.2618: Dimension 1; J_B(theta) = S J_B S^T antikommutiert: 8.0e-16; ||J_B(theta) - J_B|| = 1.458; J_B(theta) in span{1,J_B,X,J_L,C16}? Rest 1.278
+theta = 0.5236: Dimension 1; J_B(theta) = S J_B S^T antikommutiert: 6.6e-16; ||J_B(theta) - J_B|| = 2.784; J_B(theta) in span{1,J_B,X,J_L,C16}? Rest 1.984
+theta = 0.7854: Dimension 1; J_B(theta) = S J_B S^T antikommutiert: 4.9e-16; ||J_B(theta) - J_B|| = 3.877; J_B(theta) in span{1,J_B,X,J_L,C16}? Rest 1.871
+theta = 1.0472: Dimension 1; J_B(theta) = S J_B S^T antikommutiert: 1.4e-15; ||J_B(theta) - J_B|| = 4.690; J_B(theta) in span{1,J_B,X,J_L,C16}? Rest 1.146
+theta = 0.7000: Dimension 1; J_B(theta) = S J_B S^T antikommutiert: 1.1e-15; ||J_B(theta) - J_B|| = 3.550; J_B(theta) in span{1,J_B,X,J_L,C16}? Rest 1.994
+theta = 2.0944: Dimension 1; J_B(theta) = S J_B S^T antikommutiert: 1.7e-15; ||J_B(theta) - J_B|| = 6.481; J_B(theta) in span{1,J_B,X,J_L,C16}? Rest 1.146
+PASS J_B(theta) = exp(theta G) J_B exp(-theta G) ist fuer jedes theta die einzige Ladungskonjugation
+
+Zweige: H(k) = i sum k_j L_j (theta = 0)
+PASS H(k) hermitesch, Eigenwerte +-|k| je 8-fach (50 k) | Abw 8.9e-15
+PASS J_B bildet Zweig +|k| auf -|k| ab (theta = 0, 50 k) | Abw 2.8e-15
+
+==========================================================================================
+Teil b: Ladungskonjugation A = K J_B (theta = 0)
+==========================================================================================
+PASS K J_B: Loesung (k, w) -> Loesung (-k, -w) | Rest 6.9e-15
+PASS F = J_B conj(F) vertraeglich: (J_B K)^2 = J_B conj(J_B) = 1
+Reelle Parameter des Paars (k,-k): ohne Bedingung 64, Rang der Bedingung 32 -> mit Bedingung 32
+PASS J_B conj(Zweig +|k| bei k) = Zweig -|k| bei -k (Unterraum gleich)
+
+==========================================================================================
+Teil c: Energieformen
+==========================================================================================
+PASS J_B-Bild (t -> -t) ist Loesung mit Frequenz -|k|
+PASS E1 kehrt das Vorzeichen (E1(Bild) = -E1) | 8.9e-16
+PASS Q = <F,F> bleibt
+PASS E2 (zweite Ordnung) bleibt
+Mit Bedingung: Beispiele (E1 des Paars, 2 E1(+Zweig bei k), 2 E1(-Zweig bei k)): [(-0.0, 114.778, -113.183), (0.0, 63.358, -117.278), (0.0, 64.37, -138.292)]
+PASS Mit Bedingung F = J_B conj F ist E1 identisch null (Paar k,-k) | max|E1| 1.4e-14
+
+==========================================================================================
+Teil e: Deckel (Kopplung Mode - J_B-Bild)
+==========================================================================================
+PASS (i) hermitesche Kopplung: Eigenwerte stets reell, kein Jordan-Punkt
+(ii) Krein-Kopplung [[w,g],[-g,-w]]: Eigenwerte +-sqrt(w^2 - g^2), Jordan bei g = w; erster komplexer Wert bei (w,g) = (0.5, np.float64(0.51))
+Massenartiger Term m*C16 : hermitesch True, max|Im Eigenwert| 4.3e-16
+Massenartiger Term m*X   : hermitesch True, max|Im Eigenwert| 8.9e-16
+Massenartiger Term m*J_L : hermitesch True, max|Im Eigenwert| 6.5e-16
+Massenartiger Term m*J_B : hermitesch True, max|Im Eigenwert| 4.7e-16
+
+SUMME: 14 PASS, 0 FAIL

@@ -1,0 +1,15 @@
+(Wolfram-MCP, WolframLanguageEvaluator, 14.12.2026; Ausgabe wörtlich)
+Symbol::undefined2: Warning: Global symbols "LB, RB, L8, ..., Hm, JB" are undefined.   [Hinweis des Linters zu globalen Symbolen, kein Wert betroffen]
+W1 J_B^2 = 1, J_B symmetrisch: {True, True}
+W2 {J_B, L(e_i)} = 0 (i=1..7): {True, True, True, True, True, True, True}
+W3 [J_B, L(e_{i+8})] = 0 (i=1..7): {True, True, True, True, True, True, True}
+W4 {J_B, L8} = 0: True
+W5 {J_B, L(u_theta(e_i))} - 2 Sin[theta] J_B.L(e_{i+8}) = 0 (symbolisch): {True, True, True, True, True, True, True}
+Solve::svars: Equations may not give solutions for all "solve" variables.   [erwartet: Lösungsraum mit freiem Parameter]
+W6 Dimension der Matrizen S mit {S, L_j(0)} = 0: 1; Loesung Vielfaches von J_B: True
+W7 gemeinsame Loesung theta = 0 und pi/6: nur S = 0? True
+W8 J_B(theta) = S J_B S^T antikommutiert mit allen Einheiten (theta = pi/6, pi/4, 2pi/3, exakt): {True, True, True}
+W9 H(k)^2 = |k|^2 (symbolisch): True; J_B H J_B = -H: True
+W10 K J_B: J_B conj(H(k)) J_B = -H(-k)?  True
+W11 E1 = <a,H a> + <J_B conj a, H(-k) J_B conj a> = 0 (Majorana-Paar, exakt): 0
+General::messages: Messages were generated which may indicate errors.   [Sammelmeldung zu den zwei Meldungen oben]
