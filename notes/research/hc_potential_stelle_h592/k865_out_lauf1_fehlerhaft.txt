@@ -1,0 +1,170 @@
+# RAM vor dem Lauf (free -m): gesamt 16087 MB, frei 15710 MB, verfuegbar 15691 MB
+
+=== Teil 0: Quaternionen als 2x2-Matrizen (q = alpha + beta j <-> [[alpha, beta],[-conj beta, conj alpha]]) ===
+[PASS] 0.1 i^2 = j^2 = -1, ij = -ji = k, k^2 = -1 
+[PASS] 0.2 j z = conj(z) j  fuer z in C = span(1, i) 
+[PASS] 0.3 |q|^2 = (1/2) tr(q q^dagger) = |alpha|^2 + |beta|^2 
+[PASS] 0.4 e^{i theta}(a + b j) = (e^{i theta} a) + (e^{i theta} b) j (Linksmultiplikation dreht beide Anteile gleich) 
+   Folge: |d psi|^2 = |d alpha|^2 + |d beta|^2, beide Anteile mit POSITIVEM kinetischem Vorzeichen; die Antilinearitaet von j wirkt nur bei Rechtsmultiplikation.
+
+=== Teil a: V = eta (B - A)^2, A = |a|^2, B = |b|^2, Entwicklung 2. Ordnung um a = b = f/sqrt2 ===
+   Gradient am Lichtpunkt P: [0, 0, 0, 0]
+   Hesse-Matrix (reelle Koordinaten Re da, Im da, Re db, Im db): [[4*eta*f**2, 0, -4*eta*f**2, 0], [0, 0, 0, 0], [-4*eta*f**2, 0, 4*eta*f**2, 0], [0, 0, 0, 0]]
+[PASS] a1 Gradient = 0 am Lichtpunkt (a = b = f/sqrt2, V = 0) 
+   Eigenwerte der Hesse-Matrix: {8*eta*f**2: 1, 0: 3}
+[PASS] a2 Hesse: Rang 1, einziger Eigenwert != 0 ist 8 eta f^2, dreimal 0 
+[PASS] a3 V2 = 2 eta f^2 (Re db - Re da)^2 ; die Phasenmoden Im da, Im db fehlen (frei) 
+   Hesse in (|a|, |b|): [[4*eta*f**2, -4*eta*f**2], [-4*eta*f**2, 4*eta*f**2]]  Eigenwerte: {8*eta*f**2: 1, 0: 1}
+[PASS] a4 in (|a|,|b|): Rang 1, Gewichte (1,-1) (betragsgleich), Eigenwert 8 eta f^2 
+   Normierung: Das Hesse-Eigenwert 8 eta f^2 ist m^2 fuer kinetisch (1/2)(d phi)^2 je reeller Komponente (Normierung wie H159/k297: m_H^2 = 8 eta mu^2 f^2).
+   Fuer L = |d psi|^2 (Faktor 1 je reeller Komponente, wie in der Vorab-Notiz geschrieben) ist die physikalische Formmasse m^2 = (Hesse)/2 = 4 eta f^2.
+[PASS] a5 m_H^2(Hesse) = 8 eta f^2 reproduziert; m_phys^2 = 4 eta f^2 bei kinetischem Vorfaktor 1 (L = |d psi|^2) 
+[KRITERIUM] H592a: erfuellt (V2 Rang 1, Gewichte (1,-1), Phasenmoden frei, Hesse-Eigenwert 8 eta f^2 = m_H^2 wie H159/k297; physikalische Masse 4 eta f^2 bei L = |d psi|^2)
+
+=== Teil b: L = |d_t psi|^2 - |d_x psi|^2 - eta (B-A)^2, psi = e^{i(omega t - k0 x)} (a + b j), a = b = f/sqrt2 (+ Fluktuation) ===
+   Lineare Terme L1 = sqrt(2)*f*k0*w2 + sqrt(2)*f*k0*w4 + sqrt(2)*f*omega*v2 + sqrt(2)*f*omega*v4 + x1*(-sqrt(2)*f*k0**2 + sqrt(2)*f*omega**2) + x3*(-sqrt(2)*f*k0**2 + sqrt(2)*f*omega**2)
+   Koeffizient von Re da (x1): 0 ; von Re db (x3): 0
+[FAIL] b1 Hintergrund loest die Feldgleichung (Linearterm in Re da, Re db verschwindet) genau fuer omega^2 = k0^2 
+   => zulaessig: (omega, k0) = (0, 0) [statisch], omega = k0 [masselose Welle nach rechts], omega = -k0 [nach links].
+      Allgemeines omega mit k0 = 0 (ruhende Drehung) ist KEINE Loesung: Restkraft sqrt2 f omega^2 in Re da und Re db (nicht in B-A: die Kraft ist gleich, V traegt nicht bei).
+      Das ist die Aussage von k297 Punkt 3: 'loest sie nur als Welle (omega = |k|), nicht als ruhende Drehung'.
+[PASS] b2 Quaternion-Matrix-Route und kompakte Form liefern dasselbe L2: L2 = |(d_t + i omega) da|^2 + |(d_t + i omega) db|^2 - |(d_x - i k0) da|^2 - |(d_x - i k0) db|^2 - 2 eta f^2 (Re db - Re da)^2 
+[PASS] b3 M(Omega) = Omega^2 A2 + Omega A1 + A0 mit A2 = 2*1 (positive kinetische Normierung beider Anteile) 
+   det M(Omega, k; omega, k0, eta f^2) = 16*(-Omega + k - k0 + omega)*(-Omega + k + k0 - omega)*(Omega + k - k0 - omega)*(Omega + k + k0 + omega)*(Omega**4 - 4*Omega**2*eta*f**2 - 2*Omega**2*k**2 - 2*Omega**2*k0**2 - 2*Omega**2*omega**2 + 8*Omega*k*k0*omega + 4*eta*f**2*k**2 + 4*eta*f**2*k0**2 - 4*eta*f**2*omega**2 + k**4 - 2*k**2*k0**2 - 2*k**2*omega**2 + k0**4 - 2*k0**2*omega**2 + omega**4)
+[PASS] b4 E_rot = H2_lab - omega * Q2 (E_rot: Noether-Energie von L2 im mitdrehenden Rahmen; H2_lab >= 0 Summe von Betragsquadraten plus V2) 
+
+--- Fall I: omega = k0 = 0 (statisch) ---
+   det M = 16*(-Omega + k)**3*(Omega + k)**3*(-Omega**2 + 2*g + k**2)
+
+--- Fall II: omega = k0 (masselose Welle, rechtslaeufig) ---
+   det M = 16*(-Omega + k)**3*(Omega + k - 2*omega)*(Omega + k + 2*omega)*(-Omega**3 - Omega**2*k + 2*Omega*g + Omega*k**2 + 4*Omega*omega**2 + 2*g*k + k**3 - 4*k*omega**2)
+
+--- Fall III: omega = -k0 (masselose Welle, linkslaeufig) ---
+   det M = 16*(Omega + k)**3*(-Omega + k - 2*omega)*(-Omega + k + 2*omega)*(Omega**3 - Omega**2*k - 2*Omega*g - Omega*k**2 - 4*Omega*omega**2 + 2*g*k + k**3 - 4*k*omega**2)
+[PASS] b5 det M = 16 * [p q] * [p q - g (p + q)] mit g = 2 eta f^2 (Zerlegung d_+ = (da+db)/sqrt2 frei, d_- = (da-db)/sqrt2 mit Re d_- massiv) 
+
+--- Jordan-Struktur (exakt, Rang von (C - lambda)^j) ---
+   I: omega = k0 = 0 (statisch): 8x8-Zustandsraummatrix aufgebaut (Dimension 8)
+     Omega = k: alg. Vielfachheit 3, geometrische Vielfachheit 3, Jordan-Bloecke [1, 1, 1] (symbolisch in k, omega, g)
+     Omega = -k: alg. Vielfachheit 3, geometrische Vielfachheit 3, Jordan-Bloecke [1, 1, 1] (symbolisch in k, omega, g)
+   II: omega = k0 (masselose Welle, rechtslaeufig): 8x8-Zustandsraummatrix aufgebaut (Dimension 8)
+     Omega = k: alg. Vielfachheit 3, geometrische Vielfachheit 3, Jordan-Bloecke [1, 1, 1] (symbolisch in k, omega, g)
+     Omega = -k - 2 omega: alg. Vielfachheit 1, geometrische Vielfachheit 1, Jordan-Bloecke [1] (symbolisch in k, omega, g)
+     Omega = 2 omega - k: alg. Vielfachheit 1, geometrische Vielfachheit 1, Jordan-Bloecke [1] (symbolisch in k, omega, g)
+   III: omega = -k0 (masselose Welle, linkslaeufig): 8x8-Zustandsraummatrix aufgebaut (Dimension 8)
+     Omega = k: keine Wurzel von det M
+     Omega = -k - 2 omega: keine Wurzel von det M
+     Omega = 2 omega - k: keine Wurzel von det M
+[PASS] b6 Fall I: det M = 16 (Omega^2-k^2)^3 (Omega^2-k^2-2g) (1 massive Formmode, drei masselose), Omega^2 = k^2 + 4 eta f^2 
+[PASS] b7 Fall I, Omega = k: Vielfachheit 3, alle Jordan-Bloecke Groesse 1 (diagonalisierbar fuer k != 0) (alg 3, geo 3, [1, 1, 1])
+[PASS] b8 Fall II: det M = 16 (Omega-k)^3 (Omega+k+2 omega)(Omega+k-2 omega)(Omega-k)... zerlegt als 16 [(Omega-k)(Omega+k+2w)]*[(Omega-k)(Omega+k-2w)]*(Omega-k)*C3(Omega) 
+   Kubik C3 in s = Omega + k (Fall II): -8*k*omega**2 + 2*k*s**2 - s**3 + s*(2*g + 4*omega**2)
+[FAIL] b9 Kubik: s^3 - 2 k s^2 - (4 omega^2 + 2 g) s + 8 k omega^2 = (s - 2k)(s^2 - 4 omega^2) - 2 g s 
+   Diskriminante der Kubik: 16*(2*g**3 + g**2*k**2 + 12*g**2*omega**2 + 40*g*k**2*omega**2 + 24*g*omega**4 + 16*k**4*omega**2 - 32*k**2*omega**4 + 16*omega**6)
+[PASS] b10 Diskriminante = 16 [2 g^3 + g^2 k^2 + 12 g^2 w^2 + 40 g k^2 w^2 + 24 g w^4 + 16 w^2 (k^2 - w^2)^2] 
+   alle Summanden der Klammer sind >= 0 (g > 0), 2 g^3 > 0: Diskriminante > 0 fuer alle k, omega, g > 0 (drei verschiedene reelle Wurzeln)
+[PASS] b11 Diskriminante > 0 fuer g > 0 (Summe nichtnegativer Terme, 2 g^3 > 0) 
+   Kubik an den rationalen Wurzeln: s = 2k (Omega = k): 4*g*k ; s = 2w (Omega = 2w - k): 4*g*omega ; s = -2w (Omega = -2w - k): -4*g*omega ; s = 0 (Omega = -k): -8*k*omega**2
+[FAIL] b12 Kubikwurzeln fallen mit den rationalen Wurzeln Omega = k, 2w - k, -2w - k nur bei g k = 0 bzw. g w = 0 zusammen (g > 0, w != 0: nur bei k = 0) 
+   Fall II, Omega = k: alg 3, geo 3, Bloecke [1, 1, 1]
+   Fall II, Omega = -k - 2 omega: alg 1, geo 1, Bloecke [1]
+   Fall II, Omega = 2 omega - k: alg 1, geo 1, Bloecke [1]
+[PASS] b13 Fall II, Omega = k: Vielfachheit 3, drei Jordan-Bloecke der Groesse 1 (symbolisch k, omega, g; fuer generisches k) 
+[PASS] b14 Fall II, Omega = -k-2w und Omega = 2w-k: einfach, ohne Jordan-Block 
+
+--- Sonderfall k = 0 (exakt) ---
+   Fall I, k = 0: Eigenwert Omega = 0: alg 6, geometrisch 3, Jordan-Bloecke [2, 2, 2]
+   Fall II, k = 0: Eigenwert Omega = 0: alg 4, geometrisch 3, Jordan-Bloecke [2, 1, 1]
+
+--- Energie-Vorzeichen (Krein), exakt an den rationalen Wurzeln (generisches k) ---
+   Fall I (omega = k0 = 0), Omega = k und Omega = -k (rationale Wurzeln), Beispiel k = 3/2, g = 1/2:
+     Omega = 3/2: Kern-Dimension 3; Vorzeichen E_rot [1, 1, 1]; Vorzeichen H2_lab [1, 1, 1]
+     Omega = -3/2: Kern-Dimension 3; Vorzeichen E_rot [1, 1, 1]; Vorzeichen H2_lab [1, 1, 1]
+   Fall II (omega = k0 > 0), rationale Wurzeln (Beispiele (k, omega, g)):
+     (k, w, g) = (3/2, 1, 1/2) Omega = k: Kern-Dim 3, E_rot-Vorzeichen [1, 1, 1], H2_lab-Vorzeichen [1, 1, 1]
+     (k, w, g) = (3/2, 1, 1/2) Omega = -k-2w: Kern-Dim 1, E_rot-Vorzeichen [1], H2_lab-Vorzeichen [1]
+     (k, w, g) = (3/2, 1, 1/2) Omega = 2w-k: Kern-Dim 1, E_rot-Vorzeichen [-1], H2_lab-Vorzeichen [1]
+     (k, w, g) = (1/3, 1, 2) Omega = k: Kern-Dim 3, E_rot-Vorzeichen [-1, 1, 1], H2_lab-Vorzeichen [1, 1, 1]
+     (k, w, g) = (1/3, 1, 2) Omega = -k-2w: Kern-Dim 1, E_rot-Vorzeichen [1], H2_lab-Vorzeichen [1]
+     (k, w, g) = (1/3, 1, 2) Omega = 2w-k: Kern-Dim 1, E_rot-Vorzeichen [1], H2_lab-Vorzeichen [1]
+     (k, w, g) = (5, 1/2, 1/4) Omega = k: Kern-Dim 3, E_rot-Vorzeichen [1, 1, 1], H2_lab-Vorzeichen [1, 1, 1]
+     (k, w, g) = (5, 1/2, 1/4) Omega = -k-2w: Kern-Dim 1, E_rot-Vorzeichen [1], H2_lab-Vorzeichen [1]
+     (k, w, g) = (5, 1/2, 1/4) Omega = 2w-k: Kern-Dim 1, E_rot-Vorzeichen [1], H2_lab-Vorzeichen [1]
+     (k, w, g) = (1, 1, 1/2) Omega = k: Kern-Dim 3, E_rot-Vorzeichen [0, 1, 1], H2_lab-Vorzeichen [0, 1, 1]
+     (k, w, g) = (1, 1, 1/2) Omega = -k-2w: Kern-Dim 1, E_rot-Vorzeichen [1], H2_lab-Vorzeichen [1]
+     (k, w, g) = (1, 1, 1/2) Omega = 2w-k: Kern-Dim 3, E_rot-Vorzeichen [0, 1, 1], H2_lab-Vorzeichen [0, 1, 1]
+
+--- Raster (numpy, Doppelpraezision): Wurzeln Omega, Krein-Vorzeichen E_rot, Labor-Vorzeichen H2 ---
+   8000 Zufallspunkte (k in [-6, 6], omega in [0,05; 4], g = 2 eta f^2 in [0,01; 31,6], Faelle II und III)
+   max |Im Omega| = 3.13e-12; Punkte mit komplexem Omega (Instabilitaet): 0
+   Punkte mit mindestens einer Mode negativer E_rot (Krein negativ, mitdrehender Rahmen): 4864
+   Punkte mit mindestens einer Mode H2_lab < 0 (Labor): 0
+[PASS] b15 Raster: keine komplexen Frequenzen in Fall II und III (alle 8 Wurzeln reell) 
+[PASS] b16 Raster: H2_lab >= 0 fuer jede Mode (Summe von Betragsquadraten + V2) 
+   Beispiel Fall II, k = 3/2, omega = 1, g = 1/2 (Omega, Vorzeichen E_rot): [(np.float64(-3.600432), 1), (np.float64(-3.5), 1), (np.float64(0.16112), -1), (np.float64(0.5), -1), (np.float64(1.5), 1), (np.float64(1.5), 1), (np.float64(1.5), 1), (np.float64(1.939312), 1)]
+   Beispiel Fall II, k = 1 (= omega), omega = 1, g = 1/2: [(np.float64(-3.124885), 1), (np.float64(-3.0), 1), (np.float64(0.363328), -1), (np.float64(1.0), -1), (np.float64(1.0), 1), (np.float64(1.0), 1), (np.float64(1.0), 1), (np.float64(1.761557), 1)]
+   Beispiel Fall II, k = 0.3, omega = 1, g = 2: [(np.float64(-2.996663), 1), (np.float64(-2.3), 1), (np.float64(-0.003337), 1), (np.float64(0.3), 1), (np.float64(0.3), 1), (np.float64(0.3), 1), (np.float64(1.7), 1), (np.float64(2.7), 1)]
+   Beispiel Fall II, k = -3, omega = 1, g = 0.5: [(np.float64(-3.180716), 1), (np.float64(-3.0), 1), (np.float64(-3.0), 1), (np.float64(-3.0), 1), (np.float64(1.0), 1), (np.float64(1.117743), 1), (np.float64(5.0), 1), (np.float64(5.062973), 1)]
+   Beispiel Fall I, k = 1.5, g = 0.5 (omega = k0 = 0): [(np.float64(-1.802776), 1), (np.float64(-1.5), 1), (np.float64(-1.5), 1), (np.float64(-1.5), 1), (np.float64(1.5), 1), (np.float64(1.5), 1), (np.float64(1.5), 1), (np.float64(1.802776), 1)]
+   Beispiel Fall III, k = 1.5, omega = 1, g = 0.5: [(np.float64(-1.939312), 1), (np.float64(-1.5), 1), (np.float64(-1.5), 1), (np.float64(-1.5), 1), (np.float64(-0.5), -1), (np.float64(-0.16112), -1), (np.float64(3.5), 1), (np.float64(3.600432), 1)]
+   Verteilung (Fall, #E_rot<0, #E_rot>0, #E_rot=0) ueber je 1500 Zufallspunkte: {('II', 0, 8, 0): 539, ('II', 1, 7, 0): 376, ('II', 2, 6, 0): 552, ('II', 3, 5, 0): 28, ('II', 4, 4, 0): 5, ('III', 0, 8, 0): 592, ('III', 1, 7, 0): 327, ('III', 2, 6, 0): 548, ('III', 3, 5, 0): 33}
+
+--- Der gemeinsame Eigenwert Omega = k (Vielfachheit 3, Fall II): Signatur der Energieform auf dem Kern (exakt) ---
+   (k, w, g) = (3/2, 1, 1/2): Kern-Dim 3, E_rot-Form Eigenwerte [27/4 - 3*sqrt(41)/4, 9/2, 3*sqrt(41)/4 + 27/4]; H2_lab-Form [39/4 - sqrt(1321)/4, 13/2, sqrt(1321)/4 + 39/4]
+   (k, w, g) = (1/3, 1, 2): Kern-Dim 3, E_rot-Form Eigenwerte [1/3 - sqrt(73)/9, 2/9, 1/3 + sqrt(73)/9]; H2_lab-Form [10/3 - 2*sqrt(97)/9, 20/9, 2*sqrt(97)/9 + 10/3]
+   (k, w, g) = (5, 1/2, 1/4): Kern-Dim 3, E_rot-Form Eigenwerte [75 - 15*sqrt(3), 50, 15*sqrt(3) + 75]; H2_lab-Form [303/4 - 3*sqrt(1489)/4, 101/2, 3*sqrt(1489)/4 + 303/4]
+   (k, w, g) = (1, 1, 1/2): Kern-Dim 3, E_rot-Form Eigenwerte [0, 2, 6]; H2_lab-Form [0, 4, 12]
+
+--- u^2 fuer die 2x2-Bloecke (wie k831: D = (S/2) 1 + u, u^2 = ((lambda_1 - lambda_2)/2)^2) ---
+   Fall I (omega = k0 = 0): D(x1, x3) = [[g + k**2, -g], [-g, g + k**2]]  Spur/2 = g + k**2  u^2 = [[g**2, 0], [0, g**2]]  (g = 2 eta f^2)
+[PASS] b17 Fall I: D symmetrisch, spurfreier Teil u = -g * k-Einheit (sigma_x), u^2 = g^2 > 0 (kein Jordan-Block), Frequenzquadrate k^2 und k^2 + 2g 
+   Der Block liegt in zwei FRAGEN-Basen: (Re da, Re db) -> D wie das k771-Bild (beide kinetischen Vorzeichen positiv), nicht wie H562 (T negativ).
+   Fall II/III: der durch V2 gekoppelte Block (d_-, Zustandsraum 4x4) hat die Wurzeln Omega = k und die drei Kubikwurzeln; alle verschieden (Diskriminante > 0), also kein Paar mit u^2 = 0; fuer jedes Paar (Omega_i, Omega_j) ist u^2 = ((Omega_i - Omega_j)/2)^2 > 0.
+   Raster (20000 Punkte, |k| > 0,2): kleinster relativer Abstand der Kubikwurzeln von Omega = k: 3.004e-04 (nur Skalierung, Wurzeln bleiben verschieden)
+   kleinster Abstand zweier verschiedener Wurzeln im 4000-Punkte-Raster Fall II/III: 2.168e-05
+[KRITERIUM] H592b: Jordan-Block mit u^2 = 0 im V2-gekoppelten Paar: NICHT erfuellt (Fall I: k = 0 nur triviale freie Drift, Fall II/III: Diskriminante > 0, nur k = 0 ausgenommen) -- siehe Ausgabe zu k = 0 und Krein-Zeilen oben
+
+=== Kontrolle: Stelle aus H562, derselbe Rechenweg (L2 -> M(Omega) -> Zustandsraum -> Jordan -> Krein) ===
+   T-Mode negativ (Stelle H562, a = b = 1): det M = -(-Omega + k)**2*(Omega + k)**2
+   jordan_form(C) = [[-k, 1, 0, 0], [0, -k, 0, 0], [0, 0, k, 1], [0, 0, 0, k]]
+[PASS] c1 Kontrolle H562: Zustandsraummatrix hat zwei 2x2-Jordan-Bloecke (Omega = +k und -k), nicht diagonalisierbar, fuer symbolische k, m (Jordan-Eintraege [1, 1])
+[PASS] c2 Kontrolle: det M = (Omega^2 - k^2)^2 * (+/-1) -- vierfache Wurzel-Struktur (Omega = +-k doppelt) fuer jedes m 
+[PASS] c3 Eigenvektor (1, -1) des Jordan-Blocks hat E = 0 (neutral), Energieform auf dem Kern 0 
+   Energieform S (Zustand (qM, qT, vM, vT)): Signatur auf dem Gesamtraum: [1, -1, 1, -1]
+   verallgemeinerter Eigenraum Omega = k (Zustandsraum-Basis qM, qT, i-Faktoren der Zeitabhaengigkeit werden durch die reelle Energieform ersetzt): Dimension 2
+   Energieform auf dem verallgemeinerten Eigenraum (Hermitesch, in der Nullraum-Basis von (C-k)^2): [[2, 0], [0, -2]]
+   Eigenwerte: [2, -2]
+[PASS] c4 Kontrolle: Energieform auf dem verallgemeinerten Eigenraum indefinit (Signatur (+,-)) -- Krein-Paar entgegengesetzten Vorzeichens am Jordan-Block 
+[PASS] c5 Kontrolle: D = [[k^2+m^2, m^2],[-m^2, k^2-m^2]] (wie k831 a1), u^2 = 0, u != 0 
+   beide kinetischen Vorzeichen positiv (k771-Fall, a = b = 1): det M = (-Omega + k)*(Omega + k)*(-Omega**2 + k**2 + 2*m**2)
+[PASS] c6 beide Vorzeichen positiv: Zustandsraummatrix diagonalisierbar, Omega^2 = k^2 und k^2 + 2 m^2, u^2 = m^4 > 0 
+   Eigenwerte (beide positiv): {k: 1, -k: 1, -sqrt(k**2 + 2*m**2): 1, sqrt(k**2 + 2*m**2): 1}
+[PASS] c7 q(t) = e^{ikt}(v0 + t v1) loest q'' = -D q fuer die Stelle (lineares Wachstum), v1 = (1,-1) 
+
+=== Teil d (Bericht): V am M-Zustand b/a = mu = beta_sym^2, mu0 = 1 ===
+   Gradient in (|a|, |b|): [4*eta*f**3*(1 - mu**2)/(mu**2 + 1)**(3/2), 4*eta*f**3*mu*(mu**2 - 1)/(mu**2 + 1)**(3/2)]
+   Hesse in (|a|, |b|): [[4*eta*f**2*(3 - mu**2)/(mu**2 + 1), -8*eta*f**2*mu/(mu**2 + 1)], [-8*eta*f**2*mu/(mu**2 + 1), 4*eta*f**2*(3*mu**2 - 1)/(mu**2 + 1)]]
+   Gradient (Re da, Im da, Re db, Im db): [4*eta*f**3*(1 - mu**2)/(mu**2 + 1)**(3/2), 0, 4*eta*f**3*mu*(mu**2 - 1)/(mu**2 + 1)**(3/2), 0]
+   Hesse (reelle Koordinaten): [[4*eta*f**2*(3 - mu**2)/(mu**2 + 1), 0, -8*eta*f**2*mu/(mu**2 + 1), 0], [0, 4*eta*f**2*(1 - mu**2)/(mu**2 + 1), 0, 0], [-8*eta*f**2*mu/(mu**2 + 1), 0, 4*eta*f**2*(3*mu**2 - 1)/(mu**2 + 1), 0], [0, 0, 0, 4*eta*f**2*(mu**2 - 1)/(mu**2 + 1)]]
+   Rang der Hesse: 4  Eigenwerte: {4*eta*f**2*(mu**2 - 2*sqrt(mu**4 - mu**2 + 1) + 1)/(mu**2 + 1): 1, 4*eta*f**2*(mu**2 + 2*sqrt(mu**4 - mu**2 + 1) + 1)/(mu**2 + 1): 1, 4*eta*f**2*(1 - mu**2)/(mu**2 + 1): 1, 4*eta*f**2*(mu**2 - 1)/(mu**2 + 1): 1}
+   Rang der Hesse in (|a|,|b|): 2  Eigenwerte: {4*eta*f**2*(mu**2 - 2*sqrt(mu**4 - mu**2 + 1) + 1)/(mu**2 + 1): 1, 4*eta*f**2*(mu**2 + 2*sqrt(mu**4 - mu**2 + 1) + 1)/(mu**2 + 1): 1}
+   Hesse-Eintraege in Polarform: [[-4*eta*f**2*(mu**2 - 3)/(mu**2 + 1), -8*eta*f**2*mu/(mu**2 + 1)], [-8*eta*f**2*mu/(mu**2 + 1), 4*eta*f**2*(3*mu**2 - 1)/(mu**2 + 1)]]
+   numerisch: beta_sym = 0,5494056410, mu = beta_sym^2 = 0.301846558363
+   Gradient numerisch (eta = f = 1): [3.18982653791, 0, -0.962838162241, 0]
+   Hesse numerisch (eta = f = 1, in Einheiten eta f^2):
+      ['10.66394798', '0', '-2.213131115', '0']
+      ['0', '3.331973990', '0', '0']
+      ['-2.213131115', '0', '-2.663947980', '0']
+      ['0', '0', '0', '-3.331973990']
+   Eigenwerte numerisch: {3.331973990: 1, 11.02183395: 1, -3.021833949: 1, -3.331973990: 1}
+   V am M-Zustand: V = eta*f**4*(mu**2 - 1)**2/(mu**2 + 1)**2 ; Wert fuer mu = 0,3018: 0.6938781668
+   Der Gradient ist != 0 (M-Zustand ist kein Vakuum von V mit mu0 = 1, H159). Folge: a = f/sqrt(1+mu^2) und b = mu a ist keine stationaere Loesung;
+   die lineare Naeherung 'Hesse' beschreibt Fluktuationen nicht um eine Loesung. Eine Jordan-Aussage im Sinn von Teil b ist dort nicht definiert (kein Hintergrund).
+   Kraft auf |a|, |b| am M-Zustand: F_a = 4*eta*f**3*(mu**2 - 1)/(mu**2 + 1)**(3/2) , F_b = 4*eta*f**3*mu*(1 - mu**2)/(mu**2 + 1)**(3/2)
+   radiale Gleichung omega^2 - k0^2 = (dV/dr)/r:  fuer |a|: 4*eta*f**2*(1 - mu**2)/(mu**2 + 1) ; fuer |b|: 4*eta*f**2*(mu**2 - 1)/(mu**2 + 1)
+[PASS] d1 am M-Zustand: Gradient != 0 fuer mu != 1 (kein Vakuum), und die zwei radialen Gleichungen fordern verschiedene omega^2 - k0^2 (Vorzeichen entgegengesetzt): keine gemeinsame rotierende Loesung 
+[PASS] d2 Rang der Hesse am M-Zustand: Rang 1 in (|a|,|b|)? (Detail oben); bei mu = 1 Rang 1 
+   Rang der Hesse am M-Zustand (mu = 0.301847, symbolisch gerechnet fuer jedes mu != 1):  2 ; Determinante = -48*eta**2*f**4*(mu - 1)**2*(mu + 1)**2/(mu**2 + 1)**2
+   (Bericht: kein Kriterium. Hintergrund ist am M-Zustand mit mu0 = 1 nicht Loesung; Fluktuationen und Jordan-Struktur sind dort nicht definiert.)
+
+SUMME: 32 PASS, 3 FAIL (Kriteriumszeilen H592a/H592b getrennt oben; Zaehler enthaelt nur Rechenpruefungen)
