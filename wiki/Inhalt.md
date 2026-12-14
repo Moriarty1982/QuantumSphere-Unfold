@@ -337,3 +337,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 14.12.2026, v5-r103.** Companion-Runde v5-r103 (H595 k868: Phasenformel der Kernwörter in Grad 8 durch direkte Sedenionen-Produkte aller Klammerungen bestätigt, kein Kernwort der Lage (N) bei 45° — trägt als unabhängige Nachrechnung, nicht blind; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r103-phase-formula-degree-eight`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 14.12.2026, v5-r104.** Companion-Runde v5-r104 (H596 k869: J_B gibt das Vorzeichen der Wirkung, nicht der Energie — nur umbenannt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r104-t-sign-dual-rotation`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 14.12.2026, v5-r105.** Companion-Runde v5-r105 (H597 k870: T als negativer Frequenzzweig von D_θ — nur umbenannt, J_B antikommutiert mit den Einheiten nur bei θ = 0 und π; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r105-t-negative-branch`; Register und Seed-Liste unverändert, OP1–OP5 offen.

@@ -14674,3 +14674,91 @@ R_{\rm glob}^{(v5\text{-}r104,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r105: T as a Negative Frequency Branch of $D_\theta$ (H597)}
+\addcontentsline{toc}{section}{v5-r105: T as a Negative Frequency Branch of \(D_\theta\) (H597)}
+\label{sec:v5-r105-t-negative-branch}
+% ============================================================================
+
+\paragraph{Purpose.}
+After H596 the sign of the T mode of the site (negative energy, H77 reading B) stayed a set reading.  One test of 14 December 2026 asks whether T can be carried as the negative frequency branch of the field equation \(D_\theta\) (H318, Minkowski reading \(x_0=it\)), with \(J_B\) as the map between the branches: H597 (k870), follow-up of H596 (strand OP1), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H597 and k870, fixed in advance against main and the open branches (advance note commit 6693a088 before the calculation).  This layer is v5-r105, after v5-r104.
+
+\noindent\textbf{Source-only status.}
+This v5-r105 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43) and of v5.13.0 (v5-r78) are not touched: no row moves, no value moves.  H597 is an exploration H-number, not a register row.
+
+Notation: \(D_\theta\) the field equation with eight units \(u_\theta(e_i)\), \(H(k)=i\Sigma_j k_jL_j\) its first-order operator; \(J_B=L_8C_{16}\) the frame swap on the sedenions; \(S(\theta)=\exp(\theta G)\) the spin lift (H247), \(J_B(\theta)=S(\theta)J_BS(\theta)^{T}\); \(E_1=\langle F,HF\rangle\) the first-order energy form, \(E_2\) and \(Q=\langle F,F\rangle\) its even partners; variant 1 an independent negative branch (complex field without condition), variant 2 (H78) the negative branch as the \(J_B\) image of the positive one.
+
+\subsection*{v5-r105 strand: T as the negative branch of $D_\theta$ (H597)}
+\label{subsec:v5-r105-strand}
+
+\paragraph{Test H597 / v5-r105.1 (strand OP1, sign of the T mode, k870; folder \texttt{t\_\allowbreak eigenes\_\allowbreak feld\_\allowbreak h597/}; advance note \texttt{Vorab\_\allowbreak H597\_\allowbreak T\_\allowbreak eigenes\_\allowbreak Feld.md} before the calculation; dated 14 December 2026).  Only renamed (part a only at \(\theta=0\) and \(\pi\), part d not met); 14 PASS, 0 FAIL.}
+(a) Only at single angles.  \(J_B=L_8C_{16}\) anticommutes with all eight units of \(D_\theta\) only at \(\theta=0\) and \(\theta=\pi\) (grid of \(721\) points).  Exact: \(\{J_B,L(e_i)\}=0\), \([J_B,L(e_{i+8})]=0\), \(\{J_B,L_8\}=0\), hence \(\{J_B,L(u_\theta(e_i))\}=2\sin\theta\,J_BL(e_{i+8})\) (Wolfram, symbolic).  At \(\theta=0\) \(J_B\) is, up to a factor, the unique matrix anticommuting with all units (dimension \(1\)); there \(J_B\) maps the branch \(+|k|\) of \(H(k)\) to \(-|k|\) (each \(8\)-fold, \(50\) values of \(k\)).  For \(\theta=0\) and \(\pi/6\) together no such matrix exists.  Addendum a (spin lift): for every \(\theta\) the unique anticommuting matrix is \(J_B(\theta)=S(\theta)J_BS(\theta)^{T}\) (dimension \(1\) at all seven \(\theta\), exact at \(\pi/6\), \(\pi/4\), \(2\pi/3\)); for \(\theta\neq0\) it does not lie in the span of \(\{1,J_B,X,J_L,C_{16}\}\) (remainder \(1.1\)--\(2.0\)).
+(b) Met (report).  \(A=K\,J_B\) (at \(\theta=0\)) maps solutions \((k,\omega)\) to solutions \((-k,-\omega)\) (remainder \(7\cdot10^{-15}\); Wolfram: \(J_B\,\overline{H(k)}\,J_B=-H(-k)\)).  The condition \(F=J_B\bar F\) is compatible and halves the real parameters of the pair \((k,-k)\) from \(64\) to \(32\); with it the branch \(-|k|\) at \(-k\) is the \(J_B\) image of the branch \(+|k|\) at \(k\).
+(c) Report.  The \(J_B\) image of a mode (with \(t\mapsto-t\)) is a solution of frequency \(-|k|\).  \(E_1\) reverses its sign, \(Q\) and \(E_2\) stay.  Under the condition \(F=J_B\bar F\) the form \(E_1\) is identically zero (Python \(1.4\cdot10^{-14}\), Wolfram exactly \(0\)).
+(d) Not met.  No passage fixes (i) the energy form \(E_1\) and (ii) a complex field without condition together.  \(E_1\) stands only as the setting S2 in H270, the choice Dirac-like versus Laplace-like is explicitly open in H288; H345 carries the field real, H35/H170 separate charge conjugation from the dual frame; (iii) ``T = negative branch'' stands nowhere (\(13\) passages).
+(e) Report.  A hermitian coupling between a mode and its \(J_B\) image always gives real eigenvalues and never a Jordan block, also for mass-like terms \(m\,C_{16}\), \(m\,X\), \(m\,J_L\), \(m\,J_B\).  A Jordan point comes only from a Krein coupling \([[\omega,g],[-g,-\omega]]\) at \(g=\omega\) (as in H74).
+\emph{Verdict.}  Only renamed (rule of the advance note: a only at single \(\theta\), d not met).  Derived (exact, two tools): anticommutation only at \(\theta=0\) and \(\pi\); the formula \(\{J_B,L(u_\theta)\}=2\sin\theta\,J_BL(e_{i+8})\); uniqueness of \(J_B(\theta)\) as charge conjugation; \(J_B\) maps the branches onto each other (\(\theta=0\)); \(E_1\) is \(J_B\)-odd, \(E_2\) and \(Q\) are \(J_B\)-even; \(E_1\equiv0\) under \(F=J_B\bar F\); hermitian couplings never give a Jordan block.  Set stays: Minkowski reading \(x_0=it\) (H318), the energy form (\(E_1\) or \(E_2\)), complex field with or without condition, fixed or co-rotated \(J_B\) as frame swap, the sign of the T mode (H77 reading B), \(u^2=0\).  The T sign now reads ``negative branch of \(D_\theta\) as an own degree of freedom'' and needs three choices: a complex field without condition, the first-order energy, and a co-rotated \(J_B\).  Even with T as the negative branch the dynamics of \(D_\theta\) does not reach the lid: the Jordan point \(u^2=0\) of the site (H559) needs a Krein coupling, which a hermitian first-order equation does not contain.  Afterwards: addendum a (spin lift), in part d the passages \(12\) (S6) and \(13\) (H444), and the classification that S6 means positive frequency with respect to the flow of \(G\), not with respect to \(H(k)\); in part c the advance note asked only for a report, the wrong expectation stood only in the script (run \(1\): check ``with the condition \(E_1\) stays indefinite'' with a wrong expectation, now reported as a value).  Nothing determined backwards.
+\emph{Possible follow-up.}  Is the frame swap of the stock the fixed \(J_B\) or the co-rotated \(J_B(\theta)\)?  One could test whether the stock computations with \(J_B\) (H570, H577, H579) stay equal under \(S(\theta)\); only if the co-rotated \(J_B\) is the stock does the reading ``T = negative branch'' hold at every \(\theta\).
+\emph{Tools.}  Python (script \texttt{k870\_\allowbreak test\_\allowbreak h597.py}, output \texttt{k870\_\allowbreak out.txt}, \(14\) PASS, \(0\) FAIL) and Wolfram Language (\texttt{k870b\_\allowbreak gegenprobe.wl}, run via the Wolfram MCP, W1--W11 equal; output \texttt{k870b\_\allowbreak out.txt}); stock table \texttt{k870\_\allowbreak belege\_\allowbreak teil\_\allowbreak d.md}.  Qiskit and the HDL comparison not applicable.  Limits: only the free equation \(D_\theta\) without a mass term from the stock; part e is a two-mode model; \(\theta\) checked on seven values and a grid, exactly at \(\theta=0\) and symbolically through the formula of W5; the search in part d followed a fixed list with two later passages.
+
+\subsection*{v5-r105 frames}
+\label{subsec:v5-r105-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H597 (k870, T as negative branch of \(D_\theta\)) & computing frame of the field equation \(D_\theta\) (H318, Minkowski reading \(x_0=it\)); the assignment ``negative branch \(\leftrightarrow\) dual frame T'' is the tested reading; invariant: operator identities and branch counts; translated: the energy forms \(E_1\), \(E_2\) & H77--H79, H247, H270, H288, H345, H436 (T4), H559, H596\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r105 status}
+\label{subsec:v5-r105-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r105\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall)\\
+H597 (k870, T as negative branch of \(D_\theta\)) & only renamed: a only at \(\theta=0\) and \(\pi\) (\(J_B\) anticommutes with all units only there; otherwise only the co-rotated \(J_B(\theta)\)); d not met (no passage fixes energy form, complex field without condition and ``T = negative branch''); a hermitian first-order equation gives no Jordan point\\
+sign of the T mode (H77 reading B), \(u^2=0\) & stay set; the T sign now reads ``negative branch of \(D_\theta\) as an own degree of freedom'' with three choices\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r106, free numbers probably H598, k871 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r105 notes}
+\label{subsec:v5-r105-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{t\_\allowbreak eigenes\_\allowbreak feld\_\allowbreak h597/\allowbreak} (H597, k870, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (field theory; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r105 ledger and guard update}
+\label{subsec:v5-r105-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r105}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r105,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r105}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
