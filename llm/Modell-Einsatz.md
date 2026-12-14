@@ -118,6 +118,8 @@ explizit notiert ist.
 | 14.12.2026 | Companion-Runde v5-r105 (H597, Rundentext, Katalog, Seed-Liste, Stand-Zeile, Wiki, Buchführung) | Claude Sonnet als Subagent (Version/Denktiefe nicht dokumentiert); Urteil von H597 Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/t_eigenes_feld_h597/` |
 | 14.12.2026 | H598 (k871, Vorab 257b224b vor der Rechnung, OP1): ist T in der Zeit des Bestands (S6) ein eigenes Feld? (Hypothese, Vorab-Notiz, Rechnung k871, Wolfram-Gegenprobe k871b, Urteil) | Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/t_feld_s6_h598/` |
 | 14.12.2026 | Companion-Runde v5-r106 (H598, Rundentext, Katalog, Seed-Liste, Stand-Zeile, Wiki, Buchführung) | Claude Sonnet als Subagent (Version/Denktiefe nicht dokumentiert); Urteil von H598 Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/t_feld_s6_h598/` |
+| 14.12.2026 | H599 (k872, Vorab 9d70a46f vor der Rechnung, OP1): welche Zeit nimmt die Stelle? (Hypothese, Vorab-Notiz, Rechnung k872, Wolfram-Gegenprobe k872b, Urteil) | Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/zeit_der_stelle_h599/` |
+| 14.12.2026 | Companion-Runde v5-r107 (H599, Rundentext, Katalog, Seed-Liste, Stand-Zeile, Wiki, Buchführung) | Claude Sonnet als Subagent (Version/Denktiefe nicht dokumentiert); Urteil von H599 Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/zeit_der_stelle_h599/` |
 
 ## Offene Nachträge
 
