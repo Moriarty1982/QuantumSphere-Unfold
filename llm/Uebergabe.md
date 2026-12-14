@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 14.12.2026 · Runde v5-r107 (H599, k872, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #977 (gemergt 43d2b1a2, CI grün)
+
+- **Modell:** Hypothese, Vorab (Commit 9d70a46f, vor der Rechnung), Rechnung k872, Wolfram k872b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H599 (k872, OP1, Karte nach H598 „Welche Zeit nimmt die Stelle“):** **trägt teilweise** (nach Wortlaut der Vorab-Regel; Teil a nicht blind, b und d blind). Die Stelle kann nur in der Feldzeit Z2 (D_θ mit äußerem ℂ) stehen: in Z1 (Fluss von G, S6) alle Krein-Signaturen positiv; in Z2 Trägheit 16+/16− zu +i, ℂ-lineare Kopplungen nie instabil, antilineare Paarkopplung mit Bestandsoperator M instabil bei jedem g > 0; Deckel nur mit Verstimmung (μ·1: g* = μ, Jordan); Fluss von G = Drift von θ (e^{sG} L_j(θ) e^{−sG} = L_j(θ+s)), verstimmt nur bei k₈ ≠ 0. Spannung H598 löst sich als Wahl der Zeit. Paarform, Stärke, Rate gesetzt. 16 PASS, 0 FAIL; Wolfram W0–W7 gleich.
+- **Dateien:** `notes/research/zeit_der_stelle_h599/`, Label `sec:v5-r107-time-of-site`.
+- **Buchführung:** Seed-Liste gleich (6/1/8); Register v5.13.0 unverändert; OP1–OP5 offen; kein Zenodo-Schritt; Artikel nicht nachgezogen; LaTeX nicht gebaut.
+- **Stand:** Nächste Runde v5-r108; freie Nummern voraussichtlich H600, k873. Möglicher Folgetest: steht die antilineare Paarkopplung im Bestand (HC-Schritt quer zur Wand H345, Π = ∓ε·I·F₀, oder J_B-Kanal des Kompensators)?
+
 ## 14.12.2026 · Runde v5-r106 (H598, k871, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #976 (gemergt, CI grün)
 
 - **Modell:** Hypothese, Vorab (Commit 257b224b, vor der Rechnung), Rechnung k871, Wolfram k871b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
