@@ -630,3 +630,5 @@ Manche Fragen lassen sich nicht blind testen, weil die Zielzahl schon bekannt is
 **12.12.2026, Companion-Runde v5-r97 (H589 k862):** Wandtiefe ½ ln 3 = artanh(1/2) exakt bestätigt; 1/2 = 1/dim V (Kern-Dimension 2); tanh(½ ln 3) = ½ ≠ β_sym — Tiefe geankert, β_sym gesetzt, OP1 offen. Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
 
 **12.12.2026, Companion-Runde v5-r98 (H590 k863):** k_eff = 2/β_sym − τ₀/2π = 4,0000786 (0,19σ von 4, σ aus k526/k527); k_eff(β_S) = 4 exakt; β₄ nächster Leiterwert. Vorab-Notiz vor der Rechnung; Register v5.13.0 und Seed-Liste unverändert.
+
+**12.12.2026, Companion-Runde v5-r99 (H591 k864):** Sedenion-Befunde H583/H586/H588 in Lean formalisiert und mit Kernel-decide bewiesen (formal/QSFormal/Sedenion.lean; lake build grün 9065 Jobs; kein sorry/native_decide). Vorab-Notiz vorhanden; Register v5.13.0 und Seed-Liste unverändert.

@@ -14,3 +14,4 @@ import QSFormal.Lesarten
 import QSFormal.Ladungen
 import QSFormal.Sektoren
 import QSFormal.Zaehlung
+import QSFormal.Sedenion
