@@ -198,3 +198,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (14.12.2026, dreiundzwanzigster Nachtrag):** Auch die Companion-Runde v5-r104 (H596, Grund des T-Vorzeichens über J_B; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
 **Quellstand nach der Veröffentlichung (14.12.2026, vierundzwanzigster Nachtrag):** Auch die Companion-Runde v5-r105 (H597, T als negativer Frequenzzweig von D_θ; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
+
+**Quellstand nach der Veröffentlichung (14.12.2026, fünfundzwanzigster Nachtrag):** Auch die Companion-Runde v5-r106 (H598, T unter der Bestandszeit S6; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.

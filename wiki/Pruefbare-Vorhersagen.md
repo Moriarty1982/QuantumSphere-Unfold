@@ -216,3 +216,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 14.12.2026, v5-r104.** H596 (k869) als Runde v5-r104 im Companion: keine neue testbare Vorhersage (J_B gibt das Vorzeichen der Wirkung, nicht der Energie; nur umbenannt). Register v5.13.0 unverändert.
 
 **Nachtrag vom 14.12.2026, v5-r105.** H597 (k870) als Runde v5-r105 im Companion: keine neue testbare Vorhersage (T als negativer Zweig von D_θ nur bei θ = 0 und π über J_B; nur umbenannt). Register v5.13.0 unverändert.
+
+**Nachtrag vom 14.12.2026, v5-r106.** H598 (k871) als Runde v5-r106 im Companion: keine neue testbare Vorhersage (T unter der Bestandszeit S6 kein eigenes Feld; widerlegt). Register v5.13.0 unverändert.
