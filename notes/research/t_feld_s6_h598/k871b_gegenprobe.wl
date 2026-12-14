@@ -1,0 +1,21 @@
+(* H598 (k871b): Wolfram-Gegenprobe, exakt. Sedenionen wie k253/k870b. I = R8, G = -L8/2 - R8, H_S = I.G. *)
+cj[x_] := Prepend[-Rest[x], First[x]];
+mul[x_, y_] := If[Length[x] == 1, x y, Module[{h = Length[x]/2, a, b, c, d}, {a, b} = {x[[;; h]], x[[h + 1 ;;]]}; {c, d} = {y[[;; h]], y[[h + 1 ;;]]};
+   Join[mul[a, c] - mul[cj[d], b], mul[d, a] + mul[b, cj[c]]]]];
+n = 16; e = IdentityMatrix[n]; Z = 0 e;
+LB = Table[Transpose[Table[mul[e[[i]], e[[k]]], {k, n}]], {i, n}];
+RB = Table[Transpose[Table[mul[e[[k]], e[[i]]], {k, n}]], {i, n}];
+L8 = LB[[9]]; R8 = RB[[9]]; C16 = DiagonalMatrix[Join[ConstantArray[1, 8], ConstantArray[-1, 8]]];
+JB = L8 . C16; JL = Inverse[L8] . R8; G = -L8/2 - R8; HS = R8 . G;
+units[t_] := Append[Table[Cos[t] LB[[i + 1]] + Sin[t] LB[[i + 9]], {i, 7}], L8];
+Print["W1 R8^2 = -1, R8 = L8.J_L: ", {R8 . R8 == -e, R8 == L8 . JL}];
+Print["W2 [R8, L(e_i)] = 0 (i=1..7): ", Table[R8 . LB[[i + 1]] == LB[[i + 1]] . R8, {i, 7}], " ; [R8, L(e_{i+8})] = 0: ", Table[R8 . LB[[i + 9]] == LB[[i + 9]] . R8, {i, 7}], " ; [R8, L8] = 0: ", R8 . L8 == L8 . R8];
+Print["W3 [R8, L(u_theta(e_1))] = 0 symbolisch fuer welche theta: ", Reduce[And @@ Thread[Flatten[R8 . units[th][[1]] - units[th][[1]] . R8] == 0], th]];
+S = Array[s, {n, n}];
+solC = Solve[Thread[Flatten[Table[S . L - L . S, {L, units[0]}]] == 0], Flatten[S]];
+S0 = S /. First[solC]; fv = Variables[Flatten[S0]];
+Print["W4 Kommutant der acht Einheiten bei theta = 0: freie Parameter ", Length[fv], " ; Loesung proportional zur Eins: ", MatrixRank[{Flatten[S0 /. Thread[fv -> 1]], Flatten[e]}] == 1];
+Print["W5 H_S symmetrisch, Eigenwerte: ", {HS == Transpose[HS], Sort[Eigenvalues[HS]]}];
+Print["W6 {J_B, R8} = 0, {J_B, G} = 0, J_B H_S J_B = H_S: ", {JB . R8 + R8 . JB == Z, JB . G + G . JB == Z, JB . HS . JB == HS}];
+Print["W7 g H_S g^-1 = H_S fuer g = X, J_L, C16, L8: ", Table[g . HS . Inverse[g] == HS, {g, {R8 . C16, JL, C16, L8}}]];
+Print["W8 H_S positiv definit: ", PositiveDefiniteMatrixQ[HS]];

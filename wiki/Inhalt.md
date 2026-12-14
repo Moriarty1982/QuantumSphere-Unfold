@@ -339,3 +339,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 14.12.2026, v5-r104.** Companion-Runde v5-r104 (H596 k869: J_B gibt das Vorzeichen der Wirkung, nicht der Energie — nur umbenannt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r104-t-sign-dual-rotation`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 14.12.2026, v5-r105.** Companion-Runde v5-r105 (H597 k870: T als negativer Frequenzzweig von D_θ — nur umbenannt, J_B antikommutiert mit den Einheiten nur bei θ = 0 und π; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r105-t-negative-branch`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 14.12.2026, v5-r106.** Companion-Runde v5-r106 (H598 k871: T unter der Bestandszeit S6 ist kein eigenes Feld — widerlegt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r106-t-field-s6`; Register und Seed-Liste unverändert, OP1–OP5 offen.
