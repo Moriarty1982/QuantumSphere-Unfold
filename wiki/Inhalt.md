@@ -331,3 +331,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 14.12.2026, v5-r100.** Companion-Runde v5-r100 (H592 k865: HC-Potential an der Stelle gibt Rang 1, aber keinen Deckel u² = 0 — widerlegt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r100-hc-potential-site`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 14.12.2026, v5-r101.** Companion-Runde v5-r101 (H593 k866: Richtung der Kräuselung im Spiegel-Typ, Hälfte = Art M/U — nur umbenannt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r101-crimp-direction-half`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 14.12.2026, v5-r102.** Companion-Runde v5-r102 (H594 k867: Moden negativer Energie im mitdrehenden Rahmen sind nicht die T-Mode der Stelle — widerlegt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r102-corotating-t-mode`; Register und Seed-Liste unverändert, OP1–OP5 offen.
