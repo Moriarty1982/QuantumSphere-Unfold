@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 14.12.2026 · Runde v5-r108 (H600, k873, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #978 (gemergt fa9aab62, CI grün)
+
+- **Modell:** Hypothese, Vorab (Commit 39b0ce04, vor der Rechnung), Rechnung k873, Wolfram k873b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H600 (k873, OP1, Karte nach H599 „Antilineare Kopplung im Bestand“):** **trägt teilweise** (nach Wortlaut der Vorab-Regel; a und d nicht blind, b in Richtung und θ blind, c blind). Strafe P_λ = λ‖F − J_B F̄‖² in Feldzeit Z2 = Verstimmung μ = 2λ plus antilineare Paarkopplung mit M = J_B, |g| = μ ⇒ Deckel als Identität (charpoly (1 + x²)³², 16+16 Jordan-Blöcke, jedes λ > 0); Kern der Strafe F = J_B F̄ (H597). J_B im Bestand antilinear (v4.9.0-r02.3, c1 erfüllt); Bestand setzt die Strafe nur auf 𝓗_C (H387), Kopplung γΨ̄𝓗_CΨ ohne Verstimmung, HC-Schritt H345 ℂ-linear (c2, d nicht erfüllt). θ = π/6 stabil, π/4 meist instabil, π/2 instabil, mitgedrehtes J_B(θ) stabil. Python 7 PASS, 1 FAIL (Rundungsschwelle 1e-7 am Jordan-Block, exakt widerlegt), Wolfram W0–W4 exakt.
+- **Dateien:** `notes/research/paarkopplung_bestand_h600/`, Label `sec:v5-r108-pair-coupling-stock`.
+- **Buchführung:** Seed-Liste gleich (6/1/8), neu gesetzt bleibt „Kompensator als Strafe auf das Feld“; Register v5.13.0 unverändert; OP1–OP5 offen; kein Zenodo-Schritt; Artikel nicht nachgezogen; LaTeX nicht gebaut.
+- **Stand:** Nächste Runde v5-r109; freie Nummern voraussichtlich H601, k874. Möglicher Folgetest: Mittelfeld der H387-Quartik um ein Kondensat (I4) — hat die quadratische Fluktuation Projektorform mit |g| = μ?
+
 ## 14.12.2026 · Runde v5-r107 (H599, k872, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #977 (gemergt 43d2b1a2, CI grün)
 
 - **Modell:** Hypothese, Vorab (Commit 9d70a46f, vor der Rechnung), Rechnung k872, Wolfram k872b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
