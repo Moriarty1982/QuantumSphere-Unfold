@@ -14586,3 +14586,91 @@ R_{\rm glob}^{(v5\text{-}r103,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r104: The Dual Rotation $J_B$ Gives the Sign of the Action, Not of the Energy (H596)}
+\addcontentsline{toc}{section}{v5-r104: The Dual Rotation \(J_B\) Gives the Sign of the Action, Not of the Energy (H596)}
+\label{sec:v5-r104-t-sign-dual-rotation}
+% ============================================================================
+
+\paragraph{Purpose.}
+The sign of the T mode of the site (negative energy, H77 reading B) stayed a set reading after H592 and H594.  One test of 14 December 2026 asks whether it follows from the frame swap \(J_B\), the duality rotation by \(90^\circ\) (field reading of the frames, H296): H596 (k869), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H596 and k869, fixed in advance against main and the open branches (advance note commit cc603a03 before the calculation).  This layer is v5-r104, after v5-r103.
+
+\noindent\textbf{Source-only status.}
+This v5-r104 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43) and of v5.13.0 (v5-r78) are not touched: no row moves, no value moves.  H596 is an exploration H-number, not a register row.
+
+Notation: \(s=E^2-B^2\), \(u=\tfrac12(E^2+B^2)\); \(D(\theta)\) the duality rotation, \(J_B=D(\pi/2)\); \(L_M\), \(L_T\) the actions of the M and T picture; variant 1 two degrees of freedom of signatures \((+,-)\) with coupling \(g\,q_Mq_T\), variant 2 (second reading of H78/H79) one oscillator per momentum.
+
+\subsection*{v5-r104 strand: the ground of the T sign (H596)}
+\label{subsec:v5-r104-strand}
+
+\paragraph{Test H596 / v5-r104.1 (strand OP1, sign of the T mode, k869; folder \texttt{t\_\allowbreak vorzeichen\_\allowbreak grund\_\allowbreak h596/}; advance note \texttt{Vorab\_\allowbreak H596\_\allowbreak T\_\allowbreak Vorzeichen\_\allowbreak Grund.md} before the calculation; dated 14 December 2026).  Only renamed (parts a and c met, parts b and d not met); not blind.}
+(a) Met.  Under \(D(\theta)\) the energy density \(u\) stays fixed for every \(\theta\), \(s+2iE\!\cdot\!B\) turns with \(e^{-2i\theta}\).  For \(J_B=D(\pi/2)\): \(s\mapsto-s\), \(E\!\cdot\!B\mapsto-E\!\cdot\!B\), \(u\) and \(E\times B\) fixed; in spinor form \(f=\tfrac12(E+iB)\!\cdot\!\sigma\) gives \(f\mapsto-if\), \(f^2=(s+2iE\!\cdot\!B)/4\mapsto-f^2\).  The Lagrangian density \(\tfrac12 s\) changes sign (r81), the energy density does not (exact, two tools).
+(b) Not met.  The \(J_B\) image of a box mode solves Maxwell again and has the same positive energy \(\pi E_0^2/(4k)\); its action is the negative of the original pointwise in \(t\).  A degree of freedom with \(L_T=-L_M\) has \(p=-\dot q\) and \(H_T=-H_M\).  Stock passages: \(0\) of \(13\) fix ``T is its own degree of freedom''; H78 and H79 show the second reading without T quanta, H296 calls the duality rotation ``another state'', H69, H559 and H560 carry the sign as input or as set.
+(c) Met.  For a massive vector field \(D(\pi/2)\) is no symmetry: at the static Proca solution (Yukawa) \(\operatorname{div}E=-m^2\varphi\neq0\), the image would have \(\operatorname{div}B'=m^2\varphi\neq0\).  If only the field-strength kinetics is rotated and the mass kept (reading B), \(\nu^2=k^2-m^2\) (tachyonic, K1 of H77) and a running mode has the constant energy \(-A^2(k^2-m^2)/2<0\).  Reading B is thus ``\(J_B\) acts on the derivative invariant''; the energy sign again comes only through an own degree of freedom.
+(d) Not met.  In the second reading (H78/H79: \((a-b)\tfrac12\dot a^2-(a+b)\tfrac12\omega^2a^2\)) there is one oscillator per momentum with \(\nu^2=\omega^2(a+b)/(a-b)\), hence no pair of opposite Krein signature and no lid.  For comparison variant 1 (signatures \(+,-\), coupling \(g\,q_Mq_T\)): discriminant \((\omega_M^2-\omega_T^2)^2-4g^2\), Jordan point at \(g=|\omega_M^2-\omega_T^2|/2\); control \((+,+)\): \((\omega_M^2-\omega_T^2)^2+4g^2>0\), never a collision.  The site (H559/H562) thus needs exactly variant 1.
+\emph{Verdict.}  Only renamed.  Derived (exact): the identities of part a, the equal energy of the \(J_B\) image, \(H_T=-H_M\) for \(L_T=-L_M\), the Proca breaking of \(D(\pi/2)\), dispersion and energy under reading B, the Krein balance of both variants.  Set stays: T as its own degree of freedom (variant 1) with the rotated action, hence the negative energy sign of the T mode (H74/H77 reading B), further \(u^2=0\) and the other residual assumptions of the wall chain.  Renamed: ``T sign'' \(\to\) ``T is its own degree of freedom with the \(J_B\)-rotated action''.  Afterwards (prior knowledge overlooked): H436 (T4) had already shown that every \(J_B\)-even energy gives \(E_M=E_T\) and only a \(J_B\)-odd quantity (the Lagrangian density) a gap, which S1 breaks; part a is a second version of that finding, not a new theorem.  Nothing determined backwards.
+\emph{Disclosure.}  Run 1 had the wrong sign of \(B_y\) in the test field of the box mode (b1/b2 FAIL, the test field did not solve Maxwell); corrected in the script with a comment, run 2: 22 PASS, 0 FAIL.  The statement was not affected (the energy does not depend on the sign).
+\emph{Possible follow-up.}  Variant 1 as a field theory: is there a ground in the stock to carry T as its own field (for example the two copies of the spin lift or the two halves of H593) instead of a second reading?
+\emph{Tools.}  Python/sympy (script \texttt{k869\_\allowbreak test\_\allowbreak h596.py}, output \texttt{k869\_\allowbreak out.txt}, 22 PASS, 0 FAIL) and Wolfram Language (\texttt{k869b\_\allowbreak gegenprobe.wl}, run via the Wolfram MCP, W1--W11 equal; output \texttt{k869b\_\allowbreak out.txt}); stock table \texttt{k869\_\allowbreak belege\_\allowbreak teil\_\allowbreak b.md}.  Qiskit not suitable (field theory, no circuit).  Limits: field reading of the frames only, no Wick rotation, no time reversal; \(13\) stock passages checked, not the whole stock.
+
+\subsection*{v5-r104 frames}
+\label{subsec:v5-r104-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H596 (k869, \(J_B\) and the T sign) & field reading of the frames (H296), \(M\to T=J_B\) as duality rotation; invariant: energy density and free equations; translated: the sign of the action invariant \(s\) & H77--H79, H296, H436 (T4), H559, H560, H592, H594\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r104 status}
+\label{subsec:v5-r104-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r104\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall)\\
+H596 (k869, ground of the T sign over \(J_B\)) & only renamed: a met (\(J_B\) reverses the action, not the energy density); b not met (same positive energy of the image, \(0\) of \(13\) passages fix T as own degree of freedom); c met (Proca, reading B); d not met (second reading without Krein pair and lid)\\
+sign of the T mode (H77 reading B), \(u^2=0\) & stay set; the sign now reads ``T is its own degree of freedom with the \(J_B\)-rotated action''\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r105, free numbers probably H597, k870 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r104 notes}
+\label{subsec:v5-r104-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{t\_\allowbreak vorzeichen\_\allowbreak grund\_\allowbreak h596/\allowbreak} (H596, k869, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python/sympy as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (field theory; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r104 ledger and guard update}
+\label{subsec:v5-r104-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r104}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r104,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r104}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
