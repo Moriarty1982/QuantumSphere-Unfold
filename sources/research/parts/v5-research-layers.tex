@@ -14327,3 +14327,89 @@ R_{\rm glob}^{(v5\text{-}r100,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r101: The Direction of the Crimp: the Half Is Type M/U, Only Renamed (H593)}
+\addcontentsline{toc}{section}{v5-r101: The Direction of the Crimp: the Half Is Type M/U, Only Renamed (H593)}
+\label{sec:v5-r101-crimp-direction-half}
+% ============================================================================
+
+\paragraph{Purpose.}
+H581 (k854) found that in the mirror type of the dictionary core \(+\) directions \(\to\) wall algebra the crimp \(K_w=\mathrm{ad}(i)/2\) has a preimage only as \(Y=\pm\mathrm{ad}(e_a)/2\) with one direction unit: the lower half (\(a=1\ldots7\)) exactly in the spaces with \(C\mapsto\mathrm{Ad}(i)\) (the sense of winding stays), the upper half (\(a=9\ldots15\)) exactly in the spaces with \(C\mapsto\mathrm{Ad}(k)\) (the sense of winding is reversed).  One test of 14 December 2026 asks whether the stock singles out the generating direction \(n\) so that its half is fixed: H593 (k866), with an advance note before the calculation (follow-up (i) of H581).  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H593 and k866, fixed in advance against main and the open branches (advance note commit 8714d2f1 before the calculation).  This layer is v5-r101, after v5-r100.
+
+\noindent\textbf{Source-only status.}
+This v5-r101 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43) and of v5.13.0 (v5-r78) are not touched: no row moves, no value moves.  H593 is an exploration H-number, not a register row.
+
+Notation: \(V_i\), \(V_k\) the complex spaces of dictionaries \(D\) of dimension \(8\) with \(D\cdot C=\mathrm{Ad}(i)\,D\) resp.\ \(D\cdot C=\mathrm{Ad}(k)\,D\); Klein16 the space without the \(C\) equation (dimension \(16\)); \(Y(n)=\mathrm{ad}(n)/2=(L(n)-R(n))/2\) for a real unit direction \(n\) in the \(14\)-dimensional direction space (\(e_0\), \(e_8\) excluded); preimage: \(D\,Y=c\,K_w\,D\) with \(c\neq0\), \(K_wD\neq0\), rank \(4\), core rank \(2\); \(\psi=-\exp(120^\circ G)\); \(C_m=\psi^mC\psi^{-m}\); share below \(p=\sum_{a\le7}n_a^2\).
+
+\subsection*{v5-r101 strand: the half of the generating direction (H593)}
+\label{subsec:v5-r101-strand}
+
+\paragraph{Test H593 / v5-r101.1 (strand OP1 / Z2, crimp direction in the mirror type, k866; folder \texttt{kraeuselung\_\allowbreak richtung\_\allowbreak h593/}; advance note \texttt{Vorab\_\allowbreak H593\_\allowbreak Kraeuselung\_\allowbreak Richtung.md} before the calculation; dated 14 December 2026).  Only renamed.  Part a exact, not blind; parts b, c, d blind.}
+(a) Met (exact, two tools).  Every unit direction \(n\) of the lower half generates the crimp through \(Y=\mathrm{ad}(n)/2\) in \(V_i\), every one of the upper half in \(V_k\), always \(c=\pm1\) (200 random directions per half, seed 593: \(200/200\), solution dimension \(1\), rank \(4\), core rank \(2\); none in the other space).  Exactly (sympy over \(\mathbb Q(i)\)): the solution line is \(D_n=D_0+c\sum_a n_aD_a\), affine and injective (the seven \(D_a\) are linearly independent), where \(D_0\) is the core line D1 and the same in \(V_i\) and \(V_k\); two relations hold exactly, \(D_0y_b=K_wD_b\) and \(D_ay_b+D_by_a=2\delta_{ab}K_wD_0\), and symbolically (modulo \(n\cdot n=1\)) \(D(n)\) solves the preimage equation for \(c=\pm1\); Wolfram agrees.  Within a half there is a whole sphere \(S^6\) of equal choices, no point singled out.
+(b) Not met (blind).  In the mixed family \(\cos\delta\,e_a+\sin\delta\,e_{a+8}\) (raster \(\delta=k\pi/720\), \(a=1\ldots7\)) there is a preimage only at \(\delta=0\) (\(V_i\), \(C\mapsto\mathrm{Ad}(i)\)) and \(\delta=\pi/2\) (\(V_k\), \(C\mapsto\mathrm{Ad}(k)\)), isolated, the same for all \(a\); both solutions stand on equal footing; none of the stock angles (\(\pi/12,\pi/6,\pi/4,\pi/3,2\pi/3\), Brannen \(2/9\)) hits (nearest non-solution \(0.0237\), diagnostic; Wolfram with \(40\) digits agrees).  \(\mathrm{Ad}(j)\) never occurs; a rotated conjugation \(e^{tG}Ce^{-tG}\) carries the preimages only at \(t=0\) on the raster.
+(c) Not met (blind).  \(\psi\), \(\psi^2\), the copy conjugations \(C_m\), \(e^{tG}\) at \(t=2\pi/3,4\pi/3\) and \(C\) keep the \(\mathrm{ad}\) form but mix the halves (share below \(1/4\) resp.\ \(3/4\)) and have no fixed direction; only \(C\) fixes every direction up to sign (\(+1\) below, \(-1\) above) and keeps the halves, but maps no space of dictionaries into one of the three; \(J_B\), \(X\), \(J_L\), \(L_8\), \(R_8\) and generic \(e^{tG}\) destroy the \(\mathrm{ad}\) form.  No operation of the stock keeps the set of preimage pairs.
+(d) Not met (blind).  Stock directions have a preimage exactly when they lie purely in one half (below \(V_i\), above \(V_k\)); both halves occur; the \(\psi\) images (share \(1/4\), \(3/4\)) have none in the standard frame and always one in the frame conjugated with \(\psi^m\) (\(C_m\), \(J_B^{(m)}\), \(X^{(m)}\); transport, d1.1); random control \(0\) of \(200\).
+\emph{Verdict.}  Only renamed.  ``Half'' is exactly the \(C\) parity of the generating direction relative to the chosen conjugation (\(C\) fixes below with \(+1\), above with \(-1\)), and the choice of the half is the choice already carried as type M against type U (H580) resp.\ ``\(C\) or \(C\cdot J_L\) as the time reversal of the wall'' (H581); the stock does not make it.  New relative to H581: (1) within the half no direction is singled out (\(S^6\)); (2) mixed directions never generate the crimp, the two halves are isolated solutions; (3) the choice of the copy (frame \(C_m\)) is a second, independent relative choice: it turns the frame along but does not swap the halves.  Correction of the expectation of the advance note: ``half = choice of the copy'' was expected; that is not so (\(\psi\) mixes to \(1/4\), \(3/4\) and does not swap), the identification holds with type M/U, not with the copy.  Derived (exact): part a with the two relations.  Numerical: parts b (stock angles also in Wolfram with \(40\) digits), c, d.  Set: the reading ``preimage of the crimp'' (H550), grid and class of \(\mathbb C\)-linear \(D\) as in H577, the list F3 of operations and directions, G1--G11.  Only renamed: half \(=\) type M/U \(=\) \(C\) against \(C\cdot J_L\).  Afterwards (reading): point (3) and the transport statement.  Nothing determined backwards.  Possible follow-up (a possibility only, decision of the author): follow-up (ii) of H581, the real turning type against Z2 (there \(\mathrm{ad}(e_8)/2\) generates the crimp without a choice of direction, but there is no \(W'\)).
+\emph{Tools.}  Python (script \texttt{k866\_\allowbreak test\_\allowbreak h593.py}, exact sympy and numpy; output \texttt{k866\_\allowbreak out.txt}, 53 PASS, 0 FAIL; two faulty runs kept) and Wolfram Language (\texttt{k866b\_\allowbreak gegenprobe.wl}, run; part a symbolic and exact over \(\mathbb Q\), part b for the stock angles).  Limits: parts b, c, d numerical; the exact \(c\) spectrum of part a is an upper bound (gcd of two compressed determinants); part c with \(30\) instead of \(100\) pairs; grid \(721\times7\), \(C\) intersections and parts c, d not in Wolfram; the list F3 is finite; only \(\mathbb C\)-linear \(D\), no rotated axis \(\chi\).
+
+\subsection*{v5-r101 frames}
+\label{subsec:v5-r101-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H593 (k866, crimp direction in the mirror type) & matter frame at the wall to M; sedenions without a frame map; no measured value, no window (the Brannen angle enters only as one test angle of the mixed family) & H581 (k854), H580 (k853), H577 (k850), H550 (k819), H570 (k840)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r101 status}
+\label{subsec:v5-r101-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r101\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); bit H540 and Z2 stay set\\
+H593 (k866, crimp direction in the mirror type) & only renamed: a met (exact, \(D_n=D_0+c\sum n_aD_a\), \(S^6\) in each half); b not met (mixed family: only \(\delta=0\) and \(\delta=\pi/2\), isolated, no stock angle hits); c not met (no stock operation keeps the pairs, \(\psi\) and \(C_m\) mix the halves); d not met (preimage exactly for pure halves, both occur, random control \(0\) of \(200\)); half \(=\) type M/U, not chosen by the stock\\
+residual assumptions of the wall chain & unchanged: depth \(\tfrac12\ln3=\operatorname{artanh}(1/\dim V)\) (v5-r97); branching reading (depth rate \(2\)); ``one rate'' resp.\ ring rate \(2\) and meridian rate \(K_\perp\in\{1,2\}\); selection \(k=4\) (0.19\,\(\sigma\), v5-r98); winding sense H540 (window); \(u^2=0\) stays set (v5-r100); \(\eta\) not built (H543)\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r102, free numbers probably H594, k867 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r101 notes}
+\label{subsec:v5-r101-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{kraeuselung\_\allowbreak richtung\_\allowbreak h593/\allowbreak} (H593, k866, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python/sympy as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (no circuit; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, advance note, criteria, prior-knowledge check and verdict by Claude Fable 5.2 (Claude Code cloud thread); calculation k866, cross-check, notes, layer text and integration by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Limits as in part (d) above.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak kraeuselung\_\allowbreak richtung\_\allowbreak h593/}.
+\par}
+
+\subsection*{v5-r101 ledger and guard update}
+\label{subsec:v5-r101-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r101}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python/sympy and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r101,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r101}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

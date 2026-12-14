@@ -329,3 +329,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 12.12.2026, v5-r99.** Companion-Runde v5-r99 (H591 k864: Lean-Formalisierung der Sedenion-Befunde; Vorab-Notiz; trägt — Kernel-decide, Build grün) ergänzt; Label `sec:v5-r99-lean-sedenion`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 14.12.2026, v5-r100.** Companion-Runde v5-r100 (H592 k865: HC-Potential an der Stelle gibt Rang 1, aber keinen Deckel u² = 0 — widerlegt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r100-hc-potential-site`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 14.12.2026, v5-r101.** Companion-Runde v5-r101 (H593 k866: Richtung der Kräuselung im Spiegel-Typ, Hälfte = Art M/U — nur umbenannt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r101-crimp-direction-half`; Register und Seed-Liste unverändert, OP1–OP5 offen.
