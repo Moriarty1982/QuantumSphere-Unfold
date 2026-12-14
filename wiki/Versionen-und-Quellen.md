@@ -188,3 +188,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (12.12.2026, achtzehnter Nachtrag):** Auch die Companion-Runde v5-r99 (H591, Lean-Formalisierung; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
 **Quellstand nach der Veröffentlichung (14.12.2026, neunzehnter Nachtrag):** Auch die Companion-Runde v5-r100 (H592, HC-Potential an der Stelle; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
+
+**Quellstand nach der Veröffentlichung (14.12.2026, zwanzigster Nachtrag):** Auch die Companion-Runde v5-r101 (H593, Richtung der Kräuselung im Spiegel-Typ; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
