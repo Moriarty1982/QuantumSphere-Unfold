@@ -1,0 +1,67 @@
+==========================================================================================
+Vorbereitung
+==========================================================================================
+PASS I = R8: I^2 = -1, antisymmetrisch
+PASS Klein-Gruppe: R8 = L8 J_L
+PASS [J_B, J_L] = 0 und {J_B, L8} = 0
+
+==========================================================================================
+Teil a: D_theta mit innerer Einheit I = R8
+==========================================================================================
+theta = 0.0000: max|[R8, L_j]| = 6.928 ; je Einheit: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 0.0]
+theta = 0.2618: max|[R8, L_j]| = 6.928 ; je Einheit: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 0.0]
+theta = 0.5236: max|[R8, L_j]| = 6.928 ; je Einheit: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 0.0]
+theta = 0.7854: max|[R8, L_j]| = 6.928 ; je Einheit: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 0.0]
+theta = 1.0472: max|[R8, L_j]| = 6.928 ; je Einheit: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 0.0]
+theta = 0.7000: max|[R8, L_j]| = 6.928 ; je Einheit: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 0.0]
+theta = 2.0944: max|[R8, L_j]| = 6.928 ; je Einheit: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 0.0]
+Gitter 721 Punkte in [0, 2pi]: [R8, L_j(theta)] = 0 fuer alle j bei theta/pi = []
+Einzelteile: [R8, L(e_i)] i=1..7: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928] ; [R8, L(e_{i+8})]: [6.928, 6.928, 6.928, 6.928, 6.928, 6.928, 6.928] ; [R8, L8]: 0.0
+theta = 0.0000: Dimension des Kommutanten der acht Einheiten = 1
+   Anteil von R8 ausserhalb des Kommutanten: 1.000
+   Anteil von G ausserhalb des Kommutanten: 1.000
+   Anteil von L8 ausserhalb des Kommutanten: 1.000
+theta = 0.5236: Dimension des Kommutanten der acht Einheiten = 1
+   Anteil von R8 ausserhalb des Kommutanten: 1.000
+   Anteil von G ausserhalb des Kommutanten: 1.000
+   Anteil von L8 ausserhalb des Kommutanten: 1.000
+theta = 0.7000: Dimension des Kommutanten der acht Einheiten = 1
+   Anteil von R8 ausserhalb des Kommutanten: 1.000
+   Anteil von G ausserhalb des Kommutanten: 1.000
+   Anteil von L8 ausserhalb des Kommutanten: 1.000
+theta = 0: Basiselemente des Kommutanten mit K^2 = -1 (nach Normierung): 0
+PASS Bericht a: [R8, L_j(theta)] = 0 gilt NICHT fuer alle Einheiten (D_theta nicht I-linear) | Treffer im Gitter: 0
+
+==========================================================================================
+Teil b: Paritaet der Bestandsenergie H_S = I G
+==========================================================================================
+H_S symmetrisch: 0.0e+00 ; Eigenwerte: [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 1.5 1.5]
+PASS H_S symmetrisch und positiv definit (Eigenwerte 3/2 x 2, 1/2 x 14)
+PASS {J_B, R8} = 0 (J_B I-antilinear)
+PASS {J_B, G} = 0
+PASS J_B H_S J_B = H_S (Bestandsenergie J_B-gerade)
+J_B : [g,I] 8.000 {g,I} 0.000 | [g,G] 5.657 {g,G} 0.000 | g H_S g^-1 = H_S: 0.0e+00 ; = -H_S: 5.7e+00
+X   : [g,I] 8.000 {g,I} 0.000 | [g,G] 5.657 {g,G} 0.000 | g H_S g^-1 = H_S: 0.0e+00 ; = -H_S: 5.7e+00
+J_L : [g,I] 0.000 {g,I} 8.000 | [g,G] 0.000 {g,G} 5.657 | g H_S g^-1 = H_S: 0.0e+00 ; = -H_S: 5.7e+00
+C16 : [g,I] 8.000 {g,I} 0.000 | [g,G] 5.657 {g,G} 0.000 | g H_S g^-1 = H_S: 0.0e+00 ; = -H_S: 5.7e+00
+L8  : [g,I] 0.000 {g,I} 8.000 | [g,G] 0.000 {g,G} 5.657 | g H_S g^-1 = H_S: 0.0e+00 ; = -H_S: 5.7e+00
+
+==========================================================================================
+Teil c: Zerlegung V / J_B V mit entgegengesetztem H_S-Vorzeichen
+==========================================================================================
+2000 zufaellige I-invariante V: Zerlegungen mit entgegengesetztem Vorzeichen: 0 ; kleinster Eigenwert von H_S auf V bzw. J_B V: 0.5000
+PASS Exakt: H_S positiv definit => keine Zerlegung moeglich; Zufallssuche 0 von 2000
+Kontrolle: indefinite Form (H_S C16 symmetrisiert): Signatur (+8, -8), J_B HK J_B = -HK: 0.0e+00
+
+==========================================================================================
+Teil d: D_theta-Zweige gegen Bestandszeit
+==========================================================================================
+H_I(k) = R8 sum k L (theta = 0): relativer antisymmetrischer Anteil max 1.732 ; max |Im Eigenwert|/|k| 1.000
+  Beispiel-Eigenwerte / |k|: [-1.  +0.j     -1.  +0.j      0.09-0.9959j  0.09+0.9959j  0.09-0.9959j
+  0.09-0.9959j  0.09+0.9959j  0.09+0.9959j  0.09-0.9959j  0.09+0.9959j
+  0.09-0.9959j  0.09+0.9959j  0.09-0.9959j  0.09+0.9959j  1.  +0.j
+  1.  +0.j    ]
+H_S (hermitesch fortgesetzt) auf Zweig +|k| min 0.500, auf Zweig -|k| min 0.500 (30 k): beide positiv
+PASS Bestandsenergie H_S auf beiden D_theta-Zweigen positiv (kein negativer Zweig in der Bestandsenergie)
+
+Ergebnis: 10 PASS, 0 FAIL
