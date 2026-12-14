@@ -1,0 +1,362 @@
+k866 - Rechnung zum Test H593 (Richtung der Kraeuselung), numpy 2.5.3, sympy 1.14.0
+Freier Arbeitsspeicher (vor dem Lauf, /proc/meminfo): MemAvailable:   16067188 kB
+Seed: 593 (numpy default_rng, random); Teile: ['a', 'b', 'c', 'd']
+
+== Teil 0: Grunddaten ==
+   [PASS] 0.1 L8^2 = R8^2 = -1, [L8,R8] = 0, C^2 = 1, C antikommutiert mit L8, R8 (exakt)
+   [PASS] 0.2 J_B = L8 C, X = R8 C, J_L = L8^-1 R8: Quadrate 1, paarweise vertauschbar
+   [PASS] 0.3 K_w = ad(i)/2: K_w 1 = K_w i = 0, K_w j = -k, K_w k = j
+   [PASS] 0.4 Raumdimensionen: V_i = 8, V_k = 8, Klein16 = 16, V_j = 0 (Ad(j) als C-Gegenstueck)
+   dim(V_i cap V_k) = 1, dim(V_i + V_k) = 15 (in Klein16 der Dimension 16)
+   [PASS] 0.5 psi = -exp(120 deg G): psi^3 = 1, fixiert e0 und e8
+   [PASS] 0.6 psi ist Sedenionen-Automorphismus: psi L(x) psi^-1 = L(psi x) (alle Basis-x), also Y(psi n) = psi Y(n) psi^-1
+   ||psi T - T psi||: J_B 6.48, X 6.48, J_L 0, C 6.48
+   p_unten(psi e_a) = 0.25 (a = 1; Bild von e_9: 0.75)
+
+== Teil H593a: Urbilder fuer allgemeine Einheitsrichtungen der unteren (V_i) bzw. oberen (V_k) Haelfte ==
+-- (1) numerisch, 200 Zufallsrichtungen je Haelfte (Saat 593) --
+   Haelfte unten Raum V_i     : Urbild in 200 von 200, c-Werte [-1.0, 1.0], Loesungsdimension [1], (Rang, Kern-Rang) [(4, 2)]
+   Haelfte unten Raum V_k     : Urbild in   0 von 200, c-Werte [], Loesungsdimension [], (Rang, Kern-Rang) []
+   Haelfte unten Raum Klein16 : Urbild in 200 von 200, c-Werte [-1.0, 1.0], Loesungsdimension [1], (Rang, Kern-Rang) [(4, 2)]
+   Haelfte oben  Raum V_i     : Urbild in   0 von 200, c-Werte [], Loesungsdimension [], (Rang, Kern-Rang) []
+   Haelfte oben  Raum V_k     : Urbild in 200 von 200, c-Werte [-1.0, 1.0], Loesungsdimension [1], (Rang, Kern-Rang) [(4, 2)]
+   Haelfte oben  Raum Klein16 : Urbild in 200 von 200, c-Werte [-1.0, 1.0], Loesungsdimension [1], (Rang, Kern-Rang) [(4, 2)]
+   [PASS] a1.1 untere Haelfte: Urbild in V_i fuer alle 200 Richtungen, c = +-1 (je Dimension 1, Rang 4, Kern-Rang 2); in V_k keines
+   [PASS] a1.2 obere Haelfte: Urbild in V_k fuer alle 200 Richtungen, c = +-1 (je Dimension 1, Rang 4, Kern-Rang 2); in V_i keines
+   [PASS] a1.3 in Klein16 (ohne C-Gleichung) dieselben Urbilder wie in V_i (unten) bzw. V_k (oben): c = +-1, Dimension 1
+   BEFUND H593a: 200 Zufallsrichtungen je Haelfte: untere Haelfte Urbild in V_i 200/200 (c = +-1, Dim 1, Rang 4/Kern 2), in V_k 0/200; obere Haelfte in V_k 200/200, in V_i 0/200; Klein16 unten 200/200, oben 200/200
+   [PASS] a1.4 nicht normiertes n = 2.5 n_hat: c = +-2.5 (c ist die Norm von n)
+
+-- (2) exakt (sympy, QQ(i)): die Gerade D_n als affine Abbildung von n; Gauge D(1)[0,0] = 1/2 --
+   exakte Basen: dim V_i = 8, dim V_k = 8 (0.2 s)
+   [PASS] a2.V_i.0 exakt: fuer n = +e_a und n = -e_a (c = +1) je genau eine Gerade D in V_i (a = 1..7), D[0,0] != 0
+   [PASS] a2.V_i.1 exakt: D_0 = (D(+e_a) + D(-e_a))/2 ist von a unabhaengig; in V_i; Kern-Teil von D_a null; D_0 hat Rang 2
+     D_0 (Spalten e0, e8): [1/2, 0, 0, 0] | [0, 0, 1/2, 0] ; Richtungsteil von D_0: null
+   [PASS] a2.V_i.2 exakt: (i) D_0 y_b = K_w D_b fuer alle b; (ii) D_a y_b + D_b y_a = 2 delta_ab K_w D_0 (y_b = ad(e_b)/2)
+   [PASS] a2.V_i.3 SYMBOLISCH (sympy, 7 Symbole, Rest modulo n.n = 1): D(n) = D_0 + c sum_a n_a D_a loest D Y(n) = c K_w D fuer c = +1 und c = -1 und alle Einheits-n der Haelfte
+   [PASS] a2.V_i.4 exakt: die sieben D_a sind linear unabhaengig (Rang 7 von 7), also n -> D_n = D_0 + c sum n_a D_a ist injektiv, verschiedene n geben verschiedene Geraden
+   [PASS] a2.V_i.5 exakt: D_0 und die D_a liegen in V_i; D_0 (Kern-Gerade) von n unabhaengig, also n -> D_n affin, nicht linear (D_n(c=+1) und D_n(c=-1) = D_(-n)(c=+1) verschiedene Geraden)
+   BEFUND H593a: V_i: D_n = D_0 + c sum_a n_a D_a (affin; D_0 Rang 2 = Kern-Gerade D1, D(1) = D(e8)-Teil, D_a Rang 2 reine Richtungsteile, sieben D_a linear unabhaengig; exakt und symbolisch mit n.n = 1)
+   [PASS] a2.V_k.0 exakt: fuer n = +e_a und n = -e_a (c = +1) je genau eine Gerade D in V_k (a = 9..15), D[0,0] != 0
+   [PASS] a2.V_k.1 exakt: D_0 = (D(+e_a) + D(-e_a))/2 ist von a unabhaengig; in V_k; Kern-Teil von D_a null; D_0 hat Rang 2
+     D_0 (Spalten e0, e8): [1/2, 0, 0, 0] | [0, 0, 1/2, 0] ; Richtungsteil von D_0: null
+   [PASS] a2.V_k.2 exakt: (i) D_0 y_b = K_w D_b fuer alle b; (ii) D_a y_b + D_b y_a = 2 delta_ab K_w D_0 (y_b = ad(e_b)/2)
+   [PASS] a2.V_k.3 SYMBOLISCH (sympy, 7 Symbole, Rest modulo n.n = 1): D(n) = D_0 + c sum_a n_a D_a loest D Y(n) = c K_w D fuer c = +1 und c = -1 und alle Einheits-n der Haelfte
+   [PASS] a2.V_k.4 exakt: die sieben D_a sind linear unabhaengig (Rang 7 von 7), also n -> D_n = D_0 + c sum n_a D_a ist injektiv, verschiedene n geben verschiedene Geraden
+   [PASS] a2.V_k.5 exakt: D_0 und die D_a liegen in V_k; D_0 (Kern-Gerade) von n unabhaengig, also n -> D_n affin, nicht linear (D_n(c=+1) und D_n(c=-1) = D_(-n)(c=+1) verschiedene Geraden)
+   BEFUND H593a: V_k: D_n = D_0 + c sum_a n_a D_a (affin; D_0 Rang 2 = Kern-Gerade D1, D(1) = D(e8)-Teil, D_a Rang 2 reine Richtungsteile, sieben D_a linear unabhaengig; exakt und symbolisch mit n.n = 1)
+   [PASS] a2.6 exakt: D_0 der oberen Haelfte (V_k) ist gleich D_0 der unteren Haelfte (V_i) (dieselbe Kern-Gerade D1)
+   Zusammenhang der D_a: D_a(V_k) und D_a(V_i) sind verschieden (anderer Raum); Vergleich ueber Vorzeichen-Operator Sigma (a3.4 in k854) nicht Teil dieses Tests
+
+-- (3) exakt: rationale Einheitsrichtungen, vollstaendiger Nullraum bei c = +1 und c = -1, Spektrum der c --
+   [PASS] a3.V_i n=(1, 2, 2, 0, 0, 0, 0)/3 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_i n=(2, 3, 6, 0, 0, 0, 0)/7 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_i n=(1, 1, 1, 1, 2, 2, 2)/4 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_i n=(1, 2, 2, 4, 0, 0, 0)/5 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_i n=(3, 4, 0, 0, 0, 0, 0)/5 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_k n=(1, 2, 2, 0, 0, 0, 0)/3 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_k n=(2, 3, 6, 0, 0, 0, 0)/7 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_k n=(1, 1, 1, 1, 2, 2, 2)/4 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_k n=(1, 2, 2, 4, 0, 0, 0)/5 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.V_k n=(3, 4, 0, 0, 0, 0, 0)/5 (exakt): Nullraum bei c = +1 und c = -1 je Dimension 1, Rang 4, Kern-Rang 2, K_w D != 0 (Dimensionen [1, 1], [(4, 2, True), (4, 2, True)])
+   [PASS] a3.x n=(1, 2, 2, 0, 0, 0, 0)/3, Richtung unten in V_k (exakt): bei c = +-1 kein Nullraum ([0, 0])
+   [PASS] a3.x n=(1, 2, 2, 0, 0, 0, 0)/3, Richtung oben in V_i (exakt): bei c = +-1 kein Nullraum ([0, 0])
+   [PASS] a3.x n=(2, 3, 6, 0, 0, 0, 0)/7, Richtung unten in V_k (exakt): bei c = +-1 kein Nullraum ([0, 0])
+   [PASS] a3.x n=(2, 3, 6, 0, 0, 0, 0)/7, Richtung oben in V_i (exakt): bei c = +-1 kein Nullraum ([0, 0])
+   Exaktes c-Spektrum (gcd zweier komprimierter Determinanten det(R A1 - c R A0), R zufaellig ganzzahlig; wahre c sind Nullstellen des gcd):
+     Raum V_i, n=(1, 2, 2, 0, 0, 0, 0)/3 in Haelfte lo=1: Grade der Determinanten [8, 8], gcd = (1, [(cc - 1, 1), (cc + 1, 1)])
+   [PASS] a3.s1 gcd hat die Nullstellen c = +1, -1 und keine weiteren (V_i, untere Richtung)
+     Raum V_i, n=(2, 3, 6, 0, 0, 0, 0)/7 in Haelfte lo=1: Grade der Determinanten [8, 8], gcd = (1, [(cc - 1, 1), (cc + 1, 1)])
+   [PASS] a3.s1 gcd hat die Nullstellen c = +1, -1 und keine weiteren (V_i, untere Richtung)
+     Raum V_k, n=(1, 2, 2, 0, 0, 0, 0)/3 in Haelfte lo=1: Grade der Determinanten [8, 8], gcd = 1
+   [PASS] a3.s2 gcd ist konstant (kein c) fuer untere Richtung in V_k
+     Raum V_k, n=(1, 2, 2, 0, 0, 0, 0)/3 in Haelfte lo=9: Grade der Determinanten [8, 8], gcd = (1, [(cc - 1, 1), (cc + 1, 1)])
+   [PASS] a3.s3 gcd hat die Nullstellen c = +1, -1 und keine weiteren (V_k, obere Richtung)
+   (Zeit 683.4 s)
+
+== Teil H593b: Mischfamilie n(delta; a) = cos(delta) e_a + sin(delta) e_(a+8), a = 1..7, in Klein16 (und V_i, V_k als Kontrolle) ==
+-- (1) feines Raster delta = k*pi/720, k = 0..720, a = 1..7, drei Raeume --
+   Laufzeit 40.5 s
+   Raum Klein16  a = 1: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 360, 720]
+   Raum Klein16  a = 2: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 360, 720]
+   Raum Klein16  a = 3: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 360, 720]
+   Raum Klein16  a = 4: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 360, 720]
+   Raum Klein16  a = 5: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 360, 720]
+   Raum Klein16  a = 6: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 360, 720]
+   Raum Klein16  a = 7: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 360, 720]
+   Raum V_i      a = 1: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 720]
+   Raum V_i      a = 2: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 720]
+   Raum V_i      a = 3: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 720]
+   Raum V_i      a = 4: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 720]
+   Raum V_i      a = 5: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 720]
+   Raum V_i      a = 6: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 720]
+   Raum V_i      a = 7: Rasterpunkte mit Urbild (k, delta = k pi/720): [0, 720]
+   Raum V_k      a = 1: Rasterpunkte mit Urbild (k, delta = k pi/720): [360]
+   Raum V_k      a = 2: Rasterpunkte mit Urbild (k, delta = k pi/720): [360]
+   Raum V_k      a = 3: Rasterpunkte mit Urbild (k, delta = k pi/720): [360]
+   Raum V_k      a = 4: Rasterpunkte mit Urbild (k, delta = k pi/720): [360]
+   Raum V_k      a = 5: Rasterpunkte mit Urbild (k, delta = k pi/720): [360]
+   Raum V_k      a = 6: Rasterpunkte mit Urbild (k, delta = k pi/720): [360]
+   Raum V_k      a = 7: Rasterpunkte mit Urbild (k, delta = k pi/720): [360]
+   Raum Klein16 : Menge der Treffer-k ueber die sieben a identisch: ja
+   Raum V_i     : Menge der Treffer-k ueber die sieben a identisch: ja
+   Raum V_k     : Menge der Treffer-k ueber die sieben a identisch: ja
+   [PASS] b1.1 Klein16: Urbild genau bei delta in {0, pi/2, pi} (k = 0, 360, 720), fuer jedes a = 1..7, sonst auf dem Raster nirgends
+   [PASS] b1.2 V_i (Kontrolle): Urbild nur bei delta in {0, pi} (k = 0, 720); V_k: nur bei delta = pi/2 (k = 360)
+      Klein16, a = 1, k = 0 (delta = 0.0000): c=+1 dim 1 Rang 4/Kern 2; c=-1 dim 1 Rang 4/Kern 2
+      Klein16, a = 1, k = 360 (delta = 1.5708): c=-1 dim 1 Rang 4/Kern 2; c=+1 dim 1 Rang 4/Kern 2
+      Klein16, a = 1, k = 720 (delta = 3.1416): c=-1 dim 1 Rang 4/Kern 2; c=+1 dim 1 Rang 4/Kern 2
+   BEFUND H593b: Raster 721 Werte x a = 1..7: Klein16-Urbild genau bei delta = 0, pi/2, pi (k = 0, 360, 720) fuer alle sieben a (Trefferzahl je a: [3, 3, 3, 3, 3, 3, 3]), V_i nur bei 0 und pi, V_k nur bei pi/2; kein Kontinuum auf dem Raster
+
+-- (2) Bestandswinkel und Pruefwinkel, alle a = 1..7: Urbild ja/nein, Naehe an einer Loesung (diagnostisch) --
+   delta = 0              (0.000000): Klein16: Urbild bei 7/7 a, kleinste Naehe 1.69e-17 | V_i: 7/7, 2.39e-17 | V_k: 0/7, 0.17 | dim ker(D -> D Y) (c = 0, Klein16) je a = [0, 0, 0, 0, 0, 0, 0]
+   delta = pi/12          (0.261799): Klein16: Urbild bei 0/7 a, kleinste Naehe 0.0279 | V_i: 0/7, 0.0394 | V_k: 0/7, 0.152 | dim ker(D -> D Y) (c = 0, Klein16) je a = [0, 0, 0, 0, 0, 0, 0]
+   delta = pi/6           (0.523599): Klein16: Urbild bei 0/7 a, kleinste Naehe 0.0538 | V_i: 0/7, 0.0761 | V_k: 0/7, 0.132 | dim ker(D -> D Y) (c = 0, Klein16) je a = [0, 0, 0, 0, 0, 0, 0]
+   delta = pi/4           (0.785398): Klein16: Urbild bei 0/7 a, kleinste Naehe 0.0538 | V_i: 0/7, 0.108 | V_k: 0/7, 0.108 | dim ker(D -> D Y) (c = 0, Klein16) je a = [1, 1, 1, 1, 1, 1, 1]
+   delta = pi/3           (1.047198): Klein16: Urbild bei 0/7 a, kleinste Naehe 0.0538 | V_i: 0/7, 0.132 | V_k: 0/7, 0.0761 | dim ker(D -> D Y) (c = 0, Klein16) je a = [0, 0, 0, 0, 0, 0, 0]
+   delta = pi/2           (1.570796): Klein16: Urbild bei 7/7 a, kleinste Naehe 1.36e-17 | V_i: 0/7, 0.17 | V_k: 7/7, 1.53e-17 | dim ker(D -> D Y) (c = 0, Klein16) je a = [0, 0, 0, 0, 0, 0, 0]
+   delta = 2pi/3          (2.094395): Klein16: Urbild bei 0/7 a, kleinste Naehe 0.0538 | V_i: 0/7, 0.132 | V_k: 0/7, 0.0761 | dim ker(D -> D Y) (c = 0, Klein16) je a = [0, 0, 0, 0, 0, 0, 0]
+   delta = 2/9 (Brannen)  (0.222222): Klein16: Urbild bei 0/7 a, kleinste Naehe 0.0237 | V_i: 0/7, 0.0335 | V_k: 0/7, 0.154 | dim ker(D -> D Y) (c = 0, Klein16) je a = [0, 0, 0, 0, 0, 0, 0]
+   [PASS] b2.1 Bestandswinkel: Klein16-Urbild nur bei delta = 0 und pi/2 (alle a); bei pi/12, pi/6, pi/4, pi/3, 2pi/3 und 2/9 bei keinem a
+   Naehe (diagnostisch): die kleinste Naehe der Nicht-Loesungen liegt bei 0.0237 (Mindestabstand ueber alle Bestandswinkel ohne Loesung, Klein16), Loesungen bei < 1e-9
+   Lokale Struktur bei delta = 0 (Klein16, a = 1): Naehe(delta) fuer kleine delta (Gerade, kein Plateau = isolierter Punkt):
+      delta = 1e-01 : Naehe 0.0107 ; Naehe/delta = 0.107
+      delta = 1e-02 : Naehe 0.00108 ; Naehe/delta = 0.108
+      delta = 1e-03 : Naehe 0.000108 ; Naehe/delta = 0.108
+      delta = 1e-04 : Naehe 1.08e-05 ; Naehe/delta = 0.108
+      delta = 1e-05 : Naehe 1.08e-06 ; Naehe/delta = 0.108
+   BEFUND H593b: Bestandswinkel (alle a): Klein16-Urbild nur bei delta = 0 (a = 1..7: 7/7) und delta = pi/2 (7/7); pi/12, pi/6, pi/4, pi/3, 2pi/3 und 2/9: 0/7; kleinste Naehe der Nicht-Loesungen 0.0237
+
+-- (3) C-Gleichung der Urbilder bei delta = 0 und pi/2 (Klein16, a = 1): Schnitt des Loesungsraums mit V_i, V_k --
+      delta = 0     c = -1: Loesungsdimension 1, Rang/Kern-Rang (4, 2), Schnitt mit V_i: 1, mit V_k: 0, mit V_j: 0 (V_j = {0})
+      delta = 0     c = +1: Loesungsdimension 1, Rang/Kern-Rang (4, 2), Schnitt mit V_i: 1, mit V_k: 0, mit V_j: 0 (V_j = {0})
+      delta = pi/2  c = +1: Loesungsdimension 1, Rang/Kern-Rang (4, 2), Schnitt mit V_i: 0, mit V_k: 1, mit V_j: 0 (V_j = {0})
+      delta = pi/2  c = -1: Loesungsdimension 1, Rang/Kern-Rang (4, 2), Schnitt mit V_i: 0, mit V_k: 1, mit V_j: 0 (V_j = {0})
+      delta = pi    c = +1: Loesungsdimension 1, Rang/Kern-Rang (4, 2), Schnitt mit V_i: 1, mit V_k: 0, mit V_j: 0 (V_j = {0})
+      delta = pi    c = -1: Loesungsdimension 1, Rang/Kern-Rang (4, 2), Schnitt mit V_i: 1, mit V_k: 0, mit V_j: 0 (V_j = {0})
+   [PASS] b3.1 delta = 0: Loesungsraum (c = +-1) liegt ganz in V_i (Schnitt 1 von 1), nicht in V_k; delta = pi/2: ganz in V_k, nicht in V_i
+      Hinweis: V_i und V_k schneiden sich in Dimension 1; Klein16 = V_i + V_k (Summe).
+   BEFUND H593b: C-Gleichung: delta = 0 -> D in V_i (D C = Ad(i) D, Ad(i) wirkt als Drehsinn erhaltend); delta = pi/2 -> D in V_k (D C = Ad(k) D, Drehsinn kehrt um); Ad(j) nie (V_j = {0}); kein Urbild mit anderer C-Wirkung
+
+-- (4) gedrehte Konjugation C_t = exp(tG) C exp(-tG): gibt es t, fuer das die Urbild-D bei delta = 0 / pi/2 ein D C_t = Ad(x) D tragen? --
+      D (delta = 0, a = 1): t in [0, 4 pi), 2881 Punkte: Zeilenraum von D unter C_t invariant bei 2881 Punkten (D hat nur Spalten e0, e1, e8, e9, G erhaelt diesen Raum: daher immer); D C_t = Ad(x) D mit x in {i,j,k} bei 1 Punkten: [(0.0, 'i')]
+      D (delta = pi/2, a = 1): t in [0, 4 pi), 2881 Punkte: Zeilenraum von D unter C_t invariant bei 2881 Punkten (D hat nur Spalten e0, e1, e8, e9, G erhaelt diesen Raum: daher immer); D C_t = Ad(x) D mit x in {i,j,k} bei 1 Punkten: [(0.0, 'k')]
+   [PASS] b4.1 D C_t = Ad(x) D nur bei t = 0 (delta = 0: x = i; delta = pi/2: x = k) und bei keinem weiteren Rasterpunkt t in (0, 4pi)
+      (Periode von exp(tG): Eigenwerte von G sind +-3i/2, +-i/2, also exp(tG) hat Periode 4 pi; C_t hat Periode 2 pi in t, falls C und -1 gleichwertig; Raster deckt 4 pi ab)
+      Konjugation Y -> C_t^-1 Y C_t: Rest gegen die ad-Form (Teil c).
+
+== Teil H593c: Wirkung der Bestandsoperationen auf die Paare (n, D_n) ==
+Regel: D Y = c K_w D, D' = D T  =>  D' (T^-1 Y T) = c K_w D'; also gehoert zu D T die Y' = T^-1 Y T (und zu D T^-1 die T Y T^-1).
+-- (1) Raumabbildung D -> D T und D -> D T^-1: Dimension des Schnitts (V T) cap W; (V ist 8- bzw. 16-dim.) --
+   psi                      V_i T cap (V_i, V_k, Klein16) = [1, 1, 1] | V_k T cap (..) = [1, 1, 1] | Klein16 T cap Klein16 = 2 | (T^-1: V_i [1, 1, 1], V_k [1, 1, 1])
+   psi^2                    V_i T cap (V_i, V_k, Klein16) = [1, 1, 1] | V_k T cap (..) = [1, 1, 1] | Klein16 T cap Klein16 = 2 | (T^-1: V_i [1, 1, 1], V_k [1, 1, 1])
+   J_B                      V_i T cap (V_i, V_k, Klein16) = [0, 7, 8] | V_k T cap (..) = [7, 0, 8] | Klein16 T cap Klein16 = 16 | (T^-1: V_i [0, 7, 8], V_k [7, 0, 8])
+   X                        V_i T cap (V_i, V_k, Klein16) = [0, 7, 8] | V_k T cap (..) = [7, 0, 8] | Klein16 T cap Klein16 = 16 | (T^-1: V_i [0, 7, 8], V_k [7, 0, 8])
+   J_L                      V_i T cap (V_i, V_k, Klein16) = [8, 1, 8] | V_k T cap (..) = [1, 8, 8] | Klein16 T cap Klein16 = 16 | (T^-1: V_i [8, 1, 8], V_k [1, 8, 8])
+   C                        V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   L8                       V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   R8                       V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   C_1 = psi C psi^-1       V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   C_2 = psi^2 C psi^-2     V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   exp(tG), t=2pi/3         V_i T cap (V_i, V_k, Klein16) = [1, 1, 1] | V_k T cap (..) = [1, 1, 1] | Klein16 T cap Klein16 = 2 | (T^-1: V_i [1, 1, 1], V_k [1, 1, 1])
+   exp(tG), t=pi/3          V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   exp(tG), t=pi/2          V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   exp(tG), t=pi            V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   exp(tG), t=1.0 (generisch) V_i T cap (V_i, V_k, Klein16) = [0, 0, 0] | V_k T cap (..) = [0, 0, 0] | Klein16 T cap Klein16 = 0 | (T^-1: V_i [0, 0, 0], V_k [0, 0, 0])
+   exp(tG), t=4pi/3         V_i T cap (V_i, V_k, Klein16) = [1, 1, 1] | V_k T cap (..) = [1, 1, 1] | Klein16 T cap Klein16 = 2 | (T^-1: V_i [1, 1, 1], V_k [1, 1, 1])
+-- (2) Wirkung auf die Richtungen: T^-1 Y(e_a) T in der ad-Form? (14x14-Matrix N_T, Rest) --
+   psi                      ad-Form JA (Rest 2.3e-16), N_T orthogonal True; p_unten(Bild von e_1..e_7) = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], p_unten(Bild von e_9..e_15) = [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]; Eigenwert +1: 0, -1: 0; Haelften erhalten: False
+   psi^2                    ad-Form JA (Rest 3.6e-16), N_T orthogonal True; p_unten(Bild von e_1..e_7) = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], p_unten(Bild von e_9..e_15) = [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]; Eigenwert +1: 0, -1: 0; Haelften erhalten: False
+   J_B                      ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.515, max 0.515, mittel 0.515 (T^-1 Y T)
+   X                        ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.515, max 0.515, mittel 0.515 (T^-1 Y T)
+   J_L                      ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.700, max 0.700, mittel 0.700 (T^-1 Y T)
+   C                        ad-Form JA (Rest 2.2e-16), N_T orthogonal True; p_unten(Bild von e_1..e_7) = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], p_unten(Bild von e_9..e_15) = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; Eigenwert +1: 7, -1: 7; Haelften erhalten: True
+   [PASS] c2.C C Y(e_a) C = +Y(e_a) fuer a unten, -Y(e_a) fuer a oben: C fixiert jede Richtung bis auf Vorzeichen
+   L8                       ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.515, max 0.515, mittel 0.515 (T^-1 Y T)
+   R8                       ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.515, max 0.515, mittel 0.515 (T^-1 Y T)
+   C_1 = psi C psi^-1       ad-Form JA (Rest 4.2e-16), N_T orthogonal True; p_unten(Bild von e_1..e_7) = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], p_unten(Bild von e_9..e_15) = [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]; Eigenwert +1: 7, -1: 7; Haelften erhalten: False
+   C_2 = psi^2 C psi^-2     ad-Form JA (Rest 6.1e-16), N_T orthogonal True; p_unten(Bild von e_1..e_7) = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], p_unten(Bild von e_9..e_15) = [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]; Eigenwert +1: 7, -1: 7; Haelften erhalten: False
+   exp(tG), t=2pi/3         ad-Form JA (Rest 2.3e-16), N_T orthogonal True; p_unten(Bild von e_1..e_7) = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], p_unten(Bild von e_9..e_15) = [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]; Eigenwert +1: 0, -1: 0; Haelften erhalten: False
+   exp(tG), t=pi/3          ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.515, max 0.515, mittel 0.515 (T^-1 Y T)
+   exp(tG), t=pi/2          ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.364, max 0.364, mittel 0.364 (T^-1 Y T)
+   exp(tG), t=pi            ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.515, max 0.515, mittel 0.515 (T^-1 Y T)
+   exp(tG), t=1.0 (generisch) ad-Form NEIN: Rest des Bildes von Y(e_a) gegen die ad-Form: min 0.514, max 0.514, mittel 0.514 (T^-1 Y T)
+   exp(tG), t=4pi/3         ad-Form JA (Rest 3.6e-16), N_T orthogonal True; p_unten(Bild von e_1..e_7) = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], p_unten(Bild von e_9..e_15) = [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75]; Eigenwert +1: 0, -1: 0; Haelften erhalten: False
+-- (3) exp(tG): fuer welche t ist die Konjugation ad-treu? (Raster t = k*4pi/720, Richtung e_1) --
+   ad-treu bei t = [0.0, 2.0944, 4.1888, 6.2832, 8.3776, 10.472] (Vielfache von 4pi/720 = 0.0175)
+   [PASS] c3.1 ad-treu nur bei t in {0, 2pi/3, 4pi/3, ...} (t = 2 pi k / 3 mod 4 pi: exp(tG) = +-psi^k)
+-- (4) Paare unter T: Zufallsprobe, NPAIR = 30 untere n mit D_n in V_i (c = +1), D' = D_n T, Y' = T^-1 Y T; Raumzugehoerigkeit von D' und Anteil der ad-Form --
+   psi                      D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 2.95e-16
+   psi^2                    D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 4.08e-16
+   J_B                      D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:  30/30; max Rest von T^-1 Y T gegen ad-Form: 5.15e-01
+   X                        D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:  30/30; max Rest von T^-1 Y T gegen ad-Form: 5.15e-01
+   J_L                      D_n T in V_i:  30/30, in V_k:   0/30, in Klein16:  30/30; max Rest von T^-1 Y T gegen ad-Form: 7.00e-01
+   C                        D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 2.22e-16
+   L8                       D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 5.15e-01
+   R8                       D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 5.15e-01
+   C_1 = psi C psi^-1       D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 3.98e-16
+   C_2 = psi^2 C psi^-2     D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 6.70e-16
+   exp(tG), t=2pi/3         D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 3.03e-16
+   exp(tG), t=pi/3          D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 5.15e-01
+   exp(tG), t=pi/2          D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 3.64e-01
+   exp(tG), t=pi            D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 5.15e-01
+   exp(tG), t=1.0 (generisch) D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 5.14e-01
+   exp(tG), t=4pi/3         D_n T in V_i:   0/30, in V_k:   0/30, in Klein16:   0/30; max Rest von T^-1 Y T gegen ad-Form: 4.13e-16
+-- (5) Kopien-Konjugationen: Raeume {D: D J_B = L(j) D, D X = R(j) D, D C_m = A D} und Urbilder (Standard-Rahmen) --
+   m = 0, A = Ad(i): Raumdimension 8; Urbild fuer e_1: c=-1 dim 1 Rang 4/Kern 2; c=+1 dim 1 Rang 4/Kern 2 | fuer e_9: kein Urbild
+   m = 0, A = Ad(j): Raumdimension 0
+   m = 0, A = Ad(k): Raumdimension 8; Urbild fuer e_1: kein Urbild | fuer e_9: c=+1 dim 1 Rang 4/Kern 2; c=-1 dim 1 Rang 4/Kern 2
+   m = 1, A = Ad(i): Raumdimension 1; Urbild fuer e_1: kein Urbild | fuer e_9: kein Urbild
+   m = 1, A = Ad(j): Raumdimension 0
+   m = 1, A = Ad(k): Raumdimension 1; Urbild fuer e_1: kein Urbild | fuer e_9: kein Urbild
+   m = 2, A = Ad(i): Raumdimension 1; Urbild fuer e_1: kein Urbild | fuer e_9: kein Urbild
+   m = 2, A = Ad(j): Raumdimension 0
+   m = 2, A = Ad(k): Raumdimension 1; Urbild fuer e_1: kein Urbild | fuer e_9: kein Urbild
+-- (6) Stabilisator: welche Operationen erhalten die Menge der Paare (D' in V_i bzw. V_k und Y' = ad(n') mit n' in derselben Haelfte)? --
+   erhalten Paare in V_i oder V_k mit ad-Form: []
+   erhalten sie zugleich die Haelften: C (alle Richtungen fest, bis auf Vorzeichen)
+   BEFUND H593c: Raumabbildungen: psi: V_i->(V_i 1, V_k 1, K16 1) von 8; psi^2: V_i->(V_i 1, V_k 1, K16 1) von 8; J_B: V_i->(V_i 0, V_k 7, K16 8) von 8; X: V_i->(V_i 0, V_k 7, K16 8) von 8; J_L: V_i->(V_i 8, V_k 1, K16 8) von 8; C: V_i->(V_i 0, V_k 0, K16 0) von 8; L8: V_i->(V_i 0, V_k 0, K16 0) von 8; R8: V_i->(V_i 0, V_k 0, K16 0) von 8
+   BEFUND H593c: ad-Form (T^-1 Y T = ad(n')/2): psi ja, psi^2 ja, J_B nein, X nein, J_L nein, C ja, L8 nein, R8 nein, C_1 = psi C psi^-1 ja, C_2 = psi^2 C psi^-2 ja, exp(tG), t=2pi/3 ja, exp(tG), t=pi/3 nein, exp(tG), t=pi/2 nein, exp(tG), t=pi nein, exp(tG), t=1.0 (generisch) nein, exp(tG), t=4pi/3 ja
+   BEFUND H593c: Paare (D_n T in V_i / V_k / Klein16 von 30): psi 0/0/0; psi^2 0/0/0; J_B 0/0/30; X 0/0/30; J_L 30/0/30; C 0/0/0; L8 0/0/0; R8 0/0/0; C_1 = psi C psi^-1 0/0/0; C_2 = psi^2 C psi^-2 0/0/0; exp(tG), t=2pi/3 0/0/0; exp(tG), t=pi/3 0/0/0; exp(tG), t=pi/2 0/0/0; exp(tG), t=pi 0/0/0; exp(tG), t=1.0 (generisch) 0/0/0; exp(tG), t=4pi/3 0/0/0
+
+== Teil H593d: Bestandsrichtungen R1 bis R4 ==
+-- R1: Kopien-Richtungen n_m(a) = psi^m e_a, m = 0, 1, 2, a = 1..7 (Standard-Rahmen) --
+   R1 m=0 a=1                         p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R1 m=0 a=2                         p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R1 m=0 a=3                         p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R1 m=0 a=4                         p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R1 m=0 a=5                         p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R1 m=0 a=6                         p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R1 m=0 a=7                         p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R1 m=1 a=1                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=1 a=2                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=1 a=3                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=1 a=4                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=1 a=5                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=1 a=6                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=1 a=7                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=2 a=1                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=2 a=2                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=2 a=3                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=2 a=4                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=2 a=5                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=2 a=6                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R1 m=2 a=7                         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   [PASS] d1.1 Transport: (psi^m e_a, D psi^-m) loest D' Y(psi^m e_a) = c K_w D' und D' C_m = Ad(i) D', D' J_B^(m) = L(j) D', D' X^(m) = R(j) D' (m = 1, 2; a = 1..7) -- also Urbild im konjugierten Rahmen immer da
+-- R2: Mischfamilie: siehe Teil b (Bestandswinkel) --
+-- R3: Generationsrichtungen der Lage (N): orthonormale Tripel ohne gemeinsame Fano-Gerade (Indizes mit a xor b xor c != 0 und kein Paar mit dritter Einheit) und ihre psi-Bilder --
+   [PASS] d2.0 die drei Tripel haben keine gemeinsame Fano-Gerade (Fano-Geraden {a,b,a^b})
+   R3 e_1 psi^0                       p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_1 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_1 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_2 psi^0                       p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_2 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_2 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_4 psi^0                       p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_4 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_4 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 Summe (1, 2, 4) psi^0           p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R3 Summe (1, 2, 4) psi^1           p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 Summe (1, 2, 4) psi^2           p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_1 psi^0                       p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_1 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_1 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_2 psi^0                       p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_2 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_2 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_5 psi^0                       p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_5 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_5 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 Summe (1, 2, 5) psi^0           p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R3 Summe (1, 2, 5) psi^1           p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 Summe (1, 2, 5) psi^2           p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_3 psi^0                       p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_3 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_3 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_5 psi^0                       p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_5 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_5 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_7 psi^0                       p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R3 e_7 psi^1                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 e_7 psi^2                       p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 Summe (3, 5, 7) psi^0           p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R3 Summe (3, 5, 7) psi^1           p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R3 Summe (3, 5, 7) psi^2           p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+-- R4: Summenrichtungen wie in k854: Fano-Geraden (a, b, a xor b) / sqrt 3 (unten und oben) und alle sieben / sqrt 7, mit psi-Bildern --
+   R4 Gerade (1, 2, 3) unten          p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R4 Gerade (1, 2, 3) oben           p_unten 0.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=+1/-1 dim1 R4/K2
+   R4 Gerade (1, 2, 3) unten psi^1    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (1, 2, 3) unten psi^2    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (1, 4, 5) unten          p_unten 1.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R4 Gerade (1, 4, 5) oben           p_unten 0.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=-1/+1 dim1 R4/K2
+   R4 Gerade (1, 4, 5) unten psi^1    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (1, 4, 5) unten psi^2    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (1, 6, 7) unten          p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R4 Gerade (1, 6, 7) oben           p_unten 0.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=-1/+1 dim1 R4/K2
+   R4 Gerade (1, 6, 7) unten psi^1    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (1, 6, 7) unten psi^2    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (2, 4, 6) unten          p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=+1/-1 dim1 R4/K2     | V_k: kein Urbild
+   R4 Gerade (2, 4, 6) oben           p_unten 0.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=-1/+1 dim1 R4/K2
+   R4 Gerade (2, 4, 6) unten psi^1    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (2, 4, 6) unten psi^2    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (2, 5, 7) unten          p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R4 Gerade (2, 5, 7) oben           p_unten 0.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=+1/-1 dim1 R4/K2
+   R4 Gerade (2, 5, 7) unten psi^1    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (2, 5, 7) unten psi^2    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (3, 4, 7) unten          p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R4 Gerade (3, 4, 7) oben           p_unten 0.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=+1/-1 dim1 R4/K2
+   R4 Gerade (3, 4, 7) unten psi^1    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (3, 4, 7) unten psi^2    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (3, 5, 6) unten          p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R4 Gerade (3, 5, 6) oben           p_unten 0.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=+1/-1 dim1 R4/K2
+   R4 Gerade (3, 5, 6) unten psi^1    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 Gerade (3, 5, 6) unten psi^2    p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 alle sieben unten               p_unten 1.0000 | Klein16: c=-1/+1 dim1 R4/K2     | V_i: c=-1/+1 dim1 R4/K2     | V_k: kein Urbild
+   R4 alle sieben unten psi^1         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 alle sieben unten psi^2         p_unten 0.2500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 alle sieben oben                p_unten 0.0000 | Klein16: c=+1/-1 dim1 R4/K2     | V_i: kein Urbild            | V_k: c=-1/+1 dim1 R4/K2
+   R4 alle sieben oben psi^1          p_unten 0.7500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   R4 alle sieben oben psi^2          p_unten 0.7500 | Klein16: kein Urbild            | V_i: kein Urbild            | V_k: kein Urbild
+   Auswertung (Art, Haelftenanteil, Raeume mit Urbild): Anzahl
+      R1   gemischt  keines         :  14
+      R1   p=1       K16+V_i        :   7
+      R3   gemischt  keines         :  24
+      R3   p=1       K16+V_i        :  12
+      R4   gemischt  keines         :  18
+      R4   p=0       K16+V_k        :   8
+      R4   p=1       K16+V_i        :   8
+   [PASS] d3.1 Urbild gibt es genau fuer reine Haelften (p_unten = 1 -> V_i, p = 0 -> V_k); jede gemischte Richtung (p_unten in (0,1)) hat in keinem der drei Raeume ein Urbild
+   [PASS] d3.2 p_unten = 1 -> Urbild in V_i (und Klein16), nie in V_k; p_unten = 0 -> in V_k (und Klein16), nie in V_i
+-- Kontrolle: 200 zufaellige Einheitsrichtungen aus dem 14-dim. Richtungsraum (Saat 593, F5) --
+   Zufallsrichtungen: Urbild in Klein16 0/200, V_i 0/200, V_k 0/200, irgendein Raum 0/200 (p_unten Mittel 0.490, Bereich 0.108..0.941)
+   [PASS] d4.1 Zufallskontrolle: kein Treffer in 200 Zufallsrichtungen (Toleranz 0)
+   BEFUND H593d: R1 (psi^m e_a): m = 0: p_unten = 1, Urbild in V_i; m = 1, 2: p_unten = 1/4 (psi e_a), kein Urbild im Standard-Rahmen (Klein16, V_i, V_k); im konjugierten Rahmen (D psi^-m) immer; R3/R4: Treffer genau bei p_unten in {0, 1}; Zufallskontrolle: 0/200 (K16 0, V_i 0, V_k 0)
+
+== Zusammenfassung ==
+PASS: 53, FAIL: 0
+
+== Detailentscheidungen ueber die Vorab-Notiz hinaus ==
+G1  Urbild-Gleichung D Y = c K_w D mit Y = ad(n)/2 = (L(n) - R(n))/2, n reell, n.n = 1 (|n| in 14-dim Richtungsraum, e8 ausgenommen); c wird frei gelassen (komplex erlaubt) und als Eigenwert des Paares (A1, A0) gesucht (Kandidaten aus drei zufaellig komprimierten quadratischen Pencils, danach Pruefung mit sigma_min < 1e-9 des vollen Pencils). 'Urbild' = nichttriviale Loesung ausserhalb T = ker [K_w D; D Y] (D Y = 0 = K_w D), c != 0; Rang 4/Kern-Rang 2 wird am Zufallselement des Loesungsraums gemessen.
+G2  Gauge der Geraden D_n: D[0,0] = 1/2 (die Kern-Gerade D1 hat D(1) = (1/2, 0, 0, 0)); D_0 ist dann konstant (n-unabhaengig).
+G3  Exaktes c-Spektrum: gcd zweier Determinanten von zufaellig (ganzzahlig, -3..3) komprimierten Pencils; die wahren c sind Nullstellen des gcd (obere Schranke), die wahren Nullstellen werden durch die exakten Nullraeume bestaetigt. Rationale Einheitsrichtungen aus pythagoraeischen Vielfachen (3, 7, 4, 5, 5).
+G4  Mischfamilie n(delta; a): a = 1..7; Raster delta = k pi/720, k = 0..720 (delta und delta + pi geben n und -n, c -> -c, daher [0, pi]). Existenz = find_c-Treffer (sigma_min < 1e-9 relativ). 'Naehe' = Minimum ueber die Kandidaten-c, ein reelles Gitter c in [-3,3] (241 Punkte) und eine Nelder-Mead-Verfeinerung in der komplexen c-Ebene von sigma_min(A1r - c A0r)/(|A1r| + |A0r|) mit 0.5 <= |c| <= 3 (diagnostisch, kein Beweis des Fehlens); 0.5 <= |c| <= 3 beschraenkt (erster Lauf ohne Schranken: Naehe ~ 1e-16 bei delta = pi/4 war ein Artefakt von c -> 0, der Loesung D Y = 0 ausserhalb der Urbild-Bedingung c != 0; siehe k866_out_lauf1_fehlerhaft.txt), Nenner |A1r| + |A0r|.
+G5  'Brannen-Winkel' = 2/9 rad (Pruefwinkel, nicht rueckwaerts bestimmt, nur als eine Stelle der Mischfamilie).
+G6  Gedrehte Konjugation C_t = exp(tG) C exp(-tG), t in [0, 4 pi) auf 2881 Punkten (Eigenwerte von G: +-3i/2, +-i/2); Test: D C_t (1 - D^+ D) = 0 (Zeilenraum von D invariant), dann A = D C_t D^+ mit Ad(x) verglichen.
+G7  Operationen T aus F3: psi, psi^2, J_B, X, J_L, C, L8, R8 (L8(.) als Abbildung der Richtungen: e_a -> +-e_(a+8), geprueft ueber die Konjugation), Kopien-Konjugationen C_m = psi^m C psi^-m (m = 1, 2) als Operation, exp(tG) fuer t in {2pi/3, pi/3, pi/2, pi, 1.0, 4pi/3}; R8 und L8 zusaetzlich zu J_B, X. 'ad-Form' = T^-1 Y(e_a) T liegt (Rest < 1e-8) im Raum der ad(n)/2, n in den 14 Richtungen (ohne e0, e8).
+G8  Die Richtung der Wirkung: D' = D T gehoert zu Y' = T^-1 Y T; als Raumabbildung wird D -> D T und D -> D T^-1 untersucht (beide Richtungen in der Ausgabe). Schnitte mit Toleranz 1e-8 auf den Singulaerwerten.
+G9  R3: Tripel (e1,e2,e4), (e1,e2,e5), (e3,e5,e7) (Indizes a xor b != c fuer alle Paarungen = keine gemeinsame Fano-Gerade; die gewaehlten Tripel sind lineare Basen des Z2^3 nach F3); Einzelrichtungen, normierte Summe e_a+e_b+e_c und jeweils psi^1, psi^2. R4: 14 Fano-Geraden (7 unten, 7 oben) und alle sieben (unten/oben) mit psi-Bildern der unteren.
+G10 Zufallskontrolle F5: Gauss-Vektor im 14-dim. Raum (e0 und e8 ausgenommen), normiert, Saat 593 (die RNG-Folge laeuft ueber alle Teile; fuer Wiederholung einzeln: Teil d allein hat dieselbe Folge nur bei Aufruf `python3 k866_test_h593.py d`).
+G11  Pencil-Loesung im Raum V mit komplexem c erlaubt (nur c = +-1 tritt auf); V_j (D C = Ad(j) D) hat Dimension 0 und wird nur in Teil 0 gefuehrt. Die Operationen der Teile b/c/d sind rein numerisch (Toleranz 1e-8/1e-9), exakt (sympy) sind nur Teil a (2)(3).
+
+== Kriterium -> Rohbefund (ohne Urteil) ==
+   H593a   200 Zufallsrichtungen je Haelfte: untere Haelfte Urbild in V_i 200/200 (c = +-1, Dim 1, Rang 4/Kern 2), in V_k 0/200; obere Haelfte in V_k 200/200, in V_i 0/200; Klein16 unten 200/200, oben 200/200
+   H593a   V_i: D_n = D_0 + c sum_a n_a D_a (affin; D_0 Rang 2 = Kern-Gerade D1, D(1) = D(e8)-Teil, D_a Rang 2 reine Richtungsteile, sieben D_a linear unabhaengig; exakt und symbolisch mit n.n = 1)
+   H593a   V_k: D_n = D_0 + c sum_a n_a D_a (affin; D_0 Rang 2 = Kern-Gerade D1, D(1) = D(e8)-Teil, D_a Rang 2 reine Richtungsteile, sieben D_a linear unabhaengig; exakt und symbolisch mit n.n = 1)
+   H593b   Raster 721 Werte x a = 1..7: Klein16-Urbild genau bei delta = 0, pi/2, pi (k = 0, 360, 720) fuer alle sieben a (Trefferzahl je a: [3, 3, 3, 3, 3, 3, 3]), V_i nur bei 0 und pi, V_k nur bei pi/2; kein Kontinuum auf dem Raster
+   H593b   Bestandswinkel (alle a): Klein16-Urbild nur bei delta = 0 (a = 1..7: 7/7) und delta = pi/2 (7/7); pi/12, pi/6, pi/4, pi/3, 2pi/3 und 2/9: 0/7; kleinste Naehe der Nicht-Loesungen 0.0237
+   H593b   C-Gleichung: delta = 0 -> D in V_i (D C = Ad(i) D, Ad(i) wirkt als Drehsinn erhaltend); delta = pi/2 -> D in V_k (D C = Ad(k) D, Drehsinn kehrt um); Ad(j) nie (V_j = {0}); kein Urbild mit anderer C-Wirkung
+   H593c   Raumabbildungen: psi: V_i->(V_i 1, V_k 1, K16 1) von 8; psi^2: V_i->(V_i 1, V_k 1, K16 1) von 8; J_B: V_i->(V_i 0, V_k 7, K16 8) von 8; X: V_i->(V_i 0, V_k 7, K16 8) von 8; J_L: V_i->(V_i 8, V_k 1, K16 8) von 8; C: V_i->(V_i 0, V_k 0, K16 0) von 8; L8: V_i->(V_i 0, V_k 0, K16 0) von 8; R8: V_i->(V_i 0, V_k 0, K16 0) von 8
+   H593c   ad-Form (T^-1 Y T = ad(n')/2): psi ja, psi^2 ja, J_B nein, X nein, J_L nein, C ja, L8 nein, R8 nein, C_1 = psi C psi^-1 ja, C_2 = psi^2 C psi^-2 ja, exp(tG), t=2pi/3 ja, exp(tG), t=pi/3 nein, exp(tG), t=pi/2 nein, exp(tG), t=pi nein, exp(tG), t=1.0 (generisch) nein, exp(tG), t=4pi/3 ja
+   H593c   Paare (D_n T in V_i / V_k / Klein16 von 30): psi 0/0/0; psi^2 0/0/0; J_B 0/0/30; X 0/0/30; J_L 30/0/30; C 0/0/0; L8 0/0/0; R8 0/0/0; C_1 = psi C psi^-1 0/0/0; C_2 = psi^2 C psi^-2 0/0/0; exp(tG), t=2pi/3 0/0/0; exp(tG), t=pi/3 0/0/0; exp(tG), t=pi/2 0/0/0; exp(tG), t=pi 0/0/0; exp(tG), t=1.0 (generisch) 0/0/0; exp(tG), t=4pi/3 0/0/0
+   H593d   R1 (psi^m e_a): m = 0: p_unten = 1, Urbild in V_i; m = 1, 2: p_unten = 1/4 (psi e_a), kein Urbild im Standard-Rahmen (Klein16, V_i, V_k); im konjugierten Rahmen (D psi^-m) immer; R3/R4: Treffer genau bei p_unten in {0, 1}; Zufallskontrolle: 0/200 (K16 0, V_i 0, V_k 0)
+Freier Arbeitsspeicher (nach dem Lauf): MemAvailable:   16049144 kB

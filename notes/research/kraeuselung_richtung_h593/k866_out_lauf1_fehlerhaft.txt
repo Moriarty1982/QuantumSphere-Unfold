@@ -1,0 +1,18 @@
+k866 - fehlerhafter Entwicklungslauf 1 (Teile b, c, d einzeln aufgerufen; Teil a lief zu dieser Zeit noch). Die Rohausgaben wurden NICHT als Ganzes gesichert; unten stehen die betroffenen Zeilen woertlich aus den Laeufen vom 14.12.2026.
+
+Fehler 1 (Teil b, diagnostische 'Naehe'): Die Naehe-Suche (near_best) war ohne Schranken fuer c: sigma_min(A1r - c A0r)/(|A1r| + |c||A0r|) geht fuer c -> 0 (Loesung D Y = 0, kein Urbild, weil c != 0 verlangt) und fuer c -> unendlich gegen 0. Folge: Naehe 8.34e-16 bei delta = pi/4 (Klein16) war ein Artefakt (dim ker(D -> D Y) = 1 bei pi/4, also c = 0). Behoben durch Schranke 0.5 <= |c| <= 3 und Nenner |A1r| + |A0r|; die Urbild-Entscheidung (find_c) war nicht betroffen (Treffer-Liste identisch).
+   delta = pi/4           (0.785398): Klein16: Urbild bei 0/7 a, kleinste Naehe 8.34e-16 | V_i: 0/7, 0.116 | V_k: 0/7, 0.116
+   delta = pi/3           (1.047198): Klein16: Urbild bei 0/7 a, kleinste Naehe 0.0548 | V_i: 0/7, 0.152 | V_k: 0/7, 0.0787
+   Naehe (diagnostisch): die kleinste Naehe der Nicht-Loesungen liegt bei 8.34e-16 (Mindestabstand ueber alle Bestandswinkel ohne Loesung, Klein16), Loesungen bei < 1e-9
+   BEFUND H593b: Bestandswinkel (alle a): Klein16-Urbild nur bei delta = 0 (a = 1..7: 7/7) und delta = pi/2 (7/7); pi/12, pi/6, pi/4, pi/3, 2pi/3 und 2/9: 0/7; kleinste Naehe der Nicht-Loesungen 8.34e-16
+   H593b   Bestandswinkel (alle a): Klein16-Urbild nur bei delta = 0 (a = 1..7: 7/7) und delta = pi/2 (7/7); pi/12, pi/6, pi/4, pi/3, 2pi/3 und 2/9: 0/7; kleinste Naehe der Nicht-Loesungen 8.34e-16
+
+Fehler 2 (Teil c, Check c3.1): Raster ts = np.linspace(0, 4pi, 721, endpoint=False) hat Schrittweite 4pi/721 statt 4pi/720; dadurch lagen t = 2pi/3, 4pi/3 nicht auf dem Raster, und 'ad-treu' wurde nur bei t = 0 gefunden (FAIL). Behoben: 720 Punkte. (Die Tabelle (2) mit expm(2pi/3 G) direkt zeigt ad-Form JA fuer t = 2pi/3, 4pi/3.)
+-- (3) exp(tG): fuer welche t ist die Konjugation ad-treu? (Raster t = k*4pi/720, Richtung e_1) --
+   ad-treu bei t = [np.float64(0.0)] (Vielfache von 4pi/720 = 0.0175)
+   [FAIL] c3.1 ad-treu nur bei t in {0, 2pi/3, 4pi/3, ...} (t = 2 pi k / 3 mod 4 pi: exp(tG) = +-psi^k)
+
+Fehler 3 (Teil d, Check d3.1): 'has(r[-1])' wertete eine Liste aus drei Listen (immer wahr) statt 'any'. Behoben: any(r[-1]).
+   [FAIL] d3.1 Urbild gibt es genau fuer reine Haelften (p_unten = 1 -> V_i, p = 0 -> V_k); jede gemischte Richtung (p_unten in (0,1)) hat in keinem der drei Raeume ein Urbild
+
+Hinweis: Teil c lief im Entwicklungslauf mit 100 Paaren je Operation und wurde wegen der Laufzeit auf 30 Paare je Operation reduziert (NPAIR = 30); inhaltliche Prueffragen wurden nicht abgeaendert.
