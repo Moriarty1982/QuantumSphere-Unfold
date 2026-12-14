@@ -14849,3 +14849,90 @@ R_{\rm glob}^{(v5\text{-}r106,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r107: Which Time Does the Site Take? (H599)}
+\addcontentsline{toc}{section}{v5-r107: Which Time Does the Site Take? (H599)}
+\label{sec:v5-r107-time-of-site}
+% ============================================================================
+
+\paragraph{Purpose.}
+After H598 the sign of the T mode of the site (negative energy, H77 reading B) stood against the time of the stock (S6).  One test of 14 December 2026 asks which time the site takes: the stock time \(Z_1\) (flow of \(G\), S6, unit \(I=R(e_8)\), energy \(H_S=I\,G\)) or the field time \(Z_2\) (\(D_\theta\) with an outer \(\mathbb C\), Minkowski reading \(x_0=it\), H318): H599 (k872), map after H598 (strand OP1), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H599 and k872, fixed in advance against main and the open branches (advance note commit 9d70a46f before the calculation).  This layer is v5-r107, after v5-r106.
+
+\noindent\textbf{Source-only status.}
+This v5-r107 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.13.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43) and of v5.13.0 (v5-r78) are not touched: no row moves, no value moves.  H599 is an exploration H-number, not a register row.
+
+Notation: \(Z_1\) the stock time (flow of \(G\), S6), \(Z_2\) the field time (\(D_\theta\) with outer \(\mathbb C\)); \(H_S=I\,G\) the stock energy; \(J_B=L_8C_{16}\) the frame swap; \(M\) a stock operator from \(\{J_B,X,J_L,C_{16},L_8,R_8,G\}\); \(g\) the strength of the pair coupling \(g\,(F_{-k}^{T}MF_k+\mathrm{c.c.})\); \(\mu\) the detuning rate (chemical potential of the co-rotating frame, H594); \(k_8\) the depth component of the momentum.
+
+\subsection*{v5-r107 strand: the time of the site (H599)}
+\label{subsec:v5-r107-strand}
+
+\paragraph{Test H599 / v5-r107.1 (strand OP1, time of the site, k872; folder \texttt{zeit\_\allowbreak der\_\allowbreak stelle\_\allowbreak h599/}; advance note \texttt{Vorab\_\allowbreak H599\_\allowbreak Zeit\_\allowbreak der\_\allowbreak Stelle.md} before the calculation; dated 14 December 2026).  Partly carries (by the wording of the advance rule; part a not blind, parts b and d blind); 16 PASS, 0 FAIL.}
+(a) Exact, not blind (\(Z_1\)).  \(G\) has the eigenvalues \(\pm i/2\) (sevenfold each) and \(\pm 3i/2\); all Krein signatures are positive because \(H_S=I\,G\) is positive definite (eigenvalues \(1/2\) and \(3/2\)).  For \(2000\) random symmetric couplings with \(\|V\|<1/2\) the spectrum is always purely imaginary and diagonalisable.  For rank one (\(V=-g\,vv^{T}\), \(200\) directions) the instability sets in exactly when \(H_S-g\,vv^{T}\) loses definiteness, \(g^{*}=1/(v^{T}H_S^{-1}v)\in[0.5005,0.8058]\), deviation \(2\cdot10^{-14}\).  As a coupling through its symmetric part, \(J_B\), \(X\), \(C_{16}\) give \(g^{*}=1/2\) (the energy scale), \(J_L\) and \(1\) never up to \(g=10\); \(L_8\), \(R_8\), \(G\) have no symmetric part.  In \(Z_1\) there is no collision below the energy scale; the site does not fit the stock time (in line with H598).
+(b) Blind (\(Z_2\), realified, momenta \(k\) and \(-k\), \(\mathbb R^{64}\)).  b1 (met): the eigenspace at \(+i\) (\(|k|=1\)) has dimension \(32\); the energy form has inertia \(16\) positive and \(16\) negative there (Python and Wolfram W3), the situation of H74: same frequency, opposite energy.  (A first run counted the signature over single eigenvectors of a degenerate eigenspace and found \(0/0\); method error, replaced by the Gram matrix on the whole eigenspace.)  b2 (met, as in H597): \(500\) random \(\mathbb C\)-linear hermitian couplings (\(g\) up to \(3\)) and all stock operators as a \(\mathbb C\)-linear coupling \(k\leftrightarrow-k\) are never unstable (the charge \(Q\) is conserved and positive).  b3 (met by the wording): the antilinear pair coupling with \(M\in\{J_B,X,J_L,C_{16},L_8,R_8,G\}\) makes the site unstable at \(g=0.05\) in all \(40\) directions and at all three \(\theta\); for \(J_B\) at \(\theta=0\) the rate is exactly \(g\) (Wolfram W4: \(0.2\) at \(g=1/5\)), the secular coupling element \(|P_+^{T}J_BP_+|\) is \(1\); \(M=1\) never couples.  Without detuning the threshold is \(g^{*}=0\): every coupling destabilises the site, as in H74 case a.
+(d) Detuning, blind.  \(\mu\cdot1\) (chemical potential, equal to the free rate of the co-rotating frame \(E-\mu Q\) of H594, set): lid at \(g^{*}=\mu\) for \(J_B\) and \(X\) (Python \(\mu=1/4\) and \(1/2\); Wolfram W5: stable up to \(g=1/2\), unstable at \(3/5\), at \(g=1/2\) eigenvalues \(\pm i\) with algebraic multiplicity \(32\) and geometric \(16\), hence Jordan blocks); the detuning of the pair frequencies is \(2\mu\), the lid \(\varepsilon=\Delta/2\) is exactly the form of H559.  Afterwards (part d2, blind): \(e^{sG}L_j(\theta)e^{-sG}=L_j(\theta+s)\) for all eight units (Python deviation \(7\cdot10^{-14}\), Wolfram W1 symbolic); the flow of \(G\) is the drift of \(\theta\) in the family \(D_\theta\) (H318/H345).  With \(\mu\,iG\) added to \(H\): for \(k_8=0\) the drift does not detune the pair, \(J_B\) destabilises the site at every strength (\(6\) directions, threshold \(<10^{-6}\); Wolfram W7 rate \(0.0097\) at \(g=1/100\)); in the depth direction \(k=e_8\) there is a lid at \(g^{*}=\mu/2\) (\(J_B\), \(X\), \(C_{16}\)) or \(2\mu\) (\(J_L\), \(R_8\), \(1\)); Wolfram W6: stable up to \(g=1/4\), unstable at \(3/10\), at \(g=1/4\) eigenvalues \(\pm i\) with multiplicity \(28\) and geometric \(14\) (Jordan).  General directions lie in between (\(J_B\): \(g^{*}/\mu\) from \(0.015\) to \(0.50\) over \(60\) directions, correlation with \(|k_8|\) \(0.72\)); no closed formula was found.
+(c) Stock report.  H74 and H77 compute the site per mode as an oscillator with dispersion in \(k\) (\(\omega_T^2=k^2-m^2\), H77 reading B), i.e.\ in a field time of type \(Z_2\), never in the flow of \(G\); but they carry T as an oscillator of its own with a set sign (reading B), not as the negative branch of a field.  H559, H560 and H562 compute in units \(\omega_T=1\) without naming the time.  H597 found no passage for ``T = negative branch'' (13 passages), H594 only the free rate.  No passage writes an antilinear pair coupling.  Part c is met only partly.
+\emph{Verdict.}  Partly carries (by the wording of the advance rule).  The site (Krein collision, lid \(u^2=0\), H74/H559) can stand only in the field time \(Z_2\) (\(D_\theta\) with outer \(\mathbb C\), H318), not in the stock time \(Z_1\).  In \(Z_2\) there are modes of both energy signs at every frequency \(|k|\) in equal number, and an antilinear pair coupling with a stock operator \(M\) produces the collision.  Without detuning the site is unstable at every \(g>0\) (H74 case a); a lid at finite strength exists only with detuning.  \(Z_1\) supplies that detuning as the drift of \(\theta\), but only for momenta with depth component \(k_8\neq0\) and with a set rate.  The tension of H598 (H77 reading B against S6) resolves as a choice of time: reading B belongs to \(Z_2\), S6 to \(Z_1\), and the stock connects both through \(e^{sG}\).  Derived (exact): Krein definiteness in \(Z_1\); inertia \(16/16\) in \(Z_2\); conservation of \(Q\) under \(\mathbb C\)-linear couplings; \(e^{sG}\) = drift of \(\theta\); Jordan points at \(g^{*}=\mu\) (\(\mu\cdot1\)) and \(g^{*}=\mu/2\) (\(G\)-drift, \(k=e_8\)).  Set: the antilinear pair form \(F_{-k}^{T}MF_k\), the strength \(g\), the rate \(\mu\) (for \(G\) equal to the rate \(c\) of S6, H345: \(c\neq0\) stays a setting), the choice of \(M\).  Afterwards: part d2 as a check of its own, the dependence on \(k_8\), and the reading ``tension H598 = choice of time''.  Nothing determined backwards.  Seed list unchanged (\(6\) numbers, \(1\) bit, \(8\) settings); the T sign (H77 reading B) and \(u^2=0\) stay set, now placed as the negative branch in \(Z_2\) and a Krein collision with a set antilinear pair coupling.
+\emph{Possible follow-up (no recommendation).}  Does the antilinear pair coupling stand in the stock, for example as the HC step across the wall (H345: \(\Pi=\mp\varepsilon\,I\,F_0\), C-odd) or as the \(J_B\) channel of the compensator?  Then the coupling form would be derived, and with the \(G\)-drift in the depth direction the site would have two stock parts.
+\emph{Tools.}  Python (script \texttt{k872\_\allowbreak test\_\allowbreak h599.py}, output \texttt{k872\_\allowbreak out.txt}, \(16\) PASS, \(0\) FAIL, seed \(872\)) and Wolfram Language (\texttt{k872b\_\allowbreak gegenprobe.wl}, W0--W7 equal, exact up to the \(30\)-digit rates; output \texttt{k872b\_\allowbreak out.txt}).  Qiskit and the HDL comparison not applicable.  Limits: only \(|k|=1\) (scale), random directions, pair coupling only \(k\leftrightarrow-k\) (no coupling inside one momentum), the list of stock operators \(M\) is finite; the threshold for general directions under \(G\)-drift is numerical only.
+
+\subsection*{v5-r107 frames}
+\label{subsec:v5-r107-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H599 (k872, time of the site) & computing frames of the field equation (\(Z_2\)) and of the stock time (\(Z_1\)); Krein signatures invariant under symplectic change of basis; invariant: operator identities, inertia and Jordan structure; translated: none, no map between the frames beyond \(e^{sG}\) & H74, H77, H318, H345, H559, H560, H562, H594, H597, H598\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r107 status}
+\label{subsec:v5-r107-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r107\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43) and v5.13.0 (v5-r78) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); T sign and \(u^2=0\) placed in \(Z_2\), tension of H598 = choice of time\\
+H599 (k872, time of the site) & partly carries (by the wording): the site stands only in \(Z_2\) (inertia \(16/16\), antilinear pair coupling gives the collision), in \(Z_1\) no collision below the energy scale \(1/2\); lid at finite strength only with detuning; pair form, strength and rate set\\
+sign of the T mode (H77 reading B), \(u^2=0\) & stay set; now negative branch in \(Z_2\) and Krein collision with a set antilinear pair coupling\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r108, free numbers probably H600, k873 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r107 notes}
+\label{subsec:v5-r107-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{zeit\_\allowbreak der\_\allowbreak stelle\_\allowbreak h599/\allowbreak} (H599, k872, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (field theory; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r107 ledger and guard update}
+\label{subsec:v5-r107-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r107}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r107,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r107}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
