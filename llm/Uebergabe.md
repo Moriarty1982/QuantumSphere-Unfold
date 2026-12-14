@@ -1,6 +1,6 @@
 # Übergabe: Stand der letzten Sitzung
 
-## 14.12.2026 · Runde v5-r103 (H595, k868, Z2/OP3) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #973
+## 14.12.2026 · Runde v5-r103 (H595, k868, Z2/OP3) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #973 (gemergt 5cb84e9d, CI grün)
 
 - **Modell:** Hypothese, Vorab-Notiz (Commit 3cb85517, vor der Rechnung), Kriterien, Rechnung k868, Wolfram-Gegenprobe k868b, Urteil: Claude Opus 5.5 (Claude-Code-Cloud-Thread, Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki, Buchführung: Claude Sonnet (Subagent, Version/Denktiefe nicht dokumentiert). Tabelle: `llm/Modell-Einsatz.md` (Zeilen ergänzt).
 - **H595 (k868, Z2/OP3, Folge der Pleccative-Erkundung PR #971/#968):** **trägt als unabhängige Nachrechnung, nicht blind.** a: die Phasenformel θ ≡ rπ/3 − 6mδ gilt in Grad 8 für alle 703 989 Kernwörter (429 Klammerungen × 6561 Buchstabenfolgen, 2 814 669 Wörter, direkte Sedenionen-Produkte; 0 Abweichungen über 10⁻⁸ rad; Wolfram-Stichprobe 200 Wörter exakt). b: Zählung je (m, r) gleich der Rekursion in Grad 1–8 (Grad 8 Summe 703 989). c: kein Kernwort der Lage (N) bei 45° (Baumwert: Vielfache von 30°; gemessenes δ: nächster Strahl 43,606°, Abstand 1,394°). d: Lage (G) hat Kernwörter genau bei 45° am Baumwert (θ = −3kδ, nur fünf Formen). Präzisierung der Vorab-Notiz: 45°-δ-Klassen 2,5° und 7,5° (mod 10°).
