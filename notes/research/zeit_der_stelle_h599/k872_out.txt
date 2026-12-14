@@ -1,0 +1,126 @@
+==========================================================================================
+Vorbereitung
+==========================================================================================
+PASS G = -I H_S, H_S symmetrisch positiv definit (1/2 x14, 3/2 x2)
+PASS D_theta-Einheiten bei theta=0.0000: antisymmetrisch, Quadrat -1, paarweise antivertauschend
+PASS D_theta-Einheiten bei theta=0.5236: antisymmetrisch, Quadrat -1, paarweise antivertauschend
+Symmetrie der Bestandsoperatoren (|M - M^T|, |M + M^T|):
+   J_B  sym-Abw 0.000  antisym-Abw 8.000
+   X    sym-Abw 0.000  antisym-Abw 8.000
+   J_L  sym-Abw 0.000  antisym-Abw 8.000
+   C16  sym-Abw 0.000  antisym-Abw 8.000
+   L8   sym-Abw 8.000  antisym-Abw 0.000
+   R8   sym-Abw 8.000  antisym-Abw 0.000
+   1    sym-Abw 0.000  antisym-Abw 8.000
+   G    sym-Abw 5.657  antisym-Abw 0.000
+Vertauschen mit den Einheiten bei theta = 0 (je Einheit e1..e7, e8): + = vertauscht, - = antivertauscht, ~ = keins
+   J_B  --------
+   X    ~~~~~~~-
+   J_L  ~~~~~~~+
+   C16  +++++++-
+   L8   -------+
+   R8   ~~~~~~~+
+   1    ++++++++
+   G    ~~~~~~~+
+
+==========================================================================================
+Teil a: Zeit Z1 (Fluss von G, S6)
+==========================================================================================
+Eigenwerte von G: [np.float64(-1.5), np.float64(-0.5), np.float64(0.5), np.float64(1.5)]
+PASS Krein-Signaturen aller Eigenwerte i*omega (omega > 0) von G positiv (H_S definit) | 8 Moden
+PASS 2000 zufaellige symmetrische V mit ||V|| < 1/2: Spektrum rein imaginaer und diagonalisierbar | instabil 0, schlecht konditioniert 0
+Rang-1-Kopplung V = -g v v^T (200 Richtungen): Instabilitaetsschwelle g* in [0.5005, 0.8058], Verlust der Definitheit g_PD in [0.5005, 0.8058]
+   max |g* - g_PD| = 2.34e-14
+PASS Rang 1: Instabilitaet erst ab g* >= 1/2 (Energieskala)
+Bestandsoperatoren als Kopplung in Z1 (V = -g Sym(M), Schwelle g*; inf = stabil bis g = 10):
+   J_B  g*(-) = 0.5000000000000101   g*(+) = 0.5000000000000101
+   X    g*(-) = 0.5000000000000101   g*(+) = 0.5000000000000101
+   J_L  g*(-) = inf   g*(+) = inf
+   C16  g*(-) = 0.5000000000000101   g*(+) = 0.5000000000000101
+   L8   symmetrischer Anteil 0 (keine Energiekopplung)
+   R8   symmetrischer Anteil 0 (keine Energiekopplung)
+   1    g*(-) = inf   g*(+) = inf
+   G    symmetrischer Anteil 0 (keine Energiekopplung)
+
+==========================================================================================
+Teil b: Zeit Z2 (D_theta mit aeusserem i), Impulse k und -k realifiziert
+==========================================================================================
+PASS Realifizierung: Om S0 erzeugt adot = K a, bdot = K b (k) und -K (-k)
+b1: bei Frequenz |k| = 1 (Eigenwert +i): Krein-Signaturen +16 / -16 (Traegheit der Energieform auf dem Eigenraum)
+PASS b1: an Frequenz |k| stehen Moden beider Energievorzeichen in gleicher Zahl | +16 / -16
+PASS Kopplungsformen fuer alle Bestandsoperatoren symmetrisch; Vanti antivertauscht, Vlin vertauscht mit i
+PASS b2: 500 zufaellige C-lineare hermitesche Kopplungen (g bis 3): nie instabil | max Re = 3.6e-15
+PASS b2: Bestandsoperatoren als C-lineare Kopplung k <-> -k: nie instabil | []
+
+b3: antilineare Kopplung g (F_{-k}^T M F_k + c.c.); Wachstumsrate bei g = 0.05 und Schwelle g* (|k| = 1)
+    Spalten: theta, max Wachstumsrate ueber 40 Richtungen k bei g=0.05, min ueber Richtungen, Anteil Richtungen mit Rate > 1e-6
+   J_B  theta=0.0000  max 0.05000  min 0.05000  Anteil 1.00
+   J_B  theta=0.5236  max 0.04615  min 0.04332  Anteil 1.00
+   J_B  theta=0.7854  max 0.04200  min 0.03539  Anteil 1.00
+   X    theta=0.0000  max 0.05000  min 0.05000  Anteil 1.00
+   X    theta=0.5236  max 0.04699  min 0.04331  Anteil 1.00
+   X    theta=0.7854  max 0.04317  min 0.03538  Anteil 1.00
+   J_L  theta=0.0000  max 0.05000  min 0.03988  Anteil 1.00
+   J_L  theta=0.5236  max 0.04999  min 0.03743  Anteil 1.00
+   J_L  theta=0.7854  max 0.05000  min 0.03929  Anteil 1.00
+   C16  theta=0.0000  max 0.03477  min 0.00165  Anteil 1.00
+   C16  theta=0.5236  max 0.04152  min 0.02503  Anteil 1.00
+   C16  theta=0.7854  max 0.04331  min 0.03540  Anteil 1.00
+   L8   theta=0.0000  max 0.05000  min 0.03132  Anteil 1.00
+   L8   theta=0.5236  max 0.05000  min 0.03432  Anteil 1.00
+   L8   theta=0.7854  max 0.04998  min 0.02766  Anteil 1.00
+   R8   theta=0.0000  max 0.05000  min 0.03194  Anteil 1.00
+   R8   theta=0.5236  max 0.05000  min 0.02406  Anteil 1.00
+   R8   theta=0.7854  max 0.05000  min 0.02802  Anteil 1.00
+   1    theta=0.0000  max 0.00000  min 0.00000  Anteil 0.00
+   1    theta=0.5236  max 0.00000  min 0.00000  Anteil 0.00
+   1    theta=0.7854  max 0.00000  min 0.00000  Anteil 0.00
+   G    theta=0.0000  max 0.02500  min 0.01549  Anteil 1.00
+   G    theta=0.5236  max 0.02499  min 0.01396  Anteil 1.00
+   G    theta=0.7854  max 0.02500  min 0.01890  Anteil 1.00
+J_B, theta = 0: Rate(g) / g fuer g = 0.01, 0.05, 0.2, 1: [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+1 (Einheit), theta = 0: Rate(g) / g: [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+Saekulares Kopplungselement |P+^T M P+| (theta = 0, eine Richtung k): {'J_B': 1.0, 'X': 0.8913, 'J_L': 0.4534, 'C16': 0.4218, 'L8': 0.9067, 'R8': 0.7852, '1': 0.0, 'G': 0.4534}
+Instabil bei g = 0.05 fuer manche Richtungen: ['J_B', 'X', 'J_L', 'C16', 'L8', 'R8', 'G'] ; fuer alle Richtungen bei einem theta: ['J_B', 'X', 'J_L', 'C16', 'L8', 'R8', 'G']
+PASS b3 (Bericht): mindestens ein Bestandsoperator erzeugt als antilineare Kopplung den Zusammenstoss bei kleiner Staerke | ['J_B', 'X', 'J_L', 'C16', 'L8', 'R8', 'G']
+Schwelle g* ohne Verstimmung (J_B, theta=0): 9.999999983720947e-08
+
+==========================================================================================
+Teil d: Verstimmung in Z2 (hermitescher Zusatz Nx in H(k) und H(-k))
+==========================================================================================
+   mu*1 (gesetzt)               mu=0.25  Rate ohne Kopplung 8.0e-16  Schwellen g*: J_B:0.25, 1:0.75, C16:0.5927, X:0.25, J_L:0.2757, R8:0.2757
+   mu*1 (gesetzt)               mu=0.50  Rate ohne Kopplung 6.7e-16  Schwellen g*: J_B:0.5, 1:0.5, C16:0.6382, X:0.5, J_L:0.5, R8:0.5
+   i*G (Fluss von G, Bestand)   mu=0.25  Rate ohne Kopplung 4.4e-16  Schwellen g*: J_B:0.0527, 1:0.4218, C16:0.125, X:0.0527, J_L:0.0576, R8:0.0576
+   i*G (Fluss von G, Bestand)   mu=0.50  Rate ohne Kopplung 2.5e-16  Schwellen g*: J_B:0.1054, 1:0.4218, C16:0.25, X:0.1054, J_L:0.1121, R8:0.1121
+   i*R8                         mu=0.25  Rate ohne Kopplung 8.3e-17  Schwellen g*: J_B:0.1054, 1:0.4218, C16:0.25, X:0.1054, J_L:0.0, R8:0.1121
+   i*R8                         mu=0.50  Rate ohne Kopplung 1.9e-16  Schwellen g*: J_B:0.2109, 1:0.4218, C16:0.5, X:0.2109, J_L:0.0, R8:0.2037
+   C16 (sym)                    mu=0.25  Rate ohne Kopplung 5.0e-16  Schwellen g*: J_B:0.0, 1:0.7805, C16:0.0, X:0.0, J_L:0.25, R8:0.0
+   C16 (sym)                    mu=0.50  Rate ohne Kopplung 1.3e-15  Schwellen g*: J_B:0.0, 1:0.5859, C16:0.0, X:0.0, J_L:0.5, R8:0.0
+   J_B (sym?)                   mu=0.25  Rate ohne Kopplung 1.8e-15  Schwellen g*: J_B:0.0, 1:1.0308, C16:0.0, X:0.0, J_L:0.0, R8:0.0
+   J_B (sym?)                   mu=0.50  Rate ohne Kopplung 9.4e-16  Schwellen g*: J_B:0.0, 1:1.118, C16:0.0, X:0.0, J_L:0.0, R8:0.0
+mu = 0.5, J_B: g* = 0.500000 (Erwartung mu = 0.500); Kondition der Eigenvektormatrix knapp unter g*: 2.01e+07
+   Eigenwerte knapp unter g* (verschieden): [np.float64(1.0)]
+PASS d (mu*1, gesetzt): Deckel bei endlicher Staerke g* = mu (Jordan-Punkt, Eigenvektoren entarten) | g* = 0.500000
+
+==========================================================================================
+Teil d2: Verstimmung durch den Fluss von G (Zeit Z1 in Z2 eingesetzt)
+==========================================================================================
+PASS e^{sG} L_j(theta) e^{-sG} = L_j(theta + s) fuer alle acht Einheiten (G erzeugt die Familie D_theta, H318/H345) | Abw 6.8e-14
+Folge: H = i(K_k + mu G) ist D_theta mit theta, das im mitlaufenden Bild mit Rate mu driftet.
+   J_B  g*/mu ueber 60 Richtungen und theta: min 0.0147  median 0.2410  max 0.4995
+   X    g*/mu ueber 60 Richtungen und theta: min 0.0147  median 0.2410  max 0.4995
+   J_L  g*/mu ueber 60 Richtungen und theta: min 0.0141  median 0.1276  max 0.5245
+   R8   g*/mu ueber 60 Richtungen und theta: min 0.0141  median 0.1276  max 0.5245
+   C16  g*/mu ueber 60 Richtungen und theta: min 0.0158  median 0.2037  max 0.4993
+   1    g*/mu ueber 60 Richtungen und theta: min 0.0580  median 0.5099  max 1.4922
+   J_B: Korrelation g*/mu mit |k_8|: 0.722
+   k = e1             g*/mu: {'J_B': 0.0, 'X': 0.0, 'J_L': 0.0, 'R8': 0.0, 'C16': 1.06155, '1': 0.0}
+   k = e8             g*/mu: {'J_B': 0.5, 'X': 0.5, 'J_L': 2.0, 'R8': 2.0, 'C16': 0.5, '1': 2.0}
+   k = (e1+e8)/sqrt2  g*/mu: {'J_B': 0.35355, 'X': 0.35355, 'J_L': 0.4714, 'R8': 0.4714, 'C16': 0.5, '1': 1.41421}
+   k_8 = 0 (6 Richtungen, mu = 1/2): Schwelle g* (J_B) und Rate bei g = 0.01: [(1.1e-07, 0.00941), (3.6e-07, 0.00278), (1.1e-07, 0.0094), (1.8e-07, 0.00543), (5.2e-07, 0.00194), (4.4e-07, 0.00229)]
+PASS d2: ohne Tiefenkomponente (k_8 = 0) verstimmt der Fluss von G das Paar nicht: J_B instabil fuer jedes g > 0
+   J_B, k = e8, mu = 1/2: g* = 0.25000000, Kondition der Eigenvektoren knapp unter g*: 3.62e+06
+PASS d2: in Tiefenrichtung (k = e8) Deckel bei endlicher Staerke g* = mu/2 fuer J_B (Jordan-Punkt) | g* = 0.25000000
+   allgemeine Richtung: Schwelle zwischen 0 (k_8 = 0) und mu/2 (k = e8), keine geschlossene Formel gefunden (Bericht, siehe Tabelle)
+
+Zusammenfassung: 16 PASS, 0 FAIL
