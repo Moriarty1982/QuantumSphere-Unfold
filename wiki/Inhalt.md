@@ -343,3 +343,5 @@ Der Companion arbeitet mit **Guards**: einer Liste erlaubter (lokaler, effektive
 **Nachtrag vom 14.12.2026, v5-r106.** Companion-Runde v5-r106 (H598 k871: T unter der Bestandszeit S6 ist kein eigenes Feld — widerlegt; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r106-t-field-s6`; Register und Seed-Liste unverändert, OP1–OP5 offen.
 
 **Nachtrag vom 14.12.2026, v5-r107.** Companion-Runde v5-r107 (H599 k872: welche Zeit nimmt die Stelle — trägt teilweise, die Stelle steht nur in der Feldzeit Z2, nicht in der Bestandszeit Z1; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r107-time-of-site`; Register und Seed-Liste unverändert, OP1–OP5 offen.
+
+**Nachtrag vom 14.12.2026, v5-r108.** Companion-Runde v5-r108 (H600 k873: steht die antilineare Paarkopplung der Stelle im Bestand — trägt teilweise, die Strafe auf das Feld gibt Paarkopplung und Verstimmung mit |g| = μ und damit den Deckel, der Bestand setzt sie aber nur auf das Hilfsfeld; Vorab-Notiz vor der Rechnung) ergänzt; Label `sec:v5-r108-pair-coupling-stock`; Register und Seed-Liste unverändert, OP1–OP5 offen.
