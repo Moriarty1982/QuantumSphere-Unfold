@@ -212,3 +212,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 14.12.2026, v5-r102.** H594 (k867) als Runde v5-r102 im Companion: keine neue testbare Vorhersage — strukturelle Aussage (die Mode negativer Energie im mitdrehenden Rahmen ist nicht die T-Mode der Stelle). Register v5.13.0 unverändert.
 
 **Nachtrag vom 14.12.2026, v5-r103.** H595 (k868) als Runde v5-r103 im Companion: keine neue testbare Vorhersage — strukturelle Aussage (Phasenformel der Kernwörter in Grad 8 bestätigt, kein Kernwort der Lage (N) bei 45°). Register v5.13.0 unverändert.
+
+**Nachtrag vom 14.12.2026, v5-r104.** H596 (k869) als Runde v5-r104 im Companion: keine neue testbare Vorhersage (J_B gibt das Vorzeichen der Wirkung, nicht der Energie; nur umbenannt). Register v5.13.0 unverändert.
