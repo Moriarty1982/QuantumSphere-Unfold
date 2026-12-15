@@ -210,3 +210,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (15.12.2026, neunundzwanzigster Nachtrag):** Auch die Companion-Runde v5-r110 (H602, mitgedrehte Strafe; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
 
 **Quellstand nach der Veröffentlichung (15.12.2026, dreißigster Nachtrag):** Auch die Companion-Runde v5-r111 (H603, Winkel der Stelle; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, einunddreißigster Nachtrag):** Auch die Companion-Runde v5-r112 (Berichtigungen zu H219, H194 und H466; keine neue Vorhersage, Register v5.13.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.13.0.

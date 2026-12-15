@@ -228,3 +228,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r110.** H602 (k875) als Runde v5-r110 im Companion: keine neue testbare Vorhersage (widerlegt: die mitgedrehte Strafe ist nur der feste J_B im gedrehten Rahmen und verträgt sich beim Bestandswinkel nicht mit der Klein-Gruppe). Register v5.13.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r111.** H603 (k876) als Runde v5-r111 im Companion: keine neue testbare Vorhersage (trägt teilweise, in der Sache nur verschoben: der Winkel der Stelle wird zur Lesart „Stelle längs der Tiefe“). Register v5.13.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r112.** Berichtigungsrunde v5-r112 (H219, H194, H466) im Companion: keine neue testbare Vorhersage, keine Urteilsänderung. Register v5.13.0 unverändert.
