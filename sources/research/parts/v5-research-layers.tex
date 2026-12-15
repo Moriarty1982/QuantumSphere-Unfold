@@ -15756,3 +15756,91 @@ R_{\rm glob}^{(v5\text{-}r117,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r118: Stock Reason for \(\lambda=\tfrac14\) (\(t=\tfrac12\), Rapidity \(\tfrac12\ln3\)) (H608)}
+\addcontentsline{toc}{section}{v5-r118: Stock Reason for \(\lambda=\tfrac14\) (H608)}
+\label{sec:v5-r118-lambda-quarter-reason}
+% ============================================================================
+
+\paragraph{Purpose.}
+H607 left the observation that the point \(t=\tfrac12\) (\(\lambda=\tfrac14\)), from which by H605 every direction up to \(\pi/2\) is stable, has the rapidity \(\mathrm{artanh}\,\tfrac12=\tfrac12\ln3\), but that the reason for \(\lambda=\tfrac14\) is missing just as the reason for \(\lambda=\tfrac12\) (H606).  One test of 15 December 2026 asks whether the stock gives a reason for \(\lambda=\tfrac14\): H608 (k881), follow-up of H607 (strand OP1), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H608 and k881, fixed in advance against main and the open branches (advance note commit e238bfb6 before the calculation).  This layer is v5-r118, after v5-r117.
+
+\noindent\textbf{Source-only status.}
+This v5-r118 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H608 is an exploration H-number, not a register row.
+
+Notation: \(Z_2\) the field time; \(J_B\) the frame swap, antilinear in the stock; \(K F=J_B\bar F\) the real-linear involution and \(P=\tfrac12(1+K)\) the compensator projector (rank \(16\) on \(\mathbb R^{32}\)); \(\lambda\) the strength of the penalty \(\lambda\|F-J_B\bar F\|^2\) with the detuning \(\mu=2\lambda\) (H600); \(t=\mu/|k|=2\lambda\) the dictionary value (H607); \(C_{16}=-J_B(\pi/2)\) the time reversal (H604); \(H_S=R_8G\) the stock energy with eigenvalues \(\tfrac12\) and \(\tfrac32\); \(\theta\) the angle of the site.
+
+\subsection*{v5-r118 strand: stock reason for \(\lambda=\tfrac14\) (H608)}
+\label{subsec:v5-r118-strand}
+
+\paragraph{Test H608 / v5-r118.1 (strand OP1, stock reason for \(\lambda=\tfrac14\), k881; folder \texttt{lambda\_\allowbreak viertel\_\allowbreak grund\_\allowbreak h608/}; advance note \texttt{Vorab\_\allowbreak H608\_\allowbreak Lambda\_\allowbreak Viertel\_\allowbreak Grund.md} before the calculation; dated 15 December 2026).  Only renamed (by the wording of the advance rule; a met, b1, b2 and c not met); Python 5 PASS, 2 FAIL, Wolfram W1--W3.}
+a (not blind, exact, two tools), met: (a1) \(KF=J_B\bar F\) is a real-linear involution and \(P=\tfrac12(1+K)\) a projector of rank \(16\) on \(\mathbb R^{32}\); \(\lambda\|F-KF\|^2=4\lambda\|(1-P)F\|^2\), so \(\lambda=\tfrac14\) is exactly the weight \(1\) of the projector distance (Python, Wolfram W1).  (a2) At \(\lambda=\tfrac14\) and \(\theta=\pi/2\) the axis \(e_1\) has the characteristic polynomial \(x^{32}(x^2+2)^{16}\); frequency \(0\) is a Jordan point (\(\dim\ker A=16\), \(\dim\ker A^2=32\), Wolfram W2).  For \(\lambda\le\tfrac14\) every direction up to \(\pi/2\) is stable, for \(\lambda=0.26\) the edge lies at \(\arcsin(1/1.04)\) (as H605).  (a3) At \(\lambda=\tfrac14\) the C edge reaches \(\theta=0\), that is the \(J_B\) lid, and the \(J_B\) edge lies at the C lid (\(\theta=\pi/2\)); this follows from \(C_{16}=-J_B(\pi/2)\) (H604) and is no condition of its own.
+b1 (joint penalty \(J_B+C_{16}\), blind), not met: for \(\lambda=\tfrac18\) and \(\lambda=1\) everything is stable; for \(\tfrac14\), \(\tfrac38\) and \(\tfrac12\) the site is already unstable at small \(\theta\), and no \(\lambda\) has a Jordan block at a stock angle.  \(\lambda=\tfrac14\) is not distinguished; it lies in the middle of the window of instability.
+b2 (projector penalty with weight \(1\) in the stock energy, blind), not met: with \(W=H_S=R_8G\) (eigenvalues \(\tfrac12\) and \(\tfrac32\), commutes with \(J_B\)) and, as control, \(W=|G|\), everything up to \(\pi/2\) is stable; the edge does not lie at \(\pi/2\) and meets no stock angle.
+c (stock), not met: no passage sets the compensator as a projector distance \(\|(1-P)F\|^2\) with weight \(1\) in units of the field frequency; the stock penalises only \(\mathcal H_C\) with a free \(\lambda_H\) (H387, H600 c2).
+\emph{Afterwards, no finding (k881c, no advance criterion).}  The joint penalty is unstable exactly in a window \(\lambda_-<\lambda<\lambda_+\).  On the axis \(e_1\) at \(\theta=0\) and \(\theta=\pi/2\) one has \(\lambda_\pm=(\sqrt3\pm1)/4=0.1830\) and \(0.6830\) (Wolfram W3, exact from the discriminant of \(x^4+(2+16\lambda^2)x^2+64\lambda^4-32\lambda^2+1\)).  In all ten computed cases \(\lambda_-\lambda_+=\tfrac18\); the window is symmetric under \(\lambda\mapsto1/(8\lambda)\), its geometric mean is \(1/(2\sqrt2)\), not \(\tfrac14\).
+\emph{Verdict.}  Only renamed: \(\lambda=\tfrac14\) has a clean form, the unit weight of the compensator projector, but the weight \(1\) stands in units of the frequency \(|k|\) and is the same set rate as in H606; no stock statement fixes it.  Derived (exact): a1--a3.  Set: ``compensator as penalty on the field'' (H600), the strength \(\lambda\) or the weight \(1\) in units of \(|k|\), the dictionary \(t=\mu/|k|\) (H607), the angle of the site, the sign of the T mode (H77 reading B), \(u^2=0\).  Afterwards: the window of the joint penalty (k881c).  Nothing determined backwards.  \(\beta_{\rm sym}\) stays counting postulate, \(\tfrac12\ln3\) stays alternative reading.
+\emph{Possible follow-up (no recommendation).}  A stock reason to measure the penalty in units of the frequency: the factor \(1\) gives \(\lambda=\tfrac14\), the factor \(2\) gives \(\lambda=\tfrac12\); the question is the same for H606 and H608.  One candidate is the energy \(H_S\) of the stock time \(Z_1\) against the field time \(Z_2\) (H599).
+\emph{Tools.}  Python (scripts \texttt{k881\_\allowbreak test\_\allowbreak h608.py} and \texttt{k881c\_\allowbreak fenster.py}, outputs \texttt{k881\_\allowbreak out.txt} and \texttt{k881c\_\allowbreak out.txt}, \(5\) PASS, \(2\) FAIL) and Wolfram Language (\texttt{k881b\_\allowbreak gegenprobe.wl}, output \texttt{k881b\_\allowbreak out.txt}, W1--W3).  Qiskit and the HDL comparison not applicable.  Limits: the weights tested are a finite list; the window is computed on the axis \(e_1\) and one further direction at five angles; the strength \(\lambda\) in units of \(|k|\) is set.
+
+\subsection*{v5-r118 frames}
+\label{subsec:v5-r118-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H608 (k881, stock reason for \(\lambda=\tfrac14\)) & computing frame of the field equation (\(Z_2\)); invariant: spectrum of the Hessian under real orthogonal conjugation and the projector \(P\); translated: the dictionary \(t=\mu/|k|\leftrightarrow|B|/|E|\) (H607) reads \(\lambda=\tfrac14\) as \(t=\tfrac12\); the stock energy \(H_S\) belongs to the stock time \(Z_1\) & H599, H600, H604, H605, H606, H607\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r118 status}
+\label{subsec:v5-r118-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r118\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); the setting ``compensator as penalty on the field'', the strength \(\lambda\), the dictionary \(t=\mu/|k|\) and the angle of the site stay\\
+H608 (k881, stock reason for \(\lambda=\tfrac14\)) & only renamed (by the wording; a met, b1, b2, c not met): \(\lambda=\tfrac14\) is the unit weight of the compensator projector \(\tfrac12(1+J_B)\), the weight \(1\) in units of the frequency stays set; the joint penalty \(J_B+C\) and the projector penalty in \(H_S\) do not distinguish \(\tfrac14\); k881c afterwards: window \((\sqrt3\pm1)/4\), \(\lambda_-\lambda_+=\tfrac18\); Python \(2\) FAIL are criteria b1, b2\\
+sign of the T mode (H77 reading B), \(u^2=0\) & stay set\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r119, free numbers probably H609, k882 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r118 notes}
+\label{subsec:v5-r118-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{lambda\_\allowbreak viertel\_\allowbreak grund\_\allowbreak h608/\allowbreak} (H608, k881, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (field theory; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r118 ledger and guard update}
+\label{subsec:v5-r118-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r118}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r118,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r118}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

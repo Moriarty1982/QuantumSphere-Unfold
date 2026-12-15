@@ -1,0 +1,32 @@
+PASS Vorbedingung: C16 ist Automorphismus (C16 (xy) = (C16 x)(C16 y), 200 Paare)
+|G| Eigenwerte: [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 1.5 1.5]
+==========================================================================================
+Teil a (nicht blind)
+==========================================================================================
+PASS a1: K^2 = 1, P^2 = P, ||F - KF||^2 = 4 ||(1-P)F||^2 (50 Felder), Rang P = 16 | max Abw. 0.0e+00
+lam = 1/4, theta = pi/2, e1: Eigenwerte (gerundet, eindeutig): [-0.-1.414214j  0.+0.j       -0.+1.414214j]
+   Jordan: [((-0+0j), 16, 32)]
+PASS a2: lam = 1/4, theta = pi/2, Achse e1: Frequenz 0 mit Jordan-Block, max Re ~ 0
+Rand J_B-Strafe: lam 0.24 (inf, 0), 0.25 (inf, 0), 0.26 1.292550 (arcsin(1/1.04) = 1.292550)
+PASS a2': lam <= 1/4 voll stabil bis pi/2, lam > 1/4 nicht
+C-Strafe: Deckel bei pi/2 (Jordan) True; max Re bei theta = 0.02: lam 1/4 2.03e-15, lam 0.3 4.47e-01
+PASS a3: bei lam = 1/4 reicht der C-Rand bis theta = 0 (J_B-Deckel), bei 0.3 nicht
+==========================================================================================
+b1: gemeinsame Strafe J_B + C16
+==========================================================================================
+(J_B + C16)^2 = 2: True | {J_B, C16} = 0.0
+lam = 0.125: Rand min inf (endlich 0/27), Bestandswinkel-Treffer [], Jordan bei Bestandswinkeln: keiner
+lam = 0.250: Rand min 0.0000000 rad = 0.00000 deg (endlich 27/27), Bestandswinkel-Treffer [], Jordan bei Bestandswinkeln: keiner
+lam = 0.375: Rand min 0.0000000 rad = 0.00000 deg (endlich 27/27), Bestandswinkel-Treffer [], Jordan bei Bestandswinkeln: keiner
+lam = 0.500: Rand min 0.0000000 rad = 0.00000 deg (endlich 27/27), Bestandswinkel-Treffer [], Jordan bei Bestandswinkeln: keiner
+lam = 1.000: Rand min inf (endlich 0/27), Bestandswinkel-Treffer [], Jordan bei Bestandswinkeln: keiner
+FAIL b1: genau lam = 1/4 ausgezeichnet (Rand-Treffer oder Jordan bei Bestandswinkel) | ausgezeichnet: []
+==========================================================================================
+b2: Projektor-Strafe Gewicht 1 in der Bestands-Energie
+==========================================================================================
+H_S = R8 G symmetrisch: True, Eigenwerte [0.5 1.5], [H_S, J_B] = 0.0e+00
+W = H_S: Rand min inf (endlich 0/27), Treffer []
+W = |G|: Rand min inf (endlich 0/27), Treffer []
+FAIL b2: Einheits-Projektorstrafe in H_S (bzw. |G|) trifft Rand pi/2 oder Bestandswinkel | []
+==========================================================================================
+Summe: 5 PASS, 2 FAIL
