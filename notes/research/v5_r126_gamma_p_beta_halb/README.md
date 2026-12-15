@@ -9,7 +9,7 @@ Ordner (unter `notes/research/`): `gamma_p_beta_halb_h616/` (H616, k889, k889b, 
 | r126.1 | H616 (k889, OP1) | Ist γ_P ≈ β_sym/2 mehr als Zufall? a Zahlen und Abstände, b1 Katalog gegen Nullmodell, b2 gezielte Frage (Zahl der P-Zählung ≈ Faktor × Zahl von M), c Bestandsstelle; Nachtrag k889c (nachträglich) unabhängiger Katalog | trägt teilweise nach Wortlaut (über b1), in der Sache kein Befund |
 
 Kern:
-- **a erfüllt (30 Stellen, mpmath und Wolfram):** γ_T = 0,127384023140948, γ_M = 0,237532957965921, γ_P = 0,274066858232830, β_sym = 0,549405640974529; r₀ = |2γ_P/β_sym − 1| = 2,3151·10⁻³, r₁ = |2γ_M/(√3 γ_P) − 1| = 7,756·10⁻⁴. Keine Identität.
+- **a erfüllt (25 Stellen, mpmath und Wolfram):** γ_T = 0,127384023140948, γ_M = 0,237532957965921, γ_P = 0,274066858232830, β_sym = 0,549405640974529; r₀ = |2γ_P/β_sym − 1| = 2,3151·10⁻³, r₁ = |2γ_M/(√3 γ_P) − 1| = 7,756·10⁻⁴. Keine Identität.
 - **b1 nach Wortlaut erfüllt, überzeichnet:** Katalog {γ_T, γ_M, γ_P, β_sym, γ_L, ½ ln 3, D_P} mit 17 Faktoren, 9 geordnete Paare im Abstand ≤ r₀, Nullmodell (2000 Zufallskataloge, Saat 616) Mittel 0,82, p₀ = 0,0000. Mangel der Vorab-Notiz: eingebaute Kopplungen (D_X = γ_X/γ_T exakt; ½ ln 3 steht im Bestand wegen seiner Nähe zu β_sym, H271), die das Nullmodell nicht hat.
 - **Nachtrag k889c (nachträglich, ohne Vorab):** unabhängiger Katalog {γ_T, γ_M, γ_P, β_sym}: N_real = 3, p₀′ = 0,0055; eine einzelne Nähe hätte p = 0,12. Selten ist nur die Häufung zweier Nähen, beide nachträglich unter vielen Kombinationen bemerkt (H614).
 - **b2 nicht erfüllt:** kleinster realer Abstand 7,75·10⁻⁴ (γ_P ≈ (2/√3)γ_M), zufälliges γ_P in [0,1; 1] trifft mindestens so nah in p₂ = 0,076 (Schwelle 0,01).

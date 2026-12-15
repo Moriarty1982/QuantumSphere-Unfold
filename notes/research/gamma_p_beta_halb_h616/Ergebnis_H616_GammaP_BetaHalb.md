@@ -8,7 +8,7 @@
 verträglich, b1 ist durch einen Mangel des Vorab-Katalogs überzeichnet, c nicht erfüllt.**
 
 ## Befunde
-- **a erfüllt:** γ_T = 0,127384023140948, γ_M = 0,237532957965921, γ_P = 0,274066858232830, β_sym = 0,549405640974529 (30 Stellen gleich in
+- **a erfüllt:** γ_T = 0,127384023140948, γ_M = 0,237532957965921, γ_P = 0,274066858232830, β_sym = 0,549405640974529 (25 Stellen gleich in
   mpmath und Wolfram). r₀ = |2γ_P/β_sym − 1| = 2,3151·10⁻³, r₁ = |2γ_M/(√3 γ_P) − 1| = 7,756·10⁻⁴. Keine Identität.
 - **b1 nach Wortlaut erfüllt:** Im Katalog {γ_T, γ_M, γ_P, β_sym, γ_L, ½ ln 3, D_P} mit 17 Faktoren liegen 9 geordnete Paare im Abstand ≤ r₀
   (½ ln 3 ↔ β_sym 1,8·10⁻⁴ doppelt, γ_P ↔ (2/√3)γ_M und D_P ↔ (2/√3)γ_L je doppelt 7,75·10⁻⁴, γ_P ↔ ½ · ½ ln 3 doppelt 2,1·10⁻³,
