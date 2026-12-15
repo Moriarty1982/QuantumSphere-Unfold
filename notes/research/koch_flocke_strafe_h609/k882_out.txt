@@ -1,0 +1,32 @@
+PASS Vorbedingung: C16 ist Automorphismus (C16 (xy) = (C16 x)(C16 y), 200 Paare)
+|G| Eigenwerte: [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 1.5 1.5]
+PASS a1: lambda=1/4 -> Zweige 3/2, -1/2, Verhaeltnis 3 = 1/r_Koch
+PASS a1: 1/2 ln 3 = ln 2 / D_Koch
+PASS a1: r=(N-2)/(N+2)=1/(N-1) nur bei N=4 | [4]
+PASS a2: J_B-Rand pi/3 <=> lambda = 1/(2 sqrt3), t = 1/sqrt3 | lambda=sqrt(3)/6=0.288675, Rapiditaet artanh(1/sqrt3)=0.658479, 1/2 ln(2+sqrt3)=0.658479
+PASS a2: C-Rand pi/3 = pi/2 - pi/6 <=> lambda = 1/2
+PASS a3: lambda_n = 1/4 (4/3)^n trifft 1/2 nicht ganzzahlig | n = 2.409421
+PASS a4: Achsen: Frequenz^2-Verhaeltnis 3 <=> lambda sin theta = 1/8; lambda=1/4 -> pi/6 | lambda=1/2 -> theta=0.252680 rad
+PASS a5: H_S Vielfachheiten 14 x 1/2, 2 x 3/2
+PASS a5: Zweige (C-linear) bei lambda=1/4: 3/2 und -1/2 je 32 reelle Dim (16:16 komplex) | [np.float64(-0.5), np.float64(1.5)]
+b1: Frequenz^2-Verhaeltnis max/min je Richtung
+  lambda=0.250000 theta=0.523599: min 2.371199 max 3.000000, Achsen e1..e7: [3. 3. 3. 3. 3. 3. 3.]
+  lambda=0.125000 theta=1.570796: min 2.371199 max 3.000000, Achsen e1..e7: [3. 3. 3. 3. 3. 3. 3.]
+  lambda=0.288675 theta=0.447832: min 2.371199 max 3.000000, Achsen e1..e7: [3. 3. 3. 3. 3. 3. 3.]
+  lambda=0.500000 theta=0.252680: min 2.371199 max 3.000000, Achsen e1..e7: [3. 3. 3. 3. 3. 3. 3.]
+FAIL b1: bei lambda=1/4, theta=pi/6 alle 27 Richtungen Verhaeltnis 3 | Abweichung max 6.288e-01
+b2: Jordan-Bloecke bei Koch-Winkeln
+  lambda=0.125 J_B theta=1.0472: Richtungen mit Jordan-Block 0 []
+  lambda=0.125 J_B theta=2.0944: Richtungen mit Jordan-Block 0 []
+  lambda=0.125 C16 theta=1.0472: Richtungen mit Jordan-Block 0 []
+  lambda=0.125 C16 theta=2.0944: Richtungen mit Jordan-Block 0 []
+  lambda=0.250 J_B theta=1.0472: Richtungen mit Jordan-Block 0 []
+  lambda=0.250 J_B theta=2.0944: Richtungen mit Jordan-Block 0 []
+  lambda=0.250 C16 theta=1.0472: Richtungen mit Jordan-Block 0 []
+  lambda=0.250 C16 theta=2.0944: Richtungen mit Jordan-Block 0 []
+  lambda=0.500 J_B theta=1.0472: Richtungen mit Jordan-Block 0 []
+  lambda=0.500 J_B theta=2.0944: Richtungen mit Jordan-Block 0 []
+  lambda=0.500 C16 theta=1.0472: Richtungen mit Jordan-Block 7 [('e1', [((-0+0j), 16, 32)]), ('e2', [((-0-0j), 16, 32)])]
+  lambda=0.500 C16 theta=2.0944: Richtungen mit Jordan-Block 7 [('e1', [(0j, 16, 32)]), ('e2', [(-0j, 16, 32)])]
+FAIL b2: Jordan-Block bei Koch-Winkel nur bei lambda=1/4
+Summe: 10 PASS, 2 FAIL
