@@ -1,0 +1,25 @@
+gamma_T = 0.127384023140948032867604166507
+gamma_M = 0.23753295796592066435837714696
+gamma_P = 0.274066858232829996216763678617
+D_M = gamma_L = 1.86469976460937256352785741676
+D_P = 2.15150103973070592184167085576
+beta_sym = 0.549405640974528998667932508967
+a: r0 = |2 gP/beta - 1| = 0.00231509182653;  r1 = |2 gM/(sqrt3 gP) - 1| = 0.000775636334161
+PASS a: keine Identitaet (r0, r1 > 1e-9)
+b1: N_real(r0) = 9 (geordnete Paare x Faktoren mit Abstand <= r0)
+   hl3/(1.0000*beta) Abstand 1.811e-04
+   beta/(1.0000*hl3) Abstand 1.811e-04
+   gP/(1.1547*gM) Abstand 7.750e-04
+   DP/(1.1547*gL) Abstand 7.750e-04
+   gL/(0.8660*DP) Abstand 7.756e-04
+   gM/(0.8660*gP) Abstand 7.756e-04
+   gP/(0.5000*hl3) Abstand 2.134e-03
+   hl3/(2.0000*gP) Abstand 2.139e-03
+   gP/(0.5000*beta) Abstand 2.315e-03
+   ausgenommen (exakt per Definition): []
+b1: Nullmodell Mittel N = 0.817, p0 = 0.0000
+PASS b1: p0 <= 0,01
+b2: kleinster Abstand real 7.750e-04
+b2: p2 = 0.0760
+FAIL b2: p2 <= 0,01
+Summe: 2 PASS, 1 FAIL
