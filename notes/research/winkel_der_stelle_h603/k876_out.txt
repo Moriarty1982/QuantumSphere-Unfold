@@ -1,0 +1,64 @@
+PASS Vorbedingung: C16 ist Automorphismus (C16 (xy) = (C16 x)(C16 y), 200 Paare)
+==========================================================================================
+K1: Zeitumkehr C = C16 auf der Einheiten-Familie
+==========================================================================================
+PASS a1: C16 L(u_theta) C16 = L(u_-theta), C16 L8 C16 = -L8 (10 zufaellige theta) => C16 D_theta(k) C16 = D_-theta(k~), k~_8 = -k_8
+   Familie (bis auf Vorzeichen je Einheit) unter C geschlossen fuer theta/pi in [np.float64(0.0), np.float64(0.5), np.float64(1.0), np.float64(1.5), np.float64(2.0)]
+FAIL a1': Menge der C-geschlossenen theta = pi Z (Vorab-Erwartung) | gefunden [np.float64(0.0), np.float64(0.5), np.float64(1.0), np.float64(1.5), np.float64(2.0)]
+   theta/pi = 0.00: fester J_B, max Re 2.61e-08, Jordan (dim ker, dim ker^2) (np.int64(16), np.int64(32))
+   theta/pi = 0.50: fester J_B, max Re 9.85e-01, Jordan (dim ker, dim ker^2) (np.int64(0), np.int64(0))
+   theta/pi = 1.00: fester J_B, max Re 2.41e-08, Jordan (dim ker, dim ker^2) (np.int64(16), np.int64(32))
+   theta/pi = 1.50: fester J_B, max Re 9.98e-01, Jordan (dim ker, dim ker^2) (np.int64(0), np.int64(0))
+
+==========================================================================================
+K2: Stelle laengs der Tiefe (k = e8), feste Strafe J_B
+==========================================================================================
+PASS Vorbedingung: {J_B, L8} = 0
+   theta = 0.000000, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 0.523599, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 0.785398, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 1.047198, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 1.570796, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 2.094395, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 1.000000, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 1.414214, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 0.444444, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 0.968043, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 2.500000, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   theta = 3.141593, lam = 0.5: max Re 2.28e-08, Jordan (np.int64(16), np.int64(32))
+   |S0(theta,e8) - S0(0,e8)| max ueber theta: 0.0
+PASS a2: k = e8, fester J_B, 12 theta x 2 lam: stabil mit Jordan-Bloecken (theta faellt heraus)
+
+   a5 Robustheit: k = cos(eps) e8 + sin(eps) n
+   theta = pi/6         instabil ab eps/pi = [inf, inf, inf, inf, inf, inf, inf, inf] | Jordan bei eps = Rand/2: []
+   theta = Im gemessen  instabil ab eps/pi = [inf, inf, inf, inf, inf, inf, inf, inf] | Jordan bei eps = Rand/2: []
+   theta = pi/3         instabil ab eps/pi = [0.195913, 0.195913, 0.195913, 0.195913, 0.195913, 0.195913, 0.195913, 0.195913] | Jordan bei eps = Rand/2: [(np.int64(0), np.int64(0)), (np.int64(0), np.int64(0)), (np.int64(0), np.int64(0))]
+   theta = Re gemessen  instabil ab eps/pi = [0.207611, 0.207611, 0.207611, 0.207611, 0.207611, 0.207611, 0.207611, 0.207611] | Jordan bei eps = Rand/2: [(np.int64(0), np.int64(0)), (np.int64(0), np.int64(0)), (np.int64(0), np.int64(0))]
+   theta = pi/2         instabil ab eps/pi = [0.166667, 0.166667, 0.166667, 0.166667, 0.166667, 0.166667, 0.166667, 0.166667] | Jordan bei eps = Rand/2: [(np.int64(0), np.int64(0)), (np.int64(0), np.int64(0)), (np.int64(0), np.int64(0))]
+
+==========================================================================================
+K3: Kompensator-Energie laengs der G-Drift
+==========================================================================================
+   dim Kern der theta=0-Strafe: 32
+   E(theta) = 0 fuer den ganzen Kern bei theta/pi in [np.float64(0.0), np.float64(2.0)]
+   E(theta) = 0 fuer mindestens einen Kernvektor bei theta/pi in [np.float64(0.0), np.float64(0.6667), np.float64(1.3333), np.float64(2.0)]  (Anzahl 4 von 2401)
+   theta/pi = 0.0000: E min 0.0000, max 0.0000
+   theta/pi = 0.1667: E min 0.2679, max 2.0000
+   theta/pi = 0.2500: E min 0.5858, max 3.4142
+   theta/pi = 0.3333: E min 1.0000, max 4.0000
+   theta/pi = 0.5000: E min 2.0000, max 2.0000
+   theta/pi = 1.0000: E min 4.0000, max 4.0000
+FAIL a3: Minima von E(theta) (ganzer Kern) = pi Z (Vorab-Erwartung) | gefunden [np.float64(0.0), np.float64(2.0)]
+
+==========================================================================================
+K4: Kopien bei k pi/3, fester J_B
+==========================================================================================
+   Kopie m = 0 (theta = 0 pi/3): max Re 3.41e-08, Jordan (np.int64(16), np.int64(32)), Deckel True
+   Kopie m = 1 (theta = 1 pi/3): max Re 8.56e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   Kopie m = 2 (theta = 2 pi/3): max Re 8.56e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   Kopie m = 3 (theta = 3 pi/3): max Re 3.04e-08, Jordan (np.int64(16), np.int64(32)), Deckel True
+   Kopie m = 4 (theta = 4 pi/3): max Re 8.56e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   Kopie m = 5 (theta = 5 pi/3): max Re 8.56e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+PASS a4: Deckel mit festem J_B genau bei den Kopien m = 0, 3 | [True, np.False_, np.False_, True, np.False_, np.False_]
+
+Zusammenfassung: 5 PASS, 2 FAIL
