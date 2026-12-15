@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · H609 + H610 · Claude-Thread
+- Modell: Claude Opus 5.5 (Cloud-Thread), Runden per Sonnet-Subagent.
+- Ergebnis: H609 (k882) Strafe als Koch-Flocke, nur umbenannt (v5-r119). H610 (k883) Koch-Kräuselung als Zählart (Idee des Autors), nur umbenannt (v5-r120): Koch-Fläche d = 2,262 trägt weiter genau 2 Kopien je Skala (3 Kopien: Summe 1,0067), kein gekräuseltes Spektrum im m_W-Fenster (nächste β = 0,54835, Gewicht 2j+1), ln 2/D_Koch = ½ ln 3 nur Umschreibung. Seed-Liste gleich.
+- PR gemergt: #993 (179ffa57).
+- Nächste freie Nummern: H611, k884, v5-r121 (vor Vergabe prüfen).
+- Nächster Schritt: Wahl des Autors (z. B. Fläche mit drei Kopien je Skala d ≥ 2,2688, Kräuselung nur in der P-Zählung).
+
 ## 15.12.2026 · H608 (k881) Bestandsgrund für λ = ¼, Runde v5-r118 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
