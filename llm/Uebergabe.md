@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · H605 (k878) Bandränder der Strafe gegen λ, Runde v5-r115 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
+- **Ergebnis:** H605 (Vorab a3610398) nur umbenannt: Rand der festen J_B-Strafe im Minimum über Richtungen exakt sin θ* = 1/(4λ) (Achsen e₁…e₇, charpoly [(x² + 1)² − 16λ² sin² θ]¹⁶, Wolfram exakt); π/6 bzw. π/3 (C) heißt nur λ = ½ (Verstimmung = Frequenz), Bestand legt λ nicht fest; andere Richtungen streuen.
+- **PR #989 gemergt** (f8aeb7cb), Runde v5-r115, Label sec:v5-r115-band-edges-lambda, Ordner notes/research/bandraender_lambda_h605/ und v5_r115_bandraender_lambda/. Seed-Liste gleich (6/1/8), Register v5.14.0 unverändert, OP1–OP5 offen.
+- **Nächste freie Nummern:** H606, k879, v5-r116 (vor Vergabe prüfen).
+- **Nächster Schritt:** Entscheidungskarte an Marc (Bestandsgrund für μ = |k| / Stelle längs der Tiefe / anderes).
+
 ## 15.12.2026 · H604 (k877) Zeitumkehr C als Strafe, Runde v5-r114 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
