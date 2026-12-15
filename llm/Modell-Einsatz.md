@@ -130,6 +130,8 @@ explizit notiert ist.
 | 15.12.2026 | H603 (k876, Vorab f2bdcd66 vor der Rechnung, OP1): Winkel der Stelle (Hypothese, Vorab-Notiz, Rechnung k876, Wolfram-Gegenprobe k876b, Urteil) | Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/winkel_der_stelle_h603/` |
 | 15.12.2026 | Companion-Runde v5-r112 (Berichtigungen H219, H194, H466, Rundentext, Stand-Zeile, Wiki, Buchführung) | Claude Sonnet 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/v5_r112_berichtigungen_h219_h194_h466/` |
 | 15.12.2026 | Companion-Runde v5-r111 (H603, Rundentext, Katalog, Seed-Liste, Stand-Zeile, Wiki, Buchführung) | Claude Sonnet als Subagent (Version/Denktiefe nicht dokumentiert); Urteil von H603 Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/winkel_der_stelle_h603/` |
+| 15.12.2026 | H604 (k877, Vorab cf51211d vor der Rechnung, OP1): antilineare Zeitumkehr C als Strafe auf das Feld (Hypothese, Vorab-Notiz, Rechnung k877, Wolfram-Gegenprobe k877b, Urteil) | Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/zeitumkehr_strafe_h604/` |
+| 15.12.2026 | Companion-Runde v5-r114 (H604, Rundentext, Katalog, Seed-Liste, Stand-Zeile, Wiki, Buchführung) | Claude Sonnet als Subagent (Version/Denktiefe nicht dokumentiert); Urteil von H604 Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/zeitumkehr_strafe_h604/` |
 
 ## Offene Nachträge
 

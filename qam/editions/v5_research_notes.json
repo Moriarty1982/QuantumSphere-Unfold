@@ -2153,5 +2153,18 @@
     ],
     "guard": "Register of v5.14.0 after layer v5-r113",
     "obligation": "all 27 rows and every dependency row of v5.13.0 unchanged, no correction; the values with lambda = 1/sqrt2 (k843) recorded, not registered; seed list unchanged (6 numbers, 1 bit, 8 settings); OP1-OP5 open; source-only, Version DOI to be reserved; label sec:v5-r113-register."
+  },
+  {
+    "id": "layer-v5-r114-time-reversal-penalty",
+    "path": "notes/research/zeitumkehr_strafe_h604/Ergebnis_H604_Zeitumkehr_als_Strafe.md",
+    "title": "Layer v5-r114: Time reversal C as a penalty (H604)",
+    "excerpt": "## Urteil: nur umbenannt (nach Wortlaut der Vorab-Regel; Erwartung der Handrechnung bestätigt, nicht blind)",
+    "assumptions": [
+      "One test of 15 December 2026 (H604, k877; advance note commit cf51211d before the calculation; numbers fixed against main and open branches).",
+      "Python as main computation, Wolfram Language as independent cross-check via the Wolfram MCP (W0-W3).",
+      "The antilinear time reversal C = C16 of the stock as a penalty lambda ||F - C Fbar||^2 on the field in the field time Z2, compared with the fixed J_B penalty (H600) and the co-rotated penalty (H602); compared with H597, H599, H603, H582, v4.9.0-r30, v4.9.0-r51(d)."
+    ],
+    "guard": "Status of the time reversal C as a penalty on the field (H604) after layer v5-r114",
+    "obligation": "only renamed (by the wording of the advance rule; the expectation of the hand calculation confirmed, not blind); the penalty lambda ||F - C16 Fbar||^2 splits exactly into the detuning 2 lambda and a pair coupling M = C16 with |g| = 2 lambda (Wolfram W0, symbolic in lambda); C16 = -J_B(pi/2) = -S(pi/2) J_B S(pi/2)^T exactly (Python and Wolfram), so the C penalty is the J_B penalty of H602 rotated by pi/2; the lid (16/32 Jordan blocks, characteristic polynomial (1 + x^2)^32) stands exactly at theta in pi/2 + pi Z, at no stock angle (pi/6, pi/3, measured: no lid, max Re up to 1.7; pi/3 with lambda = 1/2 stable without a Jordan block); on the kernel C acts as diag(1, -1) with fixed rays 0 and 90 degrees, not 45 degrees, so Z2 would be lost; {C16, J_B} = {C16, X} = 0, [C16, J_L] = 0 (W1); in the stock C16 exchanges the compensator and partner ports (v4.9.0-r30, r51(d)), no passage sets C as a penalty on the field; the choice 'theta = 0 with J_B' becomes 'theta = pi/2 with C', shifted, not lowered; afterwards (no finding): at lambda = 1/2 the C penalty is stable for theta/pi in [1/3, 2/3] and the J_B penalty for [-1/6, 1/6], edges at the tree values, lambda dependence not examined; Python 5 PASS, 2 FAIL (criteria b and c, no rounding thresholds), Wolfram W0-W3; register v5.14.0 unchanged, seed list unchanged (6 numbers, 1 bit, 8 settings), the setting 'compensator as penalty on the field', the angle of the site, u^2 = 0 and the sign of the T mode (H77 reading B) stay set, OP1-OP5, C5, C6/T2 open; possible follow-up: does the edge of the stable band lie at pi/6 and pi/3 for every lambda."
   }
 ]
