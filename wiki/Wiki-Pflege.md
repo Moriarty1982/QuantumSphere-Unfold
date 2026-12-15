@@ -1654,3 +1654,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **15.12.2026, Companion-Runde v5-r126 (H616):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H616 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
 
 **15.12.2026, Companion-Runde v5-r127 (H617):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H617 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r128 (H618):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H618 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.

@@ -260,3 +260,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r126.** H616 (k889) als Runde v5-r126 im Companion: keine neue testbare Vorhersage (trägt teilweise nach Wortlaut, in der Sache kein Befund: γ_P ≈ β_sym/2 bleibt eine Zahlennähe ohne Herleitung). Register v5.14.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r127.** H617 (k890) als Runde v5-r127 im Companion: keine neue testbare Vorhersage (trägt teilweise nach Wortlaut, in der Sache widerlegt: die Leiter γ_s = (β_sym/2)(√3/2)^{1−s} trifft außerhalb der Anker nicht). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r128.** H618 (k891) als Runde v5-r128 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Kern-Leiter harmonischer Moden wählt d = 2 nicht aus). Register v5.14.0 unverändert.

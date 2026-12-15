@@ -2335,5 +2335,18 @@
     ],
     "guard": "Status of the counting ladder for the two closenesses (H617) after layer v5-r127",
     "obligation": "partly carries (by the wording of the advance rule, 1 of 3 hits in b; refuted in substance; a met, c not met); family g_s(j) = 2^(1-s)(2j+1)^s, ladder E: gamma_s = (beta_sym/2)(sqrt3/2)^(1-s); s = 2: gamma = 0.315573143042 against 0.317199494711, delta = 5.13e-3 (no hit); s = 1/2: 0.255109196782 against 0.255639779555, delta = 2.08e-3 (hit, but an interpolation between the anchors, defect of the advance note); s = -1: 0.206981795002 against 0.206027115365, delta = 4.63e-3 (no hit); quotient per half step 1.0612 ... 1.07431 (maximum at s = 1) ... 1.0684, the ladder needs 1.07457; c not met: no stock passage carries a weight family between M and P; control d (not blind): with the smooth surface j + 1/2 gamma_M = ln2/pi, beta = 1/sqrt3, 2 gamma_P/beta = 0.8927, gamma_M/gamma_P = 0.8562, both closenesses vanish; lesson: in ladder and interpolation tests only predictions outside the anchors count as blind; seed list unchanged (6 numbers, 1 bit, 8 settings); register v5.14.0 unchanged; OP1-OP5 open."
+  },
+  {
+    "id": "layer-v5-r128-d2-counting-surface",
+    "path": "notes/research/grund_d2_zaehlflaeche_h618/Ergebnis_H618_Grund_d2_Zaehlflaeche.md",
+    "title": "Layer v5-r128: is there a reason for d = 2 of the counting surface of M (H618)",
+    "excerpt": "**Urteil: Nur umbenannt (nach Wortlaut der Vorab-Regel; a erfüllt, b1, b2 und c nicht erfüllt).**",
+    "assumptions": [
+      "One test of 15 December 2026 (H618, k891; advance note commit 742a8bc2 before the calculation; choice of the author; numbers fixed against main and open branches).",
+      "Python as main computation, Wolfram Language as independent cross-check (15 digits agree).",
+      "The map degree k = 2j, the Casimir surface, the packing rule and C1 (M counts only the core) are set."
+    ],
+    "guard": "Status of the reason for d = 2 of the counting surface of M (H618) after layer v5-r128",
+    "obligation": "renamed only (by the wording of the advance rule; a met, b1, b2 and c not met); core ladder g_m(j) = h(m, 2j), Casimir surface, Moran dimension D_m: D_1 = 0, D_2 = 1.864699764609 (= gamma_L, beta = beta_sym), D_3 = 2.578510636112, D_4 = 3.064389925270, D_5 = 3.438027321510, D_6 = 3.743397358070; D_m lies in (m - 1, m] for m = 2, 3, 4, not for m = 1, 5, 6; a (not blind): m = 2 gives weight 2, D_2 = gamma_L <= 2 < D_3(Moran, w = 3) = 2.268794; b1 not met: counting surface = counting core does not single out d = 2, every core ladder fits into its dimension but never fills it; b2 not met: beta(D_3) = 0.664, |D_3 - D_P| = 0.427, beta(D_4) = 0.713, distance 0.913; c not met: no stock passage reads the counting dimension as the dimension of the core (r29.3 dimension ladder as space, H474 the 2 as number of core modes, separate); the choice d = 2 stays in C1; seed list unchanged (6 numbers, 1 bit, 8 settings); register v5.14.0 unchanged; OP1-OP5 open."
   }
 ]

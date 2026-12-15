@@ -16642,3 +16642,93 @@ R_{\rm glob}^{(v5\text{-}r127,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r128: Is There a Reason for $d=2$ of the Counting Surface of $M$ (H618)}
+\addcontentsline{toc}{section}{v5-r128: Is There a Reason for $d=2$ of the Counting Surface of $M$ (H618)}
+\label{sec:v5-r128-d2-counting-surface}
+% ============================================================================
+
+\paragraph{Purpose.}
+The counting of $M$ puts two copies per scale on a surface of dimension $d=2$, and H474 counts two harmonic modes per degree on the two-dimensional core.  H618 (k891), choice of the author (strand OP1), asks whether the coincidence of the two $2$'s is a reason for $d=2$, with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H618 and k891, fixed in advance against main and the open branches (advance note commit 742a8bc2 before the calculation).  This layer is v5-r128, after v5-r127.
+
+\noindent\textbf{Source-only status.}
+This v5-r128 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H618 is an exploration H-number, not a register row.
+
+Notation: $h(m,k)$ the dimension of the space of harmonic polynomials of degree $k$ on $\mathbb R^m$; core ladder $g_m(j)=h(m,2j)$ (weights at $j=\tfrac12,1,\tfrac32,2$); $D_m$ the Moran dimension of the counting with the Casimir surface and the weights $g_m$; $\gamma_L=D_2$; $\beta(D)$ the counting readout of H614.
+
+\subsection*{v5-r128 strand: a reason for $d=2$ (H618)}
+\label{subsec:v5-r128-strand}
+
+\paragraph{Test H618 / v5-r128.1 (strand OP1, is there a reason for $d=2$ of the counting surface of $M$, k891; folder \texttt{grund\_\allowbreak d2\_\allowbreak zaehlflaeche\_\allowbreak h618/}; advance note \texttt{Vorab\_\allowbreak H618\_\allowbreak Grund\_\allowbreak d2\_\allowbreak Zaehlflaeche.md} before the calculation; dated 15 December 2026).  Renamed only by the wording of the advance rule (a met, b1, b2 and c not met); Python and Wolfram.}
+Core ladder, Casimir surface, Moran dimension: $m=1$: weights $1,0,0,0$, $D_1=0$ (not in $(m-1,m]$); $m=2$: weights $2,2,2,2$, $D_2=1.864699764609$ ($=\gamma_L$, in $(m-1,m]$, $\beta(D_2)=0.5494056410=\beta_{\rm sym}$); $m=3$: weights $3,5,7,9$, $D_3=2.578510636112$ (yes, $\beta=0.6641598227$); $m=4$: weights $4,9,16,25$, $D_4=3.064389925270$ (yes, $\beta=0.7126859258$); $m=5$: weights $5,14,30,55$, $D_5=3.438027321510$ (no, $\beta=0.7411810351$); $m=6$: weights $6,20,50,105$, $D_6=3.743397358070$ (no, $\beta=0.7605006759$).
+a (not blind), met: $m=2$ gives weight $2$ and $D_2=\gamma_L\le2<D_3^{\rm Moran}(w=3)=2.268794$; the core ladder and the Moran packing agree at $m=2$.
+b1, not met: the harmonic counting lies in its own dimension $(m-1,m]$ for $m=2,3,4$ and below it for $m=5,6$; ``counting surface $=$ counting core'' does not single out $d=2$.  Every core ladder fits into its dimension ($D_m\le m$) but never fills it.
+b2, not met: $m=3$ gives $\beta=0.664$ and $|D_3-D_P|=0.427$, $m=4$ gives $\beta=0.713$ and distance $0.913$; $P$ (weight $2j+1$) is not the core ladder at $m=3$ (there $4j+1$ with $k=2j$).
+c (stock), not met: no stock passage reads the dimension of the counting surface as the dimension of the core.  Round r29.3 leads the dimension ladder $T/M/P=\mathbb R^1/\mathbb R^2/\mathbb R^3$ as the space in which the counting has room as a fractal; H474 leads the $2$ as the number of core modes; both readings stand apart.
+\emph{Placement.}  The $2$ in ``two copies per scale on a surface'' and the $2$ in ``two harmonic modes per degree on the core'' (H474) are the same number at $m=2$, but the assignment $d=m$ does not select $d=2$: the $3$- and $4$-dimensional cores would also lie in their own dimension.  The choice $d=2$ stays in C1 (``$M$ counts only the core'', the core $\mathrm{span}\{1,e_8\}$ is $2$-dimensional).  New and blind: the core ladder with $D_3=2.5785$ and $D_4=3.0644$ (saturation band $m=2\ldots4$).
+\emph{Set and derived.}  Derived (numerical, two tools): $D_m$, the table, the identity $D_2=\gamma_L$.  Set: the map degree $k=2j$, the Casimir surface, the packing rule, C1.  Determined backwards: nothing.
+\emph{Limits.}  Sum cut at $j=2000$ (Python) and $300$ (Wolfram), remainder below $10^{-100}$; only the map $k=2j$ checked.
+\emph{Possible follow-up test.}  Why does $M$ count only the core (C1) and not a $3$- or $4$-dimensional subspace (e.g.\ a quaternion subalgebra), although their harmonic counting also fits into its own dimension?
+\emph{Tools.}  Python (\texttt{k891\_\allowbreak test\_\allowbreak h618.py}, output \texttt{k891\_\allowbreak out.txt}, 1 PASS, 2 FAIL by the criteria) and Wolfram Language (\texttt{k891b\_\allowbreak gegenprobe.wl}, output \texttt{k891b\_\allowbreak out.txt}); agreement to $15$ digits.  Qiskit and the HDL comparison not applicable.
+
+\subsection*{v5-r128 frames}
+\label{subsec:v5-r128-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H618 (k891, reason for $d=2$ of the counting surface) & counting surface of $M$ and core ladder of one counting equation (convention F, units of the $T$ quantum); invariant: the numerical values $D_m$; translated: none (numerical comparison only, $\beta_{\rm sym}$ as counting postulate) & H474, H614, H615\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r128 status}
+\label{subsec:v5-r128-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r128\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & $6$ numbers, $1$ bit, $8$ settings, unchanged (no entry could fall); S2 (counting rule, C1) stays set\\
+H618 (k891, reason for $d=2$) & renamed only by the wording (a met, b1, b2 and c not met): the core ladder lies in its own dimension for $m=2,3,4$ and does not single out $d=2$; the choice stays in C1\\
+$\beta_{\rm sym}$, $\tfrac12\ln3$ & $\beta_{\rm sym}$ stays counting postulate, $\tfrac12\ln3$ alternative reading\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r129, free numbers probably H619, k892 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r128 notes}
+\label{subsec:v5-r128-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{grund\_\allowbreak d2\_\allowbreak zaehlflaeche\_\allowbreak h618/\allowbreak} (H618, k891, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r128 ledger and guard update}
+\label{subsec:v5-r128-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r128}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r128,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r128}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
