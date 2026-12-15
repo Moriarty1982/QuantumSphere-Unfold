@@ -16466,3 +16466,91 @@ R_{\rm glob}^{(v5\text{-}r125,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r126: Is \texorpdfstring{$\gamma_P\approx\beta_{\rm sym}/2$}{gamma\_P ~ beta\_sym/2} More Than Chance (H616)}
+\addcontentsline{toc}{section}{v5-r126: Is $\gamma_P\approx\beta_{\rm sym}/2$ More Than Chance (H616)}
+\label{sec:v5-r126-gamma-p-half-beta}
+% ============================================================================
+
+\paragraph{Purpose.}
+H614 noted afterwards, without a test, that \(\gamma_P\) lies close to \(\beta_{\rm sym}/2\).  H616 (k889), choice of the author and follow-up of H614 (strand OP1), asks whether this closeness is more than chance, with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H616 and k889, fixed in advance against main and the open branches (advance note commit 52b7438e before the calculation).  This layer is v5-r126, after v5-r125.
+
+\noindent\textbf{Source-only status.}
+This v5-r126 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H616 is an exploration H-number, not a register row.
+
+Notation: \(\gamma_X\) the counting constants of H614 for \(X\in\{T,M,P\}\); \(D_X=\gamma_X/\gamma_T\); \(\beta_{\rm sym}\) the counting postulate value; \(r_0=|2\gamma_P/\beta_{\rm sym}-1|\), \(r_1=|2\gamma_M/(\sqrt3\,\gamma_P)-1|\).
+
+\subsection*{v5-r126 strand: closeness of \(\gamma_P\) to \(\beta_{\rm sym}/2\) (H616)}
+\label{subsec:v5-r126-strand}
+
+\paragraph{Test H616 / v5-r126.1 (strand OP1, is \(\gamma_P\approx\beta_{\rm sym}/2\) more than chance, k889; folder \texttt{gamma\_\allowbreak p\_\allowbreak beta\_\allowbreak halb\_\allowbreak h616/}; advance note \texttt{Vorab\_\allowbreak H616\_\allowbreak GammaP\_\allowbreak BetaHalb.md} before the calculation; dated 15 December 2026).  Partly carries by the wording of the advance rule (via b1); no finding in substance (a met, b2 and c not met); Python and Wolfram.}
+a (two tools, \(30\) digits agree), met: \(\gamma_T=0.127384023140948\), \(\gamma_M=0.237532957965921\), \(\gamma_P=0.274066858232830\), \(\beta_{\rm sym}=0.549405640974529\); \(r_0=2.3151\cdot10^{-3}\), \(r_1=7.756\cdot10^{-4}\).  No identity.
+b1 (catalogue against null model), met by the wording: in the catalogue \(\{\gamma_T,\gamma_M,\gamma_P,\beta_{\rm sym},\gamma_L,\tfrac12\ln3,D_P\}\) with \(17\) factors, \(9\) ordered pairs lie within \(r_0\); null model (\(2000\) independent random catalogues, seed \(616\)) mean \(0.82\), \(p_0=0.0000\).  \emph{Defect of the advance note:} the catalogue has built-in couplings that the null model lacks: \(D_X=\gamma_X/\gamma_T\) exactly (the closeness \(\gamma_M/\gamma_P\approx\sqrt3/2\) appears twice, also as \(\gamma_L/D_P\)), and \(\tfrac12\ln3\) stands in the stock because of its closeness to \(\beta_{\rm sym}\) (H271), so every closeness to \(\beta_{\rm sym}\) is also one to \(\tfrac12\ln3\).  The value \(p_0\) therefore mainly measures these couplings; b1 is overstated.
+\emph{Addendum k889c (afterwards, no advance note).}  With the independent catalogue \(\{\gamma_T,\gamma_M,\gamma_P,\beta_{\rm sym}\}\), otherwise the same: \(N_{\rm real}=3\) (the closeness \(\gamma_M\approx(\sqrt3/2)\gamma_P\) twice, \(\gamma_P\approx\tfrac12\beta_{\rm sym}\) once), \(p_0'=0.0055\); a single closeness alone would have \(p=0.12\).  Only the clustering of two closenesses among four numbers is rare, and both were noticed afterwards among many combinations (H614).
+b2 (the targeted question), not met: ``number of the \(P\) counting \(\approx\) factor \(\times\) number of \(M\)'': smallest real distance \(7.75\cdot10^{-4}\) (\(\gamma_P\approx(2/\sqrt3)\gamma_M\)); a random \(\gamma_P\in[0.1,1]\) lands at least as close in \(p_2=0.076\) of the cases (threshold \(0.01\)).
+c (stock), not met: no stock passage connects the \(P\) counting (all \(2j+1\) states, ``\(P\) counts everything'' set) with the rapidity of \(M\) or the rate of the penalty.  \(\gamma_P/\gamma_M=1.153806\) stands only structurally in \texttt{op1\_\allowbreak hc\_\allowbreak blur\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 16/README.md}; \(\gamma_P/2\) was tested in k237 as a unit (outside); \(\tanh\gamma_P\) as a candidate in \texttt{op1\_\allowbreak two\_\allowbreak readings\_\allowbreak 2026\_\allowbreak 11\_\allowbreak 17/}; no derivation.
+\emph{Set and derived.}  Derived (numerical, two tools): the values, the distances, the null models.  Set: the catalogue, the factor list, the null-model distribution.  Afterwards: k889c and the diagnosis of the catalogue defect.  Determined backwards: nothing.
+\emph{Possible follow-up.}  An expression explaining \(\gamma_M\approx(\sqrt3/2)\gamma_P\) and \(\gamma_P\approx\beta_{\rm sym}/2\) at once (together \(D_M\approx(3\pi/(4\ln2))\,\beta_{\rm sym}\), distance about \(1.6\cdot10^{-3}\), afterwards, not tested), only with a new advance note and a blind prediction; otherwise it stays numerology.
+\emph{Tools.}  Python (\texttt{k889\_\allowbreak test\_\allowbreak h616.py}, \texttt{k889c\_\allowbreak nachtrag.py}, outputs \texttt{k889\_\allowbreak out.txt}, \texttt{k889c\_\allowbreak out.txt}) and Wolfram Language (\texttt{k889b\_\allowbreak gegenprobe.wl}, output \texttt{k889b\_\allowbreak out.txt}).  Qiskit and the HDL comparison not applicable.
+
+\subsection*{v5-r126 frames}
+\label{subsec:v5-r126-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H616 (k889, closeness of \(\gamma_P\) to \(\beta_{\rm sym}/2\)) & counting constants \(\gamma_T,\gamma_M,\gamma_P\) of the three frames (convention F, units of the \(T\) quantum); invariant: the numerical values and distances; translated: none (numerical comparison only, \(\beta_{\rm sym}\) as counting postulate) & H614, H271\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r126 status}
+\label{subsec:v5-r126-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r126\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); ``\(P\) counts everything'' and the counting postulate stay set\\
+H616 (k889, \(\gamma_P\approx\beta_{\rm sym}/2\)) & partly carries by the wording (via b1), no finding in substance: b1 overstated by the catalogue defect, targeted question b2 with \(p_2=0.076\) not met, afterwards \(p_0'=0.0055\) only for the clustering of two closenesses noticed afterwards, c not met\\
+\(\beta_{\rm sym}\), \(\tfrac12\ln3\) & \(\beta_{\rm sym}\) stays counting postulate, \(\tfrac12\ln3\) alternative reading\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r127, free numbers probably H617, k890 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r126 notes}
+\label{subsec:v5-r126-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{gamma\_\allowbreak p\_\allowbreak beta\_\allowbreak halb\_\allowbreak h616/\allowbreak} (H616, k889, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r126 ledger and guard update}
+\label{subsec:v5-r126-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r126}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r126,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r126}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

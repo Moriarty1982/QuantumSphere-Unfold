@@ -256,3 +256,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r124.** H614 (k887) als Runde v5-r124 im Companion: keine neue testbare Vorhersage (widerlegt: die P-Zählung gibt keine Rate der Strafe; die Rate bleibt gesetzt). Register v5.14.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r125.** H615 (k888) als Runde v5-r125 im Companion: keine neue testbare Vorhersage (nur umbenannt: „drei Kopien“ ist eine Aussage über die Fläche, kein Ziel getroffen). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r126.** H616 (k889) als Runde v5-r126 im Companion: keine neue testbare Vorhersage (trägt teilweise nach Wortlaut, in der Sache kein Befund: γ_P ≈ β_sym/2 bleibt eine Zahlennähe ohne Herleitung). Register v5.14.0 unverändert.

@@ -238,3 +238,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (15.12.2026, zweiundvierzigster Nachtrag):** Auch die Companion-Runde v5-r124 (H614, P-Zählung als Rate der Strafe; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
 
 **Quellstand nach der Veröffentlichung (15.12.2026, dreiundvierzigster Nachtrag):** Auch die Companion-Runde v5-r125 (H615, drei Kopien je Skala; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, vierundvierzigster Nachtrag):** Auch die Companion-Runde v5-r126 (H616, γ_P ≈ β_sym/2; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
