@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · Runde v5-r112 (Berichtigungen H219, H194, H466) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-9911sv
+
+- **Modell:** Claude Sonnet 5.5 (Denktiefe nicht dokumentiert).
+- **Inhalt:** Berichtigung dreier kleiner Fehler aus der Batch-Prüfung der 566 Notizen (von Hand geprüft): H219 Vorab-Zahl 5 778 991 statt 5 779 066; H194 Fit-Werte a, b doppelt so groß wie in k391c (z nicht durch 2 geteilt); H466 zwei Urteilsblöcke, erster maßgeblich. Urteile unverändert. Keine neue H-/k-Nummer. PR 946 (v5-r88) und PR 948 (H578) waren bereits gemergt.
+- **Dateien:** `notes/research/v5_r112_berichtigungen_h219_h194_h466/`, Label `sec:v5-r112-corrections-h219-h194-h466`.
+- **Buchführung:** Seed-Liste gleich (6/1/8); Register v5.13.0 unverändert; OP1–OP5 offen; LaTeX nicht gebaut; Artikel nicht nachgezogen.
+- **Stand:** Nächste Runde v5-r113; freie Nummern voraussichtlich H604, k877.
+
 ## 15.12.2026 · Runde v5-r111 (H603, k876, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #981 (gemergt e0c8e877, CI grün)
 
 - **Modell:** Hypothese, Vorab (Commit f2bdcd66, vor der Rechnung), Rechnung k876, Wolfram k876b, Nachtrag k876c, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.

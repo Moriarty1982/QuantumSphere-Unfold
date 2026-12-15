@@ -15286,3 +15286,46 @@ R_{\rm glob}^{(v5\text{-}r111,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+
+\section{Round v5-r112: corrections to H219, H194 and H466}
+\label{sec:v5-r112-corrections-h219-h194-h466}
+
+\subsection*{v5-r112.1 Three small errors found by the batch check}
+\label{subsec:v5-r112-1-corrections}
+
+{\raggedright
+Occasion: a batch check of all 566 result notes (12 December 2026) and a manual review of its 53 findings of weight ``high''.  Three real but small errors; the verdicts stay.  Old notes are not changed (append-only); the corrections stand here.  The layer contains no computation of its own and uses no new H or k number.
+\par}
+
+\begin{center}
+\begin{tabular}{p{0.16\textwidth}p{0.80\textwidth}}
+\toprule
+H219 (k432) & The advance note gives ``5\,778\,991 distinct values'' up to size 9; correct is \(5\,779\,066\) (sum of sizes 1 to 9 in \texttt{k432\_out.txt}; the result note states the correct number).  The advance figure is too small by 75.  Verdict unchanged\\
+H194 (k402) & The result note says ``as k391c''.  The fit values \(a,b\) in \texttt{k402\_out.txt} are twice those of \texttt{k391c\_out.txt}, because \texttt{k402\_test\_h194.py} does not divide \(z=(l_i+l_j)^2\) by 2.  \(b/a\), \(\chi^2\), model masses and deviations are identical.  Verdict unchanged\\
+H466 (k696) & \texttt{Ergebnis\_H466.md} has two verdict blocks in a row, both ``refuted'', one rejecting and one adopting the proposal ``partly carries''.  Authoritative is the first (refuted by the strict reading; K1 strictly not met, K3 not met; proposal not adopted).  Seed list unchanged, B4 stays\\
+false alarms & seed counts of the then-current state (7/2/9 against 6/1/8), H297 (different runs), H87, and the interpretation questions H195, H458, H234, H357, H462\\
+OP1 to OP5, C5, C6/T2 & open; register v5.13.0 and seed list unchanged; next round v5-r113, free numbers H604, k877\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r112 notes}
+\label{subsec:v5-r112-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{v5\_\allowbreak r112\_\allowbreak berichtigungen\_\allowbreak h219\_\allowbreak h194\_\allowbreak h466/\allowbreak}.  Model attribution: check and integration by Claude Sonnet 5.5, depth of thought not documented.  Articles are not drawn after for this layer.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r112 ledger and guard update}
+\label{subsec:v5-r112-ledger-guard}
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r112,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r112}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+OP1--OP5, C5 and C6/T2 remain open.
