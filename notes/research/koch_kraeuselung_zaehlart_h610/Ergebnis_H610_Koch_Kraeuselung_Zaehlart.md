@@ -38,3 +38,6 @@ Register v5.14.0 unverändert, OP1–OP5 offen.
 ## Möglicher Folgetest
 Welche Fläche trägt drei Kopien (d ≥ 2,2688), und gibt es dafür einen Frame im Bestand? Oder: Kräuselung nur des Punktierungsrands in der Zählung von
 P (nächste Variante 0,0007 unter dem Fenster) mit eigener Vorab-Notiz.
+
+## Nachtrag 15.12.2026: Berichtigung zu Kriterium c
+Der Satz, im Bestand gebe es keine selbstähnliche bzw. fraktale Struktur, war zu weit gefasst. Der Bestand enthält Julia-Mengen (k249, `op5_pairing_readout_2026_11_18/Julia_Frames.md`, v470/14–15 `prop:holographic-julia-boundary-principle`) und die selbstähnliche Kaskade `thm:fractal`, beide als Randauslese bzw. Diagnose, nicht als Zählregel. Kriterium c bleibt in der Sache nicht erfüllt, das Urteil bleibt. Siehe H611 (`notes/research/julia_dimension_zaehlung_h611/`). Hinweis des Autors.
