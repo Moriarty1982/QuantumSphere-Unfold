@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · Runde v5-r111 (H603, k876, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #981 (gemergt e0c8e877, CI grün)
+
+- **Modell:** Hypothese, Vorab (Commit f2bdcd66, vor der Rechnung), Rechnung k876, Wolfram k876b, Nachtrag k876c, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H603 (k876, OP1, Karte nach H602 „Eigener Winkel der Stelle“):** **trägt teilweise** nach Wortlaut der Vorab-Regel (über K2), in der Sache nur verschoben. Keine Bestandsgröße legt θ der Stelle auf πℤ: Zeitumkehr C gibt (π/2)ℤ (bei π/2 kein Deckel), Kompensator längs der G-Drift 2πℤ (Spektrum {2 − 2cos θ ×28, 2 − 2cos 3θ ×4}), Kopien nur m = 0, 3. Längs der Tiefe (k ∥ e₈) fällt θ heraus, feste Strafe J_B trägt den Deckel für jedes θ, aber nur genau auf der Achse und nur mit der Lesart „Stelle längs der Tiefe“ (H559: Tiefe kommt in der Stelle nicht vor). Python 5 PASS / 2 FAIL (falsche Vorab-Mengen), Wolfram W0–W2.
+- **Dateien:** `notes/research/winkel_der_stelle_h603/`, Label `sec:v5-r111-site-angle`.
+- **Buchführung:** Seed-Liste gleich (6/1/8); Register v5.13.0 unverändert; OP1–OP5 offen; LaTeX nicht gebaut; Artikel nicht nachgezogen.
+- **Stand:** Nächste Runde v5-r112; freie Nummern voraussichtlich H604, k877. Möglicher Folgetest: Stelle längs der Tiefe bauen (trägt der HC-Schritt H345 das M–T-Paar mit Deckel, gibt ½ ln 3 die Zahl ε?).
+
 ## 15.12.2026 · Runde v5-r110 (H602, k875, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #980 (gemergt 95519edd, CI grün)
 
 - **Modell:** Hypothese, Vorab (Commit d6510929, vor der Rechnung), Rechnung k875, Wolfram k875b, Nachtrag k875c, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
