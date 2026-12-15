@@ -10,7 +10,7 @@ Keine Messung nach dem 11.12.2026 benutzt. Kompakte Tabelle: `register_v5_14_0.m
 | v5-r113.1 | Regel r80.1 unverändert; Nachfolge r75 → … → v5-r78 → v5-r113 (neuntes Register) |
 | v5-r113.2 | Eingaben: alle Zeilen von v5-r78.2 unverändert, außer der Stärke λ (Z4 getauscht); Seed-Liste unverändert 6 Zahlen, 1 Bit (B4), 8 Setzungen |
 | v5-r113.3 | 23 Zeilen unverändert; Full-s12 0,30405 → 0,30288; Full-s13 0,02180 → 0,02236; Full-s23 0,49449 → 0,49410; Full-delta 101,5° (258,5°) → 102,0° (258,0°); keine neue, keine zurückgezogene Zeile |
-| v5-r113.4 | Grund: Setzungstausch des Autors, gebucht als „model progress“ im Sinn von r75.1(c) (Änderung einer gesetzten Eingabe, kein Fehler, kein Nachjustieren nach neuer Messung), ausdrücklich nicht blind; Register v5.13.0 bleibt Test der Fassung ⅔ |
+| v5-r113.4 | Grund: Setzungstausch des Autors, gebucht als „author decision“ (neuer dritter Grund für Wertänderungen neben „model progress“ und „error“, Entscheidung des Autors vom 15.12.2026; Änderung einer gesetzten Eingabe, kein Fehler, keine Herleitung, kein Nachjustieren nach neuer Messung), ausdrücklich nicht blind; Register v5.13.0 bleibt Test der Fassung ⅔ |
 
 Dateien: `rounds/v5_r113_round.tex` (angehängt an `sources/research/parts/v5-research-layers.tex`, Label `sec:v5-r113-register`), `register_v5_14_0.md`, `make_register_v5_14_0.py` (erzeugt `qam/recipes/data/register_v5_14_0.json` aus `register_v5_13_0.json`). Maschinenprüfbar: `python -m qam.recipes.prediction_register verify` grün, Vergleich v5.13.0 → v5.14.0 konsistent (23 unverändert, 4 geändert, Abhängigkeitszeile `full-model`). Keine Rechnung, kein Qiskit, kein HDL/MMA-Vergleich.
 

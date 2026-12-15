@@ -249,7 +249,7 @@ python -m qam.recipes.prediction_register verify
 \end{lstlisting}
 The comparison is expected to report 23 entries unchanged and four changed (\texttt{Full-s12}, \texttt{Full-s13}, \texttt{Full-s23},
 \texttt{Full-delta}), none new or withdrawn, and \texttt{consistent: true}, with both registers \texttt{frozen\_ok}. The changed rows carry
-\texttt{values\_change: true} and the reason \emph{model progress}, with the note that this is a setting exchanged by the author: the strength $\lambda$ is $1/\sqrt2$ instead of $2/3$, not
+\texttt{values\_change: true} and the reason \emph{author decision} (admitted for a change of value from version 5.14.0 on): the strength $\lambda$ is $1/\sqrt2$ instead of $2/3$, not
 derived and not blind, chosen after looking at $\theta_{13}$. The second command checks the register files, their frozen hashes and their QAM
 records; register~5.13.0 is unchanged. The latest register, and with it the default of the entry listing, is v5.14.0; the default of the
 comparison is v5.13.0 against v5.14.0.

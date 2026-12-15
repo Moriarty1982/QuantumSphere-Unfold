@@ -27,7 +27,10 @@ new["source"] = ("sources/research/parts/v5-research-layers.tex, section v5-r113
                  "setting swap Z4 (v5-r83.3, k843, notes/research/z4_setzungstausch_2026_12_11/); compact table "
                  "notes/research/v5_r113_vorhersage_register_v5_14_0/register_v5_14_0.md; no other input restated after the "
                  "layers v5-r79 to v5-r112 (H545-H603 with explorations)")
-new["rule"] = old["rule"].replace("v5-r78.1 (= v5-r43.1", "v5-r113.1 (= v5-r78.1 = v5-r43.1")
+new["rule"] = old["rule"].replace("v5-r78.1 (= v5-r43.1", "v5-r113.1 (= v5-r78.1 = v5-r43.1").replace(
+    "with a stated reason (model progress or error)",
+    "with a stated reason (model progress or error; from v5-r113 on also an author decision that exchanges a set input, "
+    "marked as such and as not blind)")
 new["predecessor"] = {"version": "v5.13.0", "round": "v5-r78", "doi": "10.5281/zenodo.25072237",
                       "status": "stays visible and fixed; the test for measurements published between 11 Dec 2026 and "
                                 "the publication of v5.14.0 (r75.1(d)); its full-model values (lambda = 2/3) stay the test "
@@ -83,7 +86,7 @@ new["changes"] = [
                    "(258.5 deg with H125); strength lambda = 2/3 (share 2/3, H261)",
      "in_v5_14_0": "sin^2 theta_12 0.30288, sin^2 theta_13 0.02236, sin^2 theta_23 0.49410, |delta_CP| 102.0 deg "
                    "(258.0 deg with H125); strength lambda = 1/sqrt2 (Lie-normalised currents with the overlap)",
-     "reason": "model progress",
+     "reason": "author decision",
      "reason_text": ("setting swap Z4 by the author (11 Dec 2026, v5-r83.3, k843) after H569 showed that 2/3 follows from "
                      "no normalisation rule of the stock; the new setting is again a normalisation, not derived and not blind; it was "
                      "chosen after looking at theta_13 (-0.21 sigma instead of -1.22 sigma), so the new values are no test "

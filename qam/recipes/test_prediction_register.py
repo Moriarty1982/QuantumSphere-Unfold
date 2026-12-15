@@ -18,7 +18,7 @@ FROZEN_V5100 = "79bcd464dfd44a1caa3c7da5282615111b4c1cc3416648d9ec1f3e85ef5f2eb5
 FROZEN_V5110 = "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3"
 FROZEN_V5120 = "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205"
 FROZEN_V5130 = "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9"
-FROZEN_V5140 = "96d0feae6618388922e428a0aa7ddf5edb82c687c91f88821cc7214e56bc9c9e"
+FROZEN_V5140 = "89ba53627401776720c61ee3bddc6746c9a1de08ae8c53d59c0c544d2f1c397a"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -543,6 +543,8 @@ class RegisterV5140(unittest.TestCase):
         moved = [c for c in self.new["changes"] if c["values_change"]]
         self.assertEqual(len(moved), 1)
         self.assertIn("not blind", moved[0]["reason_text"])
+        self.assertEqual(moved[0]["reason"], "author decision")
+        self.assertIn("author decision", self.new["rule"])
         self.assertEqual(self.new["model_state"], self.old["model_state"])
         self.assertEqual(self.new["withdrawn"], [])
 

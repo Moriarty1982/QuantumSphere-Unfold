@@ -80,7 +80,7 @@ FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a
           "v5.11.0": "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3",
           "v5.12.0": "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205",
           "v5.13.0": "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9",
-          "v5.14.0": "96d0feae6618388922e428a0aa7ddf5edb82c687c91f88821cc7214e56bc9c9e"}
+          "v5.14.0": "89ba53627401776720c61ee3bddc6746c9a1de08ae8c53d59c0c544d2f1c397a"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")
@@ -89,6 +89,18 @@ REASONS = ("model progress", "error")
 # A change that moves no value (values_change: false) may also rest on a decision of the author, e.g. a convention
 # (r85.4: axis of Convention F, r83.3); a correction of a value needs one of REASONS (r75.1(c)).
 DESCRIPTIVE_REASONS = REASONS + ("author decision",)
+# From v5-r113 on (author's decision of 15 Dec 2026) a change that moves a value may also rest on a decision of the
+# author to exchange a set input (setting swap Z4, v5-r83.3); it is marked as such and as not blind. Entries of the
+# append-only file of corrections still need one of REASONS.
+VALUE_REASONS = REASONS + ("author decision",)
+
+
+def version_key(version):
+    """(5, 14, 0) for "v5.14.0"; registers before v5.14.0 keep the two reasons for a change of value."""
+    try:
+        return tuple(int(part) for part in str(version).lstrip("v").split("."))
+    except ValueError:
+        return ()
 FORMAT = "qsc-prediction-register/1"
 CLASSES = ("derived", "set", "measured", "post_hoc")
 RULE_KINDS = {"z", "band_z", "category", "limit_below", "detection_above", "interval_above",
@@ -193,7 +205,8 @@ def validate(register):
         if item["id"] in seen:
             raise ValueError(f"Withdrawn entry {item['id']} is still listed")
     for item in register.get("withdrawn", []) + register.get("changes", []):
-        allowed = DESCRIPTIVE_REASONS if item.get("values_change") is False else REASONS
+        value_reasons = VALUE_REASONS if version_key(register.get("version", "")) >= (5, 14, 0) else REASONS
+        allowed = DESCRIPTIVE_REASONS if item.get("values_change") is False else value_reasons
         if item["reason"] not in allowed:
             raise ValueError(f"Change reason must be one of {', '.join(allowed)} (r75.1(c))")
     for item in register.get("not_registered", []):
