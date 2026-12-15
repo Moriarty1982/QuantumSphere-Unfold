@@ -1,0 +1,11 @@
+k880b_gegenprobe.wl, Wolfram-MCP 15.12.2026 (von Hand aus der Ausgabe uebertragen)
+Meldung: N::meprec beim Vergleich ArcTanh[1/2] - Log[3]/2 (Praezisionsgrenze der numerischen Pruefung); FullSimplify gibt trotzdem True.
+W1: (1+t)/(1-t) == Exp[2 ArcTanh[t]] -> Simplify laesst den Rest 1 + E^(2 ArcTanh[t]) (t-1) + t == 0 stehen (identisch null, da E^(2 ArcTanh t) = (1+t)/(1-t)); ArcTanh[1/2] == Log[3]/2 -> True; T-Zweig-Energie t-1 = 0 -> t = 1.
+W2 (beta, theta*_M = ArcSin[1/(2 beta)] in Grad, theta*_T = ArcSin[beta/2] in Grad):
+  beta_sym 0.5494056        65.5156421832  15.9443037718
+  1/2 ln 3 0.549306144334   65.5384318328  15.9413406023
+  beta_S   0.549417509081   65.5129151783  15.9446585924
+  (gleich k880 b1 auf 1e-9 Grad)
+W3: 1/(2t) == Sqrt[1 - t^2/4], t > 0 -> t = Sqrt[2 - Sqrt[3]] = 0.517638, t = Sqrt[2 + Sqrt[3]] = 1.931852 (Dualitaet theta*(1/t) = 90 - theta*(t) nur an zwei Punkten, nicht strukturell)
+W4: lam = 1/4 -> theta* = 90 Grad
+W5: Wurzeln des Achsen-Polynoms am Rand von M: beta_sym {+-1.05e-8 i, +-1.414214 i}, 1/2 ln 3 {+-7.45e-9 i, +-1.414214 i} (Doppelwurzel bei 0 = Jordan-Punkt bei Frequenz 0, numerisch aufgespalten)
