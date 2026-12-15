@@ -28,3 +28,6 @@ Nicht erfüllt. Keine Bestandsstelle führt eine Koch- oder Moran-Struktur mit v
 Die Koch-Flocke sammelt die bekannten Zahlen des Punkts λ = ¼ (Gewicht ¼, Verhältnis 3, ½ ln 3) unter einem Bild, legt λ/|k| aber nicht fest: ohne die gesetzte Rate in Einheiten von |k| hat das Verhältnis 3 keinen Bestandsgrund, und der Bestand hat keine selbstähnliche Struktur mit Skala 1/3. Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), β_sym bleibt Zählpostulat, ½ ln 3 Alternativlesart, Register v5.14.0 unverändert, OP1–OP5 offen. Python 10 PASS, 2 FAIL (b1, b2), Wolfram W1–W7.
 
 Möglicher Folgetest: Gibt es im Bestand eine Abbildung, die die Strafe auf die Achsen e₁…e₇ beschränkt (dort gilt die Koch-Bedingung λ sin θ = ⅛ exakt), etwa über die sieben Fano-Richtungen der Kopien?
+
+## Nachtrag 15.12.2026: Berichtigung zu Kriterium c
+Der Satz, im Bestand gebe es keine selbstähnliche bzw. fraktale Struktur, war zu weit gefasst. Der Bestand enthält Julia-Mengen (k249, `op5_pairing_readout_2026_11_18/Julia_Frames.md`, v470/14–15 `prop:holographic-julia-boundary-principle`) und die selbstähnliche Kaskade `thm:fractal`, beide als Randauslese bzw. Diagnose, nicht als Zählregel. Kriterium c bleibt in der Sache nicht erfüllt, das Urteil bleibt. Siehe H611 (`notes/research/julia_dimension_zaehlung_h611/`). Hinweis des Autors.

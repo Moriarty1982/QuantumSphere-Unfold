@@ -1640,3 +1640,19 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **15.12.2026, Companion-Runde v5-r119 (H609):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H609 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
 
 **15.12.2026, Companion-Runde v5-r120 (H610):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H610 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r121 (H611):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H611 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r122 (H612):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H612 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r123 (H613):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H613 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r124 (H614):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H614 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r125 (H615):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H615 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r126 (H616):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H616 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r127 (H617):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H617 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.
+
+**15.12.2026, Companion-Runde v5-r128 (H618):** Absätze in Content-overview, Forschungslinie, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Forschungsstand und Versionen-und-Quellen ergänzt; Eintrag zu H618 in Offene-Probleme (OP1) ergänzt; Register v5.14.0 und Seed-Liste unverändert; Baseline bleibt v5.14.0.

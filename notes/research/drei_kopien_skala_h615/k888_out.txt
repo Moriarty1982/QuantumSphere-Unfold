@@ -1,0 +1,28 @@
+D_w: {1: 1.268493255, 2: 1.864699765, 3: 2.268794327, 4: 2.576858109, 5: 2.826617409, 6: 3.037013984, 7: 3.218969239}  D_P = 2.15150104
+L1 Inventar:
+  1         d = 1.000000  w_max = 0
+  2         d = 2.000000  w_max = 2
+  3         d = 3.000000  w_max = 5
+  d_K       d = 2.261860  w_max = 2
+  1+dJ      d = 2.296200  w_max = 3
+  2dJ       d = 2.592400  w_max = 4
+  1+log2 3  d = 2.584963  w_max = 4
+  D_M       d = 1.864700  w_max = 2
+  D_P       d = 2.151501  w_max = 2
+  1+D_M     d = 2.864700  w_max = 5
+  1+D_P     d = 3.151501  w_max = 6
+PASS a: genau 1+dJ traegt w_max = 3 (gefunden ['1+dJ'])
+L2 Ablesungen D_3 = 2.268794327116
+  beta   = 0.623019753026
+  t/T    = 0.623019753026
+  lam/T  = 0.311509876513
+  t/M    = 0.312667573111
+  lam/M  = 0.156333786555
+  t/P    = 0.162896192812
+  lam/P  = 0.081448096406
+Treffer D_3: 0; Nullmodell Anteil >= max(h,1): 0.0000
+FAIL b1: Treffer mit p <= 0,05
+kleinster Abstand zu Bestandszahl/Ziel: 6.935e-03
+FAIL b2: exakte Identitaet < 1e-9
+nachtraeglich: D_4 = 2.576858, 1+dJ - D_3 = 0.027406, D_P - D_3 = -0.117293
+Summe: 1 PASS, 2 FAIL

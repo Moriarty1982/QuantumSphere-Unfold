@@ -1,0 +1,31 @@
+gamma_T = 0.127384023140948  gamma_M = 0.237532957965921  gamma_P = 0.27406685823283
+
+P1 Woerterbuch cosh 2eps = Verhaeltnis, t = tanh eps, lambda = t/2
+  M/T (Kontrolle)  r = 1.86469976461  eps = 0.617529584913  t = 0.549405640975  lambda = 0.274702820487
+  P/T              r = 2.15150103973  eps = 0.70015818574  t = 0.60446817427  lambda = 0.302234087135
+     Abstand zu t=1 (P): 0.395532
+     Abstand zu lambda=1/4: 0.0522341
+     Abstand zu lambda=1/2: 0.197766
+  P/M              r = 1.15380560483  eps = 0.273876832193  t = 0.267228534233  lambda = 0.133614267116
+     Abstand zu t=1 (P): 0.732771
+     Abstand zu lambda=1/4: 0.116386
+     Abstand zu lambda=1/2: 0.366386
+  Lichtpunkt t = 1 verlangt cosh 2eps -> unendlich; P-Zaehlung gibt endliches r.
+
+P3 Zahl direkt als lambda bzw. t
+  gamma_P          = 0.274066858233  naechstes Ziel-Abstand (t=1, 1/4, 1/2): 0.0240669
+  gamma_P/gamma_M  = 1.15380560483  naechstes Ziel-Abstand (t=1, 1/4, 1/2): 0.153806
+  gamma_P/gamma_T  = 2.15150103973  naechstes Ziel-Abstand (t=1, 1/4, 1/2): 1.1515
+  gamma_M/gamma_P  = 0.866697124554  naechstes Ziel-Abstand (t=1, 1/4, 1/2): 0.133303
+  gamma_T/gamma_P  = 0.464791780963  naechstes Ziel-Abstand (t=1, 1/4, 1/2): 0.0352082
+
+P2 HC als Strafe: Annahme je Spin a_X(j), verworfener Anteil 1 - a_X
+  j = 0.5: 1-a_P = 0, 1-a_M = 0.0, 1-a_T = 0
+  j = 1: 1-a_P = 0, 1-a_M = 0.333333, 1-a_T = 1
+  j = 1.5: 1-a_P = 0, 1-a_M = 0.5, 1-a_T = 1
+  j = 2: 1-a_P = 0, 1-a_M = 0.6, 1-a_T = 1
+  j = 2.5: 1-a_P = 0, 1-a_M = 0.666667, 1-a_T = 1
+  P_P = Eins: Norm der Strafform bei lambda = 1/2: 0.0 (verschwindet fuer jedes lambda; kein Paarteil, kein Jordan-Block)
+
+b (Treffer P1/P3): keine
+b2 (P2 Strafe != 0 bei lambda = 1/2): False

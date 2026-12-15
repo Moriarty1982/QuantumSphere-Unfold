@@ -246,3 +246,19 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r119.** H609 (k882) als Runde v5-r119 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Koch-Lesart der Strafe bei λ = ¼ ist gesetzt; die Stärke λ in Einheiten der Frequenz bleibt gesetzt). Register v5.14.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r120.** H610 (k883) als Runde v5-r120 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Koch-Kräuselung als Zählart trägt dieselbe Regel (Gewicht 2) und trifft das Fenster von m_W nicht; das Zählpostulat bleibt gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r121.** H611 (k884) als Runde v5-r121 im Companion: keine neue testbare Vorhersage (widerlegt: die Julia-Dimension bei γ = 0 trifft das Fenster von m_W in keiner Lesart; das Zählpostulat bleibt gesetzt; Berichtigung zu H609/H610 Kriterium c). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r122.** H612 (k885) als Runde v5-r122 im Companion: keine neue testbare Vorhersage (trägt teilweise nach Wortlaut, nur umbenannt: die Julia-Rate liefert ¼ nur als die Vier aus H609; die Rate der Strafe bleibt gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r123.** H613 (k886) als Runde v5-r123 im Companion: keine neue testbare Vorhersage (widerlegt: der γ_T-Treffer der Julia-Rate ist Zufall im Rahmen des Nullmodells, p_global = 0,0108; die Rate der Strafe bleibt gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r124.** H614 (k887) als Runde v5-r124 im Companion: keine neue testbare Vorhersage (widerlegt: die P-Zählung gibt keine Rate der Strafe; die Rate bleibt gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r125.** H615 (k888) als Runde v5-r125 im Companion: keine neue testbare Vorhersage (nur umbenannt: „drei Kopien“ ist eine Aussage über die Fläche, kein Ziel getroffen). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r126.** H616 (k889) als Runde v5-r126 im Companion: keine neue testbare Vorhersage (trägt teilweise nach Wortlaut, in der Sache kein Befund: γ_P ≈ β_sym/2 bleibt eine Zahlennähe ohne Herleitung). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r127.** H617 (k890) als Runde v5-r127 im Companion: keine neue testbare Vorhersage (trägt teilweise nach Wortlaut, in der Sache widerlegt: die Leiter γ_s = (β_sym/2)(√3/2)^{1−s} trifft außerhalb der Anker nicht). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r128.** H618 (k891) als Runde v5-r128 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Kern-Leiter harmonischer Moden wählt d = 2 nicht aus). Register v5.14.0 unverändert.

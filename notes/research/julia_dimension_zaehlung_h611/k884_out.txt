@@ -1,0 +1,33 @@
+a1 Zyklus: F(0) = (-1+0j) ; F(-1) = inf (w^2-1=0); F(inf)=0 (Grad 2 im Nenner)
+a1 kritische Punkte von h: h'(w) = -2w/(w^2-1)^2 = 0 nur bei w=0; w=inf: h(1/u)=u^2/(1-u^2) hat Ordnung 2 bei u=0 -> kritisch
+a1 F∘F = h∘h (reelle Koeffizienten): Test 0.0
+a1 Hyperbolie (alle kritischen Punkte im superanziehenden Zyklus): True
+Hinweis: der Vorab-Schätzer log Z_{n+1}/Z_n schwingt mit Periode 3 (superanziehender 3-Zyklus);
+         daher zusätzlich P_n = (log Z_{n+3} - log Z_n)/3 (Abweichung von der Vorab-Notiz, offen vermerkt).
+Start (0.37+0.21j): Ein-Schritt-Schaetzer n=12..21: 1.33860, 1.23806, 1.32696, 1.31029, 1.27368, 1.30737, 1.30104, 1.28792, 1.30046, 1.29796
+Start (0.37+0.21j): Drei-Schritt-Schaetzer n=10..19: 1.27427, 1.31287, 1.29691, 1.28825, 1.30234, 1.29645, 1.29346, 1.29858, 1.29637, 1.29536
+Start (-0.6+0.9j): Ein-Schritt-Schaetzer n=12..21: 1.27950, 1.29823, 1.30431, 1.29002, 1.29722, 1.29917, 1.29404, 1.29676, 1.29738, 1.29554
+Start (-0.6+0.9j): Drei-Schritt-Schaetzer n=10..19: 1.29911, 1.29842, 1.29371, 1.29742, 1.29709, 1.29543, 1.29680, 1.29664, 1.29605, 1.29656
+delta (Mittel der letzten 4 Drei-Schritt-Schaetzer beider Starts) = 1.29623, Spannweite 0.00512
+Gitter 4096 x 2560
+Gitter-Phasen: Anteile [0.2428, 0.1909, 0.5663, 0.0] (3 = nicht entschieden)
+  Kasten   1 Pixel: 77056
+  Kasten   2 Pixel: 34894
+  Kasten   4 Pixel: 15028
+  Kasten   8 Pixel: 6280
+  Kasten  16 Pixel: 2640
+  Kasten  32 Pixel: 1080
+  Kasten  64 Pixel: 422
+  Kasten 128 Pixel: 188
+lokale Steigungen: 1.143, 1.215, 1.259, 1.250, 1.290, 1.356, 1.167
+Kastendimension (Kasten 2..64 Pixel) = 1.2713
+Kriterium a (Python-Teil: Hyperbolie + Druck/Kasten auf 0,02): FAIL
+  J1 D=δ: D=1.296228 beta=0.359175 im Fenster: False, Abstand zu gamma_L -0.568471
+  J2 D=1+δ: D=2.296228 beta=0.627093 im Fenster: False, Abstand zu gamma_L +0.431529
+  J3 D=2δ: D=2.592457 beta=0.665791 im Fenster: False, Abstand zu gamma_L +0.727757
+  J4 D=2/δ: D=1.542938 beta=0.462069 im Fenster: False, Abstand zu gamma_L -0.321762
+Zufallskontrolle (2000 δ in [1,2], Saat 611): Anteil >=1 Treffer 0.0035, mittlere Trefferzahl 0.0035
+Kriterium b1: FAIL
+D(½ ln 3) = 1.8642513; Kriterium b2: FAIL
+Treffer-Intervalle in δ: J1 [1.8632, 1.8664], J2 [0.8632, 0.8664], J3 [0.9316, 0.9332], J4 [1.0716, 1.0734]
+Kastendimension 1.2713 und Druck 1.2962 liegen beide in [1.0734, 1.8632] ohne Treffer -> b1 unabhängig von der Methode

@@ -1,0 +1,35 @@
+R1 h^3(w) = w**4*(w**2 - 2)**2/(2*w**4 - 4*w**2 + 1)
+R1 Reihe h^3 um 0: 41*w**8 + 12*w**6 + 4*w**4
+R1 lokaler Grad d = 4 ; Rate 1/d = 1/4 ; F^3 = conj(h^3) (reelle Koeffizienten)
+R1 Treffer Ziel 1/4: True
+R2 gamma_M = 0.237533: Zyklus (-0.0115543598023 + 0.0555928874555j), (-0.944638713736 + 0.222511328042j), (-2.70341634033 - 3.14519283463j) ; Residuum 1.02e-41; Flaeche 1.71796224
+   |mu| = 0.0954973580707047 (anziehend: True)
+   |mu|        = 0.095497358   naechstes Ziel 0.25: Abstand 1.545e-01
+   |mu|^(1/3)  = 0.457085157   naechstes Ziel 0.5: Abstand 4.291e-02
+   -ln|mu|/3   = 0.782885565   naechstes Ziel 1.0: Abstand 2.171e-01
+   -ln|mu|     = 2.348656696   naechstes Ziel 1.0: Abstand 1.349e+00
+R2 gamma_T = 0.127384: Zyklus (-0.0118504146686 + 0.0109515586937j), (-0.984115917844 + 0.125107748113j), (-2.88456350282 - 7.26874375696j) ; Residuum 1.65e-42; Flaeche 3.7028673
+   |mu| = 0.015693078725556 (anziehend: True)
+   |mu|        = 0.015693079   naechstes Ziel 0.25: Abstand 2.343e-01
+   |mu|^(1/3)  = 0.250362560   naechstes Ziel 0.25: Abstand 3.626e-04  TREFFER
+   -ln|mu|/3   = 1.384845170   naechstes Ziel 1.0: Abstand 3.848e-01
+   -ln|mu|     = 4.154535509   naechstes Ziel 1.0: Abstand 3.155e+00
+R2 gamma_P = 0.274067: Zyklus (-0.000320766216849 + 0.0784718388784j), (-0.925254832367 + 0.25198359069j), (-2.59355293067 - 2.40387327578j) ; Residuum 9.47e-42; Flaeche 1.37298091
+   |mu| = 0.150753458271475 (anziehend: True)
+   |mu|        = 0.150753458   naechstes Ziel 0.25: Abstand 9.925e-02
+   |mu|^(1/3)  = 0.532217431   naechstes Ziel 0.5: Abstand 3.222e-02
+   -ln|mu|/3   = 0.630703168   naechstes Ziel 0.5: Abstand 1.307e-01
+   -ln|mu|     = 1.892109503   naechstes Ziel 1.0: Abstand 8.921e-01
+R2 Treffer: [('gamma_T', '|mu|^(1/3)', 0.2503625604817077)]
+R3 Start (0.37+0.21j): Drei-Schritt chi n=11..19: 0.692970, 0.693124, 0.693203, 0.693125, 0.693144, 0.693154, 0.693144, 0.693147, 0.693148
+R3 Start (-0.6+0.9j): Drei-Schritt chi n=11..19: 0.693160, 0.693150, 0.693142, 0.693149, 0.693148, 0.693147, 0.693147, 0.693147, 0.693147
+R3 chi = 0.693148 (Spannweite 9.79e-06); ln2/chi = 0.999999 (Dimension des Maßes, <= delta = 1,296)
+   chi      = 0.693148   naechstes Ziel 0.5: Abstand 1.931e-01
+   1/chi    = 1.442694   naechstes Ziel 1.0: Abstand 4.427e-01
+   ln2/chi  = 0.999999   naechstes Ziel 1.0: Abstand 7.810e-07  TREFFER
+   chi/ln2  = 1.000001   naechstes Ziel 1.0: Abstand 7.810e-07  TREFFER
+R3 Treffer: [('ln2/chi', np.float64(0.9999992190018154)), ('chi/ln2', np.float64(1.0000007809987945))]
+Zufallskontrolle: 31 von 2000 gamma mit Treffer (Anteil 0.0155), nicht konvergiert 80
+Nachtrag Fit-Hinweis: |mu(gamma)| stetig, jedes Ziel per Wahl von gamma erreichbar (nicht gerechnet).
+Kriterium b1: erfuellt
+Kriterium b2 (R1 = 1/4): True

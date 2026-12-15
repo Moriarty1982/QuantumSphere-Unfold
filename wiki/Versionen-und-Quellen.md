@@ -228,3 +228,19 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (15.12.2026, siebenunddreißigster Nachtrag):** Auch die Companion-Runde v5-r119 (H609, Strafe als Koch-Flocke; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
 
 **Quellstand nach der Veröffentlichung (15.12.2026, achtunddreißigster Nachtrag):** Auch die Companion-Runde v5-r120 (H610, Koch-Kräuselung als Zählart; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, neununddreißigster Nachtrag):** Auch die Companion-Runde v5-r121 (H611, Julia-Dimension als Zählung, Berichtigung zu H609/H610; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, vierzigster Nachtrag):** Auch die Companion-Runde v5-r122 (H612, Julia-Rate als Rate der Strafe; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, einundvierzigster Nachtrag):** Auch die Companion-Runde v5-r123 (H613, γ_T-Treffer der Julia-Rate; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, zweiundvierzigster Nachtrag):** Auch die Companion-Runde v5-r124 (H614, P-Zählung als Rate der Strafe; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, dreiundvierzigster Nachtrag):** Auch die Companion-Runde v5-r125 (H615, drei Kopien je Skala; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, vierundvierzigster Nachtrag):** Auch die Companion-Runde v5-r126 (H616, γ_P ≈ β_sym/2; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, fünfundvierzigster Nachtrag):** Auch die Companion-Runde v5-r127 (H617, Zähl-Leiter für beide Nähen; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, sechsundvierzigster Nachtrag):** Auch die Companion-Runde v5-r128 (H618, Grund für d = 2 der Zählfläche von M; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
