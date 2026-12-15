@@ -1,9 +1,9 @@
 # Quantum Sphaera Companion v5.14.0
 
-Status (15 December 2026): **in preparation, not published, no DOI reserved.** Preparation on branch `claude/project-thread-m18ctg` (Claude Opus 5.5, cloud thread "Version v5.14.0 vorbereiten"). The release procedure of v5.13.0 (`release/v5.13.0/README.md`) is the template. This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
+Status (15 December 2026): **DOIs reserved (15 December 2026), upload and publication approved by the author (15 December 2026, "veröffentlichen").** Reserved: Companion 10.5281/zenodo.25220578, Preprint 0.13.0 10.5281/zenodo.25220579, "One Object, Three Frames" 1.10.0 10.5281/zenodo.25220585, QAM paper 1.7.0 10.5281/zenodo.25220584. Preparation merged as PR #984 (6645805e). Preparation on branch `claude/project-thread-m18ctg` (Claude Opus 5.5, cloud thread "Version v5.14.0 vorbereiten"). The release procedure of v5.13.0 (`release/v5.13.0/README.md`) is the template. This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
 
 - Target version: v5.14.0 (full Companion only, as from v5.7.0).
-- Version DOI: to be reserved, as a new version of 10.5281/zenodo.25072237 (the v5.13.0 record; from the reservation on only `deposition_id`).
+- Version DOI: https://doi.org/10.5281/zenodo.25220578 (deposition 25220578, a new version of 10.5281/zenodo.25072237).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.13.0, DOI 10.5281/zenodo.25072237, published 11 December 2026 (package source commit 4bfe72db7eb1813dbd4e644328e7332bda044675, PR #905).
 - Planned same-day cross-linked editions (standing rule): German preprint 0.13.0 (new version of 25072236), "One Object, Three Frames" 1.10.0 (new version of 25072238), QAM paper 1.7.0 (new version of 25072241).
@@ -29,7 +29,7 @@ Seed list after these layers: **6 numbers, 1 bit, 8 structural settings** (uncha
 
 ## Validation done in the preparation
 
-- Register: `python -m qam.recipes.prediction_register verify` green; `qam/recipes/test_prediction_register.py` and `qam/boot` passed (new class `RegisterV5140`); frozen hash of the prep-state register `9c11b997a2c6f502739798dcf91a3d87cd3de0ccd55303c482235f6641a9e949` (changes once when the reserved DOIs are stamped in); research MCP check: v5.13.0 → v5.14.0 consistent, 27 unchanged, no dependency row moved; kernel-v5 boot passed.
+- Register: `python -m qam.recipes.prediction_register verify` green; `qam/recipes/test_prediction_register.py` and `qam/boot` passed (new class `RegisterV5140`); frozen hash of the prep-state register `9c11b997a2c6f502739798dcf91a3d87cd3de0ccd55303c482235f6641a9e949`, after stamping the reserved DOIs `7109c5483160f383bae5f92432d61a910f56c0ae7c27b42de315501c9dc0cb38`; research MCP check: v5.13.0 → v5.14.0 consistent, 27 unchanged, no dependency row moved; kernel-v5 boot passed.
 - Articles built locally (TeX Live, 3× pdflatex): see the PR for page counts and warnings.
 - `python tools/release_check.py`: see the PR.
 
