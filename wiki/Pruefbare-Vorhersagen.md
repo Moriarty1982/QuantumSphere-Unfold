@@ -236,3 +236,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r114.** H604 (k877) als Runde v5-r114 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Strafe mit der Zeitumkehr C ist die um π/2 gedrehte J_B-Strafe, der Winkel der Stelle bleibt gesetzt). Register v5.14.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r115.** H605 (k878) als Runde v5-r115 im Companion: keine neue testbare Vorhersage (nur umbenannt: der Rand des stabilen Bands der Strafe ist sin θ* = 1/(4λ), die Stärke λ und der Winkel der Stelle bleiben gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r116.** H606 (k879) als Runde v5-r116 im Companion: keine neue testbare Vorhersage (nur umbenannt: λ = ½ heißt „T-Zweig ruht“ bzw. „Rand = Jordan-Punkt bei Frequenz 0“, die Stärke λ und der Winkel der Stelle bleiben gesetzt). Register v5.14.0 unverändert.
