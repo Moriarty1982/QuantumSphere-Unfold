@@ -51,3 +51,11 @@ no certificate for a contradiction (\texttt{False}) & \texttt{no\_false\_certifi
 The formalisation follows the definitions in the main text of the research project, with simplifications: addresses are natural
 numbers, the log carries no pointers, and cloning and merging of stores are not included. The Python executor has a different
 instruction set (it includes \texttt{READOUT} and \texttt{RUN\_TAPE}), and that it behaves like this model is not proved.
+
+\paragraph{Identities of the research record} (\texttt{formal/QSFormal}). The same package also holds modules that check single
+identities used in the research record, not properties of QAM. An example is the module \texttt{Sedenion} (Companion round v5-r99): it
+builds the sedenions over the integers by the Cayley--Dickson recursion and proves a list of basis identities (squares of the units,
+associators of chosen triples, the products of a quaternion-like triple) by the kernel's \texttt{decide}, without \texttt{sorry},
+\texttt{admit} or \texttt{native\_decide}, so that no compiled code is trusted. Such a proof checks a computation independently of the
+Python code that first produced it; it does not change the status of any statement in a record, and the sampled checks behind the same
+findings remain Python only.

@@ -1,4 +1,4 @@
-"""Machine-checkable prediction registers (v4.10.0-r75 for v5.6.0, v4.10.0-r80 for v5.7.0, v4.10.0-r85 for v5.8.0, v5-r05 for v5.9.0, v5-r18 for v5.10.0, v5-r28 for v5.11.0, v5-r43 for v5.12.0, v5-r78 for v5.13.0).
+"""Machine-checkable prediction registers (v4.10.0-r75 for v5.6.0, v4.10.0-r80 for v5.7.0, v4.10.0-r85 for v5.8.0, v5-r05 for v5.9.0, v5-r18 for v5.10.0, v5-r28 for v5.11.0, v5-r43 for v5.12.0, v5-r78 for v5.13.0, v5-r113 for v5.14.0).
 
 The register in ``data/register_v5_6_0.json`` copies r75.2-r75.4 of the
 Companion, ``data/register_v5_7_0.json`` copies r80.2-r80.5 (successor; r75 stays
@@ -8,7 +8,8 @@ v5.7.0 unchanged, inputs restated after r82-r84), ``data/register_v5_9_0.json`` 
 v5-r18.2-v5-r18.4 (every row and dependency row of v5.9.0 unchanged, inputs restated after v5-r06 to v5-r17), ``data/register_v5_11_0.json`` copies
 v5-r28.2-v5-r28.4 (26 rows and every dependency row of v5.10.0 unchanged, one row corrected in wording, inputs restated after v5-r19 to v5-r27), ``data/register_v5_12_0.json`` copies
 v5-r43.2-v5-r43.4 (every row and every dependency row of v5.11.0 unchanged, no correction, inputs restated after v5-r29 to v5-r42), ``data/register_v5_13_0.json`` copies
-v5-r78.2-v5-r78.4 (every row and every dependency row of v5.12.0 unchanged, no correction, no input restated after v5-r44 to v5-r77): every prediction is its own entry with version, DOI, fixing date,
+v5-r78.2-v5-r78.4 (every row and every dependency row of v5.12.0 unchanged, no correction, no input restated after v5-r44 to v5-r77), ``data/register_v5_14_0.json`` copies
+v5-r113.2-v5-r113.4 (every row and every dependency row of v5.13.0 unchanged, no correction; the setting swap Z4 of v5-r83.3 not applied, author decision of 15 Dec 2026): every prediction is its own entry with version, DOI, fixing date,
 deciding data, refutation criterion and the classification of its inputs
 (derived / set / measured / post hoc).  Each entry has a SHA-256 hash over its
 content, its dependency row and the version identity; the register hash covers
@@ -35,6 +36,7 @@ Criteria without a numerical form are returned as guards, never decided.
     python -m qam.recipes.prediction_register show Full-delta --version v5.11.0
     python -m qam.recipes.prediction_register show Full-delta --version v5.12.0
     python -m qam.recipes.prediction_register show Full-delta --version v5.13.0
+    python -m qam.recipes.prediction_register show Full-delta --version v5.14.0
 """
 
 import argparse
@@ -52,11 +54,13 @@ from qam.store.blindness import blindness_findings
 DATA = Path(__file__).resolve().parent / "data"
 REGISTERS = {"v5.6.0": "register_v5_6_0.json", "v5.7.0": "register_v5_7_0.json", "v5.8.0": "register_v5_8_0.json",
              "v5.9.0": "register_v5_9_0.json", "v5.10.0": "register_v5_10_0.json", "v5.11.0": "register_v5_11_0.json",
-             "v5.12.0": "register_v5_12_0.json", "v5.13.0": "register_v5_13_0.json"}
+             "v5.12.0": "register_v5_12_0.json", "v5.13.0": "register_v5_13_0.json",
+             "v5.14.0": "register_v5_14_0.json"}
 QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam", "v5.7.0": "register_v5_7_0.qam", "v5.8.0": "register_v5_8_0.qam",
                "v5.9.0": "register_v5_9_0.qam", "v5.10.0": "register_v5_10_0.qam", "v5.11.0": "register_v5_11_0.qam",
-               "v5.12.0": "register_v5_12_0.qam", "v5.13.0": "register_v5_13_0.qam"}
-LATEST = "v5.13.0"
+               "v5.12.0": "register_v5_12_0.qam", "v5.13.0": "register_v5_13_0.qam",
+               "v5.14.0": "register_v5_14_0.qam"}
+LATEST = "v5.14.0"
 CORRECTIONS = "register_corrections.json"
 # Frozen register hashes.  Changing a published register must fail here; a new
 # version gets a new file and a new line (r75.1(c)).  v5.7.0 is frozen at its Stand of
@@ -66,7 +70,8 @@ CORRECTIONS = "register_corrections.json"
 # of 2 Dec 2026 (v5-r05) with the reserved DOI and companion records entered on 2 Dec 2026 (package commit to be set).  v5.10.0 is frozen at its Stand
 # of 4 Dec 2026 (v5-r18) with the reserved DOI and companion records entered on 4 Dec 2026 (package commit to be set).  v5.11.0 is frozen at its Stand
 # of 5 Dec 2026 (v5-r28); v5.12.0 at its Stand of 7 Dec 2026 (v5-r43) with the reserved DOIs entered on 7 Dec 2026 (package commit to be set); v5.13.0 at its Stand
-# of 10 Dec 2026 (v5-r78) with "to be reserved" as DOI (stamping the reserved DOIs changes the hash once).
+# of 10 Dec 2026 (v5-r78) with "to be reserved" as DOI (stamping the reserved DOIs changes the hash once); v5.14.0 at its Stand of 15 Dec 2026 (v5-r113) with "to be reserved"
+# as DOI (four full-model rows moved by the setting swap Z4, v5-r83.3; stamping changes the hash once).
 FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a2669d",
           "v5.7.0": "6ac9a4be6c4755c3a93f926dc188e50e8e05bd35188e0b8939949fc7338f0d2e",
           "v5.8.0": "f5d493568f4612adca5dac0b2ff3ed819bd77fcc0f7616d70aa4754f709e31ca",
@@ -74,7 +79,8 @@ FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a
           "v5.10.0": "79bcd464dfd44a1caa3c7da5282615111b4c1cc3416648d9ec1f3e85ef5f2eb5",
           "v5.11.0": "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3",
           "v5.12.0": "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205",
-          "v5.13.0": "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9"}
+          "v5.13.0": "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9",
+          "v5.14.0": "7109c5483160f383bae5f92432d61a910f56c0ae7c27b42de315501c9dc0cb38"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")
