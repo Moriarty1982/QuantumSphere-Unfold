@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · Runde v5-r110 (H602, k875, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #980 (gemergt 95519edd, CI grün)
+
+- **Modell:** Hypothese, Vorab (Commit d6510929, vor der Rechnung), Rechnung k875, Wolfram k875b, Nachtrag k875c, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H602 (k875, OP1, Karte nach H601 „Strafe mitdrehen mit θ“):** **widerlegt** (nach Wortlaut der Vorab-Regel). Die mitgedrehte Strafe S(θ) J_B S(θ)ᵀ trägt den Deckel bei jedem θ (charakteristisches Polynom (1 + x²)³², 16 Jordan-Blöcke je Vorzeichen, 480 Läufe stabil), aber nur als fester J_B im gedrehten Rahmen (Konjugation, nicht blind). Bei den Bestandswinkeln bricht J_B(θ) die Klein-Gruppe mit festen X, J_L (schließt nur bei θ ∈ πℤ) und wirkt auf dem Kern als Spiegelung am Strahl 45° − 3θ/2; Fixstrahlen 45°/135° nur beim Re-Baumwert, nicht im Im-Sektor, nicht beim gemessenen φ (Z2 ginge verloren). Keine Fundstelle führt den Frame-Tausch mitgedreht oder legt den Winkel der Stelle auf θ ≡ 0 mod π. Nachträglich: feste Strafe für kleine |θ| stabil ohne Jordan-Block (Kante λ-abhängig). Python 4 PASS / 4 FAIL (b-Prüfungen), Wolfram W0–W3 exakt.
+- **Dateien:** `notes/research/strafe_mitgedreht_h602/`, Label `sec:v5-r110-rotated-penalty`.
+- **Buchführung:** Seed-Liste gleich (6/1/8), „Kompensator als Strafe auf das Feld“ und der Winkel der Stelle bleiben gesetzt; Register v5.13.0 unverändert; OP1–OP5 offen; LaTeX nicht gebaut; Artikel nicht nachgezogen.
+- **Stand:** Nächste Runde v5-r111; freie Nummern voraussichtlich H603, k876. Möglicher Folgetest: hat die Stelle einen eigenen Winkel (legt eine Bestandsgröße θ der Stelle auf πℤ)?
+
 ## 15.12.2026 · Runde v5-r109 (H601, k874, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #979 (gemergt a1708227, CI grün)
 
 - **Modell:** Hypothese, Vorab (Commit fb06ae24, vor der Rechnung), Rechnung k874, Wolfram k874b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
