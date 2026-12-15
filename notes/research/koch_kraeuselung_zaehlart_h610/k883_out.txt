@@ -1,0 +1,29 @@
+D_Koch = 1.261859507, d_K = 1+D_Koch = 2.261859507; Fenster beta 0.549070..0.549780
+Kontrolle D_M = 1.864699765 (gamma_L 1.8646998), beta = 0.549405641
+PASS Kontrolle D_M = gamma_L auf 1e-6
+K1 Einbettung d_K:
+  w=1: D=1.268493, sum w r^dK = 0.335562, sum w r^2 = 0.434668, passt in d_K: True
+  w=2: D=1.864700, sum w r^dK = 0.671123, sum w r^2 = 0.869336, passt in d_K: True
+  w=3: D=2.268794, sum w r^dK = 1.006685, sum w r^2 = 1.304004, passt in d_K: False
+  w=4: D=2.576858, sum w r^dK = 1.342246, sum w r^2 = 1.738672, passt in d_K: False
+  w=5: D=2.826617, sum w r^dK = 1.677808, sum w r^2 = 2.173340, passt in d_K: False
+PASS a: K1 groesste ganze Kopienzahl w = 2
+K2 gekraeuseltes Spektrum:
+  e=DK/2  (0.630930), g=2    : D=2.383397593, beta=0.639435863, im Fenster: False, |beta-1/2 ln3|=9.01e-02, |D-gL|=5.19e-01
+  e=DK/2  (0.630930), g=2j+1 : D=2.909944789, beta=0.698916179, im Fenster: False, |beta-1/2 ln3|=1.50e-01, |D-gL|=1.05e+00
+  e=DK    (1.261860), g=2    : D=1.653133580, beta=0.496159657, im Fenster: False, |beta-1/2 ln3|=5.31e-02, |D-gL|=2.12e-01
+  e=DK    (1.261860), g=2j+1 : D=1.859970386, beta=0.548353955, im Fenster: False, |beta-1/2 ln3|=9.52e-04, |D-gL|=4.73e-03
+  e=1/DK  (0.792481), g=2    : D=2.108556054, beta=0.597172056, im Fenster: False, |beta-1/2 ln3|=4.79e-02, |D-gL|=2.44e-01
+  e=1/DK  (0.792481), g=2j+1 : D=2.500206661, beta=0.654679438, im Fenster: False, |beta-1/2 ln3|=1.05e-01, |D-gL|=6.36e-01
+  e=2/DK  (1.584963), g=2    : D=1.473827866, beta=0.437648617, im Fenster: False, |beta-1/2 ln3|=1.12e-01, |D-gL|=3.91e-01
+  e=2/DK  (1.584963), g=2j+1 : D=1.620375713, beta=0.486570316, im Fenster: False, |beta-1/2 ln3|=6.27e-02, |D-gL|=2.44e-01
+K3 Koch als Regel:
+  D_Koch: D=1.261859507, beta=0.340252528, im Fenster: False
+  1+D_Koch: D=2.261859507, beta=0.621974925, im Fenster: False
+Treffer im Fenster: 0 von 10
+Zufall: Anteil mit >= max(Treffer,1) = 0.0140; mittlere Trefferzahl 0.0170
+FAIL b1: Treffer im Fenster und p <= 0.05
+FAIL b2: exakte Identitaet (beta = 1/2 ln3 oder D = gamma_L)
+Identitaeten: D_Koch*log2(3) = 2.000000000000; ln2/D_Koch = 0.549306144334 = 1/2 ln3 0.549306144334
+D_M fuer beta = 1/2 ln3: 1.864251275; D(w=3) - d_K = 0.006935
+Ergebnis: 2 PASS, 2 FAIL
