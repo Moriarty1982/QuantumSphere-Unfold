@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · H606 (k879) Verstimmung = Frequenz, Runde v5-r116 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
+- **Ergebnis:** H606 (Vorab 6df90b47) nur umbenannt: λ = ½ hat zwei exakte gleichwertige Fassungen, (i) ℂ-linearer Teil S0 + 2λ·1 hat Eigenwerte ±|k| + 2λ, der T-Zweig ruht bei Energie 0; (ii) der Rand sin θ* = 1/(4λ) ist ein Jordan-Punkt bei Frequenz 0 (alg. 32, geom. 16, Wolfram exakt). b1 (PSD-Schwelle) nie erreicht (bei θ = 0 min. Eigenwert 2λ − √(4λ²+1) < 0), b2 (|G|-gewichtete Strafe) gibt sin θ* = 1/(2√3), nicht 1/6. Keine Bestandsstelle legt λ in Einheiten der Frequenz fest.
+- **PR #990 gemergt** (37722432), Runde v5-r116, Label sec:v5-r116-detuning-equals-frequency, Ordner notes/research/verstimmung_frequenz_h606/ und v5_r116_verstimmung_frequenz/. Seed-Liste gleich (6/1/8), Register v5.14.0 unverändert, OP1–OP5 offen.
+- **Nächste freie Nummern:** H607, k880, v5-r117 (vor Vergabe prüfen).
+- **Nächster Schritt:** Entscheidungskarte an Marc (T-Zweig ruht = Lichtpunkt P? / Stelle längs der Tiefe / anderes).
+
 ## 15.12.2026 · H605 (k878) Bandränder der Strafe gegen λ, Runde v5-r115 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
