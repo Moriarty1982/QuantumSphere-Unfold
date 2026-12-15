@@ -1,0 +1,15 @@
+m=1: g(1/2..2)=[1, 0, 0, 0]  D_m=0.0  in (m-1,m]: False  beta=nan
+m=2: g(1/2..2)=[2, 2, 2, 2]  D_m=1.86469976460937  in (m-1,m]: True  beta=0.549405641
+m=3: g(1/2..2)=[3, 5, 7, 9]  D_m=2.5785106361116  in (m-1,m]: True  beta=0.6641598227
+m=4: g(1/2..2)=[4, 9, 16, 25]  D_m=3.0643899252697  in (m-1,m]: True  beta=0.7126859258
+m=5: g(1/2..2)=[5, 14, 30, 55]  D_m=3.43802732151021  in (m-1,m]: False  beta=0.7411810351
+m=6: g(1/2..2)=[6, 20, 50, 105]  D_m=3.74339735806958  in (m-1,m]: False  beta=0.7605006759
+Moran D_2, D_3: 1.86469976461 2.26879432712
+PASS a: m=2 gibt D=gamma_L<=2, w_max(2)=2
+m mit D_m in (m-1,m]: [2, 3, 4]
+FAIL b1: nur m=2 liegt in (m-1,m]
+m=3: beta=0.6641598227, |D_m-D_P|=0.42701
+m=4: beta=0.7126859258, |D_m-D_P|=0.912889
+FAIL b2: m=3/4 im Fenster oder = D_P
+letzter Term m=6 bei D_6: 1.8764e-2590
+1 PASS, 2 FAIL
