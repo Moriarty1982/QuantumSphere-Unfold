@@ -16379,3 +16379,90 @@ R_{\rm glob}^{(v5\text{-}r124,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r125: Which Surface Carries Three Copies per Scale (H615)}
+\addcontentsline{toc}{section}{v5-r125: Which Surface Carries Three Copies per Scale (H615)}
+\label{sec:v5-r125-three-copies-per-scale}
+% ============================================================================
+
+\paragraph{Purpose.}
+H610 and H611 left open which surface carries three copies per scale instead of two.  H615 (k888), choice of the author and follow-up of H610/H611 (strand OP1), asks this question with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H615 and k888, fixed in advance against main and the open branches (advance note commit 97b13ade before the calculation).  This layer is v5-r125, after v5-r124.
+
+\noindent\textbf{Source-only status.}
+This v5-r125 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H615 is an exploration H-number, not a register row.
+
+Notation: \(D_w\) the Moran dimension for \(w\) copies per scale (units of the \(T\) quantum); \(\delta_J\) the Julia dimension of H611; \(d_K\) the Koch surface of H610; dictionary of H614: \(\cosh2\varepsilon=r\), \(t=\tanh\varepsilon\), \(\lambda=t/2\).
+
+\subsection*{v5-r125 strand: copies per scale (H615)}
+\label{subsec:v5-r125-strand}
+
+\paragraph{Test H615 / v5-r125.1 (strand OP1, which surface carries three copies per scale, k888; folder \texttt{drei\_\allowbreak kopien\_\allowbreak skala\_\allowbreak h615/}; advance note \texttt{Vorab\_\allowbreak H615\_\allowbreak Drei\_\allowbreak Kopien\_\allowbreak Skala.md} before the calculation; dated 15 December 2026).  Renamed only (by the wording of the advance rule; a met, b1, b2 and c not met; expectation confirmed, not blind); Python and Wolfram.}
+a (two tools, \(12\) digits agree), met (L1): \(D_w=1.268493,\ 1.864700\,(=\gamma_L),\ 2.268794,\ 2.576858,\ 2.826617,\ 3.037014\) for \(w=1,\dots,6\); \(D_P=2.151501\).  In the fixed list exactly \(1+\delta_J=2.2962\) carries \(w_{\max}=3\), at a distance \(0.0274\) above the threshold \(D_3\).  The Koch surface \(d_K\), \(D_P\) and \(d=2\) carry \(2\); \(1+\log_23\) and \(2\delta_J\) carry \(4\); \(d=3\) (the \(P\) step of the ladder) and \(1+D_M\) carry \(5\); \(1+D_P\) carries \(6\).  The number of copies follows the chosen surface: ``three copies'' means ``a surface in the band \([2.2688,\,2.5769)\)''.
+b1 (L2), not met: \(\beta(D_3)=0.623020\) lies far above window A.  Dictionary of H614: \(t/T=0.623020\) (identical to \(\beta\), because \(\tanh(\tfrac12\operatorname{arcosh}q)=\sqrt{(q-1)/(q+1)}\) exactly, Wolfram), \(t/M=0.312668\) (\(\lambda=0.156334\)), \(t/P=0.162896\) (\(\lambda=0.081448\)).  No target (\(t\in\{\tfrac12,1\}\), \(\lambda\in\{\tfrac14,\tfrac12\}\)) within \(10^{-3}\), \(0\) hits; the null model (\(2000\) values \(D\in[2,3]\), seed \(615\)) is therefore moot.
+b2, not met: smallest distance to a stock number or a target \(6.9\cdot10^{-3}\) (\(D_3-d_K\), already known from H610).
+c (stock), not met: no stock passage reads the three \(G_2\) copies (H237) or \(\psi\) as copies per scale of the counting equation; there they are generations or copies of the field equation (``copy = generation'').  No stock passage carries a counting surface with \(d\) in the band; the Julia set stands only as boundary readout or diagnostic (k249, H611).
+\emph{Afterwards, no finding.}  The identity \(t/T=\beta(D)\) shows that the H614 dictionary against \(T\) and the Moran reading \(\beta^2=(D-1)/(D+1)\) are the same formula.
+\emph{Set and derived.}  Derived (numerical, two tools): \(D_w\), the inventory, the readings, the identity \(t/T=\beta\).  Set: the packing condition for a non-integer \(d\) (heuristic), the list of surfaces, the readings.  Determined backwards: nothing.
+\emph{Tools.}  Python (\texttt{k888\_\allowbreak test\_\allowbreak h615.py}, output \texttt{k888\_\allowbreak out.txt}) and Wolfram Language (\texttt{k888b\_\allowbreak gegenprobe.wl}, output \texttt{k888b\_\allowbreak out.txt}).  Qiskit and the HDL comparison not applicable.
+
+\subsection*{v5-r125 frames}
+\label{subsec:v5-r125-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H615 (k888, surface carrying three copies per scale) & Moran dimensions \(D_w\) in units of the \(T\) quantum (convention F); invariant: the thresholds \(D_w\); translated: \(\cosh2\varepsilon=r\), \(t=\tanh\varepsilon\), \(\lambda=t/2\) (set), compared with the targets \(t\in\{\tfrac12,1\}\), \(\lambda\in\{\tfrac14,\tfrac12\}\) & H610, H611, H614\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r125 status}
+\label{subsec:v5-r125-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r125\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); the counting postulate (weight \(2\), Casimir surface) stays set\\
+H615 (k888, surface carrying three copies per scale) & renamed only by the wording (a met; b1, b2 and c not met): only \(1+\delta_J=2.2962\) carries three copies, \(\beta(D_3)=0.6230\) far above window A, no target within \(10^{-3}\); no counting surface in the band in the stock\\
+\(\beta_{\rm sym}\), \(\tfrac12\ln3\) & \(\beta_{\rm sym}\) stays counting postulate, \(\tfrac12\ln3\) alternative reading\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r126, free numbers probably H616, k889 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r125 notes}
+\label{subsec:v5-r125-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{drei\_\allowbreak kopien\_\allowbreak skala\_\allowbreak h615/\allowbreak} (H615, k888, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r125 ledger and guard update}
+\label{subsec:v5-r125-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r125}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r125,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r125}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

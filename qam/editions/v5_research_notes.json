@@ -2296,5 +2296,18 @@
     ],
     "guard": "Status of the counting at the light point as a rate of the penalty (H614) after layer v5-r124",
     "obligation": "refuted (by the wording of the advance rule; b, b2 and c not met; expectation of the hand calculation confirmed, not blind); a met (two tools, 12 digits): gamma_T = 0.127384023140948, gamma_M = 0.237532957965921, gamma_P = 0.274066858232830; control M/T gives t = 0.549405640975 = beta_sym (stock reproduced); P/T gives r = 2.15150103973, t = 0.604468174270, lambda = 0.302234; P/M gives t = 0.267228534233, lambda = 0.133614; no target (t = 1, lambda = 1/4, 1/2) within 1e-3; the P compensator accepts all 2j+1 states, its projector is the identity and the penalty vanishes for every lambda (no pair term, no Jordan block); the light point at t = 1 needs infinite rapidity while the P counting gives a finite ratio (known residual tension: HC of P is not a limit); c not met: no stock passage connects the P counting with lambda, |k|, penalty or compensator weight; afterwards, no finding, not tested: gamma_P lies 6.4e-4 from beta_sym/2 = 0.274703 and gamma_M/gamma_P = 0.866697 lies 6.7e-4 from sqrt(3)/2, likely chance among many combinations; seed list unchanged (6 numbers, 1 bit, 8 settings); register v5.14.0 unchanged; OP1-OP5 open."
+  },
+  {
+    "id": "layer-v5-r125-three-copies-per-scale",
+    "path": "notes/research/drei_kopien_skala_h615/Ergebnis_H615_Drei_Kopien_Skala.md",
+    "title": "Layer v5-r125: which surface carries three copies per scale (H615)",
+    "excerpt": "Urteil: Nur umbenannt (nach Wortlaut der Vorab-Regel; a erfüllt, b1, b2 und c nicht erfüllt",
+    "assumptions": [
+      "One test of 15 December 2026 (H615, k888; advance note commit 97b13ade before the calculation; follow-up of H610/H611, choice of the author; numbers fixed against main and open branches).",
+      "Python as main computation, Wolfram Language as independent cross-check (12 digits agree).",
+      "Moran form D_w (units of the T quantum); dictionary of H614 (cosh 2 eps = ratio, t = tanh eps, lambda = t/2); the packing condition for a non-integer d and the list of surfaces are set."
+    ],
+    "guard": "Status of the surface carrying three copies per scale (H615) after layer v5-r125",
+    "obligation": "renamed only (by the wording of the advance rule; a met; b1, b2 and c not met; expectation confirmed, not blind); D_w = 1.268493, 1.864700 (= gamma_L), 2.268794, 2.576858, 2.826617, 3.037014 for w = 1..6, D_P = 2.151501; in the fixed list exactly 1 + delta_J = 2.2962 carries three copies (0.0274 above D_3), so three copies means a surface in the band [2.2688, 2.5769); b1 not met: beta(D_3) = 0.623020 far above window A, dictionary of H614 t/T = 0.623020 (= beta, identity), t/M = 0.312668 (lambda = 0.156334), t/P = 0.162896 (lambda = 0.081448), no target (t in {1/2, 1}, lambda in {1/4, 1/2}) within 1e-3, 0 hits; b2 not met: smallest distance to a stock number 6.9e-3 (D_3 - d_K, known from H610); c not met: no stock passage reads the three G2 copies (H237) or psi as copies per scale of the counting equation and none carries a counting surface in the band; afterwards, no finding: t/T = beta(D); seed list unchanged (6 numbers, 1 bit, 8 settings); register v5.14.0 unchanged; OP1-OP5 open."
   }
 ]
