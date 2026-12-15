@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · v5.14.0 veröffentlicht (alle vier Werke) · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Vermerke von Claude Sonnet (Subagent).
+- **Ergebnis:** Am 15.12.2026 (ca. 03:35 UTC) mit Freigabe des Autors („veröffentlichen“) veröffentlicht, gemeinsam und gegenseitig verlinkt: Companion v5.14.0 10.5281/zenodo.25220578 (Concept 10.5281/zenodo.19210728; Runden v5-r79 bis v5-r112, Register v5-r113 mit allen 27 Zeilen und allen Abhängigkeitszeilen unverändert, Z4 bleibt ⅔; Paketquellstand eaa00b849ba360ee4ea95705b4edd5fd792a1974, Merge von PR #986 (Trennstelle in einer Tabelle von v5-r80, weil die Paketprüfung 3 Overfull-Boxen meldete); Vorbereitung PR #984, DOI-Stempel PR #985; paired-Bau Run 49460077327, Upload-Run 49460351355, Publish-Run 49461528982), deutscher Preprint 0.13.0 10.5281/zenodo.25220579 (188 Seiten, Run 49458999059), „One Object, Three Frames“ 1.10.0 10.5281/zenodo.25220585 (125 Seiten, Run 49459010907), QAM-Paper 1.7.0 10.5281/zenodo.25220584 (65 Seiten, Run 49459001648). Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen.
+- **Nachgezogen (dieser Stand):** AGENTS.md (Baseline v5.14.0), `release/v5.14.0/README.md`, `release/preprint-de-v0.13.0/README.md`, `paper/preprint-de/README.md`, `paper/qam-standalone/README.md`, Wiki (Forschungsstand, Versionen-und-Quellen, Pruefbare-Vorhersagen, Hinweise-fuer-LLMs, Home, Wiki-Pflege), `llm/Modell-Einsatz.md`. Vorschau aller vier veröffentlichten Records geprüft (zenodo-fix-preview, apply=false, Runs 49462421868, 49462430311, 49462438741, 49462447202): korrekt.
+- **Offen:** Tags v5.14.0, preprint-de-v0.13.0, physics-paper-v1.10.0, qam-paper-v1.7.0 samt GitHub-Releases werden am 15.12. auf eaa00b84 gesetzt (Remote Control); OP-Register #17 wird mit Release-Kommentar nachgezogen, alle OP bleiben offen.
+- **Nächster Schritt:** nächste Runde v5-r114 bzw. Forschung (OP1 offen). Freie Nummern: v5-r114, H604, k877.
+
 ## 15.12.2026 · Vorbereitung v5.14.0 (Runde v5-r113, Register; Z4 bleibt ⅔) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-m18ctg · Draft-PR #984
 
 - **Modell:** Claude Opus 5.5 (Denktiefe nicht dokumentiert).

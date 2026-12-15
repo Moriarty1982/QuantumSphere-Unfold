@@ -464,6 +464,9 @@ Die Tests H446 bis H449 und die Streichung des Bits B2 stehen als Runde v5-r21 i
 ### Artikelstand v5-r40 (07.12.2026)
 Der deutsche Preprint (Entwurf nach 0.10.0) und „One Object, Three Frames“ (Entwurf nach 1.7.0) geben zusätzlich den Stand der Companion-Runde v5-r40 wieder (Punkte 60 bis 63; Quellstand), je als kurzer Absatz beim OP5-Lauf im Sonden-Raum und als Eintrag im Anhang „Nächste Fassung“. Fassungsnummern, DOIs und Register unverändert.
 
+### Artikelstand v5-r113 (15.12.2026, veröffentlicht 15.12.2026 mit v5.14.0)
+Der deutsche Preprint 0.13.0, „One Object, Three Frames“ 1.10.0 und das QAM-Paper 1.7.0 sind auf den Stand der Runden v5-r79 bis v5-r112 und des Registers v5-r113 gebracht und am 15.12.2026 zusammen mit dem Companion veröffentlicht (Preprint 0.13.0 10.5281/zenodo.25220579, 188 Seiten; OOTF 1.10.0 10.5281/zenodo.25220585, 125 Seiten; QAM-Paper 1.7.0 10.5281/zenodo.25220584, 65 Seiten; Register v5.14.0, Z4 bleibt ⅔; Haupttext = aktueller Stand, Anhang „Änderungen je Version“ erweitert). Companion v5.14.0: 10.5281/zenodo.25220578.
+
 ### Artikelstand v5-r78 (10.12.2026, veröffentlicht 11.12.2026 mit v5.13.0)
 Der deutsche Preprint 0.12.0, „One Object, Three Frames“ 1.9.0 und das QAM-Paper 1.6.0 sind auf den Stand der Runden v5-r44 bis v5-r78 gebracht und am 11.12.2026 zusammen mit dem Companion veröffentlicht (Preprint 0.12.0 10.5281/zenodo.25072236, 172 Seiten; OOTF 1.9.0 10.5281/zenodo.25072238, 116 Seiten; QAM-Paper 1.6.0 10.5281/zenodo.25072241, 63 Seiten) (H530–H543, Register v5.13.0; Haupttext = aktueller Stand, Anhang „Änderungen je Version“ erweitert). Companion v5.13.0: 10.5281/zenodo.25072237.
 

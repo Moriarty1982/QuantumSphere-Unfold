@@ -1,7 +1,7 @@
 # Deutscher Preprint, Fassung 0.13.0: Release-Paket
 
-**Status (15.12.2026): Version-DOI 10.5281/zenodo.25220579 am 15.12.2026 reserviert (Deposition 25220579), endgültig gebaut; Upload und Veröffentlichung nur mit Freigabe des Autors.**
-Gemeinsam und gegenseitig verlinkt: Companion v5.14.0 10.5281/zenodo.25220578, „One Object, Three Frames“ 1.10.0 10.5281/zenodo.25220585 und QAM-Paper 1.7.0 10.5281/zenodo.25220584.
+**Status (15.12.2026): veröffentlicht am 15.12.2026 mit Freigabe des Autors** ([Record 25220579](https://zenodo.org/records/25220579), Version-DOI 10.5281/zenodo.25220579, 188 Seiten; Publish-Run 49458999059, Quellstand eaa00b849ba360ee4ea95705b4edd5fd792a1974).
+Gemeinsam und gegenseitig verlinkt veröffentlicht: Companion v5.14.0 10.5281/zenodo.25220578, „One Object, Three Frames“ 1.10.0 10.5281/zenodo.25220585 und QAM-Paper 1.7.0 10.5281/zenodo.25220584.
 Concept-DOI 10.5281/zenodo.24405552; Vorgänger 0.12.0 vom 11.12.2026, [Record 25072236](https://zenodo.org/records/25072236), DOI 10.5281/zenodo.25072236 (172 Seiten). Ältere Fassungen bleiben sichtbar. Weiter nur `deposition_id`.
 
 - Quelle: `paper/preprint-de/` (Fassung 0.13.0; `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi` und `\qampapervdoi` gesetzt, Titelseite „Fassung 0.13.0 · 15. Dezember 2026“; Literatur-Links
