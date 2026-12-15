@@ -222,3 +222,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 14.12.2026, v5-r107.** H599 (k872) als Runde v5-r107 im Companion: keine neue testbare Vorhersage (die Stelle steht nur in der Feldzeit Z2; trägt teilweise, Paarform und Stärke gesetzt). Register v5.13.0 unverändert.
 
 **Nachtrag vom 14.12.2026, v5-r108.** H600 (k873) als Runde v5-r108 im Companion: keine neue testbare Vorhersage (die Stelle liegt bei einer Strafe auf das Feld exakt auf dem Deckel, die Strafe selbst ist gesetzt; trägt teilweise). Register v5.13.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r109.** H601 (k874) als Runde v5-r109 im Companion: keine neue testbare Vorhersage (widerlegt: das Mittelfeld um ein Kondensat gibt die Strafform nur mit instabiler Radialmode; die Strafe auf das Feld bleibt gesetzt). Register v5.13.0 unverändert.
