@@ -1,0 +1,11 @@
+(* Ausgabe k875b_gegenprobe.wl, ausgefuehrt 15.12.2026 ueber den Wolfram-MCP-Kernel (zwei Aufrufe: W0-W2, W3) *)
+W0 Klein fest: {True, True, True}
+W1 J_B(theta) auf Kern: {{Sin[3 t], Cos[3 t]}, {Cos[3 t], -Sin[3 t]}}
+W1 bei t=Pi/3: {{0, -1}, {-1, 0}} bei t=Pi/6: {{1, 0}, {0, -1}}
+W1 Rest gegen Spiegelung an 45-3t/2: {{0, 0}, {0, 0}}
+W2 |[J_B(pi/3),X]| = 6.4807406984078602310 exakt Sqrt[42]
+W2 J_B(t)=J_B fuer t in [0,4Pi]: t == 0 || t == 2 Pi || t == 4 Pi
+W3 theta=pi/3 mitgedreht lam=1/2: dim ker(A-i) = 16, dim ker(A-i)^2 = 32, charpoly = (1 + x^2)^32
+W3 theta=pi/3 fest J_B: max Re = 0.8555996771673521929692357662111763758432
+W3 Wurzeln fest: {-0.855599677167, -1.65289165028 I, 1.65289165028 I, 0.855599677167}
+(Hinweis: der Kernel meldete nur die harmlose Warnung Symbol::undefined2 fuer globale Symbole.)

@@ -1,0 +1,55 @@
+==========================================================================================
+Teil a: Strafe mit J_B(theta) = S J_B S^T, S = e^{theta G}
+==========================================================================================
+PASS a0: D_theta = S(theta) D_0 S(theta)^T (Einheiten), theta = 0.7
+   theta = 0               involution True, Zerlegung True, max Re (40 Laeufe) 5.16e-08
+   theta = pi/6            involution True, Zerlegung True, max Re (40 Laeufe) 5.95e-08
+   theta = pi/4            involution True, Zerlegung True, max Re (40 Laeufe) 4.76e-08
+   theta = pi/3            involution True, Zerlegung True, max Re (40 Laeufe) 5.07e-08
+   theta = pi/2            involution True, Zerlegung True, max Re (40 Laeufe) 5.22e-08
+   theta = 2pi/3           involution True, Zerlegung True, max Re (40 Laeufe) 4.83e-08
+   theta = 1               involution True, Zerlegung True, max Re (40 Laeufe) 5.35e-08
+   theta = sqrt2           involution True, Zerlegung True, max Re (40 Laeufe) 5.04e-08
+   theta = pi/6-2phi (Im)  involution True, Zerlegung True, max Re (40 Laeufe) 5.41e-08
+   theta = pi/3-2phi (Re)  involution True, Zerlegung True, max Re (40 Laeufe) 5.33e-08
+   theta = 2.5             involution True, Zerlegung True, max Re (40 Laeufe) 5.93e-08
+   theta = pi              involution True, Zerlegung True, max Re (40 Laeufe) 5.28e-08
+PASS a: fuer alle 12 theta Strafe = 2 lam + Vanti(J_B(theta), -2 lam) und stabil (max Re <= 1e-6) | max 5.95e-08
+   Vergleich fest J_B: theta = 0               max Re 2.994e-08, Anteil instabil 0.00
+   Vergleich fest J_B: theta = pi/6            max Re 6.327e-15, Anteil instabil 0.00
+   Vergleich fest J_B: theta = pi/4            max Re 6.434e-01, Anteil instabil 0.95
+   Vergleich fest J_B: theta = pi/3            max Re 8.550e-01, Anteil instabil 0.95
+   Vergleich fest J_B: theta = pi/2            max Re 1.000e+00, Anteil instabil 1.00
+   Vergleich fest J_B: theta = 2pi/3           max Re 8.556e-01, Anteil instabil 0.95
+   Vergleich fest J_B: theta = 1               max Re 8.264e-01, Anteil instabil 1.00
+   Vergleich fest J_B: theta = sqrt2           max Re 9.876e-01, Anteil instabil 1.00
+   Vergleich fest J_B: theta = pi/6-2phi (Im)  max Re 1.610e-15, Anteil instabil 0.00
+   Vergleich fest J_B: theta = pi/3-2phi (Re)  max Re 8.046e-01, Anteil instabil 1.00
+   Vergleich fest J_B: theta = 2.5             max Re 4.437e-01, Anteil instabil 0.85
+   Vergleich fest J_B: theta = pi              max Re 3.192e-08, Anteil instabil 0.00
+
+==========================================================================================
+Teil b: Bestandsaussagen mit J_B(theta) beim Bestandswinkel
+==========================================================================================
+PASS Bestand: {1, J_B, X, J_L} Klein-Gruppe (fest) | |J_B X - J_L| = 0.0e+00
+   Kern invariant unter G: True | G auf Kern: [[-0.0, 1.5], [-1.5, -0.0]]
+   Im-Sektor Baum (d=pi/12)     theta = 0.5235988: Kern-Leck 0.0e+00 | b1 Klein mit festem X,J_L: False (|[J,X]| 4.69e+00) | Fixstrahl(+1) 0.000000 deg | Kern-Eigenstrahlen [0.0, 90.0] | Raster-Fixpunkte [np.float64(0.0), np.float64(90.0)]
+   Im-Sektor gemessen           theta = 0.4444442: Kern-Leck 0.0e+00 | b1 Klein mit festem X,J_L: False (|[J,X]| 4.23e+00) | Fixstrahl(+1) 6.802837 deg | Kern-Eigenstrahlen [6.802837, 96.802837] | Raster-Fixpunkte [np.float64(6.8), np.float64(96.8)]
+   Re-Sektor Baum (d=pi/6)      theta = 1.0471976: Kern-Leck 0.0e+00 | b1 Klein mit festem X,J_L: False (|[J,X]| 6.48e+00) | Fixstrahl(+1) 135.000000 deg | Kern-Eigenstrahlen [45.0, 135.0] | Raster-Fixpunkte [np.float64(45.0), np.float64(135.0)]
+   Re-Sektor gemessen           theta = 0.9680430: Kern-Leck 0.0e+00 | b1 Klein mit festem X,J_L: False (|[J,X]| 6.20e+00) | Fixstrahl(+1) 141.802837 deg | Kern-Eigenstrahlen [51.802837, 141.802837] | Raster-Fixpunkte [np.float64(51.8), np.float64(141.8)]
+FAIL b (Im-Sektor Baum (d=pi/12)): b1 False, b2 False, b3 False | Fixstrahl 0.000000 deg
+FAIL b (Im-Sektor gemessen): b1 False, b2 False, b3 False | Fixstrahl 6.802837 deg
+FAIL b (Re-Sektor Baum (d=pi/6)): b1 False, b2 True, b3 True | Fixstrahl 135.000000 deg
+FAIL b (Re-Sektor gemessen): b1 False, b2 False, b3 False | Fixstrahl 141.802837 deg
+   Fixstrahl(+1) von J_B(theta) gegen 45 + 3theta/2: max Abw 8.69e+01 deg; gegen 45 - 3theta/2: 2.84e-14 deg
+PASS Formel: Fixstrahl von J_B(theta) auf dem Kern = 45 deg -+ 3 theta/2 (eine der beiden Vorzeichen-Konventionen)
+
+==========================================================================================
+Zusatz d: wann ist J_B(theta) = J_B, wann gilt b
+==========================================================================================
+   J_B(theta) = J_B fuer theta/pi in [np.float64(0.0), np.float64(2.0), np.float64(4.0)]
+   Kern-Fixstrahlen-Menge {45,135} fuer theta/pi in [np.float64(0.0), np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(4.0)]
+   [J_B(theta), X] = 0 fuer theta/pi in [np.float64(0.0), np.float64(1.0), np.float64(2.0), np.float64(3.0), np.float64(4.0)]
+   |J_B(theta) - J_B| auf Richtungen (theta = pi/6, pi/3): 2.1131 3.5707
+
+Zusammenfassung: 4 PASS, 4 FAIL
