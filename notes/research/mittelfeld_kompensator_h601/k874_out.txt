@@ -1,0 +1,41 @@
+PASS Probe: Mittelung der statischen Strafe gibt 2|F|^2 + Vanti(J_B, -2) wie H600
+==========================================================================================
+Teil a: L1 (C-linear, F^dag J_B F)
+==========================================================================================
+   Rang des antilinearen Teils (reell): [np.int64(2)]  Abstand zu c*Vanti-Form (rel.) min 0.990
+PASS a: L1, 20 Kondensate: antilinearer Teil Rang <= 4, nie proportional zur vollen J_B-Paarform
+PASS a: L1, theta = 0: kein Jordan-Block in 20 Faellen | Jordan in 0/20
+
+==========================================================================================
+Teil b: L2 (J_B antilinear, Re(F^T J_B F))
+==========================================================================================
+PASS b1: 50 Minimierungen landen bei J_B conj F0 = +-F0 (rel. Abw. <= 1e-6) | max 1.4e-08, Vorzeichen + 27 / - 23
+   p = (-1.0, 1.0, 0.3): r^2 = 1.2500000000, Hand -mu^2/(2(a0-2g)) = 1.2500000000
+   p = (-1.0, 2.0, 0.5): r^2 = 0.5000000000, Hand -mu^2/(2(a0-2g)) = 0.5000000000
+   p = (-1.0, 1.0, 0.45): r^2 = 5.0000000000, Hand -mu^2/(2(a0-2g)) = 5.0000000000
+FAIL b2: Hesse = m(1 -+ J_B K) + Rang-1-Radialteil, m = 2 g r^2 (Verstimmung = Paarstaerke) | Rang max 1, Rest 1.8e-07, |m - 2gr^2| max 7.8e-09
+FAIL b3: theta = 0, 3 Parametersaetze x 20 Richtungen: stabil (max Re <= 1e-6) | max Re 9.0e-01
+PASS b3: in allen 60 Faellen Jordan-Bloecke (alg > geo) | fehlende Eigenvektoren je Fall: [14]
+   Beispiel p = (-1.0, 1.0, 0.3): (Frequenz, alg, geo) = [(np.float64(0.1099), 1, 1), (np.float64(0.1099), 1, 1), (np.float64(1.0), 28, 14), (np.float64(2.2007), 1, 1), (np.float64(2.4206), 1, 1)]
+   Kontrolle Paarteil x (1-0.05): max Re = 5.70e-01
+   Kontrolle Paarteil x (1+0.05): max Re = 6.35e-01
+   theta = 0.5236 (J_B fest): max Re max 5.892e-01, Anteil instabil 1.00
+   theta = 0.7854 (J_B fest): max Re max 5.684e-01, Anteil instabil 1.00
+   theta = 1.5708 (J_B fest): max Re max 7.070e-01, Anteil instabil 1.00
+
+Zusammenfassung (Vorab-Kriterien): 5 PASS, 2 FAIL
+
+==========================================================================================
+Nachtrag (nach der Rechnung, nicht vorab festgelegt)
+==========================================================================================
+   N1 p = (-1.0, 1.0, 0.3): |grad| = 1.6e-16, Rest nach Projektor + Radial = 8.9e-16, m - 2 g r^2 = 0.0e+00, Radialgewicht 2(a0-2g) r^2 = 1.000000 = -mu^2
+   N1 p = (-1.0, 2.0, 0.5): |grad| = 9.7e-17, Rest nach Projektor + Radial = 6.4e-16, m - 2 g r^2 = 0.0e+00, Radialgewicht 2(a0-2g) r^2 = 1.000000 = -mu^2
+   N1 p = (-1.0, 1.0, 0.45): |grad| = 2.1e-15, Rest nach Projektor + Radial = 4.3e-15, m - 2 g r^2 = 0.0e+00, Radialgewicht 2(a0-2g) r^2 = 1.000000 = -mu^2
+   N2 Projektor allein         theta = 0, 20 Richtungen: max Re 2.624e-08
+   N2 Radialteil allein        theta = 0, 20 Richtungen: max Re 1.139e-08
+   N2 Projektor + Radialteil   theta = 0, 20 Richtungen: max Re 6.101e-01
+   N3 eps = 1e-04: max Re 2.443e-08
+   N3 eps = 1e-03: max Re 2.090e-08
+   N3 eps = 1e-02: max Re 2.158e-08
+   N3 eps = 1e-01: max Re 2.366e-08
+   N3 eps = 1e+00: max Re 5.975e-01
