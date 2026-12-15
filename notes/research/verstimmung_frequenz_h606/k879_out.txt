@@ -1,0 +1,59 @@
+PASS Vorbedingung: C16 ist Automorphismus (C16 (xy) = (C16 x)(C16 y), 200 Paare)
+|G| Eigenwerte: [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 1.5 1.5]
+==========================================================================================
+Teil a (nicht blind)
+==========================================================================================
+a1: Eigenwerte von S0 + 2*lam*1 bei lam = 1/2 (theta = 0.3, e1): min -6.07e-16, max 2.000000, Zahl der Nullen 32
+    lam = 0.25: [-0.5  1.5]
+    lam = 0.50: [0. 2.]
+    lam = 1.00: [1. 3.]
+PASS a1: S0 + 2 lam 1 hat Eigenwerte +-1 + 2 lam (T-Zweig ruht bei lam = 1/2)
+a2: lam = 0.50, theta* = 0.166667 pi: Eigenwert 0 algebraisch 32, dim Kern A 16, dim Kern A^2 32
+a2: lam = 1.00, theta* = 0.080431 pi: Eigenwert 0 algebraisch 32, dim Kern A 16, dim Kern A^2 32
+a2: lam = 2.00, theta* = 0.039893 pi: Eigenwert 0 algebraisch 32, dim Kern A 16, dim Kern A^2 32
+PASS a2: Rand ist Jordan-Punkt bei Frequenz 0 (alg 32, geo 16) | (32, np.int64(16), np.int64(32))
+==========================================================================================
+b1: kleinste Strafe lam_PSD, ab der S0 + pen positiv semidefinit ist
+==========================================================================================
+theta = 0.0000 pi: endlich 0/28, min -, max -
+    z00:inf z01:inf z02:inf z03:inf z04:inf z05:inf z06:inf z07:inf z08:inf z09:inf z10:inf z11:inf z12:inf z13:inf z14:inf z15:inf z16:inf z17:inf z18:inf z19:inf e1:inf e2:inf e3:inf e4:inf e5:inf e6:inf e7:inf e8:inf
+theta = 0.0833 pi: endlich 0/28, min -, max -
+    z00:inf z01:inf z02:inf z03:inf z04:inf z05:inf z06:inf z07:inf z08:inf z09:inf z10:inf z11:inf z12:inf z13:inf z14:inf z15:inf z16:inf z17:inf z18:inf z19:inf e1:inf e2:inf e3:inf e4:inf e5:inf e6:inf e7:inf e8:inf
+theta = 0.1667 pi: endlich 0/28, min -, max -
+    z00:inf z01:inf z02:inf z03:inf z04:inf z05:inf z06:inf z07:inf z08:inf z09:inf z10:inf z11:inf z12:inf z13:inf z14:inf z15:inf z16:inf z17:inf z18:inf z19:inf e1:inf e2:inf e3:inf e4:inf e5:inf e6:inf e7:inf e8:inf
+theta = 0.2500 pi: endlich 0/28, min -, max -
+    z00:inf z01:inf z02:inf z03:inf z04:inf z05:inf z06:inf z07:inf z08:inf z09:inf z10:inf z11:inf z12:inf z13:inf z14:inf z15:inf z16:inf z17:inf z18:inf z19:inf e1:inf e2:inf e3:inf e4:inf e5:inf e6:inf e7:inf e8:inf
+theta = 0.3333 pi: endlich 0/28, min -, max -
+    z00:inf z01:inf z02:inf z03:inf z04:inf z05:inf z06:inf z07:inf z08:inf z09:inf z10:inf z11:inf z12:inf z13:inf z14:inf z15:inf z16:inf z17:inf z18:inf z19:inf e1:inf e2:inf e3:inf e4:inf e5:inf e6:inf e7:inf e8:inf
+theta = 0.5000 pi: endlich 0/28, min -, max -
+    z00:inf z01:inf z02:inf z03:inf z04:inf z05:inf z06:inf z07:inf z08:inf z09:inf z10:inf z11:inf z12:inf z13:inf z14:inf z15:inf z16:inf z17:inf z18:inf z19:inf e1:inf e2:inf e3:inf e4:inf e5:inf e6:inf e7:inf e8:inf
+FAIL b1: lam_PSD = 1/2 fuer alle Richtungen bei theta = 0 oder pi/6
+==========================================================================================
+b2: Strafe mit |G| gewichtet, Koeffizient 1
+==========================================================================================
+Deckel theta = 0, e1: max Re 4.05e-08, dim Kern(A - i) 16, dim Kern(A - i)^2 32
+    z00:0.1022 z01:0.0988 z02:0.1051 z03:0.0994 z04:0.1029 z05:0.0933 z06:0.0941 z07:0.1041 z08:0.0994 z09:0.1155 z10:0.0991 z11:0.0970 z12:0.0945 z13:0.1009 z14:0.0933 z15:0.0950 z16:0.0935 z17:0.0939 z18:0.0953 z19:0.0956 e1:0.0932 e2:0.0932 e3:0.0932 e4:0.0932 e5:0.0932 e6:0.0932 e7:0.0932 e8:  -   
+Minimum ueber Richtungen: 0.093215
+FAIL b2: Minimum theta* = 1/6 und Deckel bei theta = 0 (alle Richtungen stabil) | min 0.09321492513020832, Deckel stabil True
+==========================================================================================
+b3: Kontrollen
+==========================================================================================
+b3a: lam_PSD(|k| = 2) - 2 lam_PSD(|k| = 1), theta = 0, 4 Richtungen: max 0.00e+00
+b3b: C-Strafe bei pi/2 gegen J_B-Strafe bei 0 (6 Richtungen): ['inf/inf', 'inf/inf', 'inf/inf', 'inf/inf', 'inf/inf', 'inf/inf']
+PASS b3: Skalierung und C = J_B um pi/2 gedreht
+==========================================================================================
+Summe: 4 PASS, 2 FAIL
+==========================================================================================
+Nachtrag (nachtraeglich): S0 auf dem Kern der Strafe F = J_B conj F; Rand der |G|-Strafe
+==========================================================================================
+theta = 0.0000 pi, e1: dim Kern 32, Eigenwerte von S0 dort min -0.000000 max 0.000000
+theta = 0.0000 pi, z00: dim Kern 32, Eigenwerte von S0 dort min -0.000000 max 0.000000
+theta = 0.1667 pi, e1: dim Kern 32, Eigenwerte von S0 dort min -0.500000 max 0.500000
+theta = 0.1667 pi, z00: dim Kern 32, Eigenwerte von S0 dort min -0.457466 max 0.457466
+theta = 0.5000 pi, e1: dim Kern 32, Eigenwerte von S0 dort min -1.000000 max 1.000000
+theta = 0.5000 pi, z00: dim Kern 32, Eigenwerte von S0 dort min -0.914931 max 0.914931
+|G|-Strafe, Achse e1: sin theta* = 0.28867566, 1/(2 sqrt 3) = 0.28867513
+theta = 0, e1, lam =    0.5: kleinster Eigenwert von S0 + pen -0.414214
+theta = 0, e1, lam =    2.0: kleinster Eigenwert von S0 + pen -0.123106
+theta = 0, e1, lam =   10.0: kleinster Eigenwert von S0 + pen -0.024984
+theta = 0, e1, lam =  100.0: kleinster Eigenwert von S0 + pen -0.002500
