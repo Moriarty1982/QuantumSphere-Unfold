@@ -1,0 +1,26 @@
+gamma_T = 0.1273840231409480328676042
+gamma_M = 0.2375329579659206643583771
+gamma_P = 0.2740668582328299962167637
+beta_sym = 0.5494056409745289986679325
+PASS a: gamma_M, gamma_P wie H614
+b: s = 2: gamma_s = 0.315573143041979, E = 0.317199494710943, delta = 0.00512722 -> kein Treffer
+b: s = 0.5: gamma_s = 0.255109196782117, E = 0.2556397795545, delta = 0.00207551 -> Treffer
+b: s = -1: gamma_s = 0.206981795002443, E = 0.206027115365448, delta = 0.00463376 -> kein Treffer
+   (Anker) s = 0: gamma = 0.237532957965921, E = 0.237899621033207, delta = 0.00154125
+   (Anker) s = 1: gamma = 0.27406685823283, E = 0.274702820487264, delta = 0.00231509
+FAIL b: alle drei Treffer (1/3)
+Verlauf gamma_s (Quotient je halbe Stufe):
+   s =  -2.0: gamma = 0.182944994433
+   s =  -1.5: gamma = 0.194145634546, gamma_s/gamma_(s-1/2) = 1.061224086
+   s =  -1.0: gamma = 0.206981795002, gamma_s/gamma_(s-1/2) = 1.066116143
+   s =  -0.5: gamma = 0.221459976264, gamma_s/gamma_(s-1/2) = 1.069949056
+   s =   0.0: gamma = 0.237532957966, gamma_s/gamma_(s-1/2) = 1.072577366
+   s =   0.5: gamma = 0.255109196782, gamma_s/gamma_(s-1/2) = 1.073994948
+   s =   1.0: gamma = 0.274066858233, gamma_s/gamma_(s-1/2) = 1.074311948
+   s =   1.5: gamma = 0.294268454346, gamma_s/gamma_(s-1/2) = 1.073710467
+   s =   2.0: gamma = 0.315573143042, gamma_s/gamma_(s-1/2) = 1.072398819
+   s =   2.5: gamma = 0.337845432904, gamma_s/gamma_(s-1/2) = 1.070577267
+   s =   3.0: gamma = 0.360960374414, gamma_s/gamma_(s-1/2) = 1.068418689
+(sqrt(3)/2)^(1/2) = 0.9306048591
+d (glatt, nicht blind): gamma_M = 0.220635600153 (ln2/pi = 0.220635600153), beta = 0.57735026919, 2 gamma_P/beta = 0.8926973203, gamma_M/gamma_P = 0.8561738917
+Summe: 1 PASS, 1 FAIL
