@@ -1,0 +1,13 @@
+k878b (Wolfram 15.12.2026, MCP-Kernel), von Hand uebernommen:
+lam 1/2  theta*/pi 0.16666667  maxRe(-0.002pi) 1.00e-32   maxRe(+0.002pi) 0.104226
+lam 3/4  theta*/pi 0.10817345  maxRe(-0.002pi) 1.37e-31   maxRe(+0.002pi) 0.133235
+lam 1    theta*/pi 0.080430623 maxRe(-0.002pi) 6.15e-32   maxRe(+0.002pi) 0.155932
+lam 3    theta*/pi 0.026556621 maxRe(-0.002pi) 1.24e-32   maxRe(+0.002pi) 0.274072
+lam 1/5  theta=pi/2 maxRe 9.68e-43   (stabil bis pi/2, da 4 lam < 1)
+charpoly e1 factored (Symbole c, s komplex behandelt; Ausgabe):
+  (x^4 + 16 lam^2 Im[c]^2 - 2 x^2 Im[c]^2 + Im[c]^4 - 2 x^2 Im[s]^2 + 2 Im[c]^2 Im[s]^2 + Im[s]^4 + 16 lam x Im[c] Re[c]
+   + 2 x^2 Re[c]^2 + 2 Im[c]^2 Re[c]^2 - 2 Im[s]^2 Re[c]^2 + Re[c]^4 + 16 lam x Im[s] Re[s] + 8 Im[c] Im[s] Re[c] Re[s]
+   - 16 lam^2 Re[s]^2 + 2 x^2 Re[s]^2 - 2 Im[c]^2 Re[s]^2 + 2 Im[s]^2 Re[s]^2 + 2 Re[c]^2 Re[s]^2 + Re[s]^4)^16
+  Fuer reelle c = cos theta, s = sin theta: [(x^2 + 1)^2 - 16 lam^2 sin^2 theta]^16,
+  also x^2 = -1 +- 4 lam sin theta; instabil genau fuer 4 lam |sin theta| > 1.
+Warnungen: Symbol::undefined2 (Hinweis des MCP-Kernels auf globale Symbole, ohne Einfluss).
