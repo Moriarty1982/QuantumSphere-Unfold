@@ -1,0 +1,95 @@
+PASS Vorbedingung: C16 ist Automorphismus (C16 (xy) = (C16 x)(C16 y), 200 Paare)
+|G| Eigenwerte: [0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 1.5 1.5]
+==========================================================================================
+Teil a (nicht blind)
+==========================================================================================
+t = 0.25: Eigenwerte [-0.75  1.25], E+/|E-| = 1.666666667, e^(2 artanh t) = 1.666666667
+t = 0.50: Eigenwerte [-0.5  1.5], E+/|E-| = 3.000000000, e^(2 artanh t) = 3.000000000
+t = 1.00: Eigenwerte [0. 2.], E+/|E-| = inf, e^(2 artanh t) = -
+t = 2.00: Eigenwerte [1. 3.], E+/|E-| = 3.000000000, e^(2 artanh t) = -
+PASS a1: T-Zweig-Energie t - 1 null genau bei t = 1 (P)
+PASS a2: E+/|E-| = e^(2 artanh t) bei t = 1/2 gleich 3
+PASS a3: artanh(1/2) = 1/2 ln 3
+==========================================================================================
+b1: Rand theta* an M (lam = beta/2) und T (lam = 1/(2 beta))
+==========================================================================================
+beta_sym  M: lam = 0.274702800, theta*_min = 65.5156422 deg (exakt arcsin(1/(4lam)) = 65.515642183), Streuung 65.5156-84.0938 deg, endlich 23/28, Treffer []
+    naechster Bestandswinkel: (np.float64(5.515642), '60')
+beta_sym  T: lam = 0.910074451, theta*_min = 15.9443038 deg (exakt arcsin(1/(4lam)) = 15.944303772), Streuung 15.9443-19.7361 deg, endlich 27/28, Treffer []
+    naechster Bestandswinkel: (np.float64(0.944304), '15')
+halb_ln3  M: lam = 0.274653072, theta*_min = 65.5384319 deg (exakt arcsin(1/(4lam)) = 65.538431833), Streuung 65.5384-84.1950 deg, endlich 23/28, Treffer []
+    naechster Bestandswinkel: (np.float64(5.538432), '60')
+halb_ln3  T: lam = 0.910239227, theta*_min = 15.9413406 deg (exakt arcsin(1/(4lam)) = 15.941340602), Streuung 15.9413-19.7324 deg, endlich 27/28, Treffer []
+    naechster Bestandswinkel: (np.float64(0.941341), '15')
+beta_S    M: lam = 0.274708755, theta*_min = 65.5129152 deg (exakt arcsin(1/(4lam)) = 65.512915178), Streuung 65.5129-84.0818 deg, endlich 23/28, Treffer []
+    naechster Bestandswinkel: (np.float64(5.512915), '60')
+beta_S    T: lam = 0.910054725, theta*_min = 15.9446586 deg (exakt arcsin(1/(4lam)) = 15.944658592), Streuung 15.9447-19.7366 deg, endlich 27/28, Treffer []
+    naechster Bestandswinkel: (np.float64(0.944659), '15')
+FAIL b1: theta*_M oder theta*_T ist fuer genau einen beta-Wert ein Bestandswinkel | []
+==========================================================================================
+b2: Jordan-Bloecke an M und T bei Bestandswinkeln
+==========================================================================================
+   Jordan: ('beta_sym', 'M', '0', 'e1', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'M', '0', 'z00', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('beta_sym', 'M', '0', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'M', 'pi/6', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'M', 'pi/3', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'M', 'pi/6-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'M', 'pi/3-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'T', '0', 'e1', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('beta_sym', 'T', '0', 'z00', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'T', '0', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'T', 'pi/6', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'T', 'pi/3', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'T', 'pi/6-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_sym', 'T', 'pi/3-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('halb_ln3', 'M', '0', 'e1', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('halb_ln3', 'M', '0', 'z00', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('halb_ln3', 'M', '0', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('halb_ln3', 'M', 'pi/6', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('halb_ln3', 'M', 'pi/3', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('halb_ln3', 'M', 'pi/6-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('halb_ln3', 'M', 'pi/3-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('halb_ln3', 'T', '0', 'e1', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('halb_ln3', 'T', '0', 'z00', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('halb_ln3', 'T', '0', 'e8', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('halb_ln3', 'T', 'pi/6', 'e8', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('halb_ln3', 'T', 'pi/3', 'e8', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('halb_ln3', 'T', 'pi/6-2phi', 'e8', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('halb_ln3', 'T', 'pi/3-2phi', 'e8', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('beta_S', 'M', '0', 'e1', [((-0+1j), 16, 32), ((-0-1j), 16, 32)])
+   Jordan: ('beta_S', 'M', '0', 'z00', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'M', '0', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'M', 'pi/6', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'M', 'pi/3', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'M', 'pi/6-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'M', 'pi/3-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'T', '0', 'e1', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'T', '0', 'z00', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'T', '0', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'T', 'pi/6', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'T', 'pi/3', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'T', 'pi/6-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Jordan: ('beta_S', 'T', 'pi/3-2phi', 'e8', [(1j, 16, 32), (-1j, 16, 32)])
+   Zahl der Faelle mit Jordan-Block: 42 von 90
+   davon theta != 0: 24, Richtungen dort: ['e8']
+   Kontrolle k || e8 bei beliebigem lam (H603): [(0.137, 'pi/6', True), (0.137, 'pi/3', True), (0.37, 'pi/6', True), (0.37, 'pi/3', True), (0.5, 'pi/6', True), (0.5, 'pi/3', True), (1.3, 'pi/6', True), (1.3, 'pi/3', True)]
+PASS b2 (Wortlaut): Jordan-Block an M oder T bei Bestandswinkel theta != 0
+FAIL b2 (Sache): Jordan-Block bei theta != 0 ausserhalb der Achse e8 (nicht schon H603)
+==========================================================================================
+b3: Dualitaet t -> 1/t
+==========================================================================================
+t = 0.4000: theta*(t) = 90.000000, theta*(1/t) = 11.536959, 90 - theta*(t) = 0.000000, Spektrum bis auf Skala gleich: False
+t = 0.5494: theta*(t) = 65.515642, theta*(1/t) = 15.944304, 90 - theta*(t) = 24.484358, Spektrum bis auf Skala gleich: False
+t = 0.8000: theta*(t) = 38.682187, theta*(1/t) = 23.578178, 90 - theta*(t) = 51.317813, Spektrum bis auf Skala gleich: False
+t = 1.0000: theta*(t) = 30.000000, theta*(1/t) = 30.000000, 90 - theta*(t) = 60.000000, Spektrum bis auf Skala gleich: True
+t = 1.2500: theta*(t) = 23.578178, theta*(1/t) = 38.682187, 90 - theta*(t) = 66.421822, Spektrum bis auf Skala gleich: False
+FAIL b3: Dualitaet verknuepft Rand oder Spektrum bei t und 1/t (t != 1)
+==========================================================================================
+b4: Verstaerkung des Abstands der beta-Werte
+==========================================================================================
+M: theta* beta_sym 65.5156422, 1/2 ln 3 65.5384319, rel. Abstand 3.479e-04 (beta: 1.810e-04), Verstaerkung 1.92
+T: theta* beta_sym 15.9443038, 1/2 ln 3 15.9413406, rel. Abstand 1.858e-04 (beta: 1.810e-04), Verstaerkung 1.03
+FAIL b4: eine Groesse trennt die beta-Werte staerker als ihr eigener Abstand (Faktor > 10)
+==========================================================================================
+Summe: 5 PASS, 4 FAIL
