@@ -2322,5 +2322,18 @@
     ],
     "guard": "Status of the closeness gamma_P ~ beta_sym/2 (H616) after layer v5-r126",
     "obligation": "partly carries (by the wording of the advance rule, via b1; no finding in substance; a met, b2 and c not met); gamma_T = 0.127384023140948, gamma_M = 0.237532957965921, gamma_P = 0.274066858232830, beta_sym = 0.549405640974529; r0 = |2 gamma_P/beta_sym - 1| = 2.3151e-3, r1 = |2 gamma_M/(sqrt3 gamma_P) - 1| = 7.756e-4, no identity; b1 met by the wording (catalogue of 17 factors, 9 ordered pairs within r0, null model mean 0.82, p0 = 0.0000) but overstated by a defect of the advance note (built-in couplings D_X = gamma_X/gamma_T and 1/2 ln 3 near beta_sym that the null model lacks); addendum k889c (afterwards): independent catalogue N_real = 3, p0' = 0.0055, rare only for the clustering of two near-coincidences noticed afterwards (a single one p = 0.12); b2 (targeted question) not met: smallest real distance 7.75e-4, random gamma_P lands at least as close in p2 = 0.076 (threshold 0.01); c not met: no stock passage connects the P counting with the rapidity of M or the rate of the penalty; seed list unchanged (6 numbers, 1 bit, 8 settings); register v5.14.0 unchanged; OP1-OP5 open."
+  },
+  {
+    "id": "layer-v5-r127-two-nearnesses-ladder",
+    "path": "notes/research/zwei_naehen_leiter_h617/Ergebnis_H617_Zwei_Naehen_Leiter.md",
+    "title": "Layer v5-r127: does a counting ladder explain both closenesses (H617)",
+    "excerpt": "**Trägt teilweise nach Wortlaut der Vorab-Regel (ein Treffer in b), in der Sache widerlegt.**",
+    "assumptions": [
+      "One test of 15 December 2026 (H617, k890; advance note commit c22b680c before the calculation; follow-up of H616, choice of the author; numbers fixed against main and open branches).",
+      "Python as main computation, Wolfram Language as independent cross-check (15 digits agree for all gamma_s, 20 digits for gamma_M, gamma_P, beta_sym).",
+      "The weight family g_s(j) = 2^(1-s) (2j+1)^s, the ladder form E and the window 3e-3 are set; the family is an interpolation and not in the stock."
+    ],
+    "guard": "Status of the counting ladder for the two closenesses (H617) after layer v5-r127",
+    "obligation": "partly carries (by the wording of the advance rule, 1 of 3 hits in b; refuted in substance; a met, c not met); family g_s(j) = 2^(1-s)(2j+1)^s, ladder E: gamma_s = (beta_sym/2)(sqrt3/2)^(1-s); s = 2: gamma = 0.315573143042 against 0.317199494711, delta = 5.13e-3 (no hit); s = 1/2: 0.255109196782 against 0.255639779555, delta = 2.08e-3 (hit, but an interpolation between the anchors, defect of the advance note); s = -1: 0.206981795002 against 0.206027115365, delta = 4.63e-3 (no hit); quotient per half step 1.0612 ... 1.07431 (maximum at s = 1) ... 1.0684, the ladder needs 1.07457; c not met: no stock passage carries a weight family between M and P; control d (not blind): with the smooth surface j + 1/2 gamma_M = ln2/pi, beta = 1/sqrt3, 2 gamma_P/beta = 0.8927, gamma_M/gamma_P = 0.8562, both closenesses vanish; lesson: in ladder and interpolation tests only predictions outside the anchors count as blind; seed list unchanged (6 numbers, 1 bit, 8 settings); register v5.14.0 unchanged; OP1-OP5 open."
   }
 ]
