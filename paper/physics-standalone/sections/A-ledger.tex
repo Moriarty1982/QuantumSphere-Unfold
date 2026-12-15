@@ -3,8 +3,8 @@
 
 The status of each statement is given where it is made. Three sections close with a status table:
 Table~\ref{tab:A-summary} (carrier and frames), Table~\ref{tab:act-status} (action W1/W2) and the summary of Section~\ref{sec:lop5}; the
-predictions of this version are collected, dated, in Table~\ref{tab:open-predictions}. Tables~\ref{tab:ledger}, \ref{tab:ledger-beta}, \ref{tab:ledger-new}, \ref{tab:ledger-r86} and~\ref{tab:ledger-v5} add the main statements of Sections~\ref{sec:B-particles},
-\ref{sec:B-koide} and~\ref{sec:beta} in the same form, the last one those of the Companion layers after version 1.4.0. ``Not blind'' means that the result or the data were known before the
+predictions of this version are collected, dated, in Table~\ref{tab:open-predictions}. Tables~\ref{tab:ledger}, \ref{tab:ledger-beta}, \ref{tab:ledger-new}, \ref{tab:ledger-r86}, \ref{tab:ledger-v5} and~\ref{tab:ledger-v5b} add the main statements of Sections~\ref{sec:B-particles},
+\ref{sec:B-koide} and~\ref{sec:beta} in the same form, the last two those of the Companion layers after version 1.4.0. ``Not blind'' means that the result or the data were known before the
 pre-registration note was committed.
 
 \begin{table}[p]
@@ -78,7 +78,7 @@ three $G_2$ copies wave-capable on $\mathbb S$; $\mathbb Z_3$ product rule; fiel
 no structural $\theta_{12}$--CP correlation: central $\theta_{12}$ at $|\sin\delta|=0.980$ in $G_{\mathrm{anti}}$ & \Established{} (H246, found after the fact; Appendix~\ref{sec:changes-130}) & \rnd{r77}\\
 minimal value $\sin^2\theta_{12}=0.3195$ with $K_2$ alone; $|U_{e1}|^2=\tfrac23$ at the tree & \Conditional{} (tree and $K_2$ set) & \rnd{r77}\\
 position $a=-30^\circ-\varphi_\ell/2$ (Z01, dictionary copy $\leftrightarrow$ edge) & \Conditional{} (``copy $=$ generation'', H263--H265) & \rnd{r78}\\
-strength of the copy currents, $\lambda=1/\sqrt2$ from the next version on (exchanged from the share $\tfrac23$, set and not derived, chosen after the look at $\theta_{13}$; H569); $\theta_{13}$ follows from the setting & \Conditional{} (strength set; H261 carries, H569 refutes the derivation of $\tfrac23$) & \rnd{r78}, \rnd{v5-r83}\\
+strength from the copy fraction $\tfrac23$; $\theta_{13}$ a prediction & \Conditional{} (share $\tfrac23$ set; H261 carries, H569 refutes the derivation of $\tfrac23$) & \rnd{r78}, \rnd{v5-r83}\\
 sign bit of the $\theta_{12}$ perturbation: spectrum blind, no mirror, copy product $=$ kernel phase & \Established{} (H272); bit set as S$\hat A$, post hoc & \rnd{r78}, \rnd{r81}\\
 native $D_-$ on the antisymmetric sector: self-adjoint, $D_-^2=|k|^2-K$, rank $K=2$ & \Established{} for the set compression; offset $\tfrac12$ (H270) & \rnd{r79}\\
 $J$ the only involution built from $G$; $\pm k_8$ unphysical; offset $\tfrac12$ & \Established{} (H274, exploration); OP2 open & \rnd{r81}\\
@@ -149,4 +149,36 @@ dated register of v5.13.0 & record; all $27$ rows and all dependency rows of v5.
 \caption{Ledger of the statements of Companion layers v5-r02 to v5-r05 and of the registers v5-r18, v5-r28, v5-r43 and v5-r78 (Sections~\ref{sec:A-time}, \ref{sec:B-one-generation}, \ref{sec:B-cp},
 \ref{sec:B-quarks}, \ref{sec:beta-rapidity}, \ref{sec:beta-dependence} \ref{sec:act-probes} and~\ref{sec:open-predictions}). The register rows of version 1.4.0 are unchanged.}
 \label{tab:ledger-v5}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.36\textwidth}l@{}}
+\toprule
+statement & status & source\\
+\midrule
+wall chain: $\pi$-jump $\operatorname{diag}(+1,-1)$ on $B_\pm$, interferometric only (H539); closing number $\beta_S=0.549417509080936$ at $w=1$, $k=4$; one bit H540, sibling H542 & identities \Established; closing \Conditional, not blind (window and formula after the number); H539 open & \rnd{v5-r48}--\rnd{v5-r59}\\
+residual assumptions of the wall chain; $D_-$ on the ring, $k=4$, winding sense, rank one, field equation $D_\theta$ (H545--H558, H561) & \Refuted{} or renamed (H546, H548, H551, H556, H561 partly hold); residual assumptions unchanged & \rnd{v5-r79}--\rnd{v5-r82}\\
+band with cell $=$ pitch $\pi$, quarter cell, two free numbers, heads, growing automaton (H563, H565, H567, H568, H572, H573) & partly hold by wording or renamed; H568 \Refuted; backward determined where a number is found; negative for OP1 & \rnd{v5-r82}, \rnd{v5-r84}, \rnd{v5-r86}\\
+Weil--Deligne pair of the HC ($q=3$), no $J$-odd $N$ with the copy rotation, tame inertia (H564, H566, H574) & renamed; H566 \Refuted & \rnd{v5-r82}, \rnd{v5-r85}\\
+the site: motion matrix in the wall algebra, cap of H74 $=$ $u^2=0$ (H559); equal weights put it on the lid, $k/m$ missing (H562) & partly hold; $\eta$ not fixed & \rnd{v5-r81}, \rnd{v5-r82}\\
+HC potential and co-rotating frame as carriers of the lid or the T mode (H592, H594) & \Refuted & \rnd{v5-r100}, \rnd{v5-r102}\\
+sign of the T mode: $J_B$ reverses the action, not the energy (H596); negative branch only at $\theta=0,\pi$ (H597); no field of its own under S6 (H598) & H596, H597 renamed; H598 \Refuted; T sign stays set (H77 reading B) & \rnd{v5-r104}--\rnd{v5-r106}\\
+time of the site: collision only in the field time Z2, lid with detuning (H599); penalty $\lambda\|F-J_B\bar F\|^2$ puts the site on the lid for all $\lambda>0$ (H600) & H599 partly holds; H600 identity \Established, partly holds (penalty only on $\mathcal H_C$ in the stock) & \rnd{v5-r107}, \rnd{v5-r108}\\
+mean field of the compensator quartic, co-rotated penalty, angle of the site (H601--H603) & H601, H602 \Refuted; H603 partly holds by wording, in substance moved ($\theta=0$ becomes $k\parallel e_8$) & \rnd{v5-r109}--\rnd{v5-r111}\\
+compensator as Klein-group average, closing at $\pm45^\circ$ with defect $\cos^22\theta$; Z2 rewritten on D2 (H570); D2 $=$ undisturbing HC measurement (H579) & partly hold; D1--D3 set; Z2 stays one set bit & \rnd{v5-r85}, \rnd{v5-r89}\\
+copy step and marks of the core words (H571, k842, H576); core words never at $45^\circ$, degree eight (H595) & H571 partly holds by wording; k842 \Exploration, backward determined; H576 \Refuted; H595 holds, not blind & \rnd{v5-r85}, \rnd{v5-r87}, \rnd{v5-r103}\\
+dictionaries kernel $\to$ wall, time reversal on the wall, half of the crimp (H575, H577, H580, H581, H593) & renamed; choices not fixed by the stock & \rnd{v5-r88}--\rnd{v5-r90}, \rnd{v5-r101}\\
+states dictionary carries the frames except the boost (H582); meridian reading cannot read the boost (H583) & H582 partly holds; H583 \Refuted & \rnd{v5-r91}, \rnd{v5-r92}\\
+closing number $0.19\sigma$ from $\bsym$, interval seed (H584, H585); $k_{\rm eff}=4.0000786$ (H590); depth $=\operatorname{artanh}(1/\dim V)$ (H589) & H584, H585 hold as consistency, not blind; H590 holds; H589 partly holds & \rnd{v5-r93}, \rnd{v5-r97}, \rnd{v5-r98}\\
+copies vs.\ octonion subalgebras, idempotent vs.\ kernel projector, associator (H586--H588) & H586, H587 partly hold; H588 holds & \rnd{v5-r94}--\rnd{v5-r96}\\
+sedenion findings formalised in Lean~4, kernel \texttt{decide}, no \texttt{sorry} (H591) & \Established & \rnd{v5-r99}\\
+strength $\lambda$ of the copy currents from no normalisation rule (H569); exchange of Z4 to $1/\sqrt2$ considered, not applied & H569 \Refuted; Z4 kept at $\tfrac23$ (no compelling reason; $1/\sqrt2$ not blind) & \rnd{v5-r83}, \rnd{v5-r113}\\
+corrections to the records of H219, H194, H466 (verdicts unchanged) & record; error in notes, not in a statement of this article & \rnd{v5-r112}\\
+dated register of v5.14.0 & record; all $27$ rows and all dependency rows unchanged, Z4 kept at $\tfrac23$; seed list six numbers, one bit, eight settings, no guard spent & \rnd{v5-r113}\\
+\bottomrule
+\end{tabularx}
+\caption{Ledger of the statements of Companion layers v5-r48 to v5-r59, v5-r79 to v5-r112 and of the register v5-r113 (Sections~\ref{sec:B-theta12}, \ref{sec:B-koide-orientation},
+\ref{sec:beta-wall-chain}, \ref{sec:open-problems} and~\ref{sec:open-predictions}). OP1--OP5 stay open.}
+\label{tab:ledger-v5b}
 \end{table}
