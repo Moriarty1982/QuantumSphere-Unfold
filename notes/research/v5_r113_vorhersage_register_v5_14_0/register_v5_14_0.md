@@ -7,22 +7,18 @@ The binding version is the round text `rounds/v5_r113_round.tex` (v5-r113.2–v5
 **Rule (author, 28 Nov 2026).** As in r80.1: dated register per public version; derived, set, measured and post hoc marked; corrections only in a new
 version with a stated reason, never a readjustment after a measurement; the version fixed before the measurement is the test.
 
-**What changed since v5.13.0.** Four rows of the full mixing model move through the setting swap Z4 (author, 11 Dec 2026, v5-r83.3, k843): strength lambda = 1/sqrt2 instead of 2/3. Not derived, not blind (chosen after looking at theta_13). The other 23 rows and every other dependency row are unchanged.
+**What changed since v5.13.0.** Nothing in the rows. The setting swap Z4 announced in v5-r83.3 (strength lambda = 1/sqrt2 instead of 2/3, k843) is not applied: on 15 Dec 2026 the author kept 2/3, since there is no compelling reason to swap (H569: neither value is derived; 1/sqrt2 would be chosen after looking at theta_13).
 
 | Row or input | v5.13.0 (v5-r78) | v5.14.0 (v5-r113) | Reason |
 |---|---|---|---|
-| Full-s12 (sin^2 theta_12, full model) | 0.30405 | 0.30288 | setting swap Z4 (author decision, new reason from v5-r113 on; not blind) |
-| Full-s13 (sin^2 theta_13, full model) | 0.02180 | 0.02236 | same |
-| Full-s23 (sin^2 theta_23, full model) | 0.49449 | 0.49410 | same |
-| Full-delta (|delta_CP|, with H125) | 101.5 deg (258.5 deg) | 102.0 deg (258.0 deg) | same |
-| dependency row full-model | set: share 2/3 (H261); kappa = 0.064625 | set: lambda = 1/sqrt2, Lie-normalised currents with the overlap; kappa = 0.068545 | author decision (Z4) |
+| setting Z4 (strength lambda) | share 2/3 (H261) | unchanged; swap of v5-r83.3 not applied | author decision (no value moves) |
 | rounds v5-r79 to v5-r112 | not encoded | tests and explorations H545-H603, corrections v5-r112; no value, no row | model progress |
-| seed list | 6 numbers, 1 bit (B4), 8 structural settings | unchanged (Z4 swapped, not removed) | --- |
-| the other 23 prediction rows | as printed | unchanged | --- |
+| seed list | 6 numbers, 1 bit (B4), 8 structural settings | unchanged | --- |
+| all 27 prediction rows, all dependency rows | as printed | unchanged | --- |
 
-Machine form: `qam/recipes/data/register_v5_14_0.json` (built by `make_register_v5_14_0.py` in this folder from `register_v5_13_0.json`; register hash 89ba5362…, before stamping).
+Machine form: `qam/recipes/data/register_v5_14_0.json` (built by `make_register_v5_14_0.py` in this folder from `register_v5_13_0.json`; register hash 9c11b997…, before stamping).
 
-**Recorded, not registered.** As in v5.13.0, plus: the full model with the share 2/3 (registered and frozen in v5.7.0 to v5.13.0); |U_e1|^2 = 0.68153 (before 0.68078), no separate row.
+**Recorded, not registered.** As in v5.13.0, plus: the full model with lambda = 1/sqrt2 from k843 (sin^2 theta_12 0.30288, sin^2 theta_13 0.02236, sin^2 theta_23 0.49410, |delta_CP| 102.0 deg, 258.0 deg with H125; not blind).
 **Outside the register by rule of the author:** conjecture of H333.
 
-**Honest limits.** The new values are a choice of the author, not a derivation (H258 open). Today's data separate 2/3 from 1/sqrt2 only weakly (theta_13 1.0 sigma, theta_12 with JUNO 0.18 sigma). No measurement after 11 Dec 2026 is used. OP1-OP5, C5, C6/T2 open.
+**Honest limits.** lambda = 2/3 stays a setting, not a derivation (H258 open). Today's data separate 2/3 from 1/sqrt2 only weakly (theta_13 1.0 sigma, theta_12 with JUNO 0.18 sigma). No measurement after 11 Dec 2026 is used. OP1-OP5, C5, C6/T2 open.

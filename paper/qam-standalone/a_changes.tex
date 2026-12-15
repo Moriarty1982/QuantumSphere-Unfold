@@ -13,13 +13,13 @@ circuits of Fascicle~2 are unchanged.
 
 \paragraph{New.}
 \begin{itemize}[nosep,leftmargin=1.5em]
-\item Section~\ref{sec:f1-register}: the ninth register version, 5.14.0 (15 December 2026, Companion round v5-r113), the first in
-which the values of existing entries move. 23 of the 27 entries are unchanged; four entries of the full mixing model (\texttt{Full-s12}, \texttt{Full-s13},
-\texttt{Full-s23}, \texttt{Full-delta}) change their values because one setting was exchanged: the strength $\lambda$ of the coupling is
-$1/\sqrt2$ instead of $2/3$. The reason recorded is \emph{author decision}, a third reason for a change of value next to model progress and error that the register format admits from version 5.14.0 on; the new value is a setting chosen by the author, not a derivation and not blind (the new value was chosen
-after looking at $\theta_{13}$). Register~5.13.0 stays frozen as published and remains the test for a measurement published before 5.14.0.
-The section uses the change as an example of the bookkeeping: the status of the input changes from one setting to another, the reason is
-stated, and the old version stays visible.
+\item Section~\ref{sec:f1-register}: the ninth register version, 5.14.0 (15 December 2026, Companion round v5-r113). All 27 entries and
+all dependency rows of 5.13.0 are unchanged. The section uses the version as an example of a considered change that was not made: on
+11 December 2026 the author had considered exchanging one setting, the strength $\lambda$ of the coupling of the full mixing model, from
+$2/3$ to $1/\sqrt2$ (which would move four entries), and on 15 December 2026 decided to keep $2/3$, because there is no compelling reason:
+neither value is derived, and $1/\sqrt2$ would have been chosen after looking at $\theta_{13}$, so not blind. The register books the setting
+as unchanged in its table of changes (reason \emph{author decision}, no value moves); the values with $1/\sqrt2$ are recorded, not
+registered. Register~5.13.0 stays frozen as published.
 Section~\ref{sec:llm}: the comparison of 5.13.0 with 5.14.0 by the research tools, with one exercise with a check
 (Exercise~\ref{ex:f3-compare514}), inserted before the typed-call exercise, which therefore moves by one.
 \item Appendix~\ref{app:lean}: a paragraph on the modules of the package \texttt{formal} that check identities used in the research
@@ -32,8 +32,7 @@ example that a correction is entered in a new round while the old note stays as 
 \paragraph{Changed, with reason.}
 \begin{itemize}[nosep,leftmargin=1.5em]
 \item Section~\ref{sec:f1-register}: ``eight versions exist'' became ``nine versions exist''; versions 5.9.0 to 5.14.0 are described as frozen
-at their dated state. Section~\ref{sec:f1-boot}: registers adding no setting, 5.8.0 to 5.13.0, need no new kernel; register 5.14.0
-replaces a setting that kernel~v5 names, so kernel~v5 stays sealed and tracing the four changed rows would need a later kernel. Reason:
+at their dated state. Section~\ref{sec:f1-boot}: registers adding no setting, 5.8.0 to 5.14.0, need no new kernel, and kernel~v5 stays sealed. Reason:
 register version 5.14.0 was added.
 \item Section~\ref{sec:llm} and Table~\ref{tab:bindings}: the latest register, and with it the default of the entry listing, is 5.14.0 and
 the default of the comparison is 5.13.0 against 5.14.0; the table is dated 15 December 2026. Exercise~\ref{ex:f3-compare513} no longer asks

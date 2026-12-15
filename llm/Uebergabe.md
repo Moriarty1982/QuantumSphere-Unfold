@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · Vorbereitung v5.14.0 (Runde v5-r113, Register; Z4 bleibt ⅔) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-m18ctg · Draft-PR #984
+
+- **Modell:** Claude Opus 5.5 (Denktiefe nicht dokumentiert).
+- **Inhalt:** Companion v5.14.0 (Runden v5-r79–r112, Register v5-r113), Preprint 0.13.0, „One Object, Three Frames“ 1.10.0, QAM-Paper 1.7.0 vorbereitet, nicht veröffentlicht, keine DOI reserviert. Entscheidung des Autors 15.12.2026: Z4 bleibt λ = ⅔ (kein zwingender Grund zum Wechsel); der Tausch aus v5-r83.3 wird nicht angewandt. Register v5.14.0: alle 27 Zeilen unverändert, Hash vor dem Stempeln 9c11b997…; Werte mit 1/√2 nur aufgezeichnet.
+- **Artikelstand:** alle drei Artikel auf v5-r113 mit Z4 = ⅔; PDFs zur Durchsicht in den Projektdateien.
+- **Stand:** Nächste Runde v5-r114. Wartet auf Freigabe „reservieren und veröffentlichen“.
+
 ## 15.12.2026 · Runde v5-r112 (Berichtigungen H219, H194, H466) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-9911sv
 
 - **Modell:** Claude Sonnet 5.5 (Denktiefe nicht dokumentiert).

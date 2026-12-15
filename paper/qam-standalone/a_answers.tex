@@ -247,10 +247,11 @@ python -m qam.tools.research_mcp compare-registers \
     '{"previous": "v5.13.0", "current": "v5.14.0"}'
 python -m qam.recipes.prediction_register verify
 \end{lstlisting}
-The comparison is expected to report 23 entries unchanged and four changed (\texttt{Full-s12}, \texttt{Full-s13}, \texttt{Full-s23},
-\texttt{Full-delta}), none new or withdrawn, and \texttt{consistent: true}, with both registers \texttt{frozen\_ok}. The changed rows carry
-\texttt{values\_change: true} and the reason \emph{author decision} (admitted for a change of value from version 5.14.0 on): the strength $\lambda$ is $1/\sqrt2$ instead of $2/3$, not
-derived and not blind, chosen after looking at $\theta_{13}$. The second command checks the register files, their frozen hashes and their QAM
+The comparison is expected to report all 27 entries unchanged, none changed, new or withdrawn, no dependency row moved, and
+\texttt{consistent: true}, with both registers \texttt{frozen\_ok}; the table of changes has four rows, all with
+\texttt{values\_change: false}. One of them books the setting Z4 (the strength $\lambda$ of the full mixing model) as unchanged at $2/3$, with
+the reason \emph{author decision}: an exchange to $1/\sqrt2$ had been considered and was not applied, since neither value is derived and
+$1/\sqrt2$ would have been chosen after looking at $\theta_{13}$. The second command checks the register files, their frozen hashes and their QAM
 records; register~5.13.0 is unchanged. The latest register, and with it the default of the entry listing, is v5.14.0; the default of the
 comparison is v5.13.0 against v5.14.0.
 \item The protocol layer refuses the call with an error that names the missing field (\texttt{request.mask\_union.right}); no MML

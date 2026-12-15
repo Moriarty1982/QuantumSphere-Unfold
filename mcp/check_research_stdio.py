@@ -65,8 +65,8 @@ async def check_read_only():
             assert versions == ["v5.6.0", "v5.7.0", "v5.8.0", "v5.9.0", "v5.10.0", "v5.11.0", "v5.12.0", "v5.13.0", "v5.14.0"], versions
             latest = await call(session, "compare_prediction_registers")  # defaults: v5.13.0 -> v5.14.0
             assert (latest["previous"]["version"], latest["current"]["version"]) == ("v5.13.0", "v5.14.0"), latest
-            assert latest["consistent"] and latest["counts"] == {"unchanged": 23, "changed": 4}, latest["counts"]
-            assert latest["dependency_rows_changed"] == ["full-model"], latest["dependency_rows_changed"]
+            assert latest["consistent"] and latest["counts"] == {"unchanged": 27}, latest["counts"]
+            assert latest["dependency_rows_changed"] == [], latest["dependency_rows_changed"]
             entries = await call(session, "list_prediction_register_entries", {"limit": 5})
             assert entries["version"] == "v5.14.0" and entries["frozen_ok"], entries
             dry = await call(session, "compare_register_measurement",

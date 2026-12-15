@@ -83,7 +83,7 @@ m_ββ 1,29–4,00 meV; m_τ (Koide) = 1776,969 MeV (+0,43σ, nicht blind). Eing
 ## 4. Neutrinomischung
 
 [M] Baum TM1 (|U_e1|² = ⅔, sin²θ₁₂ = ⅓) plus Störung in der Ebene G_anti (gesetzt). Volles Modell (H261, H263, nachträglich):
-sin²θ₁₂ = 0,30405, sin²θ₁₃ = 0,02180, sin²θ₂₃ = 0,49449, |δ_CP| = 101,5° (Register bis v5.13.0, Anteil λ = ⅔); ab Register v5.14.0 nach Setzungstausch Z4 (λ = 1/√2, v5-r83.3, nicht hergeleitet, nicht blind) 0,30288 / 0,02236 / 0,49410 / 102,0°, Vorzeichen offen. Lage a = −30° − φ/2, Stärke
+sin²θ₁₂ = 0,30405, sin²θ₁₃ = 0,02180, sin²θ₂₃ = 0,49449, |δ_CP| = 101,5° (Register bis v5.14.0, Anteil λ = ⅔; der in v5-r83.3 erwogene Tausch Z4 auf 1/√2 mit 0,30288 / 0,02236 / 0,49410 / 102,0° ist nach Entscheidung des Autors vom 15.12.2026 nicht angewandt, nur aufgezeichnet), Vorzeichen offen. Lage a = −30° − φ/2, Stärke
 κ = 2√(2/3)φ. Gesetzt: Störebene, Wörterbuch Kopie ↔ gegenüberliegende Kante („Kopie = Generation“), Kopien-Anteil ⅔ und
 **SÂ** (Â = +1), gleichwertig mit der **Lage N** der Generationen (auf keiner Fano-Geraden; H293, H295). Für die Lage fand sich
 kein Grund (H298–H300, Strang angehalten); die vierte Komplement-Richtung ist nur ein Etikett für S4 (H418). Messbare Form von SÂ:
@@ -99,10 +99,9 @@ haben in 𝕊 nicht zugleich Platz (H342).
 
 ## 5. Register v5.14.0 (Runde v5-r113, Stand 15.12.2026, in Vorbereitung)
 
-**v5.14.0 (v5-r113): 23 von 27 Zeilen unverändert; vier Zeilen des vollen Modells ändern den Wert durch den Setzungstausch Z4 (λ = ⅔ → 1/√2,
-Entscheidung des Autors 11.12.2026, v5-r83.3, k843; nicht hergeleitet, nicht blind, Wahl nach Blick auf θ₁₃):** sin²θ₁₂ 0,30405 → 0,30288,
-sin²θ₁₃ 0,02180 → 0,02236, sin²θ₂₃ 0,49449 → 0,49410, |δ_CP| 101,5° → 102,0° (Quadrant H125 258,0°); κ 0,068545, |U_e1|² 0,68153.
-Abhängigkeitszeile „full-model“ nachgezogen. Seed-Liste unverändert 6 / 1 / 8. Frühere Register bleiben eingefroren und zählen als Test.
+**v5.14.0 (v5-r113): alle 27 Zeilen und alle Abhängigkeitszeilen von v5.13.0 unverändert.** Der in v5-r83.3 angekündigte
+Setzungstausch Z4 (λ = 1/√2) ist nach Entscheidung des Autors vom 15.12.2026 nicht angewandt (kein zwingender Grund: H569, weder ⅔ noch 1/√2
+hergeleitet, 1/√2 nicht blind); Z4 bleibt ⅔. Die Werte mit 1/√2 (0,30288 / 0,02236 / 0,49410 / 102,0°) sind aufgezeichnet, nicht registriert. Seed-Liste unverändert 6 / 1 / 8. Frühere Register bleiben eingefroren und zählen als Test.
 
 ### Register v5.13.0 (Runde v5-r78, veröffentlicht 11.12.2026)
 
@@ -165,7 +164,7 @@ Ebenfalls nicht registriert: m_W 80,3572 GeV (½ ln 3), sin δ < 0 nach H325, |U
   und Vorzeichen der Leptonphase. **OP4** Mischungswinkel von Neutrinos und Quarks. **OP5** Vakuumbilanz, Λ, Materiequelle der
   Geometrie; Λ ist im Bestand eine Eingabe (r56). Alle offen; C5 und C6/T2 offen.
 - **Seed-Liste** (Maßstab seit H347, Stand 5.12.2026; gilt für Leptonen, Bosonmassen und Ω_m, ohne Quarks): **6 Zahlen** Z1 β_sym
-  (über S2 gesetzt), Z2 K = ⅔ (gesetzt), Z3 φ (Messzahl), Z4 λ = 1/√2 (gesetzt; bis Register v5.13.0 ⅔, Tausch v5-r83.3), Z6 m_τ und Z7 Δm²₃₁ (Messzahlen); **1 Bit** B4
+  (über S2 gesetzt), Z2 K = ⅔ (gesetzt), Z3 φ (Messzahl), Z4 λ = ⅔ (gesetzt; Tausch auf 1/√2 aus v5-r83.3 nicht angewandt, Entscheidung des Autors 15.12.2026), Z6 m_τ und Z7 Δm²₃₁ (Messzahlen); **1 Bit** B4
   (Zuordnung Generation → Kopie, t ∈ ℤ₃, mit relativer Orientierung; gesetzt); **8 Setzungen** S1 Frame-Gleichberechtigung (Postulat),
   S2 Zählregel (Postulat), S3 Bäume π/6 und π/12 mit gemeinsamem Versatz, S4 SÂ ⇔ Lage N, S6 c ≠ 0 mit Zeit = Fluss von c·G und
   positiver Frequenz, S8 ℂ-lineares Wörterbuch, S10 Strom beim Spalten im Mittel erhalten, S11 N̂ reell.
