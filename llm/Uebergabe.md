@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · Runde v5-r109 (H601, k874, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #979 (gemergt a1708227, CI grün)
+
+- **Modell:** Hypothese, Vorab (Commit fb06ae24, vor der Rechnung), Rechnung k874, Wolfram k874b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **H601 (k874, OP1, Karte nach H600 „Mittelfeld der H387-Quartik“):** **widerlegt** (nach Wortlaut der Vorab-Regel; Kriterium b nicht erfüllt). In der reell-linearen Hebung L2 (J_B antilinear) liegen alle Minima der Quartik bei J_B F̄₀ = ±F₀; die Hesse-Form dort ist exakt die Strafform aus H600 mit Paarstärke m = 2gr² = Verstimmung (|g| = μ aus der Stationarität) plus eine Rang-1-Radialmode mit Gewicht 2(α₀ − 2g)r² = −μ², die die Stelle in Z2 instabil macht (max Re 0,47–0,90 bei θ = 0, 60 Fälle). Projektor allein stabil mit Jordan-Blöcken; Radialmode nicht abschaltbar. Lesart L1 (Bestand, 𝓗_C hermitesch) ohne Projektorform und ohne Jordan-Block. c1 erfüllt, c2/c3 nicht. Python 5 PASS, 2 FAIL (b2 Rundungsschwelle, exakt widerlegt durch N1 und Wolfram; b3 echte Instabilität), Wolfram W0–W3 exakt.
+- **Dateien:** `notes/research/mittelfeld_kompensator_h601/`, Label `sec:v5-r109-mean-field-compensator`.
+- **Buchführung:** Seed-Liste gleich (6/1/8), „Kompensator als Strafe auf das Feld“ bleibt gesetzt; Register v5.13.0 unverändert; OP1–OP5 offen; LaTeX nicht gebaut; Artikel nicht nachgezogen.
+- **Stand:** Nächste Runde v5-r110; freie Nummern voraussichtlich H602, k875. Möglicher Folgetest: Kondensat mit festem Betrag (σ-Modell, keine Radialmode) — trägt dann der Projektor allein den Deckel?
+
 ## 14.12.2026 · Runde v5-r108 (H600, k873, OP1) · Claude-Code-Cloud-Thread (Projekt-Thread) · Branch claude/project-thread-q6whef · PR #978 (gemergt fa9aab62, CI grün)
 
 - **Modell:** Hypothese, Vorab (Commit 39b0ce04, vor der Rechnung), Rechnung k873, Wolfram k873b, Urteil: Claude Opus 5.5 (Denktiefe nicht dokumentiert). Rundentext, Einbau, Wiki: Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
