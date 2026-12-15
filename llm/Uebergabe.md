@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · H608 (k881) Bestandsgrund für λ = ¼, Runde v5-r118 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
+- **Ergebnis:** H608 (Vorab e238bfb6) nur umbenannt: λ‖F − J_B F̄‖² = 4λ‖(1 − P)F‖² mit P = ½(1 + K), K F = J_B F̄ (Rang 16), also λ = ¼ = Einheitsgewicht des Kompensator-Projektors; bei λ = ¼, θ = π/2 Jordan-Punkt bei Frequenz 0 (x³²(x² + 2)¹⁶). Gewicht 1 aber in Einheiten von |k| (gesetzte Rate wie H606). b1 (J_B + C16) und b2 (H_S/|G|-Gewichtung) nicht erfüllt, c nicht erfüllt. Nachträglich: gemeinsame Strafe instabil in λ₋ < λ < λ₊, λ₋λ₊ = ⅛ (θ = 0, e₁: (√3 ∓ 1)/4).
+- **PR #992 gemergt** (6e19f1bb), Runde v5-r118, Label sec:v5-r118-lambda-quarter-reason, Ordner notes/research/lambda_viertel_grund_h608/ und v5_r118_lambda_viertel_grund/. Seed-Liste gleich (6/1/8), Register v5.14.0 unverändert, OP1–OP5 offen.
+- **Nächste freie Nummern:** H609, k882, v5-r119 (vor Vergabe prüfen).
+- **Nächster Schritt:** H609 Koch-Flocke (Marcs Idee „versuche es als koch flake auszudrücken“): legen Skalenfaktor 1/3, Winkel π/3, vier Kopien, Dimension log 4/log 3 λ/|k| oder den Randwinkel ohne Setzung fest?
+
 ## 15.12.2026 · H607 (k880) T-Zweig ruht = Lichtpunkt P, beide Werte für β, Runde v5-r117 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
