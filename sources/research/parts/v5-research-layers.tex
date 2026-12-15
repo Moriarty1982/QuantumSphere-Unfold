@@ -15844,3 +15844,179 @@ R_{\rm glob}^{(v5\text{-}r118,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r119: The Penalty Expressed as a Koch Snowflake (H609)}
+\addcontentsline{toc}{section}{v5-r119: The Penalty as a Koch Snowflake (H609)}
+\label{sec:v5-r119-koch-flake-penalty}
+% ============================================================================
+
+\paragraph{Purpose.}
+H608 left the point \(\lambda=\tfrac14\) (\(t=\tfrac12\), rapidity \(\tfrac12\ln3\)) as the unit weight of the compensator projector, with the weight \(1\) in units of \(|k|\) set.  One test of 15 December 2026, an idea of the author, asks whether the penalty can be expressed as a Koch snowflake: H609 (k882), follow-up of H608 (strand OP1), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H609 and k882, fixed in advance against main and the open branches (advance note commit a3f7b3f7 before the calculation).  This layer is v5-r119, after v5-r118.
+
+\noindent\textbf{Source-only status.}
+This v5-r119 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H609 is an exploration H-number, not a register row.
+
+Notation: \(Z_2\) the field time; \(J_B\) the frame swap, antilinear in the stock; \(\lambda\) the strength of the penalty \(\lambda\|F-J_B\bar F\|^2\) with the detuning \(\mu=2\lambda\) (H600); \(t=\mu/|k|=2\lambda\) the dictionary value (H607); \(r=(1-2\lambda)/(1+2\lambda)\) the ratio of the \(\mathbb C\)-linear branch energies; \(D_{\rm Koch}=\log4/\log3\) the dimension of the Koch curve; \(C_{16}=-J_B(\pi/2)\) the time reversal (H604); \(H_S=R_8G\) the stock energy with eigenvalues \(\tfrac12\) and \(\tfrac32\); \(\theta\) the angle of the site.
+
+\subsection*{v5-r119 strand: the penalty as a Koch snowflake (H609)}
+\label{subsec:v5-r119-strand}
+
+\paragraph{Test H609 / v5-r119.1 (strand OP1, penalty as Koch snowflake, k882; folder \texttt{koch\_\allowbreak flocke\_\allowbreak strafe\_\allowbreak h609/}; advance note \texttt{Vorab\_\allowbreak H609\_\allowbreak Koch\_\allowbreak Flocke\_\allowbreak Strafe.md} before the calculation; dated 15 December 2026).  Only renamed (by the wording of the advance rule; a met, b1, b2 and c not met); Python 10 PASS, 2 FAIL, Wolfram W1--W7.}
+a (not blind, exact, two tools), met: (a1) At \(\lambda=\tfrac14\) (\(|k|=1\)) the \(\mathbb C\)-linear branches have the energies \(\tfrac32\) and \(-\tfrac12\); the ratio \(r=(1-2\lambda)/(1+2\lambda)=\tfrac13\) is the scale factor of the Koch curve, \(\lambda=\tfrac14=1/N\) with \(N=4\) Koch copies, and the rapidity \(\tfrac12\ln3=\ln2/D_{\rm Koch}\) (identity, Wolfram W2); with \(\lambda=1/N\) one has \(r=(N-2)/(N+2)\), and \(N=4\) is the only integer with \(r=1/(N-1)\) (sympy, Wolfram W3).  (a2) The Koch angle \(\pi/3\) as \(J_B\) edge needs \(\lambda=1/(2\sqrt3)=0.288675\) (\(t=1/\sqrt3\), rapidity \(\tfrac12\ln(2+\sqrt3)=0.658479\)); as C edge (\(\pi/2-\)\(J_B\) edge, H604) it needs \(\lambda=\tfrac12\), the point of H606.  (a3) Koch growth \(4/3\) per step on \(\lambda\) (\(\lambda_n=\tfrac14(4/3)^n\)) reaches \(\lambda=\tfrac12\) only at \(n=2.409421\).  (a4) On the axes \(e_1,\dots,e_7\) the frequency square is \(1\pm4\lambda\sin\theta\); the ratio \(3\) holds iff \(\lambda\sin\theta=\tfrac18\), at \(\lambda=\tfrac14\) for \(\theta=\pi/6\) (frequency squares \(\tfrac12\) and \(\tfrac32\), Wolfram W7), at \(\lambda=\tfrac12\) for \(\theta=\arcsin\tfrac14\).  (a5) \(H_S=R_8G\) has \(\tfrac12\) fourteen times and \(\tfrac32\) twice, the branches in \(Z_2\) are \(16:16\); the numbers \(\tfrac32\) and \(\tfrac12\) agree at \(\lambda=\tfrac14\), the multiplicities do not, so there is no dictionary branch \(\leftrightarrow\) \(H_S\) eigenspace.  (a6) All stock operators are linear; a system of linear similarities has only \(\{0\}\) as attractor, a Koch curve needs translations the stock does not supply.
+b1 (ratio \(3\) in all directions, blind, \(64\)-dimensional, field time \(Z_2\)), not met: at \(\lambda=\tfrac14\), \(\theta=\pi/6\) the seven axes have the ratio \(3\) exactly, the \(20\) random directions do not (minimum \(2.371199\), deviation up to \(0.63\)); the controls \((\tfrac18,\pi/2)\), \((1/(2\sqrt3),\arcsin(\sqrt3/4))\), \((\tfrac12,\arcsin\tfrac14)\) give the same numbers, so the Koch condition is a condition on \(\lambda\sin\theta\) only and only on the axes.
+b2 (Jordan block at the Koch angle, blind), not met: at \(\lambda=\tfrac14\) neither the \(J_B\) nor the \(C_{16}\) penalty has a Jordan block at \(\theta=\pi/3\) or \(2\pi/3\) (\(0\) of \(27\) directions); at \(\lambda=\tfrac12\) the \(C_{16}\) penalty has Jordan blocks there on the seven axes (frequency \(0\), \(16/32\)), which is the C edge of a2 (H604, H605), not \(\lambda=\tfrac14\); at \(\lambda=\tfrac18\) nothing.
+c (stock), not met: no passage carries a Koch or Moran structure with four copies on scale \(1/3\); the Moran exploration (\texttt{op1\_\allowbreak moran\_\allowbreak geometry\_\allowbreak 2026\_11\_17}) reads the counting equation as a fractal with two copies per \(SU(2)\) scale (dimension \(\gamma_L\)), H397 has four copies with a \(2+2\) split (D4) but no scale factor.
+\emph{Afterwards, no finding.}  The full spectra in b1 depend only on \(\lambda\sin\theta\) (equal numbers in all four pairs with \(\lambda\sin\theta=\tfrac18\)); at \(\lambda=\tfrac14\), \(\theta=\pi/6\) the axis frequency squares are exactly the \(H_S\) spectrum \(\tfrac12,\tfrac32\); the joint penalty of H608 also has \(\lambda_-\lambda_+=\tfrac18\).
+\emph{Verdict.}  Only renamed: the Koch snowflake collects the known numbers of the point \(\lambda=\tfrac14\) (weight \(\tfrac14\), ratio \(3\), \(\tfrac12\ln3\)) under one picture but does not fix \(\lambda/|k|\); without the set rate in units of \(|k|\) the ratio \(3\) has no stock reason, and the stock has no self-similar structure with scale \(1/3\).  Derived (exact, two tools): the Koch dictionary a1--a4 and the multiplicities a5.  Set: the Koch reading itself (weight \(=1/N\), branch ratio \(=\) scale factor), ``compensator as penalty on the field'' (H600), the strength \(\lambda\) in units of \(|k|\), the angle of the site, the sign of the T mode (H77 reading B), \(u^2=0\).  Nothing determined backwards.  \(\beta_{\rm sym}\) stays counting postulate, \(\tfrac12\ln3\) stays alternative reading.
+\emph{Possible follow-up (no recommendation).}  Is there a map in the stock that restricts the penalty to the axes \(e_1,\dots,e_7\), where the Koch condition \(\lambda\sin\theta=\tfrac18\) holds exactly, for instance via the seven Fano directions of the copies?
+\emph{Tools.}  Python (script \texttt{k882\_\allowbreak test\_\allowbreak h609.py}, output \texttt{k882\_\allowbreak out.txt}, \(10\) PASS, \(2\) FAIL) and Wolfram Language (\texttt{k882b\_\allowbreak gegenprobe.wl}, output \texttt{k882b\_\allowbreak out.txt}, W1--W7).  Qiskit and the HDL comparison not applicable.  Limits: the pairs \((\lambda,\theta)\) tested are a finite list; the Koch reading is a picture, not a derivation; the strength \(\lambda\) in units of \(|k|\) is set.
+
+\subsection*{v5-r119 frames}
+\label{subsec:v5-r119-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H609 (k882, penalty as Koch snowflake) & computing frame of the field equation (\(Z_2\)); invariant: spectrum of the Hessian under real orthogonal conjugation and the branch ratio \(r\); translated: the dictionary \(t=\mu/|k|\leftrightarrow|B|/|E|\) (H607) reads \(\lambda=\tfrac14\) as \(t=\tfrac12\); the stock energy \(H_S\) belongs to the stock time \(Z_1\) & H599, H600, H604, H605, H606, H607, H608\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r119 status}
+\label{subsec:v5-r119-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r119\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); the setting ``compensator as penalty on the field'', the strength \(\lambda\), the dictionary \(t=\mu/|k|\) and the angle of the site stay\\
+H609 (k882, penalty as Koch snowflake) & only renamed (by the wording; a met, b1, b2, c not met): at \(\lambda=\tfrac14\) the branch ratio \(\tfrac13\) is the Koch scale factor (\(\lambda=1/N\), \(N=4\), \(\tfrac12\ln3=\ln2/D_{\rm Koch}\)), the Koch reading is set, the strength \(\lambda\) in units of \(|k|\) stays set; the edge and Jordan criteria do not separate; Python \(2\) FAIL are criteria b1, b2\\
+sign of the T mode (H77 reading B), \(u^2=0\) & stay set\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r120, free numbers probably H610, k883 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r119 notes}
+\label{subsec:v5-r119-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{koch\_\allowbreak flocke\_\allowbreak strafe\_\allowbreak h609/\allowbreak} (H609, k882, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (field theory; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis (idea of the author), advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r119 ledger and guard update}
+\label{subsec:v5-r119-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r119}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r119,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r119}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r120: The Koch Crimp as a Way of Counting (H610)}
+\addcontentsline{toc}{section}{v5-r120: The Koch Crimp as a Way of Counting (H610)}
+\label{sec:v5-r120-koch-crimp-counting}
+% ============================================================================
+
+\paragraph{Purpose.}
+H609 left the Koch reading of the penalty as set.  One test of 15 December 2026, an idea of the author, asks whether the crimping of the surface that arises there can be used as a way of counting, since the dimension of the curve is not an integer: H610 (k883), follow-up of H609 (strand OP1), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H610 and k883, fixed in advance against main and the open branches (advance note commit cd2e8d31 before the calculation).  This layer is v5-r120, after v5-r119.
+
+\noindent\textbf{Source-only status.}
+This v5-r120 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H610 is an exploration H-number, not a register row.
+
+Notation: \(D_{\rm Koch}=\log4/\log3\) the dimension of the Koch curve; \(d_K=1+D_{\rm Koch}=2.261860\) the dimension of the Koch surface (Koch curve times a segment); \(a(j)=\sqrt{j(j+1)}\) the spectrum, \(r_j=2^{-a(j)/a(1/2)}\) the scale of the copy \(j\) in units of the \(T\) quantum, \(g(j)\) the weight; the counting equation \(\sum_j g(j)\,r_j^{D}=1\) is the Moran equation (exploration \texttt{op1\_\allowbreak moran\_\allowbreak geometry\_\allowbreak 2026\_11\_17}), \(\gamma_L=D_M=1.864700\) at weight \(2\); \(\beta^2=(D-1)/(D+1)\) the reading of the dimension as velocity; window A the \(2\sigma\) window of \(m_W\) in \(\beta\), \([0.549070,\,0.549780]\) (k358).
+
+\subsection*{v5-r120 strand: the Koch crimp as a way of counting (H610)}
+\label{subsec:v5-r120-strand}
+
+\paragraph{Test H610 / v5-r120.1 (strand OP1, Koch crimp as a way of counting, k883; folder \texttt{koch\_\allowbreak kraeuselung\_\allowbreak zaehlart\_\allowbreak h610/}; advance note \texttt{Vorab\_\allowbreak H610\_\allowbreak Koch\_\allowbreak Kraeuselung\_\allowbreak Zaehlart.md} before the calculation; dated 15 December 2026).  Only renamed (by the wording of the advance rule; a met, b1, b2 and c not met); Python 2 PASS, 2 FAIL, Wolfram W1--W4.}
+a (not blind, exact, two tools), met: (K1) On a Koch surface of dimension \(d_K=2.261860\) the largest integer number of copies per scale with \(\sum_j w\,r_j^{d_K}\le1\) is \(w=2\) (\(\sum 2r^{d_K}=0.671123\), \(\sum 3r^{d_K}=1.006685\); \(D(w=3)=2.268794\) lies \(0.006935\) above \(d_K\); Wolfram W2, W3).  The Koch surface reproduces the rule of \(M\) (weight \(2\), \(\gamma_L=D_M=1.864700\)) like the smooth surface, only with a narrower distance to the three-copy rule; no new number.  The idea of a counting with non-integer dimension is already in the stock (\(\gamma_L=D_M\) is the Hausdorff dimension of the Moran fractal with two copies per \(SU(2)\) scale); only the crimping of the surface itself is new.
+b1 (window A with random control, blind), not met: with the measure \(a(j)^e\), \(e\in\{D_{\rm Koch}/2,\,D_{\rm Koch},\,1/D_{\rm Koch},\,2/D_{\rm Koch}\}\), and \(g\in\{2,\,2j+1\}\), none of the eight variants of K2 hits window A.  Nearest: \(e=D_{\rm Koch}\) with \(g=2j+1\) (\(P\) weights): \(D=1.859970\), \(\beta=0.548354\), \(0.000716\) below the edge of the window (Wolfram W4).  Random control (\(2000\) dimensions in \([1,2]\), seed \(610\), same eight formulas, tolerance \(0\)): mean number of hits \(0.017\), share with at least one hit \(0.014\).  K3 (the Koch rule \(4r^D=1\) itself): \(D_{\rm Koch}\) gives \(\beta=0.340253\), \(1+D_{\rm Koch}\) gives \(\beta=0.621975\), both far outside.
+b2 (exact identity), not met: no variant gives \(\beta=\tfrac12\ln3\) or \(D=\gamma_L\) exactly.  The only exact relations are the known rewritings \(D_{\rm Koch}\log_23=2\) and \(\ln2/D_{\rm Koch}=\tfrac12\ln3\) (Wolfram W1), that is \(D_{\rm Koch}=2/D_{\rm lin}\) with the Sierpinski dimension of the linear spectrum (Moran exploration).  To \(\beta=\tfrac12\ln3\) belongs \(D=1.864251\); no Koch reading produces this number.
+c (stock), not met: the stock reads the punctures as a Moran fractal on a smooth surface (exploration, reading) and the wall as a screw (H280, H283); no passage reads the horizon, the edge of a puncture or the wall as a fractally crimped surface.  \texttt{thm:fractal} excludes a fractal dimension explicitly.
+\emph{Afterwards, no finding.}  The Koch surface lies just below the threshold for three copies per scale (\(\sum 3r^{d_K}=1.0067\), \(D(3)-d_K=0.0069\)); a surface with \(d\ge2.2688\) would carry three copies.  No advance criterion, no hit.
+\emph{Set and derived.}  Derived (exact or numerical): the packing sums of K1, the dimensions of K2, the identities of W1.  Set: the Koch surface as horizon, the measure \(a^e\), the packing condition for non-integer \(d\) (heuristic), \(\beta^2=(D-1)/(D+1)\) as reading, the counting postulate (weight \(2\), Casimir surface).  Determined backwards: nothing.
+\emph{Possible follow-up (no recommendation).}  Which surface carries three copies (\(d\ge2.2688\)), and is there a frame in the stock for it?  Or the crimping of only the edge of a puncture in the counting of \(P\) (nearest variant \(0.0007\) below the window), with its own advance note.
+\emph{Tools.}  Python (script \texttt{k883\_\allowbreak test\_\allowbreak h610.py}, output \texttt{k883\_\allowbreak out.txt}, \(2\) PASS, \(2\) FAIL) and Wolfram Language (\texttt{k883b\_\allowbreak gegenprobe.wl}, output \texttt{k883b\_\allowbreak out.txt}, W1--W4).  Qiskit and the HDL comparison not applicable.  Limits: the eight variants of K2 are a finite list; the packing condition for non-integer \(d\) is heuristic; the Koch reading is a picture, not a derivation.
+
+\subsection*{v5-r120 frames}
+\label{subsec:v5-r120-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H610 (k883, Koch crimp as a way of counting) & counting in the frame \(M\) (convention F), in units of the \(T\) quantum; invariant: the counting equation \(\sum_j g(j)r_j^D=1\) and the dimension \(D\); translated: \(\beta^2=(D-1)/(D+1)\) reads the dimension as velocity, compared with window A of \(m_W\) as in the Moran exploration & Moran exploration, H271, H280, H283, H316, H609\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r120 status}
+\label{subsec:v5-r120-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r120\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); the counting postulate (weight \(2\), Casimir surface) stays set\\
+H610 (k883, Koch crimp as a way of counting) & only renamed (by the wording; a met, b1, b2, c not met): the Koch surface \(d_K=2.261860\) carries \(w=2\) copies per scale like the smooth surface, no variant of the crimped spectrum hits window A (nearest \(0.000716\) below), no exact identity beyond \(D_{\rm Koch}\log_23=2\) and \(\ln2/D_{\rm Koch}=\tfrac12\ln3\), no fractally crimped surface in the stock; Python \(2\) FAIL are criteria b1, b2\\
+\(\beta_{\rm sym}\), \(\tfrac12\ln3\) & \(\beta_{\rm sym}\) stays counting postulate, \(\tfrac12\ln3\) alternative reading\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r121, free numbers probably H611, k884 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r120 notes}
+\label{subsec:v5-r120-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{koch\_\allowbreak kraeuselung\_\allowbreak zaehlart\_\allowbreak h610/\allowbreak} (H610, k883, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (counting; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis (idea of the author), advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r120 ledger and guard update}
+\label{subsec:v5-r120-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r120}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r120,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r120}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.

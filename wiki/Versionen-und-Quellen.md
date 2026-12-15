@@ -224,3 +224,7 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (15.12.2026, fünfunddreißigster Nachtrag):** Auch die Companion-Runde v5-r117 (H607, T-Zweig ruht = Lichtpunkt P; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
 
 **Quellstand nach der Veröffentlichung (15.12.2026, sechsunddreißigster Nachtrag):** Auch die Companion-Runde v5-r118 (H608, Bestandsgrund für λ = ¼; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, siebenunddreißigster Nachtrag):** Auch die Companion-Runde v5-r119 (H609, Strafe als Koch-Flocke; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
+
+**Quellstand nach der Veröffentlichung (15.12.2026, achtunddreißigster Nachtrag):** Auch die Companion-Runde v5-r120 (H610, Koch-Kräuselung als Zählart; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.

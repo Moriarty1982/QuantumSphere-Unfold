@@ -242,3 +242,7 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r117.** H607 (k880) als Runde v5-r117 im Companion: keine neue testbare Vorhersage (in der Sache nur umbenannt: mit t = μ/|k| ist „T-Zweig ruht“ der Lichtpunkt P; die Stärke λ, das Wörterbuch und der Winkel der Stelle bleiben gesetzt, die β-Werte werden nicht getrennt). Register v5.14.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r118.** H608 (k881) als Runde v5-r118 im Companion: keine neue testbare Vorhersage (nur umbenannt: λ = ¼ ist das Einheitsgewicht des Kompensator-Projektors; die Stärke λ in Einheiten der Frequenz bleibt gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r119.** H609 (k882) als Runde v5-r119 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Koch-Lesart der Strafe bei λ = ¼ ist gesetzt; die Stärke λ in Einheiten der Frequenz bleibt gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r120.** H610 (k883) als Runde v5-r120 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Koch-Kräuselung als Zählart trägt dieselbe Regel (Gewicht 2) und trifft das Fenster von m_W nicht; das Zählpostulat bleibt gesetzt). Register v5.14.0 unverändert.
