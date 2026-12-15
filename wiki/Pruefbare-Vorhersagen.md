@@ -238,3 +238,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r115.** H605 (k878) als Runde v5-r115 im Companion: keine neue testbare Vorhersage (nur umbenannt: der Rand des stabilen Bands der Strafe ist sin θ* = 1/(4λ), die Stärke λ und der Winkel der Stelle bleiben gesetzt). Register v5.14.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r116.** H606 (k879) als Runde v5-r116 im Companion: keine neue testbare Vorhersage (nur umbenannt: λ = ½ heißt „T-Zweig ruht“ bzw. „Rand = Jordan-Punkt bei Frequenz 0“, die Stärke λ und der Winkel der Stelle bleiben gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r117.** H607 (k880) als Runde v5-r117 im Companion: keine neue testbare Vorhersage (in der Sache nur umbenannt: mit t = μ/|k| ist „T-Zweig ruht“ der Lichtpunkt P; die Stärke λ, das Wörterbuch und der Winkel der Stelle bleiben gesetzt, die β-Werte werden nicht getrennt). Register v5.14.0 unverändert.

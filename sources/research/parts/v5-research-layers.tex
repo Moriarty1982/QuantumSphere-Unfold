@@ -15579,37 +15579,39 @@ R_{\rm glob}^{(v5\text{-}r115,+)}=(0,1,1,1,1),
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
 
-\section*{v5-r116: Detuning Equal to Frequency (H606)}
-\addcontentsline{toc}{section}{v5-r116: Detuning Equal to Frequency (H606)}
-\label{sec:v5-r116-detuning-equals-frequency}
+\section*{v5-r117: T Branch at Rest Equal to the Light Point P (H607)}
+\addcontentsline{toc}{section}{v5-r117: T Branch at Rest Equal to the Light Point P (H607)}
+\label{sec:v5-r117-t-branch-light-point}
 % ============================================================================
 
 \paragraph{Purpose.}
-H605 left the observation that the edges \(\pi/6\) of the \(J_B\) penalty and \(\pi/3\) of the \(C\) penalty mean only \(\lambda=\tfrac12\), that is the detuning \(\mu=2\lambda\) equal to the frequency \(|k|\).  One test of 15 December 2026 asks whether the stock gives a reason for ``detuning equal to frequency'': H606 (k879), follow-up of H605 (strand OP1), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
-\emph{Numbers.}  The test carries its own numbers H606 and k879, fixed in advance against main and the open branches (advance note commit 6df90b47 before the calculation).  This layer is v5-r116, after v5-r115.
+H606 left the observation that \(\lambda=\tfrac12\) has two exact equivalent forms, the resting T branch of the \(\mathbb C\)-linear Hessian (energy \(0\)) and the Jordan point at frequency \(0\) at the edge of the stable band.  One test of 15 December 2026 asks whether the resting T branch is the light point P of the frame convention, with both values for \(\beta\) (\(\beta_{\rm sym}\) and \(\tfrac12\ln3\)): H607 (k880), follow-up of H606 (strand OP1), with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H607 and k880, fixed in advance against main and the open branches (advance note commit 6f81e2d1 before the calculation).  This layer is v5-r117, after v5-r116.
 
 \noindent\textbf{Source-only status.}
-This v5-r116 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+This v5-r117 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
 \href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
-\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H606 is an exploration H-number, not a register row.
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H607 is an exploration H-number, not a register row.
 
-Notation: \(Z_2\) the field time; \(J_B\) the frame swap, antilinear in the stock; \(\lambda\) the strength of the penalty \(\lambda\|F-J_B\bar F\|^2\), which splits into the detuning \(\mu=2\lambda\) and a pair coupling \(|g|=2\lambda\) (H600); \(S_0\) the Hessian of the field without penalty with the eigenvalues \(\pm|k|\) (\(32\) each, Krein pair M/T); \(\theta\) the angle of the site in \(D_\theta\); \(\hat n\) the direction of the wave vector; \(|G|\) the absolute value of the clock generator.
+Notation: \(Z_2\) the field time; \(J_B\) the frame swap, antilinear in the stock; \(\lambda\) the strength of the penalty \(\lambda\|F-J_B\bar F\|^2\) with the detuning \(\mu=2\lambda\) (H600); \(t=\mu/|k|=2\lambda\) the dictionary value read as \(|B|/|E|\) (H296, level line r70/H285); \(\beta\) the value of the wall depth (\(\beta_{\rm sym}\), \(\tfrac12\ln3\), \(\beta_S\)); \(\theta\) the angle of the site in \(D_\theta\); M and T the two frames with \(t=\beta\) and \(t=1/\beta\); P the light point.
 
-\subsection*{v5-r116 strand: detuning equal to frequency (H606)}
-\label{subsec:v5-r116-strand}
+\subsection*{v5-r117 strand: T branch at rest equal to the light point P (H607)}
+\label{subsec:v5-r117-strand}
 
-\paragraph{Test H606 / v5-r116.1 (strand OP1, reason for detuning equal to frequency, k879; folder \texttt{verstimmung\_\allowbreak frequenz\_\allowbreak h606/}; advance note \texttt{Vorab\_\allowbreak H606\_\allowbreak Verstimmung\_\allowbreak gleich\_\allowbreak Frequenz.md} before the calculation; dated 15 December 2026).  Only renamed (by the wording of the advance rule; a met, b and c not met); Python 4 PASS, 2 FAIL (b1 and b2), Wolfram W1--W4.}
-a (equivalent forms, not blind), met: \(\lambda=\tfrac12\) has two exact equivalent forms.  (a1) The \(\mathbb C\)-linear part of the Hessian \(S_0+2\lambda\mathbf 1\) has exactly the eigenvalues \(\pm|k|+2\lambda\) (\(32\) each, checked at \(\lambda=\tfrac14,\tfrac12,1\)); at \(\lambda=\tfrac12\) the negative branch (T, H597) lies exactly at energy \(0\) (``T branch at rest''), \(32\) eigenvalues at \(0\) (Wolfram W1 equal).  (a2) On the axis \(e_1\) the edge \(\theta^*=\arcsin(1/(4\lambda))\) is a Jordan point at frequency \(0\): algebraic multiplicity \(32\), \(\dim\ker A=16\), \(\dim\ker A^2=32\) (\(\lambda=\tfrac12,1,2\); Wolfram W2 exact at \(\lambda=\tfrac12\), \(\theta=\pi/6\)); at the edge one mode rests (static Jordan block).  (a3, bookkeeping) In the reading of H599 d (\(\mu\mathbf 1\) = rate of a co-rotating frame \(E-\mu Q\), H594) \(\lambda=\tfrac12\) means that the frame rotates with the frequency of the mode (\(\nu=\omega-\Omega=0\)); also only a name.
-b1 (energy threshold, ``positive energy'' transferred to \(Z_2\)), not met: the full Hessian \(S_0+\mathrm{pen}\) is positive semidefinite for no \(\lambda\le10\), at none of the angles \(\theta\in\{0,\pi/12,\pi/6,\pi/4,\pi/3,\pi/2\}\) and in none of the \(28\) directions (\(\lambda_{\rm PSD}=\infty\)).  Afterwards (no criterion): at \(\theta=0\) the smallest eigenvalue is exactly \(2\lambda-\sqrt{4\lambda^2+1}<0\) (Wolfram W3, \(30\) digits), it tends to \(0\) only for \(\lambda\to\infty\).  On the kernel of the penalty (\(F=J_B\bar F\), dimension \(32\)) \(S_0\) is zero at \(\theta=0\) (H597: \(E_1\equiv0\)) and indefinite at \(\theta>0\).  The energy in \(Z_2\) is indefinite (Krein pair, H599); ``positive energy'' selects no \(\lambda\).
-b2 (penalty weighted with \(|G|\), coefficient \(1\); \(|G|=\tfrac12\) on \(14\) direction dimensions, \(\tfrac32\) on \(2\) kernel dimensions), not met: the lid at \(\theta=0\) remains (Jordan \(16/32\), max Re \(4\cdot10^{-8}\)), but the edge lies in the minimum over the directions at \(\theta^*/\pi=0.093215\), not at \(1/6\).  Afterwards: on the axes \(e_1,\dots,e_7\) \(\sin\theta^*=1/(2\sqrt3)\) (Python \(0.28867566\), Wolfram W4 \(\theta^*/\pi=0.09321474934\), stable \(0.002\pi\) below, max Re \(0.144\) above).  The kernel weight \(\tfrac32\) shifts the edge; the weight \(\tfrac12\) of \(G\) alone does not give \(\pi/6\).
-b3 (control), met only trivially: the scaling \(\lambda_{\rm PSD}(|k|=2)=2\lambda_{\rm PSD}(|k|=1)\) and \(C\) at \(\pi/2\) against \(J_B\) at \(0\) agree, but all values are \(\infty\); a weak control.
-c (stock), not met: search for ``chemical potential'', ``detuning = frequency'', ``\(\mu=|k|\)'', ``rate of the frame'', ``\(\lambda_H=\)'' in \texttt{notes/\allowbreak research} and \texttt{sources/\allowbreak research} (without H600--H605): the only passage with a bearing is H599 d (\(\mu\mathbf 1\) = rate of the co-rotating frame, there explicitly set, value free).  The stock penalty \(\lambda_H\mathrm{Tr}(H-\Lambda)^2\) acts on the auxiliary field \(\mathcal H_C\) (H387) and has no value (H600 c2).
-\emph{Verdict.}  Only renamed (by the wording of the advance rule).  \(\lambda=\tfrac12\) means ``the T branch of the \(\mathbb C\)-linear Hessian rests at energy \(0\)'' and equally ``the edge is a Jordan point at frequency \(0\)''; neither candidate with a calculation of its own (energy threshold, \(|G|\) weight) gives \(\lambda=\tfrac12\), and no stock passage fixes the strength of the penalty in units of the frequency.  Derived (exact, not blind): the equivalence of the two forms of \(\lambda=\tfrac12\), the Jordan structure at the edge.  Blind (b1, b2), formulas afterwards.  Set: ``compensator as penalty on the field'' (H600), the strength \(\lambda\), the angle of the site, \(u^2=0\), the sign of the T mode (H77 reading B).  Nothing determined backwards.
-\emph{Possible follow-up (no recommendation).}  Is ``T branch at energy \(0\)'' (rest of the T mode) the light-point condition P (\(\nu=0\), band edge of H594) in the stock, that is an image of the frame P that could justify the rest?
-\emph{Tools.}  Python (script \texttt{k879\_\allowbreak test\_\allowbreak h606.py}, output \texttt{k879\_\allowbreak out.txt}, \(4\) PASS, \(2\) FAIL) and Wolfram Language (\texttt{k879b\_\allowbreak gegenprobe.wl}, output \texttt{k879b\_\allowbreak out.txt}).  Qiskit and the HDL comparison not applicable.  Limits: only the candidates b1 (semidefiniteness) and b2 (\(|G|\) weight) have a calculation of their own, other conceivable weightings (for example only the direction part of \(|G|\)) not checked; b3 is a weak control; stability with threshold \(10^{-6}\) on max Re.
+\paragraph{Test H607 / v5-r117.1 (strand OP1, T branch at rest equal to the light point P with both values for \(\beta\), k880; folder \texttt{t\_\allowbreak zweig\_\allowbreak lichtpunkt\_\allowbreak h607/}; advance note \texttt{Vorab\_\allowbreak H607\_\allowbreak T\_\allowbreak Zweig\_\allowbreak Lichtpunkt.md} before the calculation; dated 15 December 2026).  Passes in part by the wording of the advance rule (via b2; flaw of the advance note: \(\theta=0\) and the axis \(e_8\) not excluded), in substance only renamed; Python 5 PASS, 4 FAIL, Wolfram W1--W5.}
+a (dictionary, not blind), met: with \(t=\mu/|k|=2\lambda\leftrightarrow|B|/|E|\) the resting T branch is exactly the light point P.  (a1) The T branch energy is \(|k|(t-1)\), zero exactly at \(t=1\), that is at P.  (a2) \(E_+/|E_-|=(1+t)/(1-t)=e^{2\,\mathrm{artanh}\,t}\), the Doppler form.  (a3) \(t=\tfrac12\) (\(\lambda=\tfrac14\)) is the point from which, by H605, every direction up to \(\pi/2\) is stable (\(\sin\theta^*=1\)); its rapidity is \(\mathrm{artanh}\,\tfrac12=\tfrac12\ln3\) (exact, two tools; Wolfram W1, W4).
+b1 (edges as stock angles), not met: the edges at M (\(t=\beta\)) and at T (\(t=1/\beta\)) are exactly \(\arcsin(1/(2\beta))\) and \(\arcsin(\beta/2)\): \(\beta_{\rm sym}\) \(65.5156^\circ\) and \(15.9443^\circ\); \(\tfrac12\ln3\) \(65.5384^\circ\) and \(15.9413^\circ\); \(\beta_S\) \(65.5129^\circ\) and \(15.9447^\circ\).  None is a stock angle; the nearest are \(60^\circ\) (\(5.5^\circ\) off) and \(15^\circ\) (\(0.94^\circ\) off).
+b2 (Jordan block at a stock angle \(\theta\ne0\)), met by the wording only: Jordan blocks at \(\theta\ne0\) exist only on the axis \(k\parallel e_8\) (finding of H603, for every \(\lambda\); control at \(\lambda=0.137,0.37,0.5,1.3\)); at \(\theta=0\) the lid stands for every \(\lambda\) (H600); off the axis \(e_8\) there is no Jordan block at \(\theta\ne0\).  Flaw of the advance note: the list of stock angles contained \(\theta=0\) and the axis \(e_8\) was not excluded, so b2 was met for every \(\lambda\).  Correction in the run: the first run reported false Jordan hits with \(\dim\ker=0\) because the cluster centre was rounded; fixed and commented in the script.
+b3 (duality), not met: the duality \(t\mapsto1/t\) (\(J_B\), \(M\leftrightarrow T\)) links neither the edges nor the spectra; \(\theta^*(1/t)=90^\circ-\theta^*(t)\) holds only at \(t=\sqrt{2\mp\sqrt3}=0.5176\) and \(1.9319\) (Wolfram W3).  Afterwards, no finding: \(0.5176\) is the value ``\(c_1\Delta/2=1\Rightarrow\beta=0.5176\)'' of H559.
+b4 (separation of the \(\beta\) values), not met: nothing amplifies the relative distance \(1.8\cdot10^{-4}\) of the \(\beta\) values; the edge at M separates them \(1.9\)-fold, the edge at T \(1.0\)-fold.
+c (stock), not met: no stock passage reads detuning or frequency as \(|B|/|E|\) or as a velocity.
+\emph{The other value of \(\beta\) (\(\tfrac12\ln3\)).}  In the penalty \(\tfrac12\ln3\) appears exactly, but only as the rapidity of the full-stability point \(\lambda=\tfrac14\) (a3, not blind); the same number \(\mathrm{artanh}\,\tfrac12\) as in H271.  Read as \(\beta\) the value needs the setting ``depth (rapidity) = velocity'' (H276), exactly the renaming that the author did not want to set.  The reason for \(\lambda=\tfrac14\) is missing just as the reason for \(\lambda=\tfrac12\) (H606).  Under the dictionary \(t=\beta\), M sits at \(\lambda=\beta/2=0.2747>\tfrac14\), just above this point.  The penalty distinguishes \(\beta_{\rm sym}\), \(\tfrac12\ln3\) and \(\beta_S\) only in the rounding.
+\emph{Verdict.}  Passes in part by the wording of the advance rule (via b2); in substance only renamed: the dictionary \(t=\mu/|k|\) is compatible with the penalty and makes ``T branch at rest'' exactly the light point P, but it fixes neither \(\lambda\) nor \(\beta\) and does not separate the \(\beta\) values.  Derived (exact): a1--a3, the edges at M and T, b3 (two points).  Set: the dictionary \(t=\mu/|k|\leftrightarrow|B|/|E|\), the penalty, its strength \(\lambda\) and the angle of the site.  Afterwards: the distance to the number \(0.5176\) of H559.  Nothing determined backwards.  \(\beta_{\rm sym}\) stays counting postulate, \(\tfrac12\ln3\) stays alternative reading.
+\emph{Possible follow-up (no recommendation).}  Does the stock give a reason for the full-stability point \(\lambda=\tfrac14\) (\(t=\tfrac12\), rapidity \(\tfrac12\ln3\))?  For example the weight \(\tfrac12\) of \(G\) (H288) could stand there as \(t=\tfrac12\) instead of as \(\lambda=\tfrac12\).
+\emph{Tools.}  Python (script \texttt{k880\_\allowbreak test\_\allowbreak h607.py}, output \texttt{k880\_\allowbreak out.txt}, \(5\) PASS, \(4\) FAIL) and Wolfram Language (\texttt{k880b\_\allowbreak gegenprobe.wl}, output \texttt{k880b\_\allowbreak out.txt}, W1--W5).  Qiskit and the HDL comparison not applicable.  Limits: the dictionary \(t=\mu/|k|\leftrightarrow|B|/|E|\) is set; the Jordan search uses a threshold on the cluster of eigenvalues; only the three \(\beta\) values listed.
 
-\subsection*{v5-r116 frames}
-\label{subsec:v5-r116-frames}
+\subsection*{v5-r117 frames}
+\label{subsec:v5-r117-frames}
 
 \begin{center}
 \small
@@ -15617,39 +15619,39 @@ c (stock), not met: search for ``chemical potential'', ``detuning = frequency'',
 \toprule
 item & frame & comparison\\
 \midrule
-H606 (k879, reason for detuning equal to frequency) & computing frame of the field equation (\(Z_2\)); invariant: spectrum of the Hessian and of the generator under real orthogonal conjugation; translated: the rest of the T branch as the frame rate equal to the frequency (convention F); no transfer between the frames M, T, P & H597, H599, H600, H605\\
+H607 (k880, T branch at rest equal to the light point P) & computing frame of the field equation (\(Z_2\)); invariant: spectrum of the Hessian under real orthogonal conjugation; translated: the dictionary \(t=\mu/|k|\leftrightarrow|B|/|E|\) places the resting T branch at the frame P (convention F); the duality \(t\mapsto1/t\) exchanges M and T & H599, H600, H603, H605, H606\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection*{v5-r116 status}
-\label{subsec:v5-r116-status}
+\subsection*{v5-r117 status}
+\label{subsec:v5-r117-status}
 
 \begin{center}
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
 \toprule
-statement & status after v5-r116\\
+statement & status after v5-r117\\
 \midrule
 registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
-seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); the setting ``compensator as penalty on the field'', the strength \(\lambda\) and the angle of the site stay\\
-H606 (k879, reason for detuning equal to frequency) & only renamed (by the wording; a met, b and c not met): \(\lambda=\tfrac12\) means ``T branch of the \(\mathbb C\)-linear Hessian at energy \(0\)'' and ``edge = Jordan point at frequency \(0\)''; energy threshold (never positive semidefinite for \(\lambda\le10\)) and \(|G|\) weight (edge \(\sin\theta^*=1/(2\sqrt3)\)) do not give \(\lambda=\tfrac12\); the stock does not fix the strength; Python \(2\) FAIL are criteria b1 and b2\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); the setting ``compensator as penalty on the field'', the strength \(\lambda\), the dictionary \(t=\mu/|k|\) and the angle of the site stay\\
+H607 (k880, T branch at rest equal to the light point P) & passes in part by the wording (via b2; flaw of the advance note: \(\theta=0\) and the axis \(e_8\) not excluded), in substance only renamed: with \(t=\mu/|k|\) the resting T branch is exactly P; edges at M and T are no stock angles, the duality \(t\mapsto1/t\) links neither edges nor spectra, \(\tfrac12\ln3\) appears only as the rapidity of the point \(\lambda=\tfrac14\); neither \(\lambda\) nor \(\beta\) is fixed; Python \(4\) FAIL are criteria b1, b2 in substance, b3, b4\\
 sign of the T mode (H77 reading B), \(u^2=0\) & stay set\\
-OP1 to OP5, C5, C6/T2 & open; next round v5-r117, free numbers probably H607, k880 (check against main and open branches before assigning)\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r118, free numbers probably H608, k881 (check against main and open branches before assigning)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection*{v5-r116 notes}
-\label{subsec:v5-r116-notes}
+\subsection*{v5-r117 notes}
+\label{subsec:v5-r117-notes}
 
 {\raggedright
-Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{verstimmung\_\allowbreak frequenz\_\allowbreak h606/\allowbreak} (H606, k879, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{t\_\allowbreak zweig\_\allowbreak lichtpunkt\_\allowbreak h607/\allowbreak} (H607, k880, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
 Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (field theory; \texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: hypothesis, advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
 \par}
 
-\subsection*{v5-r116 ledger and guard update}
-\label{subsec:v5-r116-ledger-guard}
+\subsection*{v5-r117 ledger and guard update}
+\label{subsec:v5-r117-ledger-guard}
 
 \[
 R_{\rm chk}^{v5\text{-}r116}=(1,1,0)
