@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · H607 (k880) T-Zweig ruht = Lichtpunkt P, beide Werte für β, Runde v5-r117 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
+- **Ergebnis:** H607 (Vorab 6f81e2d1) trägt teilweise nach Wortlaut (über b2), in der Sache nur umbenannt: mit t = μ/|k| = 2λ ↔ |B|/|E| (H296/H285) ist „T-Zweig ruht“ genau der Lichtpunkt P (T-Energie |k|(t − 1)); t = ½ (λ = ¼, Vollstabilität nach H605) hat Rapidität artanh ½ = ½ ln 3. Ränder an M/T arcsin(1/(2β)), arcsin(β/2): β_sym 65,5156°/15,9443°, ½ ln 3 65,5384°/15,9413°, β_S 65,5129°/15,9447°, kein Bestandswinkel. b2 nur auf Achse e₈ (H603), b3/b4/c nicht erfüllt. ½ ln 3 als β braucht weiter H276.
+- **PR #991 gemergt** (9c50c8df), Runde v5-r117, Label sec:v5-r117-t-branch-light-point, Ordner notes/research/t_zweig_lichtpunkt_h607/ und v5_r117_t_zweig_lichtpunkt/. Seed-Liste gleich (6/1/8), Register v5.14.0 unverändert, OP1–OP5 offen.
+- **Nächste freie Nummern:** H608, k881, v5-r118 (vor Vergabe prüfen).
+- **Nächster Schritt:** Entscheidungskarte an Marc (Bestandsgrund für λ = ¼ / Stelle längs der Tiefe / anderes).
+
 ## 15.12.2026 · H606 (k879) Verstimmung = Frequenz, Runde v5-r116 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
