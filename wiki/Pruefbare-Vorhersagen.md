@@ -250,3 +250,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r121.** H611 (k884) als Runde v5-r121 im Companion: keine neue testbare Vorhersage (widerlegt: die Julia-Dimension bei γ = 0 trifft das Fenster von m_W in keiner Lesart; das Zählpostulat bleibt gesetzt; Berichtigung zu H609/H610 Kriterium c). Register v5.14.0 unverändert.
 
 **Nachtrag vom 15.12.2026, v5-r122.** H612 (k885) als Runde v5-r122 im Companion: keine neue testbare Vorhersage (trägt teilweise nach Wortlaut, nur umbenannt: die Julia-Rate liefert ¼ nur als die Vier aus H609; die Rate der Strafe bleibt gesetzt). Register v5.14.0 unverändert.
+
+**Nachtrag vom 15.12.2026, v5-r123.** H613 (k886) als Runde v5-r123 im Companion: keine neue testbare Vorhersage (widerlegt: der γ_T-Treffer der Julia-Rate ist Zufall im Rahmen des Nullmodells, p_global = 0,0108; die Rate der Strafe bleibt gesetzt). Register v5.14.0 unverändert.

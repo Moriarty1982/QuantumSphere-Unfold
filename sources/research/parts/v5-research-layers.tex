@@ -16204,3 +16204,90 @@ R_{\rm glob}^{(v5\text{-}r122,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+\section*{v5-r123: The $\gamma_T$ Hit of the Julia Rate (H613)}
+\addcontentsline{toc}{section}{v5-r123: The $\gamma_T$ Hit of the Julia Rate (H613)}
+\label{sec:v5-r123-julia-gamma-t-hit}
+% ============================================================================
+
+\paragraph{Purpose.}
+H612 found one near hit: the cube root of the multiplier of the attracting \(3\)-cycle at the \(T\) value \(\gamma_T\) lies \(3.6\cdot10^{-4}\) from \(\tfrac14\).  H613 (k886), follow-up of H612 (strand OP1), asks whether this hit is an identity or chance, with an advance note before the calculation.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test carries its own numbers H613 and k886, fixed in advance against main and the open branches (advance note commit 58edf483 before the calculation).  This layer is v5-r123, after v5-r122.
+
+\noindent\textbf{Source-only status.}
+This v5-r123 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18), of v5.11.0 (v5-r28), of v5.12.0 (v5-r43), of v5.13.0 (v5-r78) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H613 is an exploration H-number, not a register row.
+
+Notation: \(\gamma_T=\ln2/(\pi\sqrt3)\) the stock value of the \(T\) frame; \(\mu\) the multiplier of the attracting \(3\)-cycle of \(F_c(w)=1/\overline{w^2+c}\), \(c=-1+i\gamma\) (k249); \(\gamma^*\) the value of \(\gamma\) with \(|\mu|=1/64\).
+
+\subsection*{v5-r123 strand: the $\gamma_T$ hit of the Julia rate (H613)}
+\label{subsec:v5-r123-strand}
+
+\paragraph{Test H613 / v5-r123.1 (strand OP1, chance or identity of the \(\gamma_T\) hit, k886; folder \texttt{julia\_\allowbreak gamma\_\allowbreak t\_\allowbreak treffer\_\allowbreak h613/}; advance note \texttt{Vorab\_\allowbreak H613\_\allowbreak Julia\_\allowbreak GammaT\_\allowbreak Treffer.md} before the calculation; dated 15 December 2026).  Refuted (by the wording of the advance rule; b1 not met, b2 narrowly not met, c not met); Python and Wolfram.}
+a (not blind, exact to the working precision, two tools), met: \(\gamma_T=0.127384023140948\); \(|\mu(\gamma_T)|=0.0156930869874595\), \(|\mu|^{1/3}=0.2503626044\), distance to \(\tfrac14\) equal to \(3.626\cdot10^{-4}\), \(|\mu|-\tfrac1{64}=6.81\cdot10^{-5}\) (relative \(0.44\,\%\)); \(\gamma^*=0.127193053179998\) with \(|\mu|=\tfrac1{64}\), \(\gamma^*-\gamma_T=-1.9097\cdot10^{-4}\) (relative \(-0.15\,\%\)); \(d|\mu|/d\gamma=0.357\); mpmath and Wolfram agree to \(30\) digits.
+b1 (identity), not met: \(\gamma_T\) is a closed form without error bar, the distance is real.
+b2 (null model, blind), narrowly not met: \(5000\) values of \(\gamma\) uniform in \([0.05,0.40]\) (seed \(613\)), \(18\) hits with smallest distance \(\le3.626\cdot10^{-4}\) over the twelve readings of H612, \(223\) runs without convergence (counted in advance as no hit; without them \(p_1=0.00377\)); \(p_1=0.0036\), \(p_{\rm global}=0.0108\) against the threshold \(0.01\).
+c (stock), not met: no stock passage connects the multiplier or the cycle rate of the Julia map (also not per step, \(|\mu|^{1/3}\)) with \(\lambda\), \(|k|\), penalty or compensator.
+\emph{Afterwards, no finding.}  \(p_{\rm global}\) lies exactly at the threshold: a conspicuous but not exact chance hit.  Without a stock route (c) b2 would have been only a renaming.  The expectation of the advance note (``refuted'') is confirmed; \(p_{\rm global}\) was smaller than expected (\(1\,\%\) instead of a few percent).
+\emph{Set and derived.}  Derived (exact to the working precision): \(|\mu(\gamma_T)|\) and \(\gamma^*\) to \(30\) digits, two tools.  Set: the twelve readings and three targets of H612, the null model (uniform in \([0.05,0.40]\)), the dictionary ``one iteration step \(\leftrightarrow\) unit \(1/|k|\)''.  Determined backwards: nothing.
+\emph{Tools.}  Python (\texttt{k886\_\allowbreak test\_\allowbreak h613.py}, output \texttt{k886\_\allowbreak out.txt}) and Wolfram Language (\texttt{k886b\_\allowbreak gegenprobe.wl}, output \texttt{k886b\_\allowbreak out.txt}, transferred by hand).  Qiskit and the HDL comparison not applicable.  Limits: one null model, one interval for \(\gamma\), \(223\) runs without convergence.
+
+\subsection*{v5-r123 frames}
+\label{subsec:v5-r123-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H613 (k886, \(\gamma_T\) hit of the Julia rate) & map in the plane of the Julia map (convention F, map \(M\); \(T\) the same after \texttt{Julia\_\allowbreak Frames}); invariant: multiplier of the cycle at \(\gamma_T\), \(\gamma^*\); translated: iteration step as unit \(1/|k|\) of the penalty (set), compared with the target \(\tfrac14\) & H609, H611, H612, k249, \texttt{Julia\_\allowbreak Frames}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r123 status}
+\label{subsec:v5-r123-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r123\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall); the rate of the penalty in units of \(|k|\) stays set\\
+H613 (k886, \(\gamma_T\) hit of the Julia rate) & refuted by the wording (b1 not met, b2 narrowly not met with \(p_{\rm global}=0.0108\), c not met): \(\gamma^*-\gamma_T=-1.9\cdot10^{-4}\), no identity, no link to the penalty in the stock\\
+\(\beta_{\rm sym}\), \(\tfrac12\ln3\) & \(\beta_{\rm sym}\) stays counting postulate, \(\tfrac12\ln3\) alternative reading\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r124, free numbers probably H614, k887 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r123 notes}
+\label{subsec:v5-r123-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{julia\_\allowbreak gamma\_\allowbreak t\_\allowbreak treffer\_\allowbreak h613/\allowbreak} (H613, k886, advance note before the calculation).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python as the main computation, Wolfram Language as the independent cross-check.  Qiskit not used (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: advance note, criteria, calculation and verdict by Claude Opus 5.5 (Claude Code cloud thread); integration of the round by Claude Sonnet (subagent); depth of thought not documented (table \texttt{llm/\allowbreak Modell-Einsatz.md}).  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the cloud container; only the balance of braces and environments was checked.
+\par}
+
+\subsection*{v5-r123 ledger and guard update}
+\label{subsec:v5-r123-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r123}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two tools, Python and Wolfram; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r123,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r123}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
