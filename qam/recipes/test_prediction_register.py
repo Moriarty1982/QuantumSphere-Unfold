@@ -18,7 +18,7 @@ FROZEN_V5100 = "79bcd464dfd44a1caa3c7da5282615111b4c1cc3416648d9ec1f3e85ef5f2eb5
 FROZEN_V5110 = "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3"
 FROZEN_V5120 = "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205"
 FROZEN_V5130 = "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9"
-FROZEN_V5140 = "89ba53627401776720c61ee3bddc6746c9a1de08ae8c53d59c0c544d2f1c397a"
+FROZEN_V5140 = "9c11b997a2c6f502739798dcf91a3d87cd3de0ccd55303c482235f6641a9e949"
 
 
 def request(entry, measurement, version="v5.6.0"):
@@ -499,9 +499,7 @@ class RegisterV5130(unittest.TestCase):
 
 
 class RegisterV5140(unittest.TestCase):
-    """Register v5-r113 (v5.14.0): 23 rows unchanged; the four full-model rows moved by the setting swap Z4."""
-
-    FULL = {"Full-s12": "0.30288", "Full-s13": "0.02236", "Full-s23": "0.49410"}
+    """Register v5-r113 (v5.14.0): every row and every dependency row of v5.13.0 unchanged; Z4 swap not applied."""
 
     def setUp(self):
         self.old = pr.load_register("v5.13.0")
@@ -517,49 +515,31 @@ class RegisterV5140(unittest.TestCase):
         self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
                          ("v5.13.0", self.old["doi"]))
 
-    def test_rows(self):
+    def test_all_rows_unchanged(self):
         old = {e["id"]: e for e in self.old["entries"]}
         self.assertEqual([e["id"] for e in self.new["entries"]], [e["id"] for e in self.old["entries"]])
-        changed = [e["id"] for e in self.new["entries"] if e["change"] == "changed"]
-        self.assertEqual(changed, ["Full-s12", "Full-s23", "Full-s13", "Full-delta"])
+        self.assertEqual(len(self.new["entries"]), 27)
         for entry in self.new["entries"]:
-            if entry["id"] in changed:
-                self.assertEqual(entry["depends_on"], "full-model")
-                self.assertEqual(entry["rules"], old[entry["id"]]["rules"])
-                self.assertEqual(entry["refuted_if"], old[entry["id"]]["refuted_if"])
-                continue
+            self.assertEqual(entry["change"], "unchanged")
             self.assertEqual({k: v for k, v in entry.items() if k != "change"},
                              {k: v for k, v in old[entry["id"]].items() if k != "change"})
-        values = {e["id"]: e["prediction"] for e in self.new["entries"]}
-        for ident, number in self.FULL.items():
-            self.assertEqual(values[ident]["value"], number)
-        self.assertEqual(values["Full-delta"]["values"], {"plus": "102.0", "with_H125": "258.0"})
-
-    def test_dependencies_and_reasons(self):
-        for name, row in self.new["dependencies"].items():
-            if name != "full-model":
-                self.assertEqual(row, self.old["dependencies"][name])
-        self.assertNotIn("share 2/3 (H261)", self.new["dependencies"]["full-model"]["set"])
-        moved = [c for c in self.new["changes"] if c["values_change"]]
-        self.assertEqual(len(moved), 1)
-        self.assertIn("not blind", moved[0]["reason_text"])
-        self.assertEqual(moved[0]["reason"], "author decision")
-        self.assertIn("author decision", self.new["rule"])
         self.assertEqual(self.new["model_state"], self.old["model_state"])
+        self.assertEqual(self.new["dependencies"], self.old["dependencies"])
         self.assertEqual(self.new["withdrawn"], [])
+
+    def test_changes_are_descriptions_only(self):
+        changes = self.new["changes"]
+        self.assertFalse(any(c["values_change"] for c in changes))
+        z4 = [c for c in changes if c["row"].startswith("setting Z4")]
+        self.assertEqual(len(z4), 1)
+        self.assertEqual(z4[0]["reason"], "author decision")
+        self.assertIn("1/sqrt2", self.new["not_registered"][-1]["what"])
 
     def test_qam_record_v5140(self):
         path = pr.DATA / "register_v5_14_0.qam"
         _, _, _, errors = verify(str(path))
         self.assertEqual(errors, [])
         self.assertEqual(path.read_text(encoding="utf-8"), pr.qam_record(self.new)[0])
-
-    def test_old_register_still_the_test_of_v5130(self):
-        old = pr.compare_measurement(request("Full-s13", value("sin2_theta13", "0.02180", "0.0005"), version="v5.13.0"))
-        new = pr.compare_measurement(request("Full-s13", value("sin2_theta13", "0.02236", "0.0005"), version="v5.14.0"))
-        self.assertEqual(old["result"]["register"]["version"], "v5.13.0")
-        self.assertEqual(new["result"]["register"]["version"], "v5.14.0")
-        self.assertEqual((old["result"]["verdict"], new["result"]["verdict"]), ("compatible", "compatible"))
 
 
 class Comparison(unittest.TestCase):

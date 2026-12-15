@@ -11,13 +11,13 @@
   "german_preprint_0.13.0": "to be reserved",
   "qam_paper_1.7.0": "to be reserved"
  },
- "source": "sources/research/parts/v5-research-layers.tex, section v5-r113 (v5-r113.2-v5-r113.4); 23 prediction rows and every dependency row except full-model copied unchanged from the register v5.13.0 (v5-r78, data/register_v5_13_0.json); the four rows of the full mixing model and the row full-model follow the setting swap Z4 (v5-r83.3, k843, notes/research/z4_setzungstausch_2026_12_11/); compact table notes/research/v5_r113_vorhersage_register_v5_14_0/register_v5_14_0.md; no other input restated after the layers v5-r79 to v5-r112 (H545-H603 with explorations)",
- "rule": "v5-r113.1 (= v5-r78.1 = v5-r43.1 = v5-r28.1 = v5-r18.1 = v5-r05.1 = r85.1 = r80.1 = r75.1): corrections only in a new version with a stated reason (model progress or error; from v5-r113 on also an author decision that exchanges a set input, marked as such and as not blind), never a readjustment after a new measurement; the version fixed before the measurement counts as the test",
+ "source": "sources/research/parts/v5-research-layers.tex, section v5-r113 (v5-r113.2-v5-r113.4); every prediction row and every dependency row copied unchanged from the register v5.13.0 (v5-r78, data/register_v5_13_0.json); the setting swap Z4 of v5-r83.3 is not applied (author's decision of 15 Dec 2026, strength lambda = 2/3 kept); compact table notes/research/v5_r113_vorhersage_register_v5_14_0/register_v5_14_0.md; no input restated after the layers v5-r79 to v5-r112 (H545-H603 with explorations)",
+ "rule": "v5-r113.1 (= v5-r78.1 = v5-r43.1 = v5-r28.1 = v5-r18.1 = v5-r05.1 = r85.1 = r80.1 = r75.1): corrections only in a new version with a stated reason (model progress or error), never a readjustment after a new measurement; the version fixed before the measurement counts as the test",
  "predecessor": {
   "version": "v5.13.0",
   "round": "v5-r78",
   "doi": "10.5281/zenodo.25072237",
-  "status": "stays visible and fixed; the test for measurements published between 11 Dec 2026 and the publication of v5.14.0 (r75.1(d)); its full-model values (lambda = 2/3) stay the test of that version against every future measurement"
+  "status": "stays visible and fixed; the test for measurements published between 11 Dec 2026 and the publication of v5.14.0 (r75.1(d))"
  },
  "model_state": [
   {
@@ -271,7 +271,8 @@
    "frame": "M",
    "derived": [
     "tight frame of the copies, u=(2/3) sum o_k w_k",
-    "kappa=2 sqrt(3) sin(x/2) = 0.068545 with lambda=1/sqrt2 (k843); in v5.13.0 kappa=2 sqrt(2/3) x + O(x^3) = 0.064625 (H261)",
+    "equal factor in offset and force readings",
+    "kappa=2 sqrt(2/3) x + O(x^3) (H261)",
     "only uniform signs circulation-free, hence Z01 (H263)",
     "relative signs from the product rule (H264)",
     "orthonormality of the three generation directions, numerically from the test equation of H293 (r84.1, no proof)"
@@ -281,7 +282,7 @@
     "plane G_anti (H246)",
     "dictionary copy <-> opposite edge (H263)",
     "copy = generation (H264, H265)",
-    "strength lambda=1/sqrt2: Lie-normalised edge currents with the overlap, P = sum_k Delta o_k L_k (Z4 swapped, v5-r83.3, k843; replaces share 2/3, H261)",
+    "share 2/3 (H261)",
     "N-hat placement s_b=+1 (H173)",
     "node-copy rule (H255)",
     "delta_e > 0 (H245)",
@@ -301,9 +302,9 @@
    ],
    "post_hoc": [
     "not blind: Z01 is the window position known since H254",
-    "factor 2/3 known since H254; its replacement 1/sqrt2 chosen after looking at theta_13 (H569 rule R2, v5-r83.3), not blind",
+    "factor 2/3 known since H254",
     "V1 not blind (V2-V4 blind, all in the window)",
-    "S-A-hat chosen by today's theta_13 (measurable form |U_e1|^2=0.68153, no separate test)",
+    "S-A-hat chosen by today's theta_13 (measurable form |U_e1|^2=0.68078, no separate test)",
     "sign of delta open",
     "counts only against future data"
    ]
@@ -779,16 +780,16 @@
    "unit": null,
    "prediction": {
     "kind": "value",
-    "value": "0.30288",
+    "value": "0.30405",
     "sigma": "0",
-    "text": "0.30288 (-0.11 sigma today, not a test: lambda = 1/sqrt2 chosen after looking at theta_13)"
+    "text": "0.30405 (+0.07 sigma today, not a test)"
    },
    "sources": [
     "H261",
     "H263"
    ],
-   "fixed": "2026-12-11",
-   "fixed_text": "setting swap Z4 (v5-r83.3, k843_out.txt), 11 Dec 2026; full model H261, H263; criterion fixed in r80.3 on 29 Nov 2026",
+   "fixed": "2026-11-29",
+   "fixed_text": "H261 V1, H263, 29 Nov 2026 (k478_out.txt, k480_out.txt); criterion fixed in r80.3 on 29 Nov 2026",
    "deciding_data": "JUNO",
    "valid_until": null,
    "refuted_if": "deviation > 3 sigma (criterion fixed in r80.3)",
@@ -802,8 +803,7 @@
    ],
    "depends_on": "full-model",
    "known_data": [],
-   "change": "changed",
-   "change_note": "value moved by the setting swap Z4 (strength lambda = 1/sqrt2 instead of 2/3; author's decision of 11 Dec 2026, v5-r83.3, k843); not derived, not blind; v5.13.0 value 0.30405 stays the test of v5.13.0; criterion and fixing rule unchanged, the new value is fixed on 11 Dec 2026 (k843)"
+   "change": "unchanged"
   },
   {
    "id": "H42-s23",
@@ -927,16 +927,16 @@
    "unit": null,
    "prediction": {
     "kind": "value",
-    "value": "0.49410",
+    "value": "0.49449",
     "sigma": "0",
-    "text": "0.49410 (+1.42 sigma today, not a test)"
+    "text": "0.49449 (+1.44 sigma today, not a test)"
    },
    "sources": [
     "H261",
     "H263"
    ],
-   "fixed": "2026-12-11",
-   "fixed_text": "setting swap Z4 (v5-r83.3, k843_out.txt), 11 Dec 2026; full model H261, H263; criterion fixed in r80.3 on 29 Nov 2026",
+   "fixed": "2026-11-29",
+   "fixed_text": "H261 V1, H263, 29 Nov 2026 (k478_out.txt, k480_out.txt); criterion fixed in r80.3 on 29 Nov 2026",
    "deciding_data": "DUNE, Hyper-K, global fits",
    "valid_until": null,
    "refuted_if": "deviation > 3 sigma (criterion fixed in r80.3)",
@@ -949,8 +949,7 @@
    ],
    "depends_on": "full-model",
    "known_data": [],
-   "change": "changed",
-   "change_note": "value moved by the setting swap Z4 (strength lambda = 1/sqrt2 instead of 2/3; author's decision of 11 Dec 2026, v5-r83.3, k843); not derived, not blind; v5.13.0 value 0.49449 stays the test of v5.13.0; criterion and fixing rule unchanged, the new value is fixed on 11 Dec 2026 (k843)"
+   "change": "unchanged"
   },
   {
    "id": "H176-s13",
@@ -1016,16 +1015,16 @@
    "unit": null,
    "prediction": {
     "kind": "value",
-    "value": "0.02236",
+    "value": "0.02180",
     "sigma": "0",
-    "text": "0.02236 (-0.21 sigma today, not a test: lambda = 1/sqrt2 chosen after looking at theta_13); a prediction, no longer an input of the strand"
+    "text": "0.02180 (-1.22 sigma today, not a test); a prediction, no longer an input of the strand"
    },
    "sources": [
     "H261",
     "H263"
    ],
-   "fixed": "2026-12-11",
-   "fixed_text": "setting swap Z4 (v5-r83.3, k843_out.txt), 11 Dec 2026; full model H261, H263; criterion fixed in r80.3 on 29 Nov 2026",
+   "fixed": "2026-11-29",
+   "fixed_text": "H261 V1, H263, 29 Nov 2026 (k478_out.txt, k480_out.txt); criterion fixed in r80.3 on 29 Nov 2026",
    "deciding_data": "reactors, global fits",
    "valid_until": null,
    "refuted_if": "deviation > 3 sigma (criterion fixed in r80.3)",
@@ -1038,8 +1037,7 @@
    ],
    "depends_on": "full-model",
    "known_data": [],
-   "change": "changed",
-   "change_note": "value moved by the setting swap Z4 (strength lambda = 1/sqrt2 instead of 2/3; author's decision of 11 Dec 2026, v5-r83.3, k843); not derived, not blind; v5.13.0 value 0.02180 stays the test of v5.13.0; criterion and fixing rule unchanged, the new value is fixed on 11 Dec 2026 (k843)"
+   "change": "unchanged"
   },
   {
    "id": "H176-delta",
@@ -1110,10 +1108,10 @@
    "prediction": {
     "kind": "candidates",
     "values": {
-     "plus": "102.0",
-     "with_H125": "258.0"
+     "plus": "101.5",
+     "with_H125": "258.5"
     },
-    "text": "|delta_CP|=102.0 deg (102.04 deg, k843), sign not fixed by the model; with H125 (setting S1) about 258.0 deg (257.96 deg); lambda = 1/sqrt2 (setting swap Z4)"
+    "text": "|delta_CP|=101.5 deg, sign not fixed by the model; with H125 (setting S1) about 258.5 deg; k478/k480 +101.51 deg, mirror setting -101.51 deg (k485_out.txt)"
    },
    "sources": [
     "H261",
@@ -1121,8 +1119,8 @@
     "H265",
     "H268"
    ],
-   "fixed": "2026-12-11",
-   "fixed_text": "setting swap Z4 (v5-r83.3, k843_out.txt), 11 Dec 2026; full model H261, H263, H265, H268; criterion fixed in r80.3 on 29 Nov 2026",
+   "fixed": "2026-11-29",
+   "fixed_text": "H261, H263, H265, H268, 29 Nov 2026; criterion fixed in r80.3 on 29 Nov 2026",
    "deciding_data": "DUNE, Hyper-K, global fits",
    "valid_until": null,
    "refuted_if": "both 101.5 deg and 258.5 deg excluded at >= 3 sigma (criterion fixed in r80.3); the machine form compares a value measurement in degrees on [0, 360) with each candidate; partly refuted = one sign excluded",
@@ -1135,8 +1133,7 @@
    ],
    "depends_on": "full-model",
    "known_data": [],
-   "change": "changed",
-   "change_note": "value moved by the setting swap Z4 (strength lambda = 1/sqrt2 instead of 2/3; author's decision of 11 Dec 2026, v5-r83.3, k843); not derived, not blind; v5.13.0 value 101.5 deg / 258.5 deg stays the test of v5.13.0; criterion and fixing rule unchanged, the new value is fixed on 11 Dec 2026 (k843)"
+   "change": "unchanged"
   },
   {
    "id": "H96-Omega-m",
@@ -1327,6 +1324,7 @@
    "change": "unchanged"
   }
  ],
+ "withdrawn": [],
  "not_registered": [
   {
    "what": "alternative m_W reading, rapidity beta = (1/2) ln 3",
@@ -1437,39 +1435,48 @@
    "rests_on": "k771-k813 (v5-r60 to v5-r76); independent verification SymPy 23/23 PASS (k807) and 49/55 (k808, v5-r71) and Wolfram 10/10 PASS (check5, v5-r77)"
   },
   {
-   "what": "full mixing model with the share 2/3 (Z4 before the swap)",
-   "value": "sin^2 theta_12 0.30405, sin^2 theta_13 0.02180, sin^2 theta_23 0.49449, |delta_CP| 101.5 deg",
-   "status": "registered in v5.7.0 to v5.13.0 and frozen there; not a row of v5.14.0; a future measurement in its favour counts for those versions (v5-r83.3)"
+   "what": "full mixing model with the strength lambda = 1/sqrt2 (setting swap Z4 of v5-r83.3, not applied)",
+   "value": "sin^2 theta_12 0.30288, sin^2 theta_13 0.02236, sin^2 theta_23 0.49410, |delta_CP| 102.0 deg (258.0 deg with H125)",
+   "status": "recorded, not registered; chosen after looking at theta_13, not blind; the author kept 2/3 (15 Dec 2026, v5-r113.4)",
+   "rests_on": "k843 (v5-r83.3), H569 (k839)"
   }
  ],
  "changes": [
-  {
-   "row": "Full-s12, Full-s13, Full-s23, Full-delta (prediction rows of the full mixing model)",
-   "in_v5_13_0": "sin^2 theta_12 0.30405, sin^2 theta_13 0.02180, sin^2 theta_23 0.49449, |delta_CP| 101.5 deg (258.5 deg with H125); strength lambda = 2/3 (share 2/3, H261)",
-   "in_v5_14_0": "sin^2 theta_12 0.30288, sin^2 theta_13 0.02236, sin^2 theta_23 0.49410, |delta_CP| 102.0 deg (258.0 deg with H125); strength lambda = 1/sqrt2 (Lie-normalised currents with the overlap)",
-   "reason": "author decision",
-   "reason_text": "setting swap Z4 by the author (11 Dec 2026, v5-r83.3, k843) after H569 showed that 2/3 follows from no normalisation rule of the stock; the new setting is again a normalisation, not derived and not blind; it was chosen after looking at theta_13 (-0.21 sigma instead of -1.22 sigma), so the new values are no test against today's theta_13 and theta_12; not an error of the old rows and not a readjustment after a new measurement; the v5.13.0 rows stay the test of v5.13.0; seed list unchanged",
-   "values_change": true,
-   "source": "H569 (k839), v5-r83.2, v5-r83.3 (k843); v5-r113.4"
-  },
-  {
-   "row": "dependency row full-model",
-   "in_v5_13_0": "set: share 2/3 (H261); derived: kappa=2 sqrt(2/3) x + O(x^3)",
-   "in_v5_14_0": "set: strength lambda=1/sqrt2, Lie-normalised currents with the overlap; derived: kappa=2 sqrt(3) sin(x/2)",
-   "reason": "author decision",
-   "reason_text": "the setting Z4 swapped (v5-r83.3); the number of seed entries is unchanged",
-   "values_change": false,
-   "source": "v5-r83.3; v5-r113.2"
-  },
   {
    "row": "v5-r79 to v5-r112: wall chain, band, compensator, dictionaries, time reversal on the wall, the site and the T mode, sedenion comparison and Lean, corrections",
    "in_v5_13_0": "not encoded",
    "in_v5_14_0": "tests and explorations H545-H603 (wall chain residual assumptions, field equation, band and Weil-Deligne pair, compensator redesign, core-word marks, core-axis dictionaries, HC measurement and time reversal on the wall, states dictionary, closing number of the wall chain, sedenion subalgebras, Lean formalisation H591, the site and its T mode H592-H603), corrections of H219, H194, H466 (v5-r112); no value, no row",
    "reason": "model progress",
-   "reason_text": "no value moves except through Z4 (row above); the seed list stays 6 numbers, 1 bit, 8 settings; OP1-OP5 open",
+   "reason_text": "tests and explorations only; no row moves; OP1-OP5 open",
    "values_change": false,
    "source": "H545-H603 (v5-r79 to v5-r112); v5-r113.4"
+  },
+  {
+   "row": "setting Z4 (strength lambda of the full mixing model)",
+   "in_v5_13_0": "set: share 2/3 (H261)",
+   "in_v5_14_0": "unchanged: share 2/3; the swap to lambda = 1/sqrt2 announced in v5-r83.3 (k843) is not applied",
+   "reason": "author decision",
+   "reason_text": "the author kept 2/3 on 15 Dec 2026 because there is no compelling reason to swap: H569 showed that neither 2/3 nor 1/sqrt2 follows from a normalisation rule of the stock, and 1/sqrt2 would have been chosen after looking at theta_13 (not blind); the four full-model rows keep the values fixed before that look; seed list unchanged",
+   "values_change": false,
+   "source": "H569 (k839), v5-r83.2, v5-r83.3 (k843); v5-r113.4"
+  },
+  {
+   "row": "seed list",
+   "in_v5_13_0": "6 numbers, 1 bit (B4), 8 structural settings",
+   "in_v5_14_0": "unchanged",
+   "reason": "model progress",
+   "reason_text": "no change",
+   "values_change": false,
+   "source": "v5-r113.4"
+  },
+  {
+   "row": "all prediction rows, all dependency rows",
+   "in_v5_13_0": "as printed",
+   "in_v5_14_0": "unchanged",
+   "reason": "model progress",
+   "reason_text": "no change",
+   "values_change": false,
+   "source": "v5-r113.4"
   }
- ],
- "withdrawn": []
+ ]
 }

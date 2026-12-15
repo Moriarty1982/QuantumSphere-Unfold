@@ -9,7 +9,7 @@ v5-r18.2-v5-r18.4 (every row and dependency row of v5.9.0 unchanged, inputs rest
 v5-r28.2-v5-r28.4 (26 rows and every dependency row of v5.10.0 unchanged, one row corrected in wording, inputs restated after v5-r19 to v5-r27), ``data/register_v5_12_0.json`` copies
 v5-r43.2-v5-r43.4 (every row and every dependency row of v5.11.0 unchanged, no correction, inputs restated after v5-r29 to v5-r42), ``data/register_v5_13_0.json`` copies
 v5-r78.2-v5-r78.4 (every row and every dependency row of v5.12.0 unchanged, no correction, no input restated after v5-r44 to v5-r77), ``data/register_v5_14_0.json`` copies
-v5-r113.2-v5-r113.4 (23 rows and every dependency row of v5.13.0 except full-model unchanged; the four full-model rows moved by the setting swap Z4, v5-r83.3): every prediction is its own entry with version, DOI, fixing date,
+v5-r113.2-v5-r113.4 (every row and every dependency row of v5.13.0 unchanged, no correction; the setting swap Z4 of v5-r83.3 not applied, author decision of 15 Dec 2026): every prediction is its own entry with version, DOI, fixing date,
 deciding data, refutation criterion and the classification of its inputs
 (derived / set / measured / post hoc).  Each entry has a SHA-256 hash over its
 content, its dependency row and the version identity; the register hash covers
@@ -80,7 +80,7 @@ FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a
           "v5.11.0": "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3",
           "v5.12.0": "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205",
           "v5.13.0": "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9",
-          "v5.14.0": "89ba53627401776720c61ee3bddc6746c9a1de08ae8c53d59c0c544d2f1c397a"}
+          "v5.14.0": "9c11b997a2c6f502739798dcf91a3d87cd3de0ccd55303c482235f6641a9e949"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")
@@ -89,18 +89,6 @@ REASONS = ("model progress", "error")
 # A change that moves no value (values_change: false) may also rest on a decision of the author, e.g. a convention
 # (r85.4: axis of Convention F, r83.3); a correction of a value needs one of REASONS (r75.1(c)).
 DESCRIPTIVE_REASONS = REASONS + ("author decision",)
-# From v5-r113 on (author's decision of 15 Dec 2026) a change that moves a value may also rest on a decision of the
-# author to exchange a set input (setting swap Z4, v5-r83.3); it is marked as such and as not blind. Entries of the
-# append-only file of corrections still need one of REASONS.
-VALUE_REASONS = REASONS + ("author decision",)
-
-
-def version_key(version):
-    """(5, 14, 0) for "v5.14.0"; registers before v5.14.0 keep the two reasons for a change of value."""
-    try:
-        return tuple(int(part) for part in str(version).lstrip("v").split("."))
-    except ValueError:
-        return ()
 FORMAT = "qsc-prediction-register/1"
 CLASSES = ("derived", "set", "measured", "post_hoc")
 RULE_KINDS = {"z", "band_z", "category", "limit_below", "detection_above", "interval_above",
@@ -205,8 +193,7 @@ def validate(register):
         if item["id"] in seen:
             raise ValueError(f"Withdrawn entry {item['id']} is still listed")
     for item in register.get("withdrawn", []) + register.get("changes", []):
-        value_reasons = VALUE_REASONS if version_key(register.get("version", "")) >= (5, 14, 0) else REASONS
-        allowed = DESCRIPTIVE_REASONS if item.get("values_change") is False else value_reasons
+        allowed = DESCRIPTIVE_REASONS if item.get("values_change") is False else REASONS
         if item["reason"] not in allowed:
             raise ValueError(f"Change reason must be one of {', '.join(allowed)} (r75.1(c))")
     for item in register.get("not_registered", []):
