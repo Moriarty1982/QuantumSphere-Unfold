@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · H611–H618 (v5-r121–v5-r128) · Claude-Thread
+- Modell: Claude Opus 5.5 (Cloud-Thread), Runden per Sonnet-Subagent, Denktiefe nicht dokumentiert.
+- Ergebnis: H611 Julia-Dimension (widerlegt, δ = 1,296), H612 Julia-Rate (trägt teilweise nach Wortlaut, in der Sache nur umbenannt), H613 γ_T-Treffer (widerlegt), H614 P-Zählung als Rate (widerlegt), H615 drei Kopien je Skala (nur umbenannt), H616 γ_P ≈ β_sym/2 (trägt teilweise nach Wortlaut, in der Sache kein Befund), H617 Zähl-Leiter beider Nähen (in der Sache widerlegt), H618 Grund für d = 2 der Zählfläche (nur umbenannt: Kern-Leiter g_m(j) = h(m, 2j) passt für m = 2, 3, 4 in ihre Dimension, d = 2 hängt an C1). Seed-Liste gleich (6/1/8), Register v5.14.0 unverändert, OP1–OP5 offen.
+- PR gemergt: #994 (042a612d), mit Freigabe des Autors (Karte „PR 994 jetzt mergen“).
+- Nächste freie Nummern: H619, k892, v5-r129 (vor Vergabe prüfen).
+- Nächster Schritt: Wahl des Autors (möglicher Folgetest: warum zählt M nur den 2-dim Kern und nicht m = 3 oder 4, Quaternion-Teilraum).
+
 ## 15.12.2026 · H609 + H610 · Claude-Thread
 - Modell: Claude Opus 5.5 (Cloud-Thread), Runden per Sonnet-Subagent.
 - Ergebnis: H609 (k882) Strafe als Koch-Flocke, nur umbenannt (v5-r119). H610 (k883) Koch-Kräuselung als Zählart (Idee des Autors), nur umbenannt (v5-r120): Koch-Fläche d = 2,262 trägt weiter genau 2 Kopien je Skala (3 Kopien: Summe 1,0067), kein gekräuseltes Spektrum im m_W-Fenster (nächste β = 0,54835, Gewicht 2j+1), ln 2/D_Koch = ½ ln 3 nur Umschreibung. Seed-Liste gleich.
