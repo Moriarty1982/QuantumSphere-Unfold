@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 15.12.2026 · H604 (k877) Zeitumkehr C als Strafe, Runde v5-r114 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Runde per Sonnet-Subagent.
+- **Ergebnis:** H604 (Vorab cf51211d) nur umbenannt: C-Strafe λ‖F − C F̄‖² = Verstimmung 2λ + Paarkopplung M = C16; C16 = −J_B(π/2) exakt, also die um π/2 gedrehte J_B-Strafe (H602); Deckel nur bei θ ∈ π/2 + πℤ; Kern-Fixstrahlen 0°/90° statt 45° (Z2 ginge verloren). Nachträglich: stabiles Band bei λ = ½ für C θ/π ∈ [⅓, ⅔], J_B [−⅙, ⅙], Ränder an Baumwerten, λ-Abhängigkeit offen.
+- **PR #988 gemergt** (933929fc), Runde v5-r114, Label sec:v5-r114-time-reversal-penalty, Ordner notes/research/zeitumkehr_strafe_h604/ und v5_r114_zeitumkehr_strafe/. Seed-Liste gleich (6/1/8), Register v5.14.0 unverändert, OP1–OP5 offen.
+- **Nächste freie Nummern:** H605, k878, v5-r115 (vor Vergabe prüfen).
+- **Nächster Schritt:** Entscheidungskarte an Marc (λ-Abhängigkeit des stabilen Bands / Stelle längs der Tiefe / anderes).
+
 ## 15.12.2026 · v5.14.0 veröffentlicht (alle vier Werke) · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Projekt-Thread, Cloud-Container), Denktiefe nicht dokumentiert; Vermerke von Claude Sonnet (Subagent).
