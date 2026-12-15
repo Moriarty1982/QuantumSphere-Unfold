@@ -1,0 +1,69 @@
+PASS Vorbedingung: C16 ist Automorphismus (C16 (xy) = (C16 x)(C16 y), 200 Paare)
+==========================================================================================
+K1: Zeitumkehr C = C16 auf der Einheiten-Familie
+==========================================================================================
+==========================================================================================
+a: Zerlegung der C-Strafe
+==========================================================================================
+PASS a: pen(C16, lam) = 2 lam 1 + 2 lam * Paarkopplung(M = C16)  (Verstimmung = |g| = 2 lam)
+   Vorzeichen: C16 mit L_i (i<8): 0.0  antikomm. mit L8, L_i+8: 0.0 0.0
+
+==========================================================================================
+b: Deckelwinkel der festen C-Strafe (10 Richtungen)
+==========================================================================================
+   stabil fuer 3 Richtungen (lam = 0.5) bei theta/pi in den Intervallen (Gitter 2400): [[0.3333, 0.6667], [1.3333, 1.6667]]
+   Deckel (10 Richtungen, Jordan 16/32) bei theta/pi: [0.5, 1.5]
+   C16 theta = pi/6       lam = 0.5: max Re 8.551e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi/6       lam = 1.0: max Re 1.569e+00, Jordan (np.int64(0), np.int64(0)), Deckel False
+   J_B theta = pi/6       lam = 0.5: max Re 7.590e-15, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi/3       lam = 0.5: max Re 6.648e-15, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi/3       lam = 1.0: max Re 9.995e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   J_B theta = pi/3       lam = 0.5: max Re 8.551e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi/6-2phi  lam = 0.5: max Re 8.971e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi/6-2phi  lam = 1.0: max Re 1.615e+00, Jordan (np.int64(0), np.int64(0)), Deckel False
+   J_B theta = pi/6-2phi  lam = 0.5: max Re 1.221e-15, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi/3-2phi  lam = 0.5: max Re 3.651e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi/3-2phi  lam = 1.0: max Re 1.125e+00, Jordan (np.int64(0), np.int64(0)), Deckel False
+   J_B theta = pi/3-2phi  lam = 0.5: max Re 8.042e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = 0          lam = 0.5: max Re 9.995e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = 0          lam = 1.0: max Re 1.732e+00, Jordan (np.int64(0), np.int64(0)), Deckel False
+   J_B theta = 0          lam = 0.5: max Re 3.072e-08, Jordan (np.int64(16), np.int64(32)), Deckel True
+   C16 theta = pi/2       lam = 0.5: max Re 3.136e-08, Jordan (np.int64(16), np.int64(32)), Deckel True
+   C16 theta = pi/2       lam = 1.0: max Re 5.526e-08, Jordan (np.int64(16), np.int64(32)), Deckel True
+   J_B theta = pi/2       lam = 0.5: max Re 9.995e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi         lam = 0.5: max Re 9.995e-01, Jordan (np.int64(0), np.int64(0)), Deckel False
+   C16 theta = pi         lam = 1.0: max Re 1.732e+00, Jordan (np.int64(0), np.int64(0)), Deckel False
+   J_B theta = pi         lam = 0.5: max Re 2.902e-08, Jordan (np.int64(16), np.int64(32)), Deckel True
+FAIL b: Theta_C enthaelt einen Bestandswinkel (pi/6, pi/3, gemessen)
+PASS b': Theta_C = pi/2 + pi Z (Handrechnung) | [0.5, 1.5]
+   C16 antikommutiert mit allen 8 Einheiten bei theta/pi: [0.5, 1.5]
+   Folge: S(pi/2) L_i S(pi/2)^T = L(u_pi/2)_i, S L8 S^T = L8, also C-Strafe bei theta = S-Konjugat der (-J_B)-Strafe bei theta - pi/2
+
+==========================================================================================
+c: Kernwirkung
+==========================================================================================
+   C auf Kern (1, e8):
+ [[ 1.  0.]
+ [ 0. -1.]] 
+   J_B auf Kern:
+ [[0. 1.]
+ [1. 0.]]
+   Fixstrahlen C: [0.0, 90.0]  J_B: [45.0, 135.0]
+FAIL c: 45 Grad unter den Fixstrahlen von C (Z2 bleibt) | [0.0, 90.0]
+
+==========================================================================================
+d: Klein-Gruppe
+==========================================================================================
+   [C16, J_B] = 8.000e+00, {C16, J_B} = 0.000e+00
+   [C16, X] = 8.000e+00, {C16, X} = 0.000e+00
+   [C16, J_L] = 0.000e+00, {C16, J_L} = 8.000e+00
+   C16 = J_B * ? : J_B C16 = L8, X C16 = R8 (Pruefung): 0.0 0.0
+
+==========================================================================================
+e: Ist C16 eine gedrehte J_B?
+==========================================================================================
+   min || C16 - s J_B(theta) K || = (6.0082380576912324e-15, (0.5, -1, '1'))
+PASS e: C16 = s J_B(theta) K fuer ein theta, K in Klein (gedrehte J_B-Strafe) | (6.0082380576912324e-15, (0.5, -1, '1'))
+PASS e': Spektrum C-Strafe bei theta = Spektrum J_B-Strafe bei theta - pi/2 (4 theta x 3 Richtungen) | max Abw. 1.73e-08 (Jordan-Bloecke bei pi/2: Abw. ~ sqrt(eps))
+
+Zusammenfassung: 5 PASS, 2 FAIL
