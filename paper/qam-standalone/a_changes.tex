@@ -3,6 +3,49 @@
 The main text always shows the current state. Statements that were changed or withdrawn are not kept in the main text; they are listed
 here with the reason, and an earlier published version remains available under its own DOI.
 
+\subsection*{Version 1.7.0 (15 December 2026; Version DOI to be reserved)}
+
+Changes relative to version 1.6.0 (11 December 2026, doi:10.5281/zenodo.25072241), which stays available unchanged under its DOI. This
+version is published together with the Companion v5.14.0, the German article \emph{Quantum Sphaera: Auf dem Weg zu einem gemeinsamen
+Rahmen f\"ur Materie, Eichstruktur und Raumzeitgeometrie} 0.13.0 and \emph{One Object, Three Frames} 1.10.0. It is a small version: it
+concerns the ninth register version, a note on the Lean package and the references; the core of Part~I, its rules and its proofs, and the
+circuits of Fascicle~2 are unchanged.
+
+\paragraph{New.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:f1-register}: the ninth register version, 5.14.0 (15 December 2026, Companion round v5-r113), the first in
+which the values of existing entries move. 23 of the 27 entries are unchanged; four entries of the full mixing model (\texttt{Full-s12}, \texttt{Full-s13},
+\texttt{Full-s23}, \texttt{Full-delta}) change their values because one setting was exchanged: the strength $\lambda$ of the coupling is
+$1/\sqrt2$ instead of $2/3$. The reason recorded is a model choice of the author, not a derivation and not blind (the new value was chosen
+after looking at $\theta_{13}$). Register~5.13.0 stays frozen as published and remains the test for a measurement published before 5.14.0.
+The section uses the change as an example of the bookkeeping: the status of the input changes from one setting to another, the reason is
+stated, and the old version stays visible.
+Section~\ref{sec:llm}: the comparison of 5.13.0 with 5.14.0 by the research tools, with one exercise with a check
+(Exercise~\ref{ex:f3-compare514}), inserted before the typed-call exercise, which therefore moves by one.
+\item Appendix~\ref{app:lean}: a paragraph on the modules of the package \texttt{formal} that check identities used in the research
+record (the sedenion module of Companion round v5-r99), proved by the kernel without \texttt{sorry} or \texttt{native\_decide}; such a proof
+checks an identity, it does not raise the status of a statement in a record.
+\item Section~\ref{sec:f1-register}: one sentence on a correction found by a batch check of earlier notes (Companion round v5-r112), as an
+example that a correction is entered in a new round while the old note stays as written.
+\end{itemize}
+
+\paragraph{Changed, with reason.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:f1-register}: ``eight versions exist'' became ``nine versions exist''; versions 5.9.0 to 5.14.0 are described as frozen
+at their dated state. Section~\ref{sec:f1-boot}: registers adding no setting, 5.8.0 to 5.13.0, need no new kernel; register 5.14.0
+replaces a setting that kernel~v5 names, so kernel~v5 stays sealed and tracing the four changed rows would need a later kernel. Reason:
+register version 5.14.0 was added.
+\item Section~\ref{sec:llm} and Table~\ref{tab:bindings}: the latest register, and with it the default of the entry listing, is 5.14.0 and
+the default of the comparison is 5.13.0 against 5.14.0; the table is dated 15 December 2026. Exercise~\ref{ex:f3-compare513} no longer asks
+for the default, which moved to Exercise~\ref{ex:f3-compare514}. Reason: the latest register changed.
+\item The bibliography: the Companion v5.14.0, the German article 0.13.0 and \emph{One Object, Three Frames} 1.10.0, each with its previous
+version and the DOI of all versions; their Version DOIs are to be reserved. Reason: the article is published together with them. In
+version~1.6.0 the bibliography gave the Version DOI of \emph{One Object, Three Frames} 1.9.0 as 10.5281/zenodo.25072241, which is the DOI of
+this article's version~1.6.0; the correct DOI is 10.5281/zenodo.25072238, now given as the previous version. Reason: error.
+\end{itemize}
+
+\paragraph{Withdrawn.} Nothing.
+
 \subsection*{Version 1.6.0 (11 December 2026; Version DOI 10.5281/zenodo.25072241)}
 
 Changes relative to version 1.5.0 (7 December 2026, doi:10.5281/zenodo.24949079), which stays available unchanged under its DOI. This
