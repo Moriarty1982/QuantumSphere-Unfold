@@ -1,0 +1,81 @@
+% ============================================================================
+\clearpage
+\section*{v5-r113 Source-Only: Dated Register of the Model State and Its Predictions for Version v5.14.0 (Stand 15 December 2026)}
+\addcontentsline{toc}{section}{v5-r113 Source-Only: Dated Register of the Model State and Its Predictions for Version v5.14.0 (Stand 15 December 2026)}
+\label{sec:v5-r113-register}
+% ============================================================================
+
+\paragraph{Purpose.}
+This layer is the register of version v5.14.0 under the standing rule of the author of 28 November 2026 (r75.1, repeated in r80.1, r85.1, v5-r05.1, v5-r18.1, v5-r28.1, v5-r43.1 and v5-r78.1).  It succeeds the register of version v5.13.0, layer v5-r78 (Section~\ref{sec:v5-r78-register}); the earlier registers stay visible as published and are not changed.  Between v5.13.0 and v5.14.0 the layers v5-r79 to v5-r112 were written (tests H545 to H603 with explorations: the residual assumptions of the wall chain, the field equation, the band and the Weil--Deligne pair, the redesigned compensator and its legs, the marks of the core words, the core-axis dictionaries, the HC measurement and time reversal on the wall, the states dictionary, the closing number of the wall chain, the sedenion subalgebras and their Lean formalisation, the site and its T mode; the corrections layer v5-r112).  One layer changes a setting that enters four rows: the setting swap Z4 of the author (v5-r83.3, k843), strength \(\lambda=1/\sqrt2\) instead of \(\tfrac23\).  This layer carries 23 prediction rows and every dependency row except the row of the full mixing model over unchanged (v5-r113.3), restates that one dependency row (v5-r113.2), and lists every change with its reason (v5-r113.4).  It is a register, not a test: the values of the four rows are those computed in k843 on 11 December 2026; no new computation is added.  No measurement published after 11 December 2026 is used.  Names follow r69 (rest frame R, matter frame M, dual frame T, light point P; Re and Im sector under H99).
+
+\noindent\textbf{Source-only status.}
+This v5-r113 layer is source-only.  It does not build a PDF, does not assign a new DOI, and does not authorize a public release.  The v5.13.0 Version DOI \href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237} and the Concept DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The register is written for version v5.14.0 (Version DOI to be reserved); it becomes the reference for tests from the date of publication of v5.14.0.  For measurements published before that date the register of v5.13.0 (v5-r78) remains the test, before 11 December 2026 that of v5.12.0, and so on back to r75 (r75.1(d)).
+
+\subsection*{v5-r113 the rule}
+\paragraph{Definition v5-r113.1 (the rule; succession).}
+The rule is r80.1 (a)--(e), unchanged.  r75 (v5.6.0), r80 with r81.8, r85 with r86.14, v5-r05, v5-r18, v5-r28, v5-r43 and v5-r78 stay listed as fixed; v5-r113 is the ninth register.  It moves the values of four rows; the reason is stated in v5-r113.4.  The values of v5.13.0 for these rows are not withdrawn: they stay the test of v5.13.0 against every measurement published after its publication.  The seed list (\texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md}) is a bookkeeping device, not a register.
+
+\subsection*{v5-r113 model state}
+\paragraph{Register v5-r113.2 (inputs of the model state, Stand 15 December 2026).}
+All rows of v5-r78.2 are taken over unchanged, except the strength of the full mixing model.  The table lists that row, the bookkeeping row and the tests and explorations that the layers v5-r79 to v5-r112 added outside the inputs.
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+input & class & source and remark\\
+\midrule
+\endfirsthead
+\toprule
+input & class & source and remark\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+strength \(\lambda\) of the full mixing model (Z4) & set & swapped by the author on 11 December 2026 (v5-r83.3, k843): \(\lambda=1/\sqrt2\) (Lie-normalised edge currents with the overlap, \(P=\sum_k\Delta o_kL_k\)) instead of \(\lambda=\tfrac23\) (share \(\tfrac23\), H261); \(\kappa=2\sqrt3\sin(x/2)=0.068545\) instead of \(0.064625\); H569 (v5-r83.2) showed that neither value follows from a normalisation rule of the stock; not derived, not blind\\
+seed list & bookkeeping & unchanged: \(6\) numbers, \(1\) bit (B4), \(8\) structural settings; Z4 swapped, not removed\\
+wall chain, band, Weil--Deligne pair (v5-r79 to v5-r82, v5-r84, v5-r86, v5-r93, v5-r97, v5-r98) & test, exploration & residual assumptions of the wall chain unchanged (H545--H566, H567, H568, H572, H573); closing number \(\beta_S\) and interval seed (H584, H585), depth \(\tfrac12\ln3=\operatorname{artanh}\tfrac12\) (H589), \(k_{\rm eff}=4.0000786\) (H590); no value, no row\\
+compensator, core words, dictionaries, time reversal on the wall (v5-r85, v5-r87 to v5-r92, v5-r101, v5-r103) & test, exploration & H570, H571, H574--H583, H593, H595; Z2 stays set; no value, no row\\
+sedenion comparison and Lean (v5-r94 to v5-r96, v5-r99) & test, verification & H586--H588; H591 Lean kernel proofs of the sedenion findings; no value, no row\\
+the site and its T mode (v5-r100, v5-r102, v5-r104 to v5-r111) & test & H592, H594, H596--H603; the sign of the T mode and \(u^2=0\) stay set, ``compensator as a penalty on the field'' newly set (H600); no value, no row\\
+corrections (v5-r112) & correction & H219, H194, H466 in the notes; verdicts unchanged; no register row touched\\
+\end{longtable}
+}
+
+\subsection*{v5-r113 predictions}
+\paragraph{Register v5-r113.3 (open predictions of version v5.14.0).}
+The \(27\) rows of v5-r78.3 are the rows of v5.14.0.  Twenty-three of them are unchanged, with their values, sources, deciding data and refutation criteria as printed in r80.3, r81.8, v5-r28.3, v5-r43.3 and v5-r78.3.  Four rows of the full mixing model carry new values (strength \(\lambda=1/\sqrt2\), k843); their sources, deciding data and refutation criteria are unchanged:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+row & v5.13.0 (v5-r78, \(\lambda=\tfrac23\)) & v5.14.0 (v5-r113, \(\lambda=1/\sqrt2\))\\
+\midrule
+\(\sin^2\theta_{12}\), full model & \(0.30405\) & \(0.30288\)\\
+\(\sin^2\theta_{13}\), full model & \(0.02180\) & \(0.02236\)\\
+\(\sin^2\theta_{23}\), full model & \(0.49449\) & \(0.49410\)\\
+\(|\delta_{\rm CP}|\), full model (with H125) & \(101.5^\circ\) (\(258.5^\circ\)) & \(102.0^\circ\) (\(258.0^\circ\))\\
+\bottomrule
+\end{tabular}
+\end{center}
+No row is added and none is withdrawn.  \emph{Recorded and not registered,} as in v5-r78.3, plus: the full model with the share \(\tfrac23\) (registered and frozen in v5.7.0 to v5.13.0; a future measurement in its favour counts for those versions); the measurable form \(|U_{e1}|^2=0.68153\) (before \(0.68078\)) under the setting S\(\hat A\), no separate row.  Outside the register by rule of the author: the conjecture of H333.
+
+\subsection*{v5-r113 changes}
+\paragraph{Register v5-r113.4 (every change against the register of v5.13.0, with its reason).}
+(a) \emph{Rows Full-s12, Full-s13, Full-s23, Full-delta.}  The values move through the setting swap Z4.  Reason booked as model progress in the sense of r75.1(c): a change of a set input by the author, not an error of the old rows and not a readjustment after a new measurement.  The choice was made after H569 had put both values against today's \(\theta_{13}\) (\(-0.21\sigma\) for \(1/\sqrt2\), \(-1.22\sigma\) for \(\tfrac23\)); the new values are therefore \emph{not blind} and are no test against today's \(\theta_{13}\) and \(\theta_{12}\).  As a test count only measurements published after the publication of v5.14.0.  (b) \emph{Dependency row full-model.}  The set input ``share \(\tfrac23\) (H261)'' is replaced by ``strength \(\lambda=1/\sqrt2\), Lie-normalised edge currents with the overlap''; the derived \(\kappa\) follows; the post-hoc list names the choice after looking at \(\theta_{13}\).  (c) \emph{Layers v5-r79 to v5-r112.}  Tests and explorations; no value moves through them; the corrections of v5-r112 touch no row.  All other rows and dependency rows: unchanged.
+
+\emph{Honest limits.}  The new values are a choice of the author, not a derivation; a derivation of the normalisation from an action (H258) stays open.  The data separate \(\tfrac23\) from \(1/\sqrt2\) today only weakly (\(\theta_{13}\) by \(1.0\sigma\), \(\theta_{12}\) with JUNO by \(0.18\sigma\)).  The full-model rows remain not blind and count only against data published after their fixing.  The counting postulate and the equal standing of the frames remain postulates; S\(\hat A\) \(\Leftrightarrow\) position (N), B4 and Z4 remain settings; \(\varphi\) remains a measured input.  OP1, OP2, OP3, OP4, OP5, C5 and C6/T2 stay open.
+
+\subsection*{v5-r113 register entries}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+statement & status after v5-r113\\
+\midrule
+register v5-r113.2--v5-r113.4 & register of v5.14.0, Stand 15 December 2026; reference for tests from its publication (Version DOI to be reserved)\\
+register of v5.13.0 (v5-r78) & stays visible and fixed; the test for measurements before the publication of v5.14.0, and of the share \(\tfrac23\) against every later one\\
+earlier registers & stay visible and fixed\\
+prediction rows & \(23\) unchanged, \(4\) with new values through Z4 (not blind); criteria as in r80.3, r81.8, v5-r28.3, v5-r43.3 and v5-r78.3\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings; bookkeeping\\
+conjecture of H333 & outside the register\\
+OP1--OP5 & open\\
+\bottomrule
+\end{tabular}
+\end{center}
