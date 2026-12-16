@@ -1,12 +1,14 @@
 # Kernkarte Quantum Sphaera — Stand v5.15.0 (16. Dezember 2026, in Vorbereitung)
 
-**Entwurf v5.15.0 vom 16. Dezember 2026.** Öffentlich bleibt v5.14.0. Auf H604 bis H619 (v5-r114 bis v5-r129) folgen fünf Erkundungen zum Heisenbergkompensator (v5-r130 bis v5-r134). Die Messtiefe beeinflusst den frühesten Wechsel der Portpräferenz. Beide Rechnungen setzen den Versatz voraus. OP1 bis OP5 bleiben offen. v5-r135 übernimmt alle 27 Vorhersagen unverändert.
+**Stand v5.15.0 (16.12.2026, in Vorbereitung).** Öffentlich ist v5.14.0. Neu sind H604 bis H619 (v5-r114 bis v5-r129) und fünf Erkundungen zum Heisenberg-Kompensator (v5-r130 bis v5-r134); dort verschiebt die Messtiefe nur den frühesten Wechsel der bevorzugten Ausgangsseite, und beide Rechnungen setzen den Versatz der Stelle voraus. OP1 bis OP5 bleiben offen. Das Register v5-r135 übernimmt alle 27 Vorhersagen unverändert.
 
-Grundlage: Companion-Quellen auf `main` mit den Runden bis v5-r112, Tests bis H603 und dem Register v5-r113 der Version v5.14.0
-(**in Vorbereitung, nicht veröffentlicht, keine DOI reserviert**). Öffentliche Baseline bleibt bis zur Veröffentlichung v5.13.0
-(11.12.2026, Version-DOI 10.5281/zenodo.25072237, Concept-DOI 10.5281/zenodo.19210728; Paketquellstand 4bfe72db; Vorgänger v5.12.0,
-10.5281/zenodo.24949080). Begleitend zu v5.13.0: Preprint 0.12.0 (10.5281/zenodo.25072236), „One Object, Three Frames“ 1.9.0
-(10.5281/zenodo.25072238), QAM-Paper 1.6.0 (10.5281/zenodo.25072241); vorbereitet sind 0.13.0, 1.10.0 und 1.7.0. Seed-Liste: 6 Zahlen,
+Grundlage: Companion-Quellen auf `main` mit den Runden bis v5-r134, Tests bis H619 und dem Register v5-r135 der Version v5.15.0
+(**in Vorbereitung, nicht veröffentlicht, keine DOI reserviert**). Neu gegenüber v5.14.0 sind H604 bis H619 (v5-r114 bis v5-r129, OP1:
+Strafe auf das Feld, λ = ¼, Koch- und Julia-Lesarten, Zähl-Leitern, Quasikristall der Lichtlinie) und fünf Erkundungen zum
+Heisenberg-Kompensator (v5-r130 bis v5-r134, ohne Urteil). Öffentliche Baseline bleibt bis zur Veröffentlichung v5.14.0
+(15.12.2026, Version-DOI 10.5281/zenodo.25220578, Concept-DOI 10.5281/zenodo.19210728; Paketquellstand eaa00b84; Vorgänger v5.13.0,
+10.5281/zenodo.25072237). Begleitend zu v5.14.0: Preprint 0.13.0 (10.5281/zenodo.25220579), „One Object, Three Frames“ 1.10.0
+(10.5281/zenodo.25220585), QAM-Paper 1.7.0 (10.5281/zenodo.25220584); vorbereitet sind 0.14.0, 1.11.0 und 1.8.0. Seed-Liste: 6 Zahlen,
 1 Bit (B4), 8 strukturelle Setzungen (`notes/research/Seed_Liste.md`). Maßgeblich ist immer der Companion
 (`sources/research/parts/`); diese Karte gibt ihn verkürzt wieder. Abschnitte 0–6 sind die Kurzfassung (RTX 2060, num_ctx 8192),
 ab Abschnitt 7 folgen Einzelheiten.
@@ -99,7 +101,11 @@ des Autors 5.12.2026); S1 aus H125 bleibt als Brückenaussage zur Quarkseite. Di
 Modells, sondern ein abgelöster Fit-Kandidat (k373, Quadrant 257,71°; ihr Vorzeichen ohne S9 offen, H469). Copy- und Dixon-Wörterbuch
 haben in 𝕊 nicht zugleich Platz (H342).
 
-## 5. Register v5.14.0 (Runde v5-r113, Stand 15.12.2026, in Vorbereitung)
+## 5. Register v5.15.0 (Runde v5-r135, Stand 16.12.2026, in Vorbereitung)
+
+**v5.15.0 (v5-r135): alle 27 Zeilen und alle Abhängigkeitszeilen von v5.14.0 unverändert, keine Berichtigung.** Z4 bleibt ⅔, Seed-Liste unverändert 6 / 1 / 8. Die Runden v5-r114 bis v5-r134 berühren keine Vorhersage. Frühere Register bleiben eingefroren und zählen als Test.
+
+### Register v5.14.0 (Runde v5-r113, veröffentlicht 15.12.2026)
 
 **v5.14.0 (v5-r113): alle 27 Zeilen und alle Abhängigkeitszeilen von v5.13.0 unverändert.** Der in v5-r83.3 angekündigte
 Setzungstausch Z4 (λ = 1/√2) ist nach Entscheidung des Autors vom 15.12.2026 nicht angewandt (kein zwingender Grund: H569, weder ⅔ noch 1/√2

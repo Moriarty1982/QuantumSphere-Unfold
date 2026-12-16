@@ -1,6 +1,6 @@
 # Forschungsstand
 
-**Entwurf v5.15.0 vom 16. Dezember 2026.** Öffentlich bleibt v5.14.0. Auf H604 bis H619 (v5-r114 bis v5-r129) folgen fünf Erkundungen zum Heisenbergkompensator (v5-r130 bis v5-r134). Die Messtiefe beeinflusst den frühesten Wechsel der Portpräferenz. Beide Rechnungen setzen den Versatz voraus. OP1 bis OP5 bleiben offen. v5-r135 übernimmt alle 27 Vorhersagen unverändert.
+**Stand v5.15.0 (16.12.2026, in Vorbereitung, nicht veröffentlicht).** Öffentlich ist v5.14.0 (10.5281/zenodo.25220578). Neu sind die Tests H604 bis H619 (Runden v5-r114 bis v5-r129, OP1) und fünf Erkundungen zum Heisenberg-Kompensator (v5-r130 bis v5-r134, ohne Urteil): dort verschiebt die Messtiefe nur den frühesten Wechsel der bevorzugten Ausgangsseite, und beide Rechnungen setzen den Versatz der Stelle voraus. OP1 bis OP5 bleiben offen. Das Register v5-r135 übernimmt alle 27 Vorhersagen unverändert (Z4 bleibt ⅔, Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen).
 
 **Z4 bleibt bei $\lambda = 2/3$ (15.12.2026, Entscheidung des Autors; Register v5-r113 der Vorbereitung v5.14.0).** Der am 11.12.2026 beschlossene Setzungstausch Z4 auf $\lambda = 1/\sqrt2$ wird nicht angewandt, weil es keinen zwingenden Grund für den Wechsel gibt: H569 zeigt, dass keiner der beiden Werte aus dem Bestand folgt, und $1/\sqrt2$ wäre erst nach dem Blick auf $\theta_{13}$ gewählt (nicht blind). Das Register v5.14.0 übernimmt alle 27 Zeilen von v5.13.0 unverändert ($\sin^2\theta_{12} = 0{,}30405$, $\sin^2\theta_{13} = 0{,}02180$, $\sin^2\theta_{23} = 0{,}49449$, $|\delta_{CP}| = 101{,}5°$); die Werte mit $1/\sqrt2$ ($0{,}30288$, $0{,}02236$, $0{,}49410$, $102{,}0°$) sind nur aufgezeichnet. Seed-Liste unverändert (6 Zahlen, 1 Bit, 8 Setzungen).
 
@@ -465,6 +465,9 @@ Die Tests H446 bis H449 und die Streichung des Bits B2 stehen als Runde v5-r21 i
 
 ### Artikelstand v5-r40 (07.12.2026)
 Der deutsche Preprint (Entwurf nach 0.10.0) und „One Object, Three Frames“ (Entwurf nach 1.7.0) geben zusätzlich den Stand der Companion-Runde v5-r40 wieder (Punkte 60 bis 63; Quellstand), je als kurzer Absatz beim OP5-Lauf im Sonden-Raum und als Eintrag im Anhang „Nächste Fassung“. Fassungsnummern, DOIs und Register unverändert.
+
+### Artikelstand v5-r135 (16.12.2026, in Vorbereitung für v5.15.0)
+Der deutsche Preprint 0.14.0, „One Object, Three Frames“ 1.11.0 und das QAM-Paper 1.8.0 sind auf den Stand der Runden v5-r114 bis v5-r134 und des Registers v5-r135 gebracht (Befunde H604–H619 und die Kompensator-Erkundungen in die passenden Kapitel eingearbeitet, Vorhersage-Abschnitt mit Stand 16.12.2026, Anhang „Änderungen je Version“ erweitert; QAM-Paper zusätzlich mit den Punkten der AIPR-Roadmap). Noch nicht veröffentlicht, keine DOI reserviert.
 
 ### Artikelstand v5-r113 (15.12.2026, veröffentlicht 15.12.2026 mit v5.14.0)
 Der deutsche Preprint 0.13.0, „One Object, Three Frames“ 1.10.0 und das QAM-Paper 1.7.0 sind auf den Stand der Runden v5-r79 bis v5-r112 und des Registers v5-r113 gebracht und am 15.12.2026 zusammen mit dem Companion veröffentlicht (Preprint 0.13.0 10.5281/zenodo.25220579, 188 Seiten; OOTF 1.10.0 10.5281/zenodo.25220585, 125 Seiten; QAM-Paper 1.7.0 10.5281/zenodo.25220584, 65 Seiten; Register v5.14.0, Z4 bleibt ⅔; Haupttext = aktueller Stand, Anhang „Änderungen je Version“ erweitert). Companion v5.14.0: 10.5281/zenodo.25220578.
