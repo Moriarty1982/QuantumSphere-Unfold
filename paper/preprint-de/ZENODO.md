@@ -1,6 +1,6 @@
 # Zenodo-Angaben zur Fassung 0.14.0
 
-**Status:** 16.12.2026 reserviert (Version-DOI 10.5281/zenodo.25303951, Deposition 25303951); Upload und Veröffentlichung nur mit Freigabe des Autors. Die Titelseite zeigt die DOI,
+**Status:** veröffentlicht am 16.12.2026 (Version-DOI 10.5281/zenodo.25303951, Record 25303951; Upload-Lauf 49884147758, Veröffentlichung 49889769290, Vorschau geprüft 49891772754). Die Titelseite zeigt die DOI,
 Zusammenfassung und Literatur zeigen bei Companion v5.15.0 (10.5281/zenodo.25303952), „One Object, Three Frames“ 1.11.0 (10.5281/zenodo.25303954) und dem QAM-Paper 1.8.0 (10.5281/zenodo.25303953) die DOIs (Makros `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi`, `\qampapervdoi` in `article.tex`, am 16.12.2026 eingetragen).
 Eine neue Zenodo-Version entsteht nur mit ausdrücklicher Freigabe des Autors (`AGENTS.md`), und jeder einzelne Zenodo-Schritt braucht sie ebenfalls. Die Fassung wird zusammen mit dem Companion v5.15.0, „One Object, Three Frames“ 1.11.0 und dem QAM-Paper 1.8.0 vorbereitet.
 Concept-DOI 10.5281/zenodo.24405552; vorige Fassung 0.13.0 (15.12.2026, 188 Seiten), [Record 25220579](https://zenodo.org/records/25220579), DOI 10.5281/zenodo.25220579; davor 0.12.0, DOI 10.5281/zenodo.25072236, 0.11.0, DOI 10.5281/zenodo.24949073, 0.10.0, DOI 10.5281/zenodo.24867366, 0.9.0, DOI 10.5281/zenodo.24830838, 0.8.0, DOI 10.5281/zenodo.24749856, 0.7.0, DOI 10.5281/zenodo.24685192, 0.6.0, DOI 10.5281/zenodo.24648449, 0.5.0, DOI
