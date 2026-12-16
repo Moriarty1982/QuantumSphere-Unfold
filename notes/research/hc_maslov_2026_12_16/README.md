@@ -82,3 +82,30 @@ Orientierung, obwohl der Vektor sein Vorzeichen wechselt. Für den Blattwechsel
 M₁ = σ_x und v = (1,−s) ergibt sich M₁ d(2πk) v = s(−1)^(k+1) v.
 Das ist eine Aussage über den Endpunkt. Sie definiert keinen zusätzlichen stetigen Weg.
 Die Gleichung |Δμ| = 2k folgt aus dieser Einlinienrechnung nicht. Ringzahl und OP1 offen.
+
+
+## Nachtrag – relative Windung über zwei Umläufe (H551/k820)
+
+Nachträgliche Erkundung, nicht blind. H551 verwendet für den stetigen Blattwechsel
+d(σπ) mit σ = ±1. Anders als die Spiegelung M₁ aus der H549-Kontrolle hat diese
+Matrix Determinante +1. Wir wählen für einen Umlauf den gehobenen Winkel
+α = 2πk + σπ + 4πn, n ganzzahlig. Der Zusatz 4πn ändert d(α) nicht.
+
+Über zwei identische Umläufe, 0 ≤ t ≤ 2, ist die erste Spalte von d(tα)
+in komplexen Koordinaten z(t) = exp(itα/2). Es gilt d(α)² = −1.
+Der Strahl schließt, der Vektor wechselt das Vorzeichen. Die Windung von z² ist
+
+$$\mu(k,\sigma,n)=\frac{2\alpha}{2\pi}=2k+\sigma+4n.$$
+
+Bei gleicher Blattphase und gleicher Zusatzwindung für Referenz und Ringweg
+folgt μ(k,σ,n) − μ(0,σ,n) = 2k. Die Referenz k = 0 bezeichnet hier nur den
+isolierten Blattwechsel. Für k = 4, σ = +1 und n = 0 ergeben sich 1 und 9,
+bei gemeinsamer Orientierungsumkehr −1 und −9.
+
+Kontrolle in check.py: k = 1 bis 8, beide Vorzeichen, n = −1, 0, 1
+(48 Vergleiche). Wird bei k = 4 nur im Ringweg n von 0 auf 1 geändert,
+steigt die Differenz von 8 auf 12 bei gleichen Endmatrizen. Die Wahl der Wege ist wesentlich.
+
+Der Faktor zwei folgt hier aus den zwei Umläufen. Die Zuordnung der beiden HC-Wege
+zu Referenz und Ringweg sowie die Wahl der kürzesten HC-Rückwege bleiben offen.
+Somit keine unabhängige Auswahl von k = 4. OP1, Register und Seeds unverändert.

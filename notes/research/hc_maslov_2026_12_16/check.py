@@ -92,4 +92,28 @@ for k in range(1,9):
         v = s.Matrix([1,-sign])
         assert swap*end*v == sign*(-1)**(k+1)*v
 print('H549: one ring turn gives Maslov +1 on one real line; 8 parity checks')
-print('PASS')
+
+# H551: use the same continuous seam lift on both passes and in the reference.
+t = s.symbols('t', real=True)
+def two_pass(k, sign, extra=0):
+    angle = 2*s.pi*k + sign*s.pi + 4*s.pi*extra
+    T = d.subs(theta, angle)
+    assert T**2 == -s.eye(2)
+    assert T == d.subs(theta, sign*s.pi)*(-1)**k
+    # t in [0,2], first column of d(t*angle) in complex coordinates
+    line = s.exp(s.I*angle*t/2)
+    density = s.simplify(s.diff(line**2,t)/(2*s.pi*s.I*line**2))
+    return s.integrate(density,(t,0,2))
+
+for sign in (-1,1):
+    for extra in (-1,0,1):
+        ref = two_pass(0,sign,extra)
+        assert ref == sign + 4*extra
+        for k in range(1,9):
+            mu = two_pass(k,sign,extra)
+            assert mu == 2*k + sign + 4*extra
+            assert mu-ref == 2*k
+        print('H551 sign',sign,'extra',extra,'reference',ref,'k=4',two_pass(4,sign,extra))
+assert two_pass(4,1,1)-two_pass(0,1,0)==12
+assert (-two_pass(0,1),-two_pass(4,1)) == (-1,-9)
+print('PASS: H551 relative winding for matched lifts; mismatched control gives 12')
