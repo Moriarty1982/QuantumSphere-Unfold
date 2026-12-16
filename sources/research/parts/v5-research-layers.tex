@@ -16732,3 +16732,86 @@ R_{\rm glob}^{(v5\text{-}r128,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+\label{sec:v5-r129-quasikristall-light-time}
+% ============================================================================
+
+\paragraph{Purpose.}
+Layer v5-r79 (Section~\ref{sec:v5-r79-wall-chain-residual-assumptions}) recorded that on the wall tube the lightlike directions are exactly the level lines of \(\theta\), that no closed lightlike curve exists because the seam angle \(\tau_0\) is irrational (cos \(\tau_0=-7/11\), H555), and that a turn of the spiral is a time step (H573).  One test with an advance note asks whether the sequence of seam crossings of the light line carries a quasiperiodic order -- a quasicrystal of time (turn) and light (light line): H619.  It is recorded here as it stands.  The layer contains no computation of its own.  No new data enter; no row of the register moves; no Seed-list entry falls; OP1 to OP5 stay open.  Earlier layers and notes are not rewritten.
+\emph{Numbers.}  The test was fixed in advance as H578/k851 (advance note commit dac52812 of 11 December 2026, before the calculation; PR~948 merged) and renumbered to H619/k892 after H578/k851 were taken on main by v5-r90; content unchanged.  This layer is v5-r129, after v5-r128.
+
+\noindent\textbf{Source-only status.}
+This v5-r129 layer is source-only.  It does not build a PDF, does not assign a new DOI and does not authorize a public release.  The v5.14.0 Version DOI
+\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.  The registers of v5.9.0 (v5-r05), of v5.10.0 (v5-r18, Section~\ref{sec:v5-r18-register}), of v5.11.0 (v5-r28, Section~\ref{sec:v5-r28-register}), of v5.12.0 (v5-r43, Section~\ref{sec:v5-r43-register}), of v5.13.0 (v5-r78, Section~\ref{sec:v5-r78-register}) and of v5.14.0 (v5-r113) are not touched: no row moves, no value moves.  H619 is an exploration H-number, not a register row.
+
+Notation as in v5-r79: the spiral of the chain, ring \((k,s)\) as turn \(k\) with \(k+s\,c\) cells, cell = pitch \(\pi\); seam angle \(\tau_0\) with cos \(\tau_0=-7/11\), \(c=\tau_0/2\pi\approx-0.359781\ldots\); light line \(\Delta\theta/2\pi=p(k+c)+qz\), \(z\) = turn = time step (H573); seam \(\theta\equiv0\) mod \(2\pi\).  The crossing sequence reduces to the irrational rotation \(R(x)=\{x+c\}\) on the circle.
+
+\subsection*{v5-r129 strand: the seam crossings of the light line as a quasicrystal of time and light (H619)}
+\label{subsec:v5-r129-strand}
+
+\paragraph{Test H619 / v5-r129.1 (strand Z2, OP1 open, k892, \texttt{k892\_\allowbreak test\_\allowbreak h619.py}, \texttt{k892c\_\allowbreak gegenprobe.py}, \texttt{k892b\_\allowbreak gegenprobe.wl}; folder \texttt{quasikristall\_\allowbreak lichtlinie\_\allowbreak h619/}; advance note \texttt{Vorab\_\allowbreak H619\_\allowbreak Quasikristall\_\allowbreak Lichtlinie.md} commit dac52812 before the calculation; dated 11 December 2026, renumbered 15 December 2026).  Holds by the advance rule (a and b met, not blind; c met, blind).}
+Question: does the sequence of seam crossings of the light line (turn = time, light line lightlike) carry a quasiperiodic order?
+\emph{Pre-registered criteria:} H619a (not blind): \(c\) irrational, the rotation never periodic, the light line never closes; H619b (not blind, three-distance theorem): for \(N=10\,000\) turns the gaps of \(\{z c\}\) take at most three values, the seam-return spacings are continued-fraction denominators; H619c (blind): self-similarity (largest gap = sum of the two smaller, smallest = \(|q_k c-p_k|\) with \(q_k\) the largest CF denominator \(\le N\)) and low discrepancy \(D_N\ll 20\log N/N\).  Verdict rule: holds if a and b and c(i)+(ii) are met; holds in part if a and b but not all of c; refuted if a or b is not met.
+\emph{Result:} \textbf{(a) met (exact, not blind):} \(c=\arccos(-7/11)/2\pi\approx0.3597811009962283\) is irrational (Niven: \(\cos(2\pi r)\) rational only for \(\cos\in\{0,\pm1/2,\pm1\}\); \(-7/11\) not in it); no exact return up to \(N=10\,000\); CF \((0;2,1,3,1,1,6,1,2,1,89,\ldots)\) does not terminate.  \textbf{(b) met (not blind):} exactly \textbf{three gaps}: \(1.517175714\cdot10^{-5}\) (\(\times9269\)), \(1.174678870\cdot10^{-3}\) (\(\times686\)), \(1.189850627\cdot10^{-3}\) (\(\times45\)), sum \(=1\); seam-return spacings (gap width \(\varepsilon=10^{-2}\ldots10^{-4}\)) take the values \(\{25,114\}\) resp.\ \(\{731\}\), i.e.\ CF denominators.  \textbf{(c) met (blind):} (i) largest gap = sum of the two smaller to \(10^{-20}\), smallest = \(|731\,c-263|\) with \(q_k=731\) the largest CF denominator \(\le N\); (ii) \(D_N=0.001\) for \(N=10^3,10^4\), far below \(20\log N/N\) (0.138 resp.\ 0.0184).  \emph{Reading:} a quasicrystal of time (turn) and light (light line) is carried kinematically by the irrational seam angle: discrete quasiperiodic order (three gaps, CF self-similarity, low discrepancy) without periodicity.  No crystal in the narrow sense (no closed light line, H555), and no dynamics forcing the order (W1--W8 remain the open question).
+\emph{Set and derived.}  Derived (exact/numerical, two arithmetics): irrationality of \(c\), the three gaps and their frequencies, self-similarity, low discrepancy, CF-denominator return spacings.  Set (stays set): cos \(\tau_0=-7/11\), turn = time step (H573), light line = level line of \(\theta\) (H555), seam width \(\varepsilon=10^{-6}\) (sweep as control).  Determined backwards: nothing.
+\emph{Limits.}  Only the return sequence on the circle (1-dim.\ rotation); the full light line on the tube not sampled; \(N=10\,000\); H576 (42 bracketings of degree 6) and the bracketing rules of Gazeau--Slizewska (arXiv:2610.26975, prior knowledge PR~947) are separate follow-ups.
+\emph{Tools.}  Python/mpmath (\texttt{k892\_\allowbreak test\_\allowbreak h619.py}, output \texttt{k892\_\allowbreak out.txt}, 10 PASS, 0 FAIL) and an independent decimal-arithmetic cross-check (\texttt{k892c\_\allowbreak gegenprobe.py}, identical values); Wolfram Language prepared for the cloud container (\texttt{k892b\_\allowbreak gegenprobe.wl}), not run locally.  Qiskit and the HDL comparison not applicable.
+
+\subsection*{v5-r129 frames}
+\label{subsec:v5-r129-frames}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+item & frame & comparison\\
+\midrule
+H619 (k892, seam crossings of the light line) & spiral of the chain, turn = time step (H573), light line = level line of \(\theta\) on the tube \(a=0\), lightlike (H555); frame-independent rotation on the circle; no comparison across frames & compared with H555 (no closed light line), H573 (turn = time), H576 (bracketings), prior knowledge Gazeau--Slizewska arXiv:2610.26975 (PR~947)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r129 status}
+\label{subsec:v5-r129-status}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+statement & status after v5-r129\\
+\midrule
+registers of v5.9.0 (v5-r05), v5.10.0 (v5-r18), v5.11.0 (v5-r28), v5.12.0 (v5-r43), v5.13.0 (v5-r78) and v5.14.0 (v5-r113) & unchanged; no row and no value moves; no new prediction\\
+seed list & \(6\) numbers, \(1\) bit, \(8\) settings, unchanged (no entry could fall, \texttt{Seed\_\allowbreak Liste.md} not changed by this layer)\\
+H619 (k892, quasicrystal of time and light) & holds: irrational \(c\), three gaps of \(\{z c\}\) (1.517\,e-5 \(\times\)9269, 1.175\,e-3 \(\times\)686, 1.190\,e-3 \(\times\)45), self-similarity (largest = sum of smaller, smallest = \(|731c-263|\)), low discrepancy \(D_N=0.001\), seam-return spacings = CF denominators \(\{25,114\}\), \(\{731\}\); kinematic, carried by the set seam angle cos \(\tau_0=-7/11\); no crystal in the narrow sense (H555), no dynamics forced (W1--W8 open)\\
+residual assumptions of the wall chain & unchanged; not touched by this layer\\
+OP1 to OP5, C5, C6/T2 & open; next round v5-r130, free numbers probably H620, k893 (check against main and open branches before assigning)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{v5-r129 notes}
+\label{subsec:v5-r129-notes}
+
+{\raggedright
+Folder under \texttt{notes/\allowbreak research/\allowbreak}: \texttt{quasikristall\_\allowbreak lichtlinie\_\allowbreak h619/\allowbreak} (H619, k892, k892b, k892c; advance note commit dac52812 before the calculation, originally fixed as H578/k851 and renumbered after the merge because H578/k851 were taken on main by v5-r90).  The bookkeeping stands in \texttt{notes/\allowbreak research/\allowbreak Seed\_\allowbreak Liste.md} (not changed by this layer) and \texttt{llm/\allowbreak Uebergabe.md}.
+Tools: Python/mpmath as the main computation (\texttt{k892\_\allowbreak test\_\allowbreak h619.py}, \texttt{k892\_\allowbreak out.txt}, 10 PASS, 0 FAIL) and an independent decimal-arithmetic cross-check (\texttt{k892c\_\allowbreak gegenprobe.py}, identical values); Wolfram Language prepared for the cloud container (\texttt{k892b\_\allowbreak gegenprobe.wl}), not run locally; Qiskit not used, HDL/MMA comparison not applicable (\texttt{RUN\_\allowbreak TAPE} unchanged).  Model attribution: advance note, scripts and notes locally by Vibe Code (mistral-large-4-0); table \texttt{llm/\allowbreak Modell-Einsatz.md}.  Limits: 1-dim.\ rotation only, \(N=10\,000\), seam width \(\varepsilon=10^{-6}\) with sweep.  Articles (preprint, ``One Object, Three Frames'', QAM paper) are not drawn after for this layer.  The layer itself contains no computation of its own.  The layer was not built with LaTeX in the container; only the balance of braces and environments, the uniqueness of the labels and the existence of the referenced labels were checked.  Layer notes: \texttt{notes/\allowbreak research/\allowbreak v5\_\allowbreak r129\_\allowbreak quasikristall\_\allowbreak zeit\_\allowbreak licht/\allowbreak}.
+\par}
+
+\subsection*{v5-r129 ledger and guard update}
+\label{subsec:v5-r129-ledger-guard}
+
+\[
+R_{\rm chk}^{v5\text{-}r129}=(1,1,0)
+\]
+for (status recorded; computations cross-checked in two arithmetics; no comparison with new data).
+
+The layer spends no guard:
+\[
+R_{\rm glob}^{(v5\text{-}r129,+)}=(0,1,1,1,1),
+\qquad
+\Gamma_{\rm guard}^{v5\text{-}r129}=(1,1,1,1,1),
+\qquad
+\beta_4=1/256\ \text{unspent}.
+\]
+The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
+or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
