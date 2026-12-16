@@ -568,7 +568,8 @@ def cmd_audit(args):
 # ------------------------------------------------------------------------ doi
 
 DOI_ROLES = [
-    ("Version DOI (v5.14.0)", "10.5281/zenodo.25220578"),
+    ("Version DOI (v5.15.0)", "10.5281/zenodo.25303952"),
+    ("Previous DOI (v5.14.0)", "10.5281/zenodo.25220578"),
     ("Previous DOI (v5.13.0)", "10.5281/zenodo.25072237"),
     ("Previous DOI (v5.12.0)", "10.5281/zenodo.24949080"),
     ("Previous DOI (v5.11.0)", "10.5281/zenodo.24867351"),

@@ -1,9 +1,9 @@
 # Quantum Sphaera Companion v5.15.0
 
-Status (16 December 2026): **In preparation, not published, no DOI reserved.** The public baseline stays v5.14.0 (10.5281/zenodo.25220578) until publication. The draft was started by Codex on the author's computer (branch `codex/v5.15.0-draft`, commit b39a8e54 on top of main b920ed41, PR #1002) and completed in the cloud thread "Veröffentlichung vorbereiten" (Claude Opus 5.5). The release procedure of v5.14.0 (`release/v5.14.0/README.md`) is the template. This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
+Status (16 December 2026): **In preparation, not published. DOIs reserved on 16 December 2026** with the author's approval (decision card, 19:00 UTC): Companion 10.5281/zenodo.25303952, Preprint 0.14.0 10.5281/zenodo.25303951, "One Object, Three Frames" 1.11.0 10.5281/zenodo.25303954, QAM paper 1.8.0 10.5281/zenodo.25303953 (deposition ids equal the DOI numbers; from here only `deposition_id`; reservation runs 49879225476, 49879241354, 49879256193, 49879261584). Preparation merged as PR #1003 (c8e03f5f). The public baseline stays v5.14.0 (10.5281/zenodo.25220578) until publication. The draft was started by Codex on the author's computer (branch `codex/v5.15.0-draft`, commit b39a8e54 on top of main b920ed41, PR #1002) and completed in the cloud thread "Veröffentlichung vorbereiten" (Claude Opus 5.5). The release procedure of v5.14.0 (`release/v5.14.0/README.md`) is the template. This note lives in the repository only; the Zenodo package carries its own `README.md` written by the packer.
 
 - Target version: v5.15.0 (full Companion only, as from v5.7.0).
-- Version DOI: to be reserved (deposition as a new version of 10.5281/zenodo.25220578).
+- Version DOI: https://doi.org/10.5281/zenodo.25303952 (deposition 25303952, a new version of 10.5281/zenodo.25220578).
 - Concept DOI: https://doi.org/10.5281/zenodo.19210728
 - Predecessor: v5.14.0, DOI 10.5281/zenodo.25220578, published 15 December 2026 (package source commit eaa00b849ba360ee4ea95705b4edd5fd792a1974, PR #986).
 - Same-day cross-linked editions (standing rule): German preprint 0.14.0 (new version of 25220579), "One Object, Three Frames" 1.11.0 (new version of 25220585), QAM paper 1.8.0 (new version of 25220584).
@@ -28,7 +28,7 @@ Articles: preprint 0.14.0 (199 pages), "One Object, Three Frames" 1.11.0 (131 pa
 ## Validation done in the preparation
 
 - `python tools/release_check.py`: v5.15.0, 33 documents, 0 errors.
-- Register: `qam/recipes/test_prediction_register.py` 56 tests passed; research MCP `compare-registers` v5.14.0 → v5.15.0: consistent, 27 unchanged, no dependency row moved. Prep-state register SHA-256 `ed2e425b28f22cbb3667548ab19b1f30465636acd7e4a88694efe45939078f74` (re-frozen after stamping).
+- Register: `qam/recipes/test_prediction_register.py` 56 tests passed; research MCP `compare-registers` v5.14.0 → v5.15.0: consistent, 27 unchanged, no dependency row moved. Frozen hash of the prep-state register `159461b096846ae8508103ade4196c45d44024ee6c8586409fe8a6edda21d75a`, after stamping the reserved DOIs `d16d39f01bd7e6af9ed9bf827d2e5fe907f071424091fe9eb74d971980e5f8de`.
 - Companion candidate built locally with `python3 -m qam.tools.build_v5_documents` (TeX Live): `Quantum_Sphaera_Companion_v5_15_0_full.pdf`, 0 overfull boxes.
 - Articles built locally (3× pdflatex): preprint 0 overfull, OOTF 0 overfull, QAM paper 0 overfull.
 
@@ -38,7 +38,7 @@ This minor version changes content, not the register values or the status of the
 
 ## Next steps needing the author's approval
 
-1. Reservation of the version DOIs (Companion as a new version of 25220578; preprint 0.14.0 of 25220579; OOTF 1.11.0 of 25220585; QAM paper 1.8.0 of 25220584).
-2. DOI stamping (`qam/editions/v5_release.json`, metadata, `.zenodo.json`, `CITATION.cff`, `working-preamble.tex`, `DOI_ROLES` in `tools/qs.py`, `register_v5_15_0.json` with the new frozen hash, `AGENTS.md`, preprint macros and pinned links of the v5-r114 to v5-r135 citations, `paper_release.py stamp` for both papers), mutual `related_identifiers`, rebuild, `tools/qs.py doi`.
+1. ~~Reservation of the version DOIs~~ (done 16 December 2026).
+2. DOI stamping (stamp PR) (`qam/editions/v5_release.json`, metadata, `.zenodo.json`, `CITATION.cff`, `working-preamble.tex`, `DOI_ROLES` in `tools/qs.py`, `register_v5_15_0.json` with the new frozen hash, `AGENTS.md`, preprint macros and pinned links of the v5-r114 to v5-r135 citations, `paper_release.py stamp` for both papers), mutual `related_identifiers`, rebuild, `tools/qs.py doi`.
 3. Candidate build, upload with `replace_files=true` and `default_preview` set to the full PDF; check of the draft and its file list (no LLM files); publication; preview check (`zenodo-fix-preview.yml`, `apply=false`).
 4. Notes PR (AGENTS baseline, status of the four release notes), tags v5.15.0, preprint-de-v0.14.0, physics-paper-v1.11.0, qam-paper-v1.8.0 on the package source state (Remote Control on the author's computer), pull of the local clone.
