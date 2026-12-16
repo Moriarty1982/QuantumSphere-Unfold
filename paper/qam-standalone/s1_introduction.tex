@@ -37,9 +37,10 @@ The contributions are:
 status, a set of inputs and a list of premises, and four rules that every entry must satisfy.
 \item \emph{Proofs} of what the rules guarantee for whole records (Section~\ref{sec:properties}): no conclusion is ever stronger than
 anything it rests on, however long the chain; inputs are never lost and never invented;
-and a hash chain binds every conclusion to the exact versions of its premises. That frames change only through declared maps is proved for a tree model of derivations and enforced line by line on
-records. The core statements are also machine-checked in Lean~4
-(Appendix~\ref{app:lean}).
+and a hash chain binds every conclusion to the exact versions of its premises. Frames change only through declared maps: this is enforced line by line on records,
+proved for derivation trees, and carried over to records because every accepted record unfolds into well-formed trees. The paths
+themselves are not compared; a loop of declared maps need not return the identity. The core statements are also machine-checked in
+Lean~4; the unfolding is proved by hand (Appendix~\ref{app:lean}).
 \item \emph{Frames as an interface} (Section~\ref{sec:frames}): ordinary formulas are written in ordinary notation, but each one is
 registered under a declared frame and interpretation, and moving it to another frame requires an explicit, declared step.
 \item \emph{Tools} that check a record: a \LaTeX{} package that reports every breach of the rules as an error while typesetting,
@@ -48,7 +49,7 @@ a Lean program that checks the status, input and frame rules on the exported rec
 that answers with one of three outcomes and stores a hashed receipt; a premise graph answers what a result rests on and what
 depends on a premise; and a small tape machine is executed both in software and by a hardware core with two controllers as a cross-check.
 \item Four \emph{fascicles} (Part~II) that extend the core without changing its rules: frozen prediction registers, research recipes and
-a secure boot of all set premises (Fascicle~1, Section~\ref{sec:f1}); circuits used as independent executors (Fascicle~2,
+a secure boot of the listed set premises (Fascicle~1, Section~\ref{sec:f1}); circuits used as independent executors (Fascicle~2,
 Section~\ref{sec:f2}); the bindings of QAM to \LaTeX, Python, Lean, Qiskit, Wolfram Language and language models (Fascicle~3,
 Section~\ref{sec:f3}); and figures as checked records (Fascicle~4, Section~\ref{sec:f4}).
 \end{enumerate}

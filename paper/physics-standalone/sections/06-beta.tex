@@ -470,7 +470,8 @@ $\tfrac12\ln3$ (a reading, \rnd{r83}). The register stays with the counting post
 \label{sec:beta-wall-chain}
 
 The layers after version 1.8.0 follow the counting postulate into the topology of the wall, look for the place at which the depth of the wall would
-have to be fixed, and rebuild the compensator that carries the bit Z2. None of them derives $\bsym$; they sharpen what stays set. Each test has an
+have to be fixed, and rebuild the compensator that carries the bit Z2. The layers after version 1.10.0 ask what fixes the strength of the penalty
+on the field, test fractal and light-point variants of the count, and look at the compensator as an experiment. None of them derives $\bsym$; they sharpen what stays set. Each test has an
 advance note before the computation unless it is called an exploration; the Companion layers hold the full statements.
 
 \paragraph{The wall chain (\rnd{v5-r48}--\rnd{v5-r59}, \rnd{v5-r79}--\rnd{v5-r82}).} The wall $u^2=0$ is the rank-one degeneration of the wall
@@ -577,8 +578,104 @@ associators $[e_1,e_2,e_4]=2e_7$ and $[e_1,e_2,e_8]=2e_{11}$, the quaternion clo
 \texttt{decide} without \texttt{sorry} or \texttt{native\_decide} (H591, holds) \Established. This checks the algebra independently of the Python
 code; it adds no number.
 
+\paragraph{The strength of the penalty on the field (H604--H608; \rnd{v5-r114}--\rnd{v5-r118}).} The penalty of H600 leaves two numbers set, its
+strength $\lambda$ and the angle of the site. Time reversal $C=C_{16}$ used as a penalty $\lambda\|F-C\bar F\|^2$ is no new carrier: $C_{16}=-J_B(\pi/2)$
+exactly, so the $C$ penalty is the $J_B$ penalty rotated by $\pi/2$; its lid lies exactly at $\theta\in\pi/2+\pi\mathbb Z$, at no stock angle, and its
+fixed rays on the kernel are $0^\circ$ and $90^\circ$, not $45^\circ$, so Z2 would be lost (H604, renamed, not blind). The edge of the stable band of the
+fixed $J_B$ penalty is exactly
+\begin{equation}
+ \sin\theta^*=\frac1{4\lambda}=\frac{|k|}{2\mu}
+ \label{eq:beta-band-edge}
+\end{equation}
+in the minimum over the directions, reached on the axes $e_1,\dots,e_7$ (characteristic polynomial $[(x^2+1)^2-16\lambda^2\sin^2\theta]^{16}$); $\theta^*$
+depends only on $\lambda/|k|$, for $\lambda\le\tfrac14$ every direction is stable up to $\pi/2$, and the edge of the $C$ penalty is $\pi/2$ minus that of
+$J_B$ \Established. The tree angles $\pi/6$ ($J_B$) and $\pi/3$ ($C$) therefore mean only $\lambda=\tfrac12$, detuning equal to frequency; no $\lambda$
+puts all directions at $\pi/6$, and the stock fixes no $\lambda$ (H605, renamed; the advance expectation ``refuted'' was wrong, the edge law holds
+exactly). The value $\lambda=\tfrac12$ has two exact forms, the negative branch of the $\mathbb C$-linear Hessian at energy $0$ (``T branch at rest'')
+and the edge as a Jordan point at frequency $0$; neither an energy threshold nor a penalty weighted with $|G|$ gives it (H606, renamed). With the
+dictionary $t=\mu/|k|=2\lambda$ the T branch has energy $|k|(t-1)$, so ``T branch at rest'' is exactly the light point P ($t=1$); the point $t=\tfrac12$
+($\lambda=\tfrac14$) is the one from which every direction is stable, and its rapidity is $\operatorname{artanh}\tfrac12=\tfrac12\ln3$ (exact, not blind).
+The edges at M ($t=\beta$) and T ($t=1/\beta$) are $\arcsin(1/(2\beta))$ and $\arcsin(\beta/2)$, no stock angles, and the duality $t\mapsto1/t$ links
+neither edges nor spectra (H607, partly holds by wording through a flaw of the advance note, in substance renamed). Finally $\lambda=\tfrac14$ is the
+unit weight of the compensator projector $P=\tfrac12(1+K)$ with $KF=J_B\bar F$, since $\lambda\|F-J_B\bar F\|^2=4\lambda\|(1-P)F\|^2$; but the weight one
+stands in units of the frequency $|k|$, the same set rate, and neither the joint penalty $J_B+C_{16}$ nor the projector penalty in the stock energy
+$H_S$ singles out $\tfrac14$ (H608, renamed). In the penalty, $\tfrac12\ln3$ thus appears exactly, but only as the rapidity of the full-stability point
+$\lambda=\tfrac14$; read as $\beta$ it needs the setting ``depth $=$ velocity'' (H276), and a reason for $\lambda=\tfrac14$ is missing as much as one for
+$\lambda=\tfrac12$.
+
+\paragraph{Koch and Julia readings (H609--H613; \rnd{v5-r119}--\rnd{v5-r123}).} At $\lambda=\tfrac14$ the $\mathbb C$-linear branches have the
+energies $\tfrac32$ and $-\tfrac12$; their ratio $\tfrac13$ is the scale factor of the Koch curve, $\lambda=1/N$ with $N=4$ Koch copies, and
+$\tfrac12\ln3=\ln2/D_{\rm Koch}$ with $D_{\rm Koch}=\log4/\log3$, an identity. Only the seven axes have the frequency ratio $3$, there is no Jordan block
+at the Koch angle, and the stock has no Koch structure; the Koch reading is set (H609, renamed). A Koch-crimped surface of dimension
+$d_K=1+D_{\rm Koch}=2.261860$ carries $w=2$ copies per scale, like the smooth surface, so it reproduces the rule of M; none of eight crimped spectra
+hits the window A of $\beta$ ($[0.549070,\,0.549780]$, the $2\sigma$ window of $m_W$; nearest $0.000716$ below) (H610, renamed). The Julia set of
+$F(w)=1/\overline{(w^2-1)}$ at $\gamma=0$ has the Hausdorff dimension $\delta=1.2962$ from the pressure; none of the readings $D=\delta$, $1+\delta$,
+$2\delta$, $2/\delta$ hits window A, and Julia sets stand in the stock only as a boundary readout or a diagnosis (H611, \Refuted; it narrows the
+too broad statements of H609 and H610 that the stock has no self-similar structure, whose verdicts stay). The multiplier of the attracting
+three-cycle gives $|\mu|^{1/3}=0.2503626$ at $\gamma_T$, $3.6\cdot10^{-4}$ from $\tfrac14$; the local degree $4$ at $\gamma=0$ is the four of H609, and
+the Lyapunov exponent $\chi=\ln2$ there is an identity (H612, partly holds by wording, in substance renamed). The hit at $\gamma_T$ is no identity:
+$|\mu|=1/64$ lies at $\gamma^*$ with $\gamma^*-\gamma_T=-1.9\cdot10^{-4}$, and a null model of $5000$ random $\gamma$ gives $p_{\rm global}=0.0108$ against
+the threshold $0.01$ (H613, \Refuted). None of these readings links the Julia map to the penalty.
+
+\paragraph{Counting at the light point and two near-coincidences (H614--H617; \rnd{v5-r124}--\rnd{v5-r127}).} The counting rates of the three
+frames are $\gamma_T=0.127384023140948$, $\gamma_M=0.237532957965921$ and, if P counts all states, $\gamma_P=0.274066858232830$. With the dictionary
+$\cosh2\varepsilon=$ ratio, $t=\tanh\varepsilon$, $\lambda=t/2$ the control M/T gives back $t=\bsym$; P/T gives $t=0.604468$ and P/M $t=0.267229$, and no
+target ($t=1$, $\lambda=\tfrac14,\tfrac12$) lies within $10^{-3}$. The HC of P takes all $2j+1$ states, its projector is the identity, and the penalty
+vanishes for every $\lambda$ (H614, \Refuted). Three copies per scale need a counting surface in the band $[2.2688,\,2.5769)$ of Moran dimensions; in the
+fixed list only the Julia reading $1+\delta=2.2962$ of H611 lies there, $\beta(D_3)=0.623020$ is far above window A, and no stock passage reads the three $G_2$ copies or $\psi$ as
+copies per scale (H615, renamed). Two closenesses were noticed after the fact: $\gamma_P$ lies at the relative distance $2.3151\cdot10^{-3}$ from $\bsym/2$, and
+$\gamma_M/\gamma_P$ at $7.756\cdot10^{-4}$ from $\sqrt3/2$. Neither is an identity; the targeted test finds a random $\gamma_P$ at least as close with
+$p_2=0.076$ (threshold $0.01$), and only the clustering of the two closenesses seen afterwards is rare ($p_0'=0.0055$) (H616, partly holds by wording, no
+finding in substance). A ladder of weight families $g_s(j)=2^{1-s}(2j+1)^s$ between M ($s=0$) and P ($s=1$) has one hit, at $s=\tfrac12$, which is an
+interpolation between the anchors; both predictions outside the anchors miss ($s=2$ and $s=-1$) (H617, partly holds by wording, refuted in substance).
+The lesson recorded with it: in ladder and interpolation tests only predictions outside the anchors count as blind.
+
+\paragraph{Why the counting surface has dimension two (H618; \rnd{v5-r128}).} The kernel ladder $g_m(j)=h(m,2j)$, the number of harmonic modes of
+degree $2j$ on $\mathbb R^m$, with the Casimir area gives Moran dimensions $D_1=0$, $D_2=1.864699764609$ ($=\gamma_L$, so $\beta=\bsym$),
+$D_3=2.578510636112$, $D_4=3.064389925270$, $D_5=3.438027321510$, $D_6=3.743397358070$; $D_m$ lies in $(m-1,m]$ for $m=2,3,4$ only. At $m=2$ kernel
+ladder and Moran packing agree (weight $2$, not blind), but every kernel ladder fits into its own dimension without filling it, so ``counting surface
+$=$ counting kernel'' does not single out $d=2$; the readings for $m=3,4$ give $\beta=0.664$ and $0.713$, far from window A, and no stock passage reads
+the counting dimension as the kernel dimension (H618, renamed). The choice $d=2$ stays in the setting C1.
+
+\paragraph{A quasicrystal of time and light (H619; \rnd{v5-r129}).} On the wall tube the lightlike directions are the level lines of $\theta$, none
+closes (H555), and a turn of the spiral is a time step (H573). The seam crossings of the light line then reduce to the rotation $x\mapsto\{x+c\}$ with
+$c=\arccos(-7/11)/2\pi=0.3597811009962283$, which is irrational by Niven's theorem; the rotation never closes. For $N=10\,000$ turns the points $\{zc\}$
+have exactly three gaps, $1.517\cdot10^{-5}$ ($9269$ times), $1.175\cdot10^{-3}$ ($686$) and $1.190\cdot10^{-3}$ ($45$); the largest is the sum of the two
+smaller and the smallest is $|731c-263|$ with $731$ the largest continued-fraction denominator up to $N$; the discrepancy is $D_N=0.001$, and the seam
+returns come at continued-fraction denominators ($\{25,114\}$, $\{731\}$) (H619, holds by the advance rule; parts a and b not blind, part c blind).
+This is a quasiperiodic order of turns and light carried kinematically by the set seam angle $\cos\tau_0=-7/11$: no crystal in the narrow sense, since
+no light line closes, and no dynamics that forces it.
+
+\paragraph{The compensator in the HC experiment (\rnd{v5-r130}--\rnd{v5-r134}; retrospective explorations).} Five explorations without advance notes
+and without a new prediction look at the redesigned compensator as an experiment. For a unit kernel vector at angle $\theta$ the defect of H570 is
+$D=\cos^22\theta$. In a disc coordinate $z=re^{2i\theta}$, $0<r<1$, on which the frame swap acts as $z\mapsto-\bar z$, it reads
+$D=(1-r^2)^2\sinh^2d(z,-\bar z)/(4r^2)$; the radius is free, so a hyperbolic distance at fixed defect is a coordinate choice. With weights $a,b,c\ge0$ of
+the defects of $J_B$, $X$, $J_L$ the assumed Hamiltonian linearisation gives $N^2=-32(a+c)(b+c)(1-J_L)$, so only a single channel, $J_B$ or $X$, gives a
+square-zero generator on all sixteen dimensions; the field lift of H600 stays an assumption (\rnd{v5-r130}). Transport around the seven Fano lines
+gives seven commuting involutions $H_l=J_BS_l$ with $\prod_lqH_l=qJ_B$ and $\prod_l\tfrac12(1+qH_l)=\tfrac14(1+J_L)(1+qJ_B)$ for $q=\pm1$; the two
+rank-one images are the two closing rays of H570, the reversed multiplication convention exchanges them, and energy positivity does not choose the sign
+(\rnd{v5-r131}). Along $A(t)=\exp(2tG)C$ the least sum of variances is $1-\max\{|\cos t|,|\cos3t|\}$; it first reaches one at $t=\pi/2$ with $A=J_B$.
+The shortest returns give Maslov indices $-1$ and $-9$, both continued to $2\pi$ give $-10$, and the number four obtained by halving depends on the return
+prescription; no identification with wall windings is derived (\rnd{v5-r132}).
+
+In a controlled interferometer with a calibrated reference the two return probabilities are $1-w$ and $w$, with $w$ the kernel weight, and an extra
+phase $\pi$ in one arm reverses the preference. Take a uniform initial mixture, prior odds $1:7$ of kernel to directions, and repeat the H359
+measurement without sector mixing at depth $u$. For a record of length $n$ with signed sum $j$ the odds become
+\begin{equation}
+ \frac17\,\frac{\cosh(3uj)}{\cosh(uj)}\left(\frac{\cosh u}{\cosh3u}\right)^{n},
+ \label{eq:beta-first-passage}
+\end{equation}
+and the preference changes to the kernel port ($w>\tfrac12$) once the likelihood ratio exceeds $7$. The ratio is at most $(4/3)^n$, so no record changes
+the preference before step seven. With the register value of $\bsym$ and H345, the depth $u=\tfrac23\operatorname{artanh}\bsym$ gives the first possible
+change at step $7$, and three times that depth at step $25$ \Conditional. These are conditional numbers: they use the offset as an input, the
+uniform mixture and the absence of sector mixing are set, and no physical switching law follows (\rnd{v5-r133}). Finally, in reading C of H164 the boost
+of \rnd{r66} gives orthogonal images from which two square-zero wall matrices $\bigl(\begin{smallmatrix}1&\pm1\\\mp1&-1\end{smallmatrix}\bigr)$ follow by a
+similarity; the construction works for every $0<\beta<1$ and so cannot select the offset, and the choice of dyad, scale and wall identification are
+extra inputs (\rnd{v5-r134}). None of the five explorations fixes $\bsym$, $\lambda$ or Z2.
+
 \paragraph{Status.} The seed list stays at six numbers, one bit (B4) and eight settings; the residual assumptions of the wall chain, the sign of the T
-mode and Z2 stay set; no register row moves through these layers, and OP1 and OP3 stay \Open.
+mode, Z2, the strength $\lambda$ of the penalty in units of the frequency, the angle of the site and the dimension $d=2$ of the counting surface stay set;
+no register row moves through these layers, and OP1 and OP3 stay \Open.
 
 \subsection{The offset asked of the data, and the Higgs sector}
 \label{sec:beta-data-higgs}

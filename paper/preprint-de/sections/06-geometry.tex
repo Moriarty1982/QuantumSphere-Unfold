@@ -506,6 +506,18 @@ Drehsinn negativ). Ein mitwachsender Automat (Regel 110, je Umlauf eine neue Zel
 (32 von 48 Läufen), sieht die Kette aber nicht: weder \(k=4\) noch der Drehsinn wird ausgezeichnet, Köpfe stören nur (H573, trägt teilweise nach dem Wortlaut,
 für OP1 negativ).
 
+\paragraph{Die Naht-Kreuzungen der Lichtlinie als Quasikristall aus Zeit und Licht (Runde v5-r129).} Runde v5-r129 \cite{layerv5r129} hält einen
+Test mit Vorab-Notiz vom 11.~Dezember 2026 fest (H619; zuerst als H578 festgeschrieben und nach einer Nummernkollision umnummeriert, Inhalt gleich). Ist ein
+Umlauf der Spirale ein Zeitschritt (H573) und die Lichtlinie eine Niveaulinie von \(\theta\) (H555), so wird die Folge ihrer Naht-Kreuzungen zur Drehung
+\(x\mapsto\{x+c\}\) auf dem Kreis mit \(c=\arccos(-7/11)/2\pi=0{,}3597811\ldots\). Die Zahl \(c\) ist irrational (Niven), die Drehung ist nie periodisch, und
+die Lichtlinie schließt sich nie. Für \(N=10\,000\) Umläufe haben die Punkte \(\{zc\}\) genau drei Lücken: \(1{,}517\cdot10^{-5}\) (9269-mal),
+\(1{,}175\cdot10^{-3}\) (686-mal) und \(1{,}190\cdot10^{-3}\) (45-mal). Die größte ist die Summe der beiden kleineren, die kleinste ist \(|731c-263|\), die
+Diskrepanz ist \(D_N=0{,}001\), und die Abstände der Rückkehr zur Naht sind Nenner des Kettenbruchs von \(c\) (\(\{25,114\}\) bzw.\ \(\{731\}\)). Teil a und b
+waren nicht blind (Satz der drei Abstände), Teil c war blind; nach der Vorab-Regel trägt der Test (H619; Python mit mpmath, 10 Prüfungen bestanden, eine
+unabhängige Gegenprobe in Dezimalarithmetik gibt dieselben Werte, die Wolfram-Gegenprobe ist vorbereitet, aber nicht ausgeführt). Die Ordnung ist kinematisch,
+getragen vom gesetzten Nahtwinkel \(\cos\tau_0=-7/11\). Ein Kristall im engen Sinn ist sie nicht, denn keine Lichtlinie schließt sich (H555), und keine
+Dynamik erzwingt sie. Die Restannahmen der Wandkette bleiben, OP1 bleibt offen, die Seed-Liste gleich.
+
 \paragraph{Schließzahl, Wandtiefe und effektive Ringzahl (Runden v5-r93, v5-r97, v5-r98).} Die Wandkette schließt mit
 \(1/\beta_S=2-\arctan(3/\sqrt2)/(2\pi)\), also \(\beta_S=0{,}549417509080936\); das liegt \(1{,}19\cdot10^{-5}\), \(0{,}19\sigma\) der kombinierten Messung
 (k526/k527), neben dem Registerwert \(\beta_{\rm sym}=0{,}5494056410\) (H584, trägt als Konsistenz, exakt, nicht blind) \cite{layerv5r93}. Mit beiden Werten

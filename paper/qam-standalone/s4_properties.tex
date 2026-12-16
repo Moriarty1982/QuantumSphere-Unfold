@@ -97,21 +97,18 @@ the record is accepted, then no measured or fitted value occurs anywhere above t
 ancestor of the narrowed prediction, so the prediction carries it in its input set, and a declaration that the prediction is
 independent of inputs is rejected.
 
-\subsection{Frames change only through declared maps}
+\subsection{Frames change only through declared maps}\label{sec:frames-proof}
 
 To state the frame property we look at a single conclusion and the tree of steps that produced it. A \emph{derivation tree} has
 leaves (entries without premises) and three kinds of inner node: a step from one premise, a join of two premises, and a conversion
-through a map $g$ into a frame $b$. A tree is \emph{well formed} relative to a set $D$ of declared maps if no node is stronger than
-its children, the two children of a join lie in the same frame, and every conversion uses a map in $D$ whose source is the frame of its
-child.
+through a map $g$ into a frame $b$. A step and a join have the frame of their (first) child; a conversion has the frame $b$. A tree is
+\emph{well formed} relative to a set $D$ of declared maps if no node is stronger than its children, the two children of a join lie in
+the same frame, and every conversion uses a map in $D$ whose source is the frame of its child.
 
 \begin{theorem}[Frames]\label{thm:frames}
 In a well-formed tree, the frame of every leaf reaches the frame of the root through a chain of declared maps. If no maps are
 declared, every leaf lies in the frame of the root.
 \end{theorem}
-\noindent The tree model has no convention-free frame; leaves in $*$, which the record checker admits as premises of any frame, are
-excluded here. The frame property is proved for trees; the record checker enforces the corresponding local condition on every line.
-
 
 \begin{proof}
 Induction on the tree. A leaf reaches its own frame through the empty chain. A step keeps the frame of its child. For a join, both
@@ -120,9 +117,98 @@ through $g\colon a\to b$, every leaf of the child reaches $a$ by induction, and 
 only chains are empty, so every leaf lies in the frame of the root.
 \end{proof}
 
-Theorem~\ref{thm:frames} is the formal content of rule (R4) for trees: in a well-formed tree there is no way to arrive in the Boosted
-frame from a Lab statement except through $\mathit{lorentz}_z$ or another declared map. That every accepted record unfolds into such
-trees is not proved, here or in Lean.
+\noindent The tree model has no convention-free frame. We first treat records without $*$ and return to $*$ below.
+
+\paragraph{Records and trees.} A record is not a tree: an entry may be the premise of several later entries, and a derivation may have
+more than two premises. The next proposition shows that this makes no difference for the rules. Each entry of an accepted record
+unfolds into a well-formed tree, and each well-formed tree is the unfolding of an accepted record.
+
+\begin{proposition}[Unfolding]\label{prop:unfold}
+Let $R$ be an accepted record in which no entry lies in the frame $*$, and let $D$ be the set of maps declared in $R$.
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=2em]
+\item For every stored key $k$ there is a tree $T(k)$, the \emph{unfolding} of $k$, that is well formed relative to $D$. Its root has the
+status and the frame of $k$. Its leaves are the premise-free entries among $k$ and its ancestors, each occurring at least once. The union
+of the inputs of its leaves is $\mathit{inputs}(k)$.
+\item Conversely, let $T$ be a tree, well formed relative to a set $D$ of maps, in which no node lies in $*$. Suppose that every leaf is an
+input (its input set is its own key) or a claim (its input set is empty), and that leaves with the same key carry the same frame and
+status. Then there is an accepted record that declares exactly the maps of $D$ and whose last entry unfolds into $T$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) We define $T(k)$ by induction on the position of $k$ in the record. This is possible because an accepted line uses only premises
+that are already stored, which is rule (R1). If $k$ is an input, a claim or a thesis, $T(k)$ is the leaf $k$, with the status, the frame
+and the inputs of $k$. If $k=\mathrm{convert}(g,p)$, then $T(k)$ is the conversion through $g$ into $\mathit{frame}(k)$ with child $T(p)$.
+If $k$ is a derivation with premises $p_1,\dots,p_m$ and status $s$, then $T(k)$ is a step with status $s$ over $T(p_1)$ when $m=1$. When
+$m\ge2$, put $J_2=\mathrm{join}_s(T(p_1),T(p_2))$ and $J_j=\mathrm{join}_s(J_{j-1},T(p_j))$ for $j=3,\dots,m$, and let $T(k)=J_m$.
+
+Every condition of well-formedness is one of the acceptance tests of a line. A conversion is accepted only if $g\colon A\to B$ is
+declared, $p$ lies in $A$, $k$ lies in $B$ and $k$ is not stronger than $p$. By induction the root of $T(p)$ has the frame and the status of
+$p$, so the conversion node is well formed and has the frame and status of $k$. A derivation is accepted only if each $p_j$ lies in the
+frame of $k$ (there is no $*$) and has status at least $s$. Hence every join $J_j$ has two children in the frame of $k$, and no node is
+stronger than its children, since the inner joins carry the status $s$ of $k$. The leaves of $T(k)$ are the leaves of the $T(p_j)$, that
+is, the premise-free entries among the $p_j$ and their ancestors. The union of their inputs is $\bigcup_j\mathit{inputs}(p_j)$, which equals
+$\mathit{inputs}(k)$ because the acceptance test requires exactly this union.
+
+(ii) Write the record as follows. First declare every frame of $T$ and every map of $D$. Then write each distinct leaf once, as an input
+line or as a claim line. Then write the inner nodes of $T$ in post-order, each under a new key: a step as a derivation with one premise, a
+join as a derivation with two premises, a conversion as a conversion line. Give each node the status and frame it has in $T$ and the
+union of the inputs of its children. Every line is accepted. Its key is new, and its premises were written earlier. A step lies in the
+frame of its child, and a join lies in the frame of its two children, which agree because $T$ is well formed. No node is stronger than
+its children. A conversion uses a declared map from the frame of its child. The inputs are the union required by the test. Unfolding the
+last line reverses this construction node by node, since a derivation with one premise unfolds into a step and one with two premises
+into a join.
+\end{proof}
+
+The unfolding copies every premise as often as it is used, so $T(k)$ can be exponentially larger than the record. It is a device of the
+proof, not something a checker builds. The correspondence is exact up to one choice: a derivation with three or more premises is
+unfolded into nested joins, and part~(ii) writes such joins back as derivations with two premises.
+
+\begin{corollary}[Frames in records]\label{cor:frames-records}
+In an accepted record without the frame $*$, every premise-free ancestor of an entry $k$ reaches the frame of $k$ through a chain of
+maps declared in the record. If the record declares no map, every premise-free ancestor of $k$ lies in the frame of $k$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:frames} to the unfolding $T(k)$ of Proposition~\ref{prop:unfold}\,(i).
+\end{proof}
+
+\paragraph{The convention-free frame.} The record checker also admits premises in $*$ for a derivation in any frame. The tree model
+covers this case if steps and joins carry their own frame and a child may lie either in the frame of its parent or in $*$. The
+unfolding of Proposition~\ref{prop:unfold}\,(i) then works unchanged, and the induction of Theorem~\ref{thm:frames} gives a weaker
+conclusion: every leaf reaches, through a chain of declared maps, either the frame of the root or $*$. This is the intended meaning of
+$*$. A pure number may enter any frame, but a statement of the frame Lab reaches Boosted only through a declared map, whether or not a
+number from $*$ is used on the way.
+
+In the example, Corollary~\ref{cor:frames-records} is the formal content of rule (R4): in an accepted record there is no way to arrive
+in the Boosted frame from a Lab statement except through $\mathit{lorentz}_z$ or another declared map. Theorem~\ref{thm:frames} for
+trees is checked in Lean (Appendix~\ref{app:lean}). Proposition~\ref{prop:unfold}, its corollary and the extension to $*$ are proved
+here by hand and are not formalised.
+
+\paragraph{Paths and loops.} The frame results say that a chain of declared maps exists. They do not say that it is unique, nor that two
+chains with the same ends act in the same way. In general they do not. Two Lorentz boosts in different directions compose to a boost
+followed by a rotation (the Thomas--Wigner rotation), so the loop ``boost along $z$, boost along $x$, then the inverse of the composite
+boost'' returns to the original frame but is not the identity. A loop of declared maps that does not act as the identity is said to
+have a \emph{holonomy}. QAM keeps the path visible: every conversion names its map, the map enters the hash
+(Definition~\ref{def:hash}), and the premise graph of Section~\ref{sec:graph} shows the chain behind each result. QAM does not compare
+paths. Two results reached in the same frame along different chains lie in one frame, so (R4) admits a comparison of them, and no rule
+asks whether the chains agree (Exercise~\ref{ex:two-paths}). Closing this gap would need declared equations between maps, that is,
+commuting diagrams, which the model does not have.
+
+The research project~\cite{repo} has a separate tool for this question, the \emph{frame-tool matrix} (\texttt{tools/framematrix}). It is
+not part of QAM, and it is not yet bound to QAM records. It stores only generating maps between the project's four frames, each with a
+status and its premises. Every other entry of the matrix is a \emph{transport}, written as a path, that is, a list of steps between
+frames. The tool composes the generators along the path and refuses a path that breaks off, where a step does not start in the frame in
+which the previous one ended. The result of a transport inherits the weakest status of its steps (\emph{derived}, then \emph{set}, then
+\emph{reading}, then \emph{open}) and the union of their premises, the counterparts of (R2) and (R3). Values are typed by frame and kind
+of quantity, and a calculation tool accepts a value only in its home frame; any other value is a type error, the counterpart of (R4).
+Finally, the tool compares paths with the same ends and reports each loop that is not the identity as a finding, not as an error. Two
+such loops were found among the generators. Going from the matter frame to the dual frame by the frame exchange or by a duality rotation
+gives two different maps; the loop fixes the matter frame but reverses orientation there. Going from the rest frame to the dual frame
+directly or through the matter frame gives a loop that fixes the rest frame and stretches there by the factor $+1.8647$ or $-1.8647$,
+depending on the map used for the second step. Both were confirmed by an exact
+recomputation in Wolfram Language. The tool has 22 unit tests. These are bookkeeping results about declared maps; whether a loop has a
+physical meaning is a question for the research record, not for QAM.
 
 \subsection{The hash chain binds conclusions to premises}
 
@@ -158,6 +244,8 @@ any statement is true.
 \begin{exercises}
 \item \rate{M15} Prove Corollary~\ref{cor:proved} directly from (R2) by induction on the length of the derivation chain.
 \item \rate{M20} Give a record of three entries that satisfies (R1)--(R3) but not (R4). Which theorem fails for it?
-\item \rate{M30} The frame theorem is proved for a tree model of derivations. Construct a record in which a statement is reached along
-two paths with different maps, and state what would have to be added to the model to cover it.
+\item \rate{M30}\label{ex:two-paths} Corollary~\ref{cor:frames-records} says that a chain of declared maps exists. Construct a record in
+which a statement is reached along two paths with different maps, and state what would have to be added to the model to cover it.
+\item \rate{M20}\label{ex:unfold-size} For every $n\ge1$, give an accepted record of $2n+2$ lines whose last entry has an unfolding with $2^n$
+leaves. Why does this not slow down the checker?
 \end{exercises}
