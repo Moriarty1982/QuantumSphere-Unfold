@@ -1,7 +1,7 @@
 \section{Answers to the exercises}\label{app:answers}
 
 Answers marked \emph{Check} name a command or request and the outcome we obtained on 29 November 2026 (for the checks added in
-version~1.1.0, and for those repeated then, on 30 November 2026; for the checks added in version~1.2.0 on 2 December 2026; for those added in version~1.3.0 on 4 December 2026; for those added in version~1.4.0 on 5 December 2026; for those added in version~1.5.0 on 7 December 2026; for those added in version~1.6.0 on 10 December 2026; for those added in version~1.7.0 on 15 December 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
+version~1.1.0, and for those repeated then, on 30 November 2026; for the checks added in version~1.2.0 on 2 December 2026; for those added in version~1.3.0 on 4 December 2026; for those added in version~1.4.0 on 5 December 2026; for those added in version~1.5.0 on 7 December 2026; for those added in version~1.6.0 on 10 December 2026; for those added in version~1.7.0 on 15 December 2026; for those added in version~1.8.0 on 16 December 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
 \texttt{--db}. A receipt hash depends on the context and the implementation; the outcome and the result do not.
 
 \newcommand{\anslist}[1]{\par\medskip\noindent\textbf{Section~\ref{#1}.}\begin{enumerate}[label=\textbf{\ref{#1}.\arabic*.},leftmargin=3.2em,itemsep=2pt]}
@@ -18,8 +18,8 @@ together with the input set that rule (R3) propagates.
 \anslistend
 
 \anslist{sec:example}
-\item $p(1)=49^2/(2\cdot49^2-45)=2401/4757=49/53$ and $p(-1)=81^2/(2\cdot81^2-45)=6561/13077=9/13$. The denominator $2(8-t)^2-45$ is
-at least $2\cdot49-45=53>0$ on $[-1,1]$.
+\item With $p(t)=(8-t)^2/\bigl(2(8-t)^2-45\bigr)$: $p(1)=7^2/(2\cdot7^2-45)=49/53$ and $p(-1)=9^2/(2\cdot9^2-45)=81/117=9/13$. The
+denominator $2(8-t)^2-45$ is at least $2\cdot49-45=53>0$ on $[-1,1]$, since $(8-t)^2\ge49$ there.
 \item If $f$ existed, $\rho'$ would be the same for all $t$ because $\rho$ is. But $|E'|^2=\gamma^2(2-vt)^2$ while $|B'|^2$ has a
 different dependence on $t$, so their ratio, which determines $\rho'$, varies with $t$.
 \item With $\gamma^2=9/8$ one finds $p(t)=|E'|^2/(|E'|^2+|B'|^2)$ with $|E'|^2=\gamma^2(2-t/3)^2$ and
@@ -41,11 +41,15 @@ exports of the same record agree.
 \item Let $e$ be \st{proved} with premises $p_j$. By (R2), $\st{proved}\le\mathit{status}(p_j)$, so each $p_j$ is \st{proved}; apply the
 induction hypothesis to the shorter chains ending in each $p_j$.
 \item Declare frames Lab and Boosted, a claim $a$ in Lab and a claim $b$ in Boosted, and a derivation $c$ in Lab from $a$ and $b$. Rules
-(R1)--(R3) hold; (R4) fails. The frame theorem (Theorem~\ref{thm:frames}) fails: $c$ rests on a Boosted statement without any map.
+(R1)--(R3) hold; (R4) fails. The frame property for records (Corollary~\ref{cor:frames-records}) fails: $c$ rests on a Boosted statement without any map.
 \item Let $c$ be reached from $a$ once by $\mathrm{convert}(g,a)$ and once by $\mathrm{convert}(h,a)$ with $g\neq h$ declared between the
 same frames, and let $d$ derive from both results. Line-by-line (R4) holds, but the two paths assert different maps. To cover this the
 model would need equations between maps (a declared commuting diagram) or a rule that a derivation's premises be reached through the same
-composite map.
+composite map. Such equations can fail: a loop of maps may have a holonomy (Section~\ref{sec:frames-proof}).
+\item Let $a_0$ be an input and $b_0$ a claim in the same frame. For $i=1,\dots,n$ let $a_i$ and $b_i$ both be derivations with the
+premises $a_{i-1}$ and $b_{i-1}$. That is $2n+2$ lines. The unfoldings of $a_i$ and $b_i$ have $L_i=2L_{i-1}$ leaves with $L_0=1$, so
+$a_n$ has $2^n$. The checker never builds an unfolding: it checks each line once against the stored information of its premises, so
+its work grows with the number of lines and premises.
 \anslistend
 
 \anslist{sec:frames}
@@ -115,7 +119,8 @@ given.
 \item \emph{Check:} \texttt{python3 -m qam.recipes.prediction\_register verify} reports ``register files, frozen hashes and QAM records
 agree''.
 \item \emph{Check:} the secure boot, \texttt{python3 -m qam.boot.secure\_boot}, reports ``kernel kernel-v5 cab318da88001fcb: 67 statements, 0 rejections''.
-\item The boot rejects the recipe stage, because the new setting matches no kernel entry. A new kernel version that lists the setting
+\item The boot rejects the recipe stage, because the new setting matches no kernel entry (unless its name happens to contain the text
+fragment of another entry, Section~\ref{sec:f1-boot}). A new kernel version that lists the setting
 must be sealed, and the boot rerun.
 \item Any entry whose set input is described in words that match a kernel pattern of a \emph{different} setting, or whose setting is
 hidden in a formula without words, passes. Catching it needs structured premise fields in register entries instead of pattern matching on
@@ -252,8 +257,18 @@ The comparison is expected to report all 27 entries unchanged, none changed, new
 \texttt{values\_change: false}. One of them books the setting Z4 (the strength $\lambda$ of the full mixing model) as unchanged at $2/3$, with
 the reason \emph{author decision}: an exchange to $1/\sqrt2$ had been considered and was not applied, since neither value is derived and
 $1/\sqrt2$ would have been chosen after looking at $\theta_{13}$. The second command checks the register files, their frozen hashes and their QAM
-records; register~5.13.0 is unchanged. The latest register, and with it the default of the entry listing, is v5.14.0; the default of the
-comparison is v5.13.0 against v5.14.0.
+records; register~5.13.0 is unchanged.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.tools.research_mcp compare-registers \
+    '{"previous": "v5.14.0", "current": "v5.15.0"}'
+python -m unittest qam.recipes.test_prediction_register
+\end{lstlisting}
+The comparison is expected to report all 27 entries unchanged, none changed, new or withdrawn, no dependency row moved, and
+\texttt{consistent: true}, with both registers \texttt{frozen\_ok}. The table of changes has one row: all predictions and dependencies
+unchanged, with the reason \emph{model progress} and \texttt{values\_change: false}. The second command runs the 56 tests of the register
+recipe; they include the check of every frozen hash and of the QAM records. The latest register, and with it the default of the entry
+listing of the tools offered to a model, is v5.15.0; the default of their comparison is v5.14.0 against v5.15.0.
 \item The protocol layer refuses the call with an error that names the missing field (\texttt{request.mask\_union.right}); no MML
 request is built and nothing is run. \emph{Check:} \texttt{python -B mcp/check\_typed\_stdio.py} requires this refusal, together with
 refusals for an unknown operation, a wrong type and an unknown field, and ends with ``typed QAM stdio: release verification, MMA receipts,

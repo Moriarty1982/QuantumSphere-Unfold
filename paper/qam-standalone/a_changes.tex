@@ -3,6 +3,69 @@
 The main text always shows the current state. Statements that were changed or withdrawn are not kept in the main text; they are listed
 here with the reason, and an earlier published version remains available under its own DOI.
 
+\subsection*{Version 1.8.0 (16 December 2026; Version DOI to be reserved)}
+
+Changes relative to version 1.7.0 (15 December 2026, doi:10.5281/zenodo.25220584), which stays available unchanged under its DOI. This
+version is published together with the Companion v5.15.0, the German article \emph{Quantum Sphaera: Auf dem Weg zu einem gemeinsamen
+Rahmen f\"ur Materie, Eichstruktur und Raumzeitgeometrie} 0.14.0 and \emph{One Object, Three Frames} 1.11.0. Besides the tenth register
+version it takes up the editorial hints of the AIPR triage of 7 December 2026, which accepted the paper. The rules of Part~I and the
+proofs of version~1.7.0 are unchanged; one proposition and one corollary are added.
+
+\paragraph{New.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Section~\ref{sec:frames-proof}: Proposition~\ref{prop:unfold}, with proof. Every entry of an accepted record without the frame $*$
+unfolds into a well-formed derivation tree with the same status, frame and inputs, and every well-formed tree of this kind is the
+unfolding of an accepted record. Corollary~\ref{cor:frames-records} carries the frame theorem from trees to records, and a paragraph
+extends it to the frame $*$. Both are proved by hand, not in Lean. New Exercise~\ref{ex:unfold-size}. Reason: reviewer hint (AIPR
+triage, 7 December 2026).
+\item Section~\ref{sec:frames-proof}: a paragraph on paths and loops. The frame results give the existence of a chain of declared maps,
+not its uniqueness; a loop of declared maps need not act as the identity (holonomy). QAM shows the path but does not compare paths. The
+paragraph describes the frame-tool matrix of the research project, which treats a transport as a path, lets its result inherit the
+weakest status of its steps, refuses values outside their home frame as type errors and reports loops that are not the identity; it is
+not part of QAM. Reason: reviewer hint (AIPR triage, 7 December 2026).
+\item Appendix~\ref{app:lean}: a paragraph and Table~\ref{tab:verification} on what is proved in Lean and what is only tested, for the
+record checker, the \TeX{} package, the hashes, the store machine and the Python executor; there is no verified implementation, and
+no refinement relation between the executor and the store machine is stated. Section~\ref{sec:requests} points to the table. Reason:
+reviewer hint (AIPR triage, 7 December 2026).
+\item Section~\ref{sec:f1-register}: the tenth register version, 5.15.0 (16 December 2026, Companion round v5-r135). All 27 entries, all
+dependency rows and the model state of 5.14.0 are unchanged; the table of changes has one row with the reason \emph{model progress}. The
+section adds one example of a conditional calculation that is recorded but not registered, because it uses the offset that the register
+sets. Section~\ref{sec:llm}: the comparison of 5.14.0 with 5.15.0 by the research tools, with one exercise with a check
+(Exercise~\ref{ex:f3-compare515}), inserted before the typed-call exercise, which therefore moves by one.
+\end{itemize}
+
+\paragraph{Changed, with reason.}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item Abstract, Section~\ref{sec:intro} and Section~\ref{sec:frames-proof}: the frame property was stated as ``proved for a tree model
+of derivations'', with the remark that the unfolding of records into trees was not proved. It is now stated for records, through
+Proposition~\ref{prop:unfold}. Theorem~\ref{thm:frames} is unchanged; the sentence that steps and joins keep the frame of their
+(first) child, which the Lean model already used, is now written out. Exercise~\ref{ex:two-paths} now refers to the corollary. Reason:
+reviewer hint (AIPR triage, 7 December 2026).
+\item Section~\ref{sec:f1-boot}, Section~\ref{sec:f1}, the abstract, Section~\ref{sec:intro} and Section~\ref{sec:conclusion}: the secure
+boot was described as refusing to start ``when a chain rests on a set premise that no one has listed'' (``a secure boot of all set
+premises''). That claimed more than pattern matching can give. The boot recognises a premise only when it is named, and by text
+fragments. The section now states what a passed boot guarantees (every \emph{named} set premise matches a kernel entry) and lists what
+it cannot exclude: an unnamed setting, a setting named in words that contain the fragment of another entry, a setting listed as
+derived, and rows of registers that no kernel traces. One answer in Appendix~\ref{app:answers} is adjusted accordingly. Reason:
+reviewer hint (AIPR triage, 7 December 2026).
+\item Appendix~\ref{app:answers}, answer to Exercise~\ref{ex:p-range}: the answer evaluated $p$ with the squares squared again,
+$p(1)=49^2/(2\cdot49^2-45)=2401/4757$ and $p(-1)=81^2/(2\cdot81^2-45)=6561/13077$, and then equated these with $49/53$ and $9/13$,
+which they are not. Correct is $p(1)=7^2/(2\cdot7^2-45)=49/53$ and $p(-1)=9^2/(2\cdot9^2-45)=81/117=9/13$. The values $49/53$ and $9/13$
+in Section~\ref{sec:example} were right. Reason: error (pointed out in the AIPR triage, 7 December 2026).
+\item Section~\ref{sec:f1-register}: ``nine versions exist'' became ``ten versions exist''; versions 5.9.0 to 5.15.0 are described as
+frozen at their dated state. Section~\ref{sec:f1-boot}: registers adding no setting, 5.8.0 to 5.15.0, need no new kernel. Reason:
+register version 5.15.0 was added.
+\item Section~\ref{sec:llm} and Table~\ref{tab:bindings}: the latest register, and with it the default of the entry listing, is 5.15.0 and
+the default of the comparison is 5.14.0 against 5.15.0; the section now says that these defaults belong to the tools offered to a
+model, while the command line names both versions. The table is dated 16 December 2026. Exercise~\ref{ex:f3-compare514} no longer asks
+for the default, which moved to Exercise~\ref{ex:f3-compare515}. Reason: the latest register changed.
+\item The bibliography: the Companion v5.15.0, the German article 0.14.0 and \emph{One Object, Three Frames} 1.11.0, each with its previous
+version and the DOI of all versions; their Version DOIs are to be reserved. Reason: the article is published together with them.
+\end{itemize}
+
+\paragraph{Withdrawn.} The remark that the unfolding of accepted records into trees ``is not proved, here or in Lean''; it is now
+proved here (Proposition~\ref{prop:unfold}) and still not in Lean.
+
 \subsection*{Version 1.7.0 (15 December 2026; Version DOI 10.5281/zenodo.25220584)}
 
 Changes relative to version 1.6.0 (11 December 2026, doi:10.5281/zenodo.25072241), which stays available unchanged under its DOI. This

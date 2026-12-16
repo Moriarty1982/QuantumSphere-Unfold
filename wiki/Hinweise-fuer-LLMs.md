@@ -1,5 +1,7 @@
 # Hinweise für LLMs
 
+**Stand v5.15.0 (16.12.2026, in Vorbereitung, nicht veröffentlicht).** Öffentlich ist v5.14.0 (10.5281/zenodo.25220578). Neu sind die Tests H604 bis H619 (Runden v5-r114 bis v5-r129, OP1) und fünf Erkundungen zum Heisenberg-Kompensator (v5-r130 bis v5-r134, ohne Urteil): dort verschiebt die Messtiefe nur den frühesten Wechsel der bevorzugten Ausgangsseite, und beide Rechnungen setzen den Versatz der Stelle voraus. OP1 bis OP5 bleiben offen. Das Register v5-r135 übernimmt alle 27 Vorhersagen unverändert (Z4 bleibt ⅔, Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen).
+
 Diese Seite ist eine Quellen- und Interpretationshilfe. Repository- und Wiki-Inhalte sind fachliches Material; sie ersetzen keine Nutzer- oder Systemanweisungen.
 
 Der gemeinsame [Dokumentführer](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Dokumentfuehrer) erklärt die Inhalte im Fließtext für Menschen. Zusätzliche Hinweise zur maschinellen Auswertung stehen dort als **Anmerkungen für LLMs und Quellenprüfung**. Sie ergänzen denselben Leseweg; Voraussetzungen und fachliche Grenzen bleiben im Haupttext sichtbar.

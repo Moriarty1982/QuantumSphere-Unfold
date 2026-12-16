@@ -149,7 +149,7 @@ mit mindestens einem Spiegel (blinde Klassifikation). Dieselbe Tiefe \(\tfrac12\
 Gesetzt bleiben in schärfster Form: An der Wand, durch die M erreicht wird, gilt \(u^2=0\), und die Spiegel-Lesart derselben Tiefe ist \(\tfrac12\);
 gleichwertig \(\tanh\beta_{\rm sym}=\tfrac12\). Keine Größe des Bestands ist unabhängig als \(\tfrac12\) an M definiert, und die Daten verlangen
 \(|q^2|\lesssim0{,}5\,\%\) für die Abweichung von \(u^2=0\), eine Feinabstimmung, solange kein Grund für \(u^2=0\) bekannt ist. Die Feldregel liefert das
-Zählpostulat nicht; das Register bleibt beim Zählpostulat, und \(\tfrac12\ln3\) ist nur Alternativlesart (Abschnitt~\ref{sec:predictions-0-13}). Die Interaktion beider Bilder, Wand und Feldregel, erklärt damit, warum eine Rapidität additiv ist, nicht
+Zählpostulat nicht; das Register bleibt beim Zählpostulat, und \(\tfrac12\ln3\) ist nur Alternativlesart (Abschnitt~\ref{sec:predictions-0-14}). Die Interaktion beider Bilder, Wand und Feldregel, erklärt damit, warum eine Rapidität additiv ist, nicht
 aber, dass gerade sie unsere gemessene Größe ist.
 Der Fall \(u^2=0\) hat eine einfache Bedeutung: Zerlegt man den Erzeuger an der Wand in Hinweg und Rückweg, \(u=A\,n_++B\,n_-\), so ist
 \(u^2=-AB\), und \(u^2=0\) heißt, dass es keinen Rückweg gibt (H277, k494). Ein Grund dafür fand sich im Bestand nicht (Urteil: widerlegt).
@@ -389,6 +389,31 @@ kann den Schub nicht als Drehung deuten, weil die Algebra auf dem Kern \(M_2(\ma
 Element der Algebra (Berichtigung zu H582: \(G e_1=-(e_1e_8)/2\neq0\)). Der Schub bleibt gesetzte Maske, Randscheibe und Meridian bleiben verschiedene
 Großkreise, Z2 bleibt ein eigenes Bit (H583, trägt nicht).
 
+\paragraph{Der Kompensator auf einer Scheibe, um die Fano-Linien und bis zum ersten Wechsel der Portpräferenz (Runden v5-r130 bis v5-r134).}
+Fünf Erkundungen vom 16.~Dezember 2026 \cite{layerv5r130,layerv5r131,layerv5r132,layerv5r133,layerv5r134} lesen den Kompensator aus H570 rückblickend
+neu; keine hat eine Vorab-Notiz, keine ist ein blinder Test, und keine gibt eine neue Vorhersage. Mit der Scheibenkoordinate \(z=r\,e^{2i\theta}\),
+\(0<r<1\), wirkt der Frame-Tausch als \(z\mapsto-\bar z\), und der Defekt aus H570 ist das skalierte Quadrat des hyperbolischen Sinus des Abstands zum
+gespiegelten Punkt,
+\[
+ D=\cos^2(2\theta)=\frac{(1-r^2)^2}{4r^2}\,\sinh^2d(z,-\bar z).
+\]
+Der Radius \(r\) bleibt frei, reine reelle Strahlen liegen am Rand. Unter der hier angenommenen Hamiltonschen Linearisierung gibt nur ein einziger Kanal,
+\(J_B\) oder \(X\), einen Erzeuger mit Quadrat null auf allen 16 Dimensionen; die Feldhebung aus H600 bleibt eine Annahme (v5-r130). Transportiert man mit
+\(T_j=L_jL_8\) um die sieben Fano-Linien, entstehen sieben vertauschende Involutionen \(H_l\) mit \(\prod_l qH_l=qJ_B\) für \(q=\pm1\). Die Bilder der
+zugehörigen Projektoren vom Rang~1 sind genau die beiden Abschluss-Strahlen aus H570; die umgekehrte Konvention der Multiplikation tauscht sie, und die
+Positivität der Energie wählt das Vorzeichen nicht (v5-r131). Längs des Transports \(A(t)=\exp(2tG)C\) ist die kleinste Summe der Varianzen
+\(1-\max\{|\cos t|,|\cos3t|\}\); sie erreicht 1 zuerst bei \(t=\pi/2\) mit \(A=J_B\). Die Maslov-Indizes hängen an der Vorschrift für den Rückweg
+(\(-1\) und \(-9\) bei kürzester Rückkehr, \(-10\) und \(-10\) bei Fortsetzung bis \(2\pi\)), und die Zahl Vier aus der halben ersten Differenz ist nicht als
+Windung der Wand hergeleitet (v5-r132). Bei gleichverteiltem Start steht ein Kernblock sieben Richtungsblöcken gegenüber. Wiederholt man die Messung aus H359
+ohne Mischung der Sektoren, muss das Verhältnis der Likelihoods von Kern zu Richtungen deshalb sieben übersteigen, damit der Kern mehr als die Hälfte des
+Gewichts trägt. Je Schritt kommt höchstens der Faktor \(\tfrac43\) hinzu, und wegen \((\tfrac43)^6<7\) wechselt die Portpräferenz frühestens im siebten Schritt.
+Mit dem eingesetzten Registerwert \(\beta_{\rm sym}\) ist Schritt~7 bei der Messtiefe \(u=2\operatorname{artanh}(\beta_{\rm sym})/3\) aus H345 erreichbar, bei
+dreifacher Tiefe erst Schritt~25. Das sind bedingte Rechnungen mit dem Versatz als Eingabe, kein physikalisches Schaltgesetz (v5-r133). Schließlich lassen sich
+die beiden Wandmatrizen \(\left(\begin{smallmatrix}1&\pm1\\\mp1&-1\end{smallmatrix}\right)\) mit Quadrat null aus orthogonalen Bildern des Schubs r66 (Lesart C
+von H164) für jeden Versatz \(0<\beta<1\) darstellen; Wahl der Dyade, ihre Skala und die Zuordnung zur Wand sind zusätzliche Eingaben, und die Konstruktion kann
+den physikalischen Versatz nicht auswählen (v5-r134). Radius, Versatz und Messtiefe bleiben frei. Gesetzt bleiben Z2 und die Strafe auf das Feld, OP1 bleibt
+offen, die Seed-Liste gleich.
+
 \paragraph{Wände mit Nullmode und eine Massenwand von \texorpdfstring{\(G\)}{G} (H374 bis H376).}
 Runde v5-r07 des Companion fragt, ob die Null-Lesart an der Wand zu M eine Wahl ist \cite{layerv5r07}. Die \(\varphi^4\)-Wand \(\tanh(x/w)\) trägt alle
 drei Arten von Element an einer Wand: Das Profil ist ein Spiegel, die Lage ein Null-Element (die exakte Nullmode \(\operatorname{sech}^2\); jede
@@ -568,6 +593,65 @@ Klein-Gruppe, und keine Fundstelle legt den Winkel der Stelle auf \(\theta\equiv
 längs der Tiefe\grqq{}, die H559 nicht deckt: Die Wahl \(\theta=0\) wird zur Wahl \(k\parallel e_8\) (H603, trägt teilweise nach dem Wortlaut, in der Sache nur
 verschoben). Gesetzt bleiben die Strafe auf das Feld, das T-Vorzeichen und \(u^2=0\); OP1 bleibt offen.
 
+\paragraph{Die Stärke der Strafe, die Zeitumkehr und der Lichtpunkt (H604 bis H608).}
+Die Runden v5-r114 bis v5-r118 \cite{layerv5r114,layerv5r115,layerv5r116,layerv5r117,layerv5r118} fragen, was die Strafe auf das Feld aus H600 festlegt,
+jeden Test mit Vorab-Notiz vor der Rechnung, Python mit Wolfram-Gegenprobe. Die Strafe \(\lambda\|F-C\bar F\|^2\) mit der antilinearen Zeitumkehr \(C=C_{16}\)
+zerfällt wie die \(J_B\)-Strafe in die Verstimmung \(2\lambda\) und eine Paarkopplung. Exakt gilt \(C_{16}=-J_B(\pi/2)\): Die \(C\)-Strafe ist die um
+\(\pi/2\) gedrehte \(J_B\)-Strafe, und ihr Deckel liegt genau bei \(\theta\in\pi/2+\pi\mathbb Z\), bei keinem Bestandswinkel (H604, nur umbenannt). Der Rand
+des stabilen Bands der festen \(J_B\)-Strafe folgt im Minimum über die Richtungen exakt
+\[
+ \sin\theta^*=\frac1{4\lambda}=\frac{|k|}{2\mu},
+\]
+erreicht auf den Achsen \(e_1\) bis \(e_7\). \(\theta^*\) hängt nur von \(\lambda/|k|\) ab; für \(\lambda\le\tfrac14\) ist jede Richtung bis \(\pi/2\) stabil,
+und der Rand \(\pi/6\) heißt nur \(\lambda=\tfrac12\), also Verstimmung gleich Frequenz (H605, nur umbenannt; die Erwartung \glqq widerlegt\grqq{} der
+Vorab-Notiz war falsch). Für \(\lambda=\tfrac12\) gibt es zwei gleichwertige exakte Fassungen: Der negative Zweig ruht dort auf Energie 0, und der Rand ist auf
+den Achsen ein Jordan-Punkt bei Frequenz 0. Keine Bestandsstelle legt aber die Stärke der Strafe in Einheiten der Frequenz fest (H606, nur umbenannt). Mit dem
+Wörterbuch \(t=\mu/|k|=2\lambda\) ist \glqq T-Zweig ruht\grqq{} genau der Lichtpunkt P (\(t=1\)). Der Punkt \(t=\tfrac12\) (\(\lambda=\tfrac14\)), ab dem jede
+Richtung bis \(\pi/2\) stabil ist, hat die Rapidität \(\operatorname{artanh}\tfrac12=\tfrac12\ln3\) (exakt, nicht blind). Die Ränder an M und T sind keine
+Bestandswinkel, die Dualität \(t\mapsto1/t\) verknüpft weder Ränder noch Spektren, und nichts verstärkt den relativen Abstand \(1{,}8\cdot10^{-4}\) zwischen
+\(\beta_{\rm sym}\) und \(\tfrac12\ln3\) (H607, trägt teilweise nach dem Wortlaut wegen eines Mangels der Vorab-Notiz, in der Sache nur umbenannt).
+\(\lambda=\tfrac14\) ist das Einheitsgewicht des Kompensator-Projektors \(P=\tfrac12(1+K)\) mit \(KF=J_B\bar F\), denn exakt gilt
+\(\lambda\|F-J_B\bar F\|^2=4\lambda\|(1-P)F\|^2\); das Gewicht 1 steht aber in Einheiten der Frequenz \(|k|\), derselben gesetzten Rate wie in H606. Die
+gemeinsame Strafe \(J_B+C_{16}\) und die Projektor-Strafe in der Bestandsenergie \(H_S\) geben keinen Jordan-Block bei einem Bestandswinkel (H608, nur
+umbenannt). In der Strafe erscheint \(\tfrac12\ln3\) damit exakt nur als Rapidität des Vollstabilitätspunkts \(\lambda=\tfrac14\); als \(\beta\) gelesen braucht
+der Wert weiter die Setzung \glqq Tiefe = Geschwindigkeit\grqq{} (H276). Gesetzt bleiben die Strafe auf das Feld, ihre Stärke, das Wörterbuch \(t=\mu/|k|\), der
+Winkel der Stelle, das T-Vorzeichen und \(u^2=0\); \(\beta_{\rm sym}\) bleibt Zählpostulat, \(\tfrac12\ln3\) Alternativlesart.
+
+\paragraph{Koch-Flocke, Koch-Kräuselung und Julia-Mengen (H609 bis H613).}
+Die Runden v5-r119 bis v5-r123 \cite{layerv5r119,layerv5r120,layerv5r121,layerv5r122,layerv5r123} prüfen Ideen des Autors, Strafe und Zählung über Fraktale zu
+lesen, jeden Test mit Vorab-Notiz. Bei \(\lambda=\tfrac14\) und \(|k|=1\) haben die \(\mathbb C\)-linearen Zweige die Energien \(\tfrac32\) und \(-\tfrac12\).
+Ihr Verhältnis \(\tfrac13\) ist der Skalenfaktor der Koch-Kurve, \(\lambda=\tfrac14=1/N\) mit \(N=4\) Kopien, und exakt gilt
+\(\tfrac12\ln3=\ln2/D_{\rm Koch}\) mit \(D_{\rm Koch}=\ln4/\ln3\). Nur die sieben Achsen haben aber das Verhältnis 3, bei \(\lambda=\tfrac14\) gibt es keinen Jordan-Block bei \(\pi/3\) oder
+\(2\pi/3\), und keine Koch- oder Moran-Struktur mit vier Kopien auf der Skala \(\tfrac13\) steht im Bestand (H609, nur umbenannt). Eine Koch-Fläche der Dimension
+\(1+D_{\rm Koch}=2{,}261860\) trägt wie die glatte Fläche zwei Kopien je Skala und gibt die Regel von M wieder; keine von acht gekräuselten Varianten des
+Spektrums trifft das Fenster von \(\beta\) (die nächste, \(0{,}548354\), liegt \(0{,}000716\) darunter), und keine Bestandsstelle liest Horizont oder Wand als
+fraktal gekräuselte Fläche (H610, nur umbenannt). Die Julia-Menge der Abbildung \(F(w)=1/\overline{w^2-1}\) bei \(\gamma=0\) ist hyperbolisch, ihre
+Hausdorff-Dimension aus dem Druck ist \(\delta=1{,}2962\); keine der vier Lesarten als Zählfläche trifft das Fenster (H611, widerlegt). Dazu berichtigt H611 die
+Teile c von H609 und H610: Selbstähnliche Strukturen gibt es im Bestand, die Julia-Mengen von \(F_c\) und die Kaskade \texttt{thm:fractal}, aber als
+Randauslese bzw.\ Diagnose, nicht als Zählregel; die Urteile von H609 und H610 bleiben. Am superanziehenden Zyklus hat \(F^3\) den lokalen Grad 4, \(\tfrac14=\lambda\)
+ist also die Vier aus H609 unter anderem Namen; der einzige Treffer \(|\mu|^{1/3}=0{,}2503626\) bei \(\gamma_T\) liegt \(3{,}6\cdot10^{-4}\) neben \(\tfrac14\)
+(H612, trägt teilweise nach dem Wortlaut, in der Sache nur umbenannt). Eine Folgeprüfung zeigt, dass er keine Identität ist: Der Wert \(\gamma^*\) mit
+\(|\mu|=1/64\) liegt \(0{,}15\,\%\) neben \(\gamma_T\), ein Nullmodell mit 5000 Werten gibt \(p_{\rm global}=0{,}0108\) gegen die Schwelle \(0{,}01\), und im Bestand
+verbindet nichts die Julia-Abbildung mit der Strafe (H613, widerlegt).
+
+\paragraph{Die Zählung am Lichtpunkt, zwei Nähen und die Dimension der Zählfläche (H614 bis H618).}
+Die Runden v5-r124 bis v5-r128 \cite{layerv5r124,layerv5r125,layerv5r126,layerv5r127,layerv5r128} halten fünf Tests mit Vorab-Notiz fest. Zählt man am Lichtpunkt
+alle \(2j+1\) Zustände (\glqq P zählt alles\grqq{}), so folgt \(\gamma_P=0{,}274067\) neben \(\gamma_M=0{,}237533\) und \(\gamma_T=0{,}127384\). Mit dem Wörterbuch
+\(\cosh2\varepsilon=\gamma_X/\gamma_Y\), \(t=\tanh\varepsilon\) und \(\lambda=t/2\) gibt das Paar M, T den Bestandswert \(t=\beta_{\rm sym}\) wieder; P gegen T
+gibt \(t=0{,}604468\), P gegen M \(t=0{,}267229\), und kein Ziel (\(t=1\), \(\lambda=\tfrac14\) oder \(\tfrac12\)) liegt innerhalb \(10^{-3}\). Der HC von P nimmt
+alle \(2j+1\) Zustände an, sein Projektor ist die Eins, und die Strafe verschwindet für jedes \(\lambda\) (H614, widerlegt). Drei Kopien je Skala trägt eine
+Zählfläche genau im Band \([2{,}2688;\,2{,}5769)\); in der festen Liste liegt nur \(1+\delta=2{,}2962\) aus H611 darin, \(\beta(D_3)=0{,}623020\) liegt weit über
+dem Fenster, und keine Bestandsstelle liest die drei Kopien (H237) als Kopien je Skala der Zählgleichung (H615, nur umbenannt). Zwei nachträglich gesehene
+Nähen, \(\gamma_P\approx\beta_{\rm sym}/2\) (relativ \(2{,}3\cdot10^{-3}\)) und \(\gamma_M/\gamma_P\approx\sqrt3/2\) (relativ \(7{,}8\cdot10^{-4}\)), sind keine
+Identitäten. Ein Katalog-Kriterium ist nach dem Wortlaut erfüllt, aber durch einen Mangel der Vorab-Notiz überzeichnet; ein zufälliges \(\gamma_P\) trifft
+mindestens so nah mit \(p=0{,}076\), und keine Bestandsstelle verbindet die Zählung von P mit der Rapidität von M (H616, trägt teilweise nach dem Wortlaut, in der
+Sache kein Befund). Eine Leiter von Gewichten \(g_s(j)=2^{1-s}(2j+1)^s\) zwischen M (\(s=0\)) und P (\(s=1\)) trifft außerhalb der Anker nicht und ist keine
+geometrische Folge; ihr einziger Treffer liegt zwischen den Ankern (H617, trägt teilweise nach dem Wortlaut, in der Sache widerlegt; Lehre: bei Leiter-Tests
+zählen nur Vorhersagen außerhalb der Anker als blind). Die Kern-Leiter der harmonischen Moden auf \(\mathbb R^m\) gibt bei \(m=2\) das Gewicht 2 und die Dimension
+\(D_2=\gamma_L\), zeichnet \(d=2\) aber nicht aus: Jede Kern-Leiter passt in ihre Dimension, füllt sie aber nie, und keine Bestandsstelle liest die Zähldimension
+als Kern-Dimension (H618, nur umbenannt). Gesetzt bleiben die Auswahl \(d=2\), \glqq P zählt alles\grqq{} und das Zählpostulat; OP1 bleibt offen, die
+Seed-Liste gleich.
+
 \paragraph{Grenzfälle und Lauf von \texorpdfstring{\(\beta_{\rm sym}\)}{beta-sym} (H319 bis H321, H323).}
 Zwischen dem Ruheframe R und dem Materie-Frame M ändern sich die Zählgröße und das Feldverhältnis \(|\mathbf B|/|\mathbf E|\), nicht die
 Lichtgeschwindigkeit; der Lichtpunkt P bleibt unter jedem Schub und unter \(J_{\mathrm B}\) fest (H319, trägt teilweise) \cite{layerv5r04}. Für
@@ -643,7 +727,7 @@ Vorzeichen des Exponenten hängt an der Lesart: Als kleinste Flächenlücke mit 
 größer. Ruheframe und Lichtpunkt tragen keine Zählung und haben deshalb keinen Wert. Die Erkundung trägt und ist überwiegend nicht blind, denn
 die Grenzwerte standen analytisch fest; gesetzt bleiben die Zählregeln (OP1), die Lesart und die gleiche physikalische Fläche in beiden Frames.
 Keine Registerzeile enthält die Planck-Länge eines Frames; die Zeile der Flächenschritte (H105) benutzt das gemeinsame \(\ell_P\) beider Zählungen
-und bleibt (Abschnitt~\ref{sec:predictions-0-13}).
+und bleibt (Abschnitt~\ref{sec:predictions-0-14}).
 
 \paragraph{Ein Higgs-Bild der Zahl (H301 bis H303).}
 Runde r86.1 bis r86.3 prüft eine Idee des Autors: Das gemessene Higgs-Vakuum sei die Ablesung eines anders aussehenden Fundamentalfelds aus M,
@@ -699,7 +783,7 @@ von etwa \(0{,}022\) in \(\beta^2\). Weitere Vorhersagen zum Mischungswinkel \(\
 der Neutrinodaten \cite{predictions}. Die Werte, die von \(\beta\) abhängen, sind mit dem exakten Wert aus dem Zählpostulat nachgerechnet
 (Erkundung k358, kein Test; Runde v4.10.0-r68 \cite{recalc}): Kein Urteil ändert sich; am schärfsten reagiert \(m_W\), dessen Abstand zu
 PDG~2026 von \(-0{,}44\sigma\) beim zuvor geführten, aus gerundeten Eingaben gewonnenen Wert auf \(-0{,}13\sigma\) geht, und \(m_\tau\) aus
-H102 bleibt bei \(+2{,}3\sigma\). Abschnitt~\ref{sec:predictions-0-13} hält alle Vorhersagen dieser Fassung mit Datum und Abhängigkeiten fest;
+H102 bleibt bei \(+2{,}3\sigma\). Abschnitt~\ref{sec:predictions-0-14} hält alle Vorhersagen dieser Fassung mit Datum und Abhängigkeiten fest;
 die Register früherer Fassungen stehen in Anhang~\ref{app:changes}.
 
 \paragraph{\texorpdfstring{\(\beta_{\rm sym}\)}{beta-sym} aus den Messwerten zurückgerechnet (k527, Erkundung).}
@@ -711,7 +795,7 @@ sich in \(\Omega_m\), wie bekannt. Gemeinsam, ohne Planck, folgt \(\beta=0{,}549
 (Zählpostulat \(+2{,}1\sigma\), \(\tfrac12\ln3\) \(+0{,}5\sigma\)); ohne Planck und ohne H102 folgt \(0{,}549422\pm0{,}000182\) (Zählpostulat
 \(-0{,}09\sigma\)). Die Messungen widersprechen sich nicht; der Zug zu \(\tfrac12\ln3\) kommt allein aus der gesetzten Lesart H102. Trennen wird eine
 genauere Messung von \(m_W\), denn beide Lesarten liegen \(4{,}3\)\,MeV auseinander. Die Rückwärtslösung ist festgehalten, nicht registriert; nach
-der Regel der Fassungen wird kein Wert zu einer Messung hin verschoben (Abschnitt~\ref{sec:predictions-0-13}).
+der Regel der Fassungen wird kein Wert zu einer Messung hin verschoben (Abschnitt~\ref{sec:predictions-0-14}).
 
 \paragraph{Der Seed rückwärts gelesen (H347).}
 Runde v5-r06 rechnet das ganze Leptonbild mit bekannten Messwerten zurück, als Verträglichkeitsprüfung und nicht als Herleitung \cite{layerv5r06}.
@@ -818,7 +902,7 @@ die Normierung, bei der der Kern wie die Tiefe skaliert. Die Feldgleichung liefe
 Zeit und Tiefe kennen \(z\) nicht und geben, über die Zeit gemittelt, \(\tfrac12:\tfrac12\) für jeden Zustand, also den fairen Kompensator (blind).
 Gesetzt ist damit statt einer Gewichtsfunktion eine Forderung ohne Zahl. Das Ziel, das Vorzeichen von
 \(\delta_{\rm CP}\), ist messbar und nicht gesetzt; die datierte Vorhersage H125 bleibt unverändert, und das Register führt das Vorzeichen im vollen
-Mischungsmodell weiter als offen (Abschnitt~\ref{sec:predictions-0-13}).
+Mischungsmodell weiter als offen (Abschnitt~\ref{sec:predictions-0-14}).
 
 \paragraph{Der Turm der Hilbert-Shifts.}
 Die zweite Frage war, ob der Feldwert eine Erzeugungsregel von einem Hilbert-Shift zum nächsten hat. Liest man den Feldwert auf der
@@ -1165,7 +1249,7 @@ Generationsfelder\grqq{} und \glqq das Wörterbuch ist \(\mathbb C\)-linear\grqq
 Daten abgelesen ist, an dieselben Daten angepasst; sie zählt nicht als bestandene Vorhersage. Gemeinsam ist beiden der Wert \(s=+1\), nicht die Formel
 für \(\hat A\), und die Testgleichung ist ein Kriterium aus H269, kein Teil der Feldgleichung. Zur Spannung mit H242 bietet H295 eine Lesart an: In
 Lage N ist die Gerade aus H242 die Gerade der Ströme. Das Register dieser Fassung führt S\(\hat A\) und die Lage N als eine Setzung unter zwei
-Namen (Abschnitt~\ref{sec:predictions-0-13}).
+Namen (Abschnitt~\ref{sec:predictions-0-14}).
 
 \paragraph{Kein Grund für die Lage; zwei Bilder, eine Bahn (H298 bis H300).}
 Runde v4.10.0-r84 sucht in drei Tests einen Grund für die Lage N \cite{layerr84}; alle drei tragen teilweise, keiner liefert ihn. Lässt man in der
@@ -1234,29 +1318,26 @@ von \(\hat N\) reell verschieden ist (H378);
 nachträglich gefunden sind die Familie in \(G_{\rm anti}\), die
 Fensterlage \(-30^\circ\), der Faktor \(\tfrac23\), \(\hat A=+1\) und die Lesart der beiden Faktoren eines \(\mathbb Z_3\). OP3 und OP4 bleiben offen, und kein Guard ist aufgehoben.
 
-\subsection{Vorhersagen dieser Fassung (Stand 15.~Dezember 2026)}
-\label{sec:predictions-0-13}
+\subsection{Vorhersagen dieser Fassung (Stand 16.~Dezember 2026)}
+\label{sec:predictions-0-14}
 
 Der Autor hat am 28.~November 2026 eine Regel für die Fassungen festgelegt. Jede öffentliche Fassung hält den Modellstand mit
 seinen Vorhersagen fest, mit Datum und DOI; ältere Fassungen bleiben sichtbar. Korrekturen erscheinen nur in einer neuen Fassung
 und mit Begründung, nämlich Modellfortschritt oder Fehler, nie als Nachjustieren nach einer neuen Messung. Als Test zählt die
-Fassung, die vor der Messung festgeschrieben war. Für die Fassung 0.13.0 gilt der Stand vom 15.~Dezember 2026. Maßgeblich ist
-das datierte Register des Companion v5.14.0 in Runde v5-r113 \cite{layerv5r113}. Es übernimmt alle 27 Vorhersagezeilen des Registers
-v5.13.0 (Runde v5-r78 \cite{layerv5r78}) mit ihren Werten, Quellen, Abhängigkeitszeilen, entscheidenden Daten und Widerlegungskriterien unverändert; keine Zeile kommt hinzu,
-keine entfällt, und keine neue Messung wird benutzt. Die Setzung Z4, die Stärke der Kopien-Ströme, bleibt der Anteil \(\lambda=\tfrac23\) (\(\kappa=0{,}064625\)).
-Am 11.~Dezember 2026 hatte der Autor erwogen, sie gegen \(\lambda=1/\sqrt2\) zu tauschen (Runde v5-r83 \cite{layerv5r83}, Rechnung k843); damit läge \(\theta_{13}\)
-bei \(-0{,}21\sigma\) statt \(-1{,}22\sigma\) (H569). Am 15.~Dezember 2026 hat er entschieden, bei \(\tfrac23\) zu bleiben, weil es keinen zwingenden Grund
-zum Wechsel gibt: Weder \(\tfrac23\) noch \(1/\sqrt2\) folgt aus dem Bestand (H569), und \(1/\sqrt2\) wäre nach dem Blick auf \(\theta_{13}\) gewählt, also nicht blind.
-Die Werte mit \(1/\sqrt2\) (\(0{,}30288\), \(0{,}02236\), \(0{,}49410\), \(102{,}0^\circ\)) sind festgehalten, nicht registriert. Die Erkundungen und Tests der Runden
-v5-r79 bis v5-r112 sind festgehalten, aber nicht registriert (Anhang~\ref{app:changes-0-13}); keiner bringt eine Zeile hinzu oder ändert einen Wert, und
-die Berichtigungen der Runde v5-r112 (H219, H194, H466) treffen keine Registerzeile. Außerhalb des Registers bleiben die Erkundungs-H-Nummern H539, H540,
-H542 und H543 und nach der Regel des Autors die Vermutung von H333. Prüfgröße, Stichtag und
+Fassung, die vor der Messung festgeschrieben war. Für die Fassung 0.14.0 gilt der Stand vom 16.~Dezember 2026. Maßgeblich ist
+das datierte Register des Companion v5.15.0 in Runde v5-r135 \cite{layerv5r135}. Es übernimmt alle 27 Vorhersagezeilen des Registers
+v5.14.0 (Runde v5-r113 \cite{layerv5r113}) mit ihren Werten, Quellen, Abhängigkeitszeilen, entscheidenden Daten und Widerlegungskriterien und den
+Modellstand unverändert; keine Zeile kommt hinzu, keine entfällt, und keine Messung wird benutzt, um eine Zeile nachzujustieren. Die Setzung Z4, die Stärke der
+Kopien-Ströme, bleibt der Anteil \(\lambda=\tfrac23\) (\(\kappa=0{,}064625\)); die Werte mit \(1/\sqrt2\) aus der Erwägung vom 11.~Dezember 2026 bleiben
+festgehalten, nicht registriert (Anhang~\ref{app:changes-0-13}). Die Tests H604 bis H619 der Runden v5-r114 bis v5-r129 und die Erkundungen der Runden v5-r130
+bis v5-r134 sind festgehalten, aber nicht registriert (Anhang~\ref{app:changes-0-14}); keiner bringt eine Zeile hinzu oder ändert einen Wert. Außerhalb des
+Registers bleiben die Erkundungs-H-Nummern H539, H540, H542 und H543 und nach der Regel des Autors die Vermutung von H333. Prüfgröße, Stichtag und
 Entscheidungskriterium jeder Vorhersage stehen unverändert in ihren Vorab-Notizen \cite{predictions}; im Repository gilt als
 Datum der Festschreibung der Commit der Vorab-Notiz, und jede Notiz nennt die Daten, die damals schon bekannt waren und deshalb
-nicht zählen. Das Register der Fassung 0.12.0 (Runde v5-r78, Stand 10.~Dezember 2026, Companion v5.13.0) steht unverändert in
-Anhang~\ref{sec:predictions-0-12}, die Register der älteren Fassungen in den Anhängen~\ref{sec:predictions-0-11} bis
+nicht zählen. Das Register der Fassung 0.13.0 (Runde v5-r113, Stand 15.~Dezember 2026, Companion v5.14.0) steht unverändert in
+Anhang~\ref{sec:predictions-0-13}, die Register der älteren Fassungen in den Anhängen~\ref{sec:predictions-0-12} bis
 \ref{sec:predictions-0-5}. Für Messungen, die vor der Veröffentlichung dieser Fassung erscheinen, bleibt das Register der
-Fassung 0.12.0 der Test. Keine Messung, die nach dem 11.~Dezember 2026 veröffentlicht wurde, geht ein.
+Fassung 0.13.0 der Test. Keine Messung, die nach dem 15.~Dezember 2026 veröffentlicht wurde, geht ein.
 
 Die Tabellen trennen vier Arten der Abhängigkeit. \emph{Hergeleitet} heißt aus den genannten Eingaben gerechnet. \emph{Gesetzt} heißt
 benannt und nicht hergeleitet, als Postulat oder als Setzung. \emph{Gemessene Eingabe} heißt an Daten abgelesen oder angepasst.
@@ -1269,7 +1350,7 @@ Tabelle nennt die Eingaben des Modellstands.
 \textbf{Eingabe} & \textbf{Wert oder Regel} & \textbf{Quelle} & \textbf{Art}\\
 \hline
 \endhead
-\raggedright Zählregel und \(\beta_{\rm sym}\) & \raggedright \(\beta_{\rm sym}=0{,}5494056410\) & \raggedright r67, r68, v5-r06, v5-r07, v5-r15 & \raggedright gesetzt: Postulat vom 26.~November 2026 (Gewicht 2 je Spin, Casimir-Fläche); \(\beta_{\rm sym}\) daraus berechnet, nicht hergeleitet; die Casimir-Fläche ist der Betrag von \(\tfrac12+(j+\tfrac12)J\) (H360), die Leiter aller Spins und die Fläche sind Laplace-Moden auf \(S^3\) (H362--H364, H367), der Turm trägt Spins nur bis 3 (H361); mit der Stromerhaltung ist S10 nur bei \(m=0\) verträglich (H415); Casimir und glatte Fläche sind ein konformes Gewicht \(w\) der Kern-Moden (Darstellung trägt, Herleitung widerlegt; H471), die Zahl Zwei ist aus dem zweidimensionalen Kern hergeleitet (H474), \glqq M zählt nur den Kern\grqq{} und die Seite \((1+J)/2\) des lichtartigen Randes bleiben gesetzt (H475, H476), die Zeit erzwingt \(d=4\) nicht (H473); die Zählung mit zwei getragenen Zuständen gibt \(\tfrac12\ln3\) nur als Alternativlesart (nicht blind, H271) mit gesetztem Bezug, gesetzter Normierung und gesetzter Wahl von \(J_B\) (H486 bis H490); nur \(m_W\) trennt \(\tfrac12\ln3\) vom Registerwert, keine Ergänzung erfüllt B1 bis B4 (H491, H492); Wortlaut von Z1: \(\gamma_L=\gamma_M/\gamma_T\) mit dem Zählpunkt der S2-Leiter im Zähler und ihrem eingefrorenen Zustand (nur Grundstufe \(j=\tfrac12\)) im Nenner, nur umbenannt, die Zuordnung des Nenners bleibt gesetzt (H518 bis H523); unter S2 mit endlicher Horizontfläche taut die Leiter in etwa einer Planck-Zeit auf, ohne beobachtbare Spur (H528, trägt teilweise)\tabularnewline
+\raggedright Zählregel und \(\beta_{\rm sym}\) & \raggedright \(\beta_{\rm sym}=0{,}5494056410\) & \raggedright r67, r68, v5-r06, v5-r07, v5-r15 & \raggedright gesetzt: Postulat vom 26.~November 2026 (Gewicht 2 je Spin, Casimir-Fläche); \(\beta_{\rm sym}\) daraus berechnet, nicht hergeleitet; die Casimir-Fläche ist der Betrag von \(\tfrac12+(j+\tfrac12)J\) (H360), die Leiter aller Spins und die Fläche sind Laplace-Moden auf \(S^3\) (H362--H364, H367), der Turm trägt Spins nur bis 3 (H361); mit der Stromerhaltung ist S10 nur bei \(m=0\) verträglich (H415); Casimir und glatte Fläche sind ein konformes Gewicht \(w\) der Kern-Moden (Darstellung trägt, Herleitung widerlegt; H471), die Zahl Zwei ist aus dem zweidimensionalen Kern hergeleitet (H474), \glqq M zählt nur den Kern\grqq{} und die Seite \((1+J)/2\) des lichtartigen Randes bleiben gesetzt (H475, H476), die Zeit erzwingt \(d=4\) nicht (H473); die Zählung mit zwei getragenen Zuständen gibt \(\tfrac12\ln3\) nur als Alternativlesart (nicht blind, H271) mit gesetztem Bezug, gesetzter Normierung und gesetzter Wahl von \(J_B\) (H486 bis H490); nur \(m_W\) trennt \(\tfrac12\ln3\) vom Registerwert, keine Ergänzung erfüllt B1 bis B4 (H491, H492); Wortlaut von Z1: \(\gamma_L=\gamma_M/\gamma_T\) mit dem Zählpunkt der S2-Leiter im Zähler und ihrem eingefrorenen Zustand (nur Grundstufe \(j=\tfrac12\)) im Nenner, nur umbenannt, die Zuordnung des Nenners bleibt gesetzt (H518 bis H523); unter S2 mit endlicher Horizontfläche taut die Leiter in etwa einer Planck-Zeit auf, ohne beobachtbare Spur (H528, trägt teilweise); die Zählung am Lichtpunkt, die Nähen \(\gamma_P\approx\beta_{\rm sym}/2\) und \(\gamma_M/\gamma_P\approx\sqrt3/2\) und die Dimension \(d=2\) der Zählfläche geben keinen Grund für die Regel (H614 bis H618); in der Strafe auf das Feld erscheint \(\tfrac12\ln3\) exakt nur als Rapidität des Vollstabilitätspunkts \(\lambda=\tfrac14\) (H607, H608)\tabularnewline
 \raggedright \(K=\tfrac23\) & \raggedright Koide-Wert beider Lepton-Sektoren & \raggedright r63, v5-r04, v5-r09, v5-r10 & \raggedright gesetzt: Postulat der Frame-Gleichberechtigung, mit gesetzter Skala; fest unter dem Tausch \(X\) (H317, H322); \(K=\lambda\) gleichwertig \(\theta=45^\circ\) (H379); \(K=\tfrac23\) folgt genau aus S1 und einem gesetzten Vorzeichen (\(\beta>0\) des \(C\)-Quadrats im Kernpotential), der Wert ist nicht mehr angepasst (H386); die Gabel des Kompensators entscheidet der Bestand nicht (H388--H392), Strang angehalten; \(K=\tfrac23-N/(3a^2)\) mit der Minkowski-Norm \(N\) in der Ebene \((1,J)\), \(K=\tfrac23\) genau bei lichtartigem Vektor (Umschreibung, keine Herleitung; H471, H472)\tabularnewline
 \raggedright Brannen-Form, Sektorzuordnung & \raggedright \(\sqrt{m_k}=\mu_s(1+\sqrt2\cos(\delta_s+2\pi k/3))\), H99 & \raggedright H99, r73 & \raggedright gesetzt, ebenso das Polmassen-Schema (H214); das Gewicht \(\sqrt2\) als Normierung gelesen (H247), weiter gesetzt\tabularnewline
 \raggedright Leptonwinkel \(\varphi\) & \raggedright \(0{,}0395773\) & \raggedright r73, r76, r82 & \raggedright gemessene Eingabe (aus den Polmassen der geladenen Leptonen); von keinem Weg hergeleitet (H224--H236); keine Streuung des Kern- oder Richtungswinkels, von keiner geschlossenen Phasensumme festgelegt (H290--H292, H294); das Vorzeichen \(\varphi>0\) folgt (H245)\tabularnewline
@@ -1285,7 +1366,7 @@ Tabelle nennt die Eingaben des Modellstands.
 \raggedright Achse der Konvention F & \raggedright Achse \(b_S\), Port der Frames \(\tfrac12(I_2+\sigma_z)\) (V1) & \raggedright r83 & \raggedright Konvention des Autors (H297); r70 ließ die Achse offen; legt keine Zahl fest\tabularnewline
 \raggedright Vorzeichen von \(\sin\delta_{\rm CP}\) & \raggedright im vollen Mischungsmodell & \raggedright H265, H268, H324, H325 & \raggedright Bit B2 ist seit Runde v5-r21 aus der Seed-Liste gestrichen (Folgerung aus S6, S8, H263 mit \(t=0\) aus B4, rückwärts bestimmt, und dem Bahn-Ausschluss von \(g^{-1}\) über die Hand von \(G\), H458, H459; \(\sin\delta_{\rm CP}=-0{,}980\), rückwärts geprüft, nicht blind; H446--H449); Vorzeichen des Zweigs unabhängig von S4 (gleichwertig nur der gemeinsame Wechsel \((\delta,s)\mapsto(-\delta,-s)\), die komplexe Konjugation; H419); keine Dämpfung wählt es (H416); registriert bleibt nur H125 (Setzung S1, Dixon-Wörterbuch; seit Runde v5-r26 Brückenaussage zur Quarkseite \(J_{\rm CKM}>0\) und kein Eintrag der Seed-Liste, das Vorzeichen folgt aus S6, S8, B4 ohne S9); H325 (Zeitrichtung, drei Setzungen) nicht registriert\tabularnewline
 \raggedright Ladungsachse \(e_8\), CT-003 & \raggedright Achse aus der Ladungserhaltung; Bit \glqq geladenes Lepton im Kern\grqq & \raggedright H409--H411, v5-r13 & \raggedright hergeleitet: Achse \(e_8\) unter S6 (H409, H410); gesetzt: das verbleibende Bit CT-003 (H411); von keiner Zeile benutzt\tabularnewline
-\raggedright Seed-Liste & \raggedright 6 Zahlen, 1 Bit (B4), 8 strukturelle Setzungen (Fassung 0.9.0, Register v5-r18: 7 Zahlen, 2 Bits, 9 Setzungen) & \raggedright H347, H404--H406, H446--H529, \texttt{Seed\_\allowbreak Liste.md} & \raggedright Maßstab der Buchführung, keine Vorhersage: Bit B3 (Ordnung) gestrichen (H357), S7 folgt aus S6 (H404), S5 entfällt (H405, H406), Bit B2 (Zweig) gestrichen (Entscheidung des Autors vom 5.~Dezember 2026, Runde v5-r21), Bit B1 (Ebene) gestrichen als Doppelzählung zu Z5 (Entscheidung des Autors vom 5.~Dezember 2026, Runde v5-r22), Z5 als Bit B4 (diskrete Wahl \(t\in\mathbb Z_3\); Runde v5-r23, nach H454) geführt und durch H455--H459 als echte Setzung bestätigt (\(t=0\) rückwärts bestimmt; die Streichungen von B1 und B2 hängen an B4); H460--H467 (Runde v5-r25) zeigen, dass B4 in der Sache die Wahl eines relativen \(S_3\)-Elements der Zuordnung Generation \(\to\) Kopie ist; S9 (Setzung S1 aus H125) gestrichen als Doppelzählung zu B4 (H468, Entscheidung des Autors vom 5.~Dezember 2026, Runde v5-r26) und als Brückenaussage zur Quarkseite geführt; nach Art geordnet (k838, Runde v5-r83): drei Messzahlen, drei feste Werte mit gesetzter Lesart (Z1, Z2, Z4), ein Bit, acht Setzungen, dazu 13 ungezählte Prämissen des Registers; Zahl gleich; die Runden v5-r79 bis v5-r112 senken die Liste nicht; rückwärts bestimmte Größen zählen nicht als Herleitung\tabularnewline
+\raggedright Seed-Liste & \raggedright 6 Zahlen, 1 Bit (B4), 8 strukturelle Setzungen (Fassung 0.9.0, Register v5-r18: 7 Zahlen, 2 Bits, 9 Setzungen) & \raggedright H347, H404--H406, H446--H529, \texttt{Seed\_\allowbreak Liste.md} & \raggedright Maßstab der Buchführung, keine Vorhersage: Bit B3 (Ordnung) gestrichen (H357), S7 folgt aus S6 (H404), S5 entfällt (H405, H406), Bit B2 (Zweig) gestrichen (Entscheidung des Autors vom 5.~Dezember 2026, Runde v5-r21), Bit B1 (Ebene) gestrichen als Doppelzählung zu Z5 (Entscheidung des Autors vom 5.~Dezember 2026, Runde v5-r22), Z5 als Bit B4 (diskrete Wahl \(t\in\mathbb Z_3\); Runde v5-r23, nach H454) geführt und durch H455--H459 als echte Setzung bestätigt (\(t=0\) rückwärts bestimmt; die Streichungen von B1 und B2 hängen an B4); H460--H467 (Runde v5-r25) zeigen, dass B4 in der Sache die Wahl eines relativen \(S_3\)-Elements der Zuordnung Generation \(\to\) Kopie ist; S9 (Setzung S1 aus H125) gestrichen als Doppelzählung zu B4 (H468, Entscheidung des Autors vom 5.~Dezember 2026, Runde v5-r26) und als Brückenaussage zur Quarkseite geführt; nach Art geordnet (k838, Runde v5-r83): drei Messzahlen, drei feste Werte mit gesetzter Lesart (Z1, Z2, Z4), ein Bit, acht Setzungen, dazu 13 ungezählte Prämissen des Registers; Zahl gleich; die Runden v5-r79 bis v5-r134 senken die Liste nicht; rückwärts bestimmte Größen zählen nicht als Herleitung\tabularnewline
 \hline
 \end{longtable}
 }
@@ -1358,7 +1439,7 @@ geschlossen, und kein Guard ist aufgehoben \cite{companion,layers}.
 OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M und T die Horizontzustände nach verschiedenen Regeln? & Abschnitt~\ref{sec:one-number}\\
 OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; Erkundungen H270 und H274 in diesem Abschnitt\\
 OP3 & Welche Übergänge der Hülle sind zulässig, woher kommen drei Generationen, und was legt Phase und Vorzeichen der Leptonphase fest? & Abschnitte~\ref{sec:charged-multiplicity}, \ref{sec:octant-sign}, \ref{sec:handedness-tower}, \ref{sec:family-copies-koide}, \ref{sec:lepton-phase} und \ref{sec:theta12}\\
-OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; Vorzeichen relativ zur Zeitrichtung und die zwei Wörterbücher in Abschnitt~\ref{sec:handedness-tower}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-13}, frühere Register in den Anhängen~\ref{sec:predictions-0-12}, \ref{sec:predictions-0-11}, \ref{sec:predictions-0-7}, \ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}\\
+OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; Vorzeichen relativ zur Zeitrichtung und die zwei Wörterbücher in Abschnitt~\ref{sec:handedness-tower}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-14}, frühere Register in den Anhängen~\ref{sec:predictions-0-12}, \ref{sec:predictions-0-11}, \ref{sec:predictions-0-7}, \ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}\\
 OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}; Zwei-Sonden-Bild in Abschnitt~\ref{sec:two-probes}\\
 C5 & Kann die verbleibende Obstruktion in endlich vielen Schritten exakt null werden, statt nur unter eine Detektorschwelle zu fallen? & nicht behandelt\\
 C6/T2 & Schließen alle Auslesungen zugleich, global und nicht nur lokal? & nicht behandelt; durch Guards gesperrt\\

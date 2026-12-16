@@ -19,11 +19,13 @@ Corollary~\ref{cor:proved} & \texttt{checked\_proved\_record}; for trees \texttt
 Theorem~\ref{thm:inputs} (i)--(iii) & \texttt{checked\_inputs\_record}, \texttt{checked\_inputs\_sourced}, \texttt{checked\_independent\_record};
 for trees \texttt{inputs\_tracked}, \texttt{inputs\_sourced}, \texttt{independent\_iff}\\
 Theorem~\ref{thm:frames} & \texttt{frames\_declared}, \texttt{no\_maps\_same\_frame}\\
+Proposition~\ref{prop:unfold}, Corollary~\ref{cor:frames-records} & not formalised; proved by hand in Section~\ref{sec:frames-proof}\\
 Proposition~\ref{prop:links} (links) & \texttt{link\_derive\_sound}, \texttt{link\_convert\_sound}, \texttt{link\_leaf\_sound}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Four limits of this correspondence should be stated. The tree theorems compare the root of a tree with its leaves. The record theorems
+Four limits of this correspondence should be stated. The tree theorems compare the root of a tree with its leaves; that they apply
+to records rests on the unfolding of Proposition~\ref{prop:unfold}, which is proved by hand only. The record theorems
 are proved for the checking function applied to a list of lines; the parser that turns text lines into that list, and the driver that
 applies the same step function while reading a file, are not verified. The \texttt{link} theorems hold line by line; that no hash
 occurs twice in a whole record is tested by the checker but not stated as a theorem. And the clause of
@@ -51,6 +53,33 @@ no certificate for a contradiction (\texttt{False}) & \texttt{no\_false\_certifi
 The formalisation follows the definitions in the main text of the research project, with simplifications: addresses are natural
 numbers, the log carries no pointers, and cloning and merging of stores are not included. The Python executor has a different
 instruction set (it includes \texttt{READOUT} and \texttt{RUN\_TAPE}), and that it behaves like this model is not proved.
+
+\paragraph{Model and implementation.} There is no verified implementation. Lean proves properties of two abstract objects, the
+checking function for records and the store machine. The programs that do the work are checked by tests and by comparisons with other
+implementations. Table~\ref{tab:verification} separates the two kinds of evidence.
+\begin{table}[ht]\centering\small
+\caption{What is proved and what is only tested (16 December 2026).}\label{tab:verification}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Component & Proved in Lean & Checked by tests or comparison only\\
+\midrule
+record checker \texttt{qamcheck} & the step function and the results of Section~\ref{sec:properties} for a list of parsed lines &
+the parser and the file loop; the suite of deliberately broken records (Section~\ref{sec:latex})\\
+\TeX{} package & nothing & 34 test documents (Section~\ref{sec:latex}); the exported record is checked again by \texttt{qamcheck}\\
+hashes & only that recorded links are consistent & MD5 and SHA-256 by \texttt{qamhash.py}\\
+store machine & Proposition~\ref{prop:machine} for the model's six instructions & no executable code\\
+Python executor & nothing; no refinement relation to the store machine is stated &
+tests that a \guard\ or a \reject\ commits no partial write and leaves tape and head unchanged, that open guards and missing premises
+stop a request before it runs, and that invalid fields are rejected (\texttt{qam/tools/test\_tape\_machine.py},
+\texttt{test\_quantum\_tape.py}); replay of receipts\\
+\texttt{RUN\_TAPE}, \texttt{RUN\_QTAPE} & nothing & results compared step by step with hardware models (Sections~\ref{sec:tape}
+and~\ref{sec:f2-qtape})\\
+\bottomrule
+\end{tabular}
+\end{table}
+The tests check single instances of property~(iii) of Proposition~\ref{prop:machine} and the three-way outcome for the instructions
+the executor actually has. They do not show that every executor step is a step of the model. A proof of that would need a model of the
+executor's instructions and of its database, and neither exists.
 
 \paragraph{Identities of the research record} (\texttt{formal/QSFormal}). The same package also holds modules that check single
 identities used in the research record, not properties of QAM. An example is the module \texttt{Sedenion} (Companion round v5-r99): it

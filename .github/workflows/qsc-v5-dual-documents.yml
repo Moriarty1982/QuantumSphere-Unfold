@@ -49,3 +49,36 @@ jobs:
           path: build/v5-paired-documents
           if-no-files-found: error
           retention-days: 30
+
+  companion-paper-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # The qsc-latex image has no German babel; the preprint needs ngerman.
+      - name: Install LaTeX
+        uses: ./.github/actions/install-tex
+        with:
+          packages: >-
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra
+            texlive-fonts-recommended texlive-pictures texlive-lang-german lmodern
+      - name: Check release references and prediction register
+        run: |
+          python3 tools/release_check.py
+          python3 -m unittest qam.recipes.test_prediction_register
+      - name: Typeset the German preprint and standalone physics paper
+        run: |
+          for paper in preprint-de physics-standalone; do
+            (cd paper/$paper && for pass in 1 2 3; do
+              pdflatex -halt-on-error -interaction=nonstopmode article.tex || exit 1
+            done) || exit 1
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: companion-paper-drafts
+          path: |
+            paper/preprint-de/article.pdf
+            paper/physics-standalone/article.pdf

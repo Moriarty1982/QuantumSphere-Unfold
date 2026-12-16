@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 16.12.2026 · Vorbereitung v5.15.0 (v5-r130–v5-r135, Preprint 0.14.0, OOTF 1.11.0, QAM-Paper 1.8.0) · Claude-Thread + Codex (lokal)
+
+- **Modell:** Entwurf (Runden v5-r130–v5-r135, Register v5.15.0, Metadaten-Gerüst) von Codex auf dem Rechner des Autors (Zweig `codex/v5.15.0-draft`, Commit b39a8e54; Modell und Denktiefe nicht dokumentiert); Fertigstellung im Cloud-Thread „Veröffentlichung vorbereiten“ mit Claude Opus 5.5 (Artikel per drei Opus-Subagenten), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Stand:** v5.15.0 in Vorbereitung, nicht veröffentlicht, keine DOI reserviert. Runden v5-r114 bis v5-r134 (H604–H619 und fünf Kompensator-Erkundungen), Register v5-r135 (27 Zeilen unverändert, Z4 ⅔, Seed-Liste 6/1/8). Artikel nachgezogen: Preprint 0.14.0 (199 S.), OOTF 1.11.0 (131 S.), QAM-Paper 1.8.0 (70 S., mit AIPR-Roadmap Punkt 1–5); alle ohne Overfull-Boxen; Companion-Kandidat lokal gebaut, 0 Overfull-Boxen; `tools/release_check.py` 0 Fehler; Register-Tests 56 grün.
+- **Offen:** PR und CI, danach DOI-Reservierung, Stempeln, Upload, Vorschau; Veröffentlichung nur mit Freigabe des Autors. Entscheidungskarte: großer Umbau von Preprint/OOTF (OP1/OP5 vorn) jetzt oder erst nach dem CI-/Ordner-Umbau (Empfehlung: später).
+- **Nächste freie Nummern:** H620, k893, v5-r136 (vor Vergabe prüfen).
+
 ## 15.12.2026 · Runde v5-r129 (H619): Quasikristall aus Zeit und Licht · Vibe Code (lokal)
 
 - **Modell:** Vorab-Notiz, Skripte und Notizen lokal von Vibe Code (mistral-large-4-0), Denktiefe nicht dokumentiert; Rundentext und Einbau ebenfalls Vibe Code. Tabelle: `llm/Modell-Einsatz.md`.

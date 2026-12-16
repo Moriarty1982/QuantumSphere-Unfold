@@ -55,12 +55,12 @@ DATA = Path(__file__).resolve().parent / "data"
 REGISTERS = {"v5.6.0": "register_v5_6_0.json", "v5.7.0": "register_v5_7_0.json", "v5.8.0": "register_v5_8_0.json",
              "v5.9.0": "register_v5_9_0.json", "v5.10.0": "register_v5_10_0.json", "v5.11.0": "register_v5_11_0.json",
              "v5.12.0": "register_v5_12_0.json", "v5.13.0": "register_v5_13_0.json",
-             "v5.14.0": "register_v5_14_0.json"}
+             "v5.14.0": "register_v5_14_0.json", "v5.15.0": "register_v5_15_0.json"}
 QAM_RECORDS = {"v5.6.0": "register_v5_6_0.qam", "v5.7.0": "register_v5_7_0.qam", "v5.8.0": "register_v5_8_0.qam",
                "v5.9.0": "register_v5_9_0.qam", "v5.10.0": "register_v5_10_0.qam", "v5.11.0": "register_v5_11_0.qam",
                "v5.12.0": "register_v5_12_0.qam", "v5.13.0": "register_v5_13_0.qam",
-               "v5.14.0": "register_v5_14_0.qam"}
-LATEST = "v5.14.0"
+               "v5.14.0": "register_v5_14_0.qam", "v5.15.0": "register_v5_15_0.qam"}
+LATEST = "v5.15.0"
 CORRECTIONS = "register_corrections.json"
 # Frozen register hashes.  Changing a published register must fail here; a new
 # version gets a new file and a new line (r75.1(c)).  v5.7.0 is frozen at its Stand of
@@ -80,7 +80,8 @@ FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a
           "v5.11.0": "d4ae836f2775c371d87f809183d6114eb3103a4dc1fe1ac83778bf49473cadf3",
           "v5.12.0": "f62cc4d633aa5ea051d5691bed459b4e3ba99f6b0d25368aa303710681126205",
           "v5.13.0": "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9",
-          "v5.14.0": "7109c5483160f383bae5f92432d61a910f56c0ae7c27b42de315501c9dc0cb38"}
+          "v5.14.0": "7109c5483160f383bae5f92432d61a910f56c0ae7c27b42de315501c9dc0cb38",
+          "v5.15.0": "159461b096846ae8508103ade4196c45d44024ee6c8586409fe8a6edda21d75a"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")
