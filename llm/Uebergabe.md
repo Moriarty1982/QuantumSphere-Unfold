@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 16.12.2026 · Veröffentlichung v5.15.0 · Claude-Thread „Veröffentlichung vorbereiten“
+
+- **Modell:** Claude Opus 5.5 (Cloud-Thread), Denktiefe nicht dokumentiert; Tags/Releases per Remote Control auf dem Rechner des Autors. Tabelle: `llm/Modell-Einsatz.md`.
+- **Stand:** v5.15.0 veröffentlicht am 16.12.2026 (Freigabe des Autors per Entscheidungskarte, 19:52 UTC): Companion 10.5281/zenodo.25303952, Preprint 0.14.0 25303951, OOTF 1.11.0 25303954, QAM-Paper 1.8.0 25303953. Paketquellstand a9806bcf6f58176be7c13ce7ff8f8add826ff549 (Stempel-PR #1004); Vorbereitung #1003, Buchführung #1005. Vorschau aller vier geprüft, korrekt. Run-IDs in `release/v5.15.0/README.md`.
+- **Lehre:** `zenodo_release.yml` läuft ohne Angabe gegen das Sandbox; immer `environment=production` setzen.
+- **Offen:** Tags v5.15.0, preprint-de-v0.14.0, physics-paper-v1.11.0, qam-paper-v1.8.0 auf a9806bcf und GitHub-Releases (Remote Control), Issue #17; danach CI-/Ordner-Umbau, dann Artikel-Umbau (OP1/OP5 vorn).
+- **Nächste freie Nummern:** H620, k893, v5-r136 (vor Vergabe prüfen).
+
 ## 16.12.2026 · Vorbereitung v5.15.0 (v5-r130–v5-r135, Preprint 0.14.0, OOTF 1.11.0, QAM-Paper 1.8.0) · Claude-Thread + Codex (lokal)
 
 - **Modell:** Entwurf (Runden v5-r130–v5-r135, Register v5.15.0, Metadaten-Gerüst) von Codex auf dem Rechner des Autors (Zweig `codex/v5.15.0-draft`, Commit b39a8e54; Modell und Denktiefe nicht dokumentiert); Fertigstellung im Cloud-Thread „Veröffentlichung vorbereiten“ mit Claude Opus 5.5 (Artikel per drei Opus-Subagenten), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
