@@ -1,4 +1,4 @@
-(* k578b: Gegenprobe zu H578 in Wolfram Language (laeuft im Cloud-Container; lokal kein Wolfram).
+(* k892b: Gegenprobe zu H619 in Wolfram Language (laeuft im Cloud-Container; lokal kein Wolfram).
    Irrationale Rotation c = ArcCos[-7/11]/(2 Pi): CF, Dreier-Satz (3 Luecken), Diskrepanz, Naht-Rueckkehr. *)
 
 c = ArcCos[-7/11]/(2 Pi);
@@ -42,3 +42,6 @@ Do[
 
 (* Irrationalitaet: CF bricht nicht ab *)
 Print["CF bricht nicht ab (20 Glieder, kein Rest 0): ", Length[ContinuedFraction[c, 30]] == 30];
+
+
+**Umnummerierung (15.12.2026):** ursprünglich als H578/k851 festgeschrieben (Vorab-Commit dac52812, 11.12.2026; PR #948 gemergt). Nach dem Merge war H578/k851 auf main anderweitig belegt (v5-r90, festgeschrieben als H578/k851), daher umnummeriert auf H619/k892 (nächste freie Nummern laut Uebergabe 15.12.2026); Rechnung k578 → k892. Inhalt unverändert.

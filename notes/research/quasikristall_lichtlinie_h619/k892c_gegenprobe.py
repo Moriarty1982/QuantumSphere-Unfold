@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# k578c: lokale Gegenprobe zu k578 mit decimal (unabhaengige Arithmetik zu mpmath).
-# Wolfram lokal nicht verfuegbar; k578b_gegenprobe.wl liegt fuer den Cloud-Container bereit.
+# k892c: lokale Gegenprobe zu k892 mit decimal (unabhaengige Arithmetik zu mpmath).
+# Wolfram lokal nicht verfuegbar; k892b_gegenprobe.wl liegt fuer den Cloud-Container bereit.
 from decimal import Decimal, getcontext
 from collections import Counter
 
@@ -31,3 +31,6 @@ for Nn in [1000, 10000]:
     Dm = max(abs(D(sum(1 for v in xs if D(i)/1000 <= v < D(i+1)/1000))/Nn - D(1)/1000) for i in range(1000))
     print(f"N={Nn}: D_N={Dm}, 20*log(N)/N≈{20*__import__('math').log(Nn)/Nn:.6f}")
 print("GEGENPROBE OK")
+
+
+**Umnummerierung (15.12.2026):** ursprünglich als H578/k851 festgeschrieben (Vorab-Commit dac52812, 11.12.2026; PR #948 gemergt). Nach dem Merge war H578/k851 auf main anderweitig belegt (v5-r90, festgeschrieben als H578/k851), daher umnummeriert auf H619/k892 (nächste freie Nummern laut Uebergabe 15.12.2026); Rechnung k578 → k892. Inhalt unverändert.

@@ -1,6 +1,6 @@
-# Vorab-Notiz H578 (k851): Quasikristall aus Zeit und Licht – die Naht-Kreuzungen der Lichtlinie auf der Spirale der Kette
+# Vorab-Notiz H619 (k892): Quasikristall aus Zeit und Licht – die Naht-Kreuzungen der Lichtlinie auf der Spirale der Kette
 
-**11.12.2026, vor der Rechnung festgeschrieben.** Nummer H578 / k851 gegen main und offene Zweige geprüft: frei (in AGENTS.md/Uebergabe.md nur als „nächste freie Nummern“ geführt).
+**11.12.2026, vor der Rechnung festgeschrieben.** Nummer H619 / k892 gegen main und offene Zweige geprüft: frei (in AGENTS.md/Uebergabe.md nur als „nächste freie Nummern“ geführt).
 
 ## Frage
 
@@ -24,9 +24,9 @@ Trägt die Folge der Naht-Kreuzungen der Lichtlinie auf der Spirale der Kette ei
 
 ## Vorab-Kriterien
 
-- **H578a (nicht blind, exakt):** c = arccos(−7/11)/2π ist irrational (Niven) ⇒ die Rotation R(x) = {x+c} ist nie periodisch ⇒ die Lichtlinie schließt sich nie; die Kreuzungsfolge hat keine Periode in z.
-- **H578b (nicht blind, Dreier-Satz + numerisch bis N):** Für N = 10 000 Windungen nehmen die Abstände (in Windungen) aufeinanderfolgender Naht-Rückkehren (ε = 10⁻⁶) höchstens **3 verschiedene ganzzahlige Werte** an.
-- **H578c (blind):** Quasikristall-Charakter der Kreuzungsfolge: (i) die ≤3 Abstände sind genau die Beträge |q_j·c − p_j| der CF-Näherungsbrüche von c (Selbstähnlichkeit, CF(c) = [0; 2, 1, 3, 1, 1, 6, …]); (ii) niedrige Diskrepanz: D_N = max über Intervalle I von |#{n≤N: {n·c}∈I}/N − |I|| wächst höchstens wie O(log N/N) (numerisch für N = 10³, 10⁴); (iii) Licht + Zeit: Lichtlinie lichtartig (H555a), Windung = Zeit (H573a).
+- **H619a (nicht blind, exakt):** c = arccos(−7/11)/2π ist irrational (Niven) ⇒ die Rotation R(x) = {x+c} ist nie periodisch ⇒ die Lichtlinie schließt sich nie; die Kreuzungsfolge hat keine Periode in z.
+- **H619b (nicht blind, Dreier-Satz + numerisch bis N):** Für N = 10 000 Windungen nehmen die Abstände (in Windungen) aufeinanderfolgender Naht-Rückkehren (ε = 10⁻⁶) höchstens **3 verschiedene ganzzahlige Werte** an.
+- **H619c (blind):** Quasikristall-Charakter der Kreuzungsfolge: (i) die ≤3 Abstände sind genau die Beträge |q_j·c − p_j| der CF-Näherungsbrüche von c (Selbstähnlichkeit, CF(c) = [0; 2, 1, 3, 1, 1, 6, …]); (ii) niedrige Diskrepanz: D_N = max über Intervalle I von |#{n≤N: {n·c}∈I}/N − |I|| wächst höchstens wie O(log N/N) (numerisch für N = 10³, 10⁴); (iii) Licht + Zeit: Lichtlinie lichtartig (H555a), Windung = Zeit (H573a).
 - **Verdict-Regel:** „trägt“, wenn a und b erfüllt und c(i)+(ii) erfüllt; „trägt teilweise“, wenn a und b erfüllt, aber c nur teilweise; „widerlegt“, wenn a oder b nicht erfüllt.
 
 ## Messgrößen und Fenster (festgelegt vor der Rechnung)
@@ -41,10 +41,13 @@ Kein Seed-Eintrag ist direkt bedroht (Restannahmen der Wandkette: Drehsinn H540,
 
 ## Werkzeuge und Kontrollen
 
-Hauptrechnung Python (`k578_test_h578.py`, Ausgabe `k578_out.txt`), Gegenprobe Wolfram Language (`k578b_gegenprobe.wl`, Ausgabe `k578b_out.txt`: ContinuedFraction, Lücken, Diskrepanz, Irrationalität). Qiskit nicht einschlägig. HDL/MMA-Vergleich nicht anwendbar (RUN_TAPE unverändert).
+Hauptrechnung Python (`k892_test_h578.py`, Ausgabe `k892_out.txt`), Gegenprobe Wolfram Language (`k892b_gegenprobe.wl`, Ausgabe `k892b_out.txt`: ContinuedFraction, Lücken, Diskrepanz, Irrationalität). Qiskit nicht einschlägig. HDL/MMA-Vergleich nicht anwendbar (RUN_TAPE unverändert).
 
 ## Grenzen (festgehalten vorab)
 
 - Nur die Rückkehr-Folge auf dem Kreis (1-dim. Rotation); die volle Lichtlinie auf der Schlauchfläche (2-dim.) wird nicht abgetastet.
 - Naht-Dicke ε = 10⁻⁶ ist eine Wahl; ε-Sweep 10⁻³…10⁻⁸ als Kontrolle.
 - H576 (Klammerraum) und Gazeau-Klammerregeln sind eigene Folgetests (ggf. H579).
+
+
+**Umnummerierung (15.12.2026):** ursprünglich als H578/k851 festgeschrieben (Vorab-Commit dac52812, 11.12.2026; PR #948 gemergt). Nach dem Merge war H578/k851 auf main anderweitig belegt (v5-r90, festgeschrieben als H578/k851), daher umnummeriert auf H619/k892 (nächste freie Nummern laut Uebergabe 15.12.2026); Rechnung k578 → k892. Inhalt unverändert.

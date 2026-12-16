@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# k578 (H578): Quasikristall aus Zeit und Licht – Naht-Kreuzungen der Lichtlinie.
-# Vorab-Notiz: Vorab_H578_Quasikristall_Lichtlinie.md (Commit vor der Rechnung).
-# Hauptrechnung in Python/mpmath; Gegenprobe in Wolfram (k578b_gegenprobe.wl).
+# k892 (H619): Quasikristall aus Zeit und Licht – Naht-Kreuzungen der Lichtlinie.
+# Vorab-Notiz: Vorab_H619_Quasikristall_Lichtlinie.md (Commit vor der Rechnung).
+# Hauptrechnung in Python/mpmath; Gegenprobe in Wolfram (k892b_gegenprobe.wl).
 from mpmath import mp, mpf, acos, pi, frac, floor, log
 
 mp.dps = 40
@@ -24,7 +24,7 @@ N = 10000
 EPS = mpf(10)**(-6)
 print(f"c = {mp.nstr(c, 30)}")
 
-# --- H578a: c irrational (Niven), Rotation nie periodisch ---
+# --- H619a: c irrational (Niven), Rotation nie periodisch ---
 # Niven: cos(2*pi*r) rational nur fuer r mit cos in {0, +-1/2, +-1}.
 # -7/11 ist nicht in dieser Menge => tau0/(2*pi) irrational.
 niven_cos = {mpf(0), mpf(1), mpf(-1), mpf(1)/2, mpf(-1)/2}
@@ -43,7 +43,7 @@ check("a2_cf_nicht_abbrechend", len(cf) >= 30, f"CF(c) hat {len(cf)} Glieder: {c
 periodic = any(frac(mpf(z)*c) == 0 for z in range(1, N+1))
 check("a3_keine_periode_bis_N", not periodic, f"N={N}")
 
-# --- H578b: Dreier-Satz direkt auf der Rotation: Luecken der Punktfolge {z*c} ---
+# --- H619b: Dreier-Satz direkt auf der Rotation: Luecken der Punktfolge {z*c} ---
 def rotation_gaps(c, N):
     xs = sorted(frac(mpf(z)*c) for z in range(N))
     gaps = [xs[i+1]-xs[i] for i in range(N-1)] + [1 - xs[-1] + xs[0]]
@@ -71,7 +71,7 @@ for eps in [mpf(10)**(-2), mpf(10)**(-3), mpf(10)**(-4)]:
     u = sorted(set(d))
     check(f"b2_eps_{mp.nstr(eps,1)}", len(u) <= 3, f"eps={mp.nstr(eps,1)}: {len(ret)} Rueckkehrten, {len(u)} Werte {u}")
 
-# --- H578c(i): Selbstaehnlichkeit – Abstaende = |q_j c - p_j| der CF-Naeherungsbrueche ---
+# --- H619c(i): Selbstaehnlichkeit – Abstaende = |q_j c - p_j| der CF-Naeherungsbrueche ---
 def cf_convergents(x, k):
     cf = []
     xx = x
@@ -106,7 +106,7 @@ ok = (len(obs) == 3
 check("c1_dreier_satz_selbstaehnlichkeit", ok,
       f"Luecken {[mp.nstr(g,12) for g in obs]}; L_k=|q_k c - p_k|, q_k={q_k}: {mp.nstr(L_k,12)}; groesste = Summe der kleineren")
 
-# --- H578c(ii): niedrige Diskrepanz D_N ~ O(log N / N) ---
+# --- H619c(ii): niedrige Diskrepanz D_N ~ O(log N / N) ---
 def discrepancy(c, N, nI=1000):
     xs = sorted(frac(mpf(z)*c) for z in range(N))
     D = mpf(0)
@@ -122,7 +122,10 @@ for Nn in [1000, 10000]:
     print(f"N={Nn}: D_N={mp.nstr(D, 6)}, 20*log(N)/N={mp.nstr(bound, 6)}")
     check(f"c2_diskrepanz_N{Nn}", D <= bound, f"D_N={mp.nstr(D,6)} <= {mp.nstr(bound,6)}")
 
-# --- H578c(iii): Licht + Zeit (Bezug, nicht gerechnet) ---
+# --- H619c(iii): Licht + Zeit (Bezug, nicht gerechnet) ---
 print("c3_bezug: Lichtlinie = Niveaulinie von theta auf a=0 (H555a, lichtartig); Windung = Zeitschritt (H573a) – nicht neu gerechnet.")
 
 print(f"\n==== {PASS} PASS, {FAIL} FAIL ====")
+
+
+**Umnummerierung (15.12.2026):** ursprünglich als H578/k851 festgeschrieben (Vorab-Commit dac52812, 11.12.2026; PR #948 gemergt). Nach dem Merge war H578/k851 auf main anderweitig belegt (v5-r90, festgeschrieben als H578/k851), daher umnummeriert auf H619/k892 (nächste freie Nummern laut Uebergabe 15.12.2026); Rechnung k578 → k892. Inhalt unverändert.
