@@ -57,3 +57,28 @@ Kein Wert für β_sym folgt aus dem Index.
 - Wehner und Winter, Higher entropic uncertainty relations for anti-commuting observables, https://arxiv.org/abs/0710.1185
 - Deffner und Campbell, Quantum speed limits, https://arxiv.org/abs/1705.08023
 - Hori et al., Mirror Symmetry, Maslov-Index über det², https://www.claymath.org/wp-content/uploads/2022/03/Mirror-Symmetry.pdf
+
+
+## Nachtrag – Rückwegkontrollen und H549
+
+Nachträgliche Gegenprobe zu #998. Unveränderte Hinwege bis π/2 und 3π/2.
+Die ersten drei Regeln schließen jeden Block einzeln, die letzten beiden folgen dem gemeinsamen Fluss.
+
+| Rückweg | Index 1 | Index 2 | halber absoluter Unterschied |
+|---|---:|---:|---:|
+| Kürzeste Drehung | −1 | −9 | 4 |
+| Nächster Ausgangsstrahl in Drehrichtung | −8 | −10 | 1 |
+| Nächster Ausgangsstrahl gegen die Drehrichtung | 0 | −2 | 1 |
+| Hinweg rückwärts | 0 | 0 | 0 |
+| Weiter mit G bis 2π | −10 | −10 | 0 |
+
+Beim kürzesten Rückweg ist die Differenz −1 pro Block. Die Summe −8
+zählt Beiträge aus acht Ebenen. Eine Identifikation mit der Windung eines Rings fehlt.
+
+H549/k818 verwendet d(θ) = cos(θ/2) 1 − sin(θ/2) i_g mit i_g = [[0,1],[−1,0]].
+Für die erste Spalte in komplexen Koordinaten gilt z = exp(iθ/2), also z² = exp(iθ).
+Ein Ringumlauf θ von 0 bis 2π ergibt auf einer reellen Linie Maslov +1 bei dieser
+Orientierung, obwohl der Vektor sein Vorzeichen wechselt. Für den Blattwechsel
+M₁ = σ_x und v = (1,−s) ergibt sich M₁ d(2πk) v = s(−1)^(k+1) v.
+Das ist eine Aussage über den Endpunkt. Sie definiert keinen zusätzlichen stetigen Weg.
+Die Gleichung |Δμ| = 2k folgt aus dieser Einlinienrechnung nicht. Ringzahl und OP1 offen.

@@ -52,4 +52,44 @@ for n,expected in [(1,-1),(3,-9),(4,-10)]:
     assert all(abs(a-k)<s.Rational(1,2) for a,k in zip(angles,turns))
     assert sum(turns)==expected
     print(n,'pi/2: nearest return',turns,'Maslov',sum(turns))
+# Same outbound paths, different prescriptions for closing the eight lines.
+def closed_turns(n, mode):
+    angles = [-s.Rational(m*n,4) for m in rates]
+    if mode == 'nearest':
+        return [s.floor(a+s.Rational(1,2)) for a in angles]
+    if mode == 'forward':
+        return [s.floor(a) for a in angles]
+    if mode == 'backward':
+        return [s.ceiling(a) for a in angles]
+    if mode == 'retrace':
+        return [0]*len(rates)
+    if mode == 'continue G':
+        return [a-s.Rational(m*(4-n),4) for a,m in zip(angles,rates)]
+    raise ValueError(mode)
+
+for mode, expected in [('nearest',(-1,-9)), ('forward',(-8,-10)),
+                       ('backward',(0,-2)), ('retrace',(0,0)),
+                       ('continue G',(-10,-10))]:
+    a,b = [closed_turns(n,mode) for n in (1,3)]
+    assert (sum(a),sum(b)) == expected
+    diff = [v-u for u,v in zip(a,b)]
+    if mode == 'nearest':
+        assert diff == [-1]*8
+    print(mode, expected, 'difference',diff,'half absolute',s.Rational(abs(sum(diff)),2))
+
+# H549 / k818: pure ring rotation before any sheet action.
+theta = s.symbols('theta', real=True)
+ig = s.Matrix([[0,1],[-1,0]])
+d = s.cos(theta/2)*s.eye(2)-s.sin(theta/2)*ig
+z = d[0,0]+s.I*d[1,0]
+assert s.simplify(s.expand_complex(z**2-s.exp(s.I*theta)))==0
+assert s.simplify(s.diff(z**2,theta)/(s.I*z**2))==1
+swap = s.Matrix([[0,1],[1,0]])
+for k in range(1,9):
+    end = d.subs(theta,2*s.pi*k)
+    assert end == (-1)**k*s.eye(2)
+    for sign in (-1,1):
+        v = s.Matrix([1,-sign])
+        assert swap*end*v == sign*(-1)**(k+1)*v
+print('H549: one ring turn gives Maslov +1 on one real line; 8 parity checks')
 print('PASS')
