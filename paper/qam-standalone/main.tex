@@ -44,7 +44,7 @@
 \title{What a Conclusion Rests On:\\[2pt]
 \large Checked Bookkeeping of Status, Inputs and Frames in Long Research Records}
 \author{Marc Brendecke\\ \small Independent researcher, Bochum}
-\InputIfFileExists{release-info}{}{\def\releaseline{Draft, \today}}
+\InputIfFileExists{release-info}{}{\def\releaseline{Version 1.8.0 (draft), 16 December 2026}}
 \date{\releaseline}
 
 \begin{document}
@@ -86,6 +86,24 @@ record. It does not make its content true, and it replaces neither a proof assis
 
 \part{Fascicles}
 \input{f1_register}
+\subsection*{Checking the v5.15.0 candidate against v5.14.0}
+Round v5-r135 retains the published register after H604--H619 and
+the compensator explorations. Consider the two thresholds in v5-r133.
+Changing the measurement depth changes the earliest possible crossing
+from seven to 25 steps. Both computations depend on the supplied offset.
+Recording either threshold as an independent determination of that
+offset would hide the dependency.
+
+Replay from the repository root with
+\begin{verbatim}
+python -m unittest qam.recipes.test_prediction_register
+\end{verbatim}
+The comparison covers the complete list of 27 entries, the dependency
+rows and the model state. A change to a rejection rule would fail this
+comparison even if the entry count stayed fixed. The candidate has its
+own digest because its edition metadata changed. The earlier receipts
+refer to the editions they originally checked.
+
 \input{f2_circuits}
 \input{f3_bindings}
 \input{f4_figures}

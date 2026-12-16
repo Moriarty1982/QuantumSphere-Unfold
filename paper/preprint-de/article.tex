@@ -12,7 +12,7 @@
 \definecolor{qs axis}{HTML}{565F68}
 \definecolor{qs blue}{HTML}{174D75}
 \definecolor{qs rust}{HTML}{99471C}
-\usepackage[hidelinks,pdftitle={Quantum Sphaera},pdfauthor={Marc Brendecke},pdfsubject={Preprint, Fassung 0.13.0}]{hyperref}
+\usepackage[hidelinks,pdftitle={Quantum Sphaera},pdfauthor={Marc Brendecke},pdfsubject={Preprint, Fassung 0.14.0}]{hyperref}
 
 % (Fassung 0.12.0: 10.5281/zenodo.25072236; Fassung 0.11.0: 10.5281/zenodo.24949073; Fassung 0.10.0: 10.5281/zenodo.24867366; Fassung 0.9.0: 10.5281/zenodo.24830838;
 % Fassung 0.8.0: 10.5281/zenodo.24749856; Fassung 0.7.0: 10.5281/zenodo.24685192; Fassung 0.6.0: 10.5281/zenodo.24648449; Fassung 0.5.0: 10.5281/zenodo.24632440;
@@ -21,7 +21,7 @@
 % Companion v5.14.0 10.5281/zenodo.25220578, One Object, Three Frames 1.10.0 10.5281/zenodo.25220585, QAM-Paper 1.7.0 10.5281/zenodo.25220584.
 % Vorgänger: Companion v5.13.0 10.5281/zenodo.25072237, One Object, Three Frames 1.9.0 10.5281/zenodo.25072238,
 % QAM-Paper 1.6.0 10.5281/zenodo.25072241 (fest in der Literatur eingetragen).
-\newcommand*{\versiondoi}{10.5281/zenodo.25220579}
+\newcommand*{\versiondoi}{}
 \newcommand*{\companionvdoi}{10.5281/zenodo.25220578}
 \newcommand*{\oneobjectvdoi}{10.5281/zenodo.25220585}
 \newcommand*{\qampapervdoi}{10.5281/zenodo.25220584}
@@ -42,7 +42,7 @@
 \noindent{\large Auf dem Weg zu einem gemeinsamen Rahmen\\
 für Materie, Eichstruktur und Raumzeitgeometrie\par}
 \vspace{0.7em}
-\noindent Marc Brendecke\hfill{\small Fassung 0.13.0 \enspace$\cdot$\enspace 15. Dezember 2026}\par
+\noindent Marc Brendecke\hfill{\small Entwurf 0.14.0 \enspace$\cdot$\enspace 16. Dezember 2026}\par
 \noindent{\small Version-DOI: \ifx\versiondoi\empty wird bei der Reservierung auf Zenodo vergeben\else\href{https://doi.org/\versiondoi}{doi:\versiondoi}\fi\par}
 \noindent{\small Concept-DOI (alle Fassungen): \href{https://doi.org/10.5281/zenodo.24405552}{doi:10.5281/zenodo.24405552}\par}
 \vspace{0.55em}
@@ -136,6 +136,24 @@ Und, was passiert mit unserer Physik, wenn wir einfach mal annehmen, dass es so 
 \input{sections/05-mass}
 \input{sections/06-geometry}
 \input{sections/08-tests}
+\subsection*{Was der Kompensator festlegt (Entwurf 0.14.0)}
+Die Qüllenangaben bis v5.14.0 dokumentieren den bisherigen Stand.
+Im Entwurf v5.15.0 folgen auf H604 bis H619 die Erkundungen v5-r130 bis v5-r134.
+Auf der Scheibe entspricht der Defekt bei festem Radius dem skalierten
+Quadrat des hyperbolischen Sinus des Abstands zum gespiegelten Punkt.
+Der Radius bleibt frei. Auch die beiden Wandmatrizen lassen sich
+für jeden Versatz zwischen null und eins darstellen.
+
+Bei gleichverteiltem Start steht ein Kernblock sieben Richtungsblöcken
+gegenüber. Ohne Mischung muss das Verhältnis der Likelihoods daher
+sieben übersteigen, damit der Kern mehr als die Hälfte des Gewichts trägt.
+Pro Schritt kommt höchstens der Faktor \(4/3\) hinzu.
+Da \((4/3)^6<7\), ist ein Wechsel frühestens im siebten Schritt möglich.
+Mit dem eingesetzten \(\beta_{\rm sym}\) ist diese Grenze bei der ersten
+Messtiefe erreichbar, bei dreifacher Tiefe erst Schritt 25.
+OP1 bleibt offen. Es fehlt eine unabhängige Wahl des Versatzes und
+der Messtiefe. Das Register v5-r135 behält alle 27 Vorhersagen bei.
+
 
 \section*{Zur Arbeitsweise}
 Der Text, viele Rechnungen und die Skripte dazu sind im Dialog mit Sprachmodellen entstanden, vor allem mit Claude (Anthropic) und mit

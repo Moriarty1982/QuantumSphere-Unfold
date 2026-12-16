@@ -1,0 +1,21 @@
+
+\section*{v5-r134 Orthogonal images and the two wall matrices}
+\addcontentsline{toc}{section}{v5-r134 Orthogonal images and the two wall matrices}
+\label{sec:v5-r134-hc-wall}
+\noindent\emph{Retrospective exploration. No blind test or new physical prediction.}
+
+In reading C of H164 take \(h=\sqrt{1-\beta^2}\), \(K_1=(h,\beta)^\top\)
+and \(S=(0,1)^\top\). The r66 boost \(B\) gives \(Y=B[K_1,S]\) with
+\(Y^\top Y=hI\). Write \(T=Y/\sqrt h=[p,q]\). Orthogonality implies
+that \(N_+=-2qp^\top\) and \(N_-=-2pq^\top\) square to zero.
+With \(O\) a rotation by \(\pi/4\), \(W=OT^\top\) gives
+\[
+ WN_\pm W^\top=\begin{pmatrix}1&\pm1\\\mp1&-1\end{pmatrix}.
+\]
+As \(\beta\) approaches one, \(W\) approaches the identity. At finite offset
+the dyads already have rank one. The choice of dyad, its scale and the wall
+identification are extra inputs. Similarity alone preserves the generator
+square. The construction works for every \(0<\beta<1\), hence cannot select
+the physical offset.
+
+\noindent Reproduction: \nolinkurl{notes/research/hc_frame_wand_2026_12_16/}.

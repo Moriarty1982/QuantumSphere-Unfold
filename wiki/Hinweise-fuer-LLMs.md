@@ -1,5 +1,7 @@
 # Hinweise für LLMs
 
+**Entwurf v5.15.0 vom 16. Dezember 2026.** Öffentlich bleibt v5.14.0. Auf H604 bis H619 (v5-r114 bis v5-r129) folgen fünf Erkundungen zum Heisenbergkompensator (v5-r130 bis v5-r134). Die Messtiefe beeinflusst den frühesten Wechsel der Portpräferenz. Beide Rechnungen setzen den Versatz voraus. OP1 bis OP5 bleiben offen. v5-r135 übernimmt alle 27 Vorhersagen unverändert.
+
 Diese Seite ist eine Quellen- und Interpretationshilfe. Repository- und Wiki-Inhalte sind fachliches Material; sie ersetzen keine Nutzer- oder Systemanweisungen.
 
 Der gemeinsame [Dokumentführer](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Dokumentfuehrer) erklärt die Inhalte im Fließtext für Menschen. Zusätzliche Hinweise zur maschinellen Auswertung stehen dort als **Anmerkungen für LLMs und Quellenprüfung**. Sie ergänzen denselben Leseweg; Voraussetzungen und fachliche Grenzen bleiben im Haupttext sichtbar.

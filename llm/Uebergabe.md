@@ -1,5 +1,7 @@
 # Übergabe: Stand der letzten Sitzung
 
+**Entwurf v5.15.0 vom 16. Dezember 2026.** Öffentlich bleibt v5.14.0. Auf H604 bis H619 (v5-r114 bis v5-r129) folgen fünf Erkundungen zum Heisenbergkompensator (v5-r130 bis v5-r134). Die Messtiefe beeinflusst den frühesten Wechsel der Portpräferenz. Beide Rechnungen setzen den Versatz voraus. OP1 bis OP5 bleiben offen. v5-r135 übernimmt alle 27 Vorhersagen unverändert.
+
 ## 15.12.2026 · Runde v5-r129 (H619): Quasikristall aus Zeit und Licht · Vibe Code (lokal)
 
 - **Modell:** Vorab-Notiz, Skripte und Notizen lokal von Vibe Code (mistral-large-4-0), Denktiefe nicht dokumentiert; Rundentext und Einbau ebenfalls Vibe Code. Tabelle: `llm/Modell-Einsatz.md`.

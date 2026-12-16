@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Entwurf v5.15.0 vom 16. Dezember 2026.** Öffentlich bleibt v5.14.0. Auf H604 bis H619 (v5-r114 bis v5-r129) folgen fünf Erkundungen zum Heisenbergkompensator (v5-r130 bis v5-r134). Die Messtiefe beeinflusst den frühesten Wechsel der Portpräferenz. Beide Rechnungen setzen den Versatz voraus. OP1 bis OP5 bleiben offen. v5-r135 übernimmt alle 27 Vorhersagen unverändert.
+
 Gemeinsame Arbeitsanleitung für alle KI-Assistenten in diesem Repository (Codex, Claude, ChatGPT und andere). Sie gilt
 unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. Regeln werden **hier** geändert.
 

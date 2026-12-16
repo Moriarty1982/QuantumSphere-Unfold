@@ -1,4 +1,6 @@
-# Kernkarte Quantum Sphaera — Stand v5.14.0 (15. Dezember 2026, in Vorbereitung)
+# Kernkarte Quantum Sphaera — Stand v5.15.0 (16. Dezember 2026, in Vorbereitung)
+
+**Entwurf v5.15.0 vom 16. Dezember 2026.** Öffentlich bleibt v5.14.0. Auf H604 bis H619 (v5-r114 bis v5-r129) folgen fünf Erkundungen zum Heisenbergkompensator (v5-r130 bis v5-r134). Die Messtiefe beeinflusst den frühesten Wechsel der Portpräferenz. Beide Rechnungen setzen den Versatz voraus. OP1 bis OP5 bleiben offen. v5-r135 übernimmt alle 27 Vorhersagen unverändert.
 
 Grundlage: Companion-Quellen auf `main` mit den Runden bis v5-r112, Tests bis H603 und dem Register v5-r113 der Version v5.14.0
 (**in Vorbereitung, nicht veröffentlicht, keine DOI reserviert**). Öffentliche Baseline bleibt bis zur Veröffentlichung v5.13.0

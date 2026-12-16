@@ -16815,3 +16815,141 @@ R_{\rm glob}^{(v5\text{-}r129,+)}=(0,1,1,1,1),
 \]
 The layer does not imply exact finite \(C5\) zero closure, exact all-readout terminality, \(C6/T2\), a global photon-clock theorem,
 or global all-readout closure.  OP1--OP5, C5 and C6/T2 remain open.
+
+
+\section*{v5-r130 The compensator on a disc}
+\addcontentsline{toc}{section}{v5-r130 The compensator on a disc}
+\label{sec:v5-r130-hc-disc}
+\noindent\emph{Retrospective exploration. No blind test or new physical prediction.}
+
+For a unit core vector at angle \(\theta\), H570 gives the defect
+\(D=\cos^2(2\theta)\). Choose a disc coordinate \(z=r\exp(2i\theta)\),
+\(0<r<1\). The frame swap acts by \(z\mapsto-\bar z\).
+In the convention \(\tanh d(z,w)=|(z-w)/(1-\bar w z)|\), substitution gives
+\[
+ D=\frac{(1-r^2)^2}{4r^2}\sinh^2 d(z,-\bar z).
+\]
+In Klein coordinates the nonselective average of H579 on the real disc
+drops the transverse component. The radius is free. Pure real rays lie at the boundary.
+For the weighted defects of \(J_B,X,J_L\) with nonnegative weights \(a,b,c\),
+the Hamiltonian linearisation assumed here gives
+\(N^2=-32(a+c)(b+c)(1-J_L)\).
+Only a single nonzero channel, either \(J_B\) or \(X\), gives a nonzero square-zero
+generator on all sixteen dimensions. The maps \(L_jL_8\) intertwine the core
+and directional restrictions for the first choice. The full commutator with
+that generator has rank six. The separate H600 field lift remains an assumption.
+
+\noindent Reproduction: \nolinkurl{notes/research/hc_teichmueller_erkundung_2026_12_16/}.
+
+
+\section*{v5-r131 Transport around the seven Fano lines}
+\addcontentsline{toc}{section}{v5-r131 Transport around the seven Fano lines}
+\label{sec:v5-r131-hc-fano}
+\noindent\emph{Retrospective exploration. No blind test or new physical prediction.}
+
+Set \(T_j=L_jL_8\). For \(e_ke_j=s e_l\) take the directed edge \(sT_l\)
+and close the triangle by \(T_k^\top(sT_l)T_j\). The 42 ordered triangles
+give seven commuting involutions \(H_l=J_B S_l\), indexed here by lines.
+The diagonal sign \(S_l\) is positive on the core and the three blocks on the line.
+Each direction is off four lines. Thus the signs cancel in the full product.
+For \(q=\pm1\),
+\[
+ \prod_l qH_l=qJ_B,\qquad
+ \prod_l\frac{1+qH_l}{2}=\frac{(1+J_L)(1+qJ_B)}4 .
+\]
+The two rank-one images are the two closure rays of H570. Reversing the
+multiplication convention exchanges them. The alternative edge \(T_kT_j^\top\)
+closes trivially. Energy positivity is invariant under simultaneous reversal of
+the complex structure and the clock. It does not choose the sign.
+
+\noindent Reproduction: \nolinkurl{notes/research/hc_fano_holonomie_2026_12_16/}.
+
+
+\section*{v5-r132 Complementarity and the return path}
+\addcontentsline{toc}{section}{v5-r132 Complementarity and the return path}
+\label{sec:v5-r132-hc-maslov}
+\noindent\emph{Retrospective exploration. No blind test or new physical prediction.}
+
+Transport \(C\) to \(A(t)=\exp(2tG)C\). In the outer complexification,
+maximising the sum of squared expectations in a block of rate \(m/2\)
+gives the largest eigenvalue \(1+|\cos(mt)|\) of the sum of two unit
+axis projectors. Convexity reduces the full maximum to the largest block value.
+The least sum of variances is therefore
+\[
+ 1-\max\{|\cos t|,|\cos 3t|\}.
+\]
+It first reaches one at \(t=\pi/2\), with \(A=J_B\). The slow block travels
+an angle \(\pi/4\) at speed \(1/2\). In the internal S6 convention each basis
+state has zero energy variance. No physical first-hit rule follows.
+
+The squared frame determinant is \(\exp(-10it)\). Closing each line by its
+shortest return gives Maslov indices \(-1,-9\) at \(\pi/2,3\pi/2\).
+Continuing both paths to \(2\pi\) gives \(-10,-10\).
+Two passes on the H551 wall with the same seam lift in signal and reference
+give relative winding \(2k\). The number four obtained by halving the first
+absolute difference depends on the return prescription. No identification
+of the two paths with wall windings has been derived.
+
+\noindent Reproduction: \nolinkurl{notes/research/hc_maslov_2026_12_16/}.
+
+
+\section*{v5-r133 Parallel transport and the first change of port preference}
+\addcontentsline{toc}{section}{v5-r133 Parallel transport and the first change of port preference}
+\label{sec:v5-r133-hc-first-passage}
+\noindent\emph{Retrospective exploration. No blind test or new physical prediction.}
+
+With \(P=(1+C)/2\), one has \([[G,P],P]=G\) and \(PGP=0\).
+The shortest returns above yield \(-J_L,J_L\) on the initial half.
+They act identically on identical tensor pairs. In a controlled interferometer
+with a calibrated reference, the two return probabilities are \(1-w,w\),
+where \(w\) is the core weight. A common phase cancels against a null run.
+An extra phase of \(\pi\) in one arm reverses the preference.
+
+Assume a uniform initial mixture and repeat the H359 measurement without
+sector mixing. Put \(u=c\sigma\). For a record of length \(n\) and signed sum
+\(j\), the likelihood ratio of core to directions is
+\[
+ \frac{\cosh(3uj)}{\cosh(uj)}
+ \left(\frac{\cosh u}{\cosh(3u)}\right)^n .
+\]
+It must exceed seven for \(w>1/2\). The ratio is at most \((4/3)^n\),
+so no record crosses before step seven. Using the register value of
+\(\beta_{\rm sym}\), H345 gives first possible steps seven for
+\(u=2\operatorname{artanh}(\beta_{\rm sym})/3\) and 25 for three times that
+depth. The nine-step control substitutes the offset directly for \(\tanh u\).
+These are conditional calculations, not a physical switching law.
+
+\noindent Reproduction: \nolinkurl{notes/research/hc_erstpassage_2026_12_16/}.
+
+
+\section*{v5-r134 Orthogonal images and the two wall matrices}
+\addcontentsline{toc}{section}{v5-r134 Orthogonal images and the two wall matrices}
+\label{sec:v5-r134-hc-wall}
+\noindent\emph{Retrospective exploration. No blind test or new physical prediction.}
+
+In reading C of H164 take \(h=\sqrt{1-\beta^2}\), \(K_1=(h,\beta)^\top\)
+and \(S=(0,1)^\top\). The r66 boost \(B\) gives \(Y=B[K_1,S]\) with
+\(Y^\top Y=hI\). Write \(T=Y/\sqrt h=[p,q]\). Orthogonality implies
+that \(N_+=-2qp^\top\) and \(N_-=-2pq^\top\) square to zero.
+With \(O\) a rotation by \(\pi/4\), \(W=OT^\top\) gives
+\[
+ WN_\pm W^\top=\begin{pmatrix}1&\pm1\\\mp1&-1\end{pmatrix}.
+\]
+As \(\beta\) approaches one, \(W\) approaches the identity. At finite offset
+the dyads already have rank one. The choice of dyad, its scale and the wall
+identification are extra inputs. Similarity alone preserves the generator
+square. The construction works for every \(0<\beta<1\), hence cannot select
+the physical offset.
+
+\noindent Reproduction: \nolinkurl{notes/research/hc_frame_wand_2026_12_16/}.
+
+\section*{v5-r135 Prediction register for v5.15.0}
+\addcontentsline{toc}{section}{v5-r135 Prediction register for v5.15.0}
+The candidate dated 16 December 2026 carries forward all 27 predictions,
+all dependency rows and the model state of v5-r113. The rules, fixing dates
+and earlier tests remain in force. No measurement has been used to refit a row.
+The seed count stays at six numbers, one bit and eight structural settings,
+including \(\lambda=2/3\). The tests H604 through H619 and the five explorations
+above add no registered prediction. OP1 through OP5 remain open.
+The machine-readable candidate is \texttt{qam/recipes/data/register\_v5\_15\_0.json}.
+Until publication, v5.14.0 remains the public reference.

@@ -49,3 +49,28 @@ jobs:
           path: build/v5-paired-documents
           if-no-files-found: error
           retention-days: 30
+
+  companion-paper-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/moriarty1982/quantumsphere-unfold/qsc-latex:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release references and prediction register
+        run: |
+          python3 tools/release_check.py
+          python3 -m unittest qam.recipes.test_prediction_register
+      - name: Typeset the German preprint and standalone physics paper
+        run: |
+          for paper in preprint-de physics-standalone; do
+            (cd paper/$paper && for pass in 1 2 3; do
+              pdflatex -halt-on-error -interaction=nonstopmode article.tex || exit 1
+            done) || exit 1
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: companion-paper-drafts
+          path: |
+            paper/preprint-de/article.pdf
+            paper/physics-standalone/article.pdf
