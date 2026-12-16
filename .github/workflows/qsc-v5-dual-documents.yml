@@ -53,10 +53,18 @@ jobs:
   companion-paper-check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/moriarty1982/quantumsphere-unfold/qsc-latex:latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # The qsc-latex image has no German babel; the preprint needs ngerman.
+      - name: Install LaTeX
+        uses: ./.github/actions/install-tex
+        with:
+          packages: >-
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra
+            texlive-fonts-recommended texlive-pictures texlive-lang-german lmodern
       - name: Check release references and prediction register
         run: |
           python3 tools/release_check.py
