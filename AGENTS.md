@@ -4,6 +4,10 @@ Gemeinsame Arbeitsanleitung für alle KI-Assistenten in diesem Repository (Codex
 unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. Regeln werden **hier** geändert.
 
 ## Was dieses Repository ist
+
+**Zenodo v5.16.0, reserviert und unveroeffentlicht.** Companion 10.5281/zenodo.25453434, Preprint 0.15.0 10.5281/zenodo.25453435, One Object, Three Frames 1.12.0 10.5281/zenodo.25453436, QAM 1.9.0 10.5281/zenodo.25453437. Nur die bestehenden Entwurfs-IDs verwenden.
+
+**Kandidat v5.16.0 (20.12.2026).** v5-r136 dokumentiert I9 zu HC-Sonden und Wandkontakt. Das Register v5-r137 übernimmt alle 27 Zeilen und Abhängigkeiten aus v5-r135. Die 6 Zahlen, 1 Bit und 8 Setzungen bleiben unverändert. OP1 bis OP5 bleiben offen. Die letzte öffentliche Version ist v5.15.0 (10.5281/zenodo.25303952).
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum
 Sphaera“. Die öffentliche Baseline ist **v5.15.0** vom 2026-12-16
 (Version-DOI 10.5281/zenodo.25303952, Concept-DOI 10.5281/zenodo.19210728;

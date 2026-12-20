@@ -1,7 +1,6 @@
 # Lokales Sphaera-LLM — Datensatz und Anleitung
 
-Stand: Kernkarte v5.14.0 (2026-12-15, in Vorbereitung): Companion-Runden bis v5-r112, Tests bis H603, Register v5-r113 der Version v5.14.0
-(noch keine DOI; öffentliche Baseline v5.13.0, Version-DOI 10.5281/zenodo.25072237). **Offen:** Der Frage-Antwort-Datensatz (`qa_v5_9_0.py`, `train.jsonl`, `eval.jsonl`) steht noch
+Stand: Kernkarte v5.16.0 (20.12.2026, in Vorbereitung), I9 in v5-r136, Register v5-r137, öffentlich v5.15.0. **Offen:** Der Frage-Antwort-Datensatz (`qa_v5_9_0.py`, `train.jsonl`, `eval.jsonl`) steht noch
 auf Stand v5.9.0 (Runden bis v5-r04, Tests bis H354); einige Antworten sind durch v5-r06 bis v5-r113 überholt (u. a. Bit B2, Vorzeichen
 von δ_CP, Quadrant ≈ 282°). Frühere Stände (Kernkarte v4.4 bis v9.7, Oktober 2026) in der Git-Historie
 und als Kopien in älteren Rundenordnern (z. B. `v4_10_0_r32_r33/llm/`); maßgeblich ist nur `../Kernkarte_Quantum_Sphaera_v1.md`.

@@ -1,17 +1,8 @@
-# Kernkarte Quantum Sphaera — Stand v5.15.0 (16. Dezember 2026, in Vorbereitung)
+# Kernkarte Quantum Sphaera — Stand v5.16.0 (in Vorbereitung)
 
-**Stand v5.15.0 (16.12.2026, in Vorbereitung).** Öffentlich ist v5.14.0. Neu sind H604 bis H619 (v5-r114 bis v5-r129) und fünf Erkundungen zum Heisenberg-Kompensator (v5-r130 bis v5-r134); dort verschiebt die Messtiefe nur den frühesten Wechsel der bevorzugten Ausgangsseite, und beide Rechnungen setzen den Versatz der Stelle voraus. OP1 bis OP5 bleiben offen. Das Register v5-r135 übernimmt alle 27 Vorhersagen unverändert.
+**Kandidat v5.16.0 (20.12.2026).** v5-r136 dokumentiert I9 zu HC-Sonden und Wandkontakt. Das Register v5-r137 übernimmt alle 27 Zeilen und Abhängigkeiten aus v5-r135. Die 6 Zahlen, 1 Bit und 8 Setzungen bleiben unverändert. OP1 bis OP5 bleiben offen. Die letzte öffentliche Version ist v5.15.0 (10.5281/zenodo.25303952).
 
-Grundlage: Companion-Quellen auf `main` mit den Runden bis v5-r134, Tests bis H619 und dem Register v5-r135 der Version v5.15.0
-(**in Vorbereitung, nicht veröffentlicht, keine DOI reserviert**). Neu gegenüber v5.14.0 sind H604 bis H619 (v5-r114 bis v5-r129, OP1:
-Strafe auf das Feld, λ = ¼, Koch- und Julia-Lesarten, Zähl-Leitern, Quasikristall der Lichtlinie) und fünf Erkundungen zum
-Heisenberg-Kompensator (v5-r130 bis v5-r134, ohne Urteil). Öffentliche Baseline bleibt bis zur Veröffentlichung v5.14.0
-(15.12.2026, Version-DOI 10.5281/zenodo.25220578, Concept-DOI 10.5281/zenodo.19210728; Paketquellstand eaa00b84; Vorgänger v5.13.0,
-10.5281/zenodo.25072237). Begleitend zu v5.14.0: Preprint 0.13.0 (10.5281/zenodo.25220579), „One Object, Three Frames“ 1.10.0
-(10.5281/zenodo.25220585), QAM-Paper 1.7.0 (10.5281/zenodo.25220584); vorbereitet sind 0.14.0, 1.11.0 und 1.8.0. Seed-Liste: 6 Zahlen,
-1 Bit (B4), 8 strukturelle Setzungen (`notes/research/Seed_Liste.md`). Maßgeblich ist immer der Companion
-(`sources/research/parts/`); diese Karte gibt ihn verkürzt wieder. Abschnitte 0–6 sind die Kurzfassung (RTX 2060, num_ctx 8192),
-ab Abschnitt 7 folgen Einzelheiten.
+Grundlage sind die Companion-Quellen bis v5-r137 und die Tests bis H619. Die gemittelte Kontaktstärke ist kein Nachweis einer physikalischen Restkohärenz. Siehe `notes/research/Seed_Liste.md` und `sources/research/parts/`.
 
 ---
 

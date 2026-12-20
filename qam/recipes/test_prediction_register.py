@@ -509,12 +509,16 @@ class RegisterV5140(unittest.TestCase):
         self.assertEqual(pr.FROZEN["v5.14.0"], FROZEN_V5140)
         self.assertEqual(pr.check_frozen(self.new), FROZEN_V5140)
         self.assertEqual(pr.check_frozen(self.old), FROZEN_V5130)
-        self.assertEqual(pr.LATEST, "v5.15.0")
+        self.assertEqual(pr.LATEST, "v5.16.0")
+        previous = pr.load_register("v5.15.0")
+        pr.check_frozen(previous)
+        for key in ("entries", "dependencies", "model_state"):
+            self.assertEqual(pr.load_register(pr.LATEST)[key], previous[key])
         candidate = pr.load_register(pr.LATEST)
         self.assertEqual(pr.check_frozen(candidate), pr.register_hash(candidate))
         for key in ("entries", "dependencies", "model_state"):
             self.assertEqual(candidate[key], self.new[key])
-        self.assertEqual(pr.qam_record(candidate)[0], (pr.DATA / "register_v5_15_0.qam").read_text(encoding="utf-8"))
+        self.assertEqual(pr.qam_record(candidate)[0], (pr.DATA / "register_v5_16_0.qam").read_text(encoding="utf-8"))
         self.assertEqual(list(pr.REGISTERS)[-1], pr.LATEST)
         self.assertEqual(self.new["round"], "v5-r113")
         self.assertEqual((self.new["predecessor"]["version"], self.new["predecessor"]["doi"]),
