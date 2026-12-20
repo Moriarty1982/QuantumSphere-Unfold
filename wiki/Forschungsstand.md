@@ -1,6 +1,8 @@
 # Forschungsstand
 
-**Kandidat v5.16.0 (20.12.2026).** v5-r136 dokumentiert I9 zu HC-Sonden und Wandkontakt. Das Register v5-r137 übernimmt alle 27 Zeilen und Abhängigkeiten aus v5-r135. Die 6 Zahlen, 1 Bit und 8 Setzungen bleiben unverändert. OP1 bis OP5 bleiben offen. Die letzte öffentliche Version ist v5.15.0 (10.5281/zenodo.25303952).
+**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+
+Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
 
 **Stand v5.15.0 (veröffentlicht 16.12.2026, Version-DOI 10.5281/zenodo.25303952; Preprint 0.14.0 10.5281/zenodo.25303951, OOTF 1.11.0 10.5281/zenodo.25303954, QAM-Paper 1.8.0 10.5281/zenodo.25303953).** Vorgänger v5.14.0 (10.5281/zenodo.25220578). Neu sind die Tests H604 bis H619 (Runden v5-r114 bis v5-r129, OP1) und fünf Erkundungen zum Heisenberg-Kompensator (v5-r130 bis v5-r134, ohne Urteil): dort verschiebt die Messtiefe nur den frühesten Wechsel der bevorzugten Ausgangsseite, und beide Rechnungen setzen den Versatz der Stelle voraus. OP1 bis OP5 bleiben offen. Das Register v5-r135 übernimmt alle 27 Vorhersagen unverändert (Z4 bleibt ⅔, Seed-Liste 6 Zahlen, 1 Bit, 8 Setzungen).
 

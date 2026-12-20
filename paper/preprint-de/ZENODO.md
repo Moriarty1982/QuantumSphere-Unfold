@@ -1,4 +1,12 @@
-# Zenodo-Angaben zur Fassung 0.14.0
+# Zenodo-Angaben zur Fassung 0.15.0
+
+**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+
+[Paketquellstand e36264b1](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/e36264b1ddd21737c42355dc0629870f50975982) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.15.0) · [Alle Fassungen](https://doi.org/10.5281/zenodo.24405552)
+
+Das öffentliche Paket enthält das PDF mit 199 Seiten, die README und die Prüfsummen. Die PDF-Vorschau und die drei Querverweise wurden geprüft.
+
+## Archiv zur Fassung 0.14.0
 
 **Status:** veröffentlicht am 16.12.2026 (Version-DOI 10.5281/zenodo.25303951, Record 25303951; Upload-Lauf 49884147758, Veröffentlichung 49889769290, Vorschau geprüft 49891772754). Die Titelseite zeigt die DOI,
 Zusammenfassung und Literatur zeigen bei Companion v5.15.0 (10.5281/zenodo.25303952), „One Object, Three Frames“ 1.11.0 (10.5281/zenodo.25303954) und dem QAM-Paper 1.8.0 (10.5281/zenodo.25303953) die DOIs (Makros `\versiondoi`, `\companionvdoi`, `\oneobjectvdoi`, `\qampapervdoi` in `article.tex`, am 16.12.2026 eingetragen).
