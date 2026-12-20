@@ -149,4 +149,4 @@ Ideen des Autors oder aus Sitzungen, die nicht jetzt verfolgt werden, aber wiede
 - **Auslöser:** Bei der nächsten Untersuchung der Quelle oder der gleichzeitigen Auslesung beider Sonden diese Variante aufgreifen.
 - **Offen:** Welche Rolle spielt die Durchgangsrichtung für die beiden Messsignale? Lässt sich der vorgeschlagene Grenzfall
   aus einem Lichtpuls endlicher Energie durch den Grenzübergang E → ∞ sinnvoll definieren?
-- **Stand:** Ungeprüftes Gedankenexperiment.
+- **Stand:** [I9-Erkundung](../i9_sonden_hc/README.md) mit bedingten Ergebnissen. OP5 bleibt offen.
