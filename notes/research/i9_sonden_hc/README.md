@@ -9,3 +9,9 @@ Aus dem Repository-Stamm mit Python, NumPy, SciPy, SymPy und Qiskit ausführen, 
 - i9_naht und i9_gram trennen die äußere Naht H349 von einer Randbedingung im Mittelpunkt. Die OP5-Spur bestimmt das projizierte Flächenquadrat nicht. Für die geprüfte HC-Ebene bleibt die Gram-Matrix unter dem gemeinsamen singulären Transport erhalten.
 
 Der effektive Winkel π/8 und die Rapidität (ln 3)/2 setzen die jeweilige Ausleseregel voraus. OP5 bleibt offen.
+
+## Gegenläufiger Transport
+
+i9_transport.py prüft die H512-Basis mit dem HC-Tausch B aus hc_halo.py und dem Vorzeichen C16 aus H604. Für die Abbildung u(t) → S conjugate(u(-t)) muss S beide reellen Matrizen T und D unter Konjugation im Vorzeichen umkehren. Bei D folgt dann wegen der komplexen Konjugation derselbe singuläre Transport. Keine der drei getesteten Abbildungen erfüllt beide Bedingungen. Die Übertragung von C16 auf H512 ist eine Testannahme.
+
+Unabhängige inverse Transporte auf der gleichen Ebene verletzen im Beispiel die Orthogonalität der Spalten. Für ein orthogonales Paar mit D-Plus-Anteilen p und 1−p ergibt der Zusatzansatz ein mittleres Flächenquadrat 1−2p(1−p). Die Identifikation mit Restkohärenz fehlt weiterhin.
