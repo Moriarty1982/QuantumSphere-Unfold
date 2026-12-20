@@ -1,0 +1,12 @@
+side core G parity -1 B parity -1 normal times G 1
+side directions G parity 1 B parity 1 normal times G -1
+HC exchange core G parity -1 B parity 1 normal times G 1
+HC exchange directions G parity -1 B parity 1 normal times G 1
+quarter turn core G parity 1 B parity -1 normal times G -1
+quarter turn directions G parity 1 B parity -1 normal times G -1
+side then HC core G parity 1 B parity -1 normal times G -1
+side then HC directions G parity -1 B parity 1 normal times G 1
+port 1 rank G within port 0 rank to opposite 8
+port -1 rank G within port 0 rank to opposite 8
+same outer and inner local signed rates 1 -1
+exchange outer and inner local signed rates 1 1
