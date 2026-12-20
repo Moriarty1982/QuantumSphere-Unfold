@@ -45,7 +45,8 @@
 \raggedbottom
 \emergencystretch=3em
 
-\InputIfFileExists{release-info}{}{\def\releaseline{Version 1.11.0 (draft)\enspace$\cdot$\enspace 16~December 2026}}
+\InputIfFileExists{release-info}{}{\def\releaseline{Version 1.12.0 (draft)\enspace$\cdot$\enspace 20~December 2026}}
+\ifdefined\versiondoi\ifx\versiondoi\empty\def\releaseline{Version \paperversion\ (draft)}\fi\fi
 \begin{document}
 \thispagestyle{plain}
 \noindent{\LARGE\bfseries One Object, Three Frames:\\[0.2em] The Quantum Sphaera Construction\par}

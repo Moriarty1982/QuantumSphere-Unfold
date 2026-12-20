@@ -170,13 +170,45 @@ variants are compatible (H102 instead of Koide $14.1$, $p=0.08$; Planck instead 
 postulate against $\tfrac12\ln3$: $\Delta\chi^2=+0.43$ in the core set (undecided), clearly for $\tfrac12\ln3$ only with H102 ($\Delta\chi^2=-4.2$), as in
 k527. Most rows were fixed with known data, so the number summarises the present situation; the tests remain the criteria fixed per row.
 
-\subsection{Predictions of this version (as of 16 December 2026)}
+\subsection{Which mode reaches the core?}
+For the light input \(f=(e_2+e_9)/\sqrt2\) of Companion layer \rnd{v5-r136},
+let \(V\) contain the two normalized outputs of the complementary H512
+projectors and put \(W=L_{e_8}V\). The H571 step gives
+\(UV=V/2+\sqrt3 W/2\), with \(V^\top W=0\). The smallest real space
+containing \(W\) and invariant under the H512 time matrix \(T\) and selector
+\(D\) has dimension four. On it, with \(B\) the H512 exchange, set
+\[
+ X=DB,\qquad Y=(T+XTX)/2,\qquad J=Y/\sqrt{14}.
+\]
+Here \(X^2=J^2=-I\) and \(XJ=-JX\). Thus the generators \(X/2,J/2,XJ/2\)
+have negative sum of squares \(3I/4\). Complexification gives two
+spin-half doublets. Assigning a horizon spin to this internal action
+would require a physical identification.
+
+For wall directions \((e_1\pm e_2)/\sqrt2\), the H561 core contacts \(A_\pm\)
+on this pair give
+\[
+ W^\top A_+^\top A_+W=\tfrac14\operatorname{diag}(0,1),\qquad
+ W^\top A_-^\top A_-W=\tfrac14\operatorname{diag}(1,0).
+\]
+Each wall sees one column at that instant. On the full carrier each
+contact has rank two. The singular selector exchanges the columns up to
+sign, so uniform averaging over its phase gives \(I_2/8\) for either
+squared contact. This is half the peak response. A different experiment,
+discarding the \(W\) modes after passive evolution of one excitation,
+gives vacuum probability \(3/4\) and survival probability \(1/4\).
+The surviving excitation is pure. These probabilities alone cannot
+identify the electric and magnetic frame weights. In a symmetric
+two-probe model a separately supplied overlap \(r=1/2\) gives
+\(\arccos(\sqrt r)/2=\pi/8\) and \(\mathrm{artanh}(r)=\ln(3)/2\).
+Neither the averaging nor the trace supplies that overlap.
+
+\subsection{Predictions of this version (as of 20 December 2026)}
 \label{sec:open-predictions}
 
-Version 1.11.0 of the article states the model of Companion v5.15.0 (\cite{QSC}; Version DOI \href{https://doi.org/10.5281/zenodo.25303952}{doi:10.5281/zenodo.25303952}; predecessor v5.14.0,
-\href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578}), as of 16~December 2026; the German preprint 0.14.0
-\cite{QS-preprint-de} records the same register. The full dated register, with deciding experiments, deadlines and refutation criteria, is
-layer \rnd{v5-r135} of the Companion (machine-readable form \nolinkurl{qam/recipes/data/register_v5_15_0.json}), which is authoritative. It succeeds the register of v5.14.0 (\rnd{v5-r113}).
+Version 1.12.0 and German preprint 0.15.0 use Companion v5.16.0,
+layer \rnd{v5-r137} (\nolinkurl{qam/recipes/data/register_v5_16_0.json}).
+The published predecessor is v5.15.0~\cite{QSC}, layer \rnd{v5-r135}.
 All $27$ of its prediction rows and all dependency rows are carried over unchanged, no row is added or withdrawn, and the binding wording of each row stays
 that of \rnd{r80}.3 and \rnd{r81}.8 and, for the row H125, that of \rnd{v5-r28}; no measurement is used to refit a row. The setting Z4, the strength of the copy currents, stays
 the share $\lambda=\tfrac23$ ($\kappa=0.064625$), as decided by the author on 15~December 2026; the exchange for $\lambda=1/\sqrt2$ considered in \rnd{v5-r83} (k843) is not applied,
@@ -230,7 +262,7 @@ $m_W$ & $80.3615\pm0.0018$\,GeV & H15 & $\gamma_L$ (mutual Lorentz factor of M a
 $m_\tau$ & $1776.969$\,MeV (Koide; not blind); alternative $1777.134$\,MeV & H227; H102 & $K=\tfrac23$ postulate, fixed as a reading under the swap $X$ (H317, H322), exact from the equal standing of the frames and one set sign, not adjusted (H386), lightlike in the plane $(1,J)$ (rewriting, H471, H472); $m_e$, $m_\mu$ measured; the alternative post hoc\\
 \bottomrule
 \end{tabularx}
-\caption{Predictions of version 1.11.0, as of 16 December 2026 (Companion v5.15.0, register \rnd{v5-r135}; rows and values those of \rnd{r80} with
+\caption{Predictions of version 1.12.0, as of 20 December 2026 (Companion v5.16.0, register \rnd{v5-r137}; rows and values those of \rnd{r80} with
 \rnd{r81}.8, unchanged in \rnd{r85} with \rnd{r86}.14, in \rnd{v5-r05}, in \rnd{v5-r18}, in \rnd{v5-r28} (with the corrected quadrant of the row $\delta_{\rm CP}$), in \rnd{v5-r43}, in \rnd{v5-r78} and in \rnd{v5-r113}; H112 and H105 as in the text). The rows are not independent: H15, H46 and H96 share the counting core; H9, H96 and H112 share
 $\bsym^2$; the readings of each angle exclude one another (the minimal and the copy-model value of $\theta_{12}$ are two points of one family,
 $a=0$ and $a=-31.13^\circ$); the copy-model values come from one computation (variant V1 of H261), are not blind and count only against data
@@ -263,7 +295,7 @@ Recorded in \rnd{v5-r113}, and likewise not registered: the closing number of th
 Recorded in \rnd{v5-r135}, and likewise not registered: the edge law $\sin\theta^*=1/(4\lambda)$ of the penalty and the rapidity $\tfrac12\ln3$ of its full-stability point $\lambda=\tfrac14$ (H605, H607), which fix no $\lambda$ and no $\beta$; the near hits $|\mu|^{1/3}=0.2503626$ at $\gamma_T$ (H612, H613) and the closenesses $\gamma_P\approx\bsym/2$ and $\gamma_M/\gamma_P\approx\sqrt3/2$ (H614, H616), none an identity; the Moran dimensions of the kernel ladder (H618); the three-gap order of the seam crossings of the light line (H619), which is kinematic; and the conditional first-passage steps $7$ and $25$ of the HC interferometer (\rnd{v5-r133}), which use $\bsym$ as an input and are no prediction.
 H125 is not adjusted. This version brings no new prediction and withdraws none; it changes no value and corrects none.
 
-\paragraph{Earlier registers.} Version 1.10.0 of 15~December 2026 (\href{https://doi.org/10.5281/zenodo.25220585}{10.5281/zenodo.25220585};
+\paragraph{Earlier registers.} Version 1.11.0 of 16~December 2026 (DOI 10.5281/zenodo.25303954) uses the same rows in \rnd{v5-r135}. Version 1.10.0 of 15~December 2026 (\href{https://doi.org/10.5281/zenodo.25220585}{10.5281/zenodo.25220585};
 Companion v5.14.0, \href{https://doi.org/10.5281/zenodo.25220578}{10.5281/zenodo.25220578}, register \rnd{v5-r113}), version 1.9.0 of 11~December 2026 (\href{https://doi.org/10.5281/zenodo.25072238}{10.5281/zenodo.25072238};
 Companion v5.13.0, \href{https://doi.org/10.5281/zenodo.25072237}{10.5281/zenodo.25072237}, register \rnd{v5-r78}), version 1.8.0 of 7~December 2026 (\href{https://doi.org/10.5281/zenodo.24949078}{10.5281/zenodo.24949078};
 Companion v5.12.0, \href{https://doi.org/10.5281/zenodo.24949080}{10.5281/zenodo.24949080}, register \rnd{v5-r43}), version 1.7.0 of 5~December 2026 (\href{https://doi.org/10.5281/zenodo.24867378}{10.5281/zenodo.24867378};
@@ -274,10 +306,10 @@ Companion v5.8.0, \href{https://doi.org/10.5281/zenodo.24685167}{10.5281/zenodo.
 Companion v5.7.0, register \rnd{r80} with \rnd{r81}.8) and version 1.2.0 of 28~November 2026
 (\href{https://doi.org/10.5281/zenodo.24632621}{10.5281/zenodo.24632621}; Companion v5.6.0, register \rnd{r75}) stay visible under their DOIs;
 their tables are reproduced as printed in Appendices~\ref{sec:changes-register1100}, \ref{sec:changes-register190}, \ref{sec:changes-register180}, \ref{sec:changes-register170}, \ref{sec:changes-register160}, \ref{sec:changes-register150}, \ref{sec:changes-register140}, \ref{sec:changes-register130}
-and~\ref{sec:changes-register120}. For measurements published before this version the register of 1.10.0 remains the test, before
+and~\ref{sec:changes-register120}. For measurements published before this version the register of 1.11.0 applies, before 16~December 2026 that of 1.10.0 remains the test, before
 15~December 2026 that of 1.9.0, before 11~December 2026 that of 1.8.0, before 7~December 2026 that of 1.7.0, before 5~December 2026 that of 1.6.0, before 4~December 2026 that of 1.5.0, before
 2~December 2026 that of 1.4.0, before 30~November 2026 that of 1.3.0 and before 29~November 2026 that of 1.2.0; since no value changed, a measurement published between versions
-1.3.0 and 1.11.0 tests the same numbers under the older version (the quadrant printed for H125 up to 1.6.0 was corrected in 1.7.0, not a value used by a test). The changes, each with its reason, are listed in
+1.3.0 and 1.12.0 tests the same numbers under the older version (the quadrant printed for H125 up to 1.6.0 was corrected in 1.7.0, not a value used by a test). The changes, each with its reason, are listed in
 Appendices~\ref{sec:changes-1110}, \ref{sec:changes-1100}, \ref{sec:changes-190}, \ref{sec:changes-180}, \ref{sec:changes-170}, \ref{sec:changes-160}, \ref{sec:changes-150}, \ref{sec:changes-140} and~\ref{sec:changes-130}. No row changes after a new measurement.
 
 \paragraph{Version rule.} By a standing rule of the author (28 November 2026; \rnd{r75}.1) every public version records its predictions with

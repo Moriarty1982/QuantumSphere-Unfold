@@ -268,7 +268,7 @@ The comparison is expected to report all 27 entries unchanged, none changed, new
 \texttt{consistent: true}, with both registers \texttt{frozen\_ok}. The table of changes has one row: all predictions and dependencies
 unchanged, with the reason \emph{model progress} and \texttt{values\_change: false}. The second command runs the 56 tests of the register
 recipe; they include the check of every frozen hash and of the QAM records. The latest register, and with it the default of the entry
-listing of the tools offered to a model, is v5.15.0; the default of their comparison is v5.14.0 against v5.15.0.
+listing of the tools offered to a model, is now v5.16.0. The comparison defaults to v5.15.0 against v5.16.0. The explicit arguments above reproduce the earlier comparison.
 \item The protocol layer refuses the call with an error that names the missing field (\texttt{request.mask\_union.right}); no MML
 request is built and nothing is run. \emph{Check:} \texttt{python -B mcp/check\_typed\_stdio.py} requires this refusal, together with
 refusals for an unknown operation, a wrong type and an unknown field, and ends with ``typed QAM stdio: release verification, MMA receipts,

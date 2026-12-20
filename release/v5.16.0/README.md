@@ -19,5 +19,5 @@ This is a retrospective exploration. No new blind prediction is claimed.
 
 ## Scope
 
-The candidate covers the English Companion. The previously published companion papers remain at their cited versions.
+The joint draft includes the German preprint 0.15.0, One Object, Three Frames 1.12.0 and the QAM paper 1.9.0. Their published predecessors are Zenodo records 25303951, 25303954 and 25303953 respectively. Before publication, add the four reserved DOIs and reciprocal metadata links, update the bibliographies and dates, and rebuild all four documents from the approved commit.
 The release metadata are in [the Zenodo draft](../zenodo/metadata_v5_16_0.json).
