@@ -82,7 +82,7 @@ FROZEN = {"v5.6.0": "7cb062c087c30c65f81c22647d068b1b337445af4bffac3140a34b3685a
           "v5.13.0": "dd252fa3a5df708428c6672381c45a03afdaaa3275f27796a4dc237960816fa9",
           "v5.14.0": "7109c5483160f383bae5f92432d61a910f56c0ae7c27b42de315501c9dc0cb38",
           "v5.15.0": "d16d39f01bd7e6af9ed9bf827d2e5fe907f071424091fe9eb74d971980e5f8de",
-          "v5.16.0": "5e4ead8baf59ef57e4c92e03b531fb5e04e29c546ad09ce61d8a6052c0126890"}
+          "v5.16.0": "b295ea3d9b86e64bbaba2c83b834738528cac469727208ae53224156b96f98e6"}
 # Keys hashed only when a register has them (v5.6.0 has none of them, so its hash is unchanged; v5.7.0 has no
 # not_registered, so its hash is unchanged too).
 OPTIONAL_HASHED = ("predecessor", "withdrawn", "changes", "not_registered")

@@ -1,6 +1,11 @@
 # Quantum Sphaera Companion v5.16.0
 
-Local release candidate prepared on 20 December 2026. No DOI has been reserved.
+Local release candidate prepared on 20 December 2026. All four version DOIs are reserved. The drafts are unpublished.
+
+- [Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434)
+- [Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435)
+- [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436)
+- [QAM 1.9.0](https://doi.org/10.5281/zenodo.25453437)
 The public reference remains [v5.15.0](https://doi.org/10.5281/zenodo.25303952).
 The research baseline is bf364791 (PRs #1007 and #1008). The final package commit and publication date remain open.
 
@@ -19,5 +24,6 @@ This is a retrospective exploration. No new blind prediction is claimed.
 
 ## Scope
 
-The joint draft includes the German preprint 0.15.0, One Object, Three Frames 1.12.0 and the QAM paper 1.9.0. Their published predecessors are Zenodo records 25303951, 25303954 and 25303953 respectively. Before publication, add the four reserved DOIs and reciprocal metadata links, update the bibliographies and dates, and rebuild all four documents from the approved commit.
-The release metadata are in [the Zenodo draft](../zenodo/metadata_v5_16_0.json).
+The joint draft includes the German preprint 0.15.0, One Object, Three Frames 1.12.0 and the QAM paper 1.9.0. Their published predecessors are Zenodo records 25303951, 25303954 and 25303953 respectively.
+
+Register hash before reservation: 5e4ead8baf59ef57e4c92e03b531fb5e04e29c546ad09ce61d8a6052c0126890. After entering the DOI: b295ea3d9b86e64bbaba2c83b834738528cac469727208ae53224156b96f98e6. Only the DOI field changed.
