@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 20.12.2026 · Veröffentlichung v5.16.0
+
+**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+
+Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
+
+[Paketquellstand e36264b1](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/e36264b1ddd21737c42355dc0629870f50975982) · [Release-Vermerk](../release/v5.16.0/README.md). Die vier GitHub-Tags zeigen auf denselben Commit. Alle 17 Paketdateien wurden geprüft.
+
 ## 16.12.2026 · Veröffentlichung v5.15.0 · Claude-Thread „Veröffentlichung vorbereiten“
 
 - **Modell:** Claude Opus 5.5 (Cloud-Thread), Denktiefe nicht dokumentiert; Tags/Releases per Remote Control auf dem Rechner des Autors. Tabelle: `llm/Modell-Einsatz.md`.

@@ -1,6 +1,8 @@
-# Kernkarte Quantum Sphaera — Stand v5.16.0 (in Vorbereitung)
+# Kernkarte Quantum Sphaera — Stand v5.16.0 (veröffentlicht)
 
-**Kandidat v5.16.0 (20.12.2026).** v5-r136 dokumentiert I9 zu HC-Sonden und Wandkontakt. Das Register v5-r137 übernimmt alle 27 Zeilen und Abhängigkeiten aus v5-r135. Die 6 Zahlen, 1 Bit und 8 Setzungen bleiben unverändert. OP1 bis OP5 bleiben offen. Die letzte öffentliche Version ist v5.15.0 (10.5281/zenodo.25303952).
+**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+
+Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
 
 Grundlage sind die Companion-Quellen bis v5-r137 und die Tests bis H619. Die gemittelte Kontaktstärke ist kein Nachweis einer physikalischen Restkohärenz. Siehe `notes/research/Seed_Liste.md` und `sources/research/parts/`.
 

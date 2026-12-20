@@ -2,9 +2,11 @@
 
 Dieses Wiki erschließt den **Quantum Sphaera Companion**: ein strukturorientiertes mathematisches Forschungsprojekt mit lokalen, bedingten und readout-abhängigen Aussagen. Es bietet Menschen und LLMs einen Einstieg, eine Quellenkarte und benannte Aussagegrenzen.
 
-**Öffentliche Baseline:** v5.14.0 vom 15. Dezember 2026 (Runden bis v5-r112, Vorhersage-Register v5-r113; Version-DOI 10.5281/zenodo.25220578).
-[Version-DOI](https://doi.org/10.5281/zenodo.24749833),
-[Zenodo-Paket](https://zenodo.org/records/24749833), Concept-DOI [10.5281/zenodo.19210728](https://doi.org/10.5281/zenodo.19210728). Vorgänger ist v5.8.0 ([DOI](https://doi.org/10.5281/zenodo.24685167)). Am selben Tag erschienen „Quantum Sphaera: Auf dem Weg zu einem gemeinsamen Rahmen für Materie, Eichstruktur und Raumzeitgeometrie“ 0.8.0 ([DOI](https://doi.org/10.5281/zenodo.24749856)), „One Object, Three Frames“ 1.5.0 ([DOI](https://doi.org/10.5281/zenodo.24749857)) und „What a Conclusion Rests On“ 1.2.0 ([DOI](https://doi.org/10.5281/zenodo.24749832)).
+**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+
+Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
+
+[Paketquellstand e36264b1](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/e36264b1ddd21737c42355dc0629870f50975982) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.16.0) · [Alle Versionen](https://doi.org/10.5281/zenodo.19210728) · [Vorgänger v5.15.0](https://doi.org/10.5281/zenodo.25303952)
 
 ## Einstieg
 

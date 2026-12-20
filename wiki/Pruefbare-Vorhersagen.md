@@ -1,5 +1,9 @@
 # Prüfbare Vorhersagen nach Experiment
 
+**Register vom 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [27 Vorhersagen mit Abhängigkeiten](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/v5.16.0/qam/recipes/data/register_v5_16_0.json)
+
+Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
+
 **Stand:** 04.12.2026. Diese Seite ordnet die offenen, festgeschriebenen Vorhersagen nach den Experimenten, die sie prüfen. Die verbindlichen Kriterien
 stehen in den Vorab-Notizen und auf [Vorhersagen und Tests](Vorhersagen-und-Tests). Die Empfindlichkeiten der Experimente sind **Richtwerte aus der
 Literatur** (Planungsangaben der Kollaborationen), im Repo nicht nachgerechnet. Ehrlicher Status: OP1 bis OP5 bleiben offen. φ = 0,0396 ist eine gemessene

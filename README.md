@@ -1,19 +1,24 @@
 # Quantum Sphaera Companion
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24749833.svg)](https://doi.org/10.5281/zenodo.24749833)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25453434.svg)](https://doi.org/10.5281/zenodo.25453434)
 
 Structure-first mathematical companion material for the Quantum Sphaera / Sphere Framework project.
 
 ## Current public release
 
-- Public version: `v5.9.0` (2026-12-02)
-- Version DOI: [`10.5281/zenodo.24749833`](https://doi.org/10.5281/zenodo.24749833) ([Zenodo record](https://zenodo.org/records/24749833))
-- Concept DOI: [`10.5281/zenodo.19210728`](https://doi.org/10.5281/zenodo.19210728)
-- Previous version: `v5.8.0`, DOI `10.5281/zenodo.24685167`.
-- Release package: full English Companion PDF (from v5.7.0 without a separate physics edition), source archive, database snapshot and manifests, available in the Zenodo record.
-- Frozen package source: `997c32edbddd6d345a533dc868b412100bd6e0c9` (merge of PR #592, tag `v5.9.0`). Later repository metadata updates do not change the deposited package.
-- Version 5.9.0 adds the research layers v5-r01 to v5-r05, with the dated prediction register v5-r05 (all rows of v5.8.0 unchanged); see [the release record](release/v5.9.0/README.md). Publication does not close any open problem or guard.
-- Published on the same day and cross-linked: German preprint 0.8.0 ([`10.5281/zenodo.24749856`](https://doi.org/10.5281/zenodo.24749856)), "One Object, Three Frames" 1.5.0 ([`10.5281/zenodo.24749857`](https://doi.org/10.5281/zenodo.24749857)) and the QAM paper "What a Conclusion Rests On" 1.2.0 ([`10.5281/zenodo.24749832`](https://doi.org/10.5281/zenodo.24749832)).
+**[Quantum Sphaera Companion v5.16.0](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.16.0)** · 20 December 2026 · [Zenodo record](https://zenodo.org/records/25453434) · [Version DOI 10.5281/zenodo.25453434](https://doi.org/10.5281/zenodo.25453434) · [All versions](https://doi.org/10.5281/zenodo.19210728)
+
+Layer v5-r136 examines two probes at the Heisenberg compensator. The phase-averaged contact strength is half the peak value. The physical coherence factor remains open. The [v5-r137 register](qam/recipes/data/register_v5_16_0.json) preserves all 27 predictions and their dependencies from [v5.15.0](https://doi.org/10.5281/zenodo.25303952).
+
+The [seven release files](release/v5.16.0/README.md) include the full English Companion PDF, source archive, database, manifests, README and checksums. The [package source](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/e36264b1ddd21737c42355dc0629870f50975982) is the merge of PR #1009.
+
+| Related publication | Release | Zenodo |
+|---|---|---|
+| German preprint 0.15.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.15.0) | [10.5281/zenodo.25453435](https://doi.org/10.5281/zenodo.25453435) |
+| One Object, Three Frames 1.12.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/physics-paper-v1.12.0) | [10.5281/zenodo.25453436](https://doi.org/10.5281/zenodo.25453436) |
+| What a Conclusion Rests On 1.9.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/qam-paper-v1.9.0) | [10.5281/zenodo.25453437](https://doi.org/10.5281/zenodo.25453437) |
+
+## Development history
 
 Version 5 introduces the database-backed document architecture: registered
 statements, immutable content versions, dependencies, open guards and ordered
@@ -52,7 +57,7 @@ escapes this, but its size enters only through the horizon counting rule,
 whose weight two is chosen. The conditional tau-mass value is therefore a
 joint test of core reading, counting rule and area spectrum.
 
-The package was published by the author and its eight files, checksums,
+The v5.4.0 package was published by the author and its eight files, checksums,
 version relations and full-document preview were verified against the
 uploaded candidate. The complete argument graph remains under review;
 publication does not close the scientific guards. See
