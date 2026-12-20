@@ -140,3 +140,13 @@ Ideen des Autors oder aus Sitzungen, die nicht jetzt verfolgt werden, aber wiede
 - **Stand:** festgehalten (02.12.2026). H350 (k577, widerlegt): Planck-Spalt + Masse aus M allein zu schwach unterdrückt (Stärke 10⁻³–0,6);
   zulässig erst ab ω·ε ≥ 14 (m₀) bzw. 2,1 (m_gap); neuer Auslöser: eine nicht gesetzte Zahl für ω·ε.
   H351 (k578): mit ω aus H301 passt ein Planck-Spalt nicht (ω·ε ≈ 4·10⁻¹⁸); nötig wäre ein elektroschwacher Spalt (8·10⁻¹⁸–3·10⁻¹⁶ m).
+
+## I9: Lichtstrahl als zentrales Objekt im Zwei-Sonden-Experiment (OP5)
+
+- **Idee des Autors:** Das bisher als schwer vorgestellte zentrale Objekt könnte selbst ein Lichtstrahl mit Ruhemasse null und
+  im Gedankenexperiment unendlicher Energie sein. Er läuft beispielsweise von oben nach unten durch die Anordnung.
+  Bei t = 0 passiert der Strahl den Mittelpunkt der Anordnung. Genau dann messen beide Sonden gleichzeitig.
+- **Auslöser:** Bei der nächsten Untersuchung der Quelle oder der gleichzeitigen Auslesung beider Sonden diese Variante aufgreifen.
+- **Offen:** Welche Rolle spielt die Durchgangsrichtung für die beiden Messsignale? Lässt sich der vorgeschlagene Grenzfall
+  aus einem Lichtpuls endlicher Energie durch den Grenzübergang E → ∞ sinnvoll definieren?
+- **Stand:** [I9-Erkundung](../i9_sonden_hc/README.md) mit bedingten Ergebnissen. OP5 bleibt offen.
