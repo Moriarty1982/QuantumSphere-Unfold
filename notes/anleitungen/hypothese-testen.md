@@ -82,6 +82,19 @@ not_blind: [<Grund>, <Grund>]
 ```
 Commit: `HNN bestaetigt|widerlegt: <Kurzinhalt>`.
 
+## 4a. QAM-Akte und MMA-Quittung (Pflicht ab 21.12.2026)
+Nach Ergebnis-Notiz, Rechnung und Wolfram-Gegenprobe im Ordner des Tests:
+```
+python -m qam.tools.htest_record make notes/research/<thema>_hNNN --test HNNN --compare vergleich.json
+```
+`vergleich.json` nennt die Zahlen, in denen Python-Ausgabe und Wolfram-Ausgabe übereinstimmen müssen (Format und Beispiel in
+`qam/recipes/README_htest.md`). Das Werkzeug hasht alle Dateien des Tests, lässt das MMA-Rezept `htest.check` laufen und legt unter
+`qam/` die MML-Anfrage, die Quittung und die QAM-Akte `HNNN.qam` ab (prüfbar mit `qamcheck`). Status `continue` heißt: Dateien wie
+deklariert, Werte gleich, Blindheits-Kopf und Urteil vorhanden, Gegenprobe da. `guard` nennt, was fehlt; nicht wegdrücken, sondern
+nachholen oder offen in der Ergebnis-Notiz vermerken. Ohne Gegenprobe nur mit `--no-cross-check "<Grund>"`. Den Ordner `qam/` im selben
+Commit wie die Ergebnis-Notiz mitnehmen; die CI prüft ihn (`htest_record verify`, `qamcheck`). Die Quittung ist Buchführung, keine
+Herleitung, und schließt kein offenes Problem.
+
 ## 5. Nachtragen
 - Seed-Liste (`notes/research/Seed_Liste.md`, Maßstab seit H347): In der Vorab-Notiz steht, welchen Eintrag der Test senken könnte; in der
   Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Bei einer Änderung die Liste im selben PR fortschreiben.
