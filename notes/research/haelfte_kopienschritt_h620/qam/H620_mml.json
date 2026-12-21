@@ -1,0 +1,176 @@
+{
+ "id": "htest_h620",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H620",
+  "files": [
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/Ergebnis_H620_Haelfte_aus_Kopienschritt.md",
+    "role": "ergebnis",
+    "sha256": "192295f725b5cb16e6b7a9ed64a5131c8c7630d6b12c2da821e23c162ac7074a"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/Vorab_H620_Haelfte_aus_Kopienschritt.md",
+    "role": "vorab",
+    "sha256": "2584dee8e7e1c95e36f9d09e50aaf82e69eaba9bd2bb6d837dccf2a504d8189b"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+    "role": "output",
+    "sha256": "34dd8ad487fb68125d68dc7b5a586b8e708cf3195318ee86bb512d89137109a8"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893_out_lauf1_abgebrochen.txt",
+    "role": "output",
+    "sha256": "b530547d86eb7f8822a2024f2e0076dd4090763ca3f4a6a95c86772d3c78dce2"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893_test_h620.py",
+    "role": "script",
+    "sha256": "185690c0bb77e82ef558f87f865652775196cb70c434b239c0b56a22b21e9e34"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "532e979c422099f549b41db9aaf195dffe16fe13edc9cf2dcc7f78855d7cc6fd"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "6b94f548a6c0e9bf6556e675e8a427718ba923d825629722af4ee268da57041c"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893c_nachtrag.py",
+    "role": "nachtrag",
+    "sha256": "3b6e38eb275c2abdd2c97391ed5d3ab9fbb27bc71cd57213e5173bda88b4bd5b"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893c_out.txt",
+    "role": "nachtrag",
+    "sha256": "88620de275c31ae534bf5daa3f160495e5253bf4f304383cd68e042a6a6c55d9"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/vergleich.json",
+    "role": "output",
+    "sha256": "1d949fb5e7dd76eca0b76fcbd476570b048fb56c7096e1d2cb5ae3d6d19baff1"
+   }
+  ],
+  "compare": [
+   {
+    "name": "woerter_e0",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "Wörter Länge 1\\.\\.5: e = 0 mod 3: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": "\\{e0 -> ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "woerter_ne",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "Wörter Länge 1\\.\\.5: .*e != 0 mod 3: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": " ne -> ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "treffer_halb_e0",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "mit e = 0 mod 3: ([0-9]+) \\(davon"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": "half_e0 -> ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "treffer_halb_ne",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "mit e != 0 mod 3: ([0-9]+) von"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": "half_ne -> ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "treffer_halb_ufrei",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "davon U-frei: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": "ufree_half -> ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "wandtausch_ne",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "gleicher Gram-Matrix: e != 0 mod 3: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": "c1_ne -> ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "wandtausch_e0",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "gleicher Gram-Matrix: .*e = 0 mod 3: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": "c1_e0 -> ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "gram_rang",
+    "main": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+     "pattern": "Rang ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+     "pattern": "Rang ([0-9]+)"
+    },
+    "abs": "0"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/haelfte_kopienschritt_h620/Ergebnis_H620_Haelfte_aus_Kopienschritt.md": null,
+    "notes/research/haelfte_kopienschritt_h620/Vorab_H620_Haelfte_aus_Kopienschritt.md": "6c5540b",
+    "notes/research/haelfte_kopienschritt_h620/k893_out.txt": null,
+    "notes/research/haelfte_kopienschritt_h620/k893_out_lauf1_abgebrochen.txt": "15507da",
+    "notes/research/haelfte_kopienschritt_h620/k893_test_h620.py": "15507da",
+    "notes/research/haelfte_kopienschritt_h620/k893b_gegenprobe.wl": null,
+    "notes/research/haelfte_kopienschritt_h620/k893b_out.txt": null,
+    "notes/research/haelfte_kopienschritt_h620/k893c_nachtrag.py": null,
+    "notes/research/haelfte_kopienschritt_h620/k893c_out.txt": null,
+    "notes/research/haelfte_kopienschritt_h620/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

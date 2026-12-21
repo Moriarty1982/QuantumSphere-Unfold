@@ -1,0 +1,73 @@
+== Teil a (exakt, nicht blind) ==
+PASS U^3 = -1, U orthogonal, U = exp(2 pi G/3) (G^2-Form)
+PASS U f = f/2 + sqrt(3) l/2, U l = l/2 - sqrt(3) f/2
+PASS D f = f, D l = -l (psi ist D-neutral)
+U(x)U auf Sym^2 in Basis (psi, (ff-ll)/sqrt2, (ff+ll)/sqrt2): [[-1/2, sqrt(3)/2, 0], [-sqrt(3)/2, -1/2, 0], [0, 0, 1]]
+PASS U(x)U = Drehung um 2 pi/3 in der Ebene, Eins auf (ff+ll)/sqrt2
+r(U) = -1/2  r(U^-1) = -1/2
+PASS r(U) = r(U^-1) = -1/2
+Gram(psi_0, psi_1, psi_2) = [[1, -1/2, -1/2], [-1/2, 1, -1/2], [-1/2, -1/2, 1]] Rang 2
+PASS Summe psi_0 + psi_1 + psi_2 = 0, Gram Rang 2, Nebendiagonale -1/2
+== Teil b (blind): Wortsuche ==
+Wörter Länge 1..5: e = 0 mod 3: 3352, e != 0 mod 3: 5978
+Treffer |r| = 1/2 mit e = 0 mod 3: 202 (davon U-frei: 0)
+  kürzeste: [('UDu', np.float64(0.5000000000000003)), ('uDU', np.float64(0.5000000000000003)), ('BUBu', np.float64(-0.5000000000000003)), ('BUCu', np.float64(0.5000000000000003)), ('BuBU', np.float64(-0.5000000000000003)), ('BuCU', np.float64(0.5000000000000003)), ('CUBu', np.float64(0.5000000000000003)), ('CUCu', np.float64(-0.5000000000000003))]
+Treffer |r| = 1/2 mit e != 0 mod 3: 1304 von 5978 Anteil 0.218133
+  kürzeste: [('U', np.float64(-0.5000000000000002)), ('u', np.float64(-0.5000000000000002)), ('DU', np.float64(0.5000000000000002)), ('Du', np.float64(0.5000000000000002)), ('UD', np.float64(0.5000000000000002)), ('UU', np.float64(-0.5000000000000003)), ('uD', np.float64(0.5000000000000002)), ('uu', np.float64(-0.5000000000000003))]
+Verteilung |r| (e != 0 mod 3), häufigste 12 Werte:
+   |r| = 0.000000000 : 1580 (0.2643)
+   |r| = 0.500000000 : 1304 (0.2181)
+   |r| = 0.115470054 : 1144 (0.1914)
+   |r| = 0.033333333 : 1114 (0.1863)
+   |r| = 1.000000000 : 202 (0.0338)
+   |r| = 0.066666667 : 128 (0.0214)
+   |r| = 0.020000000 : 86 (0.0144)
+   |r| = 0.320000000 : 40 (0.0067)
+   |r| = 0.311111111 : 32 (0.0054)
+   |r| = 0.142222222 : 28 (0.0047)
+   |r| = 0.160000000 : 26 (0.0043)
+   |r| = 0.002222222 : 24 (0.0040)
+   verschiedene Werte: 58
+Verteilung |r| (e = 0 mod 3), häufigste 12 Werte:
+   |r| = 0.000000000 : 1407 (0.4197)
+   |r| = 0.066666667 : 624 (0.1862)
+   |r| = 1.000000000 : 592 (0.1766)
+   |r| = 0.500000000 : 202 (0.0603)
+   |r| = 0.115470054 : 136 (0.0406)
+   |r| = 0.033333333 : 128 (0.0382)
+   |r| = 0.355555556 : 34 (0.0101)
+   |r| = 0.031111111 : 30 (0.0089)
+   |r| = 0.160000000 : 24 (0.0072)
+   |r| = 0.622222222 : 22 (0.0066)
+   |r| = 0.004444444 : 21 (0.0063)
+   |r| = 0.080000000 : 20 (0.0060)
+   verschiedene Werte: 53
+FAIL H620b: kein Wort mit e = 0 (mod 3) hat |r| = 1/2
+== Teil c1 (blind): Wandrichtungen A- = k A+ Omega auf E4 ==
+Gram (A- E4)^T (A- E4) = [[0.25, 0.0, -0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [-0.0, 0.0, 0.25, 0.0], [0.0, 0.0, 0.0, 0.0]]
+Gram (A+ E4)^T (A+ E4) = [[0.0, 0.0, 0.0, 0.0], [0.0, 0.25, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.25]]
+Wörter mit gleicher Gram-Matrix: e != 0 mod 3: 1292, e = 0 mod 3: 714
+  kürzeste e != 0: ['DU', 'Du', 'UD', 'uD', 'BDU', 'BDu', 'BUD', 'BuD']
+  kürzeste e = 0 : ['D', 'BD', 'CD', 'DB', 'DC', 'BBD', 'BCD', 'BDB']
+FAIL H620c1: Wandtausch nur durch Wörter mit e != 0 (mod 3)
+== Kontrolle: 2000 Haar-Matrizen O(16), Saat 620 ==
+Anteil mit ||r| - 1/2| < 1e-3: 0 von 2000; max |r| = 0.3723, Median |r| = 0.0457
+== Exakte Stichprobe (sympy) ==
+r(U) = -1/2
+r(u) = -1/2
+r(UU) = -1/2
+r(B) = 0
+r(C) = 0
+r(D) = -1
+r(T) = -1/15
+r(BU) = 0
+r(TU) = 1/30
+r(UT) = 1/30
+r(UTU) = 1/30
+r(UDu) = 1/2
+r(uDU) = 1/2
+r(BUBu) = -1/2
+r(BUCu) = 1/2
+r(DU) = 1/2
+r(Du) = 1/2
+PASS 6, FAIL 2
