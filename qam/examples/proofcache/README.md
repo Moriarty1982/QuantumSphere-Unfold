@@ -9,10 +9,10 @@ Damit wird Rattles Bootstrap (https://github.com/anthropics/rattle) gecacht, ohn
 | `qzfs.py` | der Speicher |
 | `memo.py` | Schritt-Memo: als `$ANTT` (Stufe 1) und als `$RUN_UNDER` (Stufen 2–5) |
 | `qam_bootstrap.sh` | `bootstrap.sh` mit Speicher (Stufe 0 inhaltsadressiert, Memo, AnTT-Cache bleibt erhalten) |
-| `qam_keys.sh` | Schlüssel K0 und Salz, gemeinsam für beide Skripte |
+| `qam_keys.sh` | Schlüssel K0, Salz für Stufe 1 (nur Build-ID von antt; die Bibliotheken gehen je Schritt in den Schlüssel ein) und grobes Salz für die Stufen 2–5 |
 | `ingest_baseline.sh` | Stand eines normalen, angehaltenen Laufs in den Speicher übernehmen |
 | `qam_snapshot.py` | Kommandozeile: save, restore-latest, ingest-stage1, scrub, report |
-| `run_timed.py` | Build mit Zeitstempel je Zeile, nach einer Frist angehalten |
+| `run_timed.py` | Build mit Zeitstempel je Zeile, nach einer Frist oder an einem Haltepunkt (`--stop-on`) angehalten |
 | `antt_experiment.py` | kleines AnTT-Experiment auf `antt/lib` (kalt, warm, Änderung, zweites Projekt, Scrub) |
 | `test_qzfs.py`, `test_memo.py` | Tests ohne AnTT (CI) |
 

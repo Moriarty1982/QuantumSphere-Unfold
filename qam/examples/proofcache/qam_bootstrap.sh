@@ -9,7 +9,7 @@
 #            bei Treffer werden genau dieselben Bytes zurueckgelegt (gleiche Build-ID, also bleibt auch
 #            antts eigener Beweis-Cache gueltig).
 #   Stufe 1  jeder antt-Prozess von stage0.sh laeuft ueber memo.py (Schluessel: Inhalt des Moduls und seiner
-#            Importe, Build-ID, Bibliotheks-Hash). antts Cache-Ordner wird nicht weggeworfen, sondern
+#            Importe, Build-ID, je eingehaengter Bibliothek ein Hash). antts Cache-Ordner wird nicht weggeworfen, sondern
 #            aus dem letzten Schnappschuss zurueckgeholt (antt prueft selbst, ob ein Artefakt noch gilt).
 #   Stufe 2-5 jeder Compiler-Schritt laeuft ueber memo.py als RUN_UNDER.
 # Nach jedem Lauf (auch angehalten) legt qam_snapshot.py den Stand als Schnappschuss mit Merkle-Wurzel ab.
@@ -39,7 +39,8 @@ fi
 generate_sources
 bootstrap/mounts/generate.sh
 
-export QAM_SALT=$(qam_salt)
+export QAM_SALT=$(qam_salt) QAM_LIBS_FROZEN=$store/libs-frozen-$$.json
+rm -f "$QAM_LIBS_FROZEN"
 echo "  Salz $QAM_SALT"
 
 echo "Stage 1"
@@ -51,7 +52,7 @@ export QAM_REAL_ANTT=$PWD/build/cargo/release/antt ANTT=$PWD/build/qam-antt
 compile_with_antt build/stage1/bootstrap
 qzfs save antt-cache "$ANTT_CACHE_DIR" || true
 
-export RUN_UNDER=$PWD/build/qam-step
+export RUN_UNDER=$PWD/build/qam-step QAM_SALT=$(qam_step_salt)
 echo "Stage 2"
 compile_with_prover build/stage1/bootstrap build/stage2
 build_image

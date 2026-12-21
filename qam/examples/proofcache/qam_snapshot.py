@@ -12,14 +12,15 @@ Speicher: ``$QAM_STORE``.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
 import time
 from pathlib import Path
 
-from qam.examples.proofcache.memo import Memo, antt_key
-from qam.examples.proofcache.qzfs import QZFS, StoreError
+from qam.examples.proofcache.memo import Memo, antt_parts
+from qam.examples.proofcache.qzfs import QZFS, StoreError, canonical
 
 
 def store():
@@ -29,6 +30,12 @@ def store():
 def latest(s, prefix):
     cands = [n for n in s.snaps() if n.startswith(prefix + '-')]
     return max(cands, key=lambda n: s.load_snap(n)['meta'].get('time', 0)) if cands else None
+
+
+def ingest_one(m, args, salt):
+    parts = antt_parts(args, salt, m.lib_hash)
+    m.remember_parts(f'{args[0]} {args[-2] if args[0] == "nf" else args[-1]}', parts)
+    return hashlib.sha256(canonical(parts).encode()).hexdigest()
 
 
 def ingest_stage1(work, salt):
@@ -43,7 +50,7 @@ def ingest_stage1(work, salt):
             continue
         args = ['nf', '--whole', '--step-limit', '400000000000', '--memory-limit', '256GiB',
                 str(step), 'value']
-        key = antt_key(args, salt)
+        key = ingest_one(m, args, salt)
         h, _ = m.store.put_bytes(out.read_bytes())
         m.record(key, {'stdout': h, 'seconds': None, 'cmd': 'nf', 'file': str(step), 'ingested': True})
         n_nf += 1
@@ -53,7 +60,7 @@ def ingest_stage1(work, salt):
         if not nxt_done:
             continue
         args = ['check', '--step-limit', '400000000000', str(mod)]
-        key = antt_key(args, salt)
+        key = ingest_one(m, args, salt)
         h, _ = m.store.put_bytes(log.read_bytes())
         m.record(key, {'stdout': h, 'seconds': None, 'cmd': 'check', 'file': str(mod), 'ingested': True})
         n_check += 1
