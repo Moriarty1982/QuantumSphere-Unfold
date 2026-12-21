@@ -412,6 +412,35 @@ class Stage4(unittest.TestCase):
         self.assertEqual(receipt["mma_status"], "reject")
         self.assertEqual(receipt["result"]["steps"], [])
 
+    def test_match_and_if_steer_which_requests_run(self):
+        request, receipt = self.run_file(self.RUN / "steer.mml2")
+        self.assertEqual(receipt["mma_status"], "continue", receipt["errors"] + receipt["obligations"])
+        result = receipt["result"]
+        self.assertEqual([(s["id"], s["mma_status"]) for s in result["steps"]],
+                         [("steer_001", "guard"), ("steer_003", "continue"), ("steer_004", "continue")])
+        self.assertEqual(result["skipped"], [{"id": "steer_002", "instruction": "READOUT"},
+                                             {"id": "steer_005", "instruction": "RUN_HCOP"}])
+        self.assertEqual([m["arm"] for m in result["matches"]], ["_"])
+        self.assertEqual([i["arm"] for i in result["ifs"]], ["then"])
+        stored = {row[0] for row in self.db.execute("SELECT receipt_hash FROM mma_receipts")}
+        self.assertEqual(len(stored), 4)                     # three steps and the program, nothing from skipped arms
+        self.assertEqual(self.replay(request, receipt)["receipt_hash"], receipt["receipt_hash"])
+
+    def test_plan_lists_requests_per_arm(self):
+        plan = check_file(self.RUN / "steer.mml2")
+        self.assertEqual([d["requests"] for d in plan["dispatches"]],
+                         [{"continue": ["steer_002"], "_": ["steer_003"]}, {"then": ["steer_004"], "else": ["steer_005"]}])
+
+    def test_rolled_back_branch_still_runs_and_keeps_its_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "trial.mml2"
+            path.write_text(HEAD + 'branch trial { let t = readout "z3.copy-rule" { assignment: list[0, 0, 1] }; } '
+                                   'rollback;\n', encoding="utf-8")
+            _, receipt = self.run_file(path)
+        step, = receipt["result"]["steps"]
+        self.assertEqual((step["branch"], step.get("rolled_back"), step["mma_status"]), (["trial"], True, "guard"))
+        self.assertEqual(receipt["mma_status"], "guard")
+
     def test_hcop_static_rule(self):
         r = 'let r = route(normalize(handoff(capture(1, "t"))), true);\n'
         ok = check_source(HEAD + r + 'let x = return_op(resolve(compare(r, 1/10, 1/20), 1/100, true));\n'

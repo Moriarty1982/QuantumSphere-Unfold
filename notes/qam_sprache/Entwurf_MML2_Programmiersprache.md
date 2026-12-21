@@ -445,3 +445,18 @@ Das ist die Freigabe für die neuen Instruktionen in `readout_db.py` aus Abschni
   wird kein Zweig ausgewählt, die Rangfolge ist nur ein Merker. Der Plan steht vor der Ausführung fest: ein `match` schaltet keine Schritte
   um, und Schritte in einem zurückgerollten Zweig laufen trotzdem (Aussagen verworfen, Quittungen bleiben). Kein offenes Problem wird
   dadurch geschlossen (OP1–OP5, C5, C6/T2 offen).
+
+## 17. Weichen steuern die Schritte (21.12.2026)
+
+Auftrag des Autors vom 21.12.2026 („mach das“: `match` soll steuern, welche Schritte laufen).
+
+- **Ausführung beim Auswerten.** `RUN_PROGRAM` führt eine Anfrage jetzt aus, wenn die Auswertung sie erreicht, nicht mehr alle Anfragen
+  vorab. Damit ist jede Quittung allem bekannt, was danach kommt.
+- **`match` und `if` auf eine Quittung** wählen ihren Arm an der echten Quittung; nur der gewählte Arm führt seine Anfragen aus. Die anderen
+  Arme werden weiter typgeprüft, ihre Anfragen stehen in der Programm-Quittung unter `skipped` und werden weder ausgeführt noch abgelegt.
+  Der übersetzte Plan nennt je Weiche die Anfragen jedes Arms (`dispatches[].requests`). Beispiel `qam/lang/examples/run/steer.mml2`.
+- **Statusregel ergänzt:** Bleibt ein `match` oder `if` nach dem Lauf unentschieden, endet das Programm mit guard.
+- **Zurückgerollte Zweige** laufen weiter als Versuch (CLONE … ROLLBACK): ihre Schritte tragen `branch` und `rolled_back`, ein guard darin
+  zählt weiter (ein guard geht nie verloren).
+- **Grenze.** Argumente von Anfragen müssen weiter zur Übersetzungszeit feststehen: eine Quittung wählt zwischen Anfragen, berechnet aber
+  keine neue. Replay reproduziert die Programm-Quittung bitgenau.

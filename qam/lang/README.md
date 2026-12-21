@@ -203,16 +203,21 @@ python -m qam.tools.readout_db receipt RECEIPT_HASH --replay --summary
 
 `run` builds one MMA request `RUN_PROGRAM` with the program text (`arguments.source`, optional `file`) and runs it
 through the existing adapter (`--db`, default `build/mml2/qam.sqlite3`; `--context`; `--request OUT` writes the request).
-MMA compiles the program, executes every request of the plan as a step (READOUT, SEARCH_ROUTE, RUN_TAPE, RUN_QTAPE,
-RUN_HCOP; `RUN_PROGRAM` does not nest), stores each step receipt, and then evaluates the post-conditions (`check`) and
-the dispatches (`match`) against the real step receipts. The program receipt records the source hash, the language
+MMA compiles the program and evaluates it again in run mode: a request (READOUT, SEARCH_ROUTE, RUN_TAPE, RUN_QTAPE,
+RUN_HCOP; `RUN_PROGRAM` does not nest) is executed and its receipt stored when the evaluation reaches it, so every
+`check`, `match` and `if` after it is decided on the real receipt. A `match` or `if` on a receipt steers which requests
+run: only the chosen arm executes its requests; the other arms are still type-checked and their requests are listed
+under `skipped` (example `examples/run/steer.mml2`). The compiled plan lists the requests of each arm under
+`dispatches[].requests`. Requests inside a rolled-back `branch` do run (a trial); their steps carry `branch` and
+`rolled_back`, and their guard still counts. The program receipt records the source hash, the language
 hash (SHA-512 over `qam/lang/*.py`), the kernel, every step (id, instruction, receipt hash, status), every check with
-its outcome, every dispatch with the chosen arm, and which step receipts the program read.
+its outcome, every `match` and `if` with the chosen arm, the skipped requests, and which step receipts the program
+read.
 
 Status rule of the program receipt:
 
 - `reject`: compile errors, or a failed `check … else reject`;
-- `guard`: a failed `check … else guard`, a check that cannot be decided, or a step that ended `guard`/`reject` while
+- `guard`: a failed `check … else guard`, a check, `match` or `if` that cannot be decided, or a step that ended `guard`/`reject` while
   the program never reads its `.status`;
 - `continue`: otherwise. Reading `.status` (in a `check` or `match`) is how a program takes responsibility for a guard.
 
@@ -235,8 +240,9 @@ never reaches RETURN_OP. Route tag and entry flag are never changed
 - Bookkeeping only: no physics, units or truth of a map is checked. A passing program closes no open problem
   (OP1–OP5, C5, C6/T2 stay open).
 - `compile` produces static requests only (partial evaluation); post-conditions and dispatches are evaluated by
-  `RUN_PROGRAM`. The plan is fixed before execution: a `match` does not switch which steps run, and steps inside a
-  rolled-back branch are still executed (their statements are discarded, their receipts stay).
+  `RUN_PROGRAM`. Effect arguments must still be known at compile time, so a receipt can choose between requests but
+  not compute a new one. Steps inside a rolled-back branch are executed (their statements are discarded, their
+  receipts and guards stay).
 - The set premises a recipe reports at run time are not yet matched against the kernel by the compiler; name them
   with `with:`.
 - Codegen covers the pure subset (see stage 3). The Wolfram counter-check runs outside CI; its output is stored.

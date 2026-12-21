@@ -114,6 +114,10 @@ def run(args):
             print(f"check line {c['line']}: {c['holds']} ({c['on_failure']}) {c['message'] or c['condition']}")
         for m in result.get("matches", []):
             print(f"match line {m['line']}: {m['subject']} = {m['value']} -> arm {m['arm']}")
+        for i in result.get("ifs", []):
+            print(f"if line {i['line']}: {i['condition']} = {i['value']} -> {i['arm']}")
+        for k in result.get("skipped", []):
+            print(f"skipped {k['id']} {k['instruction']} (arm not chosen)")
         for o in receipt["obligations"]:
             print(f"obligation: {o}")
         for e in receipt["errors"]:
