@@ -8,8 +8,10 @@ import unittest
 from pathlib import Path
 
 import json
+import shutil
 
-from qam.examples.proofcache.memo import LibraryHashes, antt_key, antt_parts, step_key, why_changed
+from qam.examples.proofcache.memo import (Fingerprints, LibraryHashes, antt_key, antt_parts, step_key, strace_paths,
+                                          trace_deps, trace_holds, why_changed)
 
 ANTT_ARGS = ['nf', '--whole', '--step-limit', '400000000000', '--memory-limit', '256GiB',
              '--process-memory', '4GiB', 'src/StepA.antt', 'value']
@@ -123,6 +125,92 @@ class LibraryKeyTest(unittest.TestCase):
         self.assertEqual(LibraryHashes(frozen=frozen)(lib), h1)
         frozen.unlink()
         self.assertNotEqual(LibraryHashes(frozen=frozen)(lib), h1)
+
+
+class TraceTest(unittest.TestCase):
+    """Spur-Schluessel: Pfade aus strace lesen, Fingerabdruecke pruefen."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_strace_paths(self):
+        r = str(self.root)
+        text = (f'12  openat(AT_FDCWD<{r}>, "src/A.antt", O_RDONLY|O_CLOEXEC) = 3<{r}/src/A.antt>\n'
+                f'12  newfstatat(AT_FDCWD<{r}>, "/x/lib/src/Bool/\\303\\227_prop.antt", {{...}}, 0) = 0\n'
+                f'13  statx(5<{r}/lib>, "Missing.antt", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7f) = -1 ENOENT\n'
+                f'13  getdents64(7<{r}/lib/src>, 0x55 /* 4 entries */, 32768) = 112\n'
+                f'13  execve("/bin/antt", ["antt"], 0x7ff /* 3 vars */) = 0\n'
+                f'14  openat(AT_FDCWD<{r}>, "a.txt", O_RDONLY <unfinished ...>\n')
+        paths, dirs = strace_paths(text)
+        self.assertEqual(paths, {f'{r}/src/A.antt', '/x/lib/src/Bool/\u00d7_prop.antt', f'{r}/lib/Missing.antt',
+                                 f'{r}/a.txt'})
+        self.assertEqual(dirs, {f'{r}/lib/src'})
+
+    def test_fingerprints_and_holds(self):
+        f, d = self.root / 'a.antt', self.root / 'lib'
+        f.write_text('x')
+        d.mkdir()
+        fp = Fingerprints()
+        deps = trace_deps({str(f), str(self.root / 'gone.antt'), '/usr/lib/x.so'}, {str(d)}, fp)
+        self.assertEqual(sorted(deps), sorted([f'ls:{d}', str(f), str(self.root / 'gone.antt')]))
+        self.assertIsNone(trace_holds(deps, Fingerprints()))
+        (d / 'new.antt').write_text('y')  # neuer Eintrag in einem aufgelisteten Ordner
+        self.assertEqual(trace_holds(deps, Fingerprints()), f'ls:{d}')
+        (d / 'new.antt').unlink()
+        (self.root / 'gone.antt').write_text('z')  # eine fruehere Fehlanzeige gibt es jetzt
+        self.assertEqual(trace_holds(deps, Fingerprints()), str(self.root / 'gone.antt'))
+
+    def test_frozen_fingerprints_hold_within_run_except_volatile(self):
+        stable, work = self.root / 'lib.antt', self.root / 'work'
+        work.mkdir()
+        mine = work / 'Step.antt'
+        stable.write_text('1')
+        mine.write_text('1')
+        frozen = self.root / 'fp.json'
+        fp = Fingerprints(frozen, volatile=work)
+        a, b = fp(str(stable)), fp(str(mine))
+        fp.save()
+        stable.write_text('2')
+        mine.write_text('2')
+        fp2 = Fingerprints(frozen, volatile=work)
+        self.assertEqual(fp2(str(stable)), a)
+        self.assertNotEqual(fp2(str(mine)), b)
+
+    @unittest.skipUnless(shutil.which('strace') and sys.platform.startswith('linux'), 'braucht strace')
+    def test_traced_memo_end_to_end(self):
+        d = self.root
+        (d / 'work' / 'src').mkdir(parents=True)
+        (d / 'lib').mkdir()
+        (d / 'work' / 'antt-project.json').write_text('{"name": "Build"}')
+        (d / 'work' / 'src' / 'Step.antt').write_text('step\n')
+        (d / 'lib' / 'Used.antt').write_text('used\n')
+        (d / 'lib' / 'Unused.antt').write_text('unused\n')
+        fake = d / 'fake_antt.py'
+        fake.write_text('import os, sys\n'
+                        'open(os.environ["COUNT"], "a").write("run\\n")\n'
+                        f'print(open(sys.argv[-1]).read() + open({str(d / "lib" / "Used.antt")!r}).read())\n')
+        (d / 'bin').mkdir()  # Ordner des Programms wird nicht verfolgt
+        real = d / 'bin' / 'antt'
+        real.write_text(f'#!/bin/sh\nexec {sys.executable} {fake} "$@"\n')
+        real.chmod(0o755)
+        env = dict(os.environ, QAM_STORE=str(d / 'store'), QAM_REAL_ANTT=str(real), COUNT=str(d / 'count'),
+                   PYTHONPATH=os.getcwd(), QAM_KEY='trace')
+        cmd = [sys.executable, '-m', 'qam.examples.proofcache.memo', 'antt', 'check', 'src/Step.antt']
+
+        def run():
+            out = subprocess.run(cmd, env=env, cwd=d / 'work', check=True, stdout=subprocess.PIPE).stdout
+            return out, (d / 'count').read_text().count('run')
+
+        self.assertEqual(run(), (b'step\nused\n\n', 1))
+        self.assertEqual(run()[1], 1)  # Treffer
+        (d / 'lib' / 'Unused.antt').write_text('changed\n')
+        self.assertEqual(run()[1], 1)  # nicht gelesen: weiter Treffer
+        (d / 'lib' / 'Used.antt').write_text('changed\n')
+        self.assertEqual(run(), (b'step\nchanged\n\n', 2))
 
 
 class MemoRunTest(unittest.TestCase):
