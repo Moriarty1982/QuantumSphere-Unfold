@@ -137,6 +137,7 @@ class TraceTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    @unittest.skipUnless(os.name == 'posix', 'strace-Pfade sind POSIX-Pfade')
     def test_strace_paths(self):
         r = str(self.root)
         text = (f'12  openat(AT_FDCWD<{r}>, "src/A.antt", O_RDONLY|O_CLOEXEC) = 3<{r}/src/A.antt>\n'
