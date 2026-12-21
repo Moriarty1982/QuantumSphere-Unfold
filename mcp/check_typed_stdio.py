@@ -37,7 +37,8 @@ async def check_release(session):
     # The claim hash of the latest register changes once when its DOI is stamped; compare with the recomputed record.
     expected = pr.qam_record(pr.load_register(pr.LATEST))[1]["H227-sum-mnu"]
     assert latest["entry"]["qam_claim_hash"] == expected, latest
-    assert latest["boot"]["status"] == "register_only" and latest["boot"]["kernel"] == "kernel-v5", latest
+    assert latest["boot"]["status"] == "verified" and latest["boot"]["kernel"] == "kernel-v6", latest
+    assert "H227-sum-mnu" in latest["boot"]["traces"], latest
     assert len(latest["boot"]["kernel_hash"]) == 64, latest
 
     traced = await call(session, "get_release_entry", companion_version="v5.7.0", entry_id="H227-sum-mnu")

@@ -253,7 +253,7 @@ def list_kernels():
             "rule": "Kernels are append-only: a change makes a new kernel file with a new seal.", "scope": SCOPE}
 
 
-def read_kernel_entries(kernel="kernel-v5", query=None, limit=MAX_LIMIT):
+def read_kernel_entries(kernel="kernel-v6", query=None, limit=MAX_LIMIT):
     """Kernel entries (set premises and measured inputs), optionally filtered by id, statement or source."""
     sb, data = _kernel(kernel)
     query, limit = _query(query), _limit(limit)
@@ -265,7 +265,7 @@ def read_kernel_entries(kernel="kernel-v5", query=None, limit=MAX_LIMIT):
             "set": entries[:limit], "truncated": len(entries) > limit, "measured": measured}
 
 
-def run_boot(kernel="kernel-v5", statement=None, limit=20):
+def run_boot(kernel="kernel-v6", statement=None, limit=20):
     """Boot one sealed kernel: rejections, check counts, the premises of matching statements and report sync."""
     sb, data = _kernel(kernel)
     query, limit = _query(statement), _limit(limit)

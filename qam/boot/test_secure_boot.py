@@ -72,7 +72,7 @@ class SecureBoot(unittest.TestCase):
 
     def test_kernel_v5_carries_setting_SAhat_and_register_v570(self):
         v4 = {e["id"] for e in sb.load_kernel(sb.KERNEL_FILES["kernel-v4"])["set"]}
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
         self.assertEqual(kernel["version"], "kernel-v5")
         self.assertEqual(kernel["registers"], ["v5.6.0", "v5.7.0"])
         new = {e["id"]: e for e in kernel["set"]}
@@ -94,9 +94,9 @@ class SecureBoot(unittest.TestCase):
         self.assertIn("theta13-fixed-by-phi is overtaken", state.rejections[0]["reason"])
 
     def test_register_v580_needs_no_new_setting(self):
-        """r85 (v5.8.0) is verified by hash and QAM record; kernel v5 stays sealed and does not list it."""
+        """r85 (v5.8.0): kernel v5 stays sealed and does not list it (kernel v6 does, see below)."""
         from qam.recipes import prediction_register as pr
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
         self.assertNotIn("v5.8.0", kernel["registers"])
         result = sb.boot(kernel)
         self.assertTrue(result["passed"], result["rejections"])
@@ -112,7 +112,7 @@ class SecureBoot(unittest.TestCase):
     def test_register_v590_needs_no_new_setting(self):
         """v5-r05 (v5.9.0) is verified by hash and QAM record; its dependency rows equal those of v5.8.0."""
         from qam.recipes import prediction_register as pr
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
         self.assertNotIn("v5.9.0", kernel["registers"])
         result = sb.boot(kernel)
         self.assertTrue(result["passed"], result["rejections"])
@@ -126,7 +126,7 @@ class SecureBoot(unittest.TestCase):
     def test_register_v5100_needs_no_new_setting(self):
         """v5-r18 (v5.10.0) is verified by hash and QAM record; its dependency rows equal those of v5.9.0."""
         from qam.recipes import prediction_register as pr
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
         self.assertNotIn("v5.10.0", kernel["registers"])
         result = sb.boot(kernel)
         self.assertTrue(result["passed"], result["rejections"])
@@ -140,7 +140,7 @@ class SecureBoot(unittest.TestCase):
     def test_register_v5110_needs_no_new_setting(self):
         """v5-r28 (v5.11.0) is verified by hash and QAM record; its dependency rows equal those of v5.10.0."""
         from qam.recipes import prediction_register as pr
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
         self.assertNotIn("v5.11.0", kernel["registers"])
         result = sb.boot(kernel)
         self.assertTrue(result["passed"], result["rejections"])
@@ -154,7 +154,7 @@ class SecureBoot(unittest.TestCase):
     def test_register_v5120_needs_no_new_setting(self):
         """v5-r43 (v5.12.0) is verified by hash and QAM record; its dependency rows equal those of v5.11.0."""
         from qam.recipes import prediction_register as pr
-        kernel = sb.load_kernel()
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
         self.assertNotIn("v5.12.0", kernel["registers"])
         result = sb.boot(kernel)
         self.assertTrue(result["passed"], result["rejections"])
@@ -164,6 +164,51 @@ class SecureBoot(unittest.TestCase):
         for entry in register["entries"]:
             for premise in register["dependencies"][entry["depends_on"]]["set"]:
                 self.assertTrue(sb.resolve(kernel, premise), premise)
+
+    def test_kernel_v5_stays_sealed_and_report_in_sync(self):
+        kernel = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
+        result = sb.boot(kernel)
+        self.assertTrue(result["passed"], result["rejections"])
+        self.assertEqual(result["kernel_hash"], sb.SEALS["kernel-v5"])
+        self.assertEqual(sb.REPORT_FILES["kernel-v5"].read_text(encoding="utf-8"), sb.report_markdown(result, kernel))
+
+    def test_kernel_v6_boots_registers_v580_to_v5160_without_new_setting(self):
+        """Kernel v6 = kernel v5 plus the register list v5.6.0 to v5.16.0 and the wider only_for of two overtaken entries."""
+        from qam.recipes import prediction_register as pr
+        v5 = sb.load_kernel(sb.KERNEL_FILES["kernel-v5"])
+        kernel = sb.load_kernel()
+        self.assertEqual(kernel["version"], "kernel-v6")
+        self.assertEqual(sb.CURRENT, "kernel-v6")
+        self.assertEqual(kernel["registers"], list(pr.REGISTERS))
+        self.assertEqual(kernel["measured"], v5["measured"])
+        old = {e["id"]: e for e in v5["set"]}
+        new = {e["id"]: e for e in kernel["set"]}
+        self.assertEqual(list(old), list(new))  # no entry added, removed or reordered
+        changed = sorted(kid for kid in new if new[kid] != old[kid])
+        self.assertEqual(changed, ["H176-fit", "extra-term-Sd"])
+        for kid in changed:
+            self.assertEqual({k: v for k, v in new[kid].items() if k != "only_for"},
+                             {k: v for k, v in old[kid].items() if k != "only_for"})
+            self.assertEqual(new[kid]["only_for"], [f"register {v}" for v in pr.REGISTERS])
+        result = sb.boot(kernel)
+        self.assertTrue(result["passed"], result["rejections"])
+        statements = {item["statement"]: item["kernel"] for item in result["statements"]}
+        for version in list(pr.REGISTERS)[2:]:
+            register = pr.load_register(version)
+            self.assertEqual(register["dependencies"], pr.load_register("v5.8.0")["dependencies"])
+            for entry in register["entries"]:
+                self.assertIn(f"register {version} {entry['id']}", statements)
+            # Same premises as the rows of v5.7.0 (the restated inputs of r84/r85 map onto the same entries).
+            for entry in register["entries"]:
+                same = f"register v5.7.0 {entry['id']}"
+                if same in statements:
+                    self.assertEqual(statements[f"register {version} {entry['id']}"], statements[same])
+        self.assertIn("sign-bit-SAhat", statements["register v5.16.0 Full-s13"])
+        self.assertIn("H176-fit", statements["register v5.16.0 H176-s12"])
+        self.assertIn("extra-term-Sd", statements["register v5.16.0 H207-s13"])
+        state = sb.Boot(kernel)
+        state.rests_on("register v5.17.0 X", "prediction", ["x=0.04478 fitted"])
+        self.assertIn("H176-fit is overtaken", state.rejections[0]["reason"])
 
     def test_overtaken_entry_is_rejected_outside_its_register(self):
         state = sb.Boot(sb.load_kernel())
