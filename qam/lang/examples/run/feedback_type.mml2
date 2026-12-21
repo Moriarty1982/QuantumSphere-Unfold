@@ -1,0 +1,5 @@
+-- Rejected at run time: the receipt delivers a number where the program declares a string (run-time type check).
+module feedback_type version "1" kernel v5;
+let every = readout "z3.copy-rule" { enumerate: true };
+let label : Str = every.result.closing_count;
+let again = readout "z3.copy-rule" { phases: list[label, 0, 0] };

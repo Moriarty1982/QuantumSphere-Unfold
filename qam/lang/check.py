@@ -68,6 +68,7 @@ class Ty:
     kernel: frozenset = frozenset()
     posthoc: frozenset = frozenset()
     receipts: frozenset = frozenset()
+    fed: frozenset = frozenset()    # receipts whose result or status flows into the value (known only at run time)
 
     def summary(self):
         text = f"{self.base}@{self.frame}!{self.status}"
@@ -160,6 +161,7 @@ def meet(*types):
         kernel=frozenset().union(*(t.kernel for t in types)),
         posthoc=frozenset().union(*(t.posthoc for t in types)),
         receipts=frozenset().union(*(t.receipts for t in types)),
+        fed=frozenset().union(*(t.fed for t in types)),
     )
 
 
@@ -303,6 +305,21 @@ def hcop_decide(delta, epsilon, stable):
     return "split" if stable else "frontier"
 
 
+def kind_of(value):
+    """The base type of a value read from a receipt at run time (run-time type check of fed values)."""
+    if isinstance(value, bool):
+        return "Bool"
+    if isinstance(value, Fraction):
+        return "Q"
+    if isinstance(value, str):
+        return "Str"
+    if isinstance(value, list):
+        return "List"
+    if isinstance(value, dict):
+        return "Record"
+    return "Unknown"
+
+
 def from_json(value):
     """A receipt value as an MML 2 value (stage 4): integers become exact rationals."""
     if isinstance(value, bool) or isinstance(value, str) or value is None:
@@ -352,6 +369,9 @@ class Checker:
         self.in_recipe = False
         self.recipe_params = {}  # parameters of the recipe being checked: name -> optional?
         self.recipe_fns = {}     # inside a recipe a function is typed once with unknown arguments (cached type)
+        self.computed = []       # computed requests: arguments fed by receipts, built and executed at run time
+        self.computed_count = 0  # computed request sites in evaluation order (same order in compile and run mode)
+        self.uncomputed = []     # run mode: computed requests whose arguments stayed unknown (no result to feed)
         self.links = []          # admissible transports `let y = via J(x)` as (x, J, y): QAdmTransport (ZF layer)
         self.same_checks = []    # top-level `check same_class(a, b)`: exported as ZF `same a b`
 
@@ -581,7 +601,10 @@ class Checker:
         if d.source:
             new = self.register_posthoc(d.source, d.line) - ty.posthoc
             ty = replace(ty, posthoc=ty.posthoc | new)
+        before = len(self.diags)
         ty = self.annotate(ty, d.type, d.line, d.name)
+        if ty.fed and any(x.level == "error" for x in self.diags[before:]):
+            value = UNKNOWN      # a receipt value that fails its declared type feeds nothing further
         self.bind(scope, d.name, d.line, (ty, value))
         if top and isinstance(d.expr, S.Via) and isinstance(d.expr.arg, S.Name) and d.expr.arg.name in self.vars \
                 and d.expr.map in self.maps \
@@ -1046,28 +1069,32 @@ class Checker:
         t, v = self.expr(n.target, scope)
         if isinstance(v, Receipt):
             got = self.receipts.get(v.request_id) if self.receipts is not None else None
+            fed = replace(t, fed=t.fed | {v.request_id})
             if n.field == "status":
                 if got is not None:
                     self.inspected.add(v.request_id)
-                    return replace(t, base="Status"), got["mma_status"]
-                return replace(t, base="Status"), UNKNOWN
+                    return replace(fed, base="Status"), got["mma_status"]
+                return replace(fed, base="Status"), UNKNOWN
             if n.field == "result":
-                return replace(t, base="Unknown"), from_json(got["result"]) if got is not None else UNKNOWN
+                value = from_json(got["result"]) if got is not None else UNKNOWN
+                return replace(fed, base=kind_of(value)), value
             if n.field == "args":
                 return replace(t, base="Args"), from_json(v.args)
             self.err("T2", n.line, f"a receipt has fields status, result and args, not `{n.field}`")
             return t, UNKNOWN
         if isinstance(v, dict):
+            if n.field not in v and t.fed:   # a receipt without this result (e.g. rejected): unknown, not an error
+                return replace(t, base="Unknown"), UNKNOWN
             if n.field not in v:
                 self.err("T2", n.line, f"no argument `{n.field}` (have {', '.join(v)})")
                 return t, UNKNOWN
-            return replace(t, base="Q"), v[n.field]
+            return replace(t, base=kind_of(v[n.field]) if t.fed else "Q"), v[n.field]
         if isinstance(v, (list, tuple)) and n.field.isdigit():
             k = int(n.field)
             if k >= len(v):
                 self.err("T2", n.line, f"index {k} out of range ({len(v)} entries)")
                 return t, UNKNOWN
-            return replace(t, base="Q"), v[k]
+            return replace(t, base=kind_of(v[k]) if t.fed else "Q"), v[k]
         if isinstance(v, Unknown):
             return (replace(t, base="Unknown") if t.base in ("List", "Record", "Any") else t), UNKNOWN
         self.err("T2", n.line, f"`{show(n.target)}` has no field `{n.field}`")
@@ -1319,16 +1346,27 @@ class Checker:
     def effect(self, n, scope):
         arguments, types = {self.EFFECT_KEY[n.kind]: n.name}, []
         static = True
+        fed = {}                 # argument -> receipts feeding it (a computed request)
+        pending = []             # fed arguments whose value is not known (yet)
         for key, node in n.args.items():
             if key == "with":
                 continue
             t, v = self.expr(node, scope)
             types.append(t)
+            if t.fed and not self.in_recipe:
+                fed[key] = t.fed
+                j = self.to_json(v)
+                if j is UNKNOWN:
+                    pending.append(key)
+                    j = {"computed": show(node), "from": sorted(t.fed)}
+                arguments[key] = j
+                continue
             j = self.to_json(v)
             if j is UNKNOWN:
                 static = False
                 self.err("E1", n.line, f"argument `{key}` of {n.kind} {n.name!r} is not known at compile time "
-                                       "(MML 2 compiles static requests only)")
+                                       "(MML 2 compiles static requests only; a value read from a receipt "
+                                       "makes a computed request)")
             arguments[key] = j
         if n.kind == "readout" and n.name not in self.env.recipes:
             self.warn("W3", n.line, f"recipe {n.name!r} is not known to the MMA adapter (placeholder?)")
@@ -1343,10 +1381,40 @@ class Checker:
                 premises.append(self.expr(item, scope)[0])
         if not static:
             return replace(meet(*types, *premises), base="Receipt", status="open"), UNKNOWN
+        if fed:
+            return self.computed_request(n, arguments, fed, pending, frame, meet(*types, *premises))
         rid = self.add_request(S.EFFECTS[n.kind], arguments, n.line, n.name)
         base = meet(*types, *premises)
         status = min(base.status, EFFECT_STATUS, key=RANK.get)
         ty = replace(base, base="Receipt", frame=frame, status=status, receipts=base.receipts | {rid})
+        return ty, Receipt(rid, n.name, arguments)
+
+    def computed_request(self, n, arguments, fed, pending, frame, base):
+        """A request whose arguments are read from earlier receipts (feedback): its id is fixed by its place in
+        the program, its arguments are built when the run reaches it, and it runs only after every receipt it
+        reads. Bookkeeping as for a static request; the receipts it reads are its premises (lineage)."""
+        self.computed_count += 1
+        rid = f"{self.p.module}_c{self.computed_count:03d}"
+        instruction = S.EFFECTS[n.kind]
+        sources = sorted(set().union(*fed.values()))
+        if self.execute is None:
+            self.computed.append({"id": rid, "instruction": instruction, "line": n.line, "target": n.name,
+                                  "arguments": arguments, "from": sources})
+            self.event("EXPORT", "QReadout", rid, n.line, effect=instruction, target=n.name, computed_from=sources)
+            self.hint("E2", n.line, f"{n.kind} {n.name!r} is a computed request: argument(s) "
+                                    f"{', '.join(sorted(fed))} are read from {', '.join(sources)} at run time")
+        if self.arm_collect and rid not in self.arm_collect[-1]:
+            self.arm_collect[-1].append(rid)
+        status = min(base.status, EFFECT_STATUS, key=RANK.get)
+        ty = replace(base, base="Receipt", frame=frame, status=status, receipts=base.receipts | {rid})
+        if self.execute is not None and not self.dormant and rid not in self.receipts:
+            if pending:
+                self.uncomputed.append({"id": rid, "line": n.line, "from": sources, "arguments": pending})
+                return ty, Receipt(rid, n.name, arguments)
+            request = {"id": rid, "instruction": instruction, "guards": [], "arguments": arguments}
+            self.receipts[rid] = self.execute(request)
+            self.step_log.append({"id": rid, "instruction": instruction, "computed_from": sources,
+                                  "arguments": arguments, "branch": [b["name"] for b in self.branch_stack]})
         return ty, Receipt(rid, n.name, arguments)
 
     def add_request(self, instruction, arguments, line, target):
@@ -1431,7 +1499,7 @@ class Checker:
         kernel = sorted({x for s in kept for x in s["kernel"]})
         source_hash = hashlib.sha512(source_text.encode("utf-8")).hexdigest()
         return {
-            "format": "mml2-plan/3",
+            "format": "mml2-plan/4",
             "module": self.p.module, "version": self.p.version,
             "source_sha512": source_hash,
             "kernel": self.env.kernel_name, "kernel_sealed": self.env.kernel_sealed,
@@ -1443,6 +1511,7 @@ class Checker:
                         "requests": len(self.requests), "postconditions": len(self.postconditions)},
             "statements": self.statements,
             "requests": self.requests,
+            "computed": self.computed,
             "postconditions": self.postconditions,
             "predictions": self.predictions,
             "dispatches": self.dispatches,
