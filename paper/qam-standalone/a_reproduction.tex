@@ -114,3 +114,14 @@ python -B mcp/check_typed_stdio.py
 python -m qam.tools.plot_figures list
 python -m qam.tools.plot_figures check --db build/qam.sqlite3
 \end{lstlisting}
+
+\paragraph{Fascicle 5: MML~2.}
+\begin{lstlisting}
+python -m qam.lang check qam/lang/examples/z3_copies.mml2
+python -m qam.lang compile qam/lang/examples/z3_copies.mml2 --out build/mml2/z3
+python -m qam.lang qam qam/lang/examples/qam/ok_frames.mml2 --out build/mml2/ok_frames.qam
+python qam/tools/qamhash.py verify build/mml2/ok_frames.qam
+python -m qam.lang codegen qam/lang/examples/z6_branch.mml2 --check
+python -m qam.lang run qam/lang/examples/run/steer.mml2
+python -m unittest qam.lang.test_lang
+\end{lstlisting}

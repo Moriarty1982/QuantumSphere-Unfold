@@ -1,7 +1,7 @@
 \section{Answers to the exercises}\label{app:answers}
 
 Answers marked \emph{Check} name a command or request and the outcome we obtained on 29 November 2026 (for the checks added in
-version~1.1.0, and for those repeated then, on 30 November 2026; for the checks added in version~1.2.0 on 2 December 2026; for those added in version~1.3.0 on 4 December 2026; for those added in version~1.4.0 on 5 December 2026; for those added in version~1.5.0 on 7 December 2026; for those added in version~1.6.0 on 10 December 2026; for those added in version~1.7.0 on 15 December 2026; for those added in version~1.8.0 on 16 December 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
+version~1.1.0, and for those repeated then, on 30 November 2026; for the checks added in version~1.2.0 on 2 December 2026; for those added in version~1.3.0 on 4 December 2026; for those added in version~1.4.0 on 5 December 2026; for those added in version~1.5.0 on 7 December 2026; for those added in version~1.6.0 on 10 December 2026; for those added in version~1.7.0 on 15 December 2026; for those added in version~1.8.0 on 16 December 2026; for those added in version~1.9.0 on 21 December 2026) with the repository at the state of this version; the commands are run from the repository root, and \texttt{DB} stands for a fresh database file passed with
 \texttt{--db}. A receipt hash depends on the context and the implementation; the outcome and the result do not.
 
 \newcommand{\anslist}[1]{\par\medskip\noindent\textbf{Section~\ref{#1}.}\begin{enumerate}[label=\textbf{\ref{#1}.\arabic*.},leftmargin=3.2em,itemsep=2pt]}
@@ -287,4 +287,53 @@ quarter turn, so the number would rest on an undeclared frame change; that is wh
 \item So that two renderings of the same data are byte-for-byte equal and can be hashed.
 \item In the figure's assumptions, and as an entry of the current kernel; the reader sees the fit both in the figure's stored assumptions
 and in the kernel listing.
+\anslistend
+
+\anslist{sec:f5}
+\item \cont, \guard\ and \reject. A failed \texttt{check \dots\ else guard} gives \guard\ (Table~\ref{tab:f5-status}).
+\item Because every program then halts and its cost is known before it runs, so the translator can evaluate it completely; a bookkeeping
+language must be able to say ``this program is fine'' without running it, and the executor must be able to replay it bit for bit.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.lang check qam/lang/examples/z3_copies.mml2
+\end{lstlisting}
+prints \texttt{z3\_copies 1\ \ kernel kernel-v5\ \ status reading\ \ seed -\ \ not blind False\ \ requests 27\ \ postconditions 2\ \ OK}
+and exits with 0. The status is \st{reading} because the kernel entry for the XOR reading is a reading (Section~\ref{sec:f5-types}); the
+program touches no seed entry and is blind.
+\item \emph{Check:} \texttt{python -m qam.lang check qam/lang/examples/mw\_counting\_errors.mml2} prints the warning W3, the errors S4, F1
+and R13 and the hints H12 (twice), and ends with \texttt{ERRORS}; the exit code is 1. Hints and warnings do not count as errors.
+\item \emph{Check:} \texttt{python -m qam.lang compile qam/lang/examples/z3\_copies.mml2 --out DIR} writes 29 files: the 27 requests
+\texttt{z3\_copies\_001.json} to \texttt{z3\_copies\_027.json}, \texttt{plan.json} and \texttt{z3\_copies.qam}.
+\item \emph{Check:}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+python -m qam.lang qam qam/lang/examples/qam/ok_frames.mml2 --out ok.qam
+python qam/tools/qamhash.py verify ok.qam
+\end{lstlisting}
+recomputes 9 claim hashes and the record hash, and all match. For \texttt{bad\_promotion.mml2} the hashes match as well (3 claims):
+the hash chain is intact, but the record declares \texttt{x} as \st{computed} while its premise is a postulate, so the verified checker
+rejects the record by the rule that no conclusion is stronger than its premises; the Python checker reports S4 for the same program.
+\item For example (messages as printed on 21 December 2026): \texttt{let a : Q!proved = given(1/2, c);} after
+\texttt{assume c = kernel:r67.P;} gives S4, because the weakest part is a postulate and thus \st{conditional};
+\texttt{measured p : Q@M = \dots; measured q : Q@T = \dots; let s = p + q;} after \texttt{frame M, T;} gives F1, because \texttt{+} combines the frames M and T;
+\texttt{fn f(x: Q) -> Q \{ return f(x); \} let a = f(1);} gives L2, because functions are not recursive. A fourth program, a header without
+its final semicolon, is a syntax error with exit code 2.
+\item \emph{Check:} the first program ends in \guard: its first readout ends in \guard\ (\texttt{0+0+1} does not close) and the program
+never reads that status, so it carries an obligation (\texttt{request guard\_unread\_001 ended guard and the program never reads its
+status}). In \texttt{reject\_check.mml2} the program does read it, in a \texttt{check \dots\ else reject}, and the check fails, which
+rejects the program. Adding \texttt{let seen = match opens.status \{ continue => 1; guard => 0; reject => 0 \};} (or any \texttt{check}
+on \texttt{opens.status} that holds) turns the first into \cont.
+\item \emph{Check:} the steps \texttt{steer\_002} (the readout of the \cont\ arm) and \texttt{steer\_005} (the HC/OP word of the
+\texttt{else} branch) are skipped. The first readout ends in \guard, so the arm \texttt{\_} is chosen and the repair \texttt{0+1+2} runs;
+because it ends in \cont, the \texttt{then} branch of the \texttt{if} runs the word. The program ends in \cont\ because it reads the
+\guard\ status in the \texttt{match}: it takes responsibility for it, and both checks hold.
+\item \emph{Check:} the third word, \texttt{hcop\_words\_003}, ends in \guard: it contains \texttt{certify}, which only records an
+obligation, since the certificate register of the machine stays empty. The program checks that this \guard\ occurs
+(\texttt{check single.status == guard else reject}); if the machine ever filled the register, the program would be rejected.
+\item Yes. The branch runs as a trial; its steps and receipts stay in the store, its statements and names are discarded, and a \guard\ in
+it counts for the program status (unless the program reads that status).
+\item \emph{Check:} the run ends with \texttt{OK} (49 tests at this state). It says that the examples behave as documented and that
+each rule has a negative test; it does not say that the type checker is sound, which would need a proof (the parser is not verified).
+\item The program receipt contains the hash of the source, the hash of the language implementation and the receipt of every step; a replay
+repeats the translation and the checks against the stored receipts. Without the stored step receipts, or without the implementation hash
+(a changed translator could decide differently), the same program receipt could not be reproduced.
 \anslistend

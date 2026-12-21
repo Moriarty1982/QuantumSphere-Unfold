@@ -1,0 +1,259 @@
+\section{Fascicle 5: MML~2, a handbook}\label{sec:f5}
+
+\noindent\emph{Assumes from Part~I: the record, status and frames (Sections~\ref{sec:model} and~\ref{sec:frames}), requests and receipts
+(Section~\ref{sec:requests}); from Fascicle~1 the registers and the secure boot (Section~\ref{sec:f1}); from Fascicle~3 the Lean checker
+(Section~\ref{sec:f3}).}
+
+\medskip
+So far a QAM record was written as lines of a \LaTeX{} source or a \texttt{.qam} file, and a calculation was submitted as one JSON request.
+Both are fine for a single statement and awkward for a chain: nobody wants to hand-write 27 requests, or to remember at every line which
+kernel entry a value rests on and whether the premise graph has a typed map for it. MML~2 is a small language for this. A program declares
+frames, kernel entries, measured values, values, checks and predictions; the translator checks it before anything runs and produces the
+objects that already exist: JSON requests for the executor, a \texttt{.qam} record for the Lean checker and, for pure recipes, Python and
+Wolfram code. The language adds no new kind of evidence. A program is bookkeeping with a type system, and it passes the executor like
+every other request.
+
+This fascicle is a handbook. It is written for a reader who has Part~I and wants to write and run programs. The reference is
+\texttt{qam/lang/README.md} in the repository; the design notes are in \texttt{notes/qam\_sprache/}. The state described here is that of
+21 December 2026 (stages 1 to 4 and the steering of requests by receipts).
+
+\subsection{A first program}\label{sec:f5-first}
+
+\begin{lstlisting}
+module run1 version "1" kernel v5;
+let closes = readout "z3.copy-rule" { assignment: list[0, 1, 2] };
+let opens  = readout "z3.copy-rule" { assignment: list[0, 0, 1] };
+check closes.status == continue else reject "0+1+2 = 0 mod 3 closes";
+let seen = match opens.status { continue => 1; guard => 0; reject => 0 };
+check seen == 0 else guard "0+0+1 does not close";
+\end{lstlisting}
+The recipe \texttt{z3.copy-rule} (Fascicle~1) decides whether three copy phases close. The program asks it twice, states what it
+expects of the first answer (\emph{reject} the whole program if that fails) and handles the second answer by cases. Three commands cover
+its life:
+\begin{lstlisting}
+python -m qam.lang check   FILE.mml2            # types only, nothing runs
+python -m qam.lang compile FILE.mml2 --out DIR  # requests, plan and record as files
+python -m qam.lang run     FILE.mml2            # through the executor, with receipts
+\end{lstlisting}
+\texttt{check} prints the diagnostics and a one-line summary: module, kernel, the status of the whole program, the seed entries it
+touches (Section~\ref{sec:f5-types}), whether it is blind, the number of requests and of post-conditions. The exit code is 0 without an
+error, 1 with a type error and 2 for a syntax or file error.
+
+\subsection{Language in brief}\label{sec:f5-grammar}
+
+Keywords are English; each has a German alias (\texttt{modul}, \texttt{setze}, \texttt{gemessen}, \texttt{sei}, \texttt{pruefe},
+\texttt{sonst}, \texttt{wenn}, \texttt{dann}, \texttt{fall}, \texttt{fuer}, \dots). Comments start with \texttt{--}. A program is a header
+followed by declarations, each ended by a semicolon:
+\begin{lstlisting}
+program   = "module" NAME "version" STRING ["kernel" ID] ["register" VERSION] ";" { declaration }
+declaration =
+    "frame" FRAME {"," FRAME} ";"                                   -- R, M, T, P, * or your own
+  | "map" NAME ":" FRAME "->" FRAME "from" STOREID ";"             -- only maps the store registers
+  | "assume" NAME "=" "kernel:" ENTRY ";"                          -- a set premise of the sealed kernel
+  | "measured" NAME ":" TYPE "=" "mess:" KEY ["+-" NUMBER] ";"     -- a measured input
+  | "fn" NAME "(" params ")" "->" TYPE "{" ... "return" EXPR ";" "}"   -- pure, not recursive
+  | "let" NAME [":" TYPE] "=" EXPR ["source" STRING] ";"
+  | "check" EXPR ["else" ("guard" | "reject") STRING] ";"
+  | "independent" NAME ";"
+  | "predict" NAME "of" QUANTITY "=" EXPR "criterion" ... ";"
+  | "branch" NAME "{" ... "}" ("merge" | "rollback") ";"
+  | "recipe" STRING "(" params ")" "{" ... "}"                     -- pure; becomes Python and Wolfram
+TYPE      = BASE ["@" FRAME] ["!" STATUS]                         -- Q@M!conditional
+\end{lstlisting}
+Expressions are exact. Numbers are rationals (\texttt{1/12}), angles are rational multiples of $\pi$, and \texttt{sqrt} is exact for
+rational squares; floating point exists only in the type \texttt{approx} and never decides a condition. Besides arithmetic there are
+\texttt{if}~\dots~\texttt{then}~\dots~\texttt{else}, \texttt{match}, bounded loops
+(\texttt{for g in triples(0..2) count}~\dots, with the variants \texttt{collect}, \texttt{all}, \texttt{any}), records
+(\texttt{record\{k: v\}}) and lists (\texttt{list[\dots]}). Three things are left out on purpose, and the rest of the design follows from
+them:
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item \emph{Variables are immutable and names are not reused} (rule N1). The program is append-only like a record.
+\item \emph{The language is total.} A function may not call itself (L2), and a loop must have bounds known when the program is
+translated (L1). Every program halts.
+\item \emph{Only a fixed list of effects exists.} \texttt{readout}, \texttt{tape}, \texttt{qtape}, \texttt{search} and \texttt{execute}
+produce requests; nothing else touches the outside.
+\end{itemize}
+
+\subsection{Types: frame, status, inputs, blindness}\label{sec:f5-types}
+
+The type of a value is more than its base. A value carries the frame it lives in, its status on the scale of Section~\ref{sec:model},
+the set of its inputs, the kernel entries it rests on and whether it is blind. The writer may annotate frame and status
+(\texttt{Q@M!conditional}); the checker computes the rest and compares. The rules are those of Part~I applied to a program, plus the
+three checks the project made by hand until now:
+\begin{description}[nosep,leftmargin=1.5em]
+\item[Frames.] Values of different frames are combined or compared only after \texttt{via}, and \texttt{via J(x)} needs a map $J$ that
+the store has, applied inside its registered domain (F1, F2). The research tools of Fascicle~3 define the maps; the checker reads them
+and invents none.
+\item[Status.] A declared status above the weakest part of the value is an error (S4). Kernel entries enter with the status of their
+class: postulates, settings and conventions are \st{conditional}; readings, identifications, fitted values and placeholders are
+\st{reading}; a cited theorem is \st{proved}. A measured value is \st{computed} with its input; a readout is at most \st{computed}.
+\item[Kernel.] \texttt{assume} accepts only entries of the sealed kernel (K9), and \texttt{measured} only its measured keys (M1). The
+seed entry behind each kernel entry is printed (file \texttt{seed\_map.json}, a working state to be confirmed by the author).
+\item[Registers.] A \texttt{predict} against a published, frozen register is an error (R13); a prediction that contains the measured
+value of its own quantity is backward determined (R12). A prediction is also tested against the five items of the criterion for
+physical promotion (target, collar, comparison map, back-translation, non-overclaim); a missing item is the warning P1.
+\item[Blindness.] A value is marked \emph{not blind} (H12) when its kernel entry or its register row lists a post-hoc reason. With
+\texttt{source "H617"} the checker also reads the header of the result note \texttt{Ergebnis\_H617\_*.md}: \texttt{blind: yes|partial|no}
+and the list \texttt{not\_blind}. A note without a header gives the hint H13, and a note that does not exist gives the warning W2. The
+header is mandatory for new result notes since 21 December 2026.
+\end{description}
+\begin{table}[ht]\centering\small
+\caption{The codes of the checker. Errors give exit code 1; hints and warnings do not.}\label{tab:f5-codes}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.75\textwidth}@{}}
+\toprule
+Code & Rule\\
+\midrule
+F1, F2 & frames mixed without \texttt{via}; map not in the store, outside its domain or applied to the wrong frame\\
+S4 & annotated status above the weakest part (no promotion)\\
+I8 & \texttt{independent} on a value that has inputs\\
+K9, M1 & \texttt{assume} or \texttt{measured} with a key the sealed kernel does not list; kernel seal broken\\
+R12, R13 & backward-determined prediction; prediction against a frozen register\\
+L1, L2, E1 & loop bound or effect argument not known at translation time; recursion\\
+A1--A3 & \texttt{match} not exhaustive, arm twice or after \texttt{\_}, pattern not a literal\\
+B1 & a prediction inside a rolled-back branch\\
+O1--O3, O4 & HC/OP chain in the wrong order or on the wrong route; warning that \texttt{certify} is only a request\\
+N1, N2, T1--T5 & names twice or undeclared; type and arity errors; recipe parameter or result of the wrong type\\
+G1 & code generation: a construct outside the pure subset\\
+H12, H13, P1, W2, W3 & hints and warnings: not blind; note without header; promotion item missing; unknown register row; recipe unknown to the executor\\
+\bottomrule
+\end{tabular}
+\end{table}
+A program that passes says that its bookkeeping is in order. It says nothing about units, about the truth of a registered map or about
+the physics. A passing program closes no open problem.
+
+\subsection{Translation}\label{sec:f5-translation}
+
+\texttt{compile} evaluates a program \emph{partially}: rational arithmetic, loops and inlined functions are computed while translating,
+and each effect becomes one static JSON request in the format of Section~\ref{sec:requests}. The program of Section~\ref{sec:f5-first}
+gives two requests; the program \texttt{z3\_copies.mml2} gives 27, one per assignment of copy phases. Besides the requests the directory
+contains \texttt{plan.json} (format \texttt{mml2-plan/3}) and the \texttt{.qam} record. The plan lists every statement with frame, status,
+inputs, kernel entries, seed numbers and blindness; the post-conditions (\texttt{check}); the dispatches (\texttt{match} and
+\texttt{if} on receipts); the branches; the predictions with their promotion check; and a ledger.
+
+\paragraph{Ledger.} The Companion defines the store through eight instructions. Every declaration of a program is one of them:
+\texttt{frame} is a \texttt{STORE} of a layer, \texttt{assume}, \texttt{measured} and \texttt{let} are \texttt{STORE}s of a state,
+\texttt{map} is a \texttt{LINK}, each new request is an \texttt{EXPORT}, \texttt{check} and \texttt{independent} are \texttt{SCRUB}s,
+\texttt{predict} is a \texttt{MERGE\_CAND}, and the end of the program is a \texttt{SNAPSHOT}. A \texttt{branch} writes a \texttt{CLONE}
+and then \texttt{MERGE\_CAND} (\texttt{merge}) or \texttt{ROLLBACK} (\texttt{rollback}); rolled-back statements are not exported and
+their names are free again, but a prediction in such a branch is an error, because a prediction is never taken back. Each ledger step
+records source state, instruction, status and output state with hash-chained states.
+
+\paragraph{The \texttt{.qam} record.} The second output is a record in the format of \texttt{qam.sty}: \texttt{map} becomes \texttt{map},
+\texttt{measured} an input, \texttt{assume} a \texttt{claim} naming the kernel entry and its class, \texttt{let} and \texttt{predict} a
+\texttt{derive} from the top-level names the expression reads (or a \texttt{claim}), \texttt{via J(x)} a \texttt{convert(J,x)} and
+\texttt{independent} an \texttt{independent}. Frame and status are the \emph{declared} ones. Hence a promotion, a frame mix, a map from the
+wrong source, a false \texttt{independent} and a doubled name give a record that the Lean checker of Appendix~\ref{app:lean} rejects as
+well; this is a second, unrelated check of the same rules. Kernel, register, blindness and totality are checked by the Python checker only.
+
+\paragraph{Recipes.} A \texttt{recipe "NAME" (p: Q, \dots) \{ \dots \}} is a pure function with checks and a result record. \texttt{codegen}
+generates from it a Python module for the recipe registry (exact fractions, the contract of Fascicle~1: \texttt{check \dots\ else reject}
+raises, \texttt{else guard} adds an obligation, \texttt{premise} adds a set premise) and a Wolfram program that recomputes the cases with
+exact rationals. The first program, \texttt{z6\_branch.mml2}, regenerates the recipe of the branch-reflection law as the new recipe
+\texttt{mml2.z6.branch-reflection} (the old one stays, since registers are append-only); on a grid of 1708 inputs and 16 fixed cases it
+agrees with the hand-written recipe, and the 16 output lines of the Wolfram program equal the Python output byte for byte. Wolfram does not run in
+continuous integration; the stored output is compared instead.
+
+\subsection{Running a program}\label{sec:f5-run}
+
+\texttt{run} sends the executor \emph{one} request, \texttt{RUN\_PROGRAM}, whose argument is the program text. The executor translates the
+program, performs the requests as steps, stores a receipt for each step and then decides every \texttt{check} and \texttt{match} against the
+real receipts. The program receipt names the source hash and the hash of the language implementation, the kernel, each step with
+receipt hash and status, each check with its outcome, each dispatch with the chosen arm and the receipts the program read.
+\begin{table}[ht]\centering\small
+\caption{The status of a program receipt.}\label{tab:f5-status}
+\begin{tabular}{@{}lp{0.74\textwidth}@{}}
+\toprule
+Status & When\\
+\midrule
+\reject & compile errors, or a \texttt{check \dots\ else reject} that fails\\
+\guard & a \texttt{check \dots\ else guard} that fails; a check that cannot be decided; a step that ended in \guard\ or \reject\ while the
+program never reads its \texttt{.status}\\
+\cont & otherwise\\
+\bottomrule
+\end{tabular}
+\end{table}
+The last rule of the \guard\ row is the one that matters in practice: reading \texttt{.status} in a \texttt{check} or a \texttt{match} is
+how a program takes responsibility for an unwelcome answer. A program cannot hide a \guard\ by not looking at it.
+
+\paragraph{Steering.} A \texttt{match} or an \texttt{if} on a receipt decides \emph{which requests run}. Only the chosen arm is
+performed; the other arms are type-checked, but their requests are listed as skipped and are neither run nor stored. In
+\texttt{steer.mml2} the probe \texttt{0+0+1} ends in \guard, so the arm \texttt{\_} runs the repair \texttt{0+1+2} and the arm for
+\cont\ is skipped; an \texttt{if} on the repair's receipt then runs a HC/OP word. A \texttt{match} that is still undecided after the run
+gives \guard. A rolled-back branch runs as a trial: its steps and receipts stay, its statements are discarded, and a \guard\ in it counts.
+Arguments of a request must be known when the program is translated; steering chooses among fixed requests and does not build new ones.
+
+\paragraph{Replay.} \texttt{python -m qam.tools.readout\_db receipt HASH --replay} runs the program again without storing and
+reproduces the program receipt bit for bit. A \guard\ stays a \guard; a replay does not make anything green.
+
+\paragraph{HC/OP words.} The chain of operations of the Companion's routing section is typed in the language
+(\texttt{capture}, \texttt{handoff}, \texttt{normalize}, \texttt{route}, \texttt{compare}, \texttt{resolve}, \texttt{return\_op},
+\texttt{certify}) and executed by \texttt{execute(word)} through the executor \texttt{RUN\_HCOP}. The machine rejects a wrong order,
+a comparison on an unpaired route, a return from a paired route without a decision, $\Delta<0$, $\varepsilon\le0$ and floating-point
+numbers. It computes $\Delta_{\mathrm{sep}}=D_{\mathrm{joint}}-D_{\mathrm{sep}}$ and applies the rule: \emph{bind} if
+$\Delta_{\mathrm{sep}}\le\varepsilon$, \emph{split} if $\Delta_{\mathrm{sep}}>\varepsilon$ and the ranking is stable, \emph{frontier}
+otherwise. Route tag and entry flag are never changed, and \texttt{certify} only records an obligation (\guard): the certificate
+register stays empty. The $D$ values are inputs, not computed from states.
+
+\subsection{Worked examples}\label{sec:f5-examples}
+
+\paragraph{A program that is wrong on purpose.} \texttt{mw\_counting\_errors.mml2} recomputes the register row of a boson mass from the
+counting rule, and it contains four mistakes. The checker reports them before any calculation:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+warning[W3] line 10: recipe 'op1.gamma-L' is not known to the MMA adapter (placeholder?)
+error[S4] line 10: `gL` is declared `proved`, but its weakest part kernel:CT-004 (placeholder) is only `reading`
+hint[H12] line 11: `mW` is not blind: register v5.14.0 row H15: relation found post hoc (0.8 sigma ...)
+error[F1] line 12: `mW_R` has frame M, declared R; change frame only with `via`; the store has no typed map M -> R
+error[R13] line 14: register v5.14.0 is published (2026-12-15) and frozen; a new prediction goes into a new version
+\end{lstlisting}
+Each line is a silent transition of Section~\ref{sec:intro} turned into a message: a placeholder presented as proved, a value that was
+found after the fact, two frames compared as one, and a ``new'' prediction made inside a version that is already published. With the
+annotation and the frame comparison removed, the program runs as a re-computation of the register row with status \st{reading}
+and the mark \emph{not blind}, which is how the register already carries it.
+
+\paragraph{A program that runs.} \texttt{ok\_run.mml2} (the program of Section~\ref{sec:f5-first} with a HC/OP word) ends in \cont\ with
+three steps: two readouts, of which the second ends in \guard\ by design, and one \texttt{RUN\_HCOP}. All three checks and the \texttt{match}
+are decided on the stored receipts. \texttt{guard\_unread.mml2} is the same second readout without a program that reads its status; its
+program receipt is \guard. \texttt{reject\_check.mml2} demands that this readout close and is rejected.
+
+\subsection{Limits}\label{sec:f5-limits}
+
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item The language checks what is declared. A setting that enters the kernel under a new name is not recognised; this is the limit of
+the secure boot (Section~\ref{sec:f1-boot}) and of QAM itself.
+\item Physical truth, units and the correctness of a frame map are not checked. The store defines the maps.
+\item \texttt{continue} means that the bookkeeping is in order, not that a hypothesis holds. Verdicts (supported, partly supported,
+refuted) stay with the author and the rule of the advance note.
+\item The parser and the type checker are Python programs and are not verified; only the exported record is checked by the verified Lean
+checker, and only for the rules it knows. The tests of the language (49 at this state) check examples, not a proof of soundness.
+\item Arguments of requests are fixed at translation time; the plan is fixed before the run, and steering only chooses among its parts.
+The D values of the HC/OP machine are inputs. The seed map is a working state.
+\item The language covers the pure subset for code generation only; recipes with effects, \texttt{via} or kernel values are not generated.
+\end{itemize}
+
+\exsection
+\begin{exercises}
+\item \rate{10} Name the three statuses of a program receipt and say which of them a failed \texttt{check \dots\ else guard} gives.
+\item \rate{15} Why is a language without recursion and with loop bounds fixed at translation time a good fit for a bookkeeping language?
+\item \rate{P15}\label{ex:f5-check} Run \texttt{python -m qam.lang check qam/lang/examples/z3\_copies.mml2}. What do the one-line summary and
+the exit code say?
+\item \rate{P20}\label{ex:f5-errors} Run \texttt{check} on \texttt{qam/lang/examples/mw\_counting\_errors.mml2}. Which codes appear, which of
+them are errors, and what is the exit code?
+\item \rate{P20}\label{ex:f5-compile} Compile \texttt{z3\_copies.mml2} into a fresh directory. How many files does it contain, and which of
+them are not requests?
+\item \rate{P20}\label{ex:f5-qam} Export \texttt{qam/lang/examples/qam/ok\_frames.mml2} as a \texttt{.qam} record and recompute its hashes
+with \texttt{python qam/tools/qamhash.py verify}. How many claim hashes are recomputed? Then do the same for \texttt{bad\_promotion.mml2}
+and say what the Lean checker would do with the record.
+\item \rate{25}\label{ex:f5-write} Write three programs of at most five lines each that give, in turn, S4, F1 and L2. Predict the
+message before you run \texttt{check}.
+\item \rate{P20}\label{ex:f5-run} Run \texttt{python -m qam.lang run qam/lang/examples/run/guard\_unread.mml2} and \texttt{reject\_check.mml2}.
+Both contain the same readout. Why do the program receipts differ, and which one-line change turns the first into \cont?
+\item \rate{P20}\label{ex:f5-steer} Run \texttt{steer.mml2}. Which steps are skipped, which arm of the \texttt{match} is chosen, and why does
+the program end in \cont\ although its first readout ends in \guard?
+\item \rate{P20}\label{ex:f5-hcop} Run \texttt{hcop\_words.mml2}. Which of the three words ends in \guard, and why does the check on it
+read \texttt{else reject}?
+\item \rate{25} A program rolls back a branch in which a \texttt{readout} ended in \guard. Does the program end in \guard? Which statements
+and which receipts remain?
+\item \rate{P15}\label{ex:f5-tests} Run \texttt{python -m unittest qam.lang.test\_lang}. What does the result say, and what does it not say?
+\item \rate{30} The language is ``total'' and the executor stores receipts. Explain why replay can reproduce a program receipt bit for bit,
+and name two inputs without which it could not.
+\end{exercises}

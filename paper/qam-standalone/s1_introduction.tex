@@ -48,10 +48,10 @@ a Lean program that checks the status, input and frame rules on the exported rec
 \item An \emph{execution layer} (Sections~\ref{sec:requests}--\ref{sec:tape}): calculations are submitted as requests to an executor
 that answers with one of three outcomes and stores a hashed receipt; a premise graph answers what a result rests on and what
 depends on a premise; and a small tape machine is executed both in software and by a hardware core with two controllers as a cross-check.
-\item Four \emph{fascicles} (Part~II) that extend the core without changing its rules: frozen prediction registers, research recipes and
+\item Five \emph{fascicles} (Part~II) that extend the core without changing its rules: frozen prediction registers, research recipes and
 a secure boot of the listed set premises (Fascicle~1, Section~\ref{sec:f1}); circuits used as independent executors (Fascicle~2,
 Section~\ref{sec:f2}); the bindings of QAM to \LaTeX, Python, Lean, Qiskit, Wolfram Language and language models (Fascicle~3,
-Section~\ref{sec:f3}); and figures as checked records (Fascicle~4, Section~\ref{sec:f4}).
+Section~\ref{sec:f3}); figures as checked records (Fascicle~4, Section~\ref{sec:f4}); and MML~2, a small language that is checked before it runs and translates to requests, records and recipes (Fascicle~5, Section~\ref{sec:f5}).
 \end{enumerate}
 
 \subsection{Two design principles}
@@ -78,7 +78,7 @@ builds on, and fascicles that each treat one subject and can be read, and later 
 Section~\ref{sec:example} introduces a small worked example from electrodynamics that is used throughout. Sections~\ref{sec:model}
 and~\ref{sec:properties} give the model and prove its properties. Sections~\ref{sec:frames} to~\ref{sec:tape} describe the core tools,
 each introduced on the same example, and Section~\ref{sec:related} relates QAM to proof assistants, truth maintenance and provenance.
-Part~II consists of the four fascicles. Each begins with a short statement of what it assumes from Part~I and uses its own examples,
+Part~II consists of the five fascicles. Each begins with a short statement of what it assumes from Part~I and uses its own examples,
 taken from the research project in which QAM was developed; the physics of those examples is not needed to follow them. Numbering of
 sections, theorems and exercises runs through the whole article.
 
