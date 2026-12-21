@@ -1,9 +1,12 @@
 {
  "source": "qam/lang/examples/codegen/z6_branch_gegenprobe.wl",
+ "source_sha256": "e0f504175d8de8702e52bacfd9d1fced2d5bbb0ca3b3d16db77afa9d06ea025e",
+ "wolfram_source_sha256": "fcef30813a0fe646c9ab213e3e0703440aa00d8f1b6ac73586ae6047fcaec589",
+ "wolfram_source_note": "Hash of the text the kernel loaded (Import[..., \"Text\"] drops the final newline); the kernel returned this hash",
  "cases": "qam/lang/examples/z6_branch_cases.json",
  "wolfram_version": "15.0.1 for Linux x86 (64-bit) (July 2, 2026)",
- "run": "Wolfram MCP kernel, 21.12.2026; file body evaluated, lines = report /@ Range[0, 15]",
- "note": "z6_branch_gegenprobe_out.txt holds the 16 printed lines; the kernel returned the first 5 lines verbatim and SHA256 of every line and of the joined text, which match the file byte for byte",
+ "run": "Wolfram MCP kernel, 21.12.2026 (first run); rerun 21.12.2026 after the codegen change `+` -> mmlPlus on the regenerated file (source_sha256), lines = report /@ Range[0, 15]",
+ "note": "z6_branch_gegenprobe_out.txt holds the 16 printed lines; the kernel returned SHA256 of every line and of the joined text, which match the file byte for byte",
  "all_sha256": "9146d6cdc6c5c088953361348733e18f5280debc52e20794e504c26172330d2b",
  "all_length": 12588,
  "line_sha256": [

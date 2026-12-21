@@ -460,3 +460,24 @@ Auftrag des Autors vom 21.12.2026 („mach das“: `match` soll steuern, welche 
   zählt weiter (ein guard geht nie verloren).
 - **Grenze.** Argumente von Anfragen müssen weiter zur Übersetzungszeit feststehen: eine Quittung wählt zwischen Anfragen, berechnet aber
   keine neue. Replay reproduziert die Programm-Quittung bitgenau.
+
+## 18. Seed-Zuordnung bestätigt, Rezepte portiert (21.12.2026)
+
+Auftrag des Autors vom 21.12.2026 („ok“ zur Seed-Zuordnung als Karte und zur Umstellung der übrigen Rezepte).
+
+- **Seed-Zuordnung.** Der Autor hat die Zuordnung Kerneintrag/Messwert → Seed-Eintrag auf der Entscheidungskarte vollständig übernommen
+  („Alles übernehmen“, 8 bestehende und 15 neue Zeilen). `qam/lang/seed_map.json` führt jetzt 21 Kerneinträge und 6 Messschlüssel,
+  einschließlich der Register-Prämissen P1–P13. Kerneinträge ohne Seed-Gegenstück bleiben ungezählt.
+- **Portierte Rezepte.** `z3.copy-rule`, `z3.product-rule` (`qam/lang/examples/z3_recipes.mml2`), `hs.tower-break` und
+  `hs.radon-hurwitz` (`qam/lang/examples/hs_tower.mml2`) sind als neue Rezepte `mml2.…` erzeugt; die alten bleiben (append-only), jedes
+  neue Rezept hat eine Boot-Probe und bootet unter kernel-v5 auf denselben Setzungen. Gleichheit von Ergebnis (ohne `recipe`, `status`),
+  Pflichten und Setzungen sowie gleiche Abweisungen prüft `qam/recipes/test_mml2_ported.py`. Die Wolfram-Gegenproben stimmen
+  bytegenau mit Python überein (Wolfram 15.0.1, 21.12.2026).
+- **Sprache ergänzt.** Optionale Parameter `name?: Typ` mit `has(name)`, Parametertyp `Any`, eingebaute Funktionen `nth`, `sum`, `xor`,
+  `concat`, `join`, `flatten`, `kind`, `max`, `min`, `none()`. In Wolfram wird `+` zweier Listen als Verkettung erzeugt (`mmlPlus`);
+  vorher wäre es bei zwei Namen als elementweise Addition übersetzt worden (beim ersten Wolfram-Lauf gefunden und behoben).
+- **Nicht portiert.** `hs.sedenion-map` (Suche über 2^15 Basisteilmengen und Cliquen, ein Suchprogramm) sowie `lep.h227-masses` und
+  `register.compare-measurement` (rechnen mit Gleitkomma bzw. Dezimalzahlen; MML 2 rechnet nur exakt).
+- **Bekannter Unterschied.** Eine Kopienzahl als Zeichenkette `"1"` nimmt `mml2.z3.*` an, `z3.*` weist sie ab (Listenparameter wandeln
+  rationale Zeichenketten um).
+- Kein offenes Problem wird dadurch geschlossen (OP1–OP5, C5, C6/T2 offen).

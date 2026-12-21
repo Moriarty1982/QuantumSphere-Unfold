@@ -49,6 +49,8 @@ jobs:
         run: |
           python -m unittest qam.lang.test_lang qam.tools.test_hcop_machine
           python -m qam.lang codegen qam/lang/examples/z6_branch.mml2 --check
+          python -m qam.lang codegen qam/lang/examples/z3_recipes.mml2 --check
+          python -m qam.lang codegen qam/lang/examples/hs_tower.mml2 --check
       - name: Compare both tape controllers against MMA
         if: runner.os == 'Linux'
         run: |
