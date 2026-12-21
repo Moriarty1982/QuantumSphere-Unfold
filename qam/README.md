@@ -391,6 +391,20 @@ stored backend. Missing or failed simulator tools cause an execution error
 with code 2. Receipt storage requires a completed execution or a QAM
 decision. [Tape format and test](examples/coprocessor/README.md#quantenbefehlsband-und-mma-beleg)
 
+### Run an MML 2 program and an HC/OP word
+
+The adapter accepts `RUN_PROGRAM` (an MML 2 program as `arguments.source`) and `RUN_HCOP` (an HC/OP word as
+`arguments.route_tag` and `arguments.steps`, Companion section 15). `RUN_PROGRAM` executes every request of the
+compiled plan as a stored step and evaluates the program's checks and `match` dispatches against the real step
+receipts; replay reproduces the program receipt bit for bit. `RUN_HCOP` applies the bind/split/frontier rule to exact
+D values, keeps route tag and entry flag, and never fills the certificate register. Details:
+[`lang/README.md`](lang/README.md#stage-4-run_program-and-the-hcop-executor-run_hcop).
+
+```sh
+python -m qam.lang run qam/lang/examples/run/ok_run.mml2
+python -m qam.tools.readout_db receipts --instruction RUN_PROGRAM
+```
+
 ### Bounded readout recipes
 
 The database adapter also accepts the bounded MML instruction `READOUT`:

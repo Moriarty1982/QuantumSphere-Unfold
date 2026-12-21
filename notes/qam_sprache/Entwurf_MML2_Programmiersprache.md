@@ -422,3 +422,26 @@ Auftrag des Autors vom 21.12.2026 („dann bau die stufe“: die Reste von Stufe
   Wolfram läuft nicht in der CI; geprüft wird die abgelegte Ausgabe. Der Bericht von kernel-v4 wurde nicht neu erzeugt, weil kernel-v4
   schon auf main Register v5.7.0 (S-Â) abweist; das ist unabhängig von dieser Stufe.
 - **Offen (Stufe 4):** `RUN_PROGRAM`, also Weichen und Nachbedingungen gegen echte Quittungen auswerten; ein MMA-Ausführer für HC/OP.
+
+## 16. Umsetzung Stufe 4 (21.12.2026)
+
+Auftrag des Autors vom 21.12.2026 („bau es“: `RUN_PROGRAM`, Weichen und Nachbedingungen gegen echte MMA-Quittungen, HC/OP-Ausführer).
+Das ist die Freigabe für die neuen Instruktionen in `readout_db.py` aus Abschnitt 9.
+
+- **`RUN_PROGRAM`.** Neue MMA-Instruktion: Argument ist der Programmtext. MMA übersetzt, führt jede Anfrage des Plans als Schritt aus
+  (READOUT, SEARCH_ROUTE, RUN_TAPE, RUN_QTAPE, RUN_HCOP; keine Verschachtelung), legt jede Schrittquittung ab und wertet danach `check`
+  und `match` gegen die echten Quittungen aus. Die Programm-Quittung nennt Quell- und Sprach-Hash, Kern, Schritte mit Quittungs-Hash und
+  Status, Prüfungen mit Ergebnis, Weichen mit gewähltem Arm und die gelesenen Quittungen. Befehl `python -m qam.lang run DATEI`.
+- **Statusregel.** reject bei Übersetzungsfehlern oder gescheitertem `check … else reject`; guard bei gescheitertem `check … else guard`,
+  bei nicht entscheidbarer Prüfung oder wenn ein Schritt guard/reject endete und das Programm dessen `.status` nie liest; sonst continue.
+- **Annahme-Kriterium aus Abschnitt 9 erfüllt.** Replay (`receipt HASH --replay`) reproduziert die Programm-Quittung bitgenau (Tests in
+  `test_lang.Stage4`, Beispiele `qam/lang/examples/run/`); ein guard bleibt guard, auch im Replay.
+- **HC/OP-Ausführer `RUN_HCOP`** (`qam/tools/hcop_machine.py`). Führt ein HC/OP-Wort nach Companion Abschnitt 15 aus: Reihenfolge der
+  Instruktionen, Δ_sep = D_joint − D_sep ≥ 0, Entscheidungsregel bind (Δ ≤ ε) / split (Δ > ε, Rangfolge stabil) / frontier (sonst).
+  Routen-Etikett und Eingangsmarke bleiben, das Zertifikatsregister bleibt leer (`lem:mml-mma-execution-preserves-route-and-frontier-discipline`);
+  `certify` gibt eine Pflicht (guard). In MML 2 heißt der Aufruf `execute(…)` bzw. `ausfuehren(…)`; der Übersetzer wendet dieselbe Regel
+  statisch an (O3).
+- **Grenzen.** Die D-Werte sind Eingaben, nicht aus Zuständen gerechnet. Die Maschine ändert die Marke nie (auch nicht auf frontier). Bei split
+  wird kein Zweig ausgewählt, die Rangfolge ist nur ein Merker. Der Plan steht vor der Ausführung fest: ein `match` schaltet keine Schritte
+  um, und Schritte in einem zurückgerollten Zweig laufen trotzdem (Aussagen verworfen, Quittungen bleiben). Kein offenes Problem wird
+  dadurch geschlossen (OP1–OP5, C5, C6/T2 offen).

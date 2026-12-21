@@ -1,10 +1,12 @@
 """Command line: ``python -m qam.lang check FILE``, ``compile FILE --out DIR``, ``qam FILE [--out PATH]`` and
-``codegen FILE [--check]`` (stage 3: Python recipe and Wolfram counter-check from `recipe` declarations).
+``codegen FILE [--check]`` (stage 3: Python recipe and Wolfram counter-check from `recipe` declarations) and
+``run FILE [--db DB] [--context CTX] [--request OUT]`` (stage 4: MMA instruction RUN_PROGRAM; replay with
+``python -m qam.tools.readout_db --db DB receipt HASH --replay``).
 
 ``qam`` writes the QAM record for the Lean checker ``qamcheck`` even when the program has errors, so that both
 checkers can be compared on the same program.
 
-Exit codes: 0 no error, 1 type errors, 2 syntax or file error.
+Exit codes: 0 no error, 1 type errors, 2 syntax or file error. ``run``: 0 continue, 1 guard, 2 file error, 3 reject.
 """
 
 import argparse
@@ -29,6 +31,13 @@ def main(argv=None):
     g.add_argument("--cases", help="JSON list of recipe arguments for the counter-check "
                                    "(default: <file without .mml2>_cases.json if present)")
     g.add_argument("--check", action="store_true", help="only check that the generated files are in sync")
+    r = sub.add_parser("run", help="run the program through MMA (RUN_PROGRAM) and decide its checks (stage 4)")
+    r.add_argument("file")
+    r.add_argument("--db", default=str(Path("build") / "mml2" / "qam.sqlite3"), help="MMA receipt store")
+    r.add_argument("--context", default=str(Path("scripts") / "qsc_audit" / "examples" / "framework_context.json"),
+                   help="MMA framework context")
+    r.add_argument("--request", help="also write the RUN_PROGRAM request JSON here")
+    r.add_argument("--json", action="store_true", help="print the full program receipt")
     for name in ("check", "compile"):
         p = sub.add_parser(name)
         p.add_argument("file")
@@ -38,6 +47,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "codegen":
         return codegen(args)
+    if args.command == "run":
+        return run(args)
     try:
         plan = check_file(args.file)
     except (MMLSyntaxError, OSError) as error:
@@ -67,6 +78,48 @@ def main(argv=None):
         (out / f"{plan['module']}.qam").write_text(plan["qam"], encoding="utf-8")
         (out / "plan.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0 if plan["ok"] else 1
+
+
+def run_request(path):
+    path = Path(path)
+    return {"id": f"mml2_run_{path.stem}", "instruction": "RUN_PROGRAM", "guards": [],
+            "arguments": {"source": path.read_text(encoding="utf-8"), "file": path.name}}
+
+
+def run(args):
+    from qam.tools import readout_db
+    from scripts.qsc_audit import tensor_grammar_check as tensor
+    try:
+        request = run_request(args.file)
+        context = tensor.load_json(Path(args.context))
+    except (OSError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if args.request:
+        Path(args.request).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.request).write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
+    Path(args.db).parent.mkdir(parents=True, exist_ok=True)
+    db = readout_db.connect(Path(args.db))
+    try:
+        receipt = readout_db.execute_mml(db, context, request)
+    finally:
+        db.close()
+    if args.json:
+        print(json.dumps(receipt, indent=1, ensure_ascii=False))
+    else:
+        result = receipt.get("result", {})
+        for step in result.get("steps", []):
+            print(f"{step['id']} {step['instruction']} {step['mma_status']} {step['receipt_hash'][:16]}")
+        for c in result.get("checks", []):
+            print(f"check line {c['line']}: {c['holds']} ({c['on_failure']}) {c['message'] or c['condition']}")
+        for m in result.get("matches", []):
+            print(f"match line {m['line']}: {m['subject']} = {m['value']} -> arm {m['arm']}")
+        for o in receipt["obligations"]:
+            print(f"obligation: {o}")
+        for e in receipt["errors"]:
+            print(f"error: {e}")
+        print(f"RUN_PROGRAM {receipt['mma_status']} receipt {receipt['receipt_hash']}")
+    return {"continue": 0, "guard": 1}.get(receipt["mma_status"], 3)
 
 
 def codegen(args):

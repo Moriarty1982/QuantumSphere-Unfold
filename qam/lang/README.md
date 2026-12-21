@@ -1,4 +1,4 @@
-# MML 2, stages 1 to 3: parser, type checker, QAM export and recipe codegen
+# MML 2, stages 1 to 4: parser, type checker, QAM export, recipe codegen and RUN_PROGRAM
 
 A small, total language on top of QAM/MML/MMA. Concept and rules:
 [`notes/qam_sprache/Entwurf_MML2_Programmiersprache.md`](../../notes/qam_sprache/Entwurf_MML2_Programmiersprache.md).
@@ -80,7 +80,8 @@ let back = return_op(resolve(compare(r), "bind"));
   German aliases `erfassen`, `uebergeben`, `normieren`, `leiten`, `vergleichen`, `entscheiden`, `zurueckgeben`,
   `zertifizieren`, `abtasten`, `ordnen`. The route tag, the entry/frontier flag and the empty certificate register
   are carried along (`lem:mml-mma-execution-preserves-route-and-frontier-discipline`). This is typing and ledger
-  bookkeeping; MMA has no HC/OP executor yet, and nothing here issues a certificate.
+  bookkeeping at compile time; `execute(...)` (stage 4) hands the word to the MMA executor `RUN_HCOP`. Nothing issues a
+  certificate.
 
 ## Stage 3: recipes in MML 2, Python code and Wolfram counter-check
 
@@ -190,15 +191,55 @@ Status of kernel classes: postulate, setting, convention → `conditional`; read
 → `reading`; cited theorem → `proved`. Measured → `computed` with input. A readout gives at most `computed`. A typed
 frame map is `conditional`. Seed numbers come from `seed_map.json` (working state, to be confirmed by the author).
 
+## Stage 4: `RUN_PROGRAM` and the HC/OP executor `RUN_HCOP`
+
+```sh
+python -m qam.lang run qam/lang/examples/run/ok_run.mml2            # continue, exit 0
+python -m qam.lang run qam/lang/examples/run/guard_unread.mml2      # guard, exit 1
+python -m qam.lang run qam/lang/examples/run/reject_check.mml2      # reject, exit 3
+python -m qam.lang run qam/lang/examples/run/hcop_words.mml2 --json
+python -m qam.tools.readout_db receipt RECEIPT_HASH --replay --summary
+```
+
+`run` builds one MMA request `RUN_PROGRAM` with the program text (`arguments.source`, optional `file`) and runs it
+through the existing adapter (`--db`, default `build/mml2/qam.sqlite3`; `--context`; `--request OUT` writes the request).
+MMA compiles the program, executes every request of the plan as a step (READOUT, SEARCH_ROUTE, RUN_TAPE, RUN_QTAPE,
+RUN_HCOP; `RUN_PROGRAM` does not nest), stores each step receipt, and then evaluates the post-conditions (`check`) and
+the dispatches (`match`) against the real step receipts. The program receipt records the source hash, the language
+hash (SHA-512 over `qam/lang/*.py`), the kernel, every step (id, instruction, receipt hash, status), every check with
+its outcome, every dispatch with the chosen arm, and which step receipts the program read.
+
+Status rule of the program receipt:
+
+- `reject`: compile errors, or a failed `check … else reject`;
+- `guard`: a failed `check … else guard`, a check that cannot be decided, or a step that ended `guard`/`reject` while
+  the program never reads its `.status`;
+- `continue`: otherwise. Reading `.status` (in a `check` or `match`) is how a program takes responsibility for a guard.
+
+Replay (`receipt HASH --replay`) runs the program again without storing and reproduces the program receipt bit for bit;
+a guard stays a guard.
+
+`execute(word)` (`ausfuehren`) sends an HC/OP word to `RUN_HCOP` (arguments `route_tag`, `steps`; ops CAPTURE_HC,
+HANDOFF_HC_OP, NORMALIZE_OP, ROUTE_OP{paired}, COMPARE_HC{d_joint, d_sep}, RESOLVE{decision?, epsilon?,
+ranking_stable?}, RETURN_OP, CERTIFY; at most 32 steps; values exact rationals). Data forms:
+`compare(r, D_joint, D_sep)` with `0 ≤ D_sep ≤ D_joint`, `resolve(c, epsilon [, stable])` or `resolve(c, "bind"|"split"|"frontier")`.
+The machine computes Δ_sep = D_joint − D_sep and applies the Companion rule (section 15): bind if Δ ≤ ε, split if
+Δ > ε and the ranking is stable, frontier otherwise. It rejects a wrong order, COMPARE on an unpaired route,
+RETURN_OP on a paired routing without decision, Δ < 0, ε ≤ 0, a declared decision that contradicts the rule, and
+floats. It guards a declared decision without data, `certify` (the certificate register stays empty) and a word that
+never reaches RETURN_OP. Route tag and entry flag are never changed
+(`lem:mml-mma-execution-preserves-route-and-frontier-discipline`). The compiler applies the same rule statically (O3).
+
 ## Limits
 
 - Bookkeeping only: no physics, units or truth of a map is checked. A passing program closes no open problem
   (OP1–OP5, C5, C6/T2 stay open).
-- Stage 1 compiles static requests only (partial evaluation). Conditions on MMA results become post-conditions in the
-  plan; evaluating them against the receipts is stage 4 (`RUN_PROGRAM`).
+- `compile` produces static requests only (partial evaluation); post-conditions and dispatches are evaluated by
+  `RUN_PROGRAM`. The plan is fixed before execution: a `match` does not switch which steps run, and steps inside a
+  rolled-back branch are still executed (their statements are discarded, their receipts stay).
 - The set premises a recipe reports at run time are not yet matched against the kernel by the compiler; name them
   with `with:`.
 - Codegen covers the pure subset (see stage 3). The Wolfram counter-check runs outside CI; its output is stored.
-- HC/OP is typed bookkeeping only; there is no MMA executor for it and no certificate is ever issued.
-- `match` on a receipt is a dispatch in the plan; evaluating it against receipts is stage 4 (`RUN_PROGRAM`).
+- HC/OP: the D values are inputs, not computed from states; the split ranking is checked as a flag, no branch is
+  selected; no certificate is ever issued and the entry flag is never changed by the machine.
 - The parser is not verified.

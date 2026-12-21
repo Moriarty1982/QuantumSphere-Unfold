@@ -1,0 +1,12 @@
+-- Stage 4: HC/OP words executed by MMA (RUN_HCOP), Companion section 15.
+module hcop_words version "1" kernel v5;
+-- paired branch with data: the decision rule gives bind (Delta_sep = 1/200 <= epsilon = 1/100)
+let r = route(normalize(handoff(capture(1, "rho_CL+rho_TR"))), true);
+let bound = execute(return_op(resolve(compare(r, 21/200, 1/10), 1/100)));
+check bound.status == continue else guard "bind computed";
+-- Delta_sep = 1/20 > epsilon, ranking not stable: frontier; the flag stays `entry`, no certificate
+let front = execute(return_op(resolve(compare(r, 1/10, 1/20), 1/100, false)));
+let decision = match front.status { continue => "frontier computed"; _ => "not run" };
+-- single branch, then a certificate request: the machine records an obligation, the register stays empty
+let single = execute(certify(return_op(route(normalize(handoff(capture(1, "rho_CL"))), false))));
+check single.status == guard else reject "CERTIFY never fills the certificate register";

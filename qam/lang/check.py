@@ -286,17 +286,44 @@ HCOP = {
     "scan": ("SCAN", "QReadout", None, "Candidates"),
     "rank": ("RANK", "QReadout", ("Candidates",), "Candidates"),
 }
-HCOP_ALIASES = {"erfassen": "capture", "uebergeben": "handoff", "normieren": "normalize", "leiten": "route",
+HCOP_ALIASES = {"ausfuehren": "execute", "erfassen": "capture", "uebergeben": "handoff", "normieren": "normalize", "leiten": "route",
                 "vergleichen": "compare", "entscheiden": "resolve", "zurueckgeben": "return_op",
                 "zertifizieren": "certify", "abtasten": "scan", "ordnen": "rank"}
 DECISIONS = {"bind": "BoundState", "split": "SplitState", "frontier": "FrontierState"}
 HCOP_CHAIN = "capture -> handoff -> normalize -> route -> (compare -> resolve ->) return_op"
 
 
+def hcop_decide(delta, epsilon, stable):
+    """def:hc-origin-comparison-decision-rule (same rule as qam/tools/hcop_machine.decide)."""
+    if delta <= epsilon:
+        return "bind"
+    return "split" if stable else "frontier"
+
+
+def from_json(value):
+    """A receipt value as an MML 2 value (stage 4): integers become exact rationals."""
+    if isinstance(value, bool) or isinstance(value, str) or value is None:
+        return value
+    if isinstance(value, int):
+        return Fraction(value)
+    if isinstance(value, float):
+        return Fraction(str(value))
+    if isinstance(value, list):
+        return [from_json(x) for x in value]
+    if isinstance(value, dict):
+        return {k: from_json(x) for k, x in value.items()}
+    return UNKNOWN
+
+
 class Checker:
-    def __init__(self, program, env):
+    def __init__(self, program, env, receipts=None):
         self.p = program
         self.env = env
+        # stage 4 (RUN_PROGRAM): request id -> MMA receipt; checks and matches are then decided at run time
+        self.receipts = receipts
+        self.check_outcomes = []
+        self.match_outcomes = []
+        self.inspected = set()
         self.diags = []
         self.frames = {"*"}
         self.maps = {}
@@ -601,6 +628,11 @@ class Checker:
                 self.err("T1", d.line, f"the message of a check is {mt.base}, expected Str")
         if not record or self.in_recipe:   # in a recipe: a run-time obligation (guard) or a malformed request (reject)
             return
+        if self.receipts is not None and ty.receipts:
+            self.check_outcomes.append({"line": d.line, "condition": show(d.expr), "on_failure": d.action,
+                                        "message": d.message, "receipts": sorted(ty.receipts),
+                                        "holds": value if isinstance(value, bool) else None})
+            return
         if value is True:
             return
         if value is False:
@@ -765,6 +797,11 @@ class Checker:
             elif not chosen:
                 need = f" (missing: {', '.join(sorted(map(str, full - set(seen))))})" if full is not None else ""
                 self.err("A1", n.line, f"`match` is not exhaustive{need}; add the missing arms or `_ => ...`")
+        if self.receipts is not None and ts.receipts and not self.in_recipe:
+            arm = next(("_" if p is None else show(p) for p, _ in n.arms
+                        if not isinstance(vs, Unknown) and (p is None or same(vs, self.expr(p, scope)[1]))), None)
+            self.match_outcomes.append({"line": n.line, "subject": show(n.subject), "value": self.to_json(vs)
+                                        if not isinstance(vs, Unknown) else None, "arm": arm})
         if isinstance(vs, Unknown) and ts.receipts and not self.in_recipe:
             self.dispatches.append({"line": n.line, "subject": show(n.subject), "receipts": sorted(ts.receipts),
                                     "arms": ["_" if p is None else show(p) for p, _ in n.arms]})
@@ -773,7 +810,8 @@ class Checker:
 
     def hcop(self, n, name, args):
         """One typed HC/OP instruction; route tag, entry/frontier flag and empty certificate register are kept
-        (Companion lem:mml-mma-execution-preserves-route-and-frontier-discipline)."""
+        (Companion lem:mml-mma-execution-preserves-route-and-frontier-discipline). The value carries the word
+        (`steps`) that `execute` sends to MMA as RUN_HCOP (stage 4)."""
         instruction, kind, accepts, out = HCOP[name]
         ty = meet(*(t for t, _ in args)) if args else Ty()
         status = min(ty.status, EFFECT_STATUS, key=RANK.get)   # a machine step is at most `computed`
@@ -782,24 +820,58 @@ class Checker:
         got = packet.get("object", first_ty.base)
         if accepts is not None and got not in accepts and got != "Unknown":
             self.err("O1", n.line, f"`{name}` takes {' or '.join(accepts)}, got {got}; order: {HCOP_CHAIN}")
+        step = {"op": instruction.rstrip("?")}
+        extra = [v for _, v in args[1:]]
         value = UNKNOWN
         if name == "capture":
-            tag = args[1][1] if len(args) > 1 else "untagged"
-            value = {"object": out, "route": tag if isinstance(tag, str) else "?", "flag": "entry", "certificate": "empty"}
+            tag = extra[0] if extra else "untagged"
+            value = {"object": out, "route": tag if isinstance(tag, str) else "?", "flag": "entry", "certificate": "empty",
+                     "steps": []}
+            packet = value
         elif name in ("handoff", "normalize"):
             value = dict(packet, object=out) if packet else UNKNOWN
         elif name == "route":
-            paired = args[1][1] if len(args) > 1 else False
+            paired = extra[0] if extra else False
+            if isinstance(paired, bool):
+                step["paired"] = paired
             value = dict(packet, object=out, paired=paired) if packet else UNKNOWN
         elif name == "compare":
             if packet.get("paired") is False:
                 self.err("O2", n.line, "the routing does not select the paired branch; `compare` is skipped, "
                                        "use `return_op` on the routing (single work family)")
-            value = dict(packet, object=out) if packet else UNKNOWN
+            data = {}
+            if len(extra) == 2:
+                if all(isinstance(x, Fraction) for x in extra):
+                    if extra[0] < 0 or extra[1] < 0 or extra[0] < extra[1]:
+                        self.err("O3", n.line, "`compare(r, d_joint, d_sep)` needs 0 <= d_sep <= d_joint "
+                                               "(Delta_sep = D_joint - D_sep >= 0)")
+                    data = {"d_joint": extra[0], "d_sep": extra[1]}
+                    step.update(d_joint=self.to_json(extra[0]), d_sep=self.to_json(extra[1]))
+            elif extra:
+                self.err("T3", n.line, "`compare` takes the routing and optionally d_joint and d_sep")
+            value = dict(packet, object=out, **data) if packet else UNKNOWN
         elif name == "resolve":
-            decision = args[1][1] if len(args) > 1 else UNKNOWN
-            if isinstance(decision, str) and decision not in DECISIONS:
-                self.err("O3", n.line, f"`resolve` records exactly one of bind, split, frontier, not {decision!r}")
+            declared = next((x for x in extra if isinstance(x, str)), None)
+            epsilon = next((x for x in extra if isinstance(x, Fraction)), None)
+            stable = next((x for x in extra if isinstance(x, bool)), None)
+            if declared is not None and declared not in DECISIONS:
+                self.err("O3", n.line, f"`resolve` records exactly one of bind, split, frontier, not {declared!r}")
+            decision = declared
+            if epsilon is not None:
+                if epsilon <= 0:
+                    self.err("O3", n.line, "the comparison tolerance epsilon must be > 0")
+                elif "d_joint" in packet:
+                    computed = hcop_decide(packet["d_joint"] - packet["d_sep"], epsilon, bool(stable))
+                    if declared is not None and declared != computed:
+                        self.err("O3", n.line, f"declared decision {declared} contradicts the decision rule ({computed})")
+                    decision = computed
+                else:
+                    self.err("O3", n.line, "`resolve` with epsilon needs `compare(r, d_joint, d_sep)`")
+                step["epsilon"] = self.to_json(epsilon)
+                if stable is not None:
+                    step["ranking_stable"] = stable
+            if declared is not None:
+                step["decision"] = declared
             value = dict(packet, object=out, decision=decision if isinstance(decision, str) else "?") if packet else UNKNOWN
         elif name == "return_op":
             if got == "TaskRouting" and packet.get("paired") is True:
@@ -808,8 +880,8 @@ class Checker:
                 out = DECISIONS.get(packet.get("decision"), "ReturnState")
             else:
                 out = "SingleBranch"
-            flag = "frontier" if out == "FrontierState" else packet.get("flag", "entry")
-            value = dict(packet, object=out, flag=flag) if packet else UNKNOWN
+            # the flag is kept: only a proved trigger outside the machine changes it (Companion lemma)
+            value = dict(packet, object=out) if packet else UNKNOWN
         elif name == "certify":
             self.warn("O4", n.line, "no machine step fills the certificate register: a certificate needs the "
                                     "mathematical trigger discharged outside the machine interface "
@@ -823,8 +895,23 @@ class Checker:
             if isinstance(items, list) and name == "rank" and all(isinstance(x, Fraction) for x in items):
                 items = sorted(items, reverse=True)
             value = {"object": out, "items": items} if items is not None else UNKNOWN
+        if isinstance(value, dict) and name not in ("scan", "rank"):
+            value["steps"] = list(packet.get("steps", [])) + [step] if name != "capture" else [step]
         self.event(instruction, kind, f"{name}@{n.line}", n.line, object=out)
         return replace(ty, base=out or "ReturnState", status=status), value
+
+    def hcop_execute(self, n, args):
+        """`execute(x)` (ausfuehren): send the HC/OP word behind x to MMA as RUN_HCOP; the value is a receipt."""
+        ty, packet = args[0] if len(args) == 1 else (Ty("Unknown"), UNKNOWN)
+        if len(args) != 1:
+            self.err("T3", n.line, "`execute` takes one HC/OP value")
+        if not isinstance(packet, dict) or not isinstance(packet.get("steps"), list):
+            self.err("E1", n.line, "`execute` needs an HC/OP value known at compile time (capture ... return_op)")
+            return replace(ty, base="Receipt", status="open"), UNKNOWN
+        arguments = {"route_tag": packet.get("route", "untagged"), "steps": packet["steps"]}
+        rid = self.add_request("RUN_HCOP", arguments, n.line, "hcop")
+        status = min(ty.status, EFFECT_STATUS, key=RANK.get)
+        return replace(ty, base="Receipt", status=status, receipts=ty.receipts | {rid}), Receipt(rid, "hcop", arguments)
 
     def frames_of(self, types, line):
         frame = "*"
@@ -903,12 +990,16 @@ class Checker:
     def field(self, n, scope):
         t, v = self.expr(n.target, scope)
         if isinstance(v, Receipt):
+            got = self.receipts.get(v.request_id) if self.receipts is not None else None
             if n.field == "status":
+                if got is not None:
+                    self.inspected.add(v.request_id)
+                    return replace(t, base="Status"), got["mma_status"]
                 return replace(t, base="Status"), UNKNOWN
             if n.field == "result":
-                return replace(t, base="Unknown"), UNKNOWN
+                return replace(t, base="Unknown"), from_json(got["result"]) if got is not None else UNKNOWN
             if n.field == "args":
-                return replace(t, base="Args"), dict(v.args)
+                return replace(t, base="Args"), from_json(v.args)
             self.err("T2", n.line, f"a receipt has fields status, result and args, not `{n.field}`")
             return t, UNKNOWN
         if isinstance(v, dict):
@@ -965,6 +1056,8 @@ class Checker:
             return self.inline(n, scope)
         args = [self.expr(a, scope) for a in n.args]
         fname = HCOP_ALIASES.get(n.fn, n.fn)
+        if fname == "execute":
+            return self.hcop_execute(n, args)
         if fname in HCOP:
             return self.hcop(n, fname, args)
         ty = meet(*(t for t, _ in args)) if args else Ty()
@@ -1100,17 +1193,20 @@ class Checker:
                 premises.append(self.expr(item, scope)[0])
         if not static:
             return replace(meet(*types, *premises), base="Receipt", status="open"), UNKNOWN
-        key = json.dumps(arguments, sort_keys=True)
-        if key not in self.request_index:
-            rid = f"{self.p.module}_{len(self.requests) + 1:03d}"
-            self.request_index[key] = rid
-            self.requests.append({"id": rid, "instruction": S.EFFECTS[n.kind], "guards": [], "arguments": arguments})
-            self.event("EXPORT", "QReadout", rid, n.line, effect=S.EFFECTS[n.kind], target=n.name)
-        rid = self.request_index[key]
+        rid = self.add_request(S.EFFECTS[n.kind], arguments, n.line, n.name)
         base = meet(*types, *premises)
         status = min(base.status, EFFECT_STATUS, key=RANK.get)
         ty = replace(base, base="Receipt", frame=frame, status=status, receipts=base.receipts | {rid})
         return ty, Receipt(rid, n.name, arguments)
+
+    def add_request(self, instruction, arguments, line, target):
+        key = json.dumps([instruction, arguments], sort_keys=True)
+        if key not in self.request_index:
+            rid = f"{self.p.module}_{len(self.requests) + 1:03d}"
+            self.request_index[key] = rid
+            self.requests.append({"id": rid, "instruction": instruction, "guards": [], "arguments": arguments})
+            self.event("EXPORT", "QReadout", rid, line, effect=instruction, target=target)
+        return self.request_index[key]
 
     def to_json(self, v):
         if isinstance(v, Unknown) or v is None:

@@ -1,0 +1,4 @@
+-- Stage 4: a check that fails on the receipt with `else reject` rejects the program.
+module reject_check version "1" kernel v5;
+let opens = readout "z3.copy-rule" { assignment: list[0, 0, 1] };
+check opens.status == continue else reject "0+0+1 would have to close";
