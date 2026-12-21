@@ -1,6 +1,6 @@
 # Entwurf: MML 2, eine kleine Programmiersprache auf QAM und MMA
 
-Stand 21.12.2026. Konzept, kein Code. Arbeitstitel **MML 2**. Nichts an bestehendem Code, an Kernen, Registern oder
+Stand 21.12.2026. Konzept; Stufe 1 (Parser und Typprüfer) ist umgesetzt in `qam/lang/`, siehe Abschnitt 12. Arbeitstitel **MML 2**. Nichts an bestehendem Code, an Kernen, Registern oder
 Rezepten wird durch dieses Dokument geändert. Anlass: Frage des Autors vom 21.12.2026, ob man aus QAM/MMA/MML eine echte
 Programmiersprache machen kann.
 
@@ -239,7 +239,9 @@ Hinweis: Ergebnis analytisch absehbar (H242 N1–N4 nicht blind) – als Erkundu
 Übersetzung: 27 READOUT-Anfragen (oder eine mit enumerate: true, Optimierung), 1 .qam-Akte, Wolfram-Gegenprobe
 ```
 
-Der Status ist `conditional`, obwohl die Rechnung exakt ist, weil die Lesart „XOR“ und die Kopien gesetzt sind. Das ist genau
+Der Status ist `conditional`, obwohl die Rechnung exakt ist, weil die Lesart „XOR“ und die Kopien gesetzt sind.
+(Nachtrag Stufe 1: Nach Regel 5 ist die Lesart `xor-reading` der Klasse `reading` zugeordnet; der Prüfer meldet daher
+`reading`, nicht `conditional`.) Das ist genau
 der Status-Block des heutigen Rezepts (README_z3_copies.md, „Derived, set, not blind“), nur jetzt vom Prüfer abgeleitet statt von
 Hand geschrieben. Die Blindheitsmarke muss in Stufe 2 aus den Ergebnis-Notizen kommen (heute nur Prosa); bis dahin setzt der
 Autor `nachtraeglich` von Hand.
@@ -275,6 +277,10 @@ fehler[R13] Register v5.14.0 ist veröffentlicht und eingefroren; neue Vorhersag
 hinweis[H12] `mW` ist nachträglich: Abhängigkeitszeile H15, post_hoc „relation found post hoc (0.8 sigma)“.
 Seed: S2 (Zählregel) über r67.P; Z1 als fester Wert mit Lesart; m_Z nicht gezählt (Einheit).
 ```
+
+Nachtrag Stufe 1: Der Prüfer gibt für die englische Fassung (`qam/lang/examples/mw_counting_errors.mml2`) die Fehler
+S4, F1, R13, zwei Hinweise H12 und die Warnung W3 (Rezept `op1.gamma-L` ist Platzhalter) aus. Als schwächsten Teil nennt S4
+`kernel:CT-004` (Platzhalter, `reading`), nicht `r67.P`, weil der Platzhalter schwächer ist als das Postulat.
 
 Korrigiert (Annotation weg, R-Vergleich weg, nur Nachrechnen der Registerzeile) läuft das Programm mit Status `reading`
 (wegen der Identifikation H15) und Marke „nicht blind“, also genau so, wie das Register die Zeile schon führt. Hinweis: das Rezept
@@ -314,3 +320,22 @@ Aufwand grob: Stufe 1 bis 3 sind je ein überschaubarer PR; Stufe 5 ist die schw
 - Der Parser ist (wie der `.qam`-Parser in Lean) unverifiziert, bis Stufe 5 das ändert.
 - Ein `continue` heißt „Buchführung stimmt“, nicht „Hypothese trägt“. Urteile (trägt / teilweise / widerlegt) bleiben beim Menschen
   und der Vorab-Regel.
+
+## 12. Umsetzung Stufe 1 (21.12.2026)
+
+Entscheidung des Autors vom 21.12.2026: Stufe 1 bauen, englische Schlüsselwörter, deutsche als Alias.
+
+- Code in `qam/lang/` (`syntax.py` Lexer und Parser, `check.py` Typprüfer und statischer Übersetzer, `__main__.py` CLI,
+  `seed_map.json`, Beispiele `examples/*.mml2`, Tests `test_lang.py`, `README.md`). Bestehender Code bleibt unverändert;
+  neu ist nur ein CI-Schritt in `qam-batch.yml`.
+- Übersetzung durch Teilauswertung: exakte rationale Arithmetik, Vielfache von π, endliche Schleifen und eingesetzte
+  Funktionen werden beim Übersetzen ausgerechnet; jede Wirkung wird eine statische JSON-MML-Anfrage. Bedingungen auf
+  MMA-Ergebnisse stehen als Nachbedingungen im Plan.
+- Geprüft (Tests): Beispiel 1 ergibt 27 `READOUT`-Anfragen; neun davon geben bei MMA `continue`, genau die Tripel mit
+  g1 + g2 + g3 ≡ 0 mod 3 (von Hand mit `readout_db mma` nachgeprüft). Ein Einzeiler mit `enumerate: true` erzeugt dieselbe Anfrage
+  wie `qam/recipes/examples/z3_copy_rule_mml.json` (bis auf die id) und dasselbe MMA-Ergebnis. Beispiel 2 gibt genau
+  die oben genannten Meldungen. Je Regel mindestens ein Negativtest (27 Tests).
+- Abweichungen vom Entwurf: `with:` in einer Anfrage und `given(wert, prämisse, …)` binden Prämissen an Werte;
+  `.result`, `.status`, `.args` lesen eine Quittung; `match`, `tape`, `qtape`, `search` und `.qam`-Export fehlen noch.
+- `seed_map.json` ordnet nur eindeutige Fälle zu (J → S1/Z2, r67.P → S2/Z1, N-hat-real → S11, sign-bit-SAhat → S4,
+  share-two-thirds → Z4, copy-generation → B4, phi → Z3, dm2_31 → Z7). Arbeitsstand, vom Autor zu bestätigen.

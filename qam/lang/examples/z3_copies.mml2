@@ -1,0 +1,25 @@
+-- Example 1 of the concept: the recipe z3.copy-rule (H242) as an MML 2 program.
+module z3_copies version "1" kernel v5;
+frame *;
+
+assume copies = kernel:H138-copies;          -- three G2 copies with phase g*2pi/3
+assume cd     = kernel:cayley-dickson-k457;  -- convention
+assume xor    = kernel:xor-reading;          -- reading
+assume e8     = kernel:embedding-e8;
+assume e3     = kernel:kernel-e3;
+
+fn phase(g: Q) -> Angle { return g * 2/3 * pi; }
+
+-- exact residue |sin(a1+a2+a3)|^2, computed by MMA in Q(sqrt3)
+fn closes(g1: Q, g2: Q, g3: Q) -> Receipt {
+  return readout "z3.copy-rule" { assignment: list[g1, g2, g3], with: list[copies, cd, xor, e8, e3] };
+}
+
+let all_runs = for g in triples(0..2) collect closes(g.0, g.1, g.2);
+let closing  = for q in all_runs count q.status == continue;
+let expected = for g in triples(0..2) count (g.0 + g.1 + g.2) mod 3 == 0;
+
+check expected == 9 else guard "Z3 law: 9 of 27 assignments";
+check closing == expected else guard "H242: 9 of 27 close";
+check for q in all_runs all (q.status == continue) == ((q.args.assignment.0 + q.args.assignment.1 + q.args.assignment.2) mod 3 == 0)
+      else guard "closing assignments are exactly g1+g2+g3 = 0 mod 3";
