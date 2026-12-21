@@ -110,6 +110,37 @@ Wolfram does not run in CI; the test compares the stored output.
 
 Codegen covers the pure part of the language: no effects, no `via`, no kernel or measured values inside a recipe.
 
+### Ported recipes (21.12.2026)
+
+The author asked to move the existing recipes to MML 2; the hand-written ones stay (append-only), the generated ones
+are new recipes `mml2.…` with a boot probe each.
+
+| MML 2 file | new recipes | hand-written original |
+|---|---|---|
+| `examples/z6_branch.mml2` | `mml2.z6.branch-reflection` | `z6.branch-reflection` (H245) |
+| `examples/z3_recipes.mml2` | `mml2.z3.copy-rule`, `mml2.z3.product-rule` | `z3.copy-rule` (H242), `z3.product-rule` (H241) |
+| `examples/hs_tower.mml2` | `mml2.hs.tower-break`, `mml2.hs.radon-hurwitz` | `hs.tower-break`, `hs.radon-hurwitz` (k452) |
+
+`qam/recipes/test_mml2_ported.py` checks that result (without `recipe`, `status`), obligations and set premises
+equal the original on all 27 copy assignments, the enumeration, all 9 copy pairs and `copies: "all"`, grid angles and
+general octonions p, q, all tower levels 0–5 with and without `require_wave_root`, all dimensions 1–64, and that the
+same inputs are rejected. The sedenion product is written out in MML 2 (sign of `e_i e_j` level by level), nothing of
+the hand-written modules is imported. The Wolfram files were run once (Wolfram 15.0.1, 21.12.2026) and agree with
+Python byte for byte (`*_gegenprobe_out.txt/.json`).
+
+Not ported, and why:
+
+- `hs.sedenion-map` (H237): a search over 2^15 basis subsets plus a clique search; a search program, not a check.
+- `lep.h227-masses` and `register.compare-measurement`: they compute with floats and decimals (square roots of
+  masses, σ distances); MML 2 is exact-only.
+
+Known difference: a list parameter converts rational strings, so a copy index given as the string `"1"` is accepted by
+`mml2.z3.*` and rejected by `z3.*` (the hand-written recipes require a JSON integer there).
+
+Built-ins for recipes (static evaluation in the checker, generated for Python and Wolfram): `nth(list, i)`, `sum`,
+`xor`, `concat`, `join` (records), `flatten`, `kind`, `max`, `min`, `none()`, `has(param)` for optional parameters
+`name?: Type`, and the parameter type `Any`. `+` on two lists concatenates in all three (Wolfram: `mmlPlus`).
+
 ## Place in the Companion's definition
 
 The Companion defines QAM as object and store grammar, MML as routing and command grammar and MMA as execution and
@@ -189,7 +220,7 @@ predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma source "H15" l
 
 Status of kernel classes: postulate, setting, convention → `conditional`; reading, identification, fitted, placeholder
 → `reading`; cited theorem → `proved`. Measured → `computed` with input. A readout gives at most `computed`. A typed
-frame map is `conditional`. Seed numbers come from `seed_map.json` (working state, to be confirmed by the author).
+frame map is `conditional`. Seed numbers come from `seed_map.json` (confirmed by the author on 21 Dec 2026; 21 kernel entries and 6 measured keys, including the register premises P1–P13).
 
 ## Stage 4: `RUN_PROGRAM` and the HC/OP executor `RUN_HCOP`
 

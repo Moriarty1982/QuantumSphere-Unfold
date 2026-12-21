@@ -21,7 +21,9 @@ from fractions import Fraction
 from . import syntax as S
 
 BUILTINS_PY = {"abs": "_abs", "len": "_len", "length": "_len", "sort": "_sort", "distinct": "_distinct",
-               "pi_text": "_pi_text", "str": "_str"}
+               "pi_text": "_pi_text", "str": "_str", "nth": "_nth", "sum": "_sum", "xor": "_xor", "concat": "_concat",
+               "join": "_join", "kind": "_kind", "flatten": "_flatten", "max": "_max", "min": "_min",
+               "none": "_none"}
 
 
 class CodegenError(Exception):
@@ -113,6 +115,8 @@ class PyGen:
                 return f"_fn_{n.fn}(_ob, {args})" if args else f"_fn_{n.fn}(_ob)"
             if n.fn in BUILTINS_PY:
                 return f"{BUILTINS_PY[n.fn]}({args})"
+            if n.fn == "has":
+                return f"({json.dumps(n.args[0].name)} in args)"
             raise CodegenError(f"`{n.fn}` is not generated (only pure built-ins and user functions)", n.line)
         raise CodegenError(f"{type(n).__name__} is not generated (effects, via and HC/OP stay in the MML plan)",
                            n.line)
@@ -150,12 +154,18 @@ class PyGen:
     def recipe(self, decl):
         fname = "recipe_" + module_basename(decl.name)
         keys = sorted(["recipe"] + [p for p, _ in decl.params])
+        required = sorted(["recipe"] + [p for p, t in decl.params if not t.optional])
+        check = (f"    _check_keys(args, {json.dumps(keys)})" if required == keys else
+                 f"    _check_some_keys(args, {json.dumps(required)}, {json.dumps(keys)})")
         lines = [f"def {fname}(args):",
                  f'    """Recipe {decl.name} (generated from MML 2)."""',
-                 f"    _check_keys(args, {json.dumps(keys)})",
+                 check,
                  "    _ob, _premises = [], []"]
         for pname, ptype in decl.params:
-            lines.append(f"    {py_name(pname)} = _param_{ptype.base}(args[{json.dumps(pname)}], {json.dumps(pname)})")
+            get = f"_param_{ptype.base}(args[{json.dumps(pname)}], {json.dumps(pname)})"
+            if ptype.optional:
+                get += f" if {json.dumps(pname)} in args else None"
+            lines.append(f"    {py_name(pname)} = {get}")
         lines.append("    try:")
         lines += self.body(decl.body, 8)
         lines.append(f"        _result = {self.expr(decl.result)}")
@@ -177,6 +187,11 @@ RATIONAL = re.compile(r"-?[0-9]{1,7}(?:/[1-9][0-9]{0,6})?")
 def _check_keys(args, keys):
     if sorted(args) != keys:
         raise ValueError(f"Unexpected argument keys {sorted(args)}; expected {keys}")
+
+
+def _check_some_keys(args, required, keys):
+    if not set(required) <= set(args) <= set(keys):
+        raise ValueError(f"Unexpected argument keys {sorted(args)}; required {required}, allowed {keys}")
 
 
 def _param_Q(value, name):
@@ -205,6 +220,16 @@ def _param_List(value, name):
     if not isinstance(value, list) or len(value) > 10 ** 4:
         raise ValueError(f"{name} must be a list of at most 10000 entries")
     return [_param_Q(x, name) if isinstance(x, (int, str)) and not isinstance(x, bool) else x for x in value]
+
+
+def _param_Any(value, name):
+    if isinstance(value, bool) or isinstance(value, str):
+        return value
+    if type(value) is int:
+        return _param_Q(value, name)
+    if isinstance(value, list):
+        return _param_List(value, name)
+    raise ValueError(f"{name} must be a boolean, an integer, a string or a list")
 
 
 def _true(value):
@@ -267,6 +292,64 @@ def _pi_text(x):
 
 def _str(x):
     return str(x).lower() if isinstance(x, bool) else str(x)
+
+
+def _nth(seq, i):
+    if not isinstance(seq, list) or not isinstance(i, F) or i.denominator != 1 or not 0 <= i < len(seq):
+        raise ValueError(f"index {i} out of range")
+    return seq[int(i)]
+
+
+def _sum(seq):
+    return sum(seq, F(0))
+
+
+def _xor(a, b):
+    if a.denominator != 1 or b.denominator != 1 or a < 0 or b < 0:
+        raise ValueError("xor needs nonnegative integers")
+    return F(int(a) ^ int(b))
+
+
+def _concat(*parts):
+    return "".join(parts)
+
+
+def _join(a, b):
+    return {**a, **b}
+
+
+def _flatten(xs):
+    return [y for x in xs for y in x]
+
+
+def _max(xs):
+    if not isinstance(xs, list) or not xs:
+        raise ValueError("max needs a nonempty list")
+    return max(xs)
+
+
+def _min(xs):
+    if not isinstance(xs, list) or not xs:
+        raise ValueError("min needs a nonempty list")
+    return min(xs)
+
+
+def _none():
+    return None
+
+
+def _kind(x):
+    if isinstance(x, bool):
+        return "Bool"
+    if isinstance(x, F):
+        return "Q"
+    if isinstance(x, str):
+        return "Str"
+    if isinstance(x, list):
+        return "List"
+    if isinstance(x, dict):
+        return "Record"
+    return "None"
 
 
 def _json(value):
@@ -361,6 +444,9 @@ class WlGen:
                 return f"MemberQ[{b}, {a}]"
             if n.op == "+" and self.listy(n):
                 return f"Join[{a}, {b}]"
+            if n.op == "+":
+                # `+` concatenates lists in MML 2 (as in Python); Wolfram's Plus would add them elementwise
+                return f"mmlPlus[{a}, {b}]"
             return f"({a} {ops[n.op]} {b})"
         if isinstance(n, S.Field):
             key = f"[[{int(n.field) + 1}]]" if n.field.isdigit() else f"[[{wl_string(n.field)}]]"
@@ -396,6 +482,29 @@ class WlGen:
                 return f'With[{{x$ = {args[0]}}}, If[x$ === 0, "0", ToString[x$, InputForm] <> "*pi"]]'
             if n.fn == "str":
                 return f"ToString[{args[0]}, InputForm]"
+            if n.fn == "nth":
+                return f"Part[{args[0]}, {args[1]} + 1]"
+            if n.fn == "sum":
+                return f"Total[{args[0]}]"
+            if n.fn == "xor":
+                return f"BitXor[{args[0]}, {args[1]}]"
+            if n.fn == "concat":
+                return f"StringJoin[{', '.join(args)}]"
+            if n.fn == "flatten":
+                return f"Flatten[{args[0]}, 1]"
+            if n.fn == "join":
+                return f"Join[{args[0]}, {args[1]}]"
+            if n.fn == "max":
+                return f"Max[{args[0]}]"
+            if n.fn == "min":
+                return f"Min[{args[0]}]"
+            if n.fn == "none":
+                return "Null"
+            if n.fn == "kind":
+                return (f'With[{{x$ = {args[0]}}}, Which[x$ === Null, "None", BooleanQ[x$], "Bool", StringQ[x$], "Str", '
+                        f'ListQ[x$], "List", AssociationQ[x$], "Record", True, "Q"]]')
+            if n.fn == "has":
+                return f"KeyExistsQ[args, {wl_string(n.args[0].name)}]"
             raise CodegenError(f"`{n.fn}` is not generated", n.line)
         raise CodegenError(f"{type(n).__name__} is not generated", n.line)
 
@@ -438,7 +547,8 @@ class WlGen:
 
     def recipe(self, decl, fname):
         names = []
-        stmts = [f"{wl_name(p)} = args[{wl_string(p)}]" for p, _ in decl.params]
+        stmts = [f"{wl_name(p)} = Lookup[args, {wl_string(p)}, Null]" if t.optional else
+                 f"{wl_name(p)} = args[{wl_string(p)}]" for p, t in decl.params]
         stmts += self.body(decl.body, names)
         stmts.append(f"result = {self.expr(decl.result)}")
         locals_ = ", ".join([wl_name(p) for p, _ in decl.params] + names + ["result"])
@@ -483,6 +593,9 @@ def wolfram_file(checker, source_path, source_text, cases):
            'jsonify[x_Association] := jsonify /@ x;',
            'jsonify[x_List] := jsonify /@ x;',
            'jsonify[x_] := x;',
+           '(* `+` of MML 2: lists are concatenated, numbers added *)',
+           'mmlPlus[x_List, y_List] := Join[x, y];',
+           'mmlPlus[x_, y_] := x + y;',
            ""]
     for lines in functions:
         out += lines

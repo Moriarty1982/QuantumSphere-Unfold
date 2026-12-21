@@ -1,0 +1,252 @@
+-- The recipes z3.copy-rule (H242) and z3.product-rule (H241), round v4.10.0-r76, written in MML 2.
+-- `python -m qam.lang codegen` turns them into qam/recipes/mml2_z3_recipes.py (Python recipes for MMA READOUT)
+-- and qam/lang/examples/codegen/z3_recipes_gegenprobe.wl (Wolfram counter-check). The hand-written recipes in
+-- qam/recipes/z3_copies.py stay; the generated ones have their own names (append-only).
+-- Exact arithmetic only: angles are integers m for m*pi/6, numbers of Q(sqrt3) are pairs list[a, b] = a + b*sqrt3.
+-- The Cayley-Dickson product (a,b)(c,d) = (ac - conj(d) b, da + b conj(c)) of k457/k458 is written out below;
+-- nothing of the hand-written module is imported.
+module z3_recipes version "1" kernel v5;
+frame *;
+
+-- ------------------------------------------------------------------ Q(sqrt3)
+fn sgn(x: Q) -> Q { return if x > 0 then 1 else if x < 0 then -1 else 0; }
+fn qadd(x: List, y: List) -> List { return list[x.0 + y.0, x.1 + y.1]; }
+fn qsub(x: List, y: List) -> List { return list[x.0 - y.0, x.1 - y.1]; }
+fn qneg(x: List) -> List { return list[-x.0, -x.1]; }
+fn qmul(x: List, y: List) -> List { return list[x.0 * y.0 + 3 * x.1 * y.1, x.0 * y.1 + x.1 * y.0]; }
+fn qscale(s: Q, x: List) -> List { return list[s * x.0, s * x.1]; }
+fn qsum(xs: List) -> List { return list[sum(for t in xs collect t.0), sum(for t in xs collect t.1)]; }
+-- exact sign of a + b sqrt3
+fn qsign(x: List) -> Q {
+  let sa = sgn(x.0);
+  let sb = sgn(x.1);
+  let big = x.0 * x.0 - 3 * x.1 * x.1;
+  return if sa == sb or sb == 0 then sa else if sa == 0 then sb
+         else if big > 0 then sa else if big < 0 then sb else 0;
+}
+fn qmax(x: List, y: List) -> List { return if qsign(qsub(x, y)) >= 0 then x else y; }
+fn qtext(x: List) -> Str {
+  return if x.1 == 0 then str(x.0) else if x.0 == 0 then concat(str(x.1), "*sqrt3")
+         else concat(str(x.0), if x.1 > 0 then "+" else "-", str(abs(x.1)), "*sqrt3");
+}
+
+-- cos and sin of m*pi/6; m + 6 flips both signs
+fn cos6(m: Q) -> List {
+  let k = m mod 12;
+  let table = list[list[1, 0], list[0, 1/2], list[1/2, 0], list[0, 0], list[-1/2, 0], list[0, -1/2]];
+  return if k < 6 then nth(table, k) else qneg(nth(table, k - 6));
+}
+fn sin6(m: Q) -> List {
+  let k = m mod 12;
+  let table = list[list[0, 0], list[1/2, 0], list[0, 1/2], list[1, 0], list[0, 1/2], list[1/2, 0]];
+  return if k < 6 then nth(table, k) else qneg(nth(table, k - 6));
+}
+
+-- ------------------------------------------------------------------ sedenions
+-- one Cayley-Dickson level of e_x e_y at half size h: list[x', y', sign] with e_x e_y = sign * (e_x' e_y' one level down)
+fn cd_step(x: Q, y: Q, h: Q) -> List {
+  return if x < h and y < h then list[x, y, 1]
+    else if x < h then list[y - h, x, 1]
+    else if y < h then list[x - h, y, if y == 0 then 1 else -1]
+    else list[y - h, x - h, if y - h == 0 then -1 else 1];
+}
+-- sign of e_i e_j = sign * e_(i xor j) in the sedenions (four levels)
+fn cd_sign(i: Q, j: Q) -> Q {
+  let a = cd_step(i, j, 8);
+  let b = cd_step(a.0, a.1, 4);
+  let c = cd_step(b.0, b.1, 2);
+  let d = cd_step(c.0, c.1, 1);
+  return a.2 * b.2 * c.2 * d.2;
+}
+fn sign_table() -> List { return for i in 0..15 collect for j in 0..15 collect cd_sign(i, j); }
+-- exact product of two sedenions (16 numbers of Q(sqrt3)), signs from the table
+fn smul(signs: List, x: List, y: List) -> List {
+  return for k in 0..15 collect
+    qsum(for i in 0..15 collect term(nth(nth(signs, i), xor(i, k)), nth(x, i), nth(y, xor(i, k))));
+}
+-- one term of the product; zero factors are skipped (exactly zero)
+fn term(s: Q, a: List, b: List) -> List {
+  return if a == list[0, 0] or b == list[0, 0] then list[0, 0] else qscale(s, qmul(a, b));
+}
+fn dot(x: List, y: List) -> List { return qsum(for i in 0..len(x) - 1 collect qmul(nth(x, i), nth(y, i))); }
+fn unit(k: Q, n: Q) -> List { return for i in 0..n - 1 collect if i == k then list[1, 0] else list[0, 0]; }
+-- u_a(p) = (cos a p, sin a p) for a = m*pi/6 and an octonion p (8 numbers)
+fn u(m: Q, p: List) -> List {
+  return (for x in p collect qmul(cos6(m), x)) + (for x in p collect qmul(sin6(m), x));
+}
+fn angle_text(m: Q) -> Str { return pi_text(m / 6); }
+
+-- ------------------------------------------------------------------ copy closure (H242)
+fn residue(signs: List, x: List, y: List, basis: List) -> List {
+  let z = smul(signs, x, y);
+  let cs = for s in basis collect dot(z, s);
+  let r = for idx in 0..15 collect
+    qsub(nth(z, idx), qsum(for j in 0..len(basis) - 1 collect qmul(nth(cs, j), nth(nth(basis, j), idx))));
+  return dot(r, r);
+}
+fn halve(xs: List) -> List { return for t in 0..len(xs) / 2 - 1 collect qmax(nth(xs, 2 * t), nth(xs, 2 * t + 1)); }
+-- closure of span{1, K1, K2, K3}, K_k = u_(a_k)(e_k), e3 = e1 e2; exact residues
+fn closure(signs: List, phases: List) -> Record {
+  let basis = list[unit(0, 16)] + (for t in 0..2 collect u(nth(phases, t), unit(t + 1, 8)));
+  let res = for t in 0..15 collect residue(signs, nth(basis, (t - t mod 4) / 4), nth(basis, t mod 4), basis);
+  let worst = nth(halve(halve(halve(halve(res)))), 0);
+  let total = sum(phases) mod 12;
+  let sin_sq = qmul(sin6(total), sin6(total));
+  return record{
+    closes: worst == list[0, 0],
+    max_squared_residue: qtext(worst),
+    sin_squared_of_phase_sum: qtext(sin_sq),
+    residue_equals_sin_squared: worst == sin_sq,
+    phase_sum_mod_pi_is_zero: total mod 6 == 0
+  };
+}
+fn copy_status() -> Record {
+  return record{
+    verdict: "H242 holds, not blind (N1-N4 follow from the product rule of H241)",
+    derived: "phase rule a3 = -(a1+a2); closing residue |sin(a1+a2+a3)|; 9 of 27 closing copy assignments",
+    set: "embedding z e_k -> (Re z e_k, Im z e_k), i -> wall e8; choice e1, e2, e3 = e1 e2 in O",
+    open: "whether the Z3 charge of the kernels is the generation number (masses, mixing and a reason that each kernel carries a copy are missing); copies = generations not shown (H140-H143)",
+    not_blind: true,
+    regenerates: "z3.copy-rule (qam/recipes/z3_copies.py, H242)",
+    generated_from: "qam/lang/examples/z3_recipes.mml2"
+  };
+}
+fn copy_triple(t: Q) -> List { return list[(t - t mod 9) / 9, ((t - t mod 3) / 3) mod 3, t mod 3]; }
+fn copy_row(signs: List, g: List) -> Record {
+  let c = closure(signs, for k in g collect 4 * k);
+  return record{assignment: g, closes: c.closes, rule_sum_mod3_zero: sum(g) mod 3 == 0,
+                max_squared_residue: c.max_squared_residue};
+}
+fn is_copy_index(v: Any) -> Bool { return kind(v) == "Q" and v in list[0, 1, 2]; }
+fn is_grid_angle(v: Any) -> Bool { return kind(v) == "Q" and (6 * v) mod 1 == 0; }
+
+recipe "mml2.z3.copy-rule" (assignment?: List, enumerate?: Bool, phases?: List) {
+  check (if has(assignment) then 1 else 0) + (if has(enumerate) then 1 else 0) + (if has(phases) then 1 else 0) == 1
+    else reject "give exactly one of assignment, enumerate, phases";
+  check not has(enumerate) or enumerate else reject "enumerate must be true";
+  check not has(assignment) or (len(assignment) == 3 and (for v in assignment all is_copy_index(v)))
+    else reject "assignment must be a list of three copy indices 0, 1 or 2";
+  check not has(phases) or (len(phases) == 3 and (for v in phases all is_grid_angle(v)))
+    else reject "phases must be a list of three angles (units of pi, multiples of 1/6)";
+  premise "Copies V1, V2, V3 of H138 with v = (1, 0), (-1/2, +sqrt3/2), (-1/2, -sqrt3/2); copy g has phase g*2pi/3 (mod pi)";
+  premise "Cayley-Dickson convention (a,b)(c,d) = (ac - conj(d) b, da + b conj(c)) of k457/k458; e8 is the fourth wall";
+  premise "Reading 'XOR' for the linear parity and for the product law (H241, set)";
+  premise "Embedding z e_k -> (Re z e_k, Im z e_k), i -> wall e8 (H242, set)";
+  premise "Kernel directions e1, e2, e3 = e1 e2 in O (H242, set)";
+  let signs = sign_table();
+  -- enumerate: all 27 copy assignments
+  let rows = if has(enumerate) then (for t in 0..26 collect copy_row(signs, copy_triple(t))) else list[];
+  let agree = for r in rows all (r.closes == r.rule_sum_mod3_zero and r.max_squared_residue in list["0", "3/4"]);
+  let closing_count = for r in rows count r.closes;
+  check not has(enumerate) or (closing_count == 9 and agree)
+    else guard "Exact enumeration disagrees with H242 (expected 9 of 27, exactly g1+g2+g3 = 0 mod 3)";
+  -- one assignment or three phases
+  let ms = if has(assignment) then (for g in assignment collect 4 * g)
+           else if has(phases) then (for v in phases collect (6 * v) mod 12) else list[0, 0, 0];
+  let single = if has(enumerate) then record{} else closure(signs, ms);
+  let rule = has(assignment) and sum(assignment) mod 3 == 0;
+  check not has(assignment) or rule == single.closes else guard "Exact closure disagrees with the Z3 rule of H242";
+  check has(enumerate) or single.residue_equals_sin_squared
+    else guard "Closing residue differs from sin^2 of the phase sum (H242 N2)";
+  check has(enumerate) or single.closes
+    else guard "span{1,K1,K2,K3} is not a quaternion subalgebra: the declared phases violate a1+a2+a3 = 0 (mod pi), i.e. g1+g2+g3 = 0 (mod 3) for copies";
+  return if has(enumerate) then record{
+      recipe: "mml2.z3.copy-rule", mode: "enumerate",
+      closing_assignments: flatten(for r in rows collect (if r.closes then list[r.assignment] else list[])),
+      closing_count: closing_count, total: 27,
+      matches_rule_g1_g2_g3_sum_zero_mod_3: agree,
+      all_in_one_copy: for r in rows count (r.closes and r.assignment.0 == r.assignment.1 and r.assignment.1 == r.assignment.2),
+      one_in_each_copy: for r in rows count (r.closes and r.assignment.0 != r.assignment.1 and r.assignment.1 != r.assignment.2
+                                             and r.assignment.0 != r.assignment.2),
+      rows: rows, status: copy_status()
+    } else join(join(record{recipe: "mml2.z3.copy-rule", mode: if has(assignment) then "assignment" else "phases",
+                              phases: for m in ms collect angle_text(m), status: copy_status()}, single),
+                 if has(assignment) then record{assignment: assignment, rule_sum_mod3_zero: rule} else record{});
+}
+
+-- ------------------------------------------------------------------ product rule (H241)
+fn is_octonion(v: Any) -> Bool {
+  return (kind(v) == "Q" and v in list[1, 2, 3, 4, 5, 6, 7])
+      or (kind(v) == "List" and len(v) == 7 and (for c in v all kind(c) == "Q") and (for c in v count c != 0) > 0);
+}
+fn octonion(v: Any) -> List {
+  return if kind(v) == "Q" then unit(v, 8) else list[list[0, 0]] + (for c in v collect list[c, 0]);
+}
+fn octonion_text(v: Any) -> Any { return if kind(v) == "Q" then concat("e", str(v)) else (for c in v collect str(c)); }
+-- the parts of the product rule that do not depend on the angles
+fn prepare(signs: List, p: List, q: List) -> Record {
+  let zeros = for i in 0..7 collect list[0, 0];
+  let pq = smul(signs, p + zeros, q + zeros);
+  let d = dot(p, q);
+  return record{p: p, q: q, cross: list[list[0, 0]] + (for i in 1..7 collect nth(pq, i)), d: d,
+                real_ok: nth(pq, 0) == qneg(d)};
+}
+-- u_a(p) u_b(q) = -(p.q)[cos(b-a) + sin(b-a) e8] + u_{-(a+b)}(p x q), exactly
+fn product_ok(signs: List, ma: Q, mb: Q, pr: Record) -> Bool {
+  let lhs = smul(signs, u(ma, pr.p), u(mb, pr.q));
+  let base = u((-(ma + mb)) mod 12, pr.cross);
+  let rhs = for idx in 0..15 collect
+    if idx == 0 then qsub(nth(base, 0), qmul(pr.d, cos6(mb - ma)))
+    else if idx == 8 then qsub(nth(base, 8), qmul(pr.d, sin6(mb - ma)))
+    else nth(base, idx);
+  return lhs == rhs and pr.real_ok;
+}
+fn product_row(signs: List, ma: Q, mb: Q, prs: List) -> Record {
+  let ok = for pr in prs all product_ok(signs, ma, mb, pr);
+  let mg = (-(ma + mb)) mod 12;
+  let row = record{alpha: angle_text(ma), beta: angle_text(mb), product_phase: angle_text(mg),
+                   identity_holds_exactly: ok,
+                   scalar_part: concat("-(p.q)[cos(beta-alpha) + sin(beta-alpha) e8], cos = ", qtext(cos6(mb - ma)),
+                                       ", sin = ", qtext(sin6(mb - ma)))};
+  -- a phase m*pi/6 is a copy if m is even; then its copy index is m mod 3
+  return if ma mod 2 == 0 and mb mod 2 == 0 then join(row, record{
+      copy_alpha: ma mod 3, copy_beta: mb mod 3, copy_product: mg mod 3,
+      charge_conserved_mod_3: (ma mod 3 + mb mod 3 + mg mod 3) mod 3 == 0,
+      table: concat("V", str(ma mod 3 + 1), "*V", str(mb mod 3 + 1), " -> V", str(mg mod 3 + 1))})
+    else row;
+}
+
+recipe "mml2.z3.product-rule" (alpha?: Q, beta?: Q, copies?: Any, p?: Any, q?: Any) {
+  check (has(alpha) and has(beta) and not has(copies)) or (has(copies) and not has(alpha) and not has(beta))
+    else reject "give alpha and beta, or copies (optionally with p and q)";
+  check has(p) == has(q) else reject "give p and q together";
+  check not has(alpha) or ((6 * alpha) mod 1 == 0 and (6 * beta) mod 1 == 0)
+    else reject "alpha and beta must be multiples of pi/6 (given in units of pi), exact arithmetic is in Q(sqrt3)";
+  check not has(copies) or copies == "all"
+        or (kind(copies) == "List" and len(copies) == 2 and (for v in copies all is_copy_index(v)))
+    else reject "copies must be a list of two copy indices or the string 'all'";
+  check not has(p) or (is_octonion(p) and is_octonion(q))
+    else reject "p and q must be a unit index 1..7 or a list of 7 rational coefficients, not all zero";
+  premise "Copies V1, V2, V3 of H138 with v = (1, 0), (-1/2, +sqrt3/2), (-1/2, -sqrt3/2); copy g has phase g*2pi/3 (mod pi)";
+  premise "Cayley-Dickson convention (a,b)(c,d) = (ac - conj(d) b, da + b conj(c)) of k457/k458; e8 is the fourth wall";
+  premise "Reading 'XOR' for the linear parity and for the product law (H241, set)";
+  let signs = sign_table();
+  let prs = if has(p) then list[prepare(signs, octonion(p), octonion(q))]
+            else flatten(for i in 1..7 collect for j in 1..7 collect prepare(signs, unit(i, 8), unit(j, 8)));
+  let angles = if has(copies) then
+      (if copies == "all" then flatten(for a in 0..2 collect for b in 0..2 collect list[4 * a, 4 * b])
+       else list[list[4 * copies.0, 4 * copies.1]])
+    else list[list[(6 * alpha) mod 12, (6 * beta) mod 12]];
+  let rows = for ab in angles collect product_row(signs, ab.0, ab.1, prs);
+  let failures = for r in rows count not r.identity_holds_exactly;
+  check failures == 0 else guard concat("Product rule of H241 fails exactly for ", str(failures), " angle pair(s)");
+  check for ab in angles all (ab.0 mod 2 == 1 or ab.1 mod 2 == 1
+                             or (ab.0 + ab.1 + (-(ab.0 + ab.1)) mod 12) mod 3 == 0)
+    else guard "Copy charge k1+k2+k3 = 0 (mod 3) violated";
+  return record{
+    recipe: "mml2.z3.product-rule",
+    identity: "u_a(p) u_b(q) = -(p.q)[cos(b-a) + sin(b-a) e8] + u_{-(a+b)}(p x q)",
+    octonion_pairs: if has(p) then list[list[octonion_text(p), octonion_text(q)]]
+                    else "all 49 basis pairs e_i, e_j (i, j = 1..7)",
+    rows: rows,
+    status: record{
+      verdict: "H241 holds, not blind; the product rule was found while computing (k457c) and proved symbolically (k457b)",
+      derived: "product rule; Z3 law of the copies k1+k2+k3 = 0 (mod 3); each copy an isomorphic image of O",
+      set: "reading 'XOR' for the linear parity and for the product law; RAID terms (H239/H240)",
+      open: "whether the Z3 law means anything physical (form of a generation rule, not shown); role of the e8 part for products of different copies",
+      not_blind: true, after_the_fact: "product rule (k457c)",
+      regenerates: "z3.product-rule (qam/recipes/z3_copies.py, H241)",
+      generated_from: "qam/lang/examples/z3_recipes.mml2"
+    }
+  };
+}
