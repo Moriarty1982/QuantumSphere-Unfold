@@ -338,7 +338,7 @@ Entscheidung des Autors vom 21.12.2026: Stufe 1 bauen, englische Schlüsselwört
 - Abweichungen vom Entwurf: `with:` in einer Anfrage und `given(wert, prämisse, …)` binden Prämissen an Werte;
   `.result`, `.status`, `.args` lesen eine Quittung; `match`, `tape`, `qtape`, `search` und `.qam`-Export fehlen noch.
 - `seed_map.json` ordnet nur eindeutige Fälle zu (J → S1/Z2, r67.P → S2/Z1, N-hat-real → S11, sign-bit-SAhat → S4,
-  share-two-thirds → Z4, copy-generation → B4, phi → Z3, dm2_31 → Z7). Arbeitsstand, vom Autor zu bestätigen.
+  share-two-thirds → Z4, copy-generation → B4, phi → Z3, dm2_31 → Z7). Vom Autor am 21.12.2026 bestätigt und erweitert (Abschnitt 18).
 
 ## 13. Abgleich mit der Definition im Companion (21.12.2026)
 

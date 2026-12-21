@@ -270,7 +270,9 @@ class PiMul:
 
 
 MAX_STEPS = 10 ** 6
-RECIPE_PARAM_TYPES = {"Q", "Str", "Bool", "List"}
+# pure built-ins added in stage 5 (exact; generated for Python and Wolfram): name -> arity (None = variadic)
+PURE_BUILTINS = {"at": 2, "sum": 1, "xor": 2, "concat": None, "merge": 2, "kind": 1}
+RECIPE_PARAM_TYPES = {"Q", "Str", "Bool", "List", "Any"}
 
 # HC/OP instruction alphabet (Companion def:minimal-mml-hcop-instruction-alphabet, def:hcop-mma-object-types):
 # function -> (MMA instruction, QAM kind, accepted input object types, output object type)
@@ -347,6 +349,8 @@ class Checker:
         self.branch_stack = []
         self.recipes = []        # recipe declarations for code generation (stage 3)
         self.in_recipe = False
+        self.recipe_params = {}  # parameters of the recipe being checked: name -> optional?
+        self.recipe_fns = {}     # inside a recipe a function is typed once with unknown arguments (cached type)
 
     def event(self, instruction, kind, name, line, **extra):
         self.events.append(dict(instruction=instruction, qam=kind, address=name, line=line, **extra))
@@ -456,6 +460,7 @@ class Checker:
             self.err("N1", d.line, f"recipe {d.name!r} already exists in qam/recipes; a regenerated recipe gets a new "
                                    "name (old recipes stay, append-only)")
         scope = {}
+        self.recipe_params = {pname: ptype.optional for pname, ptype in d.params}
         for pname, ptype in d.params:
             if ptype.base not in RECIPE_PARAM_TYPES:
                 self.err("T5", d.line, f"recipe parameter `{pname}` has type {ptype.base}; allowed: "
@@ -471,6 +476,7 @@ class Checker:
             ty, _ = self.expr(d.result, scope)
         finally:
             self.in_recipe = False
+            self.recipe_params = {}
         if ty.base not in ("Record", "Unknown"):
             self.err("T5", d.line, f"recipe {d.name!r} returns {ty.base}; a recipe returns a record (its readout)")
         self.recipes.append(d)
@@ -1054,7 +1060,7 @@ class Checker:
 
     def loop(self, n, scope):
         td, dom = self.expr(n.domain, scope)
-        if not isinstance(dom, list) and self.in_recipe:   # run-time list of a recipe argument: finite by the request
+        if self.in_recipe:          # recipe bodies are evaluated by the generated code; the body is typed once here
             inner = dict(scope)
             inner[n.var] = (replace(td, base="Q"), UNKNOWN)
             t, _ = self.expr(n.body, inner)
@@ -1146,8 +1152,55 @@ class Checker:
         if n.fn in ("len", "length"):
             v = vals[0]
             return replace(ty, base="Q", frame="*"), Fraction(len(v)) if isinstance(v, list) else UNKNOWN
+        if n.fn in PURE_BUILTINS:
+            arity = PURE_BUILTINS[n.fn]
+            if arity is not None and len(vals) != arity:
+                self.err("T3", n.line, f"`{n.fn}` takes {arity} argument(s), got {len(vals)}")
+                return replace(ty, base="Unknown"), UNKNOWN
+            return self.builtin(n, ty, frame, vals)
+        if n.fn == "has":
+            if not (len(n.args) == 1 and isinstance(n.args[0], S.Name) and n.args[0].name in self.recipe_params):
+                self.err("T3", n.line, "`has(name)` takes one parameter of the recipe being declared")
+            elif not self.recipe_params[n.args[0].name]:
+                self.hint("H14", n.line, f"`{n.args[0].name}` is a required parameter; `has` is always true")
+            return replace(ty, base="Bool", frame="*"), UNKNOWN
         self.err("N2", n.line, f"unknown function `{n.fn}`")
         return replace(ty, base="Unknown", status="open"), UNKNOWN
+
+    def builtin(self, n, ty, frame, vals):
+        """Pure built-ins of stage 5 (exact, also generated for Python and Wolfram)."""
+        known = not any(isinstance(v, Unknown) for v in vals)
+        base = {"at": "Unknown", "sum": "Q", "xor": "Q", "concat": "Str", "merge": "Record", "kind": "Str"}[n.fn]
+        out = UNKNOWN
+        if known:
+            try:
+                if n.fn == "at":
+                    seq, i = vals
+                    if isinstance(seq, list) and isinstance(i, Fraction) and i.denominator == 1 and 0 <= i < len(seq):
+                        out = seq[int(i)]
+                elif n.fn == "sum":
+                    if isinstance(vals[0], list) and all(isinstance(x, Fraction) for x in vals[0]):
+                        out = sum(vals[0], Fraction(0))
+                elif n.fn == "xor":
+                    a, b = vals
+                    if all(isinstance(x, Fraction) and x.denominator == 1 and x >= 0 for x in (a, b)):
+                        out = Fraction(int(a) ^ int(b))
+                elif n.fn == "concat":
+                    if all(isinstance(x, str) for x in vals):
+                        out = "".join(vals)
+                elif n.fn == "merge":
+                    if all(isinstance(x, dict) for x in vals):
+                        out = {**vals[0], **vals[1]}
+                elif n.fn == "kind":
+                    v = vals[0]
+                    out = ("Bool" if isinstance(v, bool) else "Q" if isinstance(v, Fraction) else "Str"
+                           if isinstance(v, str) else "List" if isinstance(v, list) else "Record"
+                           if isinstance(v, dict) else UNKNOWN)
+            except TypeError:
+                out = UNKNOWN
+        if n.fn == "concat" and len(vals) < 1:
+            self.err("T3", n.line, "`concat` needs at least one string")
+        return replace(ty, base=base, frame=frame if n.fn in ("at", "sum") else "*"), out
 
     def inline(self, n, scope):
         fn = self.fns[n.fn].decl
@@ -1157,9 +1210,17 @@ class Checker:
         if len(n.args) != len(fn.params):
             self.err("T3", n.line, f"`{n.fn}` takes {len(fn.params)} argument(s), got {len(n.args)}")
             return Ty("Unknown", status="open"), UNKNOWN
+        if self.in_recipe and n.fn in self.recipe_fns:     # typed once inside recipes; values are run-time
+            for arg in n.args:
+                self.expr(arg, scope)
+            return self.recipe_fns[n.fn], UNKNOWN
         inner, binding = {}, {}
         for (pname, ptype), arg in zip(fn.params, n.args):
+            if ptype.optional:
+                self.err("T5", n.line, f"parameter `{pname}` of `{n.fn}`: only recipe parameters can be optional")
             t, v = self.expr(arg, scope)
+            if self.in_recipe:
+                v = UNKNOWN
             pf = ptype.frame
             if pf and pf != "*":
                 if pf in self.frames:
@@ -1183,8 +1244,12 @@ class Checker:
         ret = fn.ret
         if ret.frame and ret.frame not in self.frames and ret.frame != "*":
             ret = replace(ret, frame=binding.get(ret.frame, "*"))
-        return self.annotate(ty, replace(ret, base=ret.base if ret.base != "Receipt" else ty.base),
-                             n.line, f"{n.fn}(...)"), value
+        out = self.annotate(ty, replace(ret, base=ret.base if ret.base != "Receipt" else ty.base),
+                            n.line, f"{n.fn}(...)")
+        if self.in_recipe:
+            self.recipe_fns[n.fn] = out
+            return out, UNKNOWN
+        return out, value
 
     def via(self, n, scope):
         t, v = self.expr(n.arg, scope)

@@ -37,7 +37,7 @@ TOKEN = re.compile(r"""
   | (?P<version>v[0-9]+(?:\.[0-9]+)+)
   | (?P<number>[0-9]+(?:\.[0-9]+)?)
   | (?P<name>[A-Za-z_][A-Za-z0-9_]*)
-  | (?P<op>->|=>|==|!=|<=|>=|\+-|\.\.|[-+*/^(){}\[\]<>,;:=@!.|])
+  | (?P<op>->|=>|==|!=|<=|>=|\+-|\.\.|[-+*/^(){}\[\]<>,;:=@!.|?])
 """, re.VERBOSE)
 
 
@@ -87,6 +87,7 @@ class TypeExpr:
     args: list = field(default_factory=list)
     frame: str = None
     status: str = None
+    optional: bool = False     # recipe parameter `name?: Type`: the MMA argument may be absent (test with has(name))
 
 
 @dataclass
@@ -478,8 +479,11 @@ class Parser:
         if not self.at(")"):
             while True:
                 pname = self.ident()
+                optional = self.accept("?")
                 self.eat(":")
-                params.append((pname, self.type_expr()))
+                ptype = self.type_expr()
+                ptype.optional = bool(optional)
+                params.append((pname, ptype))
                 if not self.accept(","):
                     break
         self.eat(")")

@@ -189,7 +189,7 @@ predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma source "H15" l
 
 Status of kernel classes: postulate, setting, convention → `conditional`; reading, identification, fitted, placeholder
 → `reading`; cited theorem → `proved`. Measured → `computed` with input. A readout gives at most `computed`. A typed
-frame map is `conditional`. Seed numbers come from `seed_map.json` (working state, to be confirmed by the author).
+frame map is `conditional`. Seed numbers come from `seed_map.json` (confirmed by the author on 21 Dec 2026; 21 kernel entries and 6 measured keys, including the register premises P1–P13).
 
 ## Stage 4: `RUN_PROGRAM` and the HC/OP executor `RUN_HCOP`
 
