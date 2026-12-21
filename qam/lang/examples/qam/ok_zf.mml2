@@ -1,0 +1,16 @@
+-- ZF layer (QAM over ZF, Companion 07): coded states, layers, operator graphs, closure classes.
+-- Every value is a coded state <0,x>; each frame is a layer <1,F,D>; each map is an operator code <2,L.A,L.B,G>
+-- whose graph holds the transports `let y = via J(x)`. Transports join closure classes (QClEq); derive does not.
+module zf_ok version "1" kernel v5;
+frame M, T;
+map J : M -> T from store:frame-map-exchange-J;
+map K : T -> M from store:frame-map-exchange-J;
+assume counting = kernel:r67.P;
+measured p : Q@M = mess:phi +- 1/1000;
+let x : Q@M = given(2 * p, counting);
+let y = via J(x);
+let u = via K(y);
+let x2 : Q@M = x + 1;
+check same_class(x, u) else reject "x and u are one closure class (two admissible transports)";
+check same_class(u, y) else reject "closure classes are symmetric";
+check not same_class(x, x2) else reject "derive does not transport";

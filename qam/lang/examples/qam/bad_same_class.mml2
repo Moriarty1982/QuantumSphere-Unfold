@@ -1,0 +1,9 @@
+-- Rejected by both checkers: x2 is derived from x, not transported, so it is not in x's closure class.
+module bad_same_class version "1" kernel v5;
+frame M, T;
+map J : M -> T from store:frame-map-exchange-J;
+measured p : Q@M = mess:phi +- 1/1000;
+let x : Q@M = 2 * p;
+let y = via J(x);
+let x2 : Q@M = x + 1;
+check same_class(y, x2) else reject "y and x2 are one closure class";

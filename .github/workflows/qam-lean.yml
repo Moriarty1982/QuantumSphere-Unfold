@@ -50,6 +50,13 @@ jobs:
           #print axioms QAM.QamFile.checked_independent_record
           #print axioms QAM.QamFile.checked_inputs_sourced
           #print axioms QAM.QamFile.link_derive_sound
+          #print axioms QAM.ZF.code_injective
+          #print axioms QAM.ZF.pred_code
+          #print axioms QAM.ZF.transport_sound
+          #print axioms QAM.ZF.read_sound
+          #print axioms QAM.ZF.refine_sound
+          #print axioms QAM.ZF.same_sound
+          #print axioms QAM.ZF.checked_same
           X
           lake env lean Ax.lean | tee ax.txt
           if grep -q sorryAx ax.txt; then exit 1; fi
@@ -59,6 +66,7 @@ jobs:
           lake exe qamcheck ../examples/example.qam
           lake exe qamcheck ../examples/thesis.qam
           lake exe qamcheck ../examples/frames.qam
+          lake exe qamcheck ../examples/zf.qam
           for f in ../recipes/data/*.qam; do lake exe qamcheck "$f"; done
           for f in ../examples/bad_*.qam; do
             if lake exe qamcheck "$f"; then echo "::error::$f was accepted"; exit 1; fi

@@ -17,6 +17,15 @@ or frame mixing (F1) yields a record that `qamcheck` rejects as well: two indepe
 
 `qamcheck` covers promotion, frames and maps, inputs, independence and duplicate keys. Kernel membership (K9, M1),
 registers (R12, R13), blindness (H12) and totality (L1, L2) are checked by the Python checker only.
+
+After the record follows the ZF layer (QAM over ZF, Companion 07; checked by `qam/lean/QAM/ZF.lean`):
+
+    zf x := <0,x>                                   <- every record key is a coded state (QState)
+    zf L.M := <1,M,{p,x}>                           <- every frame is a layer of its claims (QLayer)
+    zf w.p := <6,p>                                 <- every measured input is a witness (QWitness)
+    zf J := <2,L.M,L.T,{(x,y)}>                     <- every map is an operator code, graph = its transports (QOp)
+    transport J x y                                 <- QAdmTransport for `let y = via J(x)` (first one per x)
+    same x y                                        <- `check same_class(x, y)` (QClEq)
 """
 
 import hashlib
@@ -45,6 +54,9 @@ class Exporter:
         self.order = []
         self.top = set()         # top-level names declared so far (in program order)
         self.measured = {}       # measured key -> variable name
+        self.keys = []           # record keys in order
+        self.maps_out = []       # (map, source frame, target frame) as written
+        self.converts = []       # (key, map, premise) of every convert line
 
     # ------------------------------------------------------------------ emit
 
@@ -55,6 +67,9 @@ class Exporter:
         if key not in self.hashes:
             self.hashes[key] = digest
             self.info[key] = (frame, status, list(inputs))
+            self.keys.append(key)
+            if kind.startswith("convert("):
+                self.converts.append((key, kind[len("convert("):-1], prem[0]))
         self.order.append(digest)
         tail = f"; statement {statement}" if statement else ""
         self.lines.append(f"{key} := {body}; frame {frame}; status {status}; inputs {{{','.join(inputs)}}}; "
@@ -182,7 +197,49 @@ class Exporter:
         self.types = {s["name"]: s for s in c.statements if not s.get("rolled_back")}
         self.decls(c.p.decls)
         self.lines.append(f"% record {md5(''.join(h + ',' for h in self.order))}")
+        self.zf_block()
         return "\n".join(self.lines) + "\n"
+
+    # ------------------------------------------------------------------ ZF layer
+
+    def zf_block(self):
+        """The QAM-over-ZF layer (Companion 07): coded states, layers, operator graphs, transports, closure checks.
+
+        Not part of the hash chain; `qamcheck` ties every object to the record above (QAM/ZF.lean)."""
+        if not self.keys:
+            return
+        out = ["% ZF layer (QAM over ZF, Companion 07_qam_infrastructure): checked by qamcheck against the record"]
+        for k in self.keys:
+            out.append(f"zf {k} := <0,{k}>")
+        frames = []
+        for k in self.keys:
+            if self.info[k][0] not in frames:
+                frames.append(self.info[k][0])
+        for _, a, b in self.maps_out:
+            for f in (a, b):
+                if f not in frames:
+                    frames.append(f)
+        for f in frames:
+            members = [k for k in self.keys if self.info[k][0] == f]
+            out.append(f"zf L.{f} := <1,{f},{{{','.join(members)}}}>")
+        for k in self.measured.values():
+            if k in self.info:
+                out.append(f"zf w.{k} := <6,{k}>")
+        transports = []
+        for g, a, b in self.maps_out:
+            graph, seen = [], set()
+            for key, m, p in self.converts:
+                if m != g or p in seen or self.info.get(p, ("",))[0] != a or self.info[key][0] != b:
+                    continue           # a graph is functional; a frame misfit is rejected by the record already
+                seen.add(p)
+                graph.append((p, key))
+            out.append(f"zf {g} := <2,L.{a},L.{b},{{{','.join(f'({p},{k})' for p, k in graph)}}}>")
+            transports += [f"transport {g} {p} {k}" for p, k in graph]
+        out += transports
+        for a, b, _ in getattr(self.c, "same_checks", []):
+            if a in self.info and b in self.info:
+                out.append(f"same {a} {b}")
+        self.lines += out
 
     def decls(self, decls):
         c, types = self.c, self.types
@@ -201,6 +258,7 @@ class Exporter:
                 continue
             if isinstance(d, S.MapDecl):
                 self.lines.append(f"map {d.name} : {d.source} -> {d.target}")
+                self.maps_out.append((d.name, d.source, d.target))
             elif isinstance(d, S.Measured):
                 key = d.ref.split(":", 1)[1]
                 self.measured.setdefault(key, d.name)
