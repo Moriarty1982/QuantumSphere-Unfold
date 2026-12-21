@@ -1,10 +1,17 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 21.12.2026 · Erkundung k895, Suchlauf mit mehr Bausteinen · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude-fable-5-2), Claude-Code-Cloud-Thread; Buchführung Claude Sonnet; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Erkundung ohne Urteil (keine H-Nummer, keine Runde; Auftrag des Autors per Karte „Suche mit mehr Bausteinen“; Festschreibung 7584fe3, Ergebnis ee77040, Ordner `notes/research/schliessung_suche_mehr_bausteine_2026_12_21/`). Keine Schließung. Zahlkörper-Sieb über 114 Operatoren aus Wörtern bis Länge 2 gibt nur √2, √6, √14, √15, √105, nie √3. Suche mit Spektralprojektoren als neuen Buchstaben bis Länge 3 ohne Treffer bei 60°/120°; die Kontrollwinkel arccos ⅓ und arccos ¼ treten genau mit √2 bzw. √15 auf. Der Schub um ½ ln 3 bleibt rational bis auf einen Faktor. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Nächste freie Nummern:** H621, k896, v5-r139 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Der Autor wählt, ob eine der Vermutungen V1–V3 aus k894 als H621 getestet wird.
+
 ## 21.12.2026 · Erkundung k894, Suchlauf Schließung „Hälfte an der Wand“ · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude-fable-5-2), Claude-Code-Cloud-Thread; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
 - **Ergebnis:** Erkundung ohne Urteil (keine H-Nummer, keine Runde; Festschreibung 76cd4e1, Ergebnis be63098, Ordner `notes/research/schliessung_suche_haelfte_wand_2026_12_21/`). Aus 16 U-freien Bausteinen bis Wortlänge 4 keine Schließung (0 Treffer für 60°/120°, alle Kontrollen 0). Exakter Grund (nachträglich): alle Bausteine sind bis auf einen Faktor rational, also tan θ rational, tan 60° = √3 irrational. Drei nachträgliche, ungeprüfte Vermutungen: V1 Wandtiefe ½ ln 3 (tanh = ½, sech = √3/2), V2 Casimir-Fläche j = ½, V3 Zeitabschnitt 2π/3 des Flusses. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
-- **Nächste freie Nummern:** H621, k895, v5-r139 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächste freie Nummern:** H621, k896, v5-r139 (vor Vergabe gegen main und offene Zweige prüfen).
 - **Nächster Schritt:** Der Autor wählt, ob eine der Vermutungen V1–V3 als H621 getestet wird.
 
 ## 21.12.2026 · H620 (k893), Runde v5-r138 · Claude-Thread
@@ -12,7 +19,7 @@
 - **Modell:** Claude Opus 5.5 (Cloud-Thread) für Vorab-Notiz, Rechnung und Urteil; Runde per Sonnet-Subagent; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
 - **Ergebnis:** H620 (Wahl des Autors: Präparation der Hälfte aus H571) **widerlegt** nach Wortlaut der Vorab-Regel (a erfüllt und nicht blind, b und c nicht erfüllt; Mangel der Vorab-Notiz: die Exponentensumme ist kein Gruppeninvariant, B U B = C U C = D̃ U D̃ = U⁻¹). Vorab 6c5540b, Nachtrag 15507da, Ergebnis 61876c6. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
 - **Buchführung:** Runde v5-r138 (`sec:v5-r138-pair-half-copy-step`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r138_haelfte_kopienschritt/`, Katalog, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR #1027. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
-- **Nächste freie Nummern:** H621, k895, v5-r139 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächste freie Nummern:** H621, k896, v5-r139 (vor Vergabe gegen main und offene Zweige prüfen).
 - **Möglicher nächster Schritt:** Gibt es im Bestand einen Grund, dass die Wand den Kopienschritt bedingt auslöst?
 
 ## 21.12.2026 · I9-Erkundung nach v5.16.0
