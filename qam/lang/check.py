@@ -352,6 +352,8 @@ class Checker:
         self.in_recipe = False
         self.recipe_params = {}  # parameters of the recipe being checked: name -> optional?
         self.recipe_fns = {}     # inside a recipe a function is typed once with unknown arguments (cached type)
+        self.links = []          # admissible transports `let y = via J(x)` as (x, J, y): QAdmTransport (ZF layer)
+        self.same_checks = []    # top-level `check same_class(a, b)`: exported as ZF `same a b`
 
     def event(self, instruction, kind, name, line, **extra):
         self.events.append(dict(instruction=instruction, qam=kind, address=name, line=line, **extra))
@@ -404,6 +406,9 @@ class Checker:
             self.event("STORE", "QState", d.name, d.line)
         elif isinstance(d, S.Check):
             self.check(d, self.vars)
+            if isinstance(d.expr, S.Call) and d.expr.fn == "same_class" and len(d.expr.args) == 2 \
+                    and all(isinstance(a, S.Name) for a in d.expr.args):
+                self.same_checks.append((d.expr.args[0].name, d.expr.args[1].name, d.line))
             self.event("SCRUB", "QWitness", show(d.expr), d.line, action=d.action)
         elif isinstance(d, S.Independent):
             self.independent(d)
@@ -428,7 +433,8 @@ class Checker:
         if any(b["name"] == d.name for b in self.branches) or any(b["name"] == d.name for b in self.branch_stack):
             self.err("N1", d.line, f"branch `{d.name}` is declared twice")
         self.event("CLONE", "QBranch", d.name, d.line)
-        saved = (dict(self.vars), set(self.frames), dict(self.maps), dict(self.fns), len(self.statements))
+        saved = (dict(self.vars), set(self.frames), dict(self.maps), dict(self.fns), len(self.statements),
+                 len(self.links))
         frame = {"name": d.name, "outcome": d.outcome, "line": d.line}
         self.branch_stack.append(frame)
         try:
@@ -442,6 +448,7 @@ class Checker:
             s.setdefault("branch", d.name)
         if d.outcome == "rollback":
             self.vars, self.frames, self.maps, self.fns = saved[0], saved[1], saved[2], saved[3]
+            del self.links[saved[5]:]
             for s in added:
                 s["rolled_back"] = True
             for step in self.step_log:
@@ -576,6 +583,11 @@ class Checker:
             ty = replace(ty, posthoc=ty.posthoc | new)
         ty = self.annotate(ty, d.type, d.line, d.name)
         self.bind(scope, d.name, d.line, (ty, value))
+        if top and isinstance(d.expr, S.Via) and isinstance(d.expr.arg, S.Name) and d.expr.arg.name in self.vars \
+                and d.expr.map in self.maps \
+                and not any(a == d.expr.arg.name and m == d.expr.map for a, m, _ in self.links):
+            # the coded graph of J is functional: only the first `via J(x)` of an x is its transport
+            self.links.append((d.expr.arg.name, d.expr.map, d.name))
         if top:
             self.statements.append(self.statement(d.name, ty, "let", d.line, value))
             if new:
@@ -1094,9 +1106,38 @@ class Checker:
             return replace(ty, base="Bool", frame=frame), UNKNOWN
         return replace(ty, base="Bool", frame=frame), n.mode == "all"
 
+    def closure_class(self, name):
+        """The closure class of a top-level value: everything joined to it by `let y = via J(x)` (QClEq)."""
+        cls, todo = {name}, [name]
+        while todo:
+            x = todo.pop()
+            for a, _, b in self.links:
+                for u, v in ((a, b), (b, a)):
+                    if u == x and v not in cls:
+                        cls.add(v)
+                        todo.append(v)
+        return cls
+
+    def same_class(self, n, scope):
+        """`same_class(a, b)`: are the top-level values a and b in one closure class (QClEq of the Companion)?
+        Decided at compile time; only admissible transports (`let y = via J(x)`) join classes, `derive` does not."""
+        ty = Ty("Bool", frame="*")
+        top = lambda a: (isinstance(a, S.Name) and a.name in self.vars
+                         and (scope is self.vars or a.name not in scope))
+        if len(n.args) != 2 or not all(top(a) for a in n.args):
+            self.err("T3", n.line, "`same_class(a, b)` takes two names of top-level values")
+            return replace(ty, base="Unknown"), UNKNOWN
+        if self.in_recipe:
+            self.err("T3", n.line, "`same_class` reads the store of the program; it is not available in a recipe")
+            return replace(ty, base="Unknown"), UNKNOWN
+        a, b = (x.name for x in n.args)
+        return ty, b in self.closure_class(a)
+
     def call(self, n, scope):
         if n.fn in self.fns:
             return self.inline(n, scope)
+        if n.fn == "same_class":
+            return self.same_class(n, scope)
         args = [self.expr(a, scope) for a in n.args]
         fname = HCOP_ALIASES.get(n.fn, n.fn)
         if fname == "execute":

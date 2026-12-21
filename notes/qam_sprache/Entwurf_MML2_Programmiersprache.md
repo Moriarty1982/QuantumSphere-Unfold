@@ -349,7 +349,7 @@ schreiben und Stufe 1 anpassen. Quelle ist `sources/research/parts/v470/07_qam_i
 | Companion | Stand im Entwurf vorher | jetzt |
 |---|---|---|
 | Rollenteilung QAM = Objekt- und Speichergrammatik, MML = Routing- und Befehlsgrammatik, MMA = Ausführung und Auslese (`def:v3360-r16-router-language-role-split`) | stillschweigend gleich | ausdrücklich: MML 2 ist eine Oberfläche der MML-Rolle; Objekte bleiben QAM, Ausführung bleibt MMA |
-| QAM über ZF, Grundprädikate QState, QLayer, QOp, QReadout, QBranch, QShell, QWitness, QTensor | fehlte | Ledger-Einträge tragen die Art (`frame` → QLayer, `assume`/`measured`/`let` → QState, `map` → QOp, `readout`/`predict` → QReadout, Prüfungen → QWitness); die ZF-Kodierung selbst ist nicht nachgebaut |
+| QAM über ZF, Grundprädikate QState, QLayer, QOp, QReadout, QBranch, QShell, QWitness, QTensor | fehlte | Ledger-Einträge tragen die Art (`frame` → QLayer, `assume`/`measured`/`let` → QState, `map` → QOp, `readout`/`predict` → QReadout, Prüfungen → QWitness); die ZF-Kodierung selbst ist nicht nachgebaut. Nachtrag 21.12.2026: nachgebaut in `qam/lean/QAM/ZF.lean` und im `.qam`-Export (Abschnitt 19) |
 | Speicherzustand (A, O, R, G, L) und Befehlsalphabet STORE, LINK, SNAPSHOT, CLONE, ROLLBACK, SCRUB, MERGE_CAND, EXPORT (`def:mml-store-instructions`) | fehlte | jede Deklaration ist ein Befehl aus diesem Alphabet: `frame`/`assume`/`measured`/`let` STORE, `map` LINK, neue Anfrage EXPORT, `check`/`independent` SCRUB, `predict` MERGE_CAND, Programmende SNAPSHOT |
 | MMA-Übergang, Status continue/halt/reject/guard, guard-treu und lineage-treu (`def:mma-store-transition`) | nur continue/guard/reject als Status von `check` | Plan `mml2-plan/2` hat ein Ledger: je Schritt Quellzustand, Befehl, Status, Zielzustand, Zustände als Hashkette; `reject` bei Fehler in der Zeile, `guard` bei Warnung; der abschließende SNAPSHOT gibt `halt` bei zulässigem Speicher, sonst `guard` mit Zahl der Defekte |
 | „Keine Anweisung erzeugt ein Zertifikat allein durch Syntax“ | Regel S4 (keine Hebung) | unverändert, jetzt mit Verweis |
@@ -480,4 +480,31 @@ Auftrag des Autors vom 21.12.2026 („ok“ zur Seed-Zuordnung als Karte und zur
   `register.compare-measurement` (rechnen mit Gleitkomma bzw. Dezimalzahlen; MML 2 rechnet nur exakt).
 - **Bekannter Unterschied.** Eine Kopienzahl als Zeichenkette `"1"` nimmt `mml2.z3.*` an, `z3.*` weist sie ab (Listenparameter wandeln
   rationale Zeichenketten um).
+- Kein offenes Problem wird dadurch geschlossen (OP1–OP5, C5, C6/T2 offen).
+
+## 19. ZF-Kodierung der Grundprädikate (21.12.2026)
+
+Auftrag des Autors vom 21.12.2026 (Karte „Womit soll es bei MML 2 weitergehen?“, Wahl „ZF-Kodierung“): die Grundprädikate des Companion
+(`07_qam_infrastructure.tex`, QAM über ZF) formal in die Sprache und nach Lean bringen.
+
+- **Lean.** `qam/lean/QAM/ZF.lean` (nur Lean-Kern, kein `sorry`): Codes (Zahlen, Atome, endliche Mengen, Tupel), die acht Objektarten als
+  getaggte Tupel `<0,a>` … `<7,p,q>`, die acht Grundprädikate QState … QTensor als Tag-Test (`pred_code`), Kodierung injektiv über ein
+  Rücklesen (`decode_code`, `code_injective`). Ein Prüfer für die neuen `.qam`-Zeilen `zf K := <...>`, `transport o s t`, `read r s w`,
+  `refine b s t`, `same s t`, gebunden an den Record: ein kodierter Zustand ist ein deklarierter Schlüssel, eine Schicht enthält nur
+  Aussagen ihres Frames, ein Operator-Code ist eine deklarierte Abbildung zwischen den Frames seiner Schichten mit funktionalem Graphen,
+  und `transport J x y` verlangt im Record `y := convert(J,x)`. Das sind die Klauseln 1–4 von QAdmTransport (`transport_sound`).
+- **QClEq.** Die Abschlussklasse ist die von den angenommenen Transporten und Verfeinerungen erzeugte Äquivalenzrelation (`Linked`).
+  Damit sind die beiden Axiome des Companion („QClEq ist eine Äquivalenzrelation“, „zulässiger Transport ⇒ QClEq“) hier Sätze; Klausel 5
+  von QAdmTransport ist durch die Konstruktion erfüllt, nicht gesondert geprüft. Der Prüfer führt Klassen als Marken, die Invariante
+  „gleiche Marke ⇒ verbunden“ ist bewiesen (`same_sound`, `checked_same`). QRead und QBranchRef/QShellRef haben eigene Sätze.
+- **Sprache.** Neue eingebaute Funktion `same_class(a, b)` (Bool, beim Kompilieren entschieden) für zwei Werte der obersten Ebene; nur
+  `let y = via J(x)` verbindet Klassen (der erste je `x` und Abbildung, weil der Graph funktional ist), `derive` nicht, eine
+  zurückgerollte Verzweigung hinterlässt keine Verbindung. Der Export schreibt hinter den Record die ZF-Schicht (Zustände, Schichten je
+  Frame, Zeugen je Messwert, Operator-Codes je Abbildung, Transporte, `same` je `check same_class`). Ein falsches `check same_class` ist
+  in Python Fehler C1 und in `qamcheck` eine abgewiesene `same`-Zeile; beide Prüfer stimmen überein (`ok_zf.mml2`, `bad_same_class.mml2`).
+- **Beispiele.** `qam/examples/zf.qam` mit allen acht Objektarten und allen fünf Relationen; sechs `bad_zf_*.qam` (nicht funktionaler
+  Graph, Transport ohne `convert`, Klassenvergleich über `derive`, Schicht mit fremdem Frame, Zustand ohne Aussage, falsche Ablesung),
+  die `qamcheck` in der CI abweisen muss.
+- **Grenzen.** Mengen sind endliche Listen; QTensorAdm (auch im Companion ein Platzhalter) und abschlussverträgliche Ablesungen mit
+  Faktorabbildung J sind nicht geprüft; die ZF-Zeilen stehen nicht in der Hash-Kette (geschützt über die Bindung an den Record).
 - Kein offenes Problem wird dadurch geschlossen (OP1–OP5, C5, C6/T2 offen).

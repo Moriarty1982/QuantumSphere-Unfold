@@ -40,8 +40,8 @@ def parse(path):
                 elif len(w) == 2 and w[0] == "record":
                     header["record"] = w[1]
                 continue
-            if " := " not in line:
-                continue  # map, compare, independent: no hash
+            if " := " not in line or line.startswith("zf "):
+                continue  # map, compare, independent and the ZF layer (zf, transport, ...): no hash
             key, rhs = line.split(" := ", 1)
             parts = rhs.split("; ")
             body, frame, status, inputs, hsh, sources = parts[:6]

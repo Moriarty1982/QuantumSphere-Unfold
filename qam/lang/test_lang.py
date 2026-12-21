@@ -241,7 +241,7 @@ class Stage2(unittest.TestCase):
         for f in sorted(QAM_DIR.glob("ok_*.mml2")):
             self.assertTrue(check_file(f)["ok"], f.name)
         expected = {"bad_promotion": "S4", "bad_frame": "F1", "bad_independent": "I8", "bad_duplicate": "N1",
-                    "bad_map_source": "F2"}
+                    "bad_map_source": "F2", "bad_same_class": "C1"}
         for name, code in expected.items():
             self.assertEqual(codes(check_file(QAM_DIR / f"{name}.mml2"), "error"), [code], name)
 
@@ -453,6 +453,39 @@ class Stage4(unittest.TestCase):
         contradiction = HEAD + r + 'let x = resolve(compare(r, 1/10, 1/20), 1/100, true, "bind");\n'
         self.assertEqual(codes(check_source(contradiction), "error"), ["O3"])
         self.assertEqual(codes(check_source(HEAD + r + 'let x = compare(r, 1/20, 1/10);\n'), "error"), ["O3"])
+
+
+class ZFLayer(unittest.TestCase):
+    """QAM over ZF (Companion 07): coded states, layers, operator graphs and closure classes in the record."""
+
+    MAPS = ('frame M, T;\nmap J : M -> T from store:frame-map-exchange-J;\n'
+            'measured p : Q@M = mess:phi +- 1/1000;\nlet x : Q@M = 2 * p;\n')
+
+    def test_same_class_follows_transports_only(self):
+        ok = check_source(HEAD + self.MAPS + 'let y = via J(x);\nlet x2 : Q@M = x + 1;\n'
+                          'check same_class(x, y) else reject "t";\ncheck same_class(y, x) else reject "s";\n'
+                          'check not same_class(x, x2) else reject "d";\n')
+        self.assertTrue(ok["ok"], ok["diagnostics"])
+        bad = check_source(HEAD + self.MAPS + 'let x2 : Q@M = x + 1;\ncheck same_class(x, x2) else reject "d";\n')
+        self.assertEqual(codes(bad, "error"), ["C1"])
+        self.assertEqual(codes(check_source(HEAD + self.MAPS + 'let b = same_class(x, 1);\n'), "error"), ["T3"])
+
+    def test_rolled_back_transport_does_not_link(self):
+        src = (HEAD + self.MAPS + 'branch t { let y = via J(x); } rollback;\nlet y : Q@M = x;\n'
+               'check not same_class(x, y) else reject "r";\n')
+        plan = check_source(src)
+        self.assertTrue(plan["ok"], plan["diagnostics"])
+
+    def test_zf_block_of_the_record(self):
+        record = check_file(QAM_DIR / "ok_zf.mml2")["qam"]
+        zf = record.split("% ZF layer", 1)[1]
+        self.assertIn("\nzf x := <0,x>\n", zf)
+        self.assertIn("\nzf L.M := <1,M,{p,x,u,x2}>\n", zf)
+        self.assertIn("\nzf w.p := <6,p>\n", zf)
+        self.assertIn("\nzf J := <2,L.M,L.T,{(x,y)}>\n", zf)
+        self.assertIn("\ntransport K y u\n", zf)
+        self.assertIn("\nsame x u\n", zf)
+        self.assertNotIn("same x x2", zf)          # a negated check is not exported
 
 
 if __name__ == "__main__":
