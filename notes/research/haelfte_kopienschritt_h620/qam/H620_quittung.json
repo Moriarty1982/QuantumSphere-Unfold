@@ -1,0 +1,204 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "fee1bb257b8a32f11da861c12b7d8065d8c346f340c6b9c6ee1a26828c034df56f7344304aee74837e5d1799967c3d2e76292172b90b2d73b1c78f706f437c11",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H620",
+  "files": [
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/Ergebnis_H620_Haelfte_aus_Kopienschritt.md",
+    "role": "ergebnis",
+    "sha256": "192295f725b5cb16e6b7a9ed64a5131c8c7630d6b12c2da821e23c162ac7074a",
+    "found": "192295f725b5cb16e6b7a9ed64a5131c8c7630d6b12c2da821e23c162ac7074a"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/Vorab_H620_Haelfte_aus_Kopienschritt.md",
+    "role": "vorab",
+    "sha256": "2584dee8e7e1c95e36f9d09e50aaf82e69eaba9bd2bb6d837dccf2a504d8189b",
+    "found": "2584dee8e7e1c95e36f9d09e50aaf82e69eaba9bd2bb6d837dccf2a504d8189b"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893_out.txt",
+    "role": "output",
+    "sha256": "34dd8ad487fb68125d68dc7b5a586b8e708cf3195318ee86bb512d89137109a8",
+    "found": "34dd8ad487fb68125d68dc7b5a586b8e708cf3195318ee86bb512d89137109a8"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893_out_lauf1_abgebrochen.txt",
+    "role": "output",
+    "sha256": "b530547d86eb7f8822a2024f2e0076dd4090763ca3f4a6a95c86772d3c78dce2",
+    "found": "b530547d86eb7f8822a2024f2e0076dd4090763ca3f4a6a95c86772d3c78dce2"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893_test_h620.py",
+    "role": "script",
+    "sha256": "185690c0bb77e82ef558f87f865652775196cb70c434b239c0b56a22b21e9e34",
+    "found": "185690c0bb77e82ef558f87f865652775196cb70c434b239c0b56a22b21e9e34"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "532e979c422099f549b41db9aaf195dffe16fe13edc9cf2dcc7f78855d7cc6fd",
+    "found": "532e979c422099f549b41db9aaf195dffe16fe13edc9cf2dcc7f78855d7cc6fd"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "6b94f548a6c0e9bf6556e675e8a427718ba923d825629722af4ee268da57041c",
+    "found": "6b94f548a6c0e9bf6556e675e8a427718ba923d825629722af4ee268da57041c"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893c_nachtrag.py",
+    "role": "nachtrag",
+    "sha256": "3b6e38eb275c2abdd2c97391ed5d3ab9fbb27bc71cd57213e5173bda88b4bd5b",
+    "found": "3b6e38eb275c2abdd2c97391ed5d3ab9fbb27bc71cd57213e5173bda88b4bd5b"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/k893c_out.txt",
+    "role": "nachtrag",
+    "sha256": "88620de275c31ae534bf5daa3f160495e5253bf4f304383cd68e042a6a6c55d9",
+    "found": "88620de275c31ae534bf5daa3f160495e5253bf4f304383cd68e042a6a6c55d9"
+   },
+   {
+    "path": "notes/research/haelfte_kopienschritt_h620/vergleich.json",
+    "role": "output",
+    "sha256": "1d949fb5e7dd76eca0b76fcbd476570b048fb56c7096e1d2cb5ae3d6d19baff1",
+    "found": "1d949fb5e7dd76eca0b76fcbd476570b048fb56c7096e1d2cb5ae3d6d19baff1"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: widerlegt (nach Wortlaut der Vorab-Regel, Teil b nicht erfüllt; Mangel der Vorab-Notiz siehe unten).",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/haelfte_kopienschritt_h620/Ergebnis_H620_Haelfte_aus_Kopienschritt.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teil a stand analytisch fest (v5-r136 und I9-Erkundung vom 21.12.2026)",
+    "Erzeuger D vor dem zweiten Lauf durch D + Z ersetzt (Nachtrag der Vorab-Notiz; bis dahin lag nur Teil a vor)",
+    "Nachtrag k893c nachträglich ohne Vorab-Kriterium"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "woerter_e0",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "3352",
+    "cross": "3352",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "woerter_ne",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "5978",
+    "cross": "5978",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "treffer_halb_e0",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "202",
+    "cross": "202",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "treffer_halb_ne",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "1304",
+    "cross": "1304",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "treffer_halb_ufrei",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "wandtausch_ne",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "1292",
+    "cross": "1292",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "wandtausch_e0",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "714",
+    "cross": "714",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "gram_rang",
+    "rel": "1E-12",
+    "abs": "0",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/haelfte_kopienschritt_h620/Ergebnis_H620_Haelfte_aus_Kopienschritt.md": null,
+    "notes/research/haelfte_kopienschritt_h620/Vorab_H620_Haelfte_aus_Kopienschritt.md": "6c5540b",
+    "notes/research/haelfte_kopienschritt_h620/k893_out.txt": null,
+    "notes/research/haelfte_kopienschritt_h620/k893_out_lauf1_abgebrochen.txt": "15507da",
+    "notes/research/haelfte_kopienschritt_h620/k893_test_h620.py": "15507da",
+    "notes/research/haelfte_kopienschritt_h620/k893b_gegenprobe.wl": null,
+    "notes/research/haelfte_kopienschritt_h620/k893b_out.txt": null,
+    "notes/research/haelfte_kopienschritt_h620/k893c_nachtrag.py": null,
+    "notes/research/haelfte_kopienschritt_h620/k893c_out.txt": null,
+    "notes/research/haelfte_kopienschritt_h620/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "daea38a6a48e941c0da1857d498f99a22aaabc9d40c7e2839f91fa40d0b275a557f9ee1f9b2e5431f785ec418526556004a7800fd9b3b5e4f011c9900a02c8ae"
+}

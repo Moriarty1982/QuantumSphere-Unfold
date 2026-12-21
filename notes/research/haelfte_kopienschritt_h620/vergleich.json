@@ -1,0 +1,10 @@
+[
+ {"name": "woerter_e0", "main": {"path": "k893_out.txt", "pattern": "W\u00f6rter L\u00e4nge 1\\.\\.5: e = 0 mod 3: ([0-9]+)"}, "cross": {"path": "k893b_out.txt", "pattern": "\\{e0 -> ([0-9]+)"}, "abs": "0"},
+ {"name": "woerter_ne", "main": {"path": "k893_out.txt", "pattern": "W\u00f6rter L\u00e4nge 1\\.\\.5: .*e != 0 mod 3: ([0-9]+)"}, "cross": {"path": "k893b_out.txt", "pattern": " ne -> ([0-9]+)"}, "abs": "0"},
+ {"name": "treffer_halb_e0", "main": {"path": "k893_out.txt", "pattern": "mit e = 0 mod 3: ([0-9]+) \\(davon"}, "cross": {"path": "k893b_out.txt", "pattern": "half_e0 -> ([0-9]+)"}, "abs": "0"},
+ {"name": "treffer_halb_ne", "main": {"path": "k893_out.txt", "pattern": "mit e != 0 mod 3: ([0-9]+) von"}, "cross": {"path": "k893b_out.txt", "pattern": "half_ne -> ([0-9]+)"}, "abs": "0"},
+ {"name": "treffer_halb_ufrei", "main": {"path": "k893_out.txt", "pattern": "davon U-frei: ([0-9]+)"}, "cross": {"path": "k893b_out.txt", "pattern": "ufree_half -> ([0-9]+)"}, "abs": "0"},
+ {"name": "wandtausch_ne", "main": {"path": "k893_out.txt", "pattern": "gleicher Gram-Matrix: e != 0 mod 3: ([0-9]+)"}, "cross": {"path": "k893b_out.txt", "pattern": "c1_ne -> ([0-9]+)"}, "abs": "0"},
+ {"name": "wandtausch_e0", "main": {"path": "k893_out.txt", "pattern": "gleicher Gram-Matrix: .*e = 0 mod 3: ([0-9]+)"}, "cross": {"path": "k893b_out.txt", "pattern": "c1_e0 -> ([0-9]+)"}, "abs": "0"},
+ {"name": "gram_rang", "main": {"path": "k893_out.txt", "pattern": "Rang ([0-9]+)"}, "cross": {"path": "k893b_out.txt", "pattern": "Rang ([0-9]+)"}, "abs": "0"}
+]

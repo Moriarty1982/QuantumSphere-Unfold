@@ -1,0 +1,17 @@
+Wolfram Language 15.0.1 for Linux x86 (64-bit) (July 2, 2026), MCP-Kernel, 21.12.2026. Zwei Aufrufe (Kopf + exakter Teil; Kopf + Wortsuche).
+Warnungen des Kernels: Symbol::undefined2 (Hinweis des Evaluators auf neu definierte globale Symbole), General::messages. Keine weiteren Meldungen.
+
+== Aufruf 1 (exakt) ==
+checks: {True, True, True, True, True}
+r(U) = -1/2 r(u) = -1/2 r(UU) = -1/2 r(D) = -1 r(T) = -1/15 r(TU) = 1/30
+r(UDu) = 1/2 r(BUBu) = -1/2 r(DU) = 1/2 r(B) = 0 r(C) = 0
+Gram = {{1, -1/2, -1/2}, {-1/2, 1, -1/2}, {-1/2, -1/2, 1}} Rang 2
+Konjugation B,C,D: {True, True, True}
+Wandtausch k = {{-1, 0}, {0, 1}} exakt: True
+
+== Aufruf 2 (Wortsuche, Maschinenzahlen) ==
+Wortsuche: {e0 -> 3352, ne -> 5978, half_e0 -> 202, half_ne -> 1304, c1_e0 -> 714, c1_ne -> 1292, ufree_half -> 0}
+U-frei: kleinster Abstand zu 1/2 = 0.00222222 (113/225-1/2 = 0.00222222)
+
+Vorläufe (offengelegt): ein Aufruf mit dem ganzen Skript und zwei weitere liefen in die 60-s-Grenze des MCP-Servers bzw. scheiterten
+am geschützten Symbol Dt (umbenannt in Dtil); die Wortsuche wurde danach vektorisiert. Keine Zahl dieser Vorläufe ist verwendet.

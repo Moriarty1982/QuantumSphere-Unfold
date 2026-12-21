@@ -17043,3 +17043,69 @@ Until publication, v5.15.0 remains the public reference.
 Preprint 0.15.0 (\href{https://doi.org/10.5281/zenodo.25453435}{10.5281/zenodo.25453435}),
 One Object, Three Frames 1.12.0 (\href{https://doi.org/10.5281/zenodo.25453436}{10.5281/zenodo.25453436}),
 QAM 1.9.0 (\href{https://doi.org/10.5281/zenodo.25453437}{10.5281/zenodo.25453437}).
+
+\clearpage
+\section*{v5-r138 The half of the pair overlap and the copy step}
+\addcontentsline{toc}{section}{v5-r138 The half of the pair overlap and the copy step}
+\label{sec:v5-r138-pair-half-copy-step}
+
+\paragraph{Purpose.}
+Test H620 asks whether the value one half of the pair overlap at the wall contact is the copy step of H571.
+It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r138 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r138.1: Is the half of the pair overlap the copy step? (H620)}
+\label{subsec:v5-r138-h620}
+
+\paragraph{Test H620 / v5-r138.1 (k893, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak haelfte\_\allowbreak kopienschritt\_\allowbreak h620/}; advance note commit 6c5540b before the calculation, addendum before the second run commit 15507da, result commit 61876c6; 21 December 2026). Refuted by the wording of the advance rule (a met and not blind, b not met, c not met).}
+Set-up: the H512 probe basis and the I9 light input of layer v5-r136 (Section~\ref{sec:v5-r136-i9-sonden}),
+the light pair \(\psi=f\odot l\), the step \(U=\exp(2\pi G/3)\) of H571, and for an orthogonal \(\Omega\) the pair overlap
+\(r(\Omega)=\langle\psi,(\Omega\otimes\Omega)\psi\rangle\).
+The word search runs over all words of length at most 5 in the generators \(B\), \(C\), \(\tilde D=D+Z\) (\(Z\) the projector onto the core),
+\(\hat T\), \(U\), \(U^{-1}\), with \(e\) the exponent sum of \(U\).
+\emph{Pre-registered criteria:} H620a (not blind): \(U\otimes U\) rotates the pair by \(2\pi/3\);
+H620b (blind): \(|r|=\tfrac12\) only for words with \(e\not\equiv0\pmod 3\);
+H620c (blind): the two measurement alternatives belong to different copy classes in the existing corpus.
+
+\emph{Result.}
+\textbf{(a) met (exact, not blind):} on the symmetric square of the span of \(f\) and \(l\), \(U\otimes U\) rotates the plane
+spanned by \(f\odot l\) and \((ff-ll)/\sqrt2\) by \(2\pi/3\) and fixes \((ff+ll)/\sqrt2\);
+\(r(U)=r(U^{-1})=-\tfrac12\), \(\psi_0+\psi_1+\psi_2=0\) and the Gram matrix has rank 2.
+\textbf{(b) not met (blind):} 202 of 3352 words with \(e\equiv0\pmod3\) have \(|r|=\tfrac12\), while no word without \(U\) does
+(0 of 1364); with \(e\not\equiv0\) the count is 1304 of 5978.
+\textbf{(c) not met (blind):} \(A_-E_4=k\,A_+\Omega E_4\) is solved by 1292 words with \(e\not\equiv0\) and by 714 words with \(e\equiv0\).
+The shortest is the wall exchange \(A_-E_4=\mathrm{diag}(-1,1)\,A_+\tilde D E_4\), with \(r(\tilde D)=-1\).
+No passage of the corpus outside the I9 exploration assigns the two wall directions or the two ports to different copies.
+
+\emph{Defect of the advance note.}
+The exponent sum \(e\) is not an invariant of the group generated here, because
+\(BUB=CUC=\tilde D U\tilde D=U^{-1}\) (exact, two tools).
+Hence \(U\tilde D U^{-1}\) has \(e=0\) but two effective steps. The criterion fails by its wording.
+
+\paragraph{Post hoc (k893c, not a finding of the advance rule).}
+With the effective number of steps \(e'\) (the sign of a step changes behind every \(B\), \(C\), \(\tilde D\)),
+the words without \(\hat T\) have \(|r|\in\{0,\tfrac12,1\}\), and \(|r|=\tfrac12\) occurs only for \(e'\not\equiv0\pmod3\).
+For words with \(\hat T\) the number \(e'\) is not defined. A test of this form needs a new advance note.
+
+\emph{Set, derived, renamed.}
+Derived: part (a), the three conjugation rules and the wall exchange with \(r(\tilde D)=-1\).
+Set: that the two alternatives differ by one effective copy step, the choice of the pair \(f\odot l\), the reading of \(r\)
+as a residual coherence and the Lorentz dictionary \(\mathrm{artanh}\,r\).
+Renamed only: ``half'' as ``effective copy class nonzero''.
+No measurement law for OP5, no value of \(r\) as residual coherence and no \(\tfrac12\ln3\) as \(\beta\) follow.
+
+\emph{Tools.}
+Python (6 PASS, 2 FAIL, the two failures being the criteria b and c1) and a Wolfram cross-check with identical values;
+a QAM record with MMA receipt \texttt{continue} in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+Only scalar products of real mode vectors in the H512 mode space are computed; nothing is translated to M.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings). OP1 to OP5, C5 and C6/T2 remain open.
+The articles stay at the state of v5.16.0.
