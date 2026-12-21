@@ -128,7 +128,8 @@ class WolframCounterCheckTests(unittest.TestCase):
                 meta = json.loads((EXAMPLES / "codegen" / f"{stem}_gegenprobe_out.json").read_text(encoding="utf-8"))
                 self.assertEqual(meta["line_sha256"], [hashlib.sha256(l.encode("utf-8")).hexdigest() for l in lines])
                 self.assertEqual(meta["all_sha256"], hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest())
-                source = (EXAMPLES / "codegen" / f"{stem}_gegenprobe.wl").read_bytes()
+                # a Windows checkout may turn LF into CRLF; the hash is of the LF file
+                source = (EXAMPLES / "codegen" / f"{stem}_gegenprobe.wl").read_bytes().replace(b"\r\n", b"\n")
                 self.assertEqual(meta["source_sha256"], hashlib.sha256(source).hexdigest())
 
 
