@@ -1,0 +1,20 @@
+-- Stage 2b: match, branch (CLONE / MERGE_CAND / ROLLBACK) and the HC/OP chain (Companion, section 15).
+module branch_hcop version "1" kernel v5;
+frame *;
+let a = 3;
+-- match on a value known at compile time is decided statically
+let b = match a { 1 => 10; 3 => 30; _ => 0 };
+-- match on an MMA receipt becomes a dispatch: decided by the machine, exhaustive over continue/guard/reject
+fn closes(g: Q) -> Receipt { return readout "z3.copy-rule" { assignment: list[g, 0, 0] }; }
+let q = closes(0);
+let s = match q.status { continue => 1; guard => 0; reject => 0 };
+-- a merged branch stays visible; a rolled back branch is discarded and its names are free again
+branch try1 { let c = b + 1; check c == 31 else guard "c"; } merge;
+branch try2 { let d = 99; } rollback;
+let d = 5;
+-- HC/OP: capture -> handoff -> normalize -> route -> compare -> resolve -> return_op (typed, no certificate)
+let h = capture(a, "rho_CL");
+let r = route(normalize(handoff(h)), true);
+let dec = resolve(compare(r), "bind");
+let back = return_op(dec);
+let single = return_op(route(normalize(handoff(capture(a))), false));

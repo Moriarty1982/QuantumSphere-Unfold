@@ -1,4 +1,4 @@
-# MML 2, stages 1 and 2: parser, type checker and QAM export
+# MML 2, stages 1 to 3: parser, type checker, QAM export and recipe codegen
 
 A small, total language on top of QAM/MML/MMA. Concept and rules:
 [`notes/qam_sprache/Entwurf_MML2_Programmiersprache.md`](../../notes/qam_sprache/Entwurf_MML2_Programmiersprache.md).
@@ -18,8 +18,9 @@ python -m unittest qam.lang.test_lang
 ```
 
 Exit codes: 0 no error, 1 type errors, 2 syntax or file error. `compile` writes one file per request, `MODULE.qam` and `plan.json`
-(format `mml2-plan/2`: statements with frame, status, inputs, kernel entries, seed numbers and blindness; requests;
-post-conditions; predictions with the promotion check; the store ledger).
+(format `mml2-plan/3`: statements with frame, status, inputs, kernel entries, seed numbers and blindness; requests;
+post-conditions; predictions with the promotion check; the store ledger; dispatches of `match` on receipts;
+branches; declared recipes).
 
 ## Stage 2: QAM record for `qamcheck`
 
@@ -52,6 +53,61 @@ not_blind: [s = 1/2 interpolates between the anchors]
 
 the reasons mark the value as not blind (H12). Without front matter: hint H13 (counted as blind). No note: W2.
 Since 21.12.2026 the header is mandatory for new result notes (author's decision, `notes/anleitungen/hypothese-testen.md`); existing notes stay as they are.
+
+## Stage 2b: `match`, branches, HC/OP
+
+```text
+let b = match a { 1 => 10; 3 => 30; _ => 0 };                 -- decided at compile time when `a` is known
+let s = match q.status { continue => 1; guard => 0; reject => 0 };   -- on a receipt: a dispatch, decided by MMA
+branch try1 { let c = b + 1; check c == 31 else guard "c"; } merge;  -- CLONE ... MERGE_CAND: names stay
+branch try2 { let d = 99; } rollback;                                 -- CLONE ... ROLLBACK: names discarded
+let r = route(normalize(handoff(capture(a, "rho_CL"))), true);       -- HC/OP chain (Companion, section 15)
+let back = return_op(resolve(compare(r), "bind"));
+```
+
+- `match` (alias `fall`): patterns are literals or values known at compile time (numbers, strings, `true`/`false`,
+  `continue`/`guard`/`reject`), `_` is the rest. Without `_` the arms must cover the type (`Status`, `Bool`) unless
+  the subject is known and an arm is chosen. A match on an unknown receipt is listed under `dispatches`.
+- `branch NAME { … } merge|rollback;` (`zweig`, `zusammenfuehren`, `zurueckrollen`): the ledger gets `CLONE`, then
+  `MERGE_CAND` (QBranch) or `ROLLBACK` whose output state is the snapshot the `CLONE` started from
+  (`def:mml-store-instructions`, `def:mma-store-transition`). Rolled back statements are not exported, not counted in
+  the summary and their names are free again. A prediction inside a rolled back branch is an error (B1): a prediction
+  is never taken back.
+- HC/OP (`def:minimal-mml-hcop-instruction-alphabet`, `def:hcop-mma-object-types`): `capture` (CAPTURE_HC → HCState),
+  `handoff` (HANDOFF_HC→OP → HandoffPacket), `normalize` (NORMALIZE → OPNormalForm), `route(x, paired)` (ROUTE →
+  TaskRouting; `paired` true = COMPARE/RESOLVE path), `compare` (COMPARE → ComparisonPacket), `resolve(x, "bind" |
+  "split" | "frontier")` (RESOLVE → Decision), `return_op` (RETURN_OP), `certify` (CERTIFY?), also `scan`, `rank`.
+  German aliases `erfassen`, `uebergeben`, `normieren`, `leiten`, `vergleichen`, `entscheiden`, `zurueckgeben`,
+  `zertifizieren`, `abtasten`, `ordnen`. The route tag, the entry/frontier flag and the empty certificate register
+  are carried along (`lem:mml-mma-execution-preserves-route-and-frontier-discipline`). This is typing and ledger
+  bookkeeping; MMA has no HC/OP executor yet, and nothing here issues a certificate.
+
+## Stage 3: recipes in MML 2, Python code and Wolfram counter-check
+
+```sh
+python -m qam.lang codegen qam/lang/examples/z6_branch.mml2           # writes the two files below
+python -m qam.lang codegen qam/lang/examples/z6_branch.mml2 --check   # CI: generated files in sync
+```
+
+A `recipe "NAME" (param: Q|Str|Bool|List, …) { let …; check … else reject|guard …; premise "…"; return record{…}; }`
+is checked like the rest and then generated as
+
+- a Python recipe module `qam/recipes/mml2_<module>.py` (exact `Fraction` arithmetic, same contract as the
+  hand-written recipes: `RECIPES`, `outcome(result, obligations, set_premises)`; `check … else reject` raises,
+  `else guard` adds an obligation, `premise` adds a set premise), and
+- a Wolfram counter-check `qam/lang/examples/codegen/<module>_gegenprobe.wl` (exact rationals) that runs the cases of
+  `<stem>_cases.json` and prints one JSON line per case.
+
+The first program, `examples/z6_branch.mml2`, regenerates `z6.branch-reflection` (H245, `qam/recipes/z3_copies.py`) as a
+new recipe `mml2.z6.branch-reflection` (the old one stays, append-only; reusing a registered name is N1). It is
+registered with a boot probe and boots under kernel-v5 on the same six kernel entries. Checks
+(`qam/recipes/test_mml2_z6_branch.py`): the result (without the fields `recipe`, `status`), obligations and set premises
+equal the hand-written recipe on 1708 grid inputs (61 numerators × 14 denominators × 2 sectors), rejects agree, and the MMA path gives
+continue/guard/reject. The Wolfram file was run once with Wolfram 15.0.1 (21.12.2026); its 16 lines are stored in
+`z6_branch_gegenprobe_out.txt` with SHA-256 per line in `z6_branch_gegenprobe_out.json` and equal the Python output byte for byte.
+Wolfram does not run in CI; the test compares the stored output.
+
+Codegen covers the pure part of the language: no effects, no `via`, no kernel or measured values inside a recipe.
 
 ## Place in the Companion's definition
 
@@ -119,7 +175,13 @@ predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma source "H15" l
 | L1, L2 | loop bounds not known at compile time; recursion (the language is total) |
 | E1 | effect arguments not known at compile time |
 | C1 | a `check` that is false at compile time |
-| N1, N2, T1–T3 | names twice or undeclared, type and arity errors |
+| N1, N2, T1–T3 | names twice or undeclared, type and arity errors; N1 also for a recipe name already registered |
+| A1–A3 | `match`: not exhaustive; arm twice or after `_`; pattern not a literal |
+| B1 | a prediction inside a rolled back branch |
+| T5 | recipe parameter type not `Q`, `Str`, `Bool`, `List`, or the recipe does not return a record |
+| O1–O3 | HC/OP: wrong input object (order capture → … → return_op); compare on an unpaired route or return_op on a paired one; decision not bind/split/frontier |
+| O4 | warning: `certify` is only a request; the certificate register stays empty in the machine |
+| G1 | codegen: construct outside the generated subset |
 | H13 | hint: the result note named by `source` has no machine-readable blindness (front matter) |
 | P1 | warning: a prediction misses an item of the Companion's physical promotion criterion |
 | W2, W3 | warnings: unknown register row; recipe unknown to the MMA adapter |
@@ -136,5 +198,7 @@ frame map is `conditional`. Seed numbers come from `seed_map.json` (working stat
   plan; evaluating them against the receipts is stage 4 (`RUN_PROGRAM`).
 - The set premises a recipe reports at run time are not yet matched against the kernel by the compiler; name them
   with `with:`.
-- `match`, `CLONE`/`ROLLBACK` branches, the HC/OP router operations and code generation (stage 3) are not implemented.
+- Codegen covers the pure subset (see stage 3). The Wolfram counter-check runs outside CI; its output is stored.
+- HC/OP is typed bookkeeping only; there is no MMA executor for it and no certificate is ever issued.
+- `match` on a receipt is a dispatch in the plan; evaluating it against receipts is stage 4 (`RUN_PROGRAM`).
 - The parser is not verified.

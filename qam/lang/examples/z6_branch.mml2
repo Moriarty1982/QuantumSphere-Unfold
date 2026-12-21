@@ -1,0 +1,80 @@
+-- Stage 3 of MML 2: the recipe z6.branch-reflection (H245, round v4.10.0-r76) written in MML 2.
+-- `python -m qam.lang codegen` turns it into qam/recipes/mml2_z6_branch.py (Python recipe for MMA READOUT)
+-- and qam/lang/examples/codegen/z6_branch_gegenprobe.wl (Wolfram counter-check). The hand-written recipe in
+-- qam/recipes/z3_copies.py stays; the generated one has its own name (append-only).
+-- Angles are rationals in units of pi. Exact arithmetic only.
+module z6_branch version "1" kernel v5;
+frame *;
+
+-- sign of cos(t pi) for rational t
+fn cos_sign(t: Q) -> Q {
+  let u = t mod 2;
+  return if u == 1/2 or u == 3/2 then 0 else if u < 1/2 or u > 3/2 then 1 else -1;
+}
+
+-- spectral class delta -> -delta, delta -> delta + 2pi/3; fundamental domain [0, pi/3] (k462)
+fn fundamental(d: Q) -> Q {
+  let m = d mod (2/3);
+  return if m > 1/3 then 2/3 - m else m;
+}
+
+-- validity data at a fundamental-domain point d: roots r_k = 1 + sqrt2 cos((d + 2k/3) pi) and b^2 = cos d cos(d + pi/3)
+fn validity(d: Q) -> Record {
+  let ts = for k in 0..2 collect (d + 2*k/3) mod 2;
+  let b2 = cos_sign(d) * cos_sign(d + 1/3);
+  return record{
+    delta: pi_text(d),
+    cos3delta_sign: cos_sign(3*d),
+    roots_nonnegative: for t in ts all not (3/4 < t and t < 5/4),
+    a_root_vanishes: for t in ts any (t == 3/4 or t == 5/4),
+    b_squared_sign: b2,
+    nhat_real: b2 >= 0,
+    "im_interval_[0,pi/12]": d <= 1/12,
+    "re_interval_[0,pi/6]": d <= 1/6
+  };
+}
+
+recipe "mml2.z6.branch-reflection" (delta: Q, sector: Str) {
+  check sector in list["Im", "Re"]
+    else reject "sector must be 'Im' (charged leptons, c = 1) or 'Re' (neutral leptons, c = 0)";
+  let d = fundamental(delta);
+  let mirror = 1/3 - d;
+  let here = validity(d);
+  let there = validity(mirror);
+  -- the exact angle analysis must reproduce the H245 intervals
+  check here.roots_nonnegative == here."im_interval_[0,pi/12]" and here.nhat_real == here."re_interval_[0,pi/6]"
+    else reject "exact validity analysis disagrees with the H245 intervals";
+  let here_ok = match sector { "Im" => here.roots_nonnegative; _ => here.nhat_real };
+  let there_ok = match sector { "Im" => there.roots_nonnegative; _ => there.nhat_real };
+  check here_ok else guard match sector {
+    "Im" => "Validity condition sqrt(m) >= 0 (Im sector) violated: delta in the fundamental domain exceeds pi/12, a charged-lepton root is negative";
+    _ => "Validity condition N-hat real (Re sector, setting H173) violated: delta in the fundamental domain exceeds pi/6, b^2 < 0"
+  };
+  let admissible = (if here_ok then list["given"] else list[]) + (if there_ok then list["mirror"] else list[]);
+  premise "N-hat real: setting H173, used as validity condition in the Re sector";
+  premise "sqrt(m) >= 0 for the charged leptons: usual reading of the measured quantity under which the measured Koide relation holds (Im sector)";
+  premise "Circulant sector, tree level, K = 2/3, common rotation phi (H221)";
+  premise "Sector assignment Re (neutral leptons, c = 0) / Im (charged leptons, c = 1) under H99";
+  premise "Spectral class delta -> -delta, delta -> delta + 2pi/3 with fundamental domain [0, pi/3] (k462)";
+  return record{
+    recipe: "mml2.z6.branch-reflection",
+    sector: sector,
+    delta_input: pi_text(delta),
+    delta_fundamental: here.delta,
+    mirror: there.delta,
+    cos3delta_sign: here.cos3delta_sign,
+    mirror_cos3delta_sign: there.cos3delta_sign,
+    reflection_turns_cos3delta: here.cos3delta_sign == -there.cos3delta_sign,
+    given: here,
+    mirrored: there,
+    admissible_in_sector: admissible,
+    selected_cos3delta_signs: sort(distinct(for n in admissible collect
+                                (if n == "given" then here.cos3delta_sign else there.cos3delta_sign))),
+    status: record{
+      regenerates: "z6.branch-reflection (qam/recipes/z3_copies.py, H245)",
+      generated_from: "qam/lang/examples/z6_branch.mml2",
+      not_blind: true,
+      honest_limit: "the branch sign is a consequence given the two validity conditions; N-hat real is itself set; phi stays the one measured number; OP4 stays open"
+    }
+  };
+}
