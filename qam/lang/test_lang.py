@@ -336,5 +336,95 @@ class Stage2b(unittest.TestCase):
         self.assertIn("% recipe mml2.z6.branch-reflection: code (qam.lang codegen)", plan["qam"])
 
 
+class Stage4(unittest.TestCase):
+    """RUN_PROGRAM: requests run through MMA, checks and matches decided on the receipts, replay bit for bit."""
+
+    RUN = HERE / "examples" / "run"
+
+    def setUp(self):
+        from qam.tools import readout_db
+        from scripts.qsc_audit import tensor_grammar_check as tensor
+        self.readout_db = readout_db
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.db = readout_db.connect(Path(tmp.name) / "q.sqlite3")
+        self.addCleanup(self.db.close)
+        self.context = tensor.load_json(ROOT / "scripts/qsc_audit/examples/framework_context.json")
+
+    def run_file(self, path):
+        from qam.lang.__main__ import run_request
+        request = run_request(path)
+        return request, self.readout_db.execute_mml(self.db, self.context, request)
+
+    def replay(self, request, receipt):
+        from scripts.qsc_audit.framework_interface import FrameworkInterface
+        return self.readout_db.program_mml(self.db, FrameworkInterface(self.context), json.loads(json.dumps(request)),
+                                           trace=receipt.get("premise_trace"), store=False)
+
+    def test_program_decided_on_receipts_and_replayed(self):
+        request, receipt = self.run_file(self.RUN / "ok_run.mml2")
+        self.assertEqual(receipt["mma_status"], "continue", receipt["errors"] + receipt["obligations"])
+        result = receipt["result"]
+        self.assertEqual([s["mma_status"] for s in result["steps"]], ["continue", "guard", "continue"])
+        self.assertEqual([s["instruction"] for s in result["steps"]], ["READOUT", "READOUT", "RUN_HCOP"])
+        self.assertTrue(all(c["holds"] is True for c in result["checks"]))
+        self.assertEqual(result["matches"], [{"line": 6, "subject": "opens.status", "value": "guard", "arm": "guard"}])
+        stored = {row[0] for row in self.db.execute("SELECT receipt_hash FROM mma_receipts")}
+        self.assertTrue({s["receipt_hash"] for s in result["steps"]} <= stored)     # step receipts are stored
+        self.assertEqual(self.replay(request, receipt)["receipt_hash"], receipt["receipt_hash"])
+
+    def test_guard_stays_guard(self):
+        request, receipt = self.run_file(self.RUN / "guard_unread.mml2")
+        self.assertEqual(receipt["mma_status"], "guard")
+        self.assertIn("never reads its status", receipt["obligations"][0])
+        again = self.replay(request, receipt)
+        self.assertEqual((again["mma_status"], again["receipt_hash"]), ("guard", receipt["receipt_hash"]))
+
+    def test_failed_check_rejects(self):
+        _, receipt = self.run_file(self.RUN / "reject_check.mml2")
+        self.assertEqual(receipt["mma_status"], "reject")
+        self.assertIn("check failed (reject)", receipt["errors"][0])
+
+    def test_example_1_post_conditions_hold_after_the_run(self):
+        _, receipt = self.run_file(HERE / "examples" / "z3_copies.mml2")
+        self.assertEqual(receipt["mma_status"], "continue", receipt["obligations"])
+        self.assertEqual(len(receipt["result"]["steps"]), 27)
+        self.assertEqual([c["holds"] for c in receipt["result"]["checks"]], [True, True])
+
+    def test_hcop_words(self):
+        _, receipt = self.run_file(self.RUN / "hcop_words.mml2")
+        self.assertEqual(receipt["mma_status"], "continue", receipt["errors"] + receipt["obligations"])
+        decisions = []
+        for step in receipt["result"]["steps"]:
+            row = self.db.execute("SELECT receipt FROM mma_receipts WHERE receipt_hash = ?",
+                                  (step["receipt_hash"],)).fetchone()
+            sub = json.loads(row[0])
+            decisions.append((sub["result"]["decision"], sub["result"]["final_object"], sub["mma_status"]))
+            self.assertIsNone(sub["result"]["certificate"])
+        self.assertEqual(decisions, [("bind", "BoundState", "continue"), ("frontier", "FrontierState", "continue"),
+                                     (None, "CertificateFinal", "guard")])
+
+    def test_compile_errors_reject(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.mml2"
+            bad.write_text(HEAD + "let x = y;\n", encoding="utf-8")
+            _, receipt = self.run_file(bad)
+        self.assertEqual(receipt["mma_status"], "reject")
+        self.assertEqual(receipt["result"]["steps"], [])
+
+    def test_hcop_static_rule(self):
+        r = 'let r = route(normalize(handoff(capture(1, "t"))), true);\n'
+        ok = check_source(HEAD + r + 'let x = return_op(resolve(compare(r, 1/10, 1/20), 1/100, true));\n'
+                          'let run = execute(x);\n')
+        self.assertTrue(ok["ok"], ok["diagnostics"])
+        steps = ok["requests"][0]["arguments"]["steps"]
+        self.assertEqual(ok["requests"][0]["instruction"], "RUN_HCOP")
+        self.assertEqual(steps[4], {"op": "COMPARE_HC", "d_joint": "1/10", "d_sep": "1/20"})
+        self.assertEqual(steps[5], {"op": "RESOLVE", "epsilon": "1/100", "ranking_stable": True})
+        contradiction = HEAD + r + 'let x = resolve(compare(r, 1/10, 1/20), 1/100, true, "bind");\n'
+        self.assertEqual(codes(check_source(contradiction), "error"), ["O3"])
+        self.assertEqual(codes(check_source(HEAD + r + 'let x = compare(r, 1/20, 1/10);\n'), "error"), ["O3"])
+
+
 if __name__ == "__main__":
     unittest.main()

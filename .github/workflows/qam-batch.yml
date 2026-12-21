@@ -45,9 +45,9 @@ jobs:
           python -m unittest qam.boot.test_secure_boot
       - name: Research checks behind the MCP tools (registers, boot, frame maps)
         run: python -m unittest qam.tools.test_research_mcp
-      - name: MML 2 (parser, type checker, QAM export, codegen of recipes)
+      - name: MML 2 (parser, type checker, QAM export, codegen of recipes, RUN_PROGRAM, RUN_HCOP)
         run: |
-          python -m unittest qam.lang.test_lang
+          python -m unittest qam.lang.test_lang qam.tools.test_hcop_machine
           python -m qam.lang codegen qam/lang/examples/z6_branch.mml2 --check
       - name: Compare both tape controllers against MMA
         if: runner.os == 'Linux'

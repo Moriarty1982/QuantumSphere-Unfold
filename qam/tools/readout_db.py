@@ -877,6 +877,10 @@ def execute_mml(db, context, request):
         receipt = tape_mml(db, interface, request)
     elif instruction == "RUN_QTAPE":
         receipt = quantum_tape_mml(db, interface, request)
+    elif instruction == "RUN_HCOP":
+        receipt = hcop_mml(db, interface, request)
+    elif instruction == "RUN_PROGRAM":
+        receipt = program_mml(db, interface, request)
     else:
         receipt = interface.execute(request)
     with db:
@@ -973,6 +977,86 @@ def quantum_tape_mml(db, interface, request, *, trace=None):
             elif result["stop"] == "reject":
                 receipt["mma_status"] = "reject"
                 receipt["errors"].append(f"Unknown quantum tape opcode at cell {result['head']}")
+    return dict(receipt, receipt_hash=tensor.digest(receipt))
+
+
+def hcop_mml(db, interface, request, *, trace=None):
+    """RUN_HCOP: the HC-routed OP-entry word on the finite MMA-HC/OP state (qam/tools/hcop_machine.py)."""
+    from qam.tools import hcop_machine
+    from scripts.qsc_audit import tensor_grammar_check as tensor
+
+    receipt, roots = adapter_receipt(interface, request)
+    attach_premises(db, receipt, roots, trace)
+    receipt["hcop_machine_hash"] = tensor.digest_bytes(Path(hcop_machine.__file__).read_bytes())
+    receipt["adapter_hash"] = tensor.digest_bytes(Path(__file__).read_bytes())
+    if receipt["mma_status"] == "continue":
+        try:
+            result, obligations = hcop_machine.run(request.get("arguments"))
+        except tensor.InputError as error:
+            receipt["errors"].append(str(error))
+            receipt["mma_status"] = "reject"
+        else:
+            receipt["result"] = result
+            if obligations:
+                receipt["obligations"].extend(obligations)
+                receipt["mma_status"] = "guard"
+    return dict(receipt, receipt_hash=tensor.digest(receipt))
+
+
+def program_step(db, interface, request, *, store):
+    """One request of a RUN_PROGRAM, through the same adapters as a single MMA request."""
+    instruction = request.get("instruction")
+    if instruction == "READOUT":
+        receipt = readout_mml(db, interface, request, use_cache=False)
+    elif instruction == "SEARCH_ROUTE":
+        receipt = route_mml(db, interface, request, use_cache=False)
+    elif instruction == "RUN_TAPE":
+        receipt = tape_mml(db, interface, request)
+    elif instruction == "RUN_QTAPE":
+        receipt = quantum_tape_mml(db, interface, request)
+    elif instruction == "RUN_HCOP":
+        receipt = hcop_mml(db, interface, request)
+    else:
+        receipt = interface.execute(request)
+    if store:
+        with db:
+            store_mml_receipt(db, interface.context, request, receipt, instruction)
+    return receipt
+
+
+def program_mml(db, interface, request, *, trace=None, store=True):
+    """RUN_PROGRAM: compile an MML 2 program, run its requests through MMA and decide its checks and matches
+    on the receipts (qam/lang/run.py). The program receipt names every step receipt by hash."""
+    from qam.lang import run as lang_run
+    from scripts.qsc_audit import tensor_grammar_check as tensor
+
+    args = request.get("arguments")
+    argument_errors = []
+    try:
+        tensor._keys(args, {"source"}, {"file"})
+        tensor._text(args["source"])
+        if "file" in args:
+            tensor._text(args["file"])
+    except tensor.InputError as error:
+        argument_errors.append(str(error))
+    receipt, roots = adapter_receipt(interface, request)
+    attach_premises(db, receipt, roots, trace)
+    receipt["adapter_hash"] = tensor.digest_bytes(Path(__file__).read_bytes())
+    if argument_errors:
+        receipt["errors"].extend(argument_errors)
+        receipt["mma_status"] = "reject"
+    if receipt["mma_status"] != "reject":
+        inherited = receipt["mma_status"]
+        try:
+            status, result, obligations, errors = lang_run.run_program(
+                args["source"], lambda sub: program_step(db, interface, sub, store=store))
+        except Exception as error:  # a syntax error or a malformed program is a reject, not a crash
+            status, result, obligations, errors = "reject", {}, [], [f"{type(error).__name__}: {error}"]
+        receipt["result"] = result
+        receipt["obligations"].extend(obligations)
+        receipt["errors"].extend(errors)
+        rank = {"reject": 0, "guard": 1, "continue": 2}
+        receipt["mma_status"] = min(inherited, status, key=rank.get)
     return dict(receipt, receipt_hash=tensor.digest(receipt))
 
 
@@ -1432,7 +1516,7 @@ def main():
     commands.add_parser("mma-status", help="count distinct stored MMA receipts by status")
     receipts = commands.add_parser("receipts", help="find stored MMA receipts and premise dependents")
     receipts.add_argument("--instruction", choices=("EXPORT", "SCRUB", "READOUT", "SEARCH_ROUTE",
-                                                     "RUN_TAPE", "RUN_QTAPE"))
+                                                     "RUN_TAPE", "RUN_QTAPE", "RUN_HCOP", "RUN_PROGRAM"))
     receipts.add_argument("--status", choices=("continue", "guard", "reject"))
     receipts.add_argument("--premise", help="QAM claim hash, including transitive premises")
     receipts.add_argument("--limit", type=int, default=20)
@@ -1622,6 +1706,10 @@ def main():
                         current = quantum_tape_mml(db, interface, request, trace=receipt.get("premise_trace"))
                     except (OSError, RuntimeError) as error:
                         parser.exit(2, f"RUN_QTAPE replay failed: {error}\n")
+                elif instruction == "RUN_HCOP":
+                    current = hcop_mml(db, interface, request, trace=receipt.get("premise_trace"))
+                elif instruction == "RUN_PROGRAM":
+                    current = program_mml(db, interface, request, trace=receipt.get("premise_trace"), store=False)
                 else:
                     current = interface.execute(request)
                 response["replay"] = {

@@ -1,0 +1,11 @@
+-- Stage 4: run through MMA (RUN_PROGRAM); every check and match below is decided on the receipts.
+module run1 version "1" kernel v5;
+let closes = readout "z3.copy-rule" { assignment: list[0, 1, 2] };
+let opens = readout "z3.copy-rule" { assignment: list[0, 0, 1] };
+check closes.status == continue else reject "0+1+2 = 0 mod 3 closes";
+let seen = match opens.status { continue => 1; guard => 0; reject => 0 };
+check seen == 0 else guard "0+0+1 does not close";
+let r = route(normalize(handoff(capture(1, "rho_CL+rho_TR"))), true);
+let back = return_op(resolve(compare(r, 1/10, 1/20), 1/100, true));
+let run = execute(back);
+check run.status == continue else guard "HC/OP word";

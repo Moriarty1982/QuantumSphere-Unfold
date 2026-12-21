@@ -1,0 +1,3 @@
+-- Stage 4: the readout ends in guard and the program never reads its status, so the program is guard too.
+module guard_unread version "1" kernel v5;
+let opens = readout "z3.copy-rule" { assignment: list[0, 0, 1] };
