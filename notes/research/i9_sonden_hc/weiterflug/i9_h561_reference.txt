@@ -1,0 +1,24 @@
+direct Matrix([[-sqrt(30)/15], [sqrt(30)/15]]) Matrix([[0], [0]])
+wall Matrix([[-1/4], [-1/4]]) Matrix([[-1/4], [1/4]]) R,V sqrt(2)/4 0
+wall Matrix([[1/4], [-1/4]]) Matrix([[-1/4], [-1/4]]) R,V 0 -sqrt(2)/4
+1 Matrix([[-sqrt(2)/4], [0]])
+2 Matrix([[0], [sqrt(2)/4]])
+3 Matrix([[0], [0]])
+4 Matrix([[0], [0]])
+5 Matrix([[0], [0]])
+6 Matrix([[0], [0]])
+7 Matrix([[0], [0]])
+D True G core Matrix([[0], [0]])
+HC branches Matrix([[-1/4], [1/4]]) Matrix([[0], [0]]) Matrix([[0], [0]]) Matrix([[-1/4], [-1/4]])
+exact PASS
+eps 0.0125 actual direct core R fraction [0.98805728]
+wall True R True D amplitudes [-0.00537596-0.02117441j  0.25137965+0.01111725j] mean square 0.06379257988060084
+wall True R False D amplitudes [-0.04077407+0.02808822j -0.07896696-0.00752751j] mean square 0.008743917160024414
+wall False R True D amplitudes [-0.04077407+0.02808822j  0.07896696+0.00752751j] mean square 0.008743917160024414
+wall False R False D amplitudes [-0.00537596-0.02117441j -0.25137965-0.01111725j] mean square 0.06379257988060084
+eps 0.00625 actual direct core R fraction [0.9880568]
+wall True R True D amplitudes [-0.00537541-0.02117397j  0.25137955+0.01111755j] mean square 0.06379251165926589
+wall True R False D amplitudes [-0.0407742 +0.02808813j -0.07896699-0.00752749j] mean square 0.008743926905856491
+wall False R True D amplitudes [-0.0407742 +0.02808813j  0.07896699+0.00752749j] mean square 0.008743926905856491
+wall False R False D amplitudes [-0.00537541-0.02117397j -0.25137955-0.01111755j] mean square 0.06379251165926589
+all inputs: HC+ maps to R, HC- to V. PASS

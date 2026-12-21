@@ -1,0 +1,30 @@
+forward AA BB AB Matrix([[9/4, 0], [0, 45/28]]) Matrix([[45/28, 0], [0, 9/4]]) Matrix([[0, 0], [0, 0]])
+adjoint AA BB AB Matrix([[1/4, 0], [0, 5/28]]) Matrix([[5/28, 0], [0, 1/4]]) Matrix([[0, 0], [0, 0]])
+frequency Matrix([[0, 0], [0, 0]]) gradient Matrix([[0, 0], [0, 0]])
+comm B True square True
+blocks Matrix([[9/4, 0], [0, 45/28]]) Matrix([[0, 0], [0, 9/14]])
+comm B True square True
+blocks Matrix([[45/28, 0], [0, 9/4]]) Matrix([[9/14, 0], [0, 0]])
+closure 4 4 4 4
+closure 4 4 4 4
+cross for general wall Matrix([[9/28, 0], [0, -9/28]])
+halo axes 6
+halo axes 6
+T on halo cross Matrix([[-9/4, 9/4], [-45/28, -9/4]])
+D on halo cross Matrix([[0, 9/4], [45/28, 0]])
+active halo rank 4 active T Matrix([[9/4, 0, 0, 9/4], [0, 45/28, -51/28, -3/14], [0, -51/28, 137/28, 5/7], [9/4, -3/14, 5/7, 143/28]])
+active halo rank 4 active T Matrix([[45/28, 0, -3/14, 51/28], [0, 9/4, -9/4, 0], [-3/14, -9/4, 143/28, -5/7], [51/28, 0, -5/7, 137/28]])
+active cross Matrix([[0, 0, 3/4, -3/4], [0, 0, -15/28, -15/28], [-15/28, 3/4, -1/14, 0], [15/28, 3/4, 0, -1/14]])
+direct wall halo 3/28 3/28 3/28
+direct wall halo 3/28 3/28 -3/28
+direct wall halo 3/28 3/28 0
+direct wall halo 3/28 3/28 0
+raw wall differences True True
+direct full inner 1/4 -1/4
+pair gram signs 0
+PASS
+H512 then spatial contact 0.0125 0 0.06242984907891021
+H512 then spatial contact 0.0125 1 0.0624298490789102
+H512 then spatial contact 0.00625 0 0.062428758345649614
+H512 then spatial contact 0.00625 1 0.06242875834564958
+end
