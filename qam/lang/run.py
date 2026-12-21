@@ -6,9 +6,16 @@ whose subject is a receipt therefore chooses its arm on the real receipt, and on
 requests; the other arms are still type-checked, their requests are listed as skipped. Every `check` that depends on
 a receipt is decided by the machine.
 
+Computed requests (feedback): an effect whose argument is read from an earlier receipt (`r.result...`, `r.status`)
+is a computed request. The compiler lists it under `computed` with a fixed id (`<module>_cNNN`, its place in the
+program) and its argument as a template; the run builds the arguments from the real receipts and executes it then.
+The step names the receipts it read (`computed_from`) and its arguments, so a replay rebuilds the same request. A value
+read from a receipt is typed by its actual value at run time; a declared type it does not match rejects the program.
+
 Program status (the MMA store transition of Companion def:mma-store-transition, read for a whole program):
   reject   the program does not compile, or a failed `check ... else reject`;
-  guard    a failed `check ... else guard`, a check, `match` or `if` that stays undecided, or a request that ended
+  guard    a failed `check ... else guard`, a check, `match` or `if` that stays undecided, a computed request whose
+           arguments stay unknown (the receipt it reads has no such result), or a request that ended
            in guard or reject while the program never reads its `.status` (a guard is never lost, also inside a
            rolled-back branch);
   continue otherwise.
@@ -60,6 +67,10 @@ def run_program(source_text, execute):
         checker = Checker(program, load_env(program), execute=step).run()
     except NestedProgram:
         return "reject", dict(result, steps=[], checks=[], matches=[]), [], ["RUN_PROGRAM does not nest"]
+    known = {(d["code"], d["line"]) for d in plan["diagnostics"]}
+    for d in checker.diags:
+        if d.level == "error" and (d.code, d.line) not in known:
+            errors.append(f"error[{d.code}] line {d.line}: at run time: {d.message}")
     receipts = checker.receipts
     steps = []
     for entry in checker.step_log:
@@ -70,9 +81,19 @@ def run_program(source_text, execute):
             item["branch"] = entry["branch"]
         if entry.get("rolled_back"):
             item["rolled_back"] = True
+        if "computed_from" in entry:
+            item["computed_from"] = entry["computed_from"]
+            item["arguments"] = entry["arguments"]
         steps.append(item)
-    skipped = [{"id": r["id"], "instruction": r["instruction"]} for r in plan["requests"] if r["id"] not in receipts]
+    skipped = [{"id": r["id"], "instruction": r["instruction"]}
+               for r in plan["requests"] + plan.get("computed", []) if r["id"] not in receipts]
     obligations, status = [], "continue"
+    if errors:
+        status = "reject"
+    for item in checker.uncomputed:
+        obligations.append(f"line {item['line']}: computed request {item['id']} not built: "
+                           f"{', '.join(item['arguments'])} unknown after reading {', '.join(item['from'])}")
+        status = min(status, "guard", key=RANK.get)
     for outcome in checker.check_outcomes:
         if outcome["holds"] is True:
             continue
@@ -96,6 +117,6 @@ def run_program(source_text, execute):
             obligations.append(f"request {step['id']} ended {step['mma_status']} and the program never reads its "
                                "status")
             status = min(status, "guard", key=RANK.get)
-    result.update(steps=steps, skipped=skipped, checks=checker.check_outcomes, matches=checker.match_outcomes,
+    result.update(steps=steps, skipped=skipped, uncomputed=checker.uncomputed, checks=checker.check_outcomes, matches=checker.match_outcomes,
                   ifs=checker.if_outcomes, inspected=sorted(checker.inspected))
     return status, result, obligations, errors

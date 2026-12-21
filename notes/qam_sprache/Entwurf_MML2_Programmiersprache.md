@@ -508,3 +508,25 @@ Auftrag des Autors vom 21.12.2026 (Karte „Womit soll es bei MML 2 weitergehen?
 - **Grenzen.** Mengen sind endliche Listen; QTensorAdm (auch im Companion ein Platzhalter) und abschlussverträgliche Ablesungen mit
   Faktorabbildung J sind nicht geprüft; die ZF-Zeilen stehen nicht in der Hash-Kette (geschützt über die Bindung an den Record).
 - Kein offenes Problem wird dadurch geschlossen (OP1–OP5, C5, C6/T2 offen).
+
+## 20. Berechnete Anfragen: Rückkopplung aus Quittungen (21.12.2026)
+
+Auftrag des Autors vom 21.12.2026 (Karte „Wie geht es bei MML 2 weiter?“, Wahl „Berechnete Anfragen“): Werte aus Quittungen sollen in neue
+Anfragen fließen, mit Replay und Typprüfung.
+
+- **Sprache.** Ein Argument einer Anfrage, das aus einer früheren Quittung gelesen wird (`r.result…`, auch über `let`, `nth`, Rechnung
+  oder `r.status`), macht die Anfrage zu einer berechneten Anfrage. Der Typ führt dafür ein Feld `fed` (welche Quittungen in den Wert
+  fließen). Statt Fehler E1 gibt es den Hinweis E2. Der Plan (`mml2-plan/4`) führt sie unter `computed`: feste Kennung `<modul>_cNNN`
+  nach ihrer Stelle im Programm, die gespeisten Argumente als Vorlage `{"computed": Ausdruck, "from": [Anfragen]}`, Buchführung
+  (Frame, Status, Eingaben) wie bei statischen Anfragen.
+- **Ausführung (RUN_PROGRAM).** MMA baut die Argumente, wenn die Auswertung die Anfrage erreicht, also erst nach den gelesenen Quittungen,
+  und führt sie dann aus. Der Schritt nennt `computed_from` und die gebauten Argumente; die Wiederholung baut dieselbe Anfrage und
+  reproduziert die Programm-Quittung bitgenau.
+- **Typprüfung.** Beim Kompilieren hat ein Quittungswert den Typ `Unknown`, zur Laufzeit den Typ des tatsächlichen Werts. Ein
+  deklarierter Typ wird dann geprüft; ein Widerspruch ist ein Laufzeitfehler (`reject`), und der falsch getypte Wert speist keine weitere
+  Anfrage. Fehlt der gelesene Wert (etwa weil die Quittung `reject` ist), wird die Anfrage nicht gebaut, und das Programm endet `guard`.
+- **Grenzen.** Die Sprache bleibt total: Rückkopplung wählt Argumente, nicht die Zahl der Anfragen (Schleifengrenzen weiterhin beim
+  Kompilieren bekannt). In Rezepten bleibt ein Quittungswert Fehler E1. `compile` schreibt nur die statischen Anfragen als Dateien.
+- **Beispiele.** `qam/lang/examples/run/feedback.mml2` (die Aufzählung von `z3.copy-rule` speist zwei Ablesungen: die fünfte schließende
+  Zuordnung schließt erneut, eine Kopie mehr bricht die ℤ₃-Regel, `guard`), `feedback_type.mml2` (`reject`), `feedback_missing.mml2`
+  (`guard`). Kein offenes Problem wird dadurch geschlossen (OP1–OP5, C5, C6/T2 offen).

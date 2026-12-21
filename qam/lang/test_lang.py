@@ -373,6 +373,39 @@ class Stage4(unittest.TestCase):
         self.assertTrue({s["receipt_hash"] for s in result["steps"]} <= stored)     # step receipts are stored
         self.assertEqual(self.replay(request, receipt)["receipt_hash"], receipt["receipt_hash"])
 
+    def test_computed_requests_feed_back_and_replay(self):
+        plan = check_file(self.RUN / "feedback.mml2")
+        self.assertTrue(plan["ok"], plan["diagnostics"])
+        self.assertEqual([r["id"] for r in plan["requests"]], ["feedback_001"])
+        self.assertEqual([(c["id"], c["from"]) for c in plan["computed"]],
+                         [("feedback_c001", ["feedback_001"]), ("feedback_c002", ["feedback_001"])])
+        self.assertEqual(plan["computed"][0]["arguments"]["assignment"],
+                         {"computed": "pick", "from": ["feedback_001"]})
+        self.assertEqual(codes(plan, "hint"), ["E2", "E2"])
+        request, receipt = self.run_file(self.RUN / "feedback.mml2")
+        self.assertEqual(receipt["mma_status"], "continue", receipt["errors"] + receipt["obligations"])
+        steps = receipt["result"]["steps"]
+        self.assertEqual([(s["id"], s["mma_status"]) for s in steps],
+                         [("feedback_001", "continue"), ("feedback_c001", "continue"), ("feedback_c002", "guard")])
+        self.assertEqual(steps[1]["arguments"]["assignment"], [1, 1, 1])     # 5th closing assignment of 27
+        self.assertEqual(steps[2]["arguments"]["assignment"], [1, 1, 2])
+        self.assertEqual(steps[1]["computed_from"], ["feedback_001"])
+        self.assertTrue(all(c["holds"] is True for c in receipt["result"]["checks"]))
+        self.assertEqual(self.replay(request, receipt)["receipt_hash"], receipt["receipt_hash"])
+
+    def test_receipt_value_typed_at_run_time(self):
+        _, receipt = self.run_file(self.RUN / "feedback_type.mml2")
+        self.assertEqual(receipt["mma_status"], "reject")
+        self.assertIn("at run time: `label` is declared Str but is Q", receipt["errors"][0])
+        self.assertEqual([s["id"] for s in receipt["result"]["steps"]], ["feedback_type_001"])   # c001 not built
+
+    def test_computed_request_without_result_guards(self):
+        request, receipt = self.run_file(self.RUN / "feedback_missing.mml2")
+        self.assertEqual(receipt["mma_status"], "guard")
+        self.assertIn("computed request feedback_missing_c001 not built", receipt["obligations"][0])
+        self.assertEqual(receipt["result"]["skipped"], [{"id": "feedback_missing_c001", "instruction": "READOUT"}])
+        self.assertEqual(self.replay(request, receipt)["receipt_hash"], receipt["receipt_hash"])
+
     def test_guard_stays_guard(self):
         request, receipt = self.run_file(self.RUN / "guard_unread.mml2")
         self.assertEqual(receipt["mma_status"], "guard")

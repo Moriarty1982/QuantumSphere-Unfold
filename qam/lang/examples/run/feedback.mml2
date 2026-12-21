@@ -1,0 +1,11 @@
+-- Computed requests: values read from a receipt feed the next request (feedback), decided and replayed by MMA.
+module feedback version "1" kernel v5;
+let every = readout "z3.copy-rule" { enumerate: true };
+let n : Q = every.result.closing_count;
+check n == 9 else reject "nine of 27 copy assignments close (H242)";
+let pick = nth(every.result.closing_assignments, 4);
+let again = readout "z3.copy-rule" { assignment: pick };
+check again.status == continue else reject "a closing assignment closes when asked again";
+let open_one = readout "z3.copy-rule" { assignment: list[nth(pick, 0), nth(pick, 1), nth(pick, 2) + 1] };
+let shifted = match open_one.status { continue => 0; guard => 1; reject => 0 };
+check shifted == 1 else guard "one copy index more breaks the Z3 rule";
