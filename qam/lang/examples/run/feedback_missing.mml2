@@ -1,0 +1,5 @@
+-- Guard: the first request is rejected, so its receipt has no result to feed; the computed request is not built.
+module feedback_missing version "1" kernel v5;
+let bad = readout "z3.copy-rule" { assignment: list[0, 1] };
+let pick = nth(bad.result.closing_assignments, 0);
+let again = readout "z3.copy-rule" { assignment: pick };

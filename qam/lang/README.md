@@ -18,7 +18,8 @@ python -m unittest qam.lang.test_lang
 ```
 
 Exit codes: 0 no error, 1 type errors, 2 syntax or file error. `compile` writes one file per request, `MODULE.qam` and `plan.json`
-(format `mml2-plan/3`: statements with frame, status, inputs, kernel entries, seed numbers and blindness; requests;
+(format `mml2-plan/4`: statements with frame, status, inputs, kernel entries, seed numbers and blindness; requests;
+computed requests with their argument templates;
 post-conditions; predictions with the promotion check; the store ledger; dispatches of `match` on receipts;
 branches; declared recipes).
 
@@ -230,7 +231,8 @@ predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma source "H15" l
 | R13 | a prediction against a published (frozen) register, or without a register |
 | H12 | hint: a value or prediction is not blind (kernel `post_hoc` or register `post_hoc`) |
 | L1, L2 | loop bounds not known at compile time; recursion (the language is total) |
-| E1 | effect arguments not known at compile time |
+| E1 | effect arguments not known at compile time (and not read from a receipt) |
+| E2 | hint: a computed request (an argument is read from an earlier receipt and built at run time) |
 | C1 | a `check` that is false at compile time |
 | N1, N2, T1–T3 | names twice or undeclared, type and arity errors; N1 also for a recipe name already registered |
 | A1–A3 | `match`: not exhaustive; arm twice or after `_`; pattern not a literal |
@@ -280,6 +282,30 @@ Status rule of the program receipt:
 Replay (`receipt HASH --replay`) runs the program again without storing and reproduces the program receipt bit for bit;
 a guard stays a guard.
 
+### Computed requests (feedback, 21.12.2026)
+
+```sh
+python -m qam.lang run qam/lang/examples/run/feedback.mml2            # continue: enumeration feeds two readouts
+python -m qam.lang run qam/lang/examples/run/feedback_type.mml2       # reject: run-time type check
+python -m qam.lang run qam/lang/examples/run/feedback_missing.mml2    # guard: no result to feed
+```
+
+An effect argument read from an earlier receipt (`r.result…`, also through `let`, `nth`, arithmetic, or `r.status`)
+makes a **computed request**. The compiler does not reject it (no E1) but gives hint E2 and lists it in the plan under
+`computed`. It gets a fixed id `<module>_cNNN` from its place in the program, its fed arguments are written as
+templates `{"computed": expression, "from": [request ids]}`, and its bookkeeping (frame, status, inputs) is the meet
+of its arguments and the receipts it reads, as for a static request. In the run, MMA builds the arguments when the
+evaluation reaches the request and only after the receipts it reads exist. The step records `computed_from` and the
+built `arguments`, so the replay rebuilds and re-executes the same request and reproduces the receipt bit for bit.
+
+Typing: at compile time a receipt value has type `Unknown`. At run time it gets the type of the actual value (`Q`,
+`Str`, `Bool`, `List`, `Record`), and a declared type (`let n : Q = r.result.count`) is checked then. A mismatch is a
+run-time error (`error[T1] … at run time`), the program is `reject`, and the ill-typed value feeds nothing: requests
+built from it are not executed. If the read receipt has no such result (for example it was rejected), the value stays
+unknown, the computed request is not built (`uncomputed`, listed under `skipped`), and the program ends `guard`. The
+language stays total: feedback chooses arguments, never the number of requests, because loop bounds must still be known
+at compile time. Inside a recipe a receipt value is still error E1.
+
 `execute(word)` (`ausfuehren`) sends an HC/OP word to `RUN_HCOP` (arguments `route_tag`, `steps`; ops CAPTURE_HC,
 HANDOFF_HC_OP, NORMALIZE_OP, ROUTE_OP{paired}, COMPARE_HC{d_joint, d_sep}, RESOLVE{decision?, epsilon?,
 ranking_stable?}, RETURN_OP, CERTIFY; at most 32 steps; values exact rationals). Data forms:
@@ -295,9 +321,9 @@ never reaches RETURN_OP. Route tag and entry flag are never changed
 
 - Bookkeeping only: no physics, units or truth of a map is checked. A passing program closes no open problem
   (OP1–OP5, C5, C6/T2 stay open).
-- `compile` produces static requests only (partial evaluation); post-conditions and dispatches are evaluated by
-  `RUN_PROGRAM`. Effect arguments must still be known at compile time, so a receipt can choose between requests but
-  not compute a new one. Steps inside a rolled-back branch are executed (their statements are discarded, their
+- `compile` writes static requests only (partial evaluation); computed requests, post-conditions and dispatches are
+  evaluated by `RUN_PROGRAM`. A receipt can fill the arguments of a computed request, but the number of requests is
+  fixed by the program (loop bounds known at compile time). Steps inside a rolled-back branch are executed (their statements are discarded, their
   receipts and guards stay).
 - The set premises a recipe reports at run time are not yet matched against the kernel by the compiler; name them
   with `with:`.
