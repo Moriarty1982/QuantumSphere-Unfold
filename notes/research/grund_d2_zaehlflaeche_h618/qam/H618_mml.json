@@ -1,0 +1,80 @@
+{
+ "id": "htest_h618",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H618",
+  "files": [
+   {
+    "path": "notes/research/grund_d2_zaehlflaeche_h618/Ergebnis_H618_Grund_d2_Zaehlflaeche.md",
+    "role": "ergebnis",
+    "sha256": "b1c65930fe3c2b4869570ab43d6fb2e1eba8f3863bc835af2e6adcdc8b95cf47"
+   },
+   {
+    "path": "notes/research/grund_d2_zaehlflaeche_h618/Vorab_H618_Grund_d2_Zaehlflaeche.md",
+    "role": "vorab",
+    "sha256": "a02fc00c7263dc301559c1f8cc3656b084bfccf9562a4838fb16e11d3cd75e45"
+   },
+   {
+    "path": "notes/research/grund_d2_zaehlflaeche_h618/k891_out.txt",
+    "role": "output",
+    "sha256": "b704785c493e0c2b6111cd31c1c73a8f75d91a259a343bf13886dd47c53e3583"
+   },
+   {
+    "path": "notes/research/grund_d2_zaehlflaeche_h618/k891_test_h618.py",
+    "role": "script",
+    "sha256": "e18a420d1f68af308144b2e5a165e5b2f4ddb384f4b5403b28ad762284acfb63"
+   },
+   {
+    "path": "notes/research/grund_d2_zaehlflaeche_h618/k891b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "8f8b2c5769089ad1078f33e2ea0df714a013d9f29e755ca4c16f7b7db5ea8b33"
+   },
+   {
+    "path": "notes/research/grund_d2_zaehlflaeche_h618/k891b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1283a7e5f4693a3cbe074997a82d0d2c6b20899551970dc3aeac5835e47c9212"
+   }
+  ],
+  "compare": [
+   {
+    "name": "D_3",
+    "main": {
+     "path": "notes/research/grund_d2_zaehlflaeche_h618/k891_out.txt",
+     "pattern": "m=3: .*?D_m=([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/grund_d2_zaehlflaeche_h618/k891b_out.txt",
+     "pattern": "\\{3, ([0-9.]+)\\}"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "beta(D_3)",
+    "main": {
+     "path": "notes/research/grund_d2_zaehlflaeche_h618/k891_out.txt",
+     "pattern": "m=3: .*?beta=([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/grund_d2_zaehlflaeche_h618/k891b_out.txt",
+     "pattern": "\\{0\\.5494056410, ([0-9.]+)"
+    },
+    "rel": "1e-9"
+   }
+  ],
+  "require_blindness": false,
+  "git": {
+   "first_commits": {
+    "notes/research/grund_d2_zaehlflaeche_h618/Ergebnis_H618_Grund_d2_Zaehlflaeche.md": "042a612",
+    "notes/research/grund_d2_zaehlflaeche_h618/Vorab_H618_Grund_d2_Zaehlflaeche.md": "042a612",
+    "notes/research/grund_d2_zaehlflaeche_h618/k891_out.txt": "042a612",
+    "notes/research/grund_d2_zaehlflaeche_h618/k891_test_h618.py": "042a612",
+    "notes/research/grund_d2_zaehlflaeche_h618/k891b_gegenprobe.wl": "042a612",
+    "notes/research/grund_d2_zaehlflaeche_h618/k891b_out.txt": "042a612"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  }
+ }
+}
