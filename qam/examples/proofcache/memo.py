@@ -3,22 +3,30 @@
 Zwei Einsatzarten, beide ohne Aenderung am Rattle-Repository:
 
 ``antt``  als ``$ANTT`` fuer ``reference/stage0/stage0.sh`` (Stufe 1 des Bootstraps). Jeder Schritt dort ist ein
-          eigener Prozess ``antt nf|check ... src/NAME.antt ...``. Schluessel je Bibliothek: Salz (Build-ID von
-          antt) + Argumente ohne Speichergrenzen + Inhalt von ``src/NAME.antt`` und aller Module des eigenen
-          Projekts, die es transitiv ueber ``from Build.X use`` einbindet + je Bibliothek, die das Projekt ueber
-          ``antt-project.json`` transitiv einhaengt, ein Hash ihrer Quellen. Eine Aenderung anderswo im
-          Repository (Doku, Tests, nicht eingehaengte Bibliotheken) laesst den Schritt gueltig; eine Aenderung an
-          einer Rattle-Kiste (``*.rt``) steckt im Text des Schritts selbst und trifft nur die Schritte, die sie
-          enthalten oder ihr Ergebnis importieren. Ergebnis: Standardausgabe (``nf``) bzw. nur der Erfolg
-          (``check``). Bei einem Fehlschlag nennt das Protokoll (``why``), welcher Bestandteil sich gegenueber dem
-          letzten Lauf desselben Schritts geaendert hat.
+          eigener Prozess ``antt nf|check ... src/NAME.antt ...``. Zwei Schluesselarten (``QAM_KEY``):
+
+          ``trace`` (Vorgabe, wenn ``strace`` da ist): pruefende Spur wie in Shake. Beim Fehlschlag laeuft antt unter
+          ``strace``; jede Datei, die antt oeffnet oder prueft (auch fehlende), und jeder Ordner, den es auflistet,
+          kommt mit Fingerabdruck in die Spur. Ein Treffer verlangt Salz und Argumente gleich und alle Fingerabdruecke
+          unveraendert. Gilt also genau fuer die Module, die antt tatsaechlich liest; eine Aenderung an einem
+          nicht gelesenen Modul in ``logic/`` oder ``reference/`` laesst den Schritt gueltig. Ein statischer
+          Modulgraph reicht dafuer nicht: antt liest u. a. die Einzeldateien der std-Teile (siehe Ergebnisnotiz).
+          Ausgenommen sind System-Pfade, ``ANTT_CACHE_DIR``, der Speicher und der Ordner des antt-Programms (das
+          steckt im Salz).
+
+          ``libraries`` (PR #1022): Salz + Argumente ohne Speichergrenzen + Inhalt von ``src/NAME.antt`` und der
+          Module des eigenen Projekts, die es transitiv einbindet + je eingehaengter Bibliothek ein Hash.
+
+          Ergebnis: Standardausgabe (``nf``) bzw. nur der Erfolg (``check``). Bei einem Fehlschlag nennt das
+          Protokoll (``why``), was sich geaendert hat (Spur: der erste geaenderte Pfad).
 
 ``step``  als ``$RUN_UNDER`` fuer die Compiler-Schritte der Stufen 2 bis 5 (``COMPILER STEP ... --output OUT``).
           Schluessel: Inhalt des Compilers, Schritt, Argumente, Inhalt jeder genannten Datei und bei einer Wurzel
           ``*.rt`` aller ``*.rt`` darunter. Ergebnis: die Datei ``--output``.
 
 Nur Erfolge (Rueckgabe 0) werden abgelegt. Treffer und Fehlschlaege kommen als JSON-Zeile nach ``$QAM_MEMO_LOG``.
-Umgebung: ``QAM_STORE`` (Speicherwurzel), ``QAM_REAL_ANTT``, ``QAM_SALT``, ``QAM_MEMO=off`` schaltet nur ab.
+Umgebung: ``QAM_STORE`` (Speicherwurzel), ``QAM_REAL_ANTT``, ``QAM_SALT``, ``QAM_KEY`` (``trace``/``libraries``),
+``QAM_MEMO=off`` schaltet nur ab.
 """
 
 import hashlib
@@ -209,7 +217,11 @@ def strace_paths(text):
 
 class Fingerprints:
     """Fingerabdruck eines Pfads: ('f', Inhalts-Hash), ('d', Hash der Namensliste) oder ('-',) fuer „fehlt“.
-    Pfade ausserhalb von ``volatile`` (dem Arbeitsordner des Schritts) gelten mit ``frozen`` fuer den ganzen Lauf."""
+    Pfade ausserhalb von ``volatile`` (dem Arbeitsordner des Schritts) gelten mit ``frozen`` fuer den ganzen Lauf.
+
+    Ausnahme ``volatile/src/Lib.antt``: stage0.sh haengt dort je fertigem Schritt eine Zeile ``pub mod NAME`` an, in
+    der Reihenfolge, in der die parallelen Schritte fertig werden. Fingerabdruck ist dann ('l', Zeilen); die Spur
+    gilt, solange alle damals vorhandenen Zeilen noch da sind (die Liste darf wachsen)."""
 
     def __init__(self, frozen=None, volatile=None):
         self.frozen = Path(frozen) if frozen else None
@@ -224,7 +236,10 @@ class Fingerprints:
         k = ('D:' if listed else 'F:') + path
         if self.stable(path) and k in self.known:
             return self.known[k]
-        if listed and os.path.isdir(path):
+        if self.volatile and path == os.path.join(self.volatile, 'src', 'Lib.antt') and os.path.isfile(path):
+            fp = ['l', sorted({x.strip() for x in Path(path).read_text(errors='surrogateescape').splitlines()
+                               if x.strip()})]
+        elif listed and os.path.isdir(path):
             fp = ['d', hashlib.sha256('\0'.join(sorted(os.listdir(path))).encode('utf-8', 'surrogateescape')).hexdigest()]
         elif os.path.isfile(path):
             fp = ['f', file_hash(path)]
@@ -259,7 +274,10 @@ def trace_holds(deps, fp):
     """Erster Pfad, dessen Fingerabdruck sich geaendert hat, oder None."""
     for p, old in deps.items():
         now = fp(p[3:], listed=True) if p.startswith('ls:') else fp(p)
-        if now != old:
+        if old[0] == 'l' and now[0] == 'l':
+            if not set(old[1]) <= set(now[1]):
+                return p
+        elif now != old:
             return p
     return None
 

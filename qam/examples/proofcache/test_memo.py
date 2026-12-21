@@ -180,6 +180,17 @@ class TraceTest(unittest.TestCase):
         self.assertEqual(fp2(str(stable)), a)
         self.assertNotEqual(fp2(str(mine)), b)
 
+    def test_growing_root_module_may_gain_lines(self):
+        work = self.root / 'work'
+        (work / 'src').mkdir(parents=True)
+        lib = work / 'src' / 'Lib.antt'
+        lib.write_text('pub mod A\npub mod B\n')
+        deps = trace_deps({str(lib)}, set(), Fingerprints(volatile=work))
+        lib.write_text('pub mod C\npub mod B\npub mod A\n')  # andere Reihenfolge, eine Zeile mehr
+        self.assertIsNone(trace_holds(deps, Fingerprints(volatile=work)))
+        lib.write_text('pub mod C\npub mod A\n')  # B fehlt
+        self.assertEqual(trace_holds(deps, Fingerprints(volatile=work)), str(lib))
+
     @unittest.skipUnless(shutil.which('strace') and sys.platform.startswith('linux'), 'braucht strace')
     def test_traced_memo_end_to_end(self):
         d = self.root

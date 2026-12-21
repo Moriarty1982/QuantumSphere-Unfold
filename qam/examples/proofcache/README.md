@@ -7,7 +7,7 @@ Damit wird Rattles Bootstrap (https://github.com/anthropics/rattle) gecacht, ohn
 | Datei | Zweck |
 |---|---|
 | `qzfs.py` | der Speicher |
-| `memo.py` | Schritt-Memo: als `$ANTT` (Stufe 1) und als `$RUN_UNDER` (Stufen 2–5) |
+| `memo.py` | Schritt-Memo: als `$ANTT` (Stufe 1, Schlüssel = prüfende `strace`-Spur der Dateien, die antt wirklich liest; ohne `strace` je Bibliothek ein Hash) und als `$RUN_UNDER` (Stufen 2–5) |
 | `qam_bootstrap.sh` | `bootstrap.sh` mit Speicher (Stufe 0 inhaltsadressiert, Memo, AnTT-Cache bleibt erhalten) |
 | `qam_keys.sh` | Schlüssel K0, Salz für Stufe 1 (nur Build-ID von antt; die Bibliotheken gehen je Schritt in den Schlüssel ein) und grobes Salz für die Stufen 2–5 |
 | `ingest_baseline.sh` | Stand eines normalen, angehaltenen Laufs in den Speicher übernehmen |
