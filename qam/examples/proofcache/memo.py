@@ -220,8 +220,9 @@ class Fingerprints:
     Pfade ausserhalb von ``volatile`` (dem Arbeitsordner des Schritts) gelten mit ``frozen`` fuer den ganzen Lauf.
 
     Ausnahme ``volatile/src/Lib.antt``: stage0.sh haengt dort je fertigem Schritt eine Zeile ``pub mod NAME`` an, in
-    der Reihenfolge, in der die parallelen Schritte fertig werden. Fingerabdruck ist dann ('l', Zeilen); die Spur
-    gilt, solange alle damals vorhandenen Zeilen noch da sind (die Liste darf wachsen)."""
+    der Reihenfolge, in der die parallelen Schritte fertig werden. Fingerabdruck ist dann ('l', Zeilen); in der Spur
+    bleiben nur die Zeilen der Module, deren Datei antt im Schritt gelesen hat (``trace_deps``), und die Spur gilt,
+    solange diese Zeilen noch da sind."""
 
     def __init__(self, frozen=None, volatile=None):
         self.frozen = Path(frozen) if frozen else None
@@ -267,6 +268,11 @@ def trace_deps(paths, dirs, fp, ignore=()):
     keep = lambda p: not p.startswith(SYSTEM_PREFIXES) and not any(p == i or p.startswith(i + os.sep) for i in ignore)
     deps = {p: fp(p) for p in sorted(paths) if keep(p)}
     deps.update({'ls:' + d: fp(d, listed=True) for d in sorted(dirs) if keep(d)})
+    for p, v in deps.items():  # Modulliste: nur Zeilen der Module, die antt in diesem Schritt gelesen hat
+        if v[0] == 'l':
+            src = os.path.dirname(p)
+            v[1] = [x for x in v[1] if x.startswith('pub mod ') and
+                    deps.get(os.path.join(src, x[8:].strip() + '.antt'), ['-'])[0] == 'f']
     return deps
 
 

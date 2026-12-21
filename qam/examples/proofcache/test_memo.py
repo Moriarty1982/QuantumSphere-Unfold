@@ -184,9 +184,13 @@ class TraceTest(unittest.TestCase):
         work = self.root / 'work'
         (work / 'src').mkdir(parents=True)
         lib = work / 'src' / 'Lib.antt'
-        lib.write_text('pub mod A\npub mod B\n')
-        deps = trace_deps({str(lib)}, set(), Fingerprints(volatile=work))
-        lib.write_text('pub mod C\npub mod B\npub mod A\n')  # andere Reihenfolge, eine Zeile mehr
+        for m in 'ABX':
+            (work / 'src' / f'{m}.antt').write_text(m)
+        lib.write_text('pub mod A\npub mod B\npub mod X\n')
+        deps = trace_deps({str(lib), str(work / 'src' / 'A.antt'), str(work / 'src' / 'B.antt')}, set(),
+                          Fingerprints(volatile=work))
+        self.assertEqual(deps[str(lib)], ['l', ['pub mod A', 'pub mod B']])  # X nicht gelesen
+        lib.write_text('pub mod C\npub mod B\npub mod A\n')  # andere Reihenfolge, X fehlt, C neu
         self.assertIsNone(trace_holds(deps, Fingerprints(volatile=work)))
         lib.write_text('pub mod C\npub mod A\n')  # B fehlt
         self.assertEqual(trace_holds(deps, Fingerprints(volatile=work)), str(lib))
