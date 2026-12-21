@@ -389,5 +389,5 @@ Auftrag des Autors vom 21.12.2026 („mach das“ auf die Frage nach Stufe 2).
 - **Blindheit maschinenlesbar (Entscheidung 4 aus Abschnitt 10).** `source "H617"` sucht nach einer Registerzeile, sonst nach
   `notes/research/**/Ergebnis_H617_*.md`. Eine Ergebnis-Notiz kann mit einem Kopf beginnen:
   `---` / `test: H617` / `blind: yes|partial|no` / `not_blind: [Grund, …]` / `---`. Die Gründe markieren den Wert als nicht blind (H12).
-  Ohne Kopf kommt Hinweis H13. Heute hat keine Notiz einen solchen Kopf. Ob er in `hypothese-testen.md` Pflicht wird, entscheidet der Autor.
+  Ohne Kopf kommt Hinweis H13. Heute hat keine Notiz einen solchen Kopf. Seit 21.12.2026 ist er für neue Ergebnis-Notizen Pflicht (Entscheidung des Autors, eingetragen in `hypothese-testen.md` und `AGENTS.md`).
 - **Noch offen (Stufe 2b oder später):** `match`, Verzweigungen mit CLONE/ROLLBACK, HC/OP-Router-Operationen, Codegen (Stufe 3).

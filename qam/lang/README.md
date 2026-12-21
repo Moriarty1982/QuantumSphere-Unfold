@@ -51,7 +51,7 @@ not_blind: [s = 1/2 interpolates between the anchors]
 ```
 
 the reasons mark the value as not blind (H12). Without front matter: hint H13 (counted as blind). No note: W2.
-Existing notes have no front matter; adding it is a change of working procedure for the author to decide.
+Since 21.12.2026 the header is mandatory for new result notes (author's decision, `notes/anleitungen/hypothese-testen.md`); existing notes stay as they are.
 
 ## Place in the Companion's definition
 
