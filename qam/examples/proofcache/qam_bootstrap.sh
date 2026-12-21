@@ -19,6 +19,7 @@ rattle=$(realpath "$1") store=$(realpath -m "$2")
 here=$(dirname "$(realpath "$0")") repo=$(realpath "$here/../../..")
 cd "$rattle"
 source bootstrap/steps.sh
+source "$here/qam_keys.sh"
 
 rm -rf build/stage{1..5}
 rm -f build/rattle
@@ -28,8 +29,7 @@ export QAM_STORE=$store QAM_MEMO_LOG=$store/memo-$(date +%s).jsonl PYTHONPATH=$r
 qzfs() { python3 -m qam.examples.proofcache.qam_snapshot "$@"; }
 
 echo "Stage 0"
-k0=$( { git -C .. ls-files -s antt rattle/bootstrap/image/for-antt rattle/bazel/rust.bzl
-        (cd ../antt && rustc --version); echo "$RUSTFLAGS"; git -C .. status --porcelain antt; } | sha256sum | cut -c1-32)
+k0=$(qam_k0)
 if qzfs restore-latest "stage0-$k0" build/cargo/release; then
   echo "  antt aus dem Speicher (stage0-$k0)"
 else
@@ -39,11 +39,7 @@ fi
 generate_sources
 bootstrap/mounts/generate.sh
 
-# Salz fuer Stufe 1: Build-ID von antt und alle Bibliotheken, die stage0.sh einbindet (das ganze Repository ohne build/,
-# grob, aber vollstaendig) samt der erzeugten Mounts.
-build_id=$(readelf -n build/cargo/release/antt | sed -n 's/.*Build ID: //p')
-lib_hash=$( { git -C .. ls-files -s; git -C .. status --porcelain; find build/mounts build/compiler -type f -print0 | sort -z | xargs -0 sha256sum; } | sha256sum | cut -c1-32)
-export QAM_SALT="$build_id:$lib_hash"
+export QAM_SALT=$(qam_salt)
 echo "  Salz $QAM_SALT"
 
 echo "Stage 1"
