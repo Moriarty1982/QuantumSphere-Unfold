@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "20a48344adad0bf4de966c5b6089a2a4250f96fee5e513fe3d4a4b2fd5b3af42c6d247073ae883e7b5413b8a4ab322903d6cfb0803afef3c0f0635d0a99315ab",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H232",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/Ergebnis_H232_Rueckwaerts_Brecher.md",
+    "role": "ergebnis",
+    "sha256": "5269c458c545827bf645e81b5dfc145f18dd17cef1020a779c0df71a18b9421e",
+    "found": "5269c458c545827bf645e81b5dfc145f18dd17cef1020a779c0df71a18b9421e"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/Vorab_H232_Rueckwaerts_Brecher.md",
+    "role": "vorab",
+    "sha256": "bf6c6cc5bfb3a24ae592eafcbd97218b311f71baaf176ddf15e344ca11d7f497",
+    "found": "bf6c6cc5bfb3a24ae592eafcbd97218b311f71baaf176ddf15e344ca11d7f497"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446_out.txt",
+    "role": "output",
+    "sha256": "83f140eada890a53c7a1826ab51921d54da76b62eba38f939766c5c7e1b02a42",
+    "found": "83f140eada890a53c7a1826ab51921d54da76b62eba38f939766c5c7e1b02a42"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446_test_h232.py",
+    "role": "script",
+    "sha256": "34fbf3acf3b67714b9df95c105a147a3ee241e91f326668be7168fe77445fc82",
+    "found": "34fbf3acf3b67714b9df95c105a147a3ee241e91f326668be7168fe77445fc82"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "8836865b9d755e87bccf5f5c0f54113fb5530d8ac056e86ae45a3bdda2a05cff",
+    "found": "8836865b9d755e87bccf5f5c0f54113fb5530d8ac056e86ae45a3bdda2a05cff"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "3444f4ec8ea383f7b12d5cbd4986f3f8b309f3454fe1911c33ca0380538b5e18",
+    "found": "3444f4ec8ea383f7b12d5cbd4986f3f8b309f3454fe1911c33ca0380538b5e18"
+   }
+  ],
+  "verdict": {
+   "line": "Datum: 2026-11-28. Vorab: VorabH232RueckwaertsBrecher.md (Commit d1de5e2, vor der Rechnung). Urteil: widerlegt.",
+   "class": "widerlegt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/Ergebnis_H232_Rueckwaerts_Brecher.md": "2a0a5f44",
+    "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/Vorab_H232_Rueckwaerts_Brecher.md": "2a0a5f44",
+    "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446_out.txt": "2a0a5f44",
+    "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446_test_h232.py": "2a0a5f44",
+    "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446b_gegenprobe.wl": "2a0a5f44",
+    "notes/research/hilbert_shift_felder_2026_11_24/rueckwaerts_brecher_h232/k446b_out.txt": "2a0a5f44"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "3d7e1f81e7cab0d06ee330fd9f85bf834db32c8020f52754d55c1563a03f64675d88352f16add623c0d1ec6baeaf42f37818aafa78bc6c1973ec3d73bca6c75c"
+}

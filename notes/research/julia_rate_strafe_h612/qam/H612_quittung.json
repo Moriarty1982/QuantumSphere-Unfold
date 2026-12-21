@@ -1,0 +1,112 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "7940dda39cd820a11d9f22f7186b11d83945419bcf3bfd46e605c912e18c400761f7a906de0c0e71e3d3af0fd63ae8c6f8d220b0e6e1beaf8bbf7ea298e2c2ed",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H612",
+  "files": [
+   {
+    "path": "notes/research/julia_rate_strafe_h612/Ergebnis_H612_Julia_Rate_Strafe.md",
+    "role": "ergebnis",
+    "sha256": "f3d0f6956c4bb981f75f92dbd288a572b7ab998a23408e6022450697ba41a717",
+    "found": "f3d0f6956c4bb981f75f92dbd288a572b7ab998a23408e6022450697ba41a717"
+   },
+   {
+    "path": "notes/research/julia_rate_strafe_h612/Vorab_H612_Julia_Rate_Strafe.md",
+    "role": "vorab",
+    "sha256": "4340bfa4a79fc4460fb5765b4911ba1ae43241d2008b0927f19b814c65748ebf",
+    "found": "4340bfa4a79fc4460fb5765b4911ba1ae43241d2008b0927f19b814c65748ebf"
+   },
+   {
+    "path": "notes/research/julia_rate_strafe_h612/k885_out.txt",
+    "role": "output",
+    "sha256": "938b082e902c5f4f1a9148b8b487b7dad4e9bf949f00de3dbd5f54eb3dcbfaad",
+    "found": "938b082e902c5f4f1a9148b8b487b7dad4e9bf949f00de3dbd5f54eb3dcbfaad"
+   },
+   {
+    "path": "notes/research/julia_rate_strafe_h612/k885_test_h612.py",
+    "role": "script",
+    "sha256": "96ded63cf5e7040154a2a97c2fdf9f31db91e0b985b5b12b9501cae1a928e1a2",
+    "found": "96ded63cf5e7040154a2a97c2fdf9f31db91e0b985b5b12b9501cae1a928e1a2"
+   },
+   {
+    "path": "notes/research/julia_rate_strafe_h612/k885b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e8610a4938957e83a42876a82e480eee562e2ebb18ad92c8f2b0979c1bb15578",
+    "found": "e8610a4938957e83a42876a82e480eee562e2ebb18ad92c8f2b0979c1bb15578"
+   },
+   {
+    "path": "notes/research/julia_rate_strafe_h612/k885b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "00ac7b221702691af69c4fc3619565612915d25b8f1ffe24f6c6913d4993da29",
+    "found": "00ac7b221702691af69c4fc3619565612915d25b8f1ffe24f6c6913d4993da29"
+   },
+   {
+    "path": "notes/research/julia_rate_strafe_h612/k885c_chi_gamma.py",
+    "role": "nachtrag",
+    "sha256": "eb132fc03614fefcea9f69797f588e08fd18241a8d804d570c8f924e013a1111",
+    "found": "eb132fc03614fefcea9f69797f588e08fd18241a8d804d570c8f924e013a1111"
+   },
+   {
+    "path": "notes/research/julia_rate_strafe_h612/k885c_out.txt",
+    "role": "nachtrag",
+    "sha256": "3b952fd94ca5938344cbdf171ec41edb107b21ad52a0429737cb91d302b3ec9c",
+    "found": "3b952fd94ca5938344cbdf171ec41edb107b21ad52a0429737cb91d302b3ec9c"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt teilweise nach Wortlaut der Vorab-Regel (b1 erfüllt, c nicht erfüllt), in der Sache nur umbenannt: keiner der Treffer ist ein Grund",
+   "class": "trägt teilweise"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/julia_rate_strafe_h612/Ergebnis_H612_Julia_Rate_Strafe.md": "042a612d",
+    "notes/research/julia_rate_strafe_h612/Vorab_H612_Julia_Rate_Strafe.md": "042a612d",
+    "notes/research/julia_rate_strafe_h612/k885_out.txt": "042a612d",
+    "notes/research/julia_rate_strafe_h612/k885_test_h612.py": "042a612d",
+    "notes/research/julia_rate_strafe_h612/k885b_gegenprobe.wl": "042a612d",
+    "notes/research/julia_rate_strafe_h612/k885b_out.txt": "042a612d",
+    "notes/research/julia_rate_strafe_h612/k885c_chi_gamma.py": "042a612d",
+    "notes/research/julia_rate_strafe_h612/k885c_out.txt": "042a612d"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "bc3174c80edef730876a0dd8c7c3df20ea3dfae64be1f4a58e1423d238e44367e75ba71e7462a7aaf744716a263306d53746970f39e1aee314fe5a442f5b5bb2"
+}

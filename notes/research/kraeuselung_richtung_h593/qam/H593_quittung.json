@@ -1,0 +1,112 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "9117c79d10e87616000ffce8726728f86a5333ce034d6ff2599e95c2028922e8876ce213534e22e5cc9afe2ae1671ac17d6e46bba021ab9b7dd1bb0193aa4941",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H593",
+  "files": [
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/Ergebnis_H593_Kraeuselung_Richtung.md",
+    "role": "ergebnis",
+    "sha256": "e796d5b9e7db0d22a3d700221e3ae1725506bf634a4bd55910ca4300c71a2e87",
+    "found": "e796d5b9e7db0d22a3d700221e3ae1725506bf634a4bd55910ca4300c71a2e87"
+   },
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/Vorab_H593_Kraeuselung_Richtung.md",
+    "role": "vorab",
+    "sha256": "d2c9db59fe7090502708b21d6321dd8dae2a81e814b39dbe44a26e4dfd117611",
+    "found": "d2c9db59fe7090502708b21d6321dd8dae2a81e814b39dbe44a26e4dfd117611"
+   },
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/k866_out.txt",
+    "role": "output",
+    "sha256": "beabcb2611d72c3c9da47645cec766c4e9a6db2b73ed28017ca332d3da90b91b",
+    "found": "beabcb2611d72c3c9da47645cec766c4e9a6db2b73ed28017ca332d3da90b91b"
+   },
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/k866_out_lauf1_fehlerhaft.txt",
+    "role": "output",
+    "sha256": "a8c59368078ed5e68b1e60f36fb13faec2381e3448d373366fce1695d859caa7",
+    "found": "a8c59368078ed5e68b1e60f36fb13faec2381e3448d373366fce1695d859caa7"
+   },
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/k866_out_lauf2_fehlerhaft.txt",
+    "role": "output",
+    "sha256": "6d3a381de4428238395ad81a0086a29aa25609f05498da8b034a2db753de471b",
+    "found": "6d3a381de4428238395ad81a0086a29aa25609f05498da8b034a2db753de471b"
+   },
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/k866_test_h593.py",
+    "role": "script",
+    "sha256": "fe571d9292b3190e5f571c713cceff77f590cd7735a30e35e1aa2b7264c4b53a",
+    "found": "fe571d9292b3190e5f571c713cceff77f590cd7735a30e35e1aa2b7264c4b53a"
+   },
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/k866b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e966bea066c7314c32df26139976510ca156864458898b96f75b969d321bdec8",
+    "found": "e966bea066c7314c32df26139976510ca156864458898b96f75b969d321bdec8"
+   },
+   {
+    "path": "notes/research/kraeuselung_richtung_h593/k866b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "5b5524f4a0739e728808fe628fe1d57227561e93e7f98ef69dc2a55e021a376d",
+    "found": "5b5524f4a0739e728808fe628fe1d57227561e93e7f98ef69dc2a55e021a376d"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: nur umbenannt. H593a erfüllt (exakt, zwei Werkzeuge, nicht blind): jede Einheitsrichtung n der unteren Hälfte erzeugt über Y = ad(n)/2 die Kräuselung in Vi, jede der oberen Hälfte in Vk, immer c = ±1, Lösungsgerade Dn = D0 + c·Σ na Da (affin, injektiv; D0 ist die Kern-Gerade D1 und in Vi und Vk gleich); die Wahl der Richtung innerhalb einer Hälfte ist also eine ganze Sphäre S⁶ ohne ausgezeichneten Punkt. H593b nicht erfüllt (blind): in der Mischfamilie cos δ·ea + sin δ·e{a+8} gibt es ein Urbild nur bei δ = 0 (Vi, C ↦ Ad(i)) und δ = π/2 (Vk, C ↦ Ad(k)), isoliert, für alle a gleich; beide Lösungen stehen gleichberechtigt da, kein Bestandswinkel (π/12, π/6, π/4, π/3, 2π/3, Brannen 2/9) trifft. H593c nicht erfüllt (blind): keine Bestandsoperation erhält die Menge der Urbild-Paare; ψ, ψ² und die Kopien-Konjugationen Cm erhalten die ad-Form, mischen aber die Hälften (Anteil unten ¼ bzw. ¾) und haben keine feste Richtung; JB, X, JL, L8, R8 und generisches exp(tG) zerstören die ad-Form. H593d nicht erfüllt (blind): Bestandsrichtungen haben genau dann ein Urbild, wenn sie rein in einer Hälfte liegen (unten Vi, oben Vk), beide Hälften kommen vor; die ψ-Bilder (Anteil ¼, ¾) haben im Standard-Rahmen keines, im mit ψ^m konjugierten Rahmen (Cm, JB^(m), X^(m)) immer (Transport, d1.1); Zufallskontrolle 0 von 200. Damit ist „Hälfte“ genau die C-Parität der erzeugenden Richtung relativ zur gewählten Konjugation (C fixiert unten mit +1, oben mit −1), und die Wahl der Hälfte ist die schon geführte Wahl Art M gegen Art U (H580) bzw. „C oder C·JL als Zeitumkehr der Wand“ (H581); der Bestand trifft sie nicht. Neu gegenüber H581: (1) innerhalb der Hälfte ist keine Richtung ausgezeichnet (S⁶), (2) gemischte Richtungen erzeugen die Kräuselung nie, die zwei Hälften sind isolierte Lösungen, (3) die Wahl der Kopie (Rahmen Cm) ist eine zweite, davon unabhängige relative Wahl: sie dreht den Rahmen mit, tauscht aber die Hälften nicht. Berichtigung der Erwartung der Vorab-Notiz: erwartet war „Hälfte = Wahl der Kopie“; das trifft so nicht zu (ψ mischt zu ¼/¾ und tauscht nicht), die Gleichsetzung gilt mit Art M/U, nicht mit der Kopie.",
+   "class": "nur umbenannt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/kraeuselung_richtung_h593/Ergebnis_H593_Kraeuselung_Richtung.md": "1f23b71e",
+    "notes/research/kraeuselung_richtung_h593/Vorab_H593_Kraeuselung_Richtung.md": "1f23b71e",
+    "notes/research/kraeuselung_richtung_h593/k866_out.txt": "1f23b71e",
+    "notes/research/kraeuselung_richtung_h593/k866_out_lauf1_fehlerhaft.txt": "1f23b71e",
+    "notes/research/kraeuselung_richtung_h593/k866_out_lauf2_fehlerhaft.txt": "1f23b71e",
+    "notes/research/kraeuselung_richtung_h593/k866_test_h593.py": "1f23b71e",
+    "notes/research/kraeuselung_richtung_h593/k866b_gegenprobe.wl": "1f23b71e",
+    "notes/research/kraeuselung_richtung_h593/k866b_out.txt": "1f23b71e"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "88b3a6cd56cce82d40bd415e3fdef4e4bdfd0522e575c6f7a81cfaaae140c470de317c10eb454f2931443564f1a1812c53ec05a8b6c1c8498e318f8b6c04d350"
+}

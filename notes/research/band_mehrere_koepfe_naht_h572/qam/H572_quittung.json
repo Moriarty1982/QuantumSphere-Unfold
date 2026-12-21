@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "d00515f0b1589f511e382d98b83767e34ab8cfcb0227180ea54dbf88f0a2d83f07380f0a6df24afa96854e4dbdfc1024d00bb7b4acf577483088d1306dd76b4f",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H572",
+  "files": [
+   {
+    "path": "notes/research/band_mehrere_koepfe_naht_h572/Ergebnis_H572_Band_mehrere_Koepfe_Naht.md",
+    "role": "ergebnis",
+    "sha256": "af9aa3d3374f250218ced2bfa17a9235d7c05f9337b907f26cea6930a9debab4",
+    "found": "af9aa3d3374f250218ced2bfa17a9235d7c05f9337b907f26cea6930a9debab4"
+   },
+   {
+    "path": "notes/research/band_mehrere_koepfe_naht_h572/Vorab_H572_Band_mehrere_Koepfe_Naht.md",
+    "role": "vorab",
+    "sha256": "79a643fab5be4e638d245e7d41fbb48d27ab39a21dd07a4cb8a74d630b2ca11e",
+    "found": "79a643fab5be4e638d245e7d41fbb48d27ab39a21dd07a4cb8a74d630b2ca11e"
+   },
+   {
+    "path": "notes/research/band_mehrere_koepfe_naht_h572/k845_out.txt",
+    "role": "output",
+    "sha256": "7acc7c5bb5dfecebd0435b83d1aa8068864794d7db135881867a51ea6d09a88e",
+    "found": "7acc7c5bb5dfecebd0435b83d1aa8068864794d7db135881867a51ea6d09a88e"
+   },
+   {
+    "path": "notes/research/band_mehrere_koepfe_naht_h572/k845_test_h572.py",
+    "role": "script",
+    "sha256": "c2e171500e3a425cec15a281eb561e4c7140e4aecfd16062bc2e2f8c9a06efd3",
+    "found": "c2e171500e3a425cec15a281eb561e4c7140e4aecfd16062bc2e2f8c9a06efd3"
+   },
+   {
+    "path": "notes/research/band_mehrere_koepfe_naht_h572/k845b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "ca93831bf27d5edddeed883a8717a2fa81911ef5a10f0f2d49e990f654563f55",
+    "found": "ca93831bf27d5edddeed883a8717a2fa81911ef5a10f0f2d49e990f654563f55"
+   },
+   {
+    "path": "notes/research/band_mehrere_koepfe_naht_h572/k845b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "311a839e0995bad8e05679be460b17575c7d6fe8f91f4dbe806709502c7f276a",
+    "found": "311a839e0995bad8e05679be460b17575c7d6fe8f91f4dbe806709502c7f276a"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: nur umbenannt für k, für den Drehsinn negativ. Teil a ist erfüllt, Teil b und Teil c sind nicht erfüllt. Teil a und b sind exakt und nicht blind, Teil c ist blind, trägt aber wegen einer Grenze des gesetzten Automaten (siehe unten) nur den Anfang der Rechnung.",
+   "class": "nur umbenannt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/band_mehrere_koepfe_naht_h572/Ergebnis_H572_Band_mehrere_Koepfe_Naht.md": "f19c9625",
+    "notes/research/band_mehrere_koepfe_naht_h572/Vorab_H572_Band_mehrere_Koepfe_Naht.md": "f19c9625",
+    "notes/research/band_mehrere_koepfe_naht_h572/k845_out.txt": "f19c9625",
+    "notes/research/band_mehrere_koepfe_naht_h572/k845_test_h572.py": "f19c9625",
+    "notes/research/band_mehrere_koepfe_naht_h572/k845b_gegenprobe.wl": "f19c9625",
+    "notes/research/band_mehrere_koepfe_naht_h572/k845b_out.txt": "f19c9625"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "f278f53c11f956a29503a6d683d1e0c2fb9255528cc11d64939fcaa9b4dd20f40588a88f09bbb6f960c6198819fd39c8fdfd67ae58c7c6057895f23af0dab5a2"
+}

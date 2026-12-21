@@ -1,0 +1,95 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "1742641c8a7f803080292a0f39952f9654224db2556e9c7be32e683883ea13459b7d57b42205eab9d098a8890744fd0d8556a7816dc5e0820ef7def71d4e45e7",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "result note names no verdict (line with 'Urteil')",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H156",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H156_Gleiche_Massenterme.md",
+    "role": "ergebnis",
+    "sha256": "39fb4f1e62578b67fdbc5eb82bd7c95162189bbd6e00a5f5d8a4bb8bc4eaa86d",
+    "found": "39fb4f1e62578b67fdbc5eb82bd7c95162189bbd6e00a5f5d8a4bb8bc4eaa86d"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Vorab_Notiz_H156_Gleiche_Massenterme.md",
+    "role": "vorab",
+    "sha256": "a89a8325d247e16146a0be81f597cb6181881fd73f630df55206b46388f3795b",
+    "found": "a89a8325d247e16146a0be81f597cb6181881fd73f630df55206b46388f3795b"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339_gleiche_massen.py",
+    "role": "script",
+    "sha256": "315c3cf4e208875f4700575d3cd732e79c3e5faf372e535426c5b1cf41716acf",
+    "found": "315c3cf4e208875f4700575d3cd732e79c3e5faf372e535426c5b1cf41716acf"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339_out.txt",
+    "role": "output",
+    "sha256": "d927d17ba1f7594261d1099fc8c4d6444d6409b9cf7994816b452b081c3095b7",
+    "found": "d927d17ba1f7594261d1099fc8c4d6444d6409b9cf7994816b452b081c3095b7"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "b41494d00a24fb1b536d7af72f8923f6d6c1b163ec73719c115e9e4d446802a7",
+    "found": "b41494d00a24fb1b536d7af72f8923f6d6c1b163ec73719c115e9e4d446802a7"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "f75cdc34bdde1fbab7e0dfd055d01d9e824d83541d1691d572a57ba9d3012a08",
+    "found": "f75cdc34bdde1fbab7e0dfd055d01d9e824d83541d1691d572a57ba9d3012a08"
+   }
+  ],
+  "verdict": null,
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Ergebnis_H156_Gleiche_Massenterme.md": "dae8270a",
+    "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/Vorab_Notiz_H156_Gleiche_Massenterme.md": "fdac3500",
+    "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339_gleiche_massen.py": "dae8270a",
+    "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339_out.txt": "dae8270a",
+    "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339b_gegenprobe.wl": "dae8270a",
+    "notes/research/hilbert_shift_felder_2026_11_24/generationszahl_h138/k339b_out.txt": "dae8270a"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "2d50efa22be8efa16b0ffb661c7425cf19ee5b6feb846e8d89d612d73c4294b25395db0e79a5e374fd1b8549f63e912a7c1315ac8edd507769d31fceb4051d5e"
+}

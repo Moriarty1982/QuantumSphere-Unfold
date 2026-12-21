@@ -1,0 +1,99 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "0d2656a84b2a4e5210933b424348b966032b0675328851f9854b6035234e139ce66237bff287e4bd456036ea6eea9ecc598bfb3975ef81cb1db8c2cfa536ca3b",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "verdict line has no known verdict class: das Urteil bleibt trotzdem „widerlegt“, weil die Kriterien so festgelegt waren.",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H179",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/Ergebnis_H179_Standarderwartung_Up_Down.md",
+    "role": "ergebnis",
+    "sha256": "d96672de03ae01b074daa3bffd1e60b334bcc1dbffc66eae28f0861747ef94f2",
+    "found": "d96672de03ae01b074daa3bffd1e60b334bcc1dbffc66eae28f0861747ef94f2"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/Vorab_Notiz_H179_Standarderwartung_Up_Down.md",
+    "role": "vorab",
+    "sha256": "a593a79accca03e047841f4f1238e0422127efef503a8e35d378d69629007639",
+    "found": "a593a79accca03e047841f4f1238e0422127efef503a8e35d378d69629007639"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379_out.txt",
+    "role": "output",
+    "sha256": "6124e896c283fe5eeba08ee8780a00634411606bd0a480afd1b64fd627d1dc02",
+    "found": "6124e896c283fe5eeba08ee8780a00634411606bd0a480afd1b64fd627d1dc02"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379_test_h179.py",
+    "role": "script",
+    "sha256": "2e51775b3d052ed0f9b4734e81f5ef93aacaaecf26c45f151db3e1b914ad018f",
+    "found": "2e51775b3d052ed0f9b4734e81f5ef93aacaaecf26c45f151db3e1b914ad018f"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379b_kontrolle.wl",
+    "role": "gegenprobe",
+    "sha256": "ee5a25b3c9b1b5418c992fbcd8d7ba6ce88087ea4732590d2cb02f7a91c49a79",
+    "found": "ee5a25b3c9b1b5418c992fbcd8d7ba6ce88087ea4732590d2cb02f7a91c49a79"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "ae8dc439d7cfef78f54e5543163904b6daa2000addd3d62c821cb54bd249ad87",
+    "found": "ae8dc439d7cfef78f54e5543163904b6daa2000addd3d62c821cb54bd249ad87"
+   }
+  ],
+  "verdict": {
+   "line": "das Urteil bleibt trotzdem „widerlegt“, weil die Kriterien so festgelegt waren.",
+   "class": null
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/Ergebnis_H179_Standarderwartung_Up_Down.md": "bda3c310",
+    "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/Vorab_Notiz_H179_Standarderwartung_Up_Down.md": "bda3c310",
+    "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379_out.txt": "bda3c310",
+    "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379_test_h179.py": "bda3c310",
+    "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379b_kontrolle.wl": "bda3c310",
+    "notes/research/hilbert_shift_felder_2026_11_24/standardphysik_h179/k379b_out.txt": "bda3c310"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "11850bd9d2005a31972e289138608d8f554140504b57518d16c416f9e1a9b6918acb6a1bee40b5e926a243edfaeb8a1d9b963d318fac95911c161bda2795325a"
+}

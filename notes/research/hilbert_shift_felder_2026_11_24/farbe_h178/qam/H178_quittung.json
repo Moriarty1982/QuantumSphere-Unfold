@@ -1,0 +1,99 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "dbd1803107fb2a1cd4e3e6fb83133be9fdac32e612551bf4d2e96708761dfef03a06760c4cdfcffb19faca3e769682803a9bd4e3b368375e49fd613aed7d7547",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "verdict line has no known verdict class: Konsistenzbedingung benutzt, nicht hergeleitet. Winkel bei MZ (an der Planck-Skala 47,7° und 52,4°; ändert die Urteile nicht, nur die Koeffizienten).",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H178",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/Ergebnis_H178_Farbe_und_Frame_Tausch.md",
+    "role": "ergebnis",
+    "sha256": "cd1c78d9115c0815b715d230e4e132dcaf94f32c412b2e474a2843b77952032c",
+    "found": "cd1c78d9115c0815b715d230e4e132dcaf94f32c412b2e474a2843b77952032c"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/Vorab_Notiz_H178_Farbe_und_Frame_Tausch.md",
+    "role": "vorab",
+    "sha256": "34e960983b099909e6c32a3c0fff76a2e7c6c022ab08ac8bbb61c30f8d13cd56",
+    "found": "34e960983b099909e6c32a3c0fff76a2e7c6c022ab08ac8bbb61c30f8d13cd56"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377_out.txt",
+    "role": "output",
+    "sha256": "184c28209ab7fb1c73a4e3d244a6d4fba74bd559a8d72389ca6faa312dfa3e64",
+    "found": "184c28209ab7fb1c73a4e3d244a6d4fba74bd559a8d72389ca6faa312dfa3e64"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377_test_h178.py",
+    "role": "script",
+    "sha256": "a1a542a1530a01e2f3fac5e253498ad7b5b2bd720baac28d6bc26820be7c6aff",
+    "found": "a1a542a1530a01e2f3fac5e253498ad7b5b2bd720baac28d6bc26820be7c6aff"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377b_kontrolle.wl",
+    "role": "gegenprobe",
+    "sha256": "612e5607f9d901ed273982f33a75b925903409f4f77a61e50d747ab1e4e06fc8",
+    "found": "612e5607f9d901ed273982f33a75b925903409f4f77a61e50d747ab1e4e06fc8"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "6c5e21d7fbce86da53cc9d8d2c1f91204b08ccc63f82a3bc5910c6ecf65c742b",
+    "found": "6c5e21d7fbce86da53cc9d8d2c1f91204b08ccc63f82a3bc5910c6ecf65c742b"
+   }
+  ],
+  "verdict": {
+   "line": "Konsistenzbedingung benutzt, nicht hergeleitet. Winkel bei MZ (an der Planck-Skala 47,7° und 52,4°; ändert die Urteile nicht, nur die Koeffizienten).",
+   "class": null
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/Ergebnis_H178_Farbe_und_Frame_Tausch.md": "1c1adb53",
+    "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/Vorab_Notiz_H178_Farbe_und_Frame_Tausch.md": "1c1adb53",
+    "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377_out.txt": "1c1adb53",
+    "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377_test_h178.py": "1c1adb53",
+    "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377b_kontrolle.wl": "1c1adb53",
+    "notes/research/hilbert_shift_felder_2026_11_24/farbe_h178/k377b_out.txt": "1c1adb53"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "294174339ce92e06dc16f89d4ffc1e414efe083d54f0dc92412d332943d2733cfc76ce58add02f6ad4b64cd713ff76f96aa62f23fc7106c97e91db852f1656ea"
+}

@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "a3695079ef361f4f696ed89e4395b94537be14a6e36c6f81029fe543240314f2b9142d12f9573855e60c2eb39bf394a3d43315dfa86cd5250d2030d972cad9c7",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H595",
+  "files": [
+   {
+    "path": "notes/research/phasenformel_grad8_h595/Ergebnis_H595_Phasenformel_Grad8.md",
+    "role": "ergebnis",
+    "sha256": "197ce4a5b0bef56388ac90b03af54dbb1b1f3f4882702848d5022da35cdb40e0",
+    "found": "197ce4a5b0bef56388ac90b03af54dbb1b1f3f4882702848d5022da35cdb40e0"
+   },
+   {
+    "path": "notes/research/phasenformel_grad8_h595/Vorab_H595_Phasenformel_Grad8.md",
+    "role": "vorab",
+    "sha256": "daf664bbc4729a5751138255252fce412ccbd9c8233e75dc93bb0c8cba4691e1",
+    "found": "daf664bbc4729a5751138255252fce412ccbd9c8233e75dc93bb0c8cba4691e1"
+   },
+   {
+    "path": "notes/research/phasenformel_grad8_h595/k868_out.txt",
+    "role": "output",
+    "sha256": "91a463d55ed22286cfd42375a4b5771fcd948f4d6fd8083a5388e9c3c99dfb50",
+    "found": "91a463d55ed22286cfd42375a4b5771fcd948f4d6fd8083a5388e9c3c99dfb50"
+   },
+   {
+    "path": "notes/research/phasenformel_grad8_h595/k868_test_h595.py",
+    "role": "script",
+    "sha256": "775a23e5be467d435d463fe569d797fa8b46b776892226eecbd74d1f7234fc04",
+    "found": "775a23e5be467d435d463fe569d797fa8b46b776892226eecbd74d1f7234fc04"
+   },
+   {
+    "path": "notes/research/phasenformel_grad8_h595/k868b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "3de093076483e9de43c226d30f971f26416bd73a0b9cbe3aeee2fe7849137f8a",
+    "found": "3de093076483e9de43c226d30f971f26416bd73a0b9cbe3aeee2fe7849137f8a"
+   },
+   {
+    "path": "notes/research/phasenformel_grad8_h595/k868b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b4a4fcb22a32330ed5b6bacd526264b3594ef7f14a51c56e759be5356300168c",
+    "found": "b4a4fcb22a32330ed5b6bacd526264b3594ef7f14a51c56e759be5356300168c"
+   }
+  ],
+  "verdict": {
+   "line": "## Urteil: trägt (als unabhängige Nachrechnung, nicht blind)",
+   "class": "trägt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/phasenformel_grad8_h595/Ergebnis_H595_Phasenformel_Grad8.md": "5cb84e9d",
+    "notes/research/phasenformel_grad8_h595/Vorab_H595_Phasenformel_Grad8.md": "5cb84e9d",
+    "notes/research/phasenformel_grad8_h595/k868_out.txt": "5cb84e9d",
+    "notes/research/phasenformel_grad8_h595/k868_test_h595.py": "5cb84e9d",
+    "notes/research/phasenformel_grad8_h595/k868b_gegenprobe.wl": "5cb84e9d",
+    "notes/research/phasenformel_grad8_h595/k868b_out.txt": "5cb84e9d"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "0435a93112448cf023e3ccebc196605ec6a472a7af7cfca10cb2fe998226e6e07b92cf83c784a7a3f08667a6525d89de57cda671863109475ee2a83ef488b258"
+}

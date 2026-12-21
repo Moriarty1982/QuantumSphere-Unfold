@@ -1,0 +1,99 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "5f2ee8f5cb25c4186246d69f414ad2253cd4258fe28d446140ff8abfb12381a81d5ce483671eccbb90f6f5368a04ed2a79e8a52148d8142d2ff26b534480c5cb",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "verdict line has no known verdict class: ## Gesamturteil",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H133",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/Ergebnis_H133_Anhang_HS3_Kopplung.md",
+    "role": "ergebnis",
+    "sha256": "fec5c0c8bd729e3fd3aeb3980462bbb850a655a6dd9da1e7148131bdf757198d",
+    "found": "fec5c0c8bd729e3fd3aeb3980462bbb850a655a6dd9da1e7148131bdf757198d"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302_out.txt",
+    "role": "output",
+    "sha256": "a552d3719131ea1738bd736831516ea4bb18ebc67cff546c4a4bee44dd084a04",
+    "found": "a552d3719131ea1738bd736831516ea4bb18ebc67cff546c4a4bee44dd084a04"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302_test_h133.py",
+    "role": "script",
+    "sha256": "a93b835627955ebc36f844e2118038358ff9168c118c243c9f75fbfefe1db9e7",
+    "found": "a93b835627955ebc36f844e2118038358ff9168c118c243c9f75fbfefe1db9e7"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "cdd71a74be57035ab2617e90dd8c10f0b96c1633657f792c582f476d6ffd87ba",
+    "found": "cdd71a74be57035ab2617e90dd8c10f0b96c1633657f792c582f476d6ffd87ba"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "884354fa360a6bbb87a4f34944a191479b78690fcf63102fcfcea3459942a3ca",
+    "found": "884354fa360a6bbb87a4f34944a191479b78690fcf63102fcfcea3459942a3ca"
+   },
+   {
+    "path": "notes/research/predictions/Vorab_Notiz_H133_Anhang_HS3_Kopplung.md",
+    "role": "vorab",
+    "sha256": "ea324d18ea5190958b1af3ab17c6043d663315b7df2c20cc2a1bfc7df6162cef",
+    "found": "ea324d18ea5190958b1af3ab17c6043d663315b7df2c20cc2a1bfc7df6162cef"
+   }
+  ],
+  "verdict": {
+   "line": "## Gesamturteil",
+   "class": null
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/Ergebnis_H133_Anhang_HS3_Kopplung.md": "1daabf48",
+    "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302_out.txt": "1daabf48",
+    "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302_test_h133.py": "1daabf48",
+    "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302b_gegenprobe.wl": "1daabf48",
+    "notes/research/hilbert_shift_felder_2026_11_24/feldgleichung/k302b_out.txt": "1daabf48",
+    "notes/research/predictions/Vorab_Notiz_H133_Anhang_HS3_Kopplung.md": "1daabf48"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "e16ca616d31daa36e5a0baa422fcf563aafb8d444fbad60faf211e1c97e83a64edf888f9668fabafcb7cb21468707d0e70cf99717c83458a2bb19fd9fbaa4d5e"
+}

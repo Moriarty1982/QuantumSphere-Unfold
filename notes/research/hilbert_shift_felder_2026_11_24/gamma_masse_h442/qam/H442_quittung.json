@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "cc61f3b864843a0b98d3db5fe83c6ac74c07b16b02b35b745363cedaaea158d1f4d9a48990d661bce26f62c68d9d8ac9770b7cc4284f893b8532ad4a1b1ee1e6",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H442",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/Ergebnis_H442.md",
+    "role": "ergebnis",
+    "sha256": "75cb40867f945fc600dd80abd65856735b255311a8f7373de4daf4003e2f1bdc",
+    "found": "75cb40867f945fc600dd80abd65856735b255311a8f7373de4daf4003e2f1bdc"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/Vorab_H442.md",
+    "role": "vorab",
+    "sha256": "789825e36e0e5cdf64c7b76b869ce4581a009003c473908327c831630cf9722b",
+    "found": "789825e36e0e5cdf64c7b76b869ce4581a009003c473908327c831630cf9722b"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672_gamma_masse_h442.py",
+    "role": "script",
+    "sha256": "c7f41dbf614548ed43f3f8f2e96f94e446122eb17af9972bb9335b9bf30dc044",
+    "found": "c7f41dbf614548ed43f3f8f2e96f94e446122eb17af9972bb9335b9bf30dc044"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672_out.txt",
+    "role": "output",
+    "sha256": "bdc690001e94d3fce6dc5e6b342c8a94adfed98f05b68c25170420ee247acc7d",
+    "found": "bdc690001e94d3fce6dc5e6b342c8a94adfed98f05b68c25170420ee247acc7d"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "15eeec982a36efa0e2f64f88aa29935502d8c9fa8bb83fc7a4a9716c7ff74cc7",
+    "found": "15eeec982a36efa0e2f64f88aa29935502d8c9fa8bb83fc7a4a9716c7ff74cc7"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "329ea5e1bd675b293c21c73d742f4fd8d3081f16803ba010e902f19e08777d4e",
+    "found": "329ea5e1bd675b293c21c73d742f4fd8d3081f16803ba010e902f19e08777d4e"
+   }
+  ],
+  "verdict": {
+   "line": "## Urteil: widerlegt (K1 verfehlt)",
+   "class": "widerlegt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/Ergebnis_H442.md": "ea620cac",
+    "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/Vorab_H442.md": "ea620cac",
+    "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672_gamma_masse_h442.py": "ea620cac",
+    "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672_out.txt": "ea620cac",
+    "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672b_gegenprobe.wl": "ea620cac",
+    "notes/research/hilbert_shift_felder_2026_11_24/gamma_masse_h442/k672b_out.txt": "ea620cac"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "8515e787c9881e0d002b9410407f14db4665caecd2fc420a4f57fe0cc34ea0d4f1979f6b21baf8b666631baad7828e637cc023a7409327c4d71e2ceb20b54e4d"
+}

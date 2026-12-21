@@ -11,7 +11,8 @@ into an MMA receipt:
   21 Dec 2026 on, ``hypothese-testen.md`` section 4) and the verdict line (``Urteil: ...``);
 * each declared comparison reads one number from the main output and one from the cross-check output (a regular
   expression with one group each) and checks that they agree within the declared tolerance; a disagreement is an
-  obligation.
+  obligation, and so is a cross-check without any declared comparison (open point, e.g. in the records of the
+  tests before 21 Dec 2026 made with ``htest_record backfill``).
 
 The receipt proves bookkeeping only: the files are the ones named, the declared numbers of the two tools agree and
 the note carries its blindness header and verdict.  It does not check the physics, the Vorab criterion or whether the
@@ -41,10 +42,15 @@ ROOT = Path(__file__).resolve().parents[2]
 ROLES = ("vorab", "ergebnis", "script", "output", "gegenprobe", "gegenprobe_output", "nachtrag")
 REQUIRED = ("vorab", "ergebnis", "script", "output")
 VERDICTS = (("trägt teilweise", "trägt teilweise"), ("traegt teilweise", "trägt teilweise"),
+            ("teilweise bestätigt", "teilweise bestätigt"),
             ("nur umbenannt", "nur umbenannt"), ("umbenennung", "nur umbenannt"),
-            ("widerlegt", "widerlegt"), ("trägt", "trägt"), ("traegt", "trägt"), ("erkundung", "Erkundung"))
+            ("nicht widerlegt", "nicht widerlegt"), ("widerlegt", "widerlegt"),
+            ("trägt nicht", "trägt nicht"), ("traegt nicht", "trägt nicht"),
+            ("trägt", "trägt"), ("traegt", "trägt"),
+            ("nicht bestätigt", "nicht bestätigt"), ("bestätigt", "bestätigt"), ("erkundung", "Erkundung"))
 NUMBER = re.compile(r"^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$")
-MAX_FILES = 64
+VERDICT_WINDOW = 60
+MAX_FILES = 128
 MAX_COMPARE = 64
 
 
@@ -75,18 +81,52 @@ def front_matter(text):
 
 
 def verdict(text):
-    """First line that names the verdict (``Urteil``), its text and its class."""
-    for line in text.splitlines():
-        if "urteil" not in line.lower():
-            continue
-        shown = re.sub(r"[*_`]", "", line).strip()
-        after = shown.split(":", 1)[1].strip() if ":" in shown else shown
-        lowered = after.lower()
+    """Line that names the verdict, its text and its class.
+
+    The class is read only where the note states it as the verdict: directly after ``Urteil ...:`` on a line (within
+    the first characters), in a heading ``## Ergebnis: ...`` (notes before H160), or at the start of one of the three
+    lines below a heading with ``Urteil`` (the line must begin with the class).  Table rows are skipped.  The first such place with a known class wins.
+    Without one, the first line with ``Urteil`` is returned with class None; None when the note has no such line.
+    The class is taken from the wording, the line itself is kept in the receipt.
+    """
+    lines = text.splitlines()
+
+    def shown(line):
+        return re.sub(r"[*_`]", "", line).strip()
+
+    def classed(fragment, start=False):
+        lowered = fragment.lstrip(" :#").lower()[:VERDICT_WINDOW]
         for needle, name in VERDICTS:
-            if needle in lowered:
-                return {"line": shown, "class": name}
-        return {"line": shown, "class": None}
-    return None
+            if lowered.startswith(needle) if start else needle in lowered:
+                return name
+        return None
+
+    first = None
+    for index, raw in enumerate(lines):
+        line = shown(raw)
+        if line.startswith("|"):
+            continue
+        heading = raw.lstrip().startswith("#")
+        lowered = line.lower()
+        if "urteil" in lowered:
+            rest = line[lowered.index("urteil") + len("urteil"):]
+            colon = rest.find(":")
+            name = classed(rest[colon + 1:]) if 0 <= colon <= 60 else None
+            if name:
+                return {"line": line, "class": name}
+            first = first or {"line": line, "class": None}
+            if heading and index:
+                for other in [x for x in lines[index + 1:index + 12] if x.strip()][:3]:
+                    if other.lstrip().startswith(("#", "|")):
+                        break
+                    name = classed(shown(other), start=True)
+                    if name:
+                        return {"line": shown(other), "class": name}
+        elif heading and index and re.match(r"#+\s*ergebnis\s*:", lowered):
+            name = classed(line.split(":", 1)[1])
+            if name:
+                return {"line": line, "class": name}
+    return first
 
 
 def resolve(path):
@@ -227,6 +267,7 @@ def evaluate(arguments):
         checks.append(row)
     if "gegenprobe" in roles and not compare:
         cross_state = "hashed only, no values compared"
+        obligations.append("cross-check hashed only: no values of main computation and cross-check compared (compare is empty)")
     elif compare:
         cross_state = "values compared"
     else:

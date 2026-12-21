@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "14e90ba0c2abb44847d2d7593be33e3995986b86c72d9d6b5a59dd81a9c0221719b8cfd25eb70557d6ebba08575bf00425a255b045f1a4f806f0b7f2dc2a5275",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H518",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/Ergebnis_H518.md",
+    "role": "ergebnis",
+    "sha256": "37546b03e8b04d87b934e24418c226d65f5cbfcaab33fbefd484e914b149f18c",
+    "found": "37546b03e8b04d87b934e24418c226d65f5cbfcaab33fbefd484e914b149f18c"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/Vorab_H518.md",
+    "role": "vorab",
+    "sha256": "afa773aaa5bcf331521b24b6eed262da33177dcdec8070efc65c9f50de179f80",
+    "found": "afa773aaa5bcf331521b24b6eed262da33177dcdec8070efc65c9f50de179f80"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749_out.txt",
+    "role": "output",
+    "sha256": "c0b4f7f976ce75355fefc02227c137b4c2a0e44d8f87b41ae4af8230b328855d",
+    "found": "c0b4f7f976ce75355fefc02227c137b4c2a0e44d8f87b41ae4af8230b328855d"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749_zaehlungen_dritter_frame.py",
+    "role": "script",
+    "sha256": "639e62f15cd36e8ee1e506b94f0f68872f96fdb887c26910379d16a82489d3a6",
+    "found": "639e62f15cd36e8ee1e506b94f0f68872f96fdb887c26910379d16a82489d3a6"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "3cd9af88cfa446eee7cee5ffd26fc352e003d38d81e183fbed963d73c30b612a",
+    "found": "3cd9af88cfa446eee7cee5ffd26fc352e003d38d81e183fbed963d73c30b612a"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "8c3a984265b3e5abee9113b3fcab2a037ded7cb26bd678fec04c489c0384b04a",
+    "found": "8c3a984265b3e5abee9113b3fcab2a037ded7cb26bd678fec04c489c0384b04a"
+   }
+  ],
+  "verdict": {
+   "line": "Widerlegt. K1 ist nicht erfüllt: Kein Paar zulässiger Zählungen gibt βsym im Fenster der W-Masse, weder als Spiegel über R (V1) noch als",
+   "class": "widerlegt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/Ergebnis_H518.md": "b178e9ec",
+    "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/Vorab_H518.md": "b178e9ec",
+    "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749_out.txt": "b178e9ec",
+    "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749_zaehlungen_dritter_frame.py": "b178e9ec",
+    "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749b_gegenprobe.wl": "b178e9ec",
+    "notes/research/hilbert_shift_felder_2026_11_24/zwei_zaehlungen_dritter_frame_h518/k749b_out.txt": "b178e9ec"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "4dd5dec8c06edc1173e451ac4b83f1b94b3cec79ef6d2f6f1ff96446d026b1ece12fa1ec3118bf5b8d50c181c18c4eb5e85796874208f9cd4d5d2e03b731e1fe"
+}

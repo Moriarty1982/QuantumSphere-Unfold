@@ -99,6 +99,48 @@ class Tool(unittest.TestCase):
         for name, role in names.items():
             self.assertEqual(htest_record.role_of(Path(name)), role, name)
 
+    def test_verdict_places(self):
+        read = lambda text: (htest.verdict(text) or {}).get("class", "no line")
+        self.assertEqual(read("# H1\n\n## Urteil\n**Trägt teilweise nach Wortlaut**, in der Sache nur umbenannt.\n"), "trägt teilweise")
+        self.assertEqual(read("# H1\nVorab: x (Commit 1). Urteil nach Vorab: trägt (T1 erfüllt).\n"), "trägt")
+        self.assertEqual(read("# H1\n\n## Ergebnis: bestätigt\nText.\n"), "bestätigt")
+        self.assertEqual(read("# H1\n## Urteil: trägt nicht (Schub bleibt gesetzt)\n"), "trägt nicht")
+        self.assertIsNone(read("# H1\n| Teil | Befund | Urteil |\n|---|---|---|\n| a | x | widerlegt |\nKein Urteil hier.\n"))
+        self.assertIsNone(read("# H1\nTeil C ist Erkundung und geht nicht ins Urteil ein.\n"))
+        self.assertIsNone(read("# H1\n## Urteil nach Kriterium\n- Auch der blinde Teil trägt etwas bei.\n"))
+        self.assertEqual(read("# Ergebnis H1: bestätigt ist nichts\nText ohne das Wort.\n"), "no line")
+
+    def test_hashed_only_cross_check_guards(self):
+        out = run(compare=[])
+        self.assertEqual(out["result"]["cross_check"], "hashed only, no values compared")
+        self.assertTrue(any("no values" in o for o in out["obligations"]))
+
+    def test_wolfram_as_main_computation(self):
+        roles = htest_record.settle({"k1_kugel.wl": "gegenprobe", "k1b_gegenprobe.py": "gegenprobe", "k1_out.txt": "output"})
+        self.assertEqual(roles["k1_kugel.wl"], "script")
+        self.assertEqual(roles["k1b_gegenprobe.py"], "gegenprobe")
+        kept = htest_record.settle({"k1_test.py": "script", "k1_check.wl": "gegenprobe"})
+        self.assertEqual(kept["k1_check.wl"], "gegenprobe")
+
+    def test_backfill_plan(self):
+        plans = {(htest_record.rel(folder), test): files
+                 for (folder, test), files in htest_record.plan(REPO / "notes/research").items()}
+        shared = plans[("notes/research/v4_10_0_r34_r47/llm", "H22")]
+        self.assertEqual(sorted(Path(f["path"]).name for f in shared if f["role"] in ("script", "output")),
+                         ["k78_out.txt", "k78_test_h22.py"])
+        self.assertIn(("notes/research/schliesszahl_intervall_h584_h585", "H585"), plans)
+        own = plans[("notes/research/predictions", "H125")]
+        self.assertTrue(any("h125_relatives_cp" in f["path"] and f["role"] == "script" for f in own))
+        whole = plans[("notes/research/marken_kopien_h576", "H576")]
+        self.assertTrue(all(f["path"].startswith("notes/research/marken_kopien_h576/") for f in whole))
+
+    def test_backfilled_records_keep_open_points(self):
+        stored = json.loads((REPO / "notes/research/kompensator_neu_h570/qam/H570_quittung.json").read_text(encoding="utf-8"))
+        self.assertEqual(stored["mma_status"], "guard")
+        self.assertTrue(any("blindness header" in o for o in stored["obligations"]))
+        self.assertTrue(any("no values" in o for o in stored["obligations"]))
+        self.assertEqual(stored["result"]["verdict"]["class"], "trägt teilweise")
+
     def test_stored_example_verifies(self):
         self.assertEqual(htest_record.main(["verify", str(FOLDER)]), 0)
         _, claims, _, errors = qamhash.verify(str(FOLDER / "qam" / "H618.qam"))

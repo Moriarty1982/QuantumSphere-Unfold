@@ -74,13 +74,19 @@ def role_of(path):
     return None
 
 
+def settle(roles):
+    """{path: role} with the main computation named: without a script, a Wolfram or Lean file whose name does not
+    mark it as cross-check (``kNNNb``, ``gegenprobe``) is the script (tests computed in Wolfram, checked in Python)."""
+    if "script" not in roles.values():
+        for path, role in roles.items():
+            if role == "gegenprobe" and not CROSS.search(Path(path).name):
+                roles[path] = "script"
+    return roles
+
+
 def collect(folder, extra_vorab):
-    files = []
-    for path in sorted(Path(folder).iterdir()):
-        if path.is_file():
-            role = role_of(path)
-            if role:
-                files.append({"path": rel(path), "role": role, "sha256": sha256(path)})
+    roles = settle({path: role_of(path) for path in sorted(Path(folder).iterdir()) if path.is_file() and role_of(path)})
+    files = [{"path": rel(path), "role": role, "sha256": sha256(path)} for path, role in roles.items()]
     for path in extra_vorab:
         files.append({"path": rel(path), "role": "vorab", "sha256": sha256(path)})
     return files
@@ -97,9 +103,35 @@ def first_commit(path):
     return lines[-1].split(" ", 1) if lines else None
 
 
-def git_order(files):
+def first_commits(top="notes/research"):
+    """{path: [short hash, ISO date]} of the commit that added each file below ``top`` (one pass over the history)."""
+    try:
+        out = subprocess.run(["git", "-c", "core.quotepath=off", "log", "--diff-filter=A", "--name-only",
+                              "--format=@%h %cI", "--", top], cwd=ROOT, capture_output=True, text=True,
+                             encoding="utf-8", check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    found, commit = {}, None
+    for raw in out.split("\n"):
+        if raw.startswith("@"):
+            commit = raw[1:].split(" ", 1)
+        elif raw.strip() and commit:
+            found[raw.strip()] = commit          # log runs from new to old: the oldest addition stays
+    return found
+
+
+def shallow():
+    try:
+        out = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return True
+    return out.strip() != "false"
+
+
+def git_order(files, known=None):
     """Declared order of first commits; True when every Vorab note came before every script and output."""
-    firsts = {f["path"]: first_commit(f["path"]) for f in files}
+    firsts = {f["path"]: (known.get(f["path"]) if known is not None else first_commit(f["path"])) for f in files}
     if any(v is None for v in firsts.values()):
         return {"first_commits": {k: v and v[0] for k, v in firsts.items()}, "vorab_before_computation": None,
                 "note": "some files are not committed yet; order not determined"}
@@ -141,6 +173,10 @@ def qam_record(test, files, receipt, frame):
     keys = {}
 
     def add(kind, key, premises, statement):
+        base, count = key, 1
+        while key in known:                      # the same file name in two folders
+            count += 1
+            key = f"{base}_{count}"
         text_line, digest = line(kind, key, frame, "conditional", premises, text(statement), known)
         lines.append(text_line)
         hashes.append(digest)
@@ -223,12 +259,7 @@ def make(args):
     request = {"id": f"htest_{args.test.lower()}", "instruction": "READOUT", "guards": [], "arguments": arguments}
     receipt = run_mma(request, args.db)
     out = folder / "qam"
-    out.mkdir(exist_ok=True)
-    (out / f"{args.test}_mml.json").write_text(json.dumps(request, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    (out / f"{args.test}_quittung.json").write_text(json.dumps(receipt, indent=1, ensure_ascii=False) + "\n",
-                                                    encoding="utf-8")
-    record, record_hash = qam_record(args.test, files, receipt, args.frame)
-    (out / f"{args.test}.qam").write_text(record, encoding="utf-8")
+    record_hash = write(out, args.test, request, receipt, files, args.frame)
     print(f"{args.test}: {len(files)} files, MMA {receipt['mma_status']}, receipt {receipt['receipt_hash'][:16]}, "
           f"record {record_hash[:8]} -> {rel(out)}/")
     for item in receipt.get("obligations", []) + receipt.get("errors", []):
@@ -236,9 +267,127 @@ def make(args):
     return 0 if receipt["mma_status"] != "reject" else 1
 
 
-def comparable(receipt):
-    result = dict(receipt.get("result") or {})
-    return receipt.get("mma_status"), result
+NOTE = re.compile(r"^Ergebnis_(H[0-9]+)(?![0-9])")
+MORE = re.compile(r"^Ergebnis_H[0-9]+((?:_H[0-9]+)+)(?![0-9])")
+PATHS = re.compile(r"`([A-Za-z0-9_.\-/]+/[A-Za-z0-9_.\-/]*)`")
+VORAB = re.compile(r"^Vorab(?:_Notiz)?_?(H[0-9]+)(?![0-9])")
+MENTION = re.compile(r"[A-Za-z0-9_.\-]+\.(?:py|wl|wls|nb|txt|json|csv|lean|sv|dat|log|out|npy|npz)\b")
+KNUMBER = re.compile(r"^(k[0-9]+)(?![0-9])", re.IGNORECASE)
+
+
+def plan(research):
+    """{(folder, test): files} for every result note ``Ergebnis_HNNN*`` below ``research``.
+
+    A folder that holds the notes of one test only gives all its files.  In a folder shared by several tests
+    (``predictions``, ``llm``, round folders) a test gets its own notes, the files whose name carries its number
+    (``..._hNNN...``), the files its result note names, and every file of the folder that shares a k-number with
+    one of those, and the files of a folder of its own named after the test (``h125_...``) that holds no result
+    note.  A Vorab note is also looked up by its name elsewhere below ``research``; a file the note names is looked
+    up in the folder and below it, a ``kNNN`` file also elsewhere when its name is unique, a path from the
+    repository root (a Lean file) as written.  One note for two tests (``Ergebnis_H584_H585``) counts for both.
+    """
+    by_name, vorab_of, notes = {}, {}, {}
+    for path in sorted(research.rglob("*")):
+        if not path.is_file() or "qam" in path.relative_to(research).parts[:-1]:
+            continue
+        by_name.setdefault(path.name, []).append(path)
+        hit = VORAB.match(path.name)
+        if hit:
+            vorab_of.setdefault(hit.group(1), []).append(path)
+        hit = NOTE.match(path.name)
+        if hit:
+            notes.setdefault((path.parent, hit.group(1)), []).append(path)
+    folders = [x for x in research.rglob("*") if x.is_dir() and x.name != "qam"]
+    for (folder, test), own in list(notes.items()):      # one note for two tests: Ergebnis_H584_H585.md
+        for note in own:
+            hit = MORE.match(note.name)
+            for other in (hit.group(1).strip("_").split("_") if hit else []):
+                if other in vorab_of and not any(t == other for _, t in notes):
+                    notes.setdefault((folder, other), []).append(note)
+    plans = {}
+    for (folder, test), own in sorted(notes.items(), key=lambda item: (int(item[0][1][1:]), str(item[0][0]))):
+        inside = [x for x in sorted(folder.iterdir()) if x.is_file()]
+        tests_here = {m.group(1) for x in inside for m in (NOTE.match(x.name), VORAB.match(x.name)) if m}
+        chosen = {x: "ergebnis" for x in own}
+        for x in vorab_of.get(test, []):
+            if x.parent == folder or not any(v.parent == folder for v in vorab_of[test]):
+                chosen[x] = "vorab"
+        named = set()
+        tag = re.compile(rf"(?<![a-z0-9]){test.lower()}(?![0-9])")
+        for note in own:
+            body = note.read_text(encoding="utf-8", errors="replace")
+            for name in MENTION.findall(body):
+                local = [x for x in by_name.get(name, []) if folder in x.parents]
+                unique = KNUMBER.match(name) and len(by_name.get(name, [])) == 1
+                found = local if len(local) == 1 else (by_name[name] if unique else [])
+                named.update(found)
+            for shown in PATHS.findall(body):            # a path from the repository root, e.g. a Lean file
+                if ".." not in shown and (ROOT / shown).is_file() and research not in (ROOT / shown).resolve().parents:
+                    named.add((ROOT / shown).resolve())
+        for other in folders:                            # a folder of its own named after the test, e.g. h125_...
+            if tests_here != {test} and other != folder and tag.search(other.name.lower()) and not any(NOTE.match(x.name) for x in other.iterdir()):
+                named.update(x for x in other.iterdir() if x.is_file())
+        if tests_here == {test}:
+            pool = set(inside)
+        else:
+            pool = {x for x in inside if tag.search(x.name.lower()) and not NOTE.match(x.name) and not VORAB.match(x.name)}
+            pool |= {x for x in named if x.parent == folder}
+            numbers = {m.group(1).lower() for x in pool | named for m in [KNUMBER.match(x.name)] if m}
+            pool |= {x for x in inside if (m := KNUMBER.match(x.name)) and m.group(1).lower() in numbers}
+        for x in sorted(pool | named):
+            if x in chosen or NOTE.match(x.name) or VORAB.match(x.name):
+                continue
+            role = role_of(x)
+            if role:
+                chosen[x] = role
+        settle(chosen)
+        plans[(folder, test)] = [{"path": rel(x), "role": role, "sha256": sha256(x)} for x, role in sorted(chosen.items())]
+    return plans
+
+
+def backfill(args):
+    """Records for the tests written before 21 Dec 2026: hashes and verdict only, open points stay obligations."""
+    research = ROOT / "notes" / "research"
+    if shallow():
+        print("the clone is shallow: first commits would be wrong; run 'git fetch --unshallow --filter=blob:none' first",
+              file=sys.stderr)
+        return 2
+    known = first_commits()
+    made = skipped = 0
+    statuses = {}
+    for (folder, test), files in plan(research).items():
+        out = folder / "qam"
+        if (out / f"{test}_mml.json").is_file() and not args.force:
+            skipped += 1
+            continue
+        if args.only and test not in args.only:
+            continue
+        if args.dry_run:
+            roles = sorted({f["role"] for f in files})
+            print(f"{test}: {rel(folder)}: {len(files)} files ({', '.join(roles)})")
+            made += 1
+            continue
+        arguments = {"recipe": "htest.check", "test": test, "files": files, "compare": [],
+                     "require_blindness": True, "git": git_order(files, known)}
+        # no reason for a missing cross-check is invented and no blindness is waived: both stay obligations
+        request = {"id": f"htest_{test.lower()}", "instruction": "READOUT", "guards": [], "arguments": arguments}
+        receipt = run_mma(request, args.db)
+        write(out, test, request, receipt, files, args.frame)
+        statuses[receipt["mma_status"]] = statuses.get(receipt["mma_status"], 0) + 1
+        made += 1
+    print(f"backfill: {made} tests {'listed' if args.dry_run else 'recorded'}, {skipped} already recorded; "
+          + ", ".join(f"{k} {v}" for k, v in sorted(statuses.items())))
+    return 0
+
+
+def write(out, test, request, receipt, files, frame):
+    out.mkdir(exist_ok=True)
+    (out / f"{test}_mml.json").write_text(json.dumps(request, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (out / f"{test}_quittung.json").write_text(json.dumps(receipt, indent=1, ensure_ascii=False) + "\n",
+                                               encoding="utf-8")
+    record, record_hash = qam_record(test, files, receipt, frame)
+    (out / f"{test}.qam").write_text(record, encoding="utf-8")
+    return record_hash
 
 
 def verify(args):
@@ -298,8 +447,14 @@ def main(argv=None):
     m.add_argument("--db", type=Path, default=ROOT / "build" / "qam.sqlite3")
     v = commands.add_parser("verify")
     v.add_argument("folders", nargs="*")
+    b = commands.add_parser("backfill", help="records for all result notes without one: hashes and verdict only")
+    b.add_argument("--dry-run", action="store_true")
+    b.add_argument("--force", action="store_true", help="also rewrite records that exist")
+    b.add_argument("--only", action="append", default=[], help="H number, may be repeated")
+    b.add_argument("--frame", default="*")
+    b.add_argument("--db", type=Path, default=ROOT / "build" / "qam.sqlite3")
     args = parser.parse_args(argv)
-    return make(args) if args.command == "make" else verify(args)
+    return {"make": make, "verify": verify, "backfill": backfill}[args.command](args)
 
 
 if __name__ == "__main__":

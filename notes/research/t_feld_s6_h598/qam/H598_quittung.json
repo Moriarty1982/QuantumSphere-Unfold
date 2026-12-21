@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "d793420f3f77a7a5df12e70a3909844c5b0a0bac888dc4d87039e9cec817423452d7d02ac34dc5bde684cbd020196f1467e14f54fadb0e0ca56677c4307f4967",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H598",
+  "files": [
+   {
+    "path": "notes/research/t_feld_s6_h598/Ergebnis_H598_T_eigenes_Feld_S6.md",
+    "role": "ergebnis",
+    "sha256": "af5156513f320fbd013bb712b66751e04ff7a368ee39138460b369cf880d33e8",
+    "found": "af5156513f320fbd013bb712b66751e04ff7a368ee39138460b369cf880d33e8"
+   },
+   {
+    "path": "notes/research/t_feld_s6_h598/Vorab_H598_T_eigenes_Feld_S6.md",
+    "role": "vorab",
+    "sha256": "de7f56b01ef7f91fff968785334e0dc3c21ed4ca9e508f55b0c43e8101fccfb1",
+    "found": "de7f56b01ef7f91fff968785334e0dc3c21ed4ca9e508f55b0c43e8101fccfb1"
+   },
+   {
+    "path": "notes/research/t_feld_s6_h598/k871_out.txt",
+    "role": "output",
+    "sha256": "0a1922edf9da1cd2e4a788d9e65bacc1f8ff71765ae50a19672c9501f83396dc",
+    "found": "0a1922edf9da1cd2e4a788d9e65bacc1f8ff71765ae50a19672c9501f83396dc"
+   },
+   {
+    "path": "notes/research/t_feld_s6_h598/k871_test_h598.py",
+    "role": "script",
+    "sha256": "7369519e37c920097f68cb242d810dc761707348ed12e871c597d68c929bfddb",
+    "found": "7369519e37c920097f68cb242d810dc761707348ed12e871c597d68c929bfddb"
+   },
+   {
+    "path": "notes/research/t_feld_s6_h598/k871b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "62119c8adb3dd2edbb3c4116b93c1aad3946e39c66cd865e3b85037e12ac91c3",
+    "found": "62119c8adb3dd2edbb3c4116b93c1aad3946e39c66cd865e3b85037e12ac91c3"
+   },
+   {
+    "path": "notes/research/t_feld_s6_h598/k871b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "5873f89b9da44766205eb1dae8548e03cfff3462b41b3b6e5d85038e670abb4d",
+    "found": "5873f89b9da44766205eb1dae8548e03cfff3462b41b3b6e5d85038e670abb4d"
+   }
+  ],
+  "verdict": {
+   "line": "## Urteil: widerlegt (nach der Vorab-Regel; Teil b nicht blind, Teil a blind)",
+   "class": "widerlegt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/t_feld_s6_h598/Ergebnis_H598_T_eigenes_Feld_S6.md": "3a6c67ca",
+    "notes/research/t_feld_s6_h598/Vorab_H598_T_eigenes_Feld_S6.md": "3a6c67ca",
+    "notes/research/t_feld_s6_h598/k871_out.txt": "3a6c67ca",
+    "notes/research/t_feld_s6_h598/k871_test_h598.py": "3a6c67ca",
+    "notes/research/t_feld_s6_h598/k871b_gegenprobe.wl": "3a6c67ca",
+    "notes/research/t_feld_s6_h598/k871b_out.txt": "3a6c67ca"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "193f0de88552d8830bc574ca62e210966425e3fec5475589b5f56bc48d5357c6bc52181048aabb595a4b24ee6200260dadcfa5c15377ae9a20de83af18691592"
+}
