@@ -1,0 +1,15 @@
+-- Example 2 of the concept: m_W from the counting rule, with deliberate errors.
+module mw_from_counting version "1" kernel v5 register v5.14.0;
+frame M, R;
+
+assume counting = kernel:r67.P;            -- counting rule, S2
+assume relation = kernel:H15-relation;     -- cot theta_W = gamma_L (identification)
+assume ct       = kernel:CT-004;           -- placeholder
+measured mZ : Interval@M = mess:m_Z +- 21/10000;
+
+let gL : approx@M!proved = readout "op1.gamma-L" { with: list[counting, ct] }.result;   -- error S4 (promotion)
+let mW = given(mZ * gL / sqrt(1 + gL^2), relation) source "H15";
+let mW_R : Interval@R = mW;                                                    -- error F1 (R against M)
+
+predict mW_new of m_W = mW criterion refuted_if |mW - 803615/10000| > 0 at 3 sigma
+    source "H15" leaves_open [OP1];                                            -- error R13 (frozen)
