@@ -1,6 +1,6 @@
 # Entwurf: MML 2, eine kleine Programmiersprache auf QAM und MMA
 
-Stand 21.12.2026. Konzept; Stufe 1 (Parser und Typprüfer) ist umgesetzt in `qam/lang/`, siehe Abschnitt 12. Arbeitstitel **MML 2**. Nichts an bestehendem Code, an Kernen, Registern oder
+Stand 21.12.2026. Konzept; Stufe 1 (Parser und Typprüfer) ist umgesetzt in `qam/lang/`, siehe Abschnitt 12; Abgleich mit der Sprachdefinition des Companion in Abschnitt 13. Arbeitstitel **MML 2**. Nichts an bestehendem Code, an Kernen, Registern oder
 Rezepten wird durch dieses Dokument geändert. Anlass: Frage des Autors vom 21.12.2026, ob man aus QAM/MMA/MML eine echte
 Programmiersprache machen kann.
 
@@ -339,3 +339,29 @@ Entscheidung des Autors vom 21.12.2026: Stufe 1 bauen, englische Schlüsselwört
   `.result`, `.status`, `.args` lesen eine Quittung; `match`, `tape`, `qtape`, `search` und `.qam`-Export fehlen noch.
 - `seed_map.json` ordnet nur eindeutige Fälle zu (J → S1/Z2, r67.P → S2/Z1, N-hat-real → S11, sign-bit-SAhat → S4,
   share-two-thirds → Z4, copy-generation → B4, phi → Z3, dm2_31 → Z7). Arbeitsstand, vom Autor zu bestätigen.
+
+## 13. Abgleich mit der Definition im Companion (21.12.2026)
+
+Anlass ist die Frage des Autors, ob sich der Entwurf an die Definition im Companion hält. Die Antwort war: nur
+teilweise, denn der Entwurf ging vom Repo-Code aus. Entscheidung des Autors vom selben Tag: einen Abgleich-Abschnitt
+schreiben und Stufe 1 anpassen. Quelle ist `sources/research/parts/v470/07_qam_infrastructure.tex`.
+
+| Companion | Stand im Entwurf vorher | jetzt |
+|---|---|---|
+| Rollenteilung QAM = Objekt- und Speichergrammatik, MML = Routing- und Befehlsgrammatik, MMA = Ausführung und Auslese (`def:v3360-r16-router-language-role-split`) | stillschweigend gleich | ausdrücklich: MML 2 ist eine Oberfläche der MML-Rolle; Objekte bleiben QAM, Ausführung bleibt MMA |
+| QAM über ZF, Grundprädikate QState, QLayer, QOp, QReadout, QBranch, QShell, QWitness, QTensor | fehlte | Ledger-Einträge tragen die Art (`frame` → QLayer, `assume`/`measured`/`let` → QState, `map` → QOp, `readout`/`predict` → QReadout, Prüfungen → QWitness); die ZF-Kodierung selbst ist nicht nachgebaut |
+| Speicherzustand (A, O, R, G, L) und Befehlsalphabet STORE, LINK, SNAPSHOT, CLONE, ROLLBACK, SCRUB, MERGE_CAND, EXPORT (`def:mml-store-instructions`) | fehlte | jede Deklaration ist ein Befehl aus diesem Alphabet: `frame`/`assume`/`measured`/`let` STORE, `map` LINK, neue Anfrage EXPORT, `check`/`independent` SCRUB, `predict` MERGE_CAND, Programmende SNAPSHOT |
+| MMA-Übergang, Status continue/halt/reject/guard, guard-treu und lineage-treu (`def:mma-store-transition`) | nur continue/guard/reject als Status von `check` | Plan `mml2-plan/2` hat ein Ledger: je Schritt Quellzustand, Befehl, Status, Zielzustand, Zustände als Hashkette; `reject` bei Fehler in der Zeile, `guard` bei Warnung; der abschließende SNAPSHOT gibt `halt` bei zulässigem Speicher, sonst `guard` mit Zahl der Defekte |
+| „Keine Anweisung erzeugt ein Zertifikat allein durch Syntax“ | Regel S4 (keine Hebung) | unverändert, jetzt mit Verweis |
+| Kriterium für physikalische Hebung (fünf Punkte, `def:v3360-r16-physical-promotion-criterion`) | fehlte | `predict` wird geprüft: Ziel (`of`), Kragen (deklarierter Frame), Vergleichsabbildung (`refuted_if … at … sigma`), Rückübersetzung (`source "Zeile"`), Nicht-Überanspruchung (neu: `leaves_open [OP1, …]`); fehlt ein Punkt, Warnung P1, die Vorhersage bleibt Router-Objekt |
+| Trennung Maschine/Inhalt (`prop:v3360-r16-machine-content-separation`) | sinngemäß in „Grenzen“ | Geltungszeile des Plans verweist darauf |
+| Schnappschuss und Klon (`def:qam-store-snapshot`), ROLLBACK, MERGE_CAND als Zusammenführung | fehlte | nur SNAPSHOT am Ende; Verzweigung und Rücksprung fehlen (append-only-Programme brauchen sie erst bei Zweigen, Stufe 2) |
+| Sphaera-Array, Masken-Grammatik, HC/OP-Operationen (CAPTURE_HC, HANDOFF, NORMALIZE, ROUTE, COMPARE, RESOLVE, RETURN), Router-Spur | fehlte | weiter offen; Kandidat für Stufe 2, zusammen mit `match`, `tape`, `search` |
+
+Zuordnung der Begriffe: Ein Ledger-Eintrag ist ein Schritt δ_store(S_n, I) im Sinn des Companion. Die Adresse ist der
+Name der Deklaration bzw. die Anfrage-id. Guards sind die Diagnosen des Typprüfers in derselben Zeile. Der Ledger
+liegt im Plan und wird nicht in den MMA-Speicher geschrieben; Stufe 1 bleibt nur lesend.
+
+Grenzen: Die Zuordnung der Diagnosen zu Schritten läuft über die Zeilennummer, nicht über eine formale Guard-Liste.
+Die Zulässigkeit des Speichers heißt hier „keine Fehler“; die Bedingungen des Companion an Adressen und Relationen sind
+dadurch nur mittelbar abgedeckt (unbekannte Namen N2, nicht registrierte Abbildungen F2).

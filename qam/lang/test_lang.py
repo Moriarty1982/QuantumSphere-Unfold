@@ -128,6 +128,36 @@ class Rules(unittest.TestCase):
         plan = check_source(HEAD + "assume s = kernel:sign-bit-SAhat;\nlet x = given(1, s);\n")
         self.assertTrue(plan["statements"][-1]["not_blind"])
 
+    def test_promotion_criterion(self):                                # Companion, physical promotion
+        draft = 'module t version "1" kernel v5 register v5.99.0;\nframe M;\n'
+        plan = check_source(draft + "let x : Int@M = 1;\npredict p = x criterion refuted_if x > 2 at 3 sigma;\n")
+        self.assertIn("P1", codes(plan, "warning"))
+        promo = plan["predictions"][0]["promotion"]
+        self.assertEqual([k for k, v in promo.items() if not v], ["target", "back_translation", "non_overclaim"])
+        plan = check_source(draft + "let x : Int@M = 1;\npredict p of q = x criterion refuted_if x > 2 at 3 sigma "
+                                    'source "H15" leaves_open [OP1, "C6/T2"];\n')
+        self.assertNotIn("P1", codes(plan))
+        self.assertTrue(plan["predictions"][0]["promotable"])
+        self.assertEqual(plan["predictions"][0]["leaves_open"], ["OP1", "C6/T2"])
+
+    def test_ledger_is_guard_and_lineage_faithful(self):               # Companion, MMA store transition
+        plan = check_file(HERE / "examples" / "mw_counting_errors.mml2")
+        ledger = plan["ledger"]
+        self.assertEqual(ledger[-1]["instruction"], "SNAPSHOT")
+        self.assertEqual(ledger[-1]["status"], "guard")                 # errors -> store not admissible
+        self.assertEqual(ledger[-1]["defects"], 3)
+        for a, b in zip(ledger, ledger[1:]):
+            self.assertEqual(a["output_state"], b["source_state"])     # lineage chain
+        by = {(e["instruction"], e["address"]): e["status"] for e in ledger}
+        self.assertEqual(by[("STORE", "mW_R")], "reject")              # F1
+        self.assertEqual(by[("MERGE_CAND", "mW_new")], "reject")       # R13
+        self.assertEqual(by[("STORE", "mZ")], "continue")
+        ok = check_file(HERE / "examples" / "z3_copies.mml2")["ledger"]
+        self.assertEqual(ok[-1]["status"], "halt")
+        self.assertEqual(sum(e["instruction"] == "EXPORT" for e in ok), 27)
+        self.assertTrue({e["instruction"] for e in ok} <= {"STORE", "LINK", "SNAPSHOT", "CLONE", "ROLLBACK",
+                                                           "SCRUB", "MERGE_CAND", "EXPORT"})
+
     def test_backward_determined_prediction(self):                   # rule 12
         head = 'module t version "1" kernel v5 register v9.0.0;\n'
         errors = self.errors("measured z = mess:m_Z;\npredict p of m_Z = z criterion refuted_if z > 0 at 3 sigma;\n", head)

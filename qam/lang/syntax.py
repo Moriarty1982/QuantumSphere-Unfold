@@ -16,7 +16,7 @@ KEYWORDS = {
     "module": ["modul"], "version": [], "kernel": ["kern"], "register": [], "frame": [],
     "map": ["abbildung"], "from": ["aus"], "assume": ["setze"], "measured": ["gemessen"],
     "fn": [], "let": ["sei"], "return": ["gib"], "source": ["quelle"], "predict": ["vorhersage"],
-    "of": ["fuer_groesse"], "criterion": ["kriterium"], "refuted_if": ["widerlegt_wenn"], "at": ["bei"],
+    "of": ["fuer_groesse"], "leaves_open": ["laesst_offen"], "criterion": ["kriterium"], "refuted_if": ["widerlegt_wenn"], "at": ["bei"],
     "sigma": [], "check": ["pruefe"], "else": ["sonst"], "guard": [], "reject": [], "independent": ["unabhaengig"],
     "if": ["wenn"], "then": ["dann"], "for": ["fuer"], "in": [], "collect": ["sammle"], "all": ["alle"],
     "any": ["eines"], "count": ["zaehle"], "via": [], "readout": [], "tape": ["band"], "qtape": ["qband"],
@@ -231,6 +231,7 @@ class Predict(Node):
     refuted_if: Node
     sigma: Node
     source: str = None
+    leaves_open: list = None   # open problems named by the non-overclaim statement (promotion item v)
 
 
 @dataclass
@@ -374,8 +375,17 @@ class Parser:
             sigma = self.expr()
             self.eat("sigma")
             source = self.string() if self.accept("source") else None
+            leaves_open = None
+            if self.accept("leaves_open"):
+                self.eat("[")
+                leaves_open = []
+                while not self.at("]"):
+                    leaves_open.append(self.string() if self.tok.kind == "string" else self.ident())
+                    if not self.accept(","):
+                        break
+                self.eat("]")
             self.eat(";")
-            return Predict(line, name, quantity, expr, ref, sigma, source)
+            return Predict(line, name, quantity, expr, ref, sigma, source, leaves_open)
         raise MMLSyntaxError(f"unexpected {self.tok.text!r} at the start of a declaration", line)
 
     def frame_name(self):

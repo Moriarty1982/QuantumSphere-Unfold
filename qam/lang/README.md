@@ -16,7 +16,31 @@ python -m unittest qam.lang.test_lang
 ```
 
 Exit codes: 0 no error, 1 type errors, 2 syntax or file error. `compile` writes one file per request and `plan.json`
-(statements with frame, status, inputs, kernel entries, seed numbers and blindness; requests; post-conditions; predictions).
+(format `mml2-plan/2`: statements with frame, status, inputs, kernel entries, seed numbers and blindness; requests;
+post-conditions; predictions with the promotion check; the store ledger).
+
+## Place in the Companion's definition
+
+The Companion defines QAM as object and store grammar, MML as routing and command grammar and MMA as execution and
+readout grammar (`sources/research/parts/v470/07_qam_infrastructure.tex`, `def:v3360-r16-router-language-role-split`).
+Stage 1 stays inside that split:
+
+- **Store ledger.** Every declaration is one instruction of the MML store alphabet (`def:mml-store-instructions`):
+  `frame` → `STORE` of a `QLayer`, `assume`/`measured`/`let` → `STORE` of a `QState`, `map` → `LINK` (`QOp`), each new
+  readout request → `EXPORT` (`QReadout`), `check`/`independent` → `SCRUB`, `predict` → `MERGE_CAND`, and the end of
+  the program → `SNAPSHOT`. The ledger records source state, instruction, guard status and output state per step, with
+  hash-chained states (lineage-faithful, `def:mma-store-transition`). Status `reject` if an error sits on the line,
+  `guard` if a warning does, otherwise `continue`; the closing `SNAPSHOT` returns `halt` on an admissible store and
+  `guard` with the defect count otherwise (guard-faithful).
+- **Physical promotion.** A `predict` is checked against the five items of
+  `def:v3360-r16-physical-promotion-criterion`: target (`of QUANTITY`), collar (a declared frame), comparison map
+  (`refuted_if … at … sigma`), back-translation (`source "ROW"`), non-overclaim (`leaves_open [OP1, …]`). Missing items
+  give warning P1; the prediction stays a router-level object.
+- **Machine/content separation** (`prop:v3360-r16-machine-content-separation`): the checker never promotes a value
+  to physical content; that is what the no-promotion rule S4 and the scope line of the plan state.
+
+Not covered yet: the QAM-over-ZF predicates as such (only their names label the ledger), `CLONE`/`ROLLBACK`/`MERGE`
+(append-only programs need them only for branches), Sphaera arrays and the HC/OP router operations.
 
 ## Language in brief
 
@@ -35,7 +59,7 @@ let r = readout "z3.copy-rule" { assignment: list[0, 1, 2], with: list[c] };
 check r.status == continue else guard "message";
 let n = for g in triples(0..2) count (g.0 + g.1 + g.2) mod 3 == 0;
 independent y;
-predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma;
+predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma source "H15" leaves_open [OP1];
 ```
 
 - Types `Q`, `Bool`, `Angle`, `Interval`, `approx`, `List`, `Receipt`, written `Base@Frame!status`.
@@ -61,6 +85,7 @@ predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma;
 | E1, E2 | readout arguments not static; effects other than `readout` (stage 1) |
 | C1 | a `check` that is false at compile time |
 | N1, N2, T1–T3 | names twice or undeclared, type and arity errors |
+| P1 | warning: a prediction misses an item of the Companion's physical promotion criterion |
 | W2, W3 | warnings: unknown register row; recipe unknown to the MMA adapter |
 
 Status of kernel classes: postulate, setting, convention → `conditional`; reading, identification, fitted, placeholder

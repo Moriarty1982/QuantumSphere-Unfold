@@ -11,4 +11,5 @@ let gL : approx@M!proved = readout "op1.gamma-L" { with: list[counting, ct] }.re
 let mW = given(mZ * gL / sqrt(1 + gL^2), relation) source "H15";
 let mW_R : Interval@R = mW;                                                    -- error F1 (R against M)
 
-predict mW_new of m_W = mW criterion refuted_if |mW - 803615/10000| > 0 at 3 sigma;  -- error R13 (frozen)
+predict mW_new of m_W = mW criterion refuted_if |mW - 803615/10000| > 0 at 3 sigma
+    source "H15" leaves_open [OP1];                                            -- error R13 (frozen)

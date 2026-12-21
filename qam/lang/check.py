@@ -239,6 +239,10 @@ class Checker:
         self.statements = []
         self.calls = []
         self.steps = 0
+        self.events = []         # store transitions in program order (Companion def:mml-store-instructions)
+
+    def event(self, instruction, kind, name, line, **extra):
+        self.events.append(dict(instruction=instruction, qam=kind, address=name, line=line, **extra))
 
     # diagnostics
     def err(self, code, line, message):
@@ -268,24 +272,33 @@ class Checker:
     def declaration(self, d):
         if isinstance(d, S.FrameDecl):
             self.frames.update(d.frames)
+            for f in d.frames:
+                self.event("STORE", "QLayer", f, d.line)
         elif isinstance(d, S.MapDecl):
             self.map_decl(d)
+            self.event("LINK", "QOp", d.name, d.line, source=d.source, target=d.target)
         elif isinstance(d, S.Assume):
             self.assume(d)
+            self.event("STORE", "QState", d.name, d.line, origin="kernel")
         elif isinstance(d, S.Measured):
             self.measured(d)
+            self.event("STORE", "QState", d.name, d.line, origin="measured")
         elif isinstance(d, S.FnDecl):
             if d.name in self.fns or d.name in self.vars:
                 self.err("N1", d.line, f"`{d.name}` is declared twice (append-only)")
             self.fns[d.name] = Fn(d)
         elif isinstance(d, S.Let):
             self.let(d, self.vars, top=True)
+            self.event("STORE", "QState", d.name, d.line)
         elif isinstance(d, S.Check):
             self.check(d, self.vars)
+            self.event("SCRUB", "QWitness", show(d.expr), d.line, action=d.action)
         elif isinstance(d, S.Independent):
             self.independent(d)
+            self.event("SCRUB", "QWitness", d.name, d.line)
         elif isinstance(d, S.Predict):
             self.predict(d)
+            self.event("MERGE_CAND", "QReadout", d.name, d.line, register=self.env.register_name)
 
     def bind(self, scope, name, line, value):
         if name in scope or name in self.fns:
@@ -461,10 +474,28 @@ class Checker:
                                     "(backward determined, not a prediction)")
         if ty.posthoc:
             self.hint("H12", d.line, f"prediction `{d.name}` is not blind: {'; '.join(sorted(ty.posthoc))}")
+        promotion = self.promotion(d, ty)
+        missing = [k for k, v in promotion.items() if not v]
+        if missing:
+            self.warn("P1", d.line, f"prediction `{d.name}` is not physically promotable (Companion "
+                                    f"def:v3360-r16-physical-promotion-criterion), missing: {', '.join(missing)}; "
+                                    "it stays a router-level object")
         self.predictions.append({"name": d.name, "quantity": d.quantity, "line": d.line,
+                                 "promotion": promotion, "promotable": not missing,
+                                 "leaves_open": d.leaves_open,
                                  "refuted_if": show(d.refuted_if), "sigma": show(d.sigma),
                                  "type": ty.summary(), "blind": not ty.posthoc, "seed": self.seed(ty),
                                  "register": self.env.register_name})
+
+    def promotion(self, d, ty):
+        """The five items of the Companion's physical promotion criterion, read on a `predict` declaration."""
+        return {
+            "target": bool(d.quantity),                             # (i) declared readout target: `of QUANTITY`
+            "collar": ty.frame not in ("*", None),                  # (ii) boundary interface: a declared frame
+            "comparison": d.refuted_if is not None and d.sigma is not None,  # (iii) comparison map
+            "back_translation": bool(d.source),                     # (iv) back-translation: `source "ROW"`
+            "non_overclaim": d.leaves_open is not None,             # (v) `leaves_open [OP...]`
+        }
 
     # ---------------------------------------------------------------------------------------- expressions
 
@@ -784,6 +815,7 @@ class Checker:
             rid = f"{self.p.module}_{len(self.requests) + 1:03d}"
             self.request_index[key] = rid
             self.requests.append({"id": rid, "instruction": "READOUT", "guards": [], "arguments": arguments})
+            self.event("EXPORT", "QReadout", rid, n.line, recipe=n.name)
         rid = self.request_index[key]
         base = meet(*types, *premises)
         status = min(base.status, EFFECT_STATUS, key=RANK.get)
@@ -807,16 +839,44 @@ class Checker:
 
     # ---------------------------------------------------------------------------------------- result
 
+    def ledger(self, source_hash):
+        """Store transitions with guard and lineage data (Companion def:mma-store-transition).
+
+        Each entry names source state, instruction, guard status and output state; states are hash-chained.
+        Status: reject if an error sits on the line, guard if a warning does, otherwise continue; the closing
+        SNAPSHOT halts on an admissible store and returns guard with the defect count otherwise.
+        """
+        by_line = {}
+        for diag in self.diags:
+            by_line.setdefault(diag.line, set()).add(diag.level)
+        state = hashlib.sha512(("mml2-store:" + source_hash).encode()).hexdigest()
+        out = []
+        for i, e in enumerate(self.events, 1):
+            levels = by_line.get(e["line"], set())
+            status = "reject" if "error" in levels else "guard" if "warning" in levels else "continue"
+            entry = dict(step=i, source_state=state[:16], **e, status=status)
+            state = hashlib.sha512((state + json.dumps(entry, sort_keys=True)).encode()).hexdigest()
+            entry["output_state"] = state[:16]
+            out.append(entry)
+        defects = sum(1 for d in self.diags if d.level == "error")
+        entry = dict(step=len(out) + 1, source_state=state[:16], instruction="SNAPSHOT", qam="QState",
+                     address=self.p.module, line=None, status="halt" if not defects else "guard", defects=defects)
+        state = hashlib.sha512((state + json.dumps(entry, sort_keys=True)).encode()).hexdigest()
+        entry["output_state"] = state[:16]
+        out.append(entry)
+        return out
+
     def result(self, source_text):
         errors = [d for d in self.diags if d.level == "error"]
         tops = [s for s in self.statements if s["kind"] == "let"]
         status = min((s["status"] for s in self.statements), key=RANK.get, default="proved")
         seed = sorted({x for s in self.statements for x in s["seed"]} | {x for p in self.predictions for x in p["seed"]})
         kernel = sorted({x for s in self.statements for x in s["kernel"]})
+        source_hash = hashlib.sha512(source_text.encode("utf-8")).hexdigest()
         return {
-            "format": "mml2-plan/1",
+            "format": "mml2-plan/2",
             "module": self.p.module, "version": self.p.version,
-            "source_sha512": hashlib.sha512(source_text.encode("utf-8")).hexdigest(),
+            "source_sha512": source_hash,
             "kernel": self.env.kernel_name, "kernel_sealed": self.env.kernel_sealed,
             "register": self.env.register_name,
             "ok": not errors,
@@ -828,8 +888,10 @@ class Checker:
             "requests": self.requests,
             "postconditions": self.postconditions,
             "predictions": self.predictions,
-            "scope": "Bookkeeping only: frames, status, inputs, kernel, blindness. No physics is checked and no "
-                     "open problem (OP1-OP5, C5, C6/T2) is closed by a passing program.",
+            "ledger": self.ledger(source_hash),
+            "scope": "Router layer only (Companion prop:v3360-r16-machine-content-separation): frames, status, inputs, "
+                     "kernel, blindness. No physics is checked and no open problem (OP1-OP5, C5, C6/T2) is closed "
+                     "by a passing program.",
         }
 
 
