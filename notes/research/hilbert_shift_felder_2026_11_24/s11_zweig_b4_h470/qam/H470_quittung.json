@@ -1,0 +1,112 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "9eccfe26f428439defe5dae9d92384172c48ee0d34c860c41c1c0cda79598120a12633a41d48ac90cd101e72e10bc06e75ea46277c1f91d69e83582e249c2180",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H470",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/Ergebnis_H470.md",
+    "role": "ergebnis",
+    "sha256": "a781c13ecd3fb893b0457a84cc24397439a6881c7b124d531253ce18f565e2bb",
+    "found": "a781c13ecd3fb893b0457a84cc24397439a6881c7b124d531253ce18f565e2bb"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/Vorab_H470.md",
+    "role": "vorab",
+    "sha256": "801256299ecf49f9c259f746336d906df1ae0623a9beeac17b6fd4d60685407f",
+    "found": "801256299ecf49f9c259f746336d906df1ae0623a9beeac17b6fd4d60685407f"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700_out.txt",
+    "role": "output",
+    "sha256": "f2506689e54c0788a815772b05c6884323d4ff56b232832f597bcf9c7cd4756c",
+    "found": "f2506689e54c0788a815772b05c6884323d4ff56b232832f597bcf9c7cd4756c"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700_s11_b4_h470.py",
+    "role": "script",
+    "sha256": "26282483195ec650969a0f6e20343417cb2d9dc6de525de4b9523b3dde7839f1",
+    "found": "26282483195ec650969a0f6e20343417cb2d9dc6de525de4b9523b3dde7839f1"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "6506e825514f93150f5e98ab8b5f239ae50df2b1a90e39dc78d347ee3c6946d7",
+    "found": "6506e825514f93150f5e98ab8b5f239ae50df2b1a90e39dc78d347ee3c6946d7"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a9eef4a21e5a73981cd74a88d5bda6ac09acf8c1f936bd5d327992c192cf99b1",
+    "found": "a9eef4a21e5a73981cd74a88d5bda6ac09acf8c1f936bd5d327992c192cf99b1"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zweig_lage_h378/k606_out.txt",
+    "role": "output",
+    "sha256": "463016c441477eb43f8ca1024a9abaa4f377d52046cb2dbae4317f4487aecc1b",
+    "found": "463016c441477eb43f8ca1024a9abaa4f377d52046cb2dbae4317f4487aecc1b"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/zweig_lage_h378/k606_zweig_lage.wl",
+    "role": "gegenprobe",
+    "sha256": "ac15e6c839a24bc9b9997c9015d8ae75d4c8bf918e31aee7fd40b5ebc1b4bbb4",
+    "found": "ac15e6c839a24bc9b9997c9015d8ae75d4c8bf918e31aee7fd40b5ebc1b4bbb4"
+   }
+  ],
+  "verdict": {
+   "line": "widerlegt (Vorab-Notiz vor der Rechnung; teilweise nicht blind). Der Urteilsvorschlag wird übernommen. K1 erfüllt in der Form „Unabhängigkeit“: In allen 100 800 Zeilen gilt σX = ℓ·s·sign(sin 6δX) (Python 8·10⁻¹⁵, Wolfram symbolisch exakt); der Drehsinn εX und die Klasse j gehen nicht ein. K2 verletzt: σRe·σIm = σrel gilt in genau 50 % der 161 280 Paarzeilen; das Produkt hängt nur an sR·sI·sign(sin 6δRe)·sign(sin 6δIm), also am Re-Zweig π/6 ∓ φ, nicht an σrel. K3 verletzt: Unter B4 (Z01, ein g, j = 0), S6 und S8 sind beide Re-Zweige mit σrel = +1 verträglich; π/6 − φ folgt nur aus σRe = σIm selbst (Zweig-Rolle von S11) oder aus den Daten. K4: reelle Form unter B4 nicht erzwungen (H414 bestätigt; neu nur: Z01 hat bei den Datenwerten keine antilineare Selbstsymmetrie A∘K, 0 von 1344).",
+   "class": "widerlegt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/Ergebnis_H470.md": "f736bed6",
+    "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/Vorab_H470.md": "f736bed6",
+    "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700_out.txt": "f736bed6",
+    "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700_s11_b4_h470.py": "f736bed6",
+    "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700b_gegenprobe.wl": "f736bed6",
+    "notes/research/hilbert_shift_felder_2026_11_24/s11_zweig_b4_h470/k700b_out.txt": "f736bed6",
+    "notes/research/hilbert_shift_felder_2026_11_24/zweig_lage_h378/k606_out.txt": "1591dcd4",
+    "notes/research/hilbert_shift_felder_2026_11_24/zweig_lage_h378/k606_zweig_lage.wl": "1591dcd4"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "ac606d4a80dba2c849a6edcdb6cd3c8824ace7d3ef9d5960cd27296afbf4dc52289e41276bbf68c2f34036d8976ee2d8ad20677144e261e258806e5a4d96209b"
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "38f00fb54d45a8bf02d7c80a760c44e6ff8449f11838823ccfd142b65620b6cbd90e6917412b4ba695203f147f6a640c44b676b559d8568371cf91e9095e7aff",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H303",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Ergebnis_H303_Hopf_Luecke_Massenterm.md",
+    "role": "ergebnis",
+    "sha256": "f955818a7a0e57af460baf18a2f583faf64205ca579d20a14da629a0d49116a7",
+    "found": "f955818a7a0e57af460baf18a2f583faf64205ca579d20a14da629a0d49116a7"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Vorab_H303_Hopf_Luecke_Massenterm.md",
+    "role": "vorab",
+    "sha256": "aac1f3106ce689942bbd882cb6758168012af5d8b45ae9edcfb64d035a836c52",
+    "found": "aac1f3106ce689942bbd882cb6758168012af5d8b45ae9edcfb64d035a836c52"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520_out.txt",
+    "role": "output",
+    "sha256": "8db479a1adff6d62fd9da45019b49d11d9c13cecbf126ac18b4849df283f8d10",
+    "found": "8db479a1adff6d62fd9da45019b49d11d9c13cecbf126ac18b4849df283f8d10"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520_out_lauf1_anzeige.txt",
+    "role": "output",
+    "sha256": "d403ab1caee5a84be02dd81770b222a3fbbd0894763156b8eddd0861655a518a",
+    "found": "d403ab1caee5a84be02dd81770b222a3fbbd0894763156b8eddd0861655a518a"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520_test_h303.py",
+    "role": "script",
+    "sha256": "bfd7e2cbf641c3c9273acdde74d40724a0c599bec6b298180e01cd771d5f6470",
+    "found": "bfd7e2cbf641c3c9273acdde74d40724a0c599bec6b298180e01cd771d5f6470"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "6d9c84661cf08561631e82e58fad27238cd5fd733a39917f9099bb5b2335c8f2",
+    "found": "6d9c84661cf08561631e82e58fad27238cd5fd733a39917f9099bb5b2335c8f2"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "43664efbe10f470ee850b4dc8a571fb11294ec968c5a7043a1b27f452ddc1202",
+    "found": "43664efbe10f470ee850b4dc8a571fb11294ec968c5a7043a1b27f452ddc1202"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt teilweise (nach der Vorab-Regel: A2 und A3 gelten exakt, keine Zahl folgt ohne neue Setzung).",
+   "class": "trägt teilweise"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Ergebnis_H303_Hopf_Luecke_Massenterm.md": "4c2c226e",
+    "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/Vorab_H303_Hopf_Luecke_Massenterm.md": "065ad765",
+    "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520_out.txt": "4c2c226e",
+    "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520_out_lauf1_anzeige.txt": "4c2c226e",
+    "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520_test_h303.py": "4c2c226e",
+    "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520b_gegenprobe.wl": "4c2c226e",
+    "notes/research/hilbert_shift_felder_2026_11_24/hopf_luecke_massenterm_h303/k520b_out.txt": "4c2c226e"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "bc3a5d51982cffd6d2c90448cb66fa3ed57e8d4da85fc7cec5bd2deae510ef2bc61f8e3237c66680d1e32781b7d83a93f848b3ec024d77855ba35077f4fc787b"
+}

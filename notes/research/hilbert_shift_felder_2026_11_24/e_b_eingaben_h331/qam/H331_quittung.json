@@ -1,0 +1,119 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "ea5393cdddf5df58662bfebe8fb580d7d687a5ed5a8a610346997fd886f0dde27e74984bdf7bfbf2d82957c09925e72e7e720cee63a5035410090724b96801a2",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H331",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/Ergebnis_H331_E_B_Eingaben.md",
+    "role": "ergebnis",
+    "sha256": "7350663c0222169f3e069f75fc735eb16d73b2f20a24c810b0e138904536eb0f",
+    "found": "7350663c0222169f3e069f75fc735eb16d73b2f20a24c810b0e138904536eb0f"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/Vorab_H331_E_B_Eingaben.md",
+    "role": "vorab",
+    "sha256": "deabdb77300055672a1dadde1f74146588032d85bfecf99d7248468d29bd32d2",
+    "found": "deabdb77300055672a1dadde1f74146588032d85bfecf99d7248468d29bd32d2"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558_out.txt",
+    "role": "output",
+    "sha256": "d993224f324e97a25d4b1728127c24d18c1edadd0e1fe372f515e33ba714705b",
+    "found": "d993224f324e97a25d4b1728127c24d18c1edadd0e1fe372f515e33ba714705b"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558_test_h331.py",
+    "role": "script",
+    "sha256": "59fed078376db027c8fc04bb79079634374a2b353b371142cb26c15480da49ca",
+    "found": "59fed078376db027c8fc04bb79079634374a2b353b371142cb26c15480da49ca"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "af6e744df2955ef408ecee2cfb29e28f2d1092515f6585038e1e2a2053a8f4f9",
+    "found": "af6e744df2955ef408ecee2cfb29e28f2d1092515f6585038e1e2a2053a8f4f9"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "3866570dae557ea3323d4d90f1b214c12463465b8da252b0113ba6647cb8b5c5",
+    "found": "3866570dae557ea3323d4d90f1b214c12463465b8da252b0113ba6647cb8b5c5"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558c_nachtrag.py",
+    "role": "nachtrag",
+    "sha256": "f698ce03dea612fb8d2403fd29ba5f9bf972ef0b2bd270d90ae9c8258fdf0591",
+    "found": "f698ce03dea612fb8d2403fd29ba5f9bf972ef0b2bd270d90ae9c8258fdf0591"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558c_out.txt",
+    "role": "nachtrag",
+    "sha256": "7cb30ca165547b44a16d8f3b5fabb74ac59a480a9883363c6cf124a73ea1a504",
+    "found": "7cb30ca165547b44a16d8f3b5fabb74ac59a480a9883363c6cf124a73ea1a504"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558c_out_lauf1.txt",
+    "role": "nachtrag",
+    "sha256": "33894a76ec6cb3cffeb6bdc46c42ad7b955db05dc8b3e9278fc749b864fbe31a",
+    "found": "33894a76ec6cb3cffeb6bdc46c42ad7b955db05dc8b3e9278fc749b864fbe31a"
+   }
+  ],
+  "verdict": {
+   "line": "späterer Berichtigung). Urteil: trägt teilweise (K1 erfüllt, K2a und K2b nicht; so erwartet). Die Zahlen des ersten Laufs waren blind.",
+   "class": "trägt teilweise"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/Ergebnis_H331_E_B_Eingaben.md": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/Vorab_H331_E_B_Eingaben.md": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558_out.txt": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558_test_h331.py": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558b_gegenprobe.wl": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558b_out.txt": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558c_nachtrag.py": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558c_out.txt": "5d088895",
+    "notes/research/hilbert_shift_felder_2026_11_24/e_b_eingaben_h331/k558c_out_lauf1.txt": "5d088895"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "a2d025f4596307c572fe286f0a71a02965ee7bbc997d81abd18c70c45fd6eff15aaa7aa6ba118dec9590eb85515a4176aada771bb5d15be182fff003b7086455"
+}

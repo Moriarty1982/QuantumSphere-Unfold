@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "016efc8b2b707c8e41f1de00743a5e9cd7e2e6bed0f4631133a9a237ace6e196c42c077d3d1daeb36e0e048c2522d4c722dccb51f71685a92e3115c2bbe032b7",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H350",
+  "files": [
+   {
+    "path": "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/Ergebnis_H350_Casimir_Bruecke.md",
+    "role": "ergebnis",
+    "sha256": "34440780e28a81873a6b0acbae0cdb7e5d20f956dc025a5e6704f4423e542b7d",
+    "found": "34440780e28a81873a6b0acbae0cdb7e5d20f956dc025a5e6704f4423e542b7d"
+   },
+   {
+    "path": "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/Vorab_H350_Casimir_Bruecke.md",
+    "role": "vorab",
+    "sha256": "c3f37649b2a1ec272efd4d2870b0e258e68b2b5d79636cfa8865bbc89485dc89",
+    "found": "c3f37649b2a1ec272efd4d2870b0e258e68b2b5d79636cfa8865bbc89485dc89"
+   },
+   {
+    "path": "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577_out.txt",
+    "role": "output",
+    "sha256": "78c4499175aac9a6c757d638c25a240189ccb33b58c74a3d55cabe13ab1db649",
+    "found": "78c4499175aac9a6c757d638c25a240189ccb33b58c74a3d55cabe13ab1db649"
+   },
+   {
+    "path": "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577_test_h350.py",
+    "role": "script",
+    "sha256": "bd4faa3695c7994f600394c618e06fc334cb8d911c46715342c23ccccc72370b",
+    "found": "bd4faa3695c7994f600394c618e06fc334cb8d911c46715342c23ccccc72370b"
+   },
+   {
+    "path": "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "fa5709766f008d4564656e6ace02f7e5515a2c5601a1b93395a11862f3a4c37d",
+    "found": "fa5709766f008d4564656e6ace02f7e5515a2c5601a1b93395a11862f3a4c37d"
+   },
+   {
+    "path": "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1700bf45abec48ea0a869a4ccb818a4e2c14f86425bf6728ee25f5aea46d11c6",
+    "found": "1700bf45abec48ea0a869a4ccb818a4e2c14f86425bf6728ee25f5aea46d11c6"
+   }
+  ],
+  "verdict": {
+   "line": "Widerlegt nach der Vorab-Regel: Planck-Spalt und Masse aus M zugleich geben allein keinen zulässigen Austauschterm. Die Idee I8 bleibt bestehen,",
+   "class": "widerlegt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/Ergebnis_H350_Casimir_Bruecke.md": "298e77c7",
+    "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/Vorab_H350_Casimir_Bruecke.md": "298e77c7",
+    "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577_out.txt": "298e77c7",
+    "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577_test_h350.py": "298e77c7",
+    "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577b_gegenprobe.wl": "298e77c7",
+    "notes/research/gedankenexperiment_proben_2026_11_26/casimir_bruecke_h350/k577b_out.txt": "298e77c7"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "3cc5bd3fd52fbdb8736a0a6ea134660333946e1d97ef4edaf544a23bd80bf726dd7d5426e066949157c41c7527d74e775726307ec4a94378b6f3876bf30f7a30"
+}

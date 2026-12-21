@@ -1,0 +1,106 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "39a6395d79e1b6051cab98bea4bfe02485c0b886989d402a27d401362e326e562ae5fb4b8eeabf394f004d387ace9e1eada32a2a3c3004b79d7913f01b5138fa",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "cross-check script without its output",
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H619",
+  "files": [
+   {
+    "path": "notes/research/quasikristall_lichtlinie_h619/Ergebnis_H619_Quasikristall_Lichtlinie.md",
+    "role": "ergebnis",
+    "sha256": "3bddb2f0c19ff80b2f44017cd7b2e357a270bc19ad0aa35b9c0031ab24a36ed8",
+    "found": "3bddb2f0c19ff80b2f44017cd7b2e357a270bc19ad0aa35b9c0031ab24a36ed8"
+   },
+   {
+    "path": "notes/research/quasikristall_lichtlinie_h619/Vorab_H619_Quasikristall_Lichtlinie.md",
+    "role": "vorab",
+    "sha256": "17086c4d0dd4ae7f566ac6f74c77fd9e7f13e8a44ac6741231bb8ed1b4e4b341",
+    "found": "17086c4d0dd4ae7f566ac6f74c77fd9e7f13e8a44ac6741231bb8ed1b4e4b341"
+   },
+   {
+    "path": "notes/research/quasikristall_lichtlinie_h619/k892_out.txt",
+    "role": "output",
+    "sha256": "3e71bd5523bd54040ab439b05149c89a493d1b34a88dd8f2bdc67076a9852e88",
+    "found": "3e71bd5523bd54040ab439b05149c89a493d1b34a88dd8f2bdc67076a9852e88"
+   },
+   {
+    "path": "notes/research/quasikristall_lichtlinie_h619/k892_test_h619.py",
+    "role": "script",
+    "sha256": "d04336a5cf5aee50da70c1e51acbe501a78083adae6b5d347b076bc611bb4356",
+    "found": "d04336a5cf5aee50da70c1e51acbe501a78083adae6b5d347b076bc611bb4356"
+   },
+   {
+    "path": "notes/research/quasikristall_lichtlinie_h619/k892b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "cbafd78caa6521b2aeb3cbeccbbb991c573ba7e51b6031d3f3c72b9155e63107",
+    "found": "cbafd78caa6521b2aeb3cbeccbbb991c573ba7e51b6031d3f3c72b9155e63107"
+   },
+   {
+    "path": "notes/research/quasikristall_lichtlinie_h619/k892c_gegenprobe.py",
+    "role": "nachtrag",
+    "sha256": "a9a5a6417218c9319775f06d45c5c2200ad3bd2d3a0d72a5a835637b87d48ce7",
+    "found": "a9a5a6417218c9319775f06d45c5c2200ad3bd2d3a0d72a5a835637b87d48ce7"
+   },
+   {
+    "path": "notes/research/quasikristall_lichtlinie_h619/k892c_out.txt",
+    "role": "nachtrag",
+    "sha256": "f666150d498d421b5823c05b5024f53a3075cd462a5ab0acde5c6c03d119aeb3",
+    "found": "f666150d498d421b5823c05b5024f53a3075cd462a5ab0acde5c6c03d119aeb3"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: trägt (nach der Vorab-Regel: a und b erfüllt, c(i) und c(ii) erfüllt; c(iii) ist Bezug, nicht neu gerechnet).",
+   "class": "trägt"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/quasikristall_lichtlinie_h619/Ergebnis_H619_Quasikristall_Lichtlinie.md": null,
+    "notes/research/quasikristall_lichtlinie_h619/Vorab_H619_Quasikristall_Lichtlinie.md": null,
+    "notes/research/quasikristall_lichtlinie_h619/k892_out.txt": null,
+    "notes/research/quasikristall_lichtlinie_h619/k892_test_h619.py": null,
+    "notes/research/quasikristall_lichtlinie_h619/k892b_gegenprobe.wl": null,
+    "notes/research/quasikristall_lichtlinie_h619/k892c_gegenprobe.py": null,
+    "notes/research/quasikristall_lichtlinie_h619/k892c_out.txt": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "7cc3aa1eff3ef560a75a4f8ab52945bd554f83029294aac1d61cf6619db530baaf22da63d7101f1603222b80b9b081da9a400cb5decf56e476d8ad5fb1bc4365"
+}

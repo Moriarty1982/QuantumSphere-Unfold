@@ -1,0 +1,103 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "6adfc67b7134c1bcbbd31f4bd58c90669bd053b1c075db1cc1e8ec89f8259930aca768399cc11f2688636ca570f772675272b93b656fbbce6b0d144dfd67c61e",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "result note names no verdict (line with 'Urteil')",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H189",
+  "files": [
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/Ergebnis_H189_Bewegtes_Vakuum_und_Quarkmassen.md",
+    "role": "ergebnis",
+    "sha256": "73a5c94372b641a2b029a7d95c2ffe2f7309a5b3fc5ca52e439e7fc09633917e",
+    "found": "73a5c94372b641a2b029a7d95c2ffe2f7309a5b3fc5ca52e439e7fc09633917e"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/Vorab_Notiz_H189_Bewegtes_Vakuum_und_Quarkmassen.md",
+    "role": "vorab",
+    "sha256": "62f9028deae0e2ffc9a95ae293a68ed79dc0a81fe5c1837a6af04f830915f431",
+    "found": "62f9028deae0e2ffc9a95ae293a68ed79dc0a81fe5c1837a6af04f830915f431"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392_g.npy",
+    "role": "output",
+    "sha256": "42dc2fb35cfbe415996ea016b1efdea49fc0fbf9d0fe7dd9bd1e39ecc10e85a8",
+    "found": "42dc2fb35cfbe415996ea016b1efdea49fc0fbf9d0fe7dd9bd1e39ecc10e85a8"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392_out.txt",
+    "role": "output",
+    "sha256": "cd2e4d414ac0d68b69442aaa0313b6b279caa3b5e56275927ab7371cf50780ec",
+    "found": "cd2e4d414ac0d68b69442aaa0313b6b279caa3b5e56275927ab7371cf50780ec"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392_test_h189.py",
+    "role": "script",
+    "sha256": "f5c45bc2bb804abc17b829d39321fd384421b8b7a464f0705fc3a4f5c10ec7c7",
+    "found": "f5c45bc2bb804abc17b829d39321fd384421b8b7a464f0705fc3a4f5c10ec7c7"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e8932e012985cefc0611ccaaf58c2e1ee8fb14b41598eb5b62d1dbcdc166f1d3",
+    "found": "e8932e012985cefc0611ccaaf58c2e1ee8fb14b41598eb5b62d1dbcdc166f1d3"
+   },
+   {
+    "path": "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a013323fd29e95e10b8f0e78fe14e4c94854cbce5be6500cd957a550276f4d83",
+    "found": "a013323fd29e95e10b8f0e78fe14e4c94854cbce5be6500cd957a550276f4d83"
+   }
+  ],
+  "verdict": null,
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/Ergebnis_H189_Bewegtes_Vakuum_und_Quarkmassen.md": "3194e53f",
+    "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/Vorab_Notiz_H189_Bewegtes_Vakuum_und_Quarkmassen.md": "3194e53f",
+    "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392_g.npy": "3194e53f",
+    "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392_out.txt": "3194e53f",
+    "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392_test_h189.py": "3194e53f",
+    "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392b_gegenprobe.wl": "3194e53f",
+    "notes/research/hilbert_shift_felder_2026_11_24/bewegtes_vakuum_h189/k392b_out.txt": "3194e53f"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "1fe1a6708cf2306b311ea83b7e4d029cc63ac85e34142821e3284d7eb8b1ba5c30ce61b4181c2efdca9fd59f69863ecd9a2a5015eb7c82b02e9664ef23442059"
+}

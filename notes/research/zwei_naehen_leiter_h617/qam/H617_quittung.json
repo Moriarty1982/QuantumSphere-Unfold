@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "3aa322c75eda948b69921424926addb64dede529fd94600f009b11c6450e172a8f330ef17e79a92eb083fb636f442bd6ef00332c71715b6d56dd9aaadf85bcaf",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H617",
+  "files": [
+   {
+    "path": "notes/research/zwei_naehen_leiter_h617/Ergebnis_H617_Zwei_Naehen_Leiter.md",
+    "role": "ergebnis",
+    "sha256": "4a438dae8c2c520639376802bfb84469c3a62d5119749cfbc0a149dd569c29e1",
+    "found": "4a438dae8c2c520639376802bfb84469c3a62d5119749cfbc0a149dd569c29e1"
+   },
+   {
+    "path": "notes/research/zwei_naehen_leiter_h617/Vorab_H617_Zwei_Naehen_Leiter.md",
+    "role": "vorab",
+    "sha256": "15a96718a3bca626fccace9414a659a96ea05ede0858cf8544f2f4c4f034ea0c",
+    "found": "15a96718a3bca626fccace9414a659a96ea05ede0858cf8544f2f4c4f034ea0c"
+   },
+   {
+    "path": "notes/research/zwei_naehen_leiter_h617/k890_out.txt",
+    "role": "output",
+    "sha256": "0ba557b3214b7015ff4e1a33608a9be68c3affdbbf5de4d61ae292e56a3ff676",
+    "found": "0ba557b3214b7015ff4e1a33608a9be68c3affdbbf5de4d61ae292e56a3ff676"
+   },
+   {
+    "path": "notes/research/zwei_naehen_leiter_h617/k890_test_h617.py",
+    "role": "script",
+    "sha256": "6a96057b0726aa55c9e0595b15f1d63598514ed1156ac603178adc743bbc1030",
+    "found": "6a96057b0726aa55c9e0595b15f1d63598514ed1156ac603178adc743bbc1030"
+   },
+   {
+    "path": "notes/research/zwei_naehen_leiter_h617/k890b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "dc341616c5b9f46ccf96d6b01ac5ebf15cb879c2a4e8a025552ac3cadcc38b82",
+    "found": "dc341616c5b9f46ccf96d6b01ac5ebf15cb879c2a4e8a025552ac3cadcc38b82"
+   },
+   {
+    "path": "notes/research/zwei_naehen_leiter_h617/k890b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "0f1b86d3c939ee09a08db12cae7669eb913af5d2c001cb33131f3967ed56ed31",
+    "found": "0f1b86d3c939ee09a08db12cae7669eb913af5d2c001cb33131f3967ed56ed31"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt teilweise nach Wortlaut der Vorab-Regel (ein Treffer in b), in der Sache widerlegt. Der einzige Treffer (s = ½) liegt zwischen den",
+   "class": "trägt teilweise"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/zwei_naehen_leiter_h617/Ergebnis_H617_Zwei_Naehen_Leiter.md": "042a612d",
+    "notes/research/zwei_naehen_leiter_h617/Vorab_H617_Zwei_Naehen_Leiter.md": "042a612d",
+    "notes/research/zwei_naehen_leiter_h617/k890_out.txt": "042a612d",
+    "notes/research/zwei_naehen_leiter_h617/k890_test_h617.py": "042a612d",
+    "notes/research/zwei_naehen_leiter_h617/k890b_gegenprobe.wl": "042a612d",
+    "notes/research/zwei_naehen_leiter_h617/k890b_out.txt": "042a612d"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "cf0bc4dcda88ff0703620d87580e475a1f7b82d3f20668ab7a9bb3346e8c796edf99b1a46b0231611d6635888a299f8a7bd9ee17ff154ca96af023f542782446"
+}

@@ -95,6 +95,11 @@ nachholen oder offen in der Ergebnis-Notiz vermerken. Ohne Gegenprobe nur mit `-
 Commit wie die Ergebnis-Notiz mitnehmen; die CI prüft ihn (`htest_record verify`, `qamcheck`). Die Quittung ist Buchführung, keine
 Herleitung, und schließt kein offenes Problem.
 
+Die Tests vor dem 21.12.2026 (H1 bis H619) sind mit `python -m qam.tools.htest_record backfill` nachgetragen (Entscheidung des Autors
+vom 21.12.2026: nur Hashes und Urteil). Ihre Quittungen stehen auf `guard` und nennen die offenen Punkte: kein Blindheits-Kopf, kein
+Wertevergleich Python ↔ Wolfram, zum Teil keine Gegenprobe oder kein maschinenlesbares Urteil. Wer einen dieser Punkte für einen alten
+Test schließt, erzeugt dessen Akte mit `make ... --compare vergleich.json` neu; die alte Ergebnis-Notiz bleibt unverändert.
+
 ## 5. Nachtragen
 - Seed-Liste (`notes/research/Seed_Liste.md`, Maßstab seit H347): In der Vorab-Notiz steht, welchen Eintrag der Test senken könnte; in der
   Ergebnis-Notiz, ob die Zahl der Einträge gesunken, gleich geblieben oder gestiegen ist. Bei einer Änderung die Liste im selben PR fortschreiben.

@@ -1,0 +1,98 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "f83d1905a9d81fea18514fe336c6c5aed66b389d5b706c0c14eb235934a34836f83374d87e0d5457f1f96ce2ff7b7a3b204a3f97d5dfb0d6059703f5422b12d2",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "result note has no blindness header (test/blind/not_blind), hypothese-testen.md section 4",
+  "cross-check hashed only: no values of main computation and cross-check compared (compare is empty)"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H573",
+  "files": [
+   {
+    "path": "notes/research/band_mitwachsender_automat_h573/Ergebnis_H573_Band_mitwachsender_Automat.md",
+    "role": "ergebnis",
+    "sha256": "7eb539c5efea532389b4bcbc4021b65b46f677b115f1ca846da66c5cb58c31ad",
+    "found": "7eb539c5efea532389b4bcbc4021b65b46f677b115f1ca846da66c5cb58c31ad"
+   },
+   {
+    "path": "notes/research/band_mitwachsender_automat_h573/Vorab_H573_Band_mitwachsender_Automat.md",
+    "role": "vorab",
+    "sha256": "0c0445da0c3efb53c7d173e3eabcf65715cbf831af07116bb903fa1a78374248",
+    "found": "0c0445da0c3efb53c7d173e3eabcf65715cbf831af07116bb903fa1a78374248"
+   },
+   {
+    "path": "notes/research/band_mitwachsender_automat_h573/k846_out.txt",
+    "role": "output",
+    "sha256": "423d1fdaafebab3e98fa817d91e7e4fb20f6d62a0d79c8a1531b2914474d8a02",
+    "found": "423d1fdaafebab3e98fa817d91e7e4fb20f6d62a0d79c8a1531b2914474d8a02"
+   },
+   {
+    "path": "notes/research/band_mitwachsender_automat_h573/k846_test_h573.py",
+    "role": "script",
+    "sha256": "163dab379ab04c5a1ca51bd457b181834efaef2b0c7aa6fd6f56c933321dfefb",
+    "found": "163dab379ab04c5a1ca51bd457b181834efaef2b0c7aa6fd6f56c933321dfefb"
+   },
+   {
+    "path": "notes/research/band_mitwachsender_automat_h573/k846b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "d200115508da1aca87773da9559f931448cdde177121879feaa706dc8de1ce87",
+    "found": "d200115508da1aca87773da9559f931448cdde177121879feaa706dc8de1ce87"
+   },
+   {
+    "path": "notes/research/band_mitwachsender_automat_h573/k846b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "fbb2378d401d08211373a80c8bc2df4df51fa89018396a374319d4a3a7876e01",
+    "found": "fbb2378d401d08211373a80c8bc2df4df51fa89018396a374319d4a3a7876e01"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: trägt teilweise nach Wortlaut der Vorab-Regel, für OP1 (k = 4, Drehsinn) negativ. H573a ist erfüllt, H573b ist erfüllt (genau an der Schwelle), H573c-s und H573c-k sind nicht erfüllt. Die Rechnung lebt auf der Spirale der Kette, aber keine Auszeichnung von k = 4 oder des Drehsinns folgt daraus. Teil a ist exakt und nicht blind, Teil b und die Zahlen von Teil c sind blind.",
+   "class": "trägt teilweise"
+  },
+  "blindness": null,
+  "cross_check": "hashed only, no values compared",
+  "comparisons": [],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/band_mitwachsender_automat_h573/Ergebnis_H573_Band_mitwachsender_Automat.md": "5b91b7be",
+    "notes/research/band_mitwachsender_automat_h573/Vorab_H573_Band_mitwachsender_Automat.md": "5b91b7be",
+    "notes/research/band_mitwachsender_automat_h573/k846_out.txt": "5b91b7be",
+    "notes/research/band_mitwachsender_automat_h573/k846_test_h573.py": "5b91b7be",
+    "notes/research/band_mitwachsender_automat_h573/k846b_gegenprobe.wl": "5b91b7be",
+    "notes/research/band_mitwachsender_automat_h573/k846b_out.txt": "5b91b7be"
+   },
+   "vorab_before_computation": null,
+   "note": "Vorab note and computation first appear in the same commit (e.g. a squash merge); the order is not visible here, see the Vorab commit named in the result note"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "04553a7f5143821dfdd1ff160a891bead8ae116dbfad1750e386aded9c3ac68495e788c10f4882de0dd5c1c28955bbc9561aa08a07c4084a78ee1199a52a8816"
+}
