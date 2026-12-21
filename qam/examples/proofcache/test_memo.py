@@ -7,7 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from qam.examples.proofcache.memo import antt_key, step_key
+import json
+
+from qam.examples.proofcache.memo import LibraryHashes, antt_key, antt_parts, step_key, why_changed
 
 ANTT_ARGS = ['nf', '--whole', '--step-limit', '400000000000', '--memory-limit', '256GiB',
              '--process-memory', '4GiB', 'src/StepA.antt', 'value']
@@ -65,6 +67,62 @@ class KeyTest(unittest.TestCase):
         argv2 = list(argv)
         argv2[5] = 'elsewhere/x.object'
         self.assertEqual(step_key(argv2, 's')[0], k3)
+
+
+class LibraryKeyTest(unittest.TestCase):
+    """Schluessel je Bibliothek: Projekt Build haengt LibA ein, LibA haengt LibB ein; LibC liegt daneben."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.cwd = os.getcwd()
+        root = Path(self.tmp.name)
+        for name, mounts in (('LibA', {'LibB': '../LibB'}), ('LibB', {}), ('LibC', {})):
+            (root / name / 'src').mkdir(parents=True)
+            (root / name / 'antt-project.json').write_text(json.dumps({'name': name, 'mounts': mounts}))
+            (root / name / 'src' / 'Lib.antt').write_text(f'value = {name}\n')
+        (root / 'work' / 'src').mkdir(parents=True)
+        (root / 'work' / 'antt-project.json').write_text(json.dumps({'name': 'Build', 'mounts': {'LibA': '../LibA'}}))
+        (root / 'work' / 'src' / 'StepA.antt').write_text('from LibA use value\nvalue = 1\n')
+        self.root = root
+        os.chdir(root / 'work')
+
+    def tearDown(self):
+        os.chdir(self.cwd)
+        self.tmp.cleanup()
+
+    def test_transitive_library_changes_key_and_is_named(self):
+        p1 = antt_parts(ANTT_ARGS, 's')
+        self.assertEqual(sorted(p1['libs']), ['LibA', 'LibB'])
+        (self.root / 'LibB' / 'src' / 'Lib.antt').write_text('value = 2\n')
+        p2 = antt_parts(ANTT_ARGS, 's')
+        self.assertNotEqual(p1, p2)
+        self.assertEqual(why_changed(p1, p2), ['bibliothek:LibB'])
+
+    def test_unmounted_library_and_other_files_keep_key(self):
+        k1 = antt_key(ANTT_ARGS, 's')
+        (self.root / 'LibC' / 'src' / 'Lib.antt').write_text('value = 3\n')
+        (self.root / 'LibA' / 'README.md').write_text('docs\n')
+        self.assertEqual(k1, antt_key(ANTT_ARGS, 's'))
+
+    def test_cached_library_hash_follows_changes(self):
+        cache = LibraryHashes(self.root / 'cache')
+        lib = self.root / 'LibB'
+        h1 = cache(lib)
+        self.assertEqual(h1, cache(lib))
+        f = lib / 'src' / 'Lib.antt'
+        f.write_text('value = 22\n')
+        os.utime(f, ns=(1, 1))
+        self.assertNotEqual(h1, cache(lib))
+        self.assertEqual(cache(lib), LibraryHashes()(lib))
+
+    def test_frozen_hashes_hold_within_one_run(self):
+        frozen = self.root / 'frozen.json'
+        lib = self.root / 'LibB'
+        h1 = LibraryHashes(frozen=frozen)(lib)
+        (lib / 'src' / 'Lib.antt').write_text('value = 23\n')
+        self.assertEqual(LibraryHashes(frozen=frozen)(lib), h1)
+        frozen.unlink()
+        self.assertNotEqual(LibraryHashes(frozen=frozen)(lib), h1)
 
 
 class MemoRunTest(unittest.TestCase):
