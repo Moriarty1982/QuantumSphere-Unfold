@@ -1,0 +1,137 @@
+-- The recipes hs.tower-break and hs.radon-hurwitz (k452, round v4.10.0-r76.1), written in MML 2.
+-- `python -m qam.lang codegen` turns them into qam/recipes/mml2_hs_tower.py (Python recipes for MMA READOUT)
+-- and qam/lang/examples/codegen/hs_tower_gegenprobe.wl (Wolfram counter-check). The hand-written recipes in
+-- qam/recipes/hs_tower.py stay; the generated ones have their own names (append-only).
+-- hs.sedenion-map (H237) is not ported: its search over 2^15 basis subsets and its clique search are a
+-- search program, not a check, and stay hand-written.
+-- Convention (k253, k452, k453): (a,b)(c,d) = (ac - conj(d) b, da + b conj(c)), g = -1 at every wall.
+-- Basis products are e_i e_j = sign(i, j) e_(i xor j); the sign is computed level by level below.
+module hs_tower version "1" kernel v5;
+frame *;
+
+-- one Cayley-Dickson level of e_x e_y at half size h: list[x', y', sign] with e_x e_y = sign * (e_x' e_y' one level down)
+fn cd_step(x: Q, y: Q, h: Q) -> List {
+  return if x < h and y < h then list[x, y, 1]
+    else if x < h then list[y - h, x, 1]
+    else if y < h then list[x - h, y, if y == 0 then 1 else -1]
+    else list[y - h, x - h, if y - h == 0 then -1 else 1];
+}
+-- sign of e_i e_j in HS(5) (32 dimensions); the lower levels are the subalgebras on the low indices
+fn cd_sign(i: Q, j: Q) -> Q {
+  let a = cd_step(i, j, 16);
+  let b = cd_step(a.0, a.1, 8);
+  let c = cd_step(b.0, b.1, 4);
+  let d = cd_step(c.0, c.1, 2);
+  let e = cd_step(d.0, d.1, 1);
+  return a.2 * b.2 * c.2 * d.2 * e.2;
+}
+fn sign_table(size: Q) -> List { return for i in 0..size - 1 collect for j in 0..size - 1 collect cd_sign(i, j); }
+fn s(signs: List, i: Q, j: Q) -> Q { return nth(nth(signs, i), j); }
+-- (L_i L_j + L_j L_i + 2 delta_ij) e_k = dev * e_(i xor j xor k): both orders land on the same basis vector
+fn dev(signs: List, i: Q, j: Q, k: Q) -> Q {
+  return s(signs, j, k) * s(signs, i, xor(j, k)) + s(signs, i, k) * s(signs, j, xor(i, k))
+         + (if i == j then 2 else 0);
+}
+-- all unordered pairs i <= j of imaginary units, in the order of the hand-written recipe
+fn unit_pairs(size: Q) -> List {
+  return flatten(for i in 1..size - 1 collect for j in i..size - 1 collect list[i, j]);
+}
+fn pair_row(signs: List, size: Q, ij: List) -> Record {
+  let devs = for k in 0..size - 1 collect abs(dev(signs, ij.0, ij.1, k));
+  return record{pair: ij, bad: (for d in devs count d != 0) > 0, largest: max(devs)};
+}
+fn level_check(level: Q) -> Record {
+  let size = 2 ^ level;
+  let signs = sign_table(size);
+  let rows = if size > 1 then (for ij in unit_pairs(size) collect pair_row(signs, size, ij)) else list[];
+  let bad = flatten(for r in rows collect (if r.bad then list[r.pair] else list[]));
+  return record{
+    pairs_checked: len(rows),
+    violated_pairs: len(bad),
+    first_violated_pair: if len(bad) > 0 then nth(bad, 0) else none(),
+    max_deviation: if len(rows) > 0 then max(for r in rows collect r.largest) else 0,
+    squares: for i in 1..size - 1 all (for k in 0..size - 1 all s(signs, i, k) * s(signs, i, xor(i, k)) + 1 == 0)
+  };
+}
+fn rho(n: Q) -> Q {
+  let power = (for p in 1..6 count n mod (2 ^ p) == 0);
+  return 8 * ((power - power mod 4) / 4) + 2 ^ (power mod 4);
+}
+
+recipe "mml2.hs.tower-break" (level: Q, require_wave_root?: Bool) {
+  check level mod 1 == 0 and level >= 0 and level <= 5 else reject "level must be an integer with 0 <= level <= 5";
+  premise "The field value lives in the level itself (field rule from k253) and the derivative directions are its units; with general Clifford algebras instead of the level there are Dirac operators in every dimension and nothing stops (Bott period eight, k407; k452, r76.1a).";
+  premise "Dirac principle: every level should have a first-order field equation whose square is the wave equation (local, causal propagation) (k452, r76.1a).";
+  premise "Twist g = -1 at every wall (the division tower; the open assumption of k449, one question instead of one per level) (k452, r76.1a).";
+  let size = 2 ^ level;
+  let checks = for n in 0..5 collect level_check(n);
+  let here = nth(checks, level);
+  let holds = here.violated_pairs == 0;
+  let profile = for n in 0..5 collect record{level: n, dimension: 2 ^ n, holds: nth(checks, n).violated_pairs == 0};
+  let failing = flatten(for r in profile collect (if r.holds then list[] else list[r.level]));
+  let require = has(require_wave_root) and require_wave_root;
+  check not require or holds
+    else guard concat("Physical reading 'first-order field equation as root of the wave equation' requested at HS(",
+                      str(level), ") above O: the Clifford condition fails on the whole algebra (",
+                      str(here.violated_pairs), " of ", str(here.pairs_checked),
+                      " pairs violated). A wave-capable reading needs fewer directions (at most rho(", str(size),
+                      ") - 1 = ", str(rho(size) - 1),
+                      ", H237) or a field value outside the level (general Clifford algebras); neither is supplied by this request.");
+  let result = record{
+    level: level,
+    algebra: nth(list["R", "C", "H", "O", "S (sedenions)", "T (32-dimensional, trigintaduonions)"], level),
+    dimension: size,
+    convention: "(a, b)(c, d) = (a c - conj(d) b, d a + b conj(c)); g = -1 at every wall",
+    basis_products_are_signed_basis_elements: true,
+    imaginary_units: size - 1,
+    condition: "L_i L_j + L_j L_i = -2 delta_ij * 1 on the whole algebra, all unordered pairs i <= j",
+    pairs_checked: here.pairs_checked,
+    clifford_condition_holds: holds,
+    violated_pairs: here.violated_pairs,
+    first_violated_pair: here.first_violated_pair,
+    max_deviation: here.max_deviation,
+    all_left_squares_minus_one: here.squares,
+    wave_root_on_whole_algebra: holds,
+    reading: concat("Dbar D f = Laplace f for every field f exactly if the condition holds (k452); ",
+                    if holds then "the first-order field equation of this level is a root of the wave equation"
+                    else "no first-order field equation of this level squares to the wave equation"),
+    tower_profile: profile,
+    first_failing_level: if len(failing) > 0 then nth(failing, 0) else none(),
+    status: record{
+      mathematics: "derived (exact integer computation)",
+      physical_reading: "set",
+      source: "k452 exploration, not blind; Companion v4.10.0-r76.1",
+      regenerates: "hs.tower-break (qam/recipes/hs_tower.py, k452)",
+      generated_from: "qam/lang/examples/hs_tower.mml2"
+    }
+  };
+  return if level == 0 then join(result, record{note: "HS(0) has no imaginary unit; the condition holds vacuously."})
+    else if level == 5 then join(result, record{note: "HS(5) is beyond the levels computed in k452; it contains S as a subalgebra."})
+    else result;
+}
+
+recipe "mml2.hs.radon-hurwitz" (dimension: Q) {
+  check dimension mod 1 == 0 and dimension >= 1 and dimension <= 64
+    else reject "dimension must be an integer with 1 <= dimension <= 64";
+  premise "Cited theorem, not re-proved: S^(N-1) carries exactly rho(N) - 1 pointwise linearly independent vector fields, rho(2^(4a+b) * odd) = 8a + 2^b (Radon-Hurwitz construction; maximality by Adams 1962); a full frame (parallelizable sphere) exists only for N = 1, 2, 4, 8 (Adams 1960, Hopf invariant one), as cited in k452.";
+  let power = (for p in 1..6 count dimension mod (2 ^ p) == 0);
+  let r = rho(dimension);
+  return record{
+    dimension: dimension,
+    sphere: concat("S^", str(dimension - 1)),
+    decomposition: record{odd_part: dimension / 2 ^ power, two_power: power,
+                          a: (power - power mod 4) / 4, b: power mod 4},
+    rho: r,
+    independent_vector_fields: r - 1,
+    fields_needed_for_full_frame: dimension - 1,
+    full_frame: r == dimension,
+    missing_fields: dimension - r,
+    full_frame_dimensions_up_to_64: flatten(for m in 1..64 collect (if rho(m) == m then list[m] else list[])),
+    status: record{
+      text: "cited theorem (Radon-Hurwitz, Adams); formula evaluated exactly, theorem not re-proved",
+      regenerates: "hs.radon-hurwitz (qam/recipes/hs_tower.py, k452)",
+      generated_from: "qam/lang/examples/hs_tower.mml2"
+    },
+    reading: "the wall between inside and outside is a sphere S^(N-1) in field space (k452, set reading)"
+  };
+}

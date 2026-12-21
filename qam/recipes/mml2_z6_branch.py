@@ -19,6 +19,11 @@ def _check_keys(args, keys):
         raise ValueError(f"Unexpected argument keys {sorted(args)}; expected {keys}")
 
 
+def _check_some_keys(args, required, keys):
+    if not set(required) <= set(args) <= set(keys):
+        raise ValueError(f"Unexpected argument keys {sorted(args)}; required {required}, allowed {keys}")
+
+
 def _param_Q(value, name):
     if type(value) is int:
         if abs(value) >= 10 ** 7:
@@ -45,6 +50,16 @@ def _param_List(value, name):
     if not isinstance(value, list) or len(value) > 10 ** 4:
         raise ValueError(f"{name} must be a list of at most 10000 entries")
     return [_param_Q(x, name) if isinstance(x, (int, str)) and not isinstance(x, bool) else x for x in value]
+
+
+def _param_Any(value, name):
+    if isinstance(value, bool) or isinstance(value, str):
+        return value
+    if type(value) is int:
+        return _param_Q(value, name)
+    if isinstance(value, list):
+        return _param_List(value, name)
+    raise ValueError(f"{name} must be a boolean, an integer, a string or a list")
 
 
 def _true(value):
@@ -107,6 +122,44 @@ def _pi_text(x):
 
 def _str(x):
     return str(x).lower() if isinstance(x, bool) else str(x)
+
+
+def _at(seq, i):
+    if not isinstance(seq, list) or not isinstance(i, F) or i.denominator != 1 or not 0 <= i < len(seq):
+        raise ValueError(f"index {i} out of range")
+    return seq[int(i)]
+
+
+def _sum(seq):
+    return sum(seq, F(0))
+
+
+def _xor(a, b):
+    if a.denominator != 1 or b.denominator != 1 or a < 0 or b < 0:
+        raise ValueError("xor needs nonnegative integers")
+    return F(int(a) ^ int(b))
+
+
+def _concat(*parts):
+    return "".join(parts)
+
+
+def _merge(a, b):
+    return {**a, **b}
+
+
+def _kind(x):
+    if isinstance(x, bool):
+        return "Bool"
+    if isinstance(x, F):
+        return "Q"
+    if isinstance(x, str):
+        return "Str"
+    if isinstance(x, list):
+        return "List"
+    if isinstance(x, dict):
+        return "Record"
+    return "None"
 
 
 def _json(value):

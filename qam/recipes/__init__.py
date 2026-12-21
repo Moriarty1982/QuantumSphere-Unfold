@@ -18,7 +18,8 @@ module in the receipt.  Passing a recipe never closes OP1-OP5, C5 or C6/T2.
 
 import importlib
 
-MODULES = ("prediction_register", "z3_copies", "hs_tower", "h227_masses", "mml2_z6_branch")
+MODULES = ("prediction_register", "z3_copies", "hs_tower", "h227_masses", "mml2_z6_branch", "mml2_z3_recipes",
+           "mml2_hs_tower")
 
 
 def registry():

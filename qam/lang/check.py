@@ -271,7 +271,8 @@ class PiMul:
 
 MAX_STEPS = 10 ** 6
 # pure built-ins added in stage 5 (exact; generated for Python and Wolfram): name -> arity (None = variadic)
-PURE_BUILTINS = {"at": 2, "sum": 1, "xor": 2, "concat": None, "merge": 2, "kind": 1}
+PURE_BUILTINS = {"nth": 2, "sum": 1, "xor": 2, "concat": None, "join": 2, "kind": 1, "flatten": 1, "max": 1, "min": 1,
+                 "none": 0}
 RECIPE_PARAM_TYPES = {"Q", "Str", "Bool", "List", "Any"}
 
 # HC/OP instruction alphabet (Companion def:minimal-mml-hcop-instruction-alphabet, def:hcop-mma-object-types):
@@ -535,7 +536,7 @@ class Checker:
         if decl is None:
             return ty
         if decl.base and ty.base and decl.base != ty.base:
-            if not (decl.base in NUMERIC and ty.base in NUMERIC) and ty.base != "Unknown":
+            if not (decl.base in NUMERIC and ty.base in NUMERIC) and ty.base != "Unknown" and decl.base != "Any":
                 self.err("T1", line, f"`{name}` is declared {decl.base} but is {ty.base}")
         frame = ty.frame
         if decl.frame:
@@ -779,6 +780,8 @@ class Checker:
         if isinstance(n, S.Range):
             tl, vl = self.expr(n.low, scope)
             th, vh = self.expr(n.high, scope)
+            if self.in_recipe and any(isinstance(v, Unknown) for v in (vl, vh)):
+                return replace(meet(tl, th), base="List"), UNKNOWN      # bounds of a recipe are run-time values
             if not all(isinstance(v, Fraction) and v.denominator == 1 for v in (vl, vh)):
                 self.err("L1", n.line, "a range needs integer bounds known at compile time (stage 1)")
                 return replace(meet(tl, th), base="List"), UNKNOWN
@@ -1054,7 +1057,7 @@ class Checker:
                 return t, UNKNOWN
             return replace(t, base="Q"), v[k]
         if isinstance(v, Unknown):
-            return t, UNKNOWN
+            return (replace(t, base="Unknown") if t.base in ("List", "Record", "Any") else t), UNKNOWN
         self.err("T2", n.line, f"`{show(n.target)}` has no field `{n.field}`")
         return t, UNKNOWN
 
@@ -1170,11 +1173,12 @@ class Checker:
     def builtin(self, n, ty, frame, vals):
         """Pure built-ins of stage 5 (exact, also generated for Python and Wolfram)."""
         known = not any(isinstance(v, Unknown) for v in vals)
-        base = {"at": "Unknown", "sum": "Q", "xor": "Q", "concat": "Str", "merge": "Record", "kind": "Str"}[n.fn]
+        base = {"nth": "Unknown", "sum": "Q", "xor": "Q", "concat": "Str", "join": "Record", "kind": "Str",
+                "flatten": "List", "max": "Q", "min": "Q", "none": "Unknown"}[n.fn]
         out = UNKNOWN
         if known:
             try:
-                if n.fn == "at":
+                if n.fn == "nth":
                     seq, i = vals
                     if isinstance(seq, list) and isinstance(i, Fraction) and i.denominator == 1 and 0 <= i < len(seq):
                         out = seq[int(i)]
@@ -1188,9 +1192,15 @@ class Checker:
                 elif n.fn == "concat":
                     if all(isinstance(x, str) for x in vals):
                         out = "".join(vals)
-                elif n.fn == "merge":
+                elif n.fn == "join":
                     if all(isinstance(x, dict) for x in vals):
                         out = {**vals[0], **vals[1]}
+                elif n.fn == "flatten":
+                    if isinstance(vals[0], list) and all(isinstance(x, list) for x in vals[0]):
+                        out = [y for x in vals[0] for y in x]
+                elif n.fn in ("max", "min"):
+                    if isinstance(vals[0], list) and vals[0] and all(isinstance(x, Fraction) for x in vals[0]):
+                        out = (max if n.fn == "max" else min)(vals[0])
                 elif n.fn == "kind":
                     v = vals[0]
                     out = ("Bool" if isinstance(v, bool) else "Q" if isinstance(v, Fraction) else "Str"
@@ -1200,7 +1210,7 @@ class Checker:
                 out = UNKNOWN
         if n.fn == "concat" and len(vals) < 1:
             self.err("T3", n.line, "`concat` needs at least one string")
-        return replace(ty, base=base, frame=frame if n.fn in ("at", "sum") else "*"), out
+        return replace(ty, base=base, frame=frame if n.fn in ("nth", "sum", "max", "min") else "*"), out
 
     def inline(self, n, scope):
         fn = self.fns[n.fn].decl
