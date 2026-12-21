@@ -444,6 +444,9 @@ class WlGen:
                 return f"MemberQ[{b}, {a}]"
             if n.op == "+" and self.listy(n):
                 return f"Join[{a}, {b}]"
+            if n.op == "+":
+                # `+` concatenates lists in MML 2 (as in Python); Wolfram's Plus would add them elementwise
+                return f"mmlPlus[{a}, {b}]"
             return f"({a} {ops[n.op]} {b})"
         if isinstance(n, S.Field):
             key = f"[[{int(n.field) + 1}]]" if n.field.isdigit() else f"[[{wl_string(n.field)}]]"
@@ -590,6 +593,9 @@ def wolfram_file(checker, source_path, source_text, cases):
            'jsonify[x_Association] := jsonify /@ x;',
            'jsonify[x_List] := jsonify /@ x;',
            'jsonify[x_] := x;',
+           '(* `+` of MML 2: lists are concatenated, numbers added *)',
+           'mmlPlus[x_List, y_List] := Join[x, y];',
+           'mmlPlus[x_, y_] := x + y;',
            ""]
     for lines in functions:
         out += lines

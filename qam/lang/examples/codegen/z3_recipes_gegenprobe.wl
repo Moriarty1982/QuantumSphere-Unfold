@@ -6,6 +6,9 @@ jsonify[x_Rational] := ToString[x, InputForm];
 jsonify[x_Association] := jsonify /@ x;
 jsonify[x_List] := jsonify /@ x;
 jsonify[x_] := x;
+(* `+` of MML 2: lists are concatenated, numbers added *)
+mmlPlus[x_List, y_List] := Join[x, y];
+mmlPlus[x_, y_] := x + y;
 
 fisUcopyUindex[vv_] := Module[{},
   ((With[{x$ = vv}, Which[x$ === Null, "None", BooleanQ[x$], "Bool", StringQ[x$], "Str", ListQ[x$], "List", AssociationQ[x$], "Record", True, "Q"]] === "Q") && MemberQ[{(0), (1), (2)}, vv])]
@@ -24,7 +27,7 @@ fcopyUrow[vsigns_, vg_] := Module[{vc},
   <|"assignment" -> vg, "closes" -> vc[["closes"]], "rule_sum_mod3_zero" -> (Mod[Total[vg], (3)] === (0)), "max_squared_residue" -> vc[["max_squared_residue"]]|>]
 
 fclosure[vsigns_, vphases_] := Module[{vbasis, vres, vworst, vtotal, vsinUsq},
-  vbasis = Join[{funit[(0), (16)]}, Table[fu[Part[vphases, vt + 1], funit[(vt + (1)), (8)]], {vt, Range[(0), (2)]}]];
+  vbasis = Join[{funit[(0), (16)]}, Table[fu[Part[vphases, vt + 1], funit[mmlPlus[vt, (1)], (8)]], {vt, Range[(0), (2)]}]];
   vres = Table[fresidue[vsigns, Part[vbasis, ((vt - Mod[vt, (4)]) / (4)) + 1], Part[vbasis, Mod[vt, (4)] + 1], vbasis], {vt, Range[(0), (15)]}];
   vworst = Part[fhalve[fhalve[fhalve[fhalve[vres]]]], (0) + 1];
   vtotal = Mod[Total[vphases], (12)];
@@ -45,7 +48,7 @@ foctonion[vv_] := Module[{},
 
 fprepare[vsigns_, vp_, vq_] := Module[{vzeros, vpq, vd},
   vzeros = Table[{(0), (0)}, {vi, Range[(0), (7)]}];
-  vpq = fsmul[vsigns, (vp + vzeros), (vq + vzeros)];
+  vpq = fsmul[vsigns, mmlPlus[vp, vzeros], mmlPlus[vq, vzeros]];
   vd = fdot[vp, vq];
   <|"p" -> vp, "q" -> vq, "cross" -> Join[{{(0), (0)}}, Table[Part[vpq, vi + 1], {vi, Range[(1), (7)]}]], "d" -> vd, "real_ok" -> (Part[vpq, (0) + 1] === fqneg[vd])|>]
 
@@ -54,9 +57,9 @@ funit[vk_, vn_] := Module[{},
 
 fproductUrow[vsigns_, vma_, vmb_, vprs_] := Module[{vok, vmg, vrow},
   vok = (And @@ Table[fproductUok[vsigns, vma, vmb, vpr], {vpr, vprs}]);
-  vmg = Mod[(-(vma + vmb)), (12)];
+  vmg = Mod[(-mmlPlus[vma, vmb]), (12)];
   vrow = <|"alpha" -> fangleUtext[vma], "beta" -> fangleUtext[vmb], "product_phase" -> fangleUtext[vmg], "identity_holds_exactly" -> vok, "scalar_part" -> StringJoin["-(p.q)[cos(beta-alpha) + sin(beta-alpha) e8], cos = ", fqtext[fcos6[(vmb - vma)]], ", sin = ", fqtext[fsin6[(vmb - vma)]]]|>;
-  If[((Mod[vma, (2)] === (0)) && (Mod[vmb, (2)] === (0))), Join[vrow, <|"copy_alpha" -> Mod[vma, (3)], "copy_beta" -> Mod[vmb, (3)], "copy_product" -> Mod[vmg, (3)], "charge_conserved_mod_3" -> (Mod[((Mod[vma, (3)] + Mod[vmb, (3)]) + Mod[vmg, (3)]), (3)] === (0)), "table" -> StringJoin["V", ToString[(Mod[vma, (3)] + (1)), InputForm], "*V", ToString[(Mod[vmb, (3)] + (1)), InputForm], " -> V", ToString[(Mod[vmg, (3)] + (1)), InputForm]]|>], vrow]]
+  If[((Mod[vma, (2)] === (0)) && (Mod[vmb, (2)] === (0))), Join[vrow, <|"copy_alpha" -> Mod[vma, (3)], "copy_beta" -> Mod[vmb, (3)], "copy_product" -> Mod[vmg, (3)], "charge_conserved_mod_3" -> (Mod[mmlPlus[mmlPlus[Mod[vma, (3)], Mod[vmb, (3)]], Mod[vmg, (3)]], (3)] === (0)), "table" -> StringJoin["V", ToString[mmlPlus[Mod[vma, (3)], (1)], InputForm], "*V", ToString[mmlPlus[Mod[vmb, (3)], (1)], InputForm], " -> V", ToString[mmlPlus[Mod[vmg, (3)], (1)], InputForm]]|>], vrow]]
 
 foctonionUtext[vv_] := Module[{},
   If[(With[{x$ = vv}, Which[x$ === Null, "None", BooleanQ[x$], "Bool", StringQ[x$], "Str", ListQ[x$], "List", AssociationQ[x$], "Record", True, "Q"]] === "Q"), StringJoin["e", ToString[vv, InputForm]], Table[ToString[vc, InputForm], {vc, vv}]]]
@@ -78,7 +81,7 @@ fresidue[vsigns_, vx_, vy_, vbasis_] := Module[{vz, vcs, vr},
   fdot[vr, vr]]
 
 fhalve[vxs_] := Module[{},
-  Table[fqmax[Part[vxs, ((2) * vt) + 1], Part[vxs, (((2) * vt) + (1)) + 1]], {vt, Range[(0), ((Length[vxs] / (2)) - (1))]}]]
+  Table[fqmax[Part[vxs, ((2) * vt) + 1], Part[vxs, mmlPlus[((2) * vt), (1)] + 1]], {vt, Range[(0), ((Length[vxs] / (2)) - (1))]}]]
 
 fsin6[vm_] := Module[{vk, vtable},
   vk = Mod[vm, (12)];
@@ -86,7 +89,7 @@ fsin6[vm_] := Module[{vk, vtable},
   If[(vk < (6)), Part[vtable, vk + 1], fqneg[Part[vtable, (vk - (6)) + 1]]]]
 
 fqmul[vx_, vy_] := Module[{},
-  {((vx[[1]] * vy[[1]]) + (((3) * vx[[2]]) * vy[[2]])), ((vx[[1]] * vy[[2]]) + (vx[[2]] * vy[[1]]))}]
+  {mmlPlus[(vx[[1]] * vy[[1]]), (((3) * vx[[2]]) * vy[[2]])], mmlPlus[(vx[[1]] * vy[[2]]), (vx[[2]] * vy[[1]])]}]
 
 fqtext[vx_] := Module[{},
   If[(vx[[2]] === (0)), ToString[vx[[1]], InputForm], If[(vx[[1]] === (0)), StringJoin[ToString[vx[[2]], InputForm], "*sqrt3"], StringJoin[ToString[vx[[1]], InputForm], If[(vx[[2]] > (0)), "+", "-"], ToString[Abs[vx[[2]]], InputForm], "*sqrt3"]]]]
@@ -102,7 +105,7 @@ fqneg[vx_] := Module[{},
 
 fproductUok[vsigns_, vma_, vmb_, vpr_] := Module[{vlhs, vbase, vrhs},
   vlhs = fsmul[vsigns, fu[vma, vpr[["p"]]], fu[vmb, vpr[["q"]]]];
-  vbase = fu[Mod[(-(vma + vmb)), (12)], vpr[["cross"]]];
+  vbase = fu[Mod[(-mmlPlus[vma, vmb]), (12)], vpr[["cross"]]];
   vrhs = Table[If[(vidx === (0)), fqsub[Part[vbase, (0) + 1], fqmul[vpr[["d"]], fcos6[(vmb - vma)]]], If[(vidx === (8)), fqsub[Part[vbase, (8) + 1], fqmul[vpr[["d"]], fsin6[(vmb - vma)]]], Part[vbase, vidx + 1]]], {vidx, Range[(0), (15)]}];
   ((vlhs === vrhs) && vpr[["real_ok"]])]
 
@@ -142,7 +145,7 @@ rmml2Uz3UcopyUrule[args_Association] := Block[{obligations = {}, premises = {}},
   vassignment = Lookup[args, "assignment", Null];
   venumerate = Lookup[args, "enumerate", Null];
   vphases = Lookup[args, "phases", Null];
-  If[!TrueQ[(((If[KeyExistsQ[args, "assignment"], (1), (0)] + If[KeyExistsQ[args, "enumerate"], (1), (0)]) + If[KeyExistsQ[args, "phases"], (1), (0)]) === (1))], Throw["reject: " <> "give exactly one of assignment, enumerate, phases", "reject"]];
+  If[!TrueQ[(mmlPlus[mmlPlus[If[KeyExistsQ[args, "assignment"], (1), (0)], If[KeyExistsQ[args, "enumerate"], (1), (0)]], If[KeyExistsQ[args, "phases"], (1), (0)]] === (1))], Throw["reject: " <> "give exactly one of assignment, enumerate, phases", "reject"]];
   If[!TrueQ[((!KeyExistsQ[args, "enumerate"]) || venumerate)], Throw["reject: " <> "enumerate must be true", "reject"]];
   If[!TrueQ[((!KeyExistsQ[args, "assignment"]) || ((Length[vassignment] === (3)) && (And @@ Table[fisUcopyUindex[vv], {vv, vassignment}])))], Throw["reject: " <> "assignment must be a list of three copy indices 0, 1 or 2", "reject"]];
   If[!TrueQ[((!KeyExistsQ[args, "phases"]) || ((Length[vphases] === (3)) && (And @@ Table[fisUgridUangle[vv], {vv, vphases}])))], Throw["reject: " <> "phases must be a list of three angles (units of pi, multiples of 1/6)", "reject"]];
@@ -185,7 +188,7 @@ rmml2Uz3UproductUrule[args_Association] := Block[{obligations = {}, premises = {
   vrows = Table[fproductUrow[vsigns, vab[[1]], vab[[2]], vprs], {vab, vangles}];
   vfailures = Count[Table[(!vr[["identity_holds_exactly"]]), {vr, vrows}], True];
   If[!TrueQ[(vfailures === (0))], AppendTo[obligations, StringJoin["Product rule of H241 fails exactly for ", ToString[vfailures, InputForm], " angle pair(s)"]]];
-  If[!TrueQ[(And @@ Table[(((Mod[vab[[1]], (2)] === (1)) || (Mod[vab[[2]], (2)] === (1))) || (Mod[((vab[[1]] + vab[[2]]) + Mod[(-(vab[[1]] + vab[[2]])), (12)]), (3)] === (0))), {vab, vangles}])], AppendTo[obligations, "Copy charge k1+k2+k3 = 0 (mod 3) violated"]];
+  If[!TrueQ[(And @@ Table[(((Mod[vab[[1]], (2)] === (1)) || (Mod[vab[[2]], (2)] === (1))) || (Mod[mmlPlus[mmlPlus[vab[[1]], vab[[2]]], Mod[(-mmlPlus[vab[[1]], vab[[2]]]), (12)]], (3)] === (0))), {vab, vangles}])], AppendTo[obligations, "Copy charge k1+k2+k3 = 0 (mod 3) violated"]];
   result = <|"recipe" -> "mml2.z3.product-rule", "identity" -> "u_a(p) u_b(q) = -(p.q)[cos(b-a) + sin(b-a) e8] + u_{-(a+b)}(p x q)", "octonion_pairs" -> If[KeyExistsQ[args, "p"], {{foctonionUtext[vp], foctonionUtext[vq]}}, "all 49 basis pairs e_i, e_j (i, j = 1..7)"], "rows" -> vrows, "status" -> <|"verdict" -> "H241 holds, not blind; the product rule was found while computing (k457c) and proved symbolically (k457b)", "derived" -> "product rule; Z3 law of the copies k1+k2+k3 = 0 (mod 3); each copy an isomorphic image of O", "set" -> "reading 'XOR' for the linear parity and for the product law; RAID terms (H239/H240)", "open" -> "whether the Z3 law means anything physical (form of a generation rule, not shown); role of the e8 part for products of different copies", "not_blind" -> True, "after_the_fact" -> "product rule (k457c)", "regenerates" -> "z3.product-rule (qam/recipes/z3_copies.py, H241)", "generated_from" -> "qam/lang/examples/z3_recipes.mml2"|>|>;
   <|"result" -> result, "obligations" -> obligations, "set_premises" -> premises|>]]
 

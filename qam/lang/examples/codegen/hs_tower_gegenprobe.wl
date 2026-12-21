@@ -6,17 +6,20 @@ jsonify[x_Rational] := ToString[x, InputForm];
 jsonify[x_Association] := jsonify /@ x;
 jsonify[x_List] := jsonify /@ x;
 jsonify[x_] := x;
+(* `+` of MML 2: lists are concatenated, numbers added *)
+mmlPlus[x_List, y_List] := Join[x, y];
+mmlPlus[x_, y_] := x + y;
 
 flevelUcheck[vlevel_] := Module[{vsize, vsigns, vrows, vbad},
   vsize = Power[(2), vlevel];
   vsigns = fsignUtable[vsize];
   vrows = If[(vsize > (1)), Table[fpairUrow[vsigns, vsize, vij], {vij, funitUpairs[vsize]}], {}];
   vbad = Flatten[Table[If[vr[["bad"]], {vr[["pair"]]}, {}], {vr, vrows}], 1];
-  <|"pairs_checked" -> Length[vrows], "violated_pairs" -> Length[vbad], "first_violated_pair" -> If[(Length[vbad] > (0)), Part[vbad, (0) + 1], Null], "max_deviation" -> If[(Length[vrows] > (0)), Max[Table[vr[["largest"]], {vr, vrows}]], (0)], "squares" -> (And @@ Table[(And @@ Table[(((fs[vsigns, vi, vk] * fs[vsigns, vi, BitXor[vi, vk]]) + (1)) === (0)), {vk, Range[(0), (vsize - (1))]}]), {vi, Range[(1), (vsize - (1))]}])|>]
+  <|"pairs_checked" -> Length[vrows], "violated_pairs" -> Length[vbad], "first_violated_pair" -> If[(Length[vbad] > (0)), Part[vbad, (0) + 1], Null], "max_deviation" -> If[(Length[vrows] > (0)), Max[Table[vr[["largest"]], {vr, vrows}]], (0)], "squares" -> (And @@ Table[(And @@ Table[(mmlPlus[(fs[vsigns, vi, vk] * fs[vsigns, vi, BitXor[vi, vk]]), (1)] === (0)), {vk, Range[(0), (vsize - (1))]}]), {vi, Range[(1), (vsize - (1))]}])|>]
 
 frho[vn_] := Module[{vpower},
   vpower = Count[Table[(Mod[vn, Power[(2), vp]] === (0)), {vp, Range[(1), (6)]}], True];
-  (((8) * ((vpower - Mod[vpower, (4)]) / (4))) + Power[(2), Mod[vpower, (4)]])]
+  mmlPlus[((8) * ((vpower - Mod[vpower, (4)]) / (4))), Power[(2), Mod[vpower, (4)]]]]
 
 fsignUtable[vsize_] := Module[{},
   Table[Table[fcdUsign[vi, vj], {vj, Range[(0), (vsize - (1))]}], {vi, Range[(0), (vsize - (1))]}]]
@@ -40,7 +43,7 @@ fcdUsign[vi_, vj_] := Module[{va, vb, vc, vd, ve},
   ((((va[[3]] * vb[[3]]) * vc[[3]]) * vd[[3]]) * ve[[3]])]
 
 fdev[vsigns_, vi_, vj_, vk_] := Module[{},
-  (((fs[vsigns, vj, vk] * fs[vsigns, vi, BitXor[vj, vk]]) + (fs[vsigns, vi, vk] * fs[vsigns, vj, BitXor[vi, vk]])) + If[(vi === vj), (2), (0)])]
+  mmlPlus[mmlPlus[(fs[vsigns, vj, vk] * fs[vsigns, vi, BitXor[vj, vk]]), (fs[vsigns, vi, vk] * fs[vsigns, vj, BitXor[vi, vk]])], If[(vi === vj), (2), (0)]]]
 
 fcdUstep[vx_, vy_, vh_] := Module[{},
   If[((vx < vh) && (vy < vh)), {vx, vy, (1)}, If[(vx < vh), {(vy - vh), vx, (1)}, If[(vy < vh), {(vx - vh), vy, If[(vy === (0)), (1), (-(1))]}, {(vy - vh), (vx - vh), If[((vy - vh) === (0)), (-(1)), (1)]}]]]]

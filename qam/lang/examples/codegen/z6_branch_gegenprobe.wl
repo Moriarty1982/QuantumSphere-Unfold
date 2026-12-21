@@ -6,14 +6,17 @@ jsonify[x_Rational] := ToString[x, InputForm];
 jsonify[x_Association] := jsonify /@ x;
 jsonify[x_List] := jsonify /@ x;
 jsonify[x_] := x;
+(* `+` of MML 2: lists are concatenated, numbers added *)
+mmlPlus[x_List, y_List] := Join[x, y];
+mmlPlus[x_, y_] := x + y;
 
 ffundamental[vd_] := Module[{vm},
   vm = Mod[vd, ((2) / (3))];
   If[(vm > ((1) / (3))), (((2) / (3)) - vm), vm]]
 
 fvalidity[vd_] := Module[{vts, vb2},
-  vts = Table[Mod[(vd + (((2) * vk) / (3))), (2)], {vk, Range[(0), (2)]}];
-  vb2 = (fcosUsign[vd] * fcosUsign[(vd + ((1) / (3)))]);
+  vts = Table[Mod[mmlPlus[vd, (((2) * vk) / (3))], (2)], {vk, Range[(0), (2)]}];
+  vb2 = (fcosUsign[vd] * fcosUsign[mmlPlus[vd, ((1) / (3))]]);
   <|"delta" -> With[{x$ = vd}, If[x$ === 0, "0", ToString[x$, InputForm] <> "*pi"]], "cos3delta_sign" -> fcosUsign[((3) * vd)], "roots_nonnegative" -> (And @@ Table[(!((((3) / (4)) < vt) && (vt < ((5) / (4))))), {vt, vts}]), "a_root_vanishes" -> (Or @@ Table[((vt === ((3) / (4))) || (vt === ((5) / (4)))), {vt, vts}]), "b_squared_sign" -> vb2, "nhat_real" -> (vb2 >= (0)), "im_interval_[0,pi/12]" -> (vd <= ((1) / (12))), "re_interval_[0,pi/6]" -> (vd <= ((1) / (6)))|>]
 
 fcosUsign[vt_] := Module[{vu},

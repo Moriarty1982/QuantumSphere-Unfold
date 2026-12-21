@@ -124,7 +124,7 @@ def _str(x):
     return str(x).lower() if isinstance(x, bool) else str(x)
 
 
-def _at(seq, i):
+def _nth(seq, i):
     if not isinstance(seq, list) or not isinstance(i, F) or i.denominator != 1 or not 0 <= i < len(seq):
         raise ValueError(f"index {i} out of range")
     return seq[int(i)]
@@ -144,8 +144,28 @@ def _concat(*parts):
     return "".join(parts)
 
 
-def _merge(a, b):
+def _join(a, b):
     return {**a, **b}
+
+
+def _flatten(xs):
+    return [y for x in xs for y in x]
+
+
+def _max(xs):
+    if not isinstance(xs, list) or not xs:
+        raise ValueError("max needs a nonempty list")
+    return max(xs)
+
+
+def _min(xs):
+    if not isinstance(xs, list) or not xs:
+        raise ValueError("min needs a nonempty list")
+    return min(xs)
+
+
+def _none():
+    return None
 
 
 def _kind(x):
