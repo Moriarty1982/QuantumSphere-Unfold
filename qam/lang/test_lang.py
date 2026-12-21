@@ -276,5 +276,65 @@ class Stage2(unittest.TestCase):
         self.assertEqual(a["not_blind"], ["result note H9001: anchor interpolation", "result note H9001: threshold seen"])
 
 
+class Stage2b(unittest.TestCase):
+    """match, branch with CLONE / MERGE_CAND / ROLLBACK, HC/OP chain, recipe declarations."""
+
+    def plan(self, body):
+        return check_source(HEAD + body)
+
+    def test_example_program(self):
+        plan = check_file(QAM_DIR / "ok_branch_hcop.mml2")
+        self.assertTrue(plan["ok"], plan["diagnostics"])
+        names = [s["name"] for s in plan["statements"] if not s.get("rolled_back")]
+        self.assertIn("c", names)                                      # merged branch stays visible
+        self.assertEqual(len(plan["dispatches"]), 1)                   # match on a receipt
+        self.assertEqual(plan["dispatches"][0]["arms"], ["continue", "guard", "reject"])
+
+    def test_match_static_and_codes(self):
+        plan = self.plan("let a = match 3 { 1 => 10; 3 => 30; _ => 0 };\ncheck a == 30 else reject \"m\";\n")
+        self.assertTrue(plan["ok"], plan["diagnostics"])
+        self.assertEqual(codes(self.plan("let x = match 2 { 1 => 1; 1 => 2; _ => 0 };\n"), "error"), ["A2"])
+        self.assertEqual(codes(self.plan("let x = match 2 { _ => 1; 2 => 2 };\n"), "error"), ["A2"])
+        unknown = ('fn f(g: Q) -> Receipt { return readout "z3.copy-rule" { assignment: list[g, 0, 0] }; }\n'
+                   'let q = f(0);\nlet x = match q.status { continue => 1; guard => 0 };\n')
+        self.assertEqual(codes(self.plan(unknown), "error"), ["A1"])
+
+    def test_branch_ledger(self):
+        plan = self.plan("let a = 1;\nbranch t { let b = a + 1; } rollback;\nlet b = 7;\n"
+                         "branch u { let c = 2; } merge;\n")
+        self.assertTrue(plan["ok"], plan["diagnostics"])
+        ledger = plan["ledger"]
+        clone = next(e for e in ledger if e["instruction"] == "CLONE")
+        rollback = next(e for e in ledger if e["instruction"] == "ROLLBACK")
+        self.assertEqual(rollback["output_state"], clone["source_state"])   # back to the snapshot
+        self.assertIn("MERGE_CAND", [e["instruction"] for e in ledger])
+        for a, b in zip(ledger, ledger[1:]):
+            self.assertEqual(a["output_state"], b["source_state"])         # lineage unbroken
+        self.assertIn("rolled back (ROLLBACK), not exported: b", plan["qam"])
+        bad = self.plan("branch t { predict p of m_Z = 1 criterion refuted_if 1 > 0 at 3 sigma; } rollback;\n")
+        self.assertIn("B1", codes(bad, "error"))
+
+    def test_hcop_chain(self):
+        ok = self.plan('let r = route(normalize(handoff(capture(1, "rho"))), true);\n'
+                       'let back = return_op(resolve(compare(r), "split"));\n')
+        self.assertTrue(ok["ok"], ok["diagnostics"])
+        self.assertEqual(codes(self.plan("let h = normalize(capture(1));\n"), "error"), ["O1"])
+        self.assertEqual(codes(self.plan("let x = compare(route(normalize(handoff(capture(1))), false));\n"),
+                               "error"), ["O2"])
+        self.assertEqual(codes(self.plan('let x = resolve(compare(route(normalize(handoff(capture(1))), true)), '
+                                         '"maybe");\n'), "error"), ["O3"])
+        self.assertEqual(codes(self.plan("let x = certify(return_op(route(normalize(handoff(capture(1))), "
+                                         "false)));\n")), ["O4"])
+
+    def test_recipe_declarations(self):
+        self.assertEqual(codes(self.plan('recipe "r.x" (a: Frame) { return record{ v: 1 }; }\n'), "error"), ["T5"])
+        self.assertEqual(codes(self.plan('recipe "z6.branch-reflection" (a: Q) { return record{ v: a }; }\n'),
+                               "error"), ["N1"])
+        plan = check_file(HERE / "examples" / "z6_branch.mml2")
+        self.assertTrue(plan["ok"], plan["diagnostics"])
+        self.assertEqual(list(plan["recipes"]), ["mml2.z6.branch-reflection"])
+        self.assertIn("% recipe mml2.z6.branch-reflection: code (qam.lang codegen)", plan["qam"])
+
+
 if __name__ == "__main__":
     unittest.main()

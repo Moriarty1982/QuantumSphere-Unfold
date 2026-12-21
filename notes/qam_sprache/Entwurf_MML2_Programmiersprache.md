@@ -391,3 +391,34 @@ Auftrag des Autors vom 21.12.2026 („mach das“ auf die Frage nach Stufe 2).
   `---` / `test: H617` / `blind: yes|partial|no` / `not_blind: [Grund, …]` / `---`. Die Gründe markieren den Wert als nicht blind (H12).
   Ohne Kopf kommt Hinweis H13. Heute hat keine Notiz einen solchen Kopf. Seit 21.12.2026 ist er für neue Ergebnis-Notizen Pflicht (Entscheidung des Autors, eingetragen in `hypothese-testen.md` und `AGENTS.md`).
 - **Noch offen (Stufe 2b oder später):** `match`, Verzweigungen mit CLONE/ROLLBACK, HC/OP-Router-Operationen, Codegen (Stufe 3).
+
+## 15. Umsetzung Stufe 2b und Stufe 3 (21.12.2026)
+
+Auftrag des Autors vom 21.12.2026 („dann bau die stufe“: die Reste von Stufe 2 und Stufe 3).
+
+- **`match` (`fall`).** Muster sind Literale oder zur Übersetzungszeit bekannte Werte, `_` ist der Rest. Ohne `_` müssen die Arme
+  den Typ abdecken (`Status`: continue/guard/reject, `Bool`). Ist der Wert bekannt, entscheidet der Übersetzer; ein `match` auf eine
+  Quittung wird als Weiche (`dispatches`) im Plan geführt und erst von MMA entschieden. Codes A1 (nicht vollständig), A2 (Arm doppelt
+  oder nach `_`), A3 (Muster kein Literal).
+- **Verzweigung mit CLONE/ROLLBACK.** `branch NAME { … } merge|rollback;` schreibt CLONE ins Ledger, danach MERGE_CAND (QBranch) oder
+  ROLLBACK. Der Ausgangszustand von ROLLBACK ist der Schnappschuss, von dem CLONE ausging (Companion `def:mml-store-instructions`,
+  `def:mma-store-transition`); die Abstammungskette bleibt lückenlos. Zurückgerollte Aussagen werden nicht exportiert und nicht gezählt,
+  ihre Namen sind wieder frei. Eine Vorhersage in einem zurückgerollten Zweig ist ein Fehler (B1): Vorhersagen werden nie zurückgenommen.
+- **HC/OP-Operationen.** Die Kette aus Companion Abschnitt 15 (`def:minimal-mml-hcop-instruction-alphabet`, `def:hcop-mma-object-types`)
+  ist typisiert: capture → handoff → normalize → route → (compare → resolve) → return_op, dazu certify, scan, rank. Routen-Etikett,
+  Eingangs-/Frontmarke und leeres Zertifikatsregister werden mitgeführt (`lem:mml-mma-execution-preserves-route-and-frontier-discipline`).
+  Codes O1–O3, Warnung O4 bei `certify`. **Grenze:** Das ist Typ- und Ledger-Buchführung. MMA hat keinen HC/OP-Ausführer, und kein
+  Zertifikat wird ausgestellt.
+- **Stufe 3: Codegen.** `recipe "NAME" (…) { … }` wird zu einem Python-Rezept (`qam/recipes/mml2_<modul>.py`, exakte Brüche, gleicher
+  Vertrag wie die handgeschriebenen Rezepte) und zu einer Wolfram-Gegenprobe (`qam/lang/examples/codegen/<modul>_gegenprobe.wl`).
+  Befehl `python -m qam.lang codegen DATEI [--check]`; die CI prüft, dass die erzeugten Dateien zum Quelltext passen.
+- **Annahme-Kriterium aus Abschnitt 9 erfüllt.** `examples/z6_branch.mml2` erzeugt `z6.branch-reflection` (H245) neu, als neues Rezept
+  `mml2.z6.branch-reflection` (das alte bleibt, append-only; ein schon registrierter Name ist N1). Ergebnis (ohne die Felder `recipe`
+  und `status`), Pflichten und gesetzte Prämissen stimmen auf 1708 Gittereingaben und den 16 festen Fällen mit dem alten Rezept
+  überein; Ablehnungen ebenso; der MMA-Weg gibt continue/guard/reject. Das Rezept hat eine Boot-Probe und bootet unter kernel-v5 auf
+  denselben sechs Kerneinträgen. Die Wolfram-Gegenprobe lief einmal mit Wolfram 15.0.1 (21.12.2026); die 16 Ausgabezeilen stimmen
+  Byte für Byte mit der Python-Ausgabe überein (SHA-256 je Zeile in `z6_branch_gegenprobe_out.json`).
+- **Grenzen.** Codegen deckt den reinen Teil der Sprache ab (keine Wirkungen, kein `via`, keine Kern- oder Messwerte im Rezept).
+  Wolfram läuft nicht in der CI; geprüft wird die abgelegte Ausgabe. Der Bericht von kernel-v4 wurde nicht neu erzeugt, weil kernel-v4
+  schon auf main Register v5.7.0 (S-Â) abweist; das ist unabhängig von dieser Stufe.
+- **Offen (Stufe 4):** `RUN_PROGRAM`, also Weichen und Nachbedingungen gegen echte Quittungen auswerten; ein MMA-Ausführer für HC/OP.

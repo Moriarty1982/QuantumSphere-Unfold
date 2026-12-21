@@ -100,6 +100,11 @@ class Exporter:
         elif isinstance(node, S.If):
             for part in (node.cond, node.then, node.other):
                 self.premises(part, bound, out, calls)
+        elif isinstance(node, S.Match):
+            self.premises(node.subject, bound, out, calls)
+            for pattern, body in node.arms:
+                self.premises(pattern, bound, out, calls)
+                self.premises(body, bound, out, calls)
         elif isinstance(node, S.For):
             self.premises(node.domain, bound, out, calls)
             self.premises(node.body, bound | {node.var}, out, calls)
@@ -170,12 +175,30 @@ class Exporter:
 
     def run(self, source_text):
         c = self.c
-        self.lines = [f"% QAM record exported by qam.lang (MML 2 stage 2) from module {c.p.module} "
+        self.lines = [f"% QAM record exported by qam.lang (MML 2) from module {c.p.module} "
                       f"version {c.p.version}",
                       f"% source {c.p.module}.mml2 md5 {md5(source_text)}",
                       f"% kernel {c.env.kernel_name} register {c.env.register_name or '-'}"]
-        types = {s["name"]: s for s in c.statements}
-        for d in c.p.decls:
+        self.types = {s["name"]: s for s in c.statements if not s.get("rolled_back")}
+        self.decls(c.p.decls)
+        self.lines.append(f"% record {md5(''.join(h + ',' for h in self.order))}")
+        return "\n".join(self.lines) + "\n"
+
+    def decls(self, decls):
+        c, types = self.c, self.types
+        for d in decls:
+            if isinstance(d, S.Branch):
+                rolled = next((b for b in c.branches if b["name"] == d.name), {"statements": []})
+                if d.outcome == "merge":
+                    self.lines.append(f"% branch {d.name}: CLONE, merged (MERGE_CAND)")
+                    self.decls(d.decls)
+                else:
+                    names = ", ".join(rolled["statements"]) or "-"
+                    self.lines.append(f"% branch {d.name}: CLONE, rolled back (ROLLBACK), not exported: {names}")
+                continue
+            if isinstance(d, S.RecipeDecl):
+                self.lines.append(f"% recipe {d.name}: code (qam.lang codegen), not a statement")
+                continue
             if isinstance(d, S.MapDecl):
                 self.lines.append(f"map {d.name} : {d.source} -> {d.target}")
             elif isinstance(d, S.Measured):
@@ -221,8 +244,6 @@ class Exporter:
                 else:
                     self.emit(d.name, "claim", "claim", frame, status, [], [], statement)
                 self.top.add(d.name)
-        self.lines.append(f"% record {md5(''.join(h + ',' for h in self.order))}")
-        return "\n".join(self.lines) + "\n"
 
     @staticmethod
     def pred_frame_status(pred):

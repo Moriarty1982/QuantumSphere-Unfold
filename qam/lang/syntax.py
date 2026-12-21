@@ -1,4 +1,4 @@
-"""Lexer, parser and syntax tree of MML 2 (stage 1).
+"""Lexer, parser and syntax tree of MML 2 (stages 1 to 3: declarations, match, branch, recipe).
 
 MML 2 is a small, total language over QAM/MML/MMA (concept:
 ``notes/qam_sprache/Entwurf_MML2_Programmiersprache.md``).  Keywords are
@@ -22,6 +22,9 @@ KEYWORDS = {
     "any": ["eines"], "count": ["zaehle"], "via": [], "readout": [], "tape": ["band"], "qtape": ["qband"],
     "search": ["suche"], "list": ["liste"], "record": ["satz"], "and": ["und"], "or": ["oder"], "not": ["nicht"],
     "true": ["wahr"], "false": ["falsch"], "mod": [], "pi": [], "continue": [],
+    # stage 2b/3: match, branches (CLONE/ROLLBACK/MERGE_CAND) and recipes for code generation
+    "match": ["fall"], "branch": ["zweig"], "merge": ["zusammenfuehren"], "rollback": ["zurueckrollen"],
+    "recipe": ["rezept"], "premise": ["praemisse"],
 }
 ALIASES = {alias: word for word, aliases in KEYWORDS.items() for alias in aliases}
 STATUSES = ("open", "reading", "conditional", "computed", "proved")
@@ -167,6 +170,12 @@ class If(Node):
 
 
 @dataclass
+class Match(Node):
+    subject: Node
+    arms: list             # [(pattern Node or None for `_`, expr Node)]
+
+
+@dataclass
 class Range(Node):
     low: Node
     high: Node
@@ -221,6 +230,27 @@ class Check(Node):
     expr: Node
     action: str = "guard"
     message: str = ""
+    message_expr: Node = None  # a computed message (recipes); `message` holds a literal one
+
+
+@dataclass
+class Premise(Node):
+    text: str
+
+
+@dataclass
+class Branch(Node):
+    name: str
+    decls: list
+    outcome: str           # merge or rollback
+
+
+@dataclass
+class RecipeDecl(Node):
+    name: str              # recipe name used in arguments.recipe
+    params: list           # [(name, TypeExpr)]
+    body: list             # Let / Check / Premise
+    result: Node
 
 
 @dataclass
@@ -358,6 +388,22 @@ class Parser:
             return Measured(line, name, typ, ref, err)
         if self.accept("fn"):
             return self.function(line)
+        if self.accept("branch"):
+            name = self.ident()
+            self.eat("{")
+            decls = []
+            while not self.at("}"):
+                decls.append(self.declaration())
+            self.eat("}")
+            if self.accept("merge"):
+                outcome = "merge"
+            else:
+                self.eat("rollback")
+                outcome = "rollback"
+            self.eat(";")
+            return Branch(line, name, decls, outcome)
+        if self.accept("recipe"):
+            return self.recipe(line)
         if self.at("let"):
             return self.let()
         if self.at("check"):
@@ -411,19 +457,22 @@ class Parser:
     def check(self):
         line = self.eat("check").line
         expr = self.expr()
-        action, message = "guard", ""
+        action, message, message_expr = "guard", "", None
         if self.accept("else"):
             if self.accept("reject"):
                 action = "reject"
             else:
                 self.eat("guard")
-            if self.tok.kind == "string":
-                message = self.string()
+            if not self.at(";"):
+                node = self.expr()
+                if isinstance(node, Str):
+                    message = node.value
+                else:
+                    message_expr = node
         self.eat(";")
-        return Check(line, expr, action, message)
+        return Check(line, expr, action, message, message_expr)
 
-    def function(self, line):
-        name = self.ident()
+    def params(self):
         self.eat("(")
         params = []
         if not self.at(")"):
@@ -434,6 +483,29 @@ class Parser:
                 if not self.accept(","):
                     break
         self.eat(")")
+        return params
+
+    def recipe(self, line):
+        name = self.string()
+        params = self.params()
+        self.eat("{")
+        body = []
+        while self.at("let") or self.at("check") or self.at("premise"):
+            if self.at("premise"):
+                pline = self.eat("premise").line
+                body.append(Premise(pline, self.string()))
+                self.eat(";")
+            else:
+                body.append(self.let() if self.at("let") else self.check())
+        self.eat("return")
+        result = self.expr()
+        self.eat(";")
+        self.eat("}")
+        return RecipeDecl(line, name, params, body, result)
+
+    def function(self, line):
+        name = self.ident()
+        params = self.params()
         self.eat("->")
         ret = self.type_expr()
         self.eat("{")
@@ -487,7 +559,30 @@ class Parser:
                 if self.accept(mode):
                     return For(line, var, dom, mode, self.expr())
             raise MMLSyntaxError("expected collect, all, any or count", self.tok.line)
+        if self.accept("match"):
+            subject = self.expr()
+            self.eat("{")
+            arms = []
+            while not self.at("}"):
+                if self.tok.kind == "name" and self.tok.text == "_":
+                    self.i += 1
+                    pattern = None
+                else:
+                    pattern = self.sum()
+                self.eat("=>")
+                arms.append((pattern, self.expr()))
+                if not self.accept(";"):
+                    self.accept(",")
+            self.eat("}")
+            if not arms:
+                raise MMLSyntaxError("`match` needs at least one arm", line)
+            return Match(line, subject, arms)
         return self.disjunction()
+
+    def call_arg(self):
+        if self.at("for") or self.at("if") or self.at("match"):
+            return self.expr()
+        return self.range_expr()
 
     def range_expr(self):
         line = self.tok.line
@@ -565,6 +660,9 @@ class Parser:
                 self.i += 1
                 for part in t.text.split("."):
                     node = Field(line, node, part)
+            elif t.kind == "string":            # here."im_interval_[0,pi/12]"
+                self.i += 1
+                node = Field(line, node, t.text[1:-1])
             else:
                 node = Field(line, node, self.ident() if t.kind != "kw" else self._kw_field())
         return node
@@ -579,7 +677,12 @@ class Parser:
         self.eat("{")
         args = {}
         while not self.at("}"):
-            key = self.ident()
+            t = self.tok
+            if t.kind in ("name", "kw", "string"):    # keys may be keywords (recipe) or strings ("a_[0,1]")
+                self.i += 1
+                key = t.text[1:-1] if t.kind == "string" else t.text
+            else:
+                key = self.ident()
             self.eat(":")
             if key in args:
                 raise MMLSyntaxError(f"key `{key}` given twice", self.tok.line)
@@ -641,9 +744,9 @@ class Parser:
             if self.accept("("):
                 args = []
                 if not self.at(")"):
-                    args.append(self.range_expr())
+                    args.append(self.call_arg())
                     while self.accept(","):
-                        args.append(self.range_expr())
+                        args.append(self.call_arg())
                 self.eat(")")
                 return Call(line, t.text, args)
             return Name(line, t.text)

@@ -1,4 +1,5 @@
-"""Command line: ``python -m qam.lang check FILE``, ``compile FILE --out DIR`` and ``qam FILE [--out PATH]``.
+"""Command line: ``python -m qam.lang check FILE``, ``compile FILE --out DIR``, ``qam FILE [--out PATH]`` and
+``codegen FILE [--check]`` (stage 3: Python recipe and Wolfram counter-check from `recipe` declarations).
 
 ``qam`` writes the QAM record for the Lean checker ``qamcheck`` even when the program has errors, so that both
 checkers can be compared on the same program.
@@ -21,6 +22,13 @@ def main(argv=None):
     q = sub.add_parser("qam")
     q.add_argument("file")
     q.add_argument("--out", help="path of the .qam file (default: print)")
+    g = sub.add_parser("codegen", help="generate the Python recipe module and the Wolfram counter-check (stage 3)")
+    g.add_argument("file")
+    g.add_argument("--py", help="path of the Python module (default: qam/recipes/mml2_<module>.py)")
+    g.add_argument("--wl", help="path of the Wolfram file (default: qam/lang/examples/codegen/<module>_gegenprobe.wl)")
+    g.add_argument("--cases", help="JSON list of recipe arguments for the counter-check "
+                                   "(default: <file without .mml2>_cases.json if present)")
+    g.add_argument("--check", action="store_true", help="only check that the generated files are in sync")
     for name in ("check", "compile"):
         p = sub.add_parser(name)
         p.add_argument("file")
@@ -28,6 +36,8 @@ def main(argv=None):
         if name == "compile":
             p.add_argument("--out", required=True, help="directory for plan.json and the MML requests")
     args = parser.parse_args(argv)
+    if args.command == "codegen":
+        return codegen(args)
     try:
         plan = check_file(args.file)
     except (MMLSyntaxError, OSError) as error:
@@ -57,6 +67,48 @@ def main(argv=None):
         (out / f"{plan['module']}.qam").write_text(plan["qam"], encoding="utf-8")
         (out / "plan.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0 if plan["ok"] else 1
+
+
+def codegen(args):
+    from . import codegen as G
+    from .check import ROOT, Checker, load_env
+    from . import syntax as S
+    path = Path(args.file).resolve()
+    try:
+        text = path.read_text(encoding="utf-8")
+        program = S.parse(text)
+    except (MMLSyntaxError, OSError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    checker = Checker(program, load_env(program)).run()
+    errors = [d for d in checker.diags if d.level == "error"]
+    for d in errors:
+        print(f"{d.level}[{d.code}] line {d.line}: {d.message}", file=sys.stderr)
+    if errors:
+        return 1
+    if not checker.recipes:
+        print("error: the program declares no recipe", file=sys.stderr)
+        return 1
+    rel = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+    py = Path(args.py) if args.py else ROOT / "qam" / "recipes" / f"mml2_{program.module}.py"
+    wl = Path(args.wl) if args.wl else ROOT / "qam" / "lang" / "examples" / "codegen" / f"{program.module}_gegenprobe.wl"
+    cases_path = Path(args.cases) if args.cases else path.with_name(path.stem + "_cases.json")
+    cases = json.loads(cases_path.read_text(encoding="utf-8")) if cases_path.exists() else []
+    try:
+        files = {py: G.python_module(checker, rel, text), wl: G.wolfram_file(checker, rel, text, cases)}
+    except G.CodegenError as error:
+        print(f"error[G1] {error}", file=sys.stderr)
+        return 1
+    stale = [p for p, content in files.items() if not p.exists() or p.read_text(encoding="utf-8") != content]
+    if args.check:
+        for p in stale:
+            print(f"out of sync: {p}", file=sys.stderr)
+        return 1 if stale else 0
+    for p, content in files.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content, encoding="utf-8", newline="\n")
+        print(f"wrote {p}")
+    return 0
 
 
 if __name__ == "__main__":

@@ -195,10 +195,17 @@ def load_env(program):
         env.seeds = json.loads(SEED_MAP.read_text(encoding="utf-8"))
     try:
         from qam import recipes
-        env.recipes = set(recipes.registry()) | ADAPTER_RECIPES
+        table = recipes.registry()
+        env.recipes = set(table) | ADAPTER_RECIPES
+        env.recipe_modules = {name: entry[0].__name__ for name, entry in table.items()}
     except Exception:          # pragma: no cover
         env.recipes = set(ADAPTER_RECIPES)
     return env
+
+
+def same(a, b):
+    """Equality that keeps true apart from 1 (Python has True == 1)."""
+    return (isinstance(a, bool) == isinstance(b, bool)) and a == b
 
 
 def edges(domains):
@@ -236,6 +243,11 @@ def show(node):
         return f"{show(node.low)}..{show(node.high)}"
     if isinstance(node, S.For):
         return f"for {node.var} in {show(node.domain)} {node.mode} {show(node.body)}"
+    if isinstance(node, S.Match):
+        arms = "; ".join(f"{'_' if p is None else show(p)} => {show(e)}" for p, e in node.arms)
+        return f"match {show(node.subject)} {{ {arms} }}"
+    if isinstance(node, S.RecordLit):
+        return "record{" + ", ".join(f"{k}: {show(v)}" for k, v in node.fields.items()) + "}"
     return type(node).__name__
 
 
@@ -258,6 +270,27 @@ class PiMul:
 
 
 MAX_STEPS = 10 ** 6
+RECIPE_PARAM_TYPES = {"Q", "Str", "Bool", "List"}
+
+# HC/OP instruction alphabet (Companion def:minimal-mml-hcop-instruction-alphabet, def:hcop-mma-object-types):
+# function -> (MMA instruction, QAM kind, accepted input object types, output object type)
+HCOP = {
+    "capture": ("CAPTURE_HC", "QOp", None, "HCState"),
+    "handoff": ("HANDOFF_HC_OP", "QOp", ("HCState",), "HandoffPacket"),
+    "normalize": ("NORMALIZE_OP", "QOp", ("HandoffPacket",), "OPNormalForm"),
+    "route": ("ROUTE_OP", "QBranch", ("OPNormalForm",), "TaskRouting"),
+    "compare": ("COMPARE_HC", "QOp", ("TaskRouting",), "ComparisonPacket"),
+    "resolve": ("RESOLVE", "QBranch", ("ComparisonPacket",), "Decision"),
+    "return_op": ("RETURN_OP", "QOp", ("Decision", "TaskRouting"), None),
+    "certify": ("CERTIFY?", "QWitness", None, "CertificateFinal"),
+    "scan": ("SCAN", "QReadout", None, "Candidates"),
+    "rank": ("RANK", "QReadout", ("Candidates",), "Candidates"),
+}
+HCOP_ALIASES = {"erfassen": "capture", "uebergeben": "handoff", "normieren": "normalize", "leiten": "route",
+                "vergleichen": "compare", "entscheiden": "resolve", "zurueckgeben": "return_op",
+                "zertifizieren": "certify", "abtasten": "scan", "ordnen": "rank"}
+DECISIONS = {"bind": "BoundState", "split": "SplitState", "frontier": "FrontierState"}
+HCOP_CHAIN = "capture -> handoff -> normalize -> route -> (compare -> resolve ->) return_op"
 
 
 class Checker:
@@ -277,6 +310,11 @@ class Checker:
         self.calls = []
         self.steps = 0
         self.events = []         # store transitions in program order (Companion def:mml-store-instructions)
+        self.dispatches = []     # `match` on values only MMA knows (receipt status), kept for the runner
+        self.branches = []       # CLONE ... MERGE_CAND / ROLLBACK
+        self.branch_stack = []
+        self.recipes = []        # recipe declarations for code generation (stage 3)
+        self.in_recipe = False
 
     def event(self, instruction, kind, name, line, **extra):
         self.events.append(dict(instruction=instruction, qam=kind, address=name, line=line, **extra))
@@ -334,8 +372,73 @@ class Checker:
             self.independent(d)
             self.event("SCRUB", "QWitness", d.name, d.line)
         elif isinstance(d, S.Predict):
+            if any(b["outcome"] == "rollback" for b in self.branch_stack):
+                self.err("B1", d.line, f"prediction `{d.name}` sits in a branch that is rolled back; a prediction "
+                                       "is never withdrawn (register append-only), move it out of the branch")
             self.predict(d)
             self.event("MERGE_CAND", "QReadout", d.name, d.line, register=self.env.register_name)
+        elif isinstance(d, S.Branch):
+            self.branch(d)
+        elif isinstance(d, S.RecipeDecl):
+            self.recipe(d)
+            self.event("STORE", "QOp", d.name, d.line, origin="recipe")
+        elif isinstance(d, S.Premise):
+            self.err("T4", d.line, "`premise` belongs in a recipe")
+
+    def branch(self, d):
+        """CLONE a guarded side branch, then MERGE_CAND it into the store or ROLLBACK to the snapshot
+        (Companion def:qam-store-snapshot, def:mml-store-instructions)."""
+        if any(b["name"] == d.name for b in self.branches) or any(b["name"] == d.name for b in self.branch_stack):
+            self.err("N1", d.line, f"branch `{d.name}` is declared twice")
+        self.event("CLONE", "QBranch", d.name, d.line)
+        saved = (dict(self.vars), set(self.frames), dict(self.maps), dict(self.fns), len(self.statements))
+        frame = {"name": d.name, "outcome": d.outcome, "line": d.line}
+        self.branch_stack.append(frame)
+        try:
+            for decl in d.decls:
+                self.declaration(decl)
+        finally:
+            self.branch_stack.pop()
+        added = self.statements[saved[4]:]
+        names = [s["name"] for s in added]
+        for s in added:
+            s.setdefault("branch", d.name)
+        if d.outcome == "rollback":
+            self.vars, self.frames, self.maps, self.fns = saved[0], saved[1], saved[2], saved[3]
+            for s in added:
+                s["rolled_back"] = True
+            self.event("ROLLBACK", "QBranch", d.name, d.line, discarded=names)
+        else:
+            self.event("MERGE_CAND", "QBranch", d.name, d.line, merged=names)
+        self.branches.append(dict(frame, statements=names))
+
+    def recipe(self, d):
+        """A recipe: parameters are MMA arguments, known only at run time; checked here, generated by codegen."""
+        if any(r.name == d.name for r in self.recipes):
+            self.err("N1", d.line, f"recipe {d.name!r} is declared twice")
+        own = f"qam.recipes.mml2_{self.p.module}"
+        if d.name in self.env.recipes and getattr(self.env, "recipe_modules", {}).get(d.name) != own:
+            self.err("N1", d.line, f"recipe {d.name!r} already exists in qam/recipes; a regenerated recipe gets a new "
+                                   "name (old recipes stay, append-only)")
+        scope = {}
+        for pname, ptype in d.params:
+            if ptype.base not in RECIPE_PARAM_TYPES:
+                self.err("T5", d.line, f"recipe parameter `{pname}` has type {ptype.base}; allowed: "
+                                       f"{', '.join(sorted(RECIPE_PARAM_TYPES))}")
+            scope[pname] = (Ty(ptype.base, frame=ptype.frame or "*", status=ptype.status or "proved"), UNKNOWN)
+        self.in_recipe = True
+        try:
+            for stmt in d.body:
+                if isinstance(stmt, S.Let):
+                    self.let(stmt, scope)
+                elif isinstance(stmt, S.Check):
+                    self.check(stmt, scope, record=False)
+            ty, _ = self.expr(d.result, scope)
+        finally:
+            self.in_recipe = False
+        if ty.base not in ("Record", "Unknown"):
+            self.err("T5", d.line, f"recipe {d.name!r} returns {ty.base}; a recipe returns a record (its readout)")
+        self.recipes.append(d)
 
     def bind(self, scope, name, line, value):
         if name in scope or name in self.fns:
@@ -490,8 +593,14 @@ class Checker:
             return {"receipt": value.request_id}
         return str(value)
 
-    def check(self, d, scope):
+    def check(self, d, scope, record=True):
         ty, value = self.expr(d.expr, scope)
+        if d.message_expr is not None:
+            mt, _ = self.expr(d.message_expr, scope)
+            if mt.base not in ("Str", "Unknown"):
+                self.err("T1", d.line, f"the message of a check is {mt.base}, expected Str")
+        if not record or self.in_recipe:   # in a recipe: a run-time obligation (guard) or a malformed request (reject)
+            return
         if value is True:
             return
         if value is False:
@@ -621,7 +730,101 @@ class Checker:
             return replace(meet(tl, th), base="List"), [Fraction(k) for k in range(int(vl), int(vh) + 1)]
         if isinstance(n, S.For):
             return self.loop(n, scope)
+        if isinstance(n, S.Match):
+            return self.match(n, scope)
         raise S.MMLSyntaxError(f"cannot type {type(n).__name__}", n.line)
+
+    def match(self, n, scope):
+        ts, vs = self.expr(n.subject, scope)
+        seen, types, frame, value, chosen = [], [ts], "*", UNKNOWN, False
+        wildcard = False
+        for pattern, body in n.arms:
+            if wildcard:
+                self.err("A2", n.line, "arm after `_` is never reached")
+            if pattern is None:
+                wildcard = True
+                pv = None
+            else:
+                _, pv = self.expr(pattern, scope)
+                if isinstance(pv, Unknown) or not isinstance(pv, (bool, str, Fraction, PiMul)):
+                    self.err("A3", n.line, f"pattern `{show(pattern)}` must be a literal (number, string, true/false, "
+                                           "continue/guard/reject)")
+                elif any(pv == x and type(pv) is type(x) for x in seen):
+                    self.err("A2", n.line, f"pattern `{show(pattern)}` appears twice")
+                else:
+                    seen.append(pv)
+            tb, vb = self.expr(body, scope)
+            types.append(tb)
+            frame = self.frame_join(frame, tb.frame, n.line, "match")
+            if not chosen and not isinstance(vs, Unknown) and (pattern is None or same(vs, pv)):
+                value, chosen = vb, True
+        if not wildcard:
+            full = {"Status": {"continue", "guard", "reject"}, "Bool": {True, False}}.get(ts.base)
+            if full is not None and set(seen) >= full:
+                pass
+            elif not chosen:
+                need = f" (missing: {', '.join(sorted(map(str, full - set(seen))))})" if full is not None else ""
+                self.err("A1", n.line, f"`match` is not exhaustive{need}; add the missing arms or `_ => ...`")
+        if isinstance(vs, Unknown) and ts.receipts and not self.in_recipe:
+            self.dispatches.append({"line": n.line, "subject": show(n.subject), "receipts": sorted(ts.receipts),
+                                    "arms": ["_" if p is None else show(p) for p, _ in n.arms]})
+        base = types[1].base if len(types) > 1 else "Unknown"
+        return replace(meet(*types), base=base, frame=frame), value
+
+    def hcop(self, n, name, args):
+        """One typed HC/OP instruction; route tag, entry/frontier flag and empty certificate register are kept
+        (Companion lem:mml-mma-execution-preserves-route-and-frontier-discipline)."""
+        instruction, kind, accepts, out = HCOP[name]
+        ty = meet(*(t for t, _ in args)) if args else Ty()
+        status = min(ty.status, EFFECT_STATUS, key=RANK.get)   # a machine step is at most `computed`
+        first_ty, first = args[0] if args else (Ty("Unknown"), UNKNOWN)
+        packet = dict(first) if isinstance(first, dict) and "object" in first else {}
+        got = packet.get("object", first_ty.base)
+        if accepts is not None and got not in accepts and got != "Unknown":
+            self.err("O1", n.line, f"`{name}` takes {' or '.join(accepts)}, got {got}; order: {HCOP_CHAIN}")
+        value = UNKNOWN
+        if name == "capture":
+            tag = args[1][1] if len(args) > 1 else "untagged"
+            value = {"object": out, "route": tag if isinstance(tag, str) else "?", "flag": "entry", "certificate": "empty"}
+        elif name in ("handoff", "normalize"):
+            value = dict(packet, object=out) if packet else UNKNOWN
+        elif name == "route":
+            paired = args[1][1] if len(args) > 1 else False
+            value = dict(packet, object=out, paired=paired) if packet else UNKNOWN
+        elif name == "compare":
+            if packet.get("paired") is False:
+                self.err("O2", n.line, "the routing does not select the paired branch; `compare` is skipped, "
+                                       "use `return_op` on the routing (single work family)")
+            value = dict(packet, object=out) if packet else UNKNOWN
+        elif name == "resolve":
+            decision = args[1][1] if len(args) > 1 else UNKNOWN
+            if isinstance(decision, str) and decision not in DECISIONS:
+                self.err("O3", n.line, f"`resolve` records exactly one of bind, split, frontier, not {decision!r}")
+            value = dict(packet, object=out, decision=decision if isinstance(decision, str) else "?") if packet else UNKNOWN
+        elif name == "return_op":
+            if got == "TaskRouting" and packet.get("paired") is True:
+                self.err("O2", n.line, "the routing selects the paired branch; run `compare` and `resolve` first")
+            if got == "Decision":
+                out = DECISIONS.get(packet.get("decision"), "ReturnState")
+            else:
+                out = "SingleBranch"
+            flag = "frontier" if out == "FrontierState" else packet.get("flag", "entry")
+            value = dict(packet, object=out, flag=flag) if packet else UNKNOWN
+        elif name == "certify":
+            self.warn("O4", n.line, "no machine step fills the certificate register: a certificate needs the "
+                                    "mathematical trigger discharged outside the machine interface "
+                                    "(Companion def:hcop-mma-object-types)")
+            status = "open"
+            value = dict(packet, object=out, certificate="empty") if packet else UNKNOWN
+        elif name in ("scan", "rank"):
+            items = first if isinstance(first, list) else None
+            if name == "rank" and isinstance(first, dict):
+                items = first.get("items")
+            if isinstance(items, list) and name == "rank" and all(isinstance(x, Fraction) for x in items):
+                items = sorted(items, reverse=True)
+            value = {"object": out, "items": items} if items is not None else UNKNOWN
+        self.event(instruction, kind, f"{name}@{n.line}", n.line, object=out)
+        return replace(ty, base=out or "ReturnState", status=status), value
 
     def frames_of(self, types, line):
         frame = "*"
@@ -645,6 +848,10 @@ class Checker:
                 if op == "/" and isinstance(a, PiMul) and isinstance(b, PiMul):
                     return a.k / b.k
                 return UNKNOWN
+            if op == "+" and isinstance(a, list) and isinstance(b, list):
+                return a + b
+            if op == "+" and isinstance(a, str) and isinstance(b, str):
+                return a + b
             if not (isinstance(a, Fraction) and isinstance(b, Fraction)):
                 return UNKNOWN
             if op == "+":
@@ -689,6 +896,8 @@ class Checker:
                     value = UNKNOWN
             return replace(ty, base="Bool", frame=frame), value
         base = "Angle" if "Angle" in (ta.base, tb.base) else ta.base if ta.base != "Q" else tb.base
+        if n.op == "+" and "List" in (ta.base, tb.base):
+            base = "List"
         return replace(ty, base=base, frame=frame), self.arith(n.op, va, vb)
 
     def field(self, n, scope):
@@ -720,6 +929,12 @@ class Checker:
 
     def loop(self, n, scope):
         td, dom = self.expr(n.domain, scope)
+        if not isinstance(dom, list) and self.in_recipe:   # run-time list of a recipe argument: finite by the request
+            inner = dict(scope)
+            inner[n.var] = (replace(td, base="Q"), UNKNOWN)
+            t, _ = self.expr(n.body, inner)
+            base = {"collect": "List", "count": "Q"}.get(n.mode, "Bool")
+            return replace(meet(td, t), base=base, frame=self.frames_of([t], n.line)), UNKNOWN
         if not isinstance(dom, list):
             if not isinstance(n.domain, S.Range):              # a range already reported its own L1
                 self.err("L1", n.line, "`for` needs a finite list or range known at compile time (stage 1)")
@@ -749,6 +964,9 @@ class Checker:
         if n.fn in self.fns:
             return self.inline(n, scope)
         args = [self.expr(a, scope) for a in n.args]
+        fname = HCOP_ALIASES.get(n.fn, n.fn)
+        if fname in HCOP:
+            return self.hcop(n, fname, args)
         ty = meet(*(t for t, _ in args)) if args else Ty()
         frame = self.frames_of([t for t, _ in args], n.line)
         vals = [v for _, v in args]
@@ -781,6 +999,23 @@ class Checker:
                 return ty, UNKNOWN
             first = args[0][0]
             return replace(ty, base=first.base, frame=first.frame if first.frame != "*" else frame), vals[0]
+        if n.fn in ("sort", "distinct"):
+            v = vals[0] if vals else UNKNOWN
+            out = UNKNOWN
+            if isinstance(v, list):
+                try:
+                    out = sorted(v) if n.fn == "sort" else [x for i, x in enumerate(v) if not any(same(x, y) for y in v[:i])]
+                except TypeError:
+                    out = UNKNOWN
+            return replace(ty, base="List", frame=frame), out
+        if n.fn in ("pi_text", "str"):
+            v = vals[0] if vals else UNKNOWN
+            out = UNKNOWN
+            if isinstance(v, Fraction):
+                out = (f"{v}*pi" if v else "0") if n.fn == "pi_text" else str(v)
+            elif isinstance(v, (str, bool)) and n.fn == "str":
+                out = str(v).lower() if isinstance(v, bool) else v
+            return replace(ty, base="Str", frame="*"), out
         if n.fn in ("len", "length"):
             v = vals[0]
             return replace(ty, base="Q", frame="*"), Fraction(len(v)) if isinstance(v, list) else UNKNOWN
@@ -908,12 +1143,21 @@ class Checker:
         for diag in self.diags:
             by_line.setdefault(diag.line, set()).add(diag.level)
         state = hashlib.sha512(("mml2-store:" + source_hash).encode()).hexdigest()
-        out = []
+        out, clones = [], []
         for i, e in enumerate(self.events, 1):
             levels = by_line.get(e["line"], set())
             status = "reject" if "error" in levels else "guard" if "warning" in levels else "continue"
+            if e["instruction"] == "CLONE":
+                clones.append(state)
             entry = dict(step=i, source_state=state[:16], **e, status=status)
-            state = hashlib.sha512((state + json.dumps(entry, sort_keys=True)).encode()).hexdigest()
+            if e["instruction"] == "ROLLBACK":
+                # lineage: the output state is the recorded snapshot the branch was cloned from
+                entry["snapshot"] = clones[-1][:16]
+                state = clones.pop()
+            else:
+                if e["instruction"] == "MERGE_CAND" and e["qam"] == "QBranch":
+                    entry["snapshot"] = clones.pop()[:16]
+                state = hashlib.sha512((state + json.dumps(entry, sort_keys=True)).encode()).hexdigest()
             entry["output_state"] = state[:16]
             out.append(entry)
         defects = sum(1 for d in self.diags if d.level == "error")
@@ -926,13 +1170,14 @@ class Checker:
 
     def result(self, source_text):
         errors = [d for d in self.diags if d.level == "error"]
-        tops = [s for s in self.statements if s["kind"] == "let"]
-        status = min((s["status"] for s in self.statements), key=RANK.get, default="proved")
-        seed = sorted({x for s in self.statements for x in s["seed"]} | {x for p in self.predictions for x in p["seed"]})
-        kernel = sorted({x for s in self.statements for x in s["kernel"]})
+        kept = [s for s in self.statements if not s.get("rolled_back")]
+        tops = [s for s in kept if s["kind"] == "let"]
+        status = min((s["status"] for s in kept), key=RANK.get, default="proved")
+        seed = sorted({x for s in kept for x in s["seed"]} | {x for p in self.predictions for x in p["seed"]})
+        kernel = sorted({x for s in kept for x in s["kernel"]})
         source_hash = hashlib.sha512(source_text.encode("utf-8")).hexdigest()
         return {
-            "format": "mml2-plan/2",
+            "format": "mml2-plan/3",
             "module": self.p.module, "version": self.p.version,
             "source_sha512": source_hash,
             "kernel": self.env.kernel_name, "kernel_sealed": self.env.kernel_sealed,
@@ -946,6 +1191,9 @@ class Checker:
             "requests": self.requests,
             "postconditions": self.postconditions,
             "predictions": self.predictions,
+            "dispatches": self.dispatches,
+            "branches": self.branches,
+            "recipes": [r.name for r in self.recipes],
             "ledger": self.ledger(source_hash),
             "scope": "Router layer only (Companion prop:v3360-r16-machine-content-separation): frames, status, inputs, "
                      "kernel, blindness. No physics is checked and no open problem (OP1-OP5, C5, C6/T2) is closed "
