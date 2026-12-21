@@ -71,13 +71,14 @@ class MemoRunTest(unittest.TestCase):
     def test_step_memo_hit_restores_output(self):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
-            cc = d / 'cc.sh'
-            cc.write_text('#!/bin/sh\necho run >> "$COUNT"\nprintf "%s" "built" > "$3"\n')
-            cc.chmod(0o755)
+            cc = d / 'cc.py'
+            cc.write_text('import os, sys\n'
+                          'open(os.environ["COUNT"], "a").write("run\\n")\n'
+                          'open(sys.argv[sys.argv.index("--output") + 1], "w").write("built")\n')
             (d / 'in.txt').write_text('x')
             env = dict(os.environ, QAM_STORE=str(d / 'store'), COUNT=str(d / 'count'),
                        PYTHONPATH=os.getcwd())
-            cmd = [sys.executable, '-m', 'qam.examples.proofcache.memo', 'step', str(cc), 'object',
+            cmd = [sys.executable, '-m', 'qam.examples.proofcache.memo', 'step', sys.executable, str(cc),
                    '--output', str(d / 'o.bin'), str(d / 'in.txt')]
             for _ in range(2):
                 subprocess.run(cmd, env=env, check=True)
