@@ -23,6 +23,7 @@ plan as post-conditions.  Nothing is executed and no store is written.
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from pathlib import Path
@@ -112,6 +113,42 @@ class Env:
     domains: dict = field(default_factory=dict)
     seeds: dict = field(default_factory=dict)
     recipes: set = field(default_factory=set)
+
+
+NOTES_DIR = ROOT / "notes" / "research"
+
+
+def front_matter(text):
+    """Small reader for the front matter of a result note: ``key: value`` and ``key: [a, b]`` lines."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    meta = {}
+    for raw in lines[1:]:
+        if raw.strip() == "---":
+            return meta
+        if ":" not in raw:
+            continue
+        key, value = raw.split(":", 1)
+        value = value.strip()
+        if value.startswith("[") and value.endswith("]"):
+            value = [v.strip().strip('"').strip("'") for v in value[1:-1].split(",") if v.strip()]
+        else:
+            value = value.strip('"').strip("'")
+        meta[key.strip()] = value
+    return None
+
+
+def result_note(source):
+    """Find ``Ergebnis_<source>*.md`` under notes/research (None if the folder or the note is missing)."""
+    if not re.fullmatch(r"H[0-9]+", source or "") or not NOTES_DIR.is_dir():
+        return None
+    hits = sorted(NOTES_DIR.rglob(f"Ergebnis_{source}_*.md")) + sorted(NOTES_DIR.rglob(f"Ergebnis_{source}.md"))
+    if not hits:
+        return None
+    path = hits[0]
+    shown = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+    return shown, front_matter(path.read_text(encoding="utf-8"))
 
 
 def meet(*types):
@@ -400,15 +437,28 @@ class Checker:
                 self.hint("H12", d.line, f"`{d.name}` is not blind: {'; '.join(sorted(new))}")
 
     def register_posthoc(self, source, line):
+        """Blindness of a `source`: a dependency row of the register, else the front matter of a result note."""
         reg = self.env.lookup_register
-        if reg is None:
+        row = None
+        if reg is not None:
+            deps = reg.get("dependencies", {})
+            row = deps.get(source) if isinstance(deps, dict) else dict(deps).get(source)
+        if row is not None:
+            return frozenset(f"register {reg['version']} row {source}: {p}" for p in row.get("post_hoc", []))
+        note = result_note(source)
+        if note is None:
+            where = f"dependency row of register {reg['version']}" if reg is not None else "register row"
+            self.warn("W2", line, f"`{source}` is no {where} and no result note Ergebnis_{source}*.md")
             return frozenset()
-        deps = reg.get("dependencies", {})
-        row = deps.get(source) if isinstance(deps, dict) else dict(deps).get(source)
-        if row is None:
-            self.warn("W2", line, f"`{source}` is no dependency row of register {reg['version']}")
+        path, meta = note
+        if meta is None:
+            self.hint("H13", line, f"blindness of `{source}` is not machine-readable ({path} has no front matter "
+                                   "with `blind:`); counted as blind")
             return frozenset()
-        return frozenset(f"register {reg['version']} row {source}: {p}" for p in row.get("post_hoc", []))
+        reasons = meta.get("not_blind") or []
+        if str(meta.get("blind", "yes")).lower() in ("no", "partial", "false") and not reasons:
+            reasons = [f"blind: {meta.get('blind')}"]
+        return frozenset(f"result note {source}: {r}" for r in reasons)
 
     def statement(self, name, ty, kind, line, value=None):
         return {"name": name, "kind": kind, "line": line, "type": ty.summary(), "frame": ty.frame,
@@ -534,6 +584,11 @@ class Checker:
             parts = [self.expr(i, scope) for i in n.items]
             return replace(meet(*(t for t, _ in parts)), base="List",
                            frame=self.frames_of([t for t, _ in parts], n.line)), [v for _, v in parts]
+        if isinstance(n, S.RecordLit):
+            parts = {k: self.expr(v, scope) for k, v in n.fields.items()}
+            return replace(meet(*(t for t, _ in parts.values())), base="Record",
+                           frame=self.frames_of([t for t, _ in parts.values()], n.line)), \
+                {k: v for k, (_, v) in parts.items()}
         if isinstance(n, S.Unary):
             t, v = self.expr(n.operand, scope)
             if n.op == "not":
@@ -780,11 +835,11 @@ class Checker:
         status = min(t.status, MAP_STATUS, key=RANK.get)
         return replace(t, frame=m.target, status=status, kernel=t.kernel | {f"map:{m.store_id}"}), UNKNOWN
 
+    # first argument of each effect: the string after the keyword
+    EFFECT_KEY = {"readout": "recipe", "tape": "program", "qtape": "program", "search": "start"}
+
     def effect(self, n, scope):
-        if n.kind != "readout":
-            self.err("E2", n.line, f"`{n.kind}` ({S.EFFECTS[n.kind]}) is not compiled in stage 1; only `readout`")
-            return Ty("Receipt", status="open"), UNKNOWN
-        arguments, types = {"recipe": n.name}, []
+        arguments, types = {self.EFFECT_KEY[n.kind]: n.name}, []
         static = True
         for key, node in n.args.items():
             if key == "with":
@@ -794,10 +849,10 @@ class Checker:
             j = self.to_json(v)
             if j is UNKNOWN:
                 static = False
-                self.err("E1", n.line, f"argument `{key}` of readout {n.name!r} is not known at compile time "
-                                       "(stage 1 compiles static requests only)")
+                self.err("E1", n.line, f"argument `{key}` of {n.kind} {n.name!r} is not known at compile time "
+                                       "(MML 2 compiles static requests only)")
             arguments[key] = j
-        if n.name not in self.env.recipes:
+        if n.kind == "readout" and n.name not in self.env.recipes:
             self.warn("W3", n.line, f"recipe {n.name!r} is not known to the MMA adapter (placeholder?)")
         frame = arguments.get("frame") if isinstance(arguments.get("frame"), str) else "*"
         if frame not in self.frames:
@@ -814,8 +869,8 @@ class Checker:
         if key not in self.request_index:
             rid = f"{self.p.module}_{len(self.requests) + 1:03d}"
             self.request_index[key] = rid
-            self.requests.append({"id": rid, "instruction": "READOUT", "guards": [], "arguments": arguments})
-            self.event("EXPORT", "QReadout", rid, n.line, recipe=n.name)
+            self.requests.append({"id": rid, "instruction": S.EFFECTS[n.kind], "guards": [], "arguments": arguments})
+            self.event("EXPORT", "QReadout", rid, n.line, effect=S.EFFECTS[n.kind], target=n.name)
         rid = self.request_index[key]
         base = meet(*types, *premises)
         status = min(base.status, EFFECT_STATUS, key=RANK.get)
@@ -835,6 +890,9 @@ class Checker:
         if isinstance(v, list):
             out = [self.to_json(x) for x in v]
             return UNKNOWN if any(x is UNKNOWN for x in out) else out
+        if isinstance(v, dict):
+            out = {k: self.to_json(x) for k, x in v.items()}
+            return UNKNOWN if any(x is UNKNOWN for x in out.values()) else out
         return UNKNOWN
 
     # ---------------------------------------------------------------------------------------- result
@@ -898,7 +956,11 @@ class Checker:
 def check_source(source_text):
     program = S.parse(source_text)
     env = load_env(program)
-    return Checker(program, env).run().result(source_text)
+    checker = Checker(program, env).run()
+    plan = checker.result(source_text)
+    from .qamexport import export_qam
+    plan["qam"] = export_qam(checker, source_text)
+    return plan
 
 
 def check_file(path):

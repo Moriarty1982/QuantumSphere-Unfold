@@ -1,6 +1,6 @@
 # Entwurf: MML 2, eine kleine Programmiersprache auf QAM und MMA
 
-Stand 21.12.2026. Konzept; Stufe 1 (Parser und Typprüfer) ist umgesetzt in `qam/lang/`, siehe Abschnitt 12; Abgleich mit der Sprachdefinition des Companion in Abschnitt 13. Arbeitstitel **MML 2**. Nichts an bestehendem Code, an Kernen, Registern oder
+Stand 21.12.2026. Konzept; Stufe 1 (Parser und Typprüfer) ist umgesetzt in `qam/lang/`, siehe Abschnitt 12; Abgleich mit der Sprachdefinition des Companion in Abschnitt 13; Stufe 2 (QAM-Export für qamcheck) in Abschnitt 14. Arbeitstitel **MML 2**. Nichts an bestehendem Code, an Kernen, Registern oder
 Rezepten wird durch dieses Dokument geändert. Anlass: Frage des Autors vom 21.12.2026, ob man aus QAM/MMA/MML eine echte
 Programmiersprache machen kann.
 
@@ -365,3 +365,29 @@ liegt im Plan und wird nicht in den MMA-Speicher geschrieben; Stufe 1 bleibt nur
 Grenzen: Die Zuordnung der Diagnosen zu Schritten läuft über die Zeilennummer, nicht über eine formale Guard-Liste.
 Die Zulässigkeit des Speichers heißt hier „keine Fehler“; die Bedingungen des Companion an Adressen und Relationen sind
 dadurch nur mittelbar abgedeckt (unbekannte Namen N2, nicht registrierte Abbildungen F2).
+
+## 14. Umsetzung Stufe 2 (21.12.2026)
+
+Auftrag des Autors vom 21.12.2026 („mach das“ auf die Frage nach Stufe 2).
+
+- **QAM-Export.** Jedes Programm ergibt eine QAM-Akte im Format von `qam.sty`, das `qamcheck` liest (`qam/lean/QAM/QamFile.lean`).
+  Die Hashkette folgt `qam/tools/qamhash.py`. Die Zuordnung: `map` → `map`, `measured` → Eingabe `<6,…>`, `assume` → `claim` mit
+  Kerneintrag und Klasse im Wortlaut, `let`/`predict` → `derive(Prämissen)` oder `claim`, `via J(x)` → `convert(J,x)`,
+  `independent` → `independent`. Frame und Status sind die *deklarierten*. Darum weist `qamcheck` eine Hebung (S4), eine Frame-Mischung
+  (F1), eine Abbildung mit falscher Quelle (F2), ein falsches `independent` (I8) und einen doppelten Namen (N1) ebenfalls ab.
+  Das sind zwei unabhängige Prüfer.
+- **Annahme-Kriterium.** Die CI (`qam-lean.yml`) lässt beide Prüfer auf `qam/lang/examples/qam/ok_*` laufen; beide müssen annehmen.
+  Auf `bad_*` und Beispiel 2 müssen beide ablehnen. Der Lean-Prüfer ließ sich im Cloud-Container nicht bauen (Lean-Toolchain
+  nicht erreichbar). Lokal wurde mit `qamhash verify` und einer Nachbildung der Regeln von `QamFile.step` geprüft. Maßgeblich ist der
+  CI-Lauf.
+- **Nur Python prüft:** Kern (K9, M1), Register (R12, R13), Blindheit (H12, H13), Totalität (L1, L2) und Hebungskriterium (P1).
+  Die Eingaben einer abgeleiteten Zeile sind die ihrer Prämissen, also durch Bau richtig.
+- **Weitere Wirkungen.** `tape`, `qtape` und `search` werden zu RUN_TAPE, RUN_QTAPE und SEARCH_ROUTE übersetzt. Mit `record{…}` sind
+  auch verschachtelte Argumente möglich. Die Beispiele `run_tape_mml.json`, `run_qtape_measure_0.json` und die Argumente von
+  `spin_route_mml.json` entstehen genau so. MMA gibt für die Band-Anfrage dasselbe Ergebnis wie für die handgeschriebene Datei.
+  Eine `premises`-Liste auf oberster Ebene einer Anfrage ist noch nicht ausdrückbar.
+- **Blindheit maschinenlesbar (Entscheidung 4 aus Abschnitt 10).** `source "H617"` sucht nach einer Registerzeile, sonst nach
+  `notes/research/**/Ergebnis_H617_*.md`. Eine Ergebnis-Notiz kann mit einem Kopf beginnen:
+  `---` / `test: H617` / `blind: yes|partial|no` / `not_blind: [Grund, …]` / `---`. Die Gründe markieren den Wert als nicht blind (H12).
+  Ohne Kopf kommt Hinweis H13. Heute hat keine Notiz einen solchen Kopf. Seit 21.12.2026 ist er für neue Ergebnis-Notizen Pflicht (Entscheidung des Autors, eingetragen in `hypothese-testen.md` und `AGENTS.md`).
+- **Noch offen (Stufe 2b oder später):** `match`, Verzweigungen mit CLONE/ROLLBACK, HC/OP-Router-Operationen, Codegen (Stufe 3).

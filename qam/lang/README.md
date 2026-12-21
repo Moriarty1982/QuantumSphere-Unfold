@@ -1,4 +1,4 @@
-# MML 2, stage 1: parser and type checker
+# MML 2, stages 1 and 2: parser, type checker and QAM export
 
 A small, total language on top of QAM/MML/MMA. Concept and rules:
 [`notes/qam_sprache/Entwurf_MML2_Programmiersprache.md`](../../notes/qam_sprache/Entwurf_MML2_Programmiersprache.md).
@@ -11,13 +11,47 @@ MMA as before.
 ```sh
 python -m qam.lang check qam/lang/examples/z3_copies.mml2
 python -m qam.lang compile qam/lang/examples/z3_copies.mml2 --out build/mml2/z3
+python -m qam.lang qam qam/lang/examples/qam/ok_frames.mml2 --out build/mml2/ok_frames.qam   # also with errors
+qam/lean/.lake/build/bin/qamcheck build/mml2/ok_frames.qam                                    # Lean checker
 python -m qam.tools.readout_db mma scripts/qsc_audit/examples/framework_context.json build/mml2/z3/z3_copies_001.json --summary
 python -m unittest qam.lang.test_lang
 ```
 
-Exit codes: 0 no error, 1 type errors, 2 syntax or file error. `compile` writes one file per request and `plan.json`
+Exit codes: 0 no error, 1 type errors, 2 syntax or file error. `compile` writes one file per request, `MODULE.qam` and `plan.json`
 (format `mml2-plan/2`: statements with frame, status, inputs, kernel entries, seed numbers and blindness; requests;
 post-conditions; predictions with the promotion check; the store ledger).
+
+## Stage 2: QAM record for `qamcheck`
+
+Every program is also exported as a QAM record in the format of `qam.sty` (`qam/lean/QAM/QamFile.lean`), with the
+hash chain of `qam/tools/qamhash.py`: `map` → `map`, `measured` → `<6,…>` input, `assume` → `claim` (statement names
+the kernel entry and its class), `let`/`predict` → `derive(premises)` or `claim`, `let y = via J(x)` → `convert(J,x)`,
+`independent` → `independent`. Premises are the top-level names the expression reads (also inside inlined functions,
+`given` and `with:`); a `via` inside a larger expression gets its own line `x__J`. Frame and status are the declared
+ones, so a promotion (S4), frame mix (F1), wrong map source (F2), dependent `independent` (I8) or duplicate name (N1)
+gives a record that `qamcheck` rejects as well. CI (`qam-lean.yml`) runs both checkers on `examples/qam/ok_*` (both
+accept) and `examples/qam/bad_*` plus example 2 (both reject). Kernel, register, blindness and totality rules (K9,
+M1, R12, R13, H12, L1, L2) are Python-only. The inputs of a derived line are those of its premises by construction.
+
+Effects: `readout "recipe" {…}` (READOUT), `tape "program" {…}` (RUN_TAPE), `qtape "program" {…}` (RUN_QTAPE),
+`search "START" {…}` (SEARCH_ROUTE). `record{k: v, …}` writes a nested object, so
+`qam/examples/zuse_machine/run_tape_mml.json`, `coprocessor/run_qtape_measure_0.json` and the arguments of
+`spin_route_mml.json` are reproduced exactly (`examples/qam/ok_effects.mml2`). A top-level `premises` list of a
+request is not expressible yet.
+
+Blindness from result notes: `source "H617"` that is no register row looks for `notes/research/**/Ergebnis_H617_*.md`.
+If the note starts with front matter
+
+```text
+---
+test: H617
+blind: partial            # yes | partial | no
+not_blind: [s = 1/2 interpolates between the anchors]
+---
+```
+
+the reasons mark the value as not blind (H12). Without front matter: hint H13 (counted as blind). No note: W2.
+Since 21.12.2026 the header is mandatory for new result notes (author's decision, `notes/anleitungen/hypothese-testen.md`); existing notes stay as they are.
 
 ## Place in the Companion's definition
 
@@ -40,7 +74,8 @@ Stage 1 stays inside that split:
   to physical content; that is what the no-promotion rule S4 and the scope line of the plan state.
 
 Not covered yet: the QAM-over-ZF predicates as such (only their names label the ledger), `CLONE`/`ROLLBACK`/`MERGE`
-(append-only programs need them only for branches), Sphaera arrays and the HC/OP router operations.
+(append-only programs need them only for branches), Sphaera arrays and the HC/OP router operations. The `.qam` record
+(stage 2) is the QAM side of the split in its existing, Lean-checked form.
 
 ## Language in brief
 
@@ -82,9 +117,10 @@ predict v of m_W = x criterion refuted_if |x - 80| > 0 at 3 sigma source "H15" l
 | R13 | a prediction against a published (frozen) register, or without a register |
 | H12 | hint: a value or prediction is not blind (kernel `post_hoc` or register `post_hoc`) |
 | L1, L2 | loop bounds not known at compile time; recursion (the language is total) |
-| E1, E2 | readout arguments not static; effects other than `readout` (stage 1) |
+| E1 | effect arguments not known at compile time |
 | C1 | a `check` that is false at compile time |
 | N1, N2, T1–T3 | names twice or undeclared, type and arity errors |
+| H13 | hint: the result note named by `source` has no machine-readable blindness (front matter) |
 | P1 | warning: a prediction misses an item of the Companion's physical promotion criterion |
 | W2, W3 | warnings: unknown register row; recipe unknown to the MMA adapter |
 
@@ -100,5 +136,5 @@ frame map is `conditional`. Seed numbers come from `seed_map.json` (working stat
   plan; evaluating them against the receipts is stage 4 (`RUN_PROGRAM`).
 - The set premises a recipe reports at run time are not yet matched against the kernel by the compiler; name them
   with `with:`.
-- `match`, `tape`, `qtape`, `search`, `.qam` export (stage 2) and code generation (stage 3) are not implemented.
+- `match`, `CLONE`/`ROLLBACK` branches, the HC/OP router operations and code generation (stage 3) are not implemented.
 - The parser is not verified.

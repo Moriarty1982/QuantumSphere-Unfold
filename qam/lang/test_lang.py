@@ -177,7 +177,9 @@ class Rules(unittest.TestCase):
     def test_static_effects_only(self):
         self.assertEqual(self.errors('measured p = mess:phi;\nlet r = readout "z6.branch-reflection" { delta: p };\n'),
                          ["E1"])
-        self.assertEqual(self.errors('let r = tape "x" { };\n'), ["E2"])
+        plan = check_source(HEAD + 'let r = tape "x" { max_steps: 2 };\n')
+        self.assertEqual(plan["requests"][0]["instruction"], "RUN_TAPE")
+        self.assertEqual(plan["requests"][0]["arguments"], {"program": "x", "max_steps": 2})
 
     def test_append_only_names(self):
         self.assertEqual(self.errors("let x = 1;\nlet x = 2;\n"), ["N1"])
@@ -205,6 +207,73 @@ class Rules(unittest.TestCase):
     def test_syntax_error(self):
         with self.assertRaises(MMLSyntaxError):
             check_source(HEAD + "let = 1;\n")
+
+
+QAM_DIR = HERE / "examples" / "qam"
+
+
+class Stage2(unittest.TestCase):
+    """QAM export for qamcheck, the other effects, records and blindness from result notes."""
+
+    def test_effects_equal_the_hand_written_json(self):
+        plan = check_file(QAM_DIR / "ok_effects.mml2")
+        self.assertTrue(plan["ok"], plan["diagnostics"])
+        hand = ["qam/examples/zuse_machine/run_tape_mml.json", "qam/examples/coprocessor/run_qtape_measure_0.json",
+                "qam/examples/spin_route_mml.json"]
+        for request, path in zip(plan["requests"], hand):
+            h = json.loads((ROOT / path).read_text(encoding="utf-8"))
+            self.assertEqual((request["instruction"], request["arguments"]), (h["instruction"], h["arguments"]))
+
+    def test_records_have_an_intact_hash_chain(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("qamhash", ROOT / "qam/tools/qamhash.py")
+        qamhash = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(qamhash)
+        files = sorted(QAM_DIR.glob("*.mml2")) + sorted((HERE / "examples").glob("*.mml2"))
+        with tempfile.TemporaryDirectory() as tmp:
+            for f in files:
+                out = Path(tmp) / (f.stem + ".qam")
+                out.write_text(check_file(f)["qam"], encoding="utf-8")
+                errors = qamhash.verify(str(out))[3]
+                self.assertEqual(errors, [], f.name)
+
+    def test_good_and_bad_programs(self):
+        for f in sorted(QAM_DIR.glob("ok_*.mml2")):
+            self.assertTrue(check_file(f)["ok"], f.name)
+        expected = {"bad_promotion": "S4", "bad_frame": "F1", "bad_independent": "I8", "bad_duplicate": "N1",
+                    "bad_map_source": "F2"}
+        for name, code in expected.items():
+            self.assertEqual(codes(check_file(QAM_DIR / f"{name}.mml2"), "error"), [code], name)
+
+    def test_record_lines(self):
+        record = check_file(QAM_DIR / "ok_frames.mml2")["qam"]
+        self.assertIn("map J : M -> T", record)
+        self.assertRegex(record, r"\np := <6,p>; frame M; status computed; inputs \{p\}")
+        self.assertRegex(record, r"\nx := derive\(p,counting\); frame M; status conditional; inputs \{p\}")
+        self.assertRegex(record, r"\ny := convert\(J,x\); frame T; status conditional")
+        self.assertRegex(record, r"\nz := derive\(x__J\); frame T")
+        self.assertIn("\nindependent counting\n", record)
+        bad = check_file(QAM_DIR / "bad_promotion.mml2")["qam"]
+        self.assertRegex(bad, r"\nx := derive\(p,counting\); frame M; status computed")   # declared, not lowered
+
+    def test_blindness_from_result_notes(self):
+        from qam.lang import check as C
+        with tempfile.TemporaryDirectory() as tmp:
+            old = C.NOTES_DIR
+            C.NOTES_DIR = Path(tmp)
+            try:
+                (Path(tmp) / "a").mkdir()
+                (Path(tmp) / "a" / "Ergebnis_H9001_Test.md").write_text(
+                    "---\ntest: H9001\nblind: partial\nnot_blind: [anchor interpolation, threshold seen]\n---\n# x\n",
+                    encoding="utf-8")
+                (Path(tmp) / "a" / "Ergebnis_H9002_Test.md").write_text("# no front matter\n", encoding="utf-8")
+                plan = check_source(HEAD + 'let a = 1 source "H9001";\nlet b = 1 source "H9002";\n'
+                                           'let c = 1 source "H9003";\n')
+            finally:
+                C.NOTES_DIR = old
+        self.assertEqual(codes(plan), ["H12", "H13", "W2"])
+        a = next(s for s in plan["statements"] if s["name"] == "a")
+        self.assertEqual(a["not_blind"], ["result note H9001: anchor interpolation", "result note H9001: threshold seen"])
 
 
 if __name__ == "__main__":

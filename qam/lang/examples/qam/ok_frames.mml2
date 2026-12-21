@@ -1,0 +1,12 @@
+-- Stage 2: frames, maps, measured input, function with a frame variable, via inside expressions.
+module frames_ok version "1" kernel v5;
+frame M, T;
+map J : M -> T from store:frame-map-exchange-J;
+assume counting = kernel:r67.P;
+measured p : Q@M = mess:phi +- 1/1000;
+fn twice(x: Q@F) -> Q@F { return 2 * x; }
+let x : Q@M = given(twice(p), counting);
+let y = via J(x);
+let z = via J(x) + 1;
+let w = via J(2 * x);
+independent counting;

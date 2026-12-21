@@ -1,0 +1,8 @@
+-- Stage 2: deliberately wrong (promotion). The Python checker and qamcheck must both reject it.
+module bad_check version "1" kernel v5;
+frame M, T;
+map J : M -> T from store:frame-map-exchange-J;
+assume counting = kernel:r67.P;
+measured p : Q@M = mess:phi +- 1/1000;
+fn twice(x: Q@F) -> Q@F { return 2 * x; }
+let x : Q@M!computed = given(p, counting);

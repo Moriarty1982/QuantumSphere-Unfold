@@ -63,7 +63,15 @@ Regeln:
   Fehlt dabei eine Methode oder bestätigt sich ein Befund, Werkzeug nach `tools/krypto/METHODEN.md` erweitern (eigener PR).
 
 ## 4. Ergebnis-Notiz `llm/Ergebnis_HNN_<Thema>.md`
+Pflicht für jede neue Ergebnis-Notiz (Entscheidung des Autors vom 21.12.2026): die Notiz beginnt mit einem maschinenlesbaren
+Blindheits-Kopf. `blind:` ist `yes`, `partial` oder `no`; `not_blind:` nennt die Gründe (leer `[]` bei `yes`). MML 2 liest den Kopf
+über `source "HNN"` (`qam/lang/README.md`). Bestehende Notizen bleiben unverändert.
 ```
+---
+test: HNN
+blind: yes | partial | no
+not_blind: [<Grund>, <Grund>]
+---
 # Ergebnis HNN: <Ergebnis in einem Satz>
 **<Datum>. Vorab-Notiz `...` (Commit <hash>). Skript `kNNN_...py`, Ausgabe `kNNN_out.json`. Status: HNNa bestätigt/widerlegt/ungültig nach Kriterium, ...**
 ## Kontrollen

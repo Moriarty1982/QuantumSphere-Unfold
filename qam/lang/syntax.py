@@ -20,7 +20,7 @@ KEYWORDS = {
     "sigma": [], "check": ["pruefe"], "else": ["sonst"], "guard": [], "reject": [], "independent": ["unabhaengig"],
     "if": ["wenn"], "then": ["dann"], "for": ["fuer"], "in": [], "collect": ["sammle"], "all": ["alle"],
     "any": ["eines"], "count": ["zaehle"], "via": [], "readout": [], "tape": ["band"], "qtape": ["qband"],
-    "search": ["suche"], "list": ["liste"], "and": ["und"], "or": ["oder"], "not": ["nicht"],
+    "search": ["suche"], "list": ["liste"], "record": ["satz"], "and": ["und"], "or": ["oder"], "not": ["nicht"],
     "true": ["wahr"], "false": ["falsch"], "mod": [], "pi": [], "continue": [],
 }
 ALIASES = {alias: word for word, aliases in KEYWORDS.items() for alias in aliases}
@@ -114,6 +114,11 @@ class Const(Node):
 @dataclass
 class ListLit(Node):
     items: list
+
+
+@dataclass
+class RecordLit(Node):
+    fields: dict
 
 
 @dataclass
@@ -569,6 +574,20 @@ class Parser:
         self.i += 1
         return t.text
 
+    def fields(self):
+        """``{ key: expr, ... }`` of an effect or a record."""
+        self.eat("{")
+        args = {}
+        while not self.at("}"):
+            key = self.ident()
+            self.eat(":")
+            if key in args:
+                raise MMLSyntaxError(f"key `{key}` given twice", self.tok.line)
+            args[key] = self.expr()
+            self.accept(",")
+        self.eat("}")
+        return args
+
     def atom(self):
         t = self.tok
         line = t.line
@@ -595,6 +614,9 @@ class Parser:
                         items.append(self.expr())
                 self.eat("]")
                 return ListLit(line, items)
+            if t.text == "record":
+                self.i += 1
+                return RecordLit(line, self.fields())
             if t.text == "via":
                 self.i += 1
                 name = self.ident()
@@ -605,15 +627,7 @@ class Parser:
             if t.text in EFFECTS:
                 self.i += 1
                 name = self.string()
-                self.eat("{")
-                args = {}
-                while not self.at("}"):
-                    key = self.ident()
-                    self.eat(":")
-                    args[key] = self.expr()
-                    self.accept(",")
-                self.eat("}")
-                return Effect(line, t.text, name, args)
+                return Effect(line, t.text, name, self.fields())
         if self.accept("("):
             node = self.expr()
             self.eat(")")

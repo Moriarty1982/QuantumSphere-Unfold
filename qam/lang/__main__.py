@@ -1,4 +1,7 @@
-"""Command line: ``python -m qam.lang check FILE`` and ``python -m qam.lang compile FILE --out DIR``.
+"""Command line: ``python -m qam.lang check FILE``, ``compile FILE --out DIR`` and ``qam FILE [--out PATH]``.
+
+``qam`` writes the QAM record for the Lean checker ``qamcheck`` even when the program has errors, so that both
+checkers can be compared on the same program.
 
 Exit codes: 0 no error, 1 type errors, 2 syntax or file error.
 """
@@ -15,6 +18,9 @@ from .syntax import MMLSyntaxError
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m qam.lang", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    q = sub.add_parser("qam")
+    q.add_argument("file")
+    q.add_argument("--out", help="path of the .qam file (default: print)")
     for name in ("check", "compile"):
         p = sub.add_parser(name)
         p.add_argument("file")
@@ -27,6 +33,13 @@ def main(argv=None):
     except (MMLSyntaxError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
+    if args.command == "qam":
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(plan["qam"], encoding="utf-8")
+        else:
+            sys.stdout.write(plan["qam"])
+        return 0 if plan["ok"] else 1
     if args.json:
         print(json.dumps(plan, indent=1, ensure_ascii=False))
     else:
@@ -41,6 +54,7 @@ def main(argv=None):
         out.mkdir(parents=True, exist_ok=True)
         for request in plan["requests"]:
             (out / f"{request['id']}.json").write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
+        (out / f"{plan['module']}.qam").write_text(plan["qam"], encoding="utf-8")
         (out / "plan.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0 if plan["ok"] else 1
 

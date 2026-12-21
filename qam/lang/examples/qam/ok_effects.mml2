@@ -1,0 +1,10 @@
+-- Stage 2: tape, qtape and search compile to the same requests as the hand-written JSON examples.
+module effects version "1" kernel v5;
+let t = tape "unary_increment" { initial: "edge", mode: "grow", max_steps: 6, max_cells: 8, trace: true };
+let q = qtape "measure_0" { max_steps: 8, trace: true, backend: "hdl" };
+let r = search "M:spin-sectors" {
+  target: "T:minimal-spin-effect",
+  operations: list["passive-frame", "read-all-preserved-sectors", "u1-readout", "quadratic-access",
+                   "quadratic-delta", "reference-exchange", "singlet-delta"],
+  max_steps: 4, max_twice_spin: 5, rotation_angles: list[90, 180, 360],
+  channel: record{ exact_fiber_units: 8, environment_dimension: 1 } };
