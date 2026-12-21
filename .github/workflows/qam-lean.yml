@@ -63,6 +63,22 @@ jobs:
           for f in ../examples/bad_*.qam; do
             if lake exe qamcheck "$f"; then echo "::error::$f was accepted"; exit 1; fi
           done
+      - name: MML 2 records through qamcheck (two independent checkers)
+        run: |
+          check=qam/lean/.lake/build/bin/qamcheck
+          out=/tmp/mml2-qam; mkdir -p "$out"
+          for f in qam/lang/examples/z3_copies.mml2 qam/lang/examples/qam/ok_*.mml2; do
+            python3 -m qam.lang qam "$f" --out "$out/$(basename "${f%.mml2}").qam"
+            "$check" "$out/$(basename "${f%.mml2}").qam"
+          done
+          for f in qam/lang/examples/mw_counting_errors.mml2 qam/lang/examples/qam/bad_*.mml2; do
+            if python3 -m qam.lang qam "$f" --out "$out/$(basename "${f%.mml2}").qam"; then
+              echo "::error::$f passed the Python checker"; exit 1
+            fi
+            if "$check" "$out/$(basename "${f%.mml2}").qam"; then
+              echo "::error::the record of $f was accepted by qamcheck"; exit 1
+            fi
+          done
       - name: Install LaTeX for the physics profiles export
         uses: ./.github/actions/install-tex
         with:
