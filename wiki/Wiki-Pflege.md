@@ -328,6 +328,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 ## Änderungsnachweis
 
+**21.12.2026, Erkundung k895 (Suchlauf mit mehr Bausteinen):** Forschungsstand um einen Absatz ergänzt. Keine Schließung, ohne Urteil; OP1–OP5 bleiben offen.
+
 **21.12.2026, Erkundung k894 (Suchlauf Schließung „Hälfte an der Wand“):** Forschungsstand um einen Absatz ergänzt. Keine Schließung, ohne Urteil; OP1–OP5 bleiben offen.
 
 **21.12.2026, Companion-Runde v5-r138 (H620):** Absätze in Content-overview, Forschungslinie, Forschungsstand, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen und Offene-Probleme (OP5) ergänzt. Widerlegt nach Wortlaut der Vorab-Regel; OP5 bleibt offen.
