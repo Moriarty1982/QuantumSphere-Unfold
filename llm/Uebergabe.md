@@ -4,7 +4,7 @@
 
 - **Modell:** Claude Opus 5.5 (Cloud-Thread) für Vorab-Notiz, Rechnung und Urteil; Runde per Sonnet-Subagent; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
 - **Ergebnis:** H620 (Wahl des Autors: Präparation der Hälfte aus H571) **widerlegt** nach Wortlaut der Vorab-Regel (a erfüllt und nicht blind, b und c nicht erfüllt; Mangel der Vorab-Notiz: die Exponentensumme ist kein Gruppeninvariant, B U B = C U C = D̃ U D̃ = U⁻¹). Vorab 6c5540b, Nachtrag 15507da, Ergebnis 61876c6. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
-- **Buchführung:** Runde v5-r138 (`sec:v5-r138-pair-half-copy-step`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r138_haelfte_kopienschritt/`, Katalog, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR folgt. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Buchführung:** Runde v5-r138 (`sec:v5-r138-pair-half-copy-step`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r138_haelfte_kopienschritt/`, Katalog, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR #1027. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
 - **Nächste freie Nummern:** H621, k894, v5-r139 (vor Vergabe gegen main und offene Zweige prüfen).
 - **Möglicher nächster Schritt:** Gibt es im Bestand einen Grund, dass die Wand den Kopienschritt bedingt auslöst?
 
