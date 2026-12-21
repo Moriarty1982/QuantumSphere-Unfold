@@ -125,3 +125,60 @@ Eingaben liest.
 
 Rohdaten: `run/fein/R0_leer.log` bis `run/fein/R3_core_code.log` (Sekunden je Zeile) und `run/fein/R*_memo.jsonl`
 (jeder antt-Aufruf, bei Fehlschlag mit Grund).
+
+## Nachtrag 21.12.2026 (2): Schlüssel aus der Spur von antt (PR #1023)
+
+Auftrag des Autors: den Schlüssel so verfeinern, dass eine Änderung unter `logic/` oder `reference/` nicht mehr alle
+Stufe-1-Schritte verwirft. Erkundung mit Messung, keine Vorab-Notiz.
+
+**Statischer Modulgraph verworfen.** Zuerst wurde ein Modulgraph aus den `use`-Zeilen, den Projektdateien und den
+eingehängten Bibliotheken gebaut. Ein kalter `antt check src/Syntax100_core.antt` unter `strace` las aber 519
+`.antt`-Dateien. Der Graph fand 260, und 268 gelesene Dateien fehlten darin, u. a. die Einzeldateien der std-Teile
+(`antt/lib/src/Bool/…`) und Dateien der nativen Bibliotheken. Ein Schlüssel aus diesem Graphen hätte Änderungen
+übersehen. Er ist nicht eingebaut.
+
+**Prüfende Spur (wie Shake).** `memo.py` lässt antt bei einem Fehlschlag unter
+`strace -f -y --seccomp-bpf -e trace=%file,getdents64` laufen. Jede Datei, die antt öffnet oder prüft (auch fehlende),
+und jeder Ordner, den es auflistet, kommt mit Fingerabdruck in die Spur. Ein Treffer verlangt Salz und Argumente gleich
+und alle Fingerabdrücke unverändert. Ausgenommen sind System-Pfade, der Speicher, der Ordner des antt-Programms (steckt
+im Salz) und `ANTT_CACHE_DIR`. Ohne `strace` gilt weiter der Bibliotheks-Schlüssel aus #1022 (`QAM_KEY=libraries`).
+
+Eine Stelle brauchte eine Regel: `stage0.sh` hängt nach jedem Schritt `pub mod NAME` an `src/Lib.antt` an, in der
+Reihenfolge, in der die parallelen Schritte fertig werden. Mit dem Inhalts-Hash verfiel im ersten Leerlauf jede Spur
+(488 von 489 Schritten neu, abgebrochen). Jetzt zählen in der Spur nur die Zeilen der Module, deren Datei antt im
+Schritt gelesen hat, und die Spur gilt, solange diese Zeilen noch da sind.
+
+**Messung.** Gleicher Container und Rattle-Stand, Halt bei „names: os“ (ganze Kiste `core`, 1044 antt-Aufrufe). Nach
+jedem Lauf wurde die Änderung an Rattle zurückgenommen.
+
+| Lauf | Änderung an Rattle | Dauer | gültig | neu gerechnet |
+|---|---|---:|---:|---|
+| T1 | Spuren füllen (jeder Schritt unter `strace`, antt-Cache warm) | 1825 s | 1 | 1043 Schritte, zusammen 3794 s auf 4 Kernen |
+| M0 | keine | 119 s | 1044 von 1044 | – |
+| M1 | Kommentar in `logic/semantics/language/src/Proofs/Copying.antt` (eingehängt, von antt nicht gelesen) | 116 s | 1042 | 2 Schritte `compiler_source` |
+| M2 | Kommentar in `logic/assertions/src/Ghost.antt` (nur der Backend-Beweis liest es) | 131 s | 1041 | Beweis des Backends (5,4 s) und 2 Schritte `compiler_source` |
+
+Mit dem Bibliotheks-Schlüssel aus #1022 hätten M1 und M2 alle 1044 Schritte verworfen (beide Bibliotheken sind
+eingehängt). `compiler_source` enthält einen Hash aller Quellen und fällt bei jeder Quelländerung, das ist richtig.
+
+Einzelheiten:
+
+- Eine Spur hat im Median 982 Pfade (höchstens 4353). Die Prüfung eines Treffers kostet im Median 8 ms, zusammen
+  10,5 s für 1044 Schritte. Die Spuren belegen 141 MB.
+- Die Dateien unter `logic/` und `reference/` zerfallen fast ganz in zwei Gruppen: 232 liest jeder Schritt (über die
+  gemeinsame Importdatei von `stage0.sh`), 250 liest nur der Backend-Beweis, 1694 liest kein Schritt. Eine Änderung in
+  der ersten Gruppe verwirft weiter alle Schritte; das ist kein Fehler des Schlüssels, antt liest diese Dateien.
+- Das Füllen kostet: T1 brauchte 1825 s, der Lauf mit Bibliotheks-Schlüssel und Füllen davor 1615 s (T0, alte
+  Lib.antt-Regel), ein normaler `bootstrap.sh` bis zum selben Punkt geschätzt 1850 s. Der Aufschlag von `strace` je
+  Schritt ist nicht getrennt gemessen.
+
+**Grenzen.** `ANTT_CACHE_DIR` steht nicht in der Spur. antt nimmt Elaborationen „on trust“ aus diesem Cache und liest
+dabei die Quellen der Bibliotheken (305 `.antt`-Dateien in einer warmen Stichprobe) und die importierten eigenen Module
+(`src/Imported_core.antt` usw.), die damit in der Spur stehen. Ob antt mit einem veränderten Cache-Eintrag bei
+gleichen Quellen ein anderes Ergebnis liefern kann, ist nicht geprüft. Ebenso nicht geprüft ist, ob die gültigen
+Ergebnisse dieselben sind wie bei einem kalten Lauf (SCRUB b). Die Regel für `src/Lib.antt` nimmt an, dass eine
+`pub mod`-Zeile für ein Modul, das antt im Schritt nicht liest, das Ergebnis nicht ändert. Stufen 2–5 sind nicht
+gemessen.
+
+Rohdaten: `run/spur/T1_fuellen.log`, `M0_leer.log`, `M1_ungelesen.log`, `M2_gelesen.log` (Sekunden je Zeile) und
+`run/spur/*_memo.jsonl` (jeder antt-Aufruf, bei Fehlschlag mit dem ersten geänderten Pfad).
