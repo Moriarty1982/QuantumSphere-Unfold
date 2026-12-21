@@ -328,6 +328,8 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 
 ## Änderungsnachweis
 
+**21.12.2026 · I9 nach v5.16.0.** Forschungsstand und Offene-Probleme ergänzen die Bedingungen für den Erhalt der Paarüberlappung und die Prüfung des räumlichen Kontaktverlusts. OP5 bleibt offen.
+
 **03.12.2026, H378 (S11 gegen S4, trägt teilweise):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.
 
 **02.12.2026, H377 (Null-Lesart in der Wandgleichung, widerlegt):** Forschungsstand, Offene-Probleme und Vorhersagen-und-Tests ergänzt.

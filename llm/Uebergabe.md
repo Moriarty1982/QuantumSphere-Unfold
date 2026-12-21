@@ -1,5 +1,11 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 21.12.2026 · I9-Erkundung nach v5.16.0
+
+[Wandkontakt und Weiterflug](../notes/research/i9_sonden_hc/weiterflug/README.md) auf Basis 32a6bf22. Gemeinsamer unitärer Transport erhält die bedingte Paarüberlappung. Wann die Messkopplung endet und wie die Präparation entsteht, bleibt offen. Der lokale W1-Term verschwindet bei getrennten Strömen. Der Austritt fällt im untersuchten symmetrischen Durchgang zeitlich hinter den Mittelpunkt. Eine Beschränkung auf einlaufende Sonden wäre zusätzlich zu begründen.
+
+41 Python-Läufe mit den gespeicherten Ausgaben abgeglichen. Die optionale Wolfram-Kontrolle blieb wegen fehlender Aktivierung offen. Wiki und I9-Notizen ergänzt. Keine neue nummerierte Runde, keine Änderung der Seed-Liste oder des Registers. OP5 bleibt offen. Companion, Preprint, OOTF und QAM-Paper bleiben auf dem veröffentlichten Stand vom 20.12.2026.
+
 ## 20.12.2026 · Veröffentlichung v5.16.0
 
 **Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)

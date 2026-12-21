@@ -1,5 +1,7 @@
 # Forschungsstand
 
+**I9-Erkundung vom 21.12.2026 nach v5.16.0 (OP5, nicht blind).** Bei der untersuchten Präparation am geordneten Wandkontakt überlappen sich die beiden bedingten Zustände des Sondenpaars mit dem Wert $1/2$. Wirkt auf beide Alternativen derselbe unitäre H512-Transport, bleibt dieser Wert bis zu den Detektoren vor der Auswahl einzelner Ausgänge erhalten. Der Transport erhält ebenso jeden anderen Anfangswert. Wann die Messkopplung endet, bleibt offen. [Rechnungen zum Weiterflug und Kontaktverlust](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/i9_sonden_hc/weiterflug/README.md)
+
 **Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
 
 Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.

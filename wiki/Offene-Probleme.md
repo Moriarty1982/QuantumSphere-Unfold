@@ -1,6 +1,6 @@
 # Offene Probleme und wo die Arbeit festsitzt
 
-**Stand: 7. November 2026, nach v4.10.0-r09.** Diese Seite beschreibt, was offen ist, warum, und was der nächste sinnvolle Schritt wäre. [Inhaltsübersicht](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Inhalt) · [Forschungslinie](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungslinie) · [GitHub Issues](https://github.com/Moriarty1982/QuantumSphere-Unfold/issues)
+**Zuletzt ergänzt am 21. Dezember 2026 um die I9-Erkundung zu OP5 nach v5.16.0.** Diese Seite beschreibt, was offen ist, warum, und was der nächste sinnvolle Schritt wäre. [Inhaltsübersicht](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Inhalt) · [Forschungslinie](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungslinie) · [GitHub Issues](https://github.com/Moriarty1982/QuantumSphere-Unfold/issues)
 
 ## Der gemeinsame Kern: Es fehlt eine Dynamik
 
@@ -1636,6 +1636,8 @@ In der reellen Skizze ist 45° Konvention. φ = 2,27° folgt nicht; eine Abweich
 (k573, Gegenprobe k573b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/kubisch_45_h346/Ergebnis_H346_Kubisch_45.md)
 
 ## OP5: kosmologische Konstante und Vakuumbilanz
+
+**I9-Erkundung zum Kontaktverlust am Kern (21.12.2026, nicht blind).** Der direkte W1-Kreuzterm zwischen Kern und Sonden verschwindet, sobald sich ihre Ströme räumlich nicht mehr überlappen. Beim symmetrischen Durchgang der untersuchten endlichen Pakete ist der Kontakt bei $t=0$ am stärksten. Im Modell A mit vorgegebenen $45^\circ$ je Sonde über den gesamten geraden Durchgang beträgt die Restkohärenz am Mittelpunkt $1/2$ und beim Austritt null. Um die Hälfte bis zu den Detektoren zu erhalten, genügt ab dem Mittelpunkt ein gemeinsamer unitärer Weiterflug beider Messalternativen. Weder der räumliche Kontaktverlust noch Normalenumkehr und HC-Dualität erzwingen diesen Übergang bei $t=0$. Das Messgesetz und OP5 bleiben offen. [Rechnung und Voraussetzungen](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/i9_sonden_hc/weiterflug/README.md)
 
 **Schwingungen im Spalt, H351 (02.12.2026; trägt, überwiegend nicht blind):** Planck-Spalt und elektroschwache Frequenz von M (H301) liegen 17
 Größenordnungen auseinander (ω·ε ≈ 4·10⁻¹⁸); eine Casimir-Brücke unter der Cassini-Schranke bräuchte einen elektroschwachen Spalt (8·10⁻¹⁸ bis
