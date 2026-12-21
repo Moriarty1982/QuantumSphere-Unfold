@@ -166,7 +166,7 @@ Einzelheiten:
 - Eine Spur hat im Median 982 Pfade (höchstens 4353). Die Prüfung eines Treffers kostet im Median 8 ms, zusammen
   10,5 s für 1044 Schritte. Die Spuren belegen 141 MB.
 - Die Dateien unter `logic/` und `reference/` zerfallen fast ganz in zwei Gruppen: 232 liest jeder Schritt (über die
-  gemeinsame Importdatei von `stage0.sh`), 250 liest nur der Backend-Beweis, 1693 liest kein Schritt. Eine Änderung in
+  gemeinsame Importdatei von `stage0.sh`), 250 liest nur der Backend-Beweis, 1694 liest kein Schritt. Eine Änderung in
   der ersten Gruppe verwirft weiter alle Schritte; das ist kein Fehler des Schlüssels, antt liest diese Dateien.
 - Das Füllen kostet: T1 brauchte 1825 s, der Lauf mit Bibliotheks-Schlüssel und Füllen davor 1615 s (T0, alte
   Lib.antt-Regel), ein normaler `bootstrap.sh` bis zum selben Punkt geschätzt 1850 s. Der Aufschlag von `strace` je
