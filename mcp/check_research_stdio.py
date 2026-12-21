@@ -72,6 +72,8 @@ async def check_read_only():
             dry = await call(session, "compare_register_measurement",
                              {"version": "v5.6.0", "entry": "H15-mW", "measurement_json": json.dumps(MEASUREMENT)})
             assert dry["mma_status_expected"] == "continue" and dry["receipt"] is None, dry
+            v6 = await call(session, "run_secure_boot", {"kernel": "kernel-v6"})
+            assert v6["passed"] and v6["report_in_sync"], v6["rejections"]
             v5 = await call(session, "run_secure_boot", {"kernel": "kernel-v5"})
             assert v5["passed"] and v5["report_in_sync"], v5["rejections"]
             v4 = await call(session, "run_secure_boot", {"kernel": "kernel-v4"})
@@ -83,7 +85,7 @@ async def check_read_only():
             assert twice["ok"] is False and twice["frame"] == "T", twice
             print(f"read-only research server: {len(names)} tools; registers verified; v5.6.0 -> v5.7.0 {diff['counts']}; "
                   f"v5.15.0 -> v5.16.0 {latest['counts']}; "
-                  f"kernel-v5 passed, kernel-v4 {len(v4['rejections'])} rejections; frame receipt "
+                  f"kernel-v6 and kernel-v5 passed, kernel-v4 {len(v4['rejections'])} rejections; frame receipt "
                   f"{frames['receipt_hash'][:16]} passed; quarter turn twice refused")
 
 

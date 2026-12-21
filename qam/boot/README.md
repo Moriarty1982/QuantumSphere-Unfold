@@ -5,7 +5,7 @@ that verifies every chain from the kernel outward, and a **report** on which set
 
 ```sh
 python -m qam.boot.secure_boot            # start check; exit code 1 if anything is rejected
-python -m qam.boot.secure_boot --report   # rewrite boot_report_v5.md
+python -m qam.boot.secure_boot --report   # rewrite boot_report_v6.md
 python -m qam.boot.secure_boot --kernel kernel-v1 --report   # the old kernel, still sealed
 python -m qam.boot.secure_boot --json     # full result
 ```
@@ -32,7 +32,7 @@ was changed.
   the tension laws `bands-S1-max-length` to `bands-S4-coupling-free` (k420) and the reading `frames-doublet-F`
   (frames as states of one field doublet of Convention F). The frame figures also rest on `r67.P` (β_sym inserted from
   the counting postulate). Kernels v1 and v2 do not cover figures and boot as before.
-- `kernel_v5.json` (29 Nov 2026, current, for v5.7.0 with the register addendum r81): as v4, but `sign-bit-open` is replaced by
+- `kernel_v5.json` (29 Nov 2026, sealed, superseded by v6; for v5.7.0 with the register addendum r81): as v4, but `sign-bit-open` is replaced by
   the setting `sign-bit-SAhat` (Â = +1, copy product along the kernel; H272, author decision; `post_hoc: true`), and `J-grading-OP2`
   names H274 (J = −G² − 5/4, the only involution built from G). The full-model rows of the register v5.7.0 now rest on `sign-bit-SAhat`.
   Kernel v4 stays sealed as history.
@@ -51,6 +51,15 @@ was changed.
   N-hat real, S-A-hat, sign of sin delta_CP, charge axis). Kernel v5 stays sealed; the boot checks v5.10.0 by hash and QAM record.
   **Register v5.11.0 (v5-r28, 5 Dec 2026)** likewise brings no new setting: all dependency rows equal those of v5.10.0; one row (H125-sign-delta) is corrected in wording (quadrant 282 deg -> 257.71 deg, error, v5-r26), the other 26 rows are unchanged; descriptive changes (seed list 6 numbers, 1 bit, 8 settings; sign of delta_CP from S6, S8, B4; counting rule, K = 2/3, N-hat real). Kernel v5 stays sealed; the boot checks v5.11.0 by hash and QAM record.
   **Register v5.12.0 (v5-r43, 7 Dec 2026)** brings no new setting and no correction: all 27 rows and all dependency rows equal those of v5.11.0; only descriptions of inputs are restated (Z1 wording, counting rule, OP5 explorations). Kernel v5 stays sealed; the boot checks v5.12.0 by hash and QAM record.
+- `kernel_v6.json` (21 Dec 2026, current): boots all eleven registers v5.6.0 to v5.16.0 (316 statements, 243 of them
+  the rows of v5.8.0 to v5.16.0). It is kernel v5 with exactly two kinds of change and no new, removed or restated entry:
+  `registers` lists every frozen register, and `only_for` of the overtaken entries `H176-fit` and `extra-term-Sd` names
+  every register version, since r85 and all later register rounds (v5-r05, v5-r18, v5-r28, v5-r43, v5-r78, v5-r113,
+  v5-r135, v5-r137) take the H176 and H207 rows over unchanged. The dependency rows of v5.8.0 to v5.16.0 are identical;
+  against v5.7.0 they restate two inputs (S-A-hat equivalent to position (N), r82.15/r84; orthonormality of the
+  generation directions numerically from H293, listed as derived) that map onto the same kernel entries, so every row
+  rests on the same kernel entries as in v5.7.0. A register v5.17.0 or later is checked by hash and QAM record only
+  until a new kernel lists it; the overtaken entries are rejected for it.
 - `kernel_v4.json` (29 Nov 2026, sealed, superseded by v5): 63 set entries and the new field `registers: [v5.6.0, v5.7.0]`
   (kernels v1–v3 boot the register v5.6.0 only, as sealed). New from the θ₁₂ strand (rounds r77, r78) and the register
   r80: `share-two-thirds` (currents see c_k = (2/3) o_k, H261), `copy-edge-dictionary` (copy k ↔ edge opposite site k,

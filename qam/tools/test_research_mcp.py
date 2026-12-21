@@ -71,16 +71,17 @@ class RegisterTools(unittest.TestCase):
 class BootTools(unittest.TestCase):
     def test_kernels_sealed(self):
         result = rm.list_kernels()
-        self.assertEqual(result["current"], "kernel-v5")
+        self.assertEqual(result["current"], "kernel-v6")
         self.assertTrue(all(item["seal_ok"] for item in result["kernels"]))
-        self.assertEqual([item["kernel"] for item in result["kernels"]][:5],
-                         ["kernel-v1", "kernel-v2", "kernel-v3", "kernel-v4", "kernel-v5"])
+        self.assertEqual([item["kernel"] for item in result["kernels"]][:6],
+                         ["kernel-v1", "kernel-v2", "kernel-v3", "kernel-v4", "kernel-v5", "kernel-v6"])
 
     def test_current_kernel_boots_and_report_in_sync(self):
-        result = rm.run_boot("kernel-v5", statement="Full-s12")
+        result = rm.run_boot("kernel-v6", statement="Full-s12")
         self.assertTrue(result["passed"], result["rejections"])
         self.assertTrue(result["report_in_sync"])
         self.assertIn("sign-bit-SAhat", result["statements"][0]["kernel"])
+        self.assertEqual(result["statements_matching"], 10)  # v5.7.0 to v5.16.0 under kernel-v6
 
     def test_kernel_v4_rejects_the_four_full_model_rows(self):
         result = rm.run_boot("kernel-v4")

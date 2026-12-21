@@ -102,7 +102,7 @@ is checked like the rest and then generated as
 
 The first program, `examples/z6_branch.mml2`, regenerates `z6.branch-reflection` (H245, `qam/recipes/z3_copies.py`) as a
 new recipe `mml2.z6.branch-reflection` (the old one stays, append-only; reusing a registered name is N1). It is
-registered with a boot probe and boots under kernel-v5 on the same six kernel entries. Checks
+registered with a boot probe and boots under kernel-v5 (and the current kernel-v6) on the same six kernel entries. Checks
 (`qam/recipes/test_mml2_z6_branch.py`): the result (without the fields `recipe`, `status`), obligations and set premises
 equal the hand-written recipe on 1708 grid inputs (61 numerators × 14 denominators × 2 sectors), rejects agree, and the MMA path gives
 continue/guard/reject. The Wolfram file was run once with Wolfram 15.0.1 (21.12.2026); its 16 lines are stored in

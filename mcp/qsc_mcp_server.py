@@ -508,13 +508,13 @@ def list_boot_kernels() -> dict[str, Any]:
 
 
 @mcp.tool()
-def read_boot_kernel_entries(kernel: str = "kernel-v5", query: str | None = None, limit: int = 50) -> dict[str, Any]:
+def read_boot_kernel_entries(kernel: str = "kernel-v6", query: str | None = None, limit: int = 50) -> dict[str, Any]:
     """Read the set premises and measured inputs of one sealed kernel, optionally filtered by a text query. Read only."""
     return _research("kernel-entries", kernel=kernel, query=query, limit=limit)
 
 
 @mcp.tool()
-def run_secure_boot(kernel: str = "kernel-v5", statement: str | None = None, limit: int = 20) -> dict[str, Any]:
+def run_secure_boot(kernel: str = "kernel-v6", statement: str | None = None, limit: int = 20) -> dict[str, Any]:
     """Boot one sealed kernel (start check): pass or fail, every rejection, counts per kind, the kernel entries the
     statements matching `statement` rest on, unused kernel entries and whether the stored boot report is in sync.
     Older kernels may reject newer statements by design. Read only; the report file is not rewritten."""

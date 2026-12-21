@@ -147,15 +147,13 @@ The tools run directly in Python and need no local language model.
 
 | Tool | Purpose |
 |---|---|
-| `get_release_boot(companion_version="v5.12.0")` | Check the release's frozen register and assigned Secure Boot kernel. |
-| `get_release_entry(entry_id, companion_version="v5.12.0")` | Check an exact prediction entry in the frozen register. Reports `found`, `not_found` or `verification_failed`. |
+| `get_release_boot(companion_version="v5.16.0")` | Check the release's frozen register and assigned Secure Boot kernel. |
+| `get_release_entry(entry_id, companion_version="v5.16.0")` | Check an exact prediction entry in the frozen register. Reports `found`, `not_found` or `verification_failed`. |
 | `run_framework_operation(request)` | Build and run one MML operation against the fixed [example framework context](../scripts/qsc_audit/examples/framework_context.json). Returns a compact MMA receipt summary. |
 
-Supported releases are v5.6.0, v5.7.0, v5.8.0, v5.9.0, v5.10.0, v5.11.0 and v5.12.0. The v5.6.0 register is
-traced with `kernel-v1` and the v5.7.0 register with `kernel-v5`. For v5.8.0 to v5.12.0,
-the check verifies the frozen register and QAM record and reports
-`register_only` with `kernel-v5`. Full premise tracing for v5.8.0 to v5.12.0 requires
-`kernel-v6`. [Secure Boot](../qam/boot/README.md#kernel-versions)
+Supported releases are v5.6.0 to v5.16.0. The v5.6.0 register is traced with `kernel-v1`, the v5.7.0 register
+with `kernel-v5` and the registers v5.8.0 to v5.16.0 with `kernel-v6` (21 Dec 2026): each entry reports `verified`
+with the kernel entries it rests on. A later register stays `register_only` until a new kernel lists it. [Secure Boot](../qam/boot/README.md#kernel-versions)
 
 The `request` object selects one of the following operations.
 
