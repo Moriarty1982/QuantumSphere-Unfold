@@ -163,6 +163,7 @@ explizit notiert ist.
 | 15.12.2026 | Companion-Runde v5-r129 (H619, k892, Rundentext, Einbau; keine eigene Rechnung) | Vibe Code (mistral-large-4-0) lokal: Vorab, Skripte, Notizen, Rundentext, Einbau | lokal (Sandbox) | nicht dokumentiert | `Uebergabe.md`, `notes/research/v5_r129_quasikristall_zeit_licht/` |
 | 21.12.2026 | H620 (k893, Vorab 6c5540b, Nachtrag 15507da vor dem zweiten Lauf): Hälfte der Paarüberlappung gegen den Kopienschritt aus H571 (Vorab-Notiz, Rechnung, Wolfram-Gegenprobe, Urteil) | Claude Opus 5.5 (claude-opus-5-5) | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/haelfte_kopienschritt_h620/` |
 | 21.12.2026 | Companion-Runde v5-r138 (H620, Rundentext, Katalog, Stand-Zeile, Wiki, Übergabe; keine eigene Rechnung) | Claude Sonnet als Subagent (Denktiefe nicht dokumentiert); Urteil von H620 Claude Opus 5.5 | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/v5_r138_haelfte_kopienschritt/` |
+| 21.12.2026 | k894 (Erkundung ohne H-Nummer, Festschreibung 76cd4e1 vor dem Lauf): Suchlauf Schließung „Hälfte an der Wand“ (Festschreibung, Suche mit Kontrollen, nachträglich Winkelspektrum und Rationalitäts-Grund, Ergebnis-Notiz) | Claude Fable 5.2 (claude-fable-5-2) | Claude-Code-Cloud-Thread (Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/schliessung_suche_haelfte_wand_2026_12_21/` |
 
 ## Offene Nachträge
 
