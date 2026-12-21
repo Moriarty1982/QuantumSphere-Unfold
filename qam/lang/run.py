@@ -1,13 +1,16 @@
 """MML 2 stage 4: run a program against real MMA receipts (MMA instruction RUN_PROGRAM).
 
-The program is compiled as in stage 1 (static requests). Each request is executed by MMA in plan order; then the
-program is evaluated a second time with the receipts bound, so that every `check` and `match` that depends on a
-receipt is decided by the machine instead of being left as a post-condition or dispatch.
+The program is compiled as in stage 1 (static requests). It is then evaluated once more in run mode: a request is
+executed by MMA when the evaluation reaches it, so its receipt is known to everything after it. A `match` or `if`
+whose subject is a receipt therefore chooses its arm on the real receipt, and only the chosen arm executes its
+requests; the other arms are still type-checked, their requests are listed as skipped. Every `check` that depends on
+a receipt is decided by the machine.
 
 Program status (the MMA store transition of Companion def:mma-store-transition, read for a whole program):
   reject   the program does not compile, or a failed `check ... else reject`;
-  guard    a failed `check ... else guard`, a check that stays undecided, or a request that ended in guard or
-           reject while the program never reads its `.status` (a guard is never lost);
+  guard    a failed `check ... else guard`, a check, `match` or `if` that stays undecided, or a request that ended
+           in guard or reject while the program never reads its `.status` (a guard is never lost, also inside a
+           rolled-back branch);
   continue otherwise.
 """
 
@@ -19,6 +22,10 @@ from .check import Checker, check_source, load_env
 
 HERE = Path(__file__).resolve().parent
 RANK = {"reject": 0, "guard": 1, "continue": 2}
+
+
+class NestedProgram(Exception):
+    pass
 
 
 def language_hash():
@@ -42,16 +49,29 @@ def run_program(source_text, execute):
               "kernel": plan["kernel"], "language_sha512": language_hash()}
     if errors:
         return "reject", dict(result, steps=[], checks=[], matches=[]), [], errors
-    receipts, steps = {}, []
-    for request in plan["requests"]:
-        if request["instruction"] == "RUN_PROGRAM":
-            return "reject", dict(result, steps=steps, checks=[], matches=[]), [], ["RUN_PROGRAM does not nest"]
-        receipt = execute(request)
-        receipts[request["id"]] = receipt
-        steps.append({"id": request["id"], "instruction": request["instruction"],
-                      "receipt_hash": receipt["receipt_hash"], "mma_status": receipt["mma_status"]})
     program = S.parse(source_text)
-    checker = Checker(program, load_env(program), receipts=receipts).run()
+
+    def step(request):
+        if request["instruction"] == "RUN_PROGRAM":
+            raise NestedProgram()
+        return execute(request)
+
+    try:
+        checker = Checker(program, load_env(program), execute=step).run()
+    except NestedProgram:
+        return "reject", dict(result, steps=[], checks=[], matches=[]), [], ["RUN_PROGRAM does not nest"]
+    receipts = checker.receipts
+    steps = []
+    for entry in checker.step_log:
+        receipt = receipts[entry["id"]]
+        item = {"id": entry["id"], "instruction": entry["instruction"],
+                "receipt_hash": receipt["receipt_hash"], "mma_status": receipt["mma_status"]}
+        if entry["branch"]:
+            item["branch"] = entry["branch"]
+        if entry.get("rolled_back"):
+            item["rolled_back"] = True
+        steps.append(item)
+    skipped = [{"id": r["id"], "instruction": r["instruction"]} for r in plan["requests"] if r["id"] not in receipts]
     obligations, status = [], "continue"
     for outcome in checker.check_outcomes:
         if outcome["holds"] is True:
@@ -66,11 +86,16 @@ def run_program(source_text, execute):
         else:
             obligations.append(f"line {outcome['line']}: check failed (guard): {what}")
             status = min(status, "guard", key=RANK.get)
+    for outcome in checker.match_outcomes + checker.if_outcomes:
+        if outcome["arm"] is None:
+            what = outcome.get("subject") or outcome.get("condition")
+            obligations.append(f"line {outcome['line']}: no arm chosen after the run: {what}")
+            status = min(status, "guard", key=RANK.get)
     for step in steps:
         if step["mma_status"] != "continue" and step["id"] not in checker.inspected:
             obligations.append(f"request {step['id']} ended {step['mma_status']} and the program never reads its "
                                "status")
             status = min(status, "guard", key=RANK.get)
-    result.update(steps=steps, checks=checker.check_outcomes, matches=checker.match_outcomes,
-                  inspected=sorted(checker.inspected))
+    result.update(steps=steps, skipped=skipped, checks=checker.check_outcomes, matches=checker.match_outcomes,
+                  ifs=checker.if_outcomes, inspected=sorted(checker.inspected))
     return status, result, obligations, errors

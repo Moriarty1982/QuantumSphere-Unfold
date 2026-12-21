@@ -316,14 +316,19 @@ def from_json(value):
 
 
 class Checker:
-    def __init__(self, program, env, receipts=None):
+    def __init__(self, program, env, receipts=None, execute=None):
         self.p = program
         self.env = env
         # stage 4 (RUN_PROGRAM): request id -> MMA receipt; checks and matches are then decided at run time
-        self.receipts = receipts
+        self.execute = execute   # run mode: execute(request) -> receipt, called when a live request is reached
+        self.receipts = {} if execute is not None and receipts is None else receipts
         self.check_outcomes = []
         self.match_outcomes = []
+        self.if_outcomes = []
         self.inspected = set()
+        self.dormant = 0         # > 0 inside an arm that was not chosen: its requests are typed but not executed
+        self.arm_collect = []    # request ids met inside each arm (for the dispatch table of the plan)
+        self.step_log = []       # executed requests in order: id, instruction, branch
         self.diags = []
         self.frames = {"*"}
         self.maps = {}
@@ -434,6 +439,9 @@ class Checker:
             self.vars, self.frames, self.maps, self.fns = saved[0], saved[1], saved[2], saved[3]
             for s in added:
                 s["rolled_back"] = True
+            for step in self.step_log:
+                if d.name in step["branch"]:
+                    step["rolled_back"] = True
             self.event("ROLLBACK", "QBranch", d.name, d.line, discarded=names)
         else:
             self.event("MERGE_CAND", "QBranch", d.name, d.line, merged=names)
@@ -747,8 +755,17 @@ class Checker:
             return self.effect(n, scope)
         if isinstance(n, S.If):
             tc, vc = self.expr(n.cond, scope)
-            ta, va = self.expr(n.then, scope)
-            tb, vb = self.expr(n.other, scope)
+            compile_mode = self.execute is None
+            (ta, va), met_a = self.arm(n.then, scope, live=compile_mode or vc is True)
+            (tb, vb), met_b = self.arm(n.other, scope, live=compile_mode or vc is False)
+            if self.receipts is not None and tc.receipts and not self.in_recipe and not self.dormant:
+                self.if_outcomes.append({"line": n.line, "condition": show(n.cond),
+                                         "value": vc if isinstance(vc, bool) else None,
+                                         "arm": "then" if vc is True else "else" if vc is False else None})
+            if not isinstance(vc, bool) and tc.receipts and not self.in_recipe and compile_mode:
+                self.dispatches.append({"line": n.line, "subject": show(n.cond), "receipts": sorted(tc.receipts),
+                                        "arms": ["then", "else"],
+                                        "requests": {a: m for a, m in (("then", met_a), ("else", met_b)) if m}})
             frame = self.frame_join(ta.frame, tb.frame, n.line, "if")
             ty = replace(meet(tc, ta, tb), base=ta.base, frame=frame)
             value = va if vc is True else vb if vc is False else UNKNOWN
@@ -769,7 +786,7 @@ class Checker:
     def match(self, n, scope):
         ts, vs = self.expr(n.subject, scope)
         seen, types, frame, value, chosen = [], [ts], "*", UNKNOWN, False
-        wildcard = False
+        wildcard, arm_requests = False, []
         for pattern, body in n.arms:
             if wildcard:
                 self.err("A2", n.line, "arm after `_` is never reached")
@@ -785,10 +802,12 @@ class Checker:
                     self.err("A2", n.line, f"pattern `{show(pattern)}` appears twice")
                 else:
                     seen.append(pv)
-            tb, vb = self.expr(body, scope)
+            hit = not chosen and not isinstance(vs, Unknown) and (pattern is None or same(vs, pv))
+            (tb, vb), met = self.arm(body, scope, live=hit or self.execute is None)
+            arm_requests.append(("_" if pattern is None else show(pattern), met))
             types.append(tb)
             frame = self.frame_join(frame, tb.frame, n.line, "match")
-            if not chosen and not isinstance(vs, Unknown) and (pattern is None or same(vs, pv)):
+            if hit:
                 value, chosen = vb, True
         if not wildcard:
             full = {"Status": {"continue", "guard", "reject"}, "Bool": {True, False}}.get(ts.base)
@@ -797,16 +816,31 @@ class Checker:
             elif not chosen:
                 need = f" (missing: {', '.join(sorted(map(str, full - set(seen))))})" if full is not None else ""
                 self.err("A1", n.line, f"`match` is not exhaustive{need}; add the missing arms or `_ => ...`")
-        if self.receipts is not None and ts.receipts and not self.in_recipe:
+        if self.receipts is not None and ts.receipts and not self.in_recipe and not self.dormant:
             arm = next(("_" if p is None else show(p) for p, _ in n.arms
                         if not isinstance(vs, Unknown) and (p is None or same(vs, self.expr(p, scope)[1]))), None)
             self.match_outcomes.append({"line": n.line, "subject": show(n.subject), "value": self.to_json(vs)
                                         if not isinstance(vs, Unknown) else None, "arm": arm})
         if isinstance(vs, Unknown) and ts.receipts and not self.in_recipe:
             self.dispatches.append({"line": n.line, "subject": show(n.subject), "receipts": sorted(ts.receipts),
-                                    "arms": ["_" if p is None else show(p) for p, _ in n.arms]})
+                                    "arms": ["_" if p is None else show(p) for p, _ in n.arms],
+                                    "requests": {a: met for a, met in arm_requests if met}})
         base = types[1].base if len(types) > 1 else "Unknown"
         return replace(meet(*types), base=base, frame=frame), value
+
+    def arm(self, body, scope, live):
+        """Type an arm of `match`/`if`; in run mode only a live arm executes its requests (the others are typed)."""
+        self.arm_collect.append([])
+        if not live:
+            self.dormant += 1
+        try:
+            return self.expr(body, scope), self.arm_collect[-1]
+        finally:
+            if not live:
+                self.dormant -= 1
+            met = self.arm_collect.pop()
+            if self.arm_collect:
+                self.arm_collect[-1].extend(r for r in met if r not in self.arm_collect[-1])
 
     def hcop(self, n, name, args):
         """One typed HC/OP instruction; route tag, entry/frontier flag and empty certificate register are kept
@@ -1206,7 +1240,15 @@ class Checker:
             self.request_index[key] = rid
             self.requests.append({"id": rid, "instruction": instruction, "guards": [], "arguments": arguments})
             self.event("EXPORT", "QReadout", rid, line, effect=instruction, target=target)
-        return self.request_index[key]
+        rid = self.request_index[key]
+        if self.arm_collect and rid not in self.arm_collect[-1]:
+            self.arm_collect[-1].append(rid)
+        if self.execute is not None and not self.dormant and rid not in self.receipts:
+            request = next(r for r in self.requests if r["id"] == rid)
+            self.receipts[rid] = self.execute(request)
+            self.step_log.append({"id": rid, "instruction": instruction,
+                                  "branch": [b["name"] for b in self.branch_stack]})
+        return rid
 
     def to_json(self, v):
         if isinstance(v, Unknown) or v is None:

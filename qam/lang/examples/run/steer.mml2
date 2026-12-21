@@ -1,0 +1,15 @@
+-- MML 2 stage 4: `match` and `if` on a receipt choose which requests run (RUN_PROGRAM).
+module steer version "1" kernel v5;
+-- 0+0+1 does not close mod 3: the probe ends in guard
+let probe = readout "z3.copy-rule" { assignment: list[0, 0, 1] };
+-- only the chosen arm runs: the repair 0+1+2; the arm for `continue` is typed but skipped
+let next = match probe.status {
+  continue => readout "z3.copy-rule" { assignment: list[1, 1, 1] };
+  _ => readout "z3.copy-rule" { assignment: list[0, 1, 2] }
+};
+check next.status == continue else guard "the repair closes";
+-- an `if` on a receipt steers the same way: the HC/OP word runs only when the repair closed
+let r = route(normalize(handoff(capture(1, "rho_CL+rho_TR"))), true);
+let word = if next.status == continue then execute(return_op(resolve(compare(r, 21/200, 1/10), 1/100)))
+           else execute(certify(return_op(route(normalize(handoff(capture(1, "rho_CL"))), false))));
+check word.status == continue else guard "HC/OP word after the repair";
