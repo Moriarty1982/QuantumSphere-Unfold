@@ -66,3 +66,11 @@ und bleiben offene Wahl.
 
 **Seed-Liste:** Der Test kann keinen Eintrag senken (6 Zahlen, 1 Bit, 8 Setzungen). Er betrifft eine ungezählte Lesart der
 I9-Erkundung (Präparation der Hälfte). Bei „trägt“ fiele eine gesetzte Zutat der Erkundung weg, kein Seed-Eintrag.
+
+## Nachtrag vom 21.12.2026 (vor dem zweiten Lauf)
+
+Der erste Lauf brach nach Teil a ab (`k893_out_lauf1_abgebrochen.txt`): D = diag(τ) ist auf dem Kern (e₀, e₈) null und damit nicht
+orthogonal, anders als im Aufbau angenommen. Bis dahin lag nur die Ausgabe von Teil a vor (nicht blind); von Teil b und c war noch
+nichts gerechnet. Festlegung für den zweiten Lauf: der Erzeuger D wird durch die orthogonale Involution D̃ = D + Z ersetzt
+(Z = K Kᵀ Projektor auf den Kern; D̃ ist D auf der Schale und die Eins auf dem Kern). Kriterien, Wortlänge, Toleranz und Folge bleiben
+unverändert. Teile b und c bleiben blind.

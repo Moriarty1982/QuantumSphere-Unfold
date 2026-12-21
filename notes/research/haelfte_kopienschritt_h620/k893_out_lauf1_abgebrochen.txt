@@ -1,0 +1,16 @@
+== Teil a (exakt, nicht blind) ==
+PASS U^3 = -1, U orthogonal, U = exp(2 pi G/3) (G^2-Form)
+PASS U f = f/2 + sqrt(3) l/2, U l = l/2 - sqrt(3) f/2
+PASS D f = f, D l = -l (psi ist D-neutral)
+U(x)U auf Sym^2 in Basis (psi, (ff-ll)/sqrt2, (ff+ll)/sqrt2): [[-1/2, sqrt(3)/2, 0], [-sqrt(3)/2, -1/2, 0], [0, 0, 1]]
+PASS U(x)U = Drehung um 2 pi/3 in der Ebene, Eins auf (ff+ll)/sqrt2
+r(U) = -1/2  r(U^-1) = -1/2
+PASS r(U) = r(U^-1) = -1/2
+Gram(psi_0, psi_1, psi_2) = [[1, -1/2, -1/2], [-1/2, 1, -1/2], [-1/2, -1/2, 1]] Rang 2
+PASS Summe psi_0 + psi_1 + psi_2 = 0, Gram Rang 2, Nebendiagonale -1/2
+== Teil b (blind): Wortsuche ==
+Traceback (most recent call last):
+  File "/home/user/QuantumSphere-Unfold/notes/research/haelfte_kopienschritt_h620/k893_test_h620.py", line 66, in <module>
+    assert np.allclose(g.T @ g, np.eye(16), atol=1e-13), name
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: D
