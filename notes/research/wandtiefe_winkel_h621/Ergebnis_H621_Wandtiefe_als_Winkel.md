@@ -15,7 +15,8 @@ Urteil: widerlegt (nach Wortlaut der Vorab-Regel, Teil b1 nicht erfüllt).
 ## Kontrollen
 
 - Python 6 PASS, 2 FAIL. Die zwei FAIL sind die Kriterien b1 und b2 (0 Treffer), keine Rundungsschwellen.
-- Wolfram-Gegenprobe: siehe `k898b_out.txt` und `vergleich.json` (Teil a exakt, Zählung der Alternativen bis Länge 2 unabhängig).
+- Wolfram-Gegenprobe (`k898b_out.txt`): Teil a exakt bestätigt. Die unabhängige Zählung bis Wortlänge 2 (nicht 3) stimmt mit Python
+  (`k898_out_len2.txt`) überein: 75 Alternativen ohne und 77 mit H, H′, je 0 Treffer bei 60° und 16 bei 45° (`vergleich.json`).
 - Kontrollen c ∈ {√2, 2, √5, 3}: kein 60°-Treffer in irgendeinem Lauf.
 - **Mangel der Vorab-Notiz (Positivkontrolle):** Die Zählung bei arctan c sollte zeigen, dass die Methode die Zahl des neuen Buchstabens
   findet. Sie trifft bei c = 2 (18) und c = 3 (10), aber die Winkel arctan 2 und arctan 3 gibt es schon unter den Bausteinen des

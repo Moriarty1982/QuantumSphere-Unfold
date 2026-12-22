@@ -1,0 +1,18 @@
+Wolfram Language 15.0.1 for Linux x86 (64-bit) (July 2, 2026), MCP-Kernel, 22.12.2026. Aufruf 1: ganzes Skript k898b_gegenprobe.wl.
+Warnungen des Kernels: Symbol::undefined2 (Hinweis des Evaluators auf neu definierte globale Symbole), General::messages. Keine weiteren Meldungen.
+
+== Aufruf 1 (Teil a exakt, Zählung bis Länge 2 in Maschinenzahlen) ==
+Checks: {True, True}
+a1 O orthogonal: True
+a1 G = O(3Z+Q)/2: True
+a1 (3Z+Q)/2 = (Sqrt3/2)(Cosh d 1 + Sinh d J): True
+a1 H.H = 3Z+Q: True
+a1 H = 3^(1/4) exp((d/2)J): True
+a2 Tanh d, Sech d: {1/2, Sech[Log[3]/2], 1/2}
+a3 H auf (e0+e2)/Sqrt2, Komponenten e0, e2, Rest null: {Sqrt[3]/2, 1/2, True}
+Bestand allein (16 Buchstaben): Alternativen 75, 60-Grad-Treffer 0, 45-Grad-Treffer 16
+mit H, H' (18 Buchstaben): Alternativen 77, 60-Grad-Treffer 0, 45-Grad-Treffer 16
+
+== Aufruf 2 (Nachfrage zu a2, weil FullSimplify in Aufruf 1 Sech[Log[3]/2] stehen ließ) ==
+Code: dd=Log[3]/2; Print["a2 Sech d = Sqrt3/2: ",InputForm[{Simplify[TrigToExp[Sech[dd]]],FullSimplify[TrigToExp[Sech[dd]]-Sqrt[3]/2]===0}]];
+a2 Sech d = Sqrt3/2: {Sqrt[3]/2, True}
