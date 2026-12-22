@@ -278,3 +278,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 22.12.2026, v5-r141.** H624 (k899) als Runde v5-r141 im Companion: keine neue testbare Vorhersage (widerlegt nach Wortlaut der Vorab-Regel; aus dem Befund folgen weder ein Wert für Λ noch eine Epoche). Die Zeile zu $\Omega_M=\beta^2$ bleibt wie im Register v5.16.0, die Epoche bleibt gesetzt; Seed-Liste unverändert.
 
 **Nachtrag vom 22.12.2026, v5-r142.** H625 (k900) als Runde v5-r142 im Companion: keine neue testbare Vorhersage (nur umbenannt nach Wortlaut der Vorab-Regel; $\Omega_M=\beta^2$ aus der Bilanz an der Zählfläche folgt nur über die Definition von $\beta_{\mathrm{sym}}$). Register v5.16.0 und Seed-Liste unverändert, die Epoche bleibt gesetzt.
+
+**Nachtrag vom 22.12.2026, v5-r143.** H626 (k901) als Runde v5-r143 im Companion: keine neue testbare Vorhersage (nur umbenannt nach Wortlaut der Vorab-Regel; $\beta^2$ erscheint an der Wand mit Fläche und Temperatur nur über die Definition von $\beta_{\mathrm{sym}}$). Register v5.16.0 und Seed-Liste unverändert.
