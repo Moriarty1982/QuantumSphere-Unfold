@@ -1,0 +1,210 @@
+k909  Test H634: Versatz gleich gamma(1/2 ln 3)/6
+Speicher vor dem Lauf (free -m):
+               total        used        free      shared  buff/cache   available
+Mem:           16087         481       14986          16         861       15605
+Swap:              0           0           0
+m_e = 0.51099895 +- 0.00000000015; m_mu = 105.6583755 +- 0.0000023; m_tau = 1776.93 +- 0.09 MeV (PDG, wie k525 INPUTS)
+gamma_T = 0.12738402314094803287
+gamma_W = 0.23747582754909263393
+gamma_Z = 0.23753295798054958616  (beta_Z = 0.549405641)
+gamma_S = 0.23753977445172274851  (beta_S = 0.549417509080936)
+x_W = 0.039579304591515438989
+x_Z = 0.039588826330091597694
+x_9 = 0.039577165576927214316
+Messwert m_mue: 206.76828298767 +- 4.5014e-6
+Messwert m_taue: 3477.3652666018 +- 0.17613
+Messwert m_taumu: 16.817691844978 +- 0.0008518
+
+====================================================================================================
+Teil a: K = 2/3, G1 = Versatz aus m_e/m_mu
+====================================================================================================
+G1 = 0.03957734070128147
+G1 - Z3(0.0395773407) = 1.281e-12;  k525.phi_from_masses: 0.03957734070128
+sigma1 = 3.877596945e-10
+G1 - x_W = -1.963890234e-6
+z1 = -5064.70956526
+Zusatz: z1 mit dem gerundeten Z3 statt G1: -5064.71287007
+
+x    Verhaeltnis         Vorhersage              z    rel. Abw.
+Z3   mue        206.76828298767  -4.569948e-33  -1.0331e-40
+Z3   taue       3477.4416406981      0.4336343    2.1963e-5
+Z3   taumu      16.818061215441      0.4336342    2.1963e-5
+xW   mue        206.74548648211      -5064.318  -0.00011025
+xW   taue       3477.0918245411       -1.55254   -7.8635e-5
+xW   taumu      16.818223622221      0.6242968     3.162e-5
+xZ   mue        206.63500971087      -29607.09  -0.00064455
+xZ   taue       3475.3965149744      -11.17811  -0.00056616
+xZ   taumu      16.819011066117       1.548742    7.8442e-5
+x9   mue        206.77031597273       451.6343    9.8322e-6
+x9   taue       3477.4728371046      0.6107602    3.0934e-5
+x9   taumu      16.818046733378      0.4166325    2.1102e-5
+a_Z3_mue = 206.7682829876656
+za_Z3_mue = -4.56994826742e-33
+a_Z3_taue = 3477.441640698114
+za_Z3_taue = 0.4336342557
+a_Z3_taumu = 16.81806121544064
+za_Z3_taumu = 0.433634215657
+a_xW_mue = 206.745486482111
+za_xW_mue = -5064.31800324
+a_xW_taue = 3477.091824541082
+za_xW_taue = -1.55254006578
+a_xW_taumu = 16.81822362222134
+za_xW_taumu = 0.624296827144
+a_xZ_mue = 206.6350097108727
+za_xZ_mue = -29607.0927799
+a_xZ_taue = 3475.396514974419
+za_xZ_taue = -11.1781112711
+a_xZ_taumu = 16.81901106611728
+za_xZ_taumu = 1.54874166224
+a_x9_mue = 206.7703159727294
+za_x9_mue = 451.634257454
+a_x9_taue = 3477.472837104599
+za_x9_taue = 0.610760155222
+a_x9_taumu = 16.81804673337752
+za_x9_taumu = 0.416632536522
+
+====================================================================================================
+Teil b: freies r^2, G2 aus allen drei Massen (nicht blind, kein Kriterium)
+====================================================================================================
+G2 = 0.0395746258951238   (r^2 = 0.49999669512175, K - 2/3 = -2.20325e-6)
+sigma2 = 6.260699959e-6
+z2 = -0.747312029355
+mtau_W = 1776.99726011885
+z_mtau_W = 0.747334653893
+r2_H102_W = 0.500002390773288
+dK_H102_W = 1.593848858e-6   (K - 2/3 der H102-Loesung mit gamma_W; m_e/m_mu exakt)
+
+====================================================================================================
+Teil c: Katalog (H494) + gamma_L(beta) gamma_T, x = gamma/6
+====================================================================================================
+q (11): 1, 1/2, 2, 1/3, 3, 1/4, 4, 1/6, 6, 2/3, 3/2
+X (12, eta = 1/2 ln 3, K = 2/3): eta = 0.54930614, tanh eta = 0.5, e^-2eta = 0.33333333, arcsin(tanh eta) = 0.52359878, eta^2 = 0.30173724, eta/pi = 0.17484958, ln2 = 0.69314718, ln2/pi = 0.2206356, ln3/pi = 0.34969915, ln3/(pi sqrt3) = 0.2018989, ln2/(pi sqrt3) = 0.12738402, K = 0.66666667
+Versuche H494: 264
+Versuche mit den drei Zusaetzen: 267
+verschiedene Werte: 221
+verschiedene Werte in [0.035; 0.045]: 13
+
+Die 15 naechsten an Z3 (G1):
+  #          x = gamma/6        x - Z3  Name(n)
+  1  0.03957716557692721    -1.7512e-7  pi/2 - 2*1*K ; pi/2 - 2*2*e^-2eta
+  2  0.03957930459151544     1.9639e-6  gamma_L(1/2 ln 3) gamma_T
+  3   0.0395888263300916     1.1486e-5  gamma_L(beta_Z) gamma_T
+  4  0.03958996240862046     1.2622e-5  gamma_L(beta_S) gamma_T
+  5  0.03885546139622886   -0.00072188  2/3*ln3/pi
+  6  0.03850817669777474    -0.0010692  1/3*ln2
+  7  0.04116378764649784     0.0015864  pi/2 - 2*3*ln2/pi
+  8  0.04166666666666667     0.0020893  1/2*tanh eta
+  9  0.03703703703703704    -0.0025403  1/3*K ; 2/3*e^-2eta
+ 10  0.03677260002544193    -0.0028047  1*ln2/pi
+ 11  0.04246134104698268      0.002884  2*ln2/(pi sqrt3)
+ 12  0.04363323129985824     0.0040559  1/2*arcsin(tanh eta)
+ 13  0.04371239407075747     0.0041351  3/2*eta/pi
+ 14  0.03364981664489977    -0.0059275  1*ln3/(pi sqrt3)
+ 15  0.03352636002257172     -0.006051  2/3*eta^2
+
+[G1] Fenster w = 1.963890234e-6
+w_G1 = 1.96389023397e-6
+N_G1 = 2
+    im Fenster: 0.03957716557692721  |x - Ziel| = 1.7512e-7  pi/2 - 2*1*K ; pi/2 - 2*2*e^-2eta
+    im Fenster: 0.03957930459151544  |x - Ziel| = 1.9639e-6  gamma_L(1/2 ln 3) gamma_T
+naechster Kandidat: 0.03957716557692721  pi/2 - 2*1*K ; pi/2 - 2*2*e^-2eta;  ist x_W: False
+p_G1 = 0.004350   (Nullmodell 20000, default_rng(634); mittlere Trefferzahl 0.004750)
+Aufruf: python tools/krypto/krypto_scan.py chance --p-single 0.00039277804679338377 --trials 221   (p_single = 2w/0,01, trials = verschiedene Werte)  Rueckgabewert 0
+TEIL B  p=0.0003928 bei 221 Versuchen: Bonferroni 0.0868, Šidák 0.08316, erwartet gleich gute 0.0868
+
+[G2] Fenster w = 4.678696392e-6
+w_G2 = 4.67869639164e-6
+N_G2 = 2
+    im Fenster: 0.03957716557692721  |x - Ziel| = 2.5397e-6  pi/2 - 2*1*K ; pi/2 - 2*2*e^-2eta
+    im Fenster: 0.03957930459151544  |x - Ziel| = 4.6787e-6  gamma_L(1/2 ln 3) gamma_T
+naechster Kandidat: 0.03957716557692721  pi/2 - 2*1*K ; pi/2 - 2*2*e^-2eta;  ist x_W: False
+p_G2 = 0.010600   (Nullmodell 20000, default_rng(634); mittlere Trefferzahl 0.012300)
+Aufruf: python tools/krypto/krypto_scan.py chance --p-single 0.0009357392783280679 --trials 221   (p_single = 2w/0,01, trials = verschiedene Werte)  Rueckgabewert 0
+TEIL B  p=0.0009357 bei 221 Versuchen: Bonferroni 0.2068, Šidák 0.1869, erwartet gleich gute 0.207
+
+====================================================================================================
+Teil d: volles Modell M = C + P mit einer Zahl x
+====================================================================================================
+P(x) = kappa(x) (cos a E1 + sin a E2), kappa = lam 6 sqrt(2/3) sin(x/2), lam = 2/3, a = -30 Grad - x/2 (k525.full_model Z. 174-180, k906 pert Z. 89-92, s = +1, edge = -1)
+C(rho, delta) = 1 + rho/sqrt2 (e^{i delta} T + e^{-i delta} T^2) (k525.Cmat); delta = pi/12 - x + 2 pi/3 (x als Kernphase, Umkehrung von x_C = pi/12 - (delta_e - 2 pi/3), k906 Z. 111-112)
+Variante V_M (K = 2/3 auf der vollen Matrix M, Lesart (L) aus H496): rho^2 = 1 - kappa^2/3.  Variante V_C (K = 2/3 auf dem Kern C): rho = 1.
+Masse m_k = (Eigenwert)^2, geordnet nach Betrag; Skala an m_tau.
+Gegen k525.E1, E2: max |Rest| = 1.7e-16
+
+--- VM ---
+x               rho    K(M)-2/3           m_mu/m_e            z        rel.       m_tau/m_mu            z        rel.
+Z3    0.99930368582  -1.148e-41     227.1420262843   4.52609e+6     0.09853     16.682963626     -158.168   -0.008011
+     Eigenwerte: ['0.038645176', '0.58243041', '2.3789244']; m_e = 0.468920934 MeV, m_mu = 106.511651 MeV (Skala m_tau)
+xW     0.9993036167   2.296e-41     227.1183588006   4.52084e+6     0.09842     16.683109804     -157.997   -0.008002
+     Eigenwerte: ['0.03864703', '0.582428', '2.378925']; m_e = 0.46896569 MeV, m_mu = 106.5107178 MeV (Skala m_tau)
+xZ    0.99930328152   1.148e-41     227.0036604413   4.49536e+6     0.09786     16.683818543     -157.165    -0.00796
+     Eigenwerte: ['0.038656015', '0.58241629', '2.3789277']; m_e = 0.469182712 MeV, m_mu = 106.5061931 MeV (Skala m_tau)
+x9    0.99930369198  -3.444e-41     227.1441369407   4.52656e+6     0.09854     16.682950592     -158.184   -0.008012
+     Eigenwerte: ['0.038645011', '0.58243062', '2.3789244']; m_e = 0.468916943 MeV, m_mu = 106.5117343 MeV (Skala m_tau)
+d_VM_Z3_mue = 227.142026284255
+zd_VM_Z3_mue = 4526093.47179
+d_VM_Z3_taumu = 16.68296362648893
+zd_VM_Z3_taumu = -158.168482054
+d_VM_xW_mue = 227.118358800606
+zd_VM_xW_mue = 4520835.66316
+d_VM_xW_taumu = 16.68310980394143
+zd_VM_xW_taumu = -157.996872379
+d_VM_xZ_mue = 227.0036604413039
+zd_VM_xZ_mue = 4495355.04884
+d_VM_xZ_taumu = 16.68381854316053
+zd_VM_xZ_taumu = -157.164825406
+d_VM_x9_mue = 227.14413694067
+zd_VM_x9_mue = 4526562.36099
+d_VM_x9_taumu = 16.68295059156757
+zd_VM_x9_taumu = -158.183784815
+Loesungen m_mu/m_e = Messwert auf [0; 0,2] (Raster 0,0005): ['0.041387804667243']
+xM_VM = 0.04138780466724277
+sxM_VM = 4.2865503e-10
+xM_VM - x_W = 0.001808500076  (4219010.6 sigma);  xM_VM - Z3 = 0.001810463966  (4223592.1 sigma)
+bei xM_VM: m_tau/m_mu = 16.8180612154, z = 0.43363422; Eigenwerte ['0.04035009', '0.58021168', '2.3794382']
+
+--- VC ---
+x               rho    K(M)-2/3           m_mu/m_e            z        rel.       m_tau/m_mu            z        rel.
+Z3              1.0    0.000464     234.9482419929   6.26027e+6      0.1363     16.713281747     -122.576   -0.006208
+     Eigenwerte: ['0.037978599', '0.58213678', '2.3798846']; m_e = 0.452518549 MeV, m_mu = 106.3184374 MeV (Skala m_tau)
+xW              1.0   0.0004641     234.9241384126   6.25492e+6      0.1362     16.713431389       -122.4   -0.006199
+     Eigenwerte: ['0.037980387', '0.58213433', '2.3798853']; m_e = 0.452560926 MeV, m_mu = 106.3174855 MeV (Skala m_tau)
+xZ              1.0   0.0004643     234.8073263103   6.22896e+6      0.1356      16.71415693     -121.548   -0.006156
+     Eigenwerte: ['0.03798906', '0.58212247', '2.3798885']; m_e = 0.452766411 MeV, m_mu = 106.3128704 MeV (Skala m_tau)
+x9              1.0    0.000464     234.9503915392   6.26075e+6      0.1363     16.713268403     -122.591   -0.006209
+     Eigenwerte: ['0.037978439', '0.58213699', '2.3798846']; m_e = 0.45251477 MeV, m_mu = 106.3185223 MeV (Skala m_tau)
+d_VC_Z3_mue = 234.9482419929303
+zd_VC_Z3_mue = 6260269.73209
+d_VC_Z3_taumu = 16.71328174728521
+zd_VC_Z3_taumu = -122.575558769
+d_VC_xW_mue = 234.9241384125981
+zd_VC_xW_mue = 6254915.04316
+d_VC_xW_taumu = 16.71343138933874
+zd_VC_xW_taumu = -122.399881715
+d_VC_xZ_mue = 234.8073263103123
+zd_VC_xZ_mue = 6228964.85395
+d_VC_xZ_taumu = 16.71415692984437
+zd_VC_xZ_taumu = -121.548110336
+d_VC_x9_mue = 234.9503915391953
+zd_VC_x9_mue = 6260747.2608
+d_VC_x9_taumu = 16.71326840342982
+zd_VC_x9_taumu = -122.591224212
+Loesungen m_mu/m_e = Messwert auf [0; 0,2] (Raster 0,0005): ['0.042099551932438']
+xM_VC = 0.04209955193243826
+sxM_VC = 4.4309531e-10
+xM_VC - x_W = 0.002520247341  (5687822.3 sigma);  xM_VC - Z3 = 0.002522211231  (5692254.5 sigma)
+bei xM_VC: m_tau/m_mu = 16.9063294282, z = 104.05891; Eigenwerte ['0.04026639', '0.57900812', '2.3807255']
+
+Randbemerkung (Variante V_0, H496 Punkt 2/4): waehlt man delta_e als Loesung der Kubik rho^3 cos 3d + (kappa^2 rho/2) cos d = cos 3(pi/12 - x),
+ist das Spektrum von M gleich dem der ungestoerten Form; P faellt aus dem Spektrum. Dann sind die Verhaeltnisse von Teil d die von Teil a.
+Kontrolle V_0 bei x_W: delta_e = 2.3149600599369; m_mu/m_e = 206.745486482111 (Teil a: 206.745486482111)
+
+====================================================================================================
+PASS/FAIL nach Wortlaut der Vorab-Notiz (kein Urteil)
+====================================================================================================
+FAIL  a: |z1| <= 2 (z1 = -5064.7096)
+FAIL  c: x_W naechster Kandidat an Z3 (False) und p <= 0,01 (p = 0.004350)
+FAIL  d (VM): mit x_W beide Verhaeltnisse |z| <= 2 (z = 4.52084e+6, -157.997)
+FAIL  d (VC): mit x_W beide Verhaeltnisse |z| <= 2 (z = 6.25492e+6, -122.4)
+b: berichtet, kein Kriterium.  e: siehe k909_bestand.txt (hier nicht gerechnet).
+Bilanz: 0 PASS, 4 FAIL
