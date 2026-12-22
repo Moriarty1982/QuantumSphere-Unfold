@@ -17926,3 +17926,106 @@ All quantities are dimensionless form parameters of the mass matrices as in k525
 The register of v5.16.0 keeps \(x_A\). The Seed list is unchanged (6 numbers, 1 bit, 8 settings); S3 remains a setting, its word ``common'' is
 rewritten as the building rule and not derived. It stays open at which quantity Z3 is read. OP1 to OP5, C5 and C6/T2 remain open. The articles
 stay at the state of v5.16.0.
+
+\clearpage
+\section*{v5-r149 Several values of beta: W mass against tau mass}
+\addcontentsline{toc}{section}{v5-r149 Several values of beta: W mass against tau mass}
+\label{sec:v5-r149-several-beta-values}
+
+\paragraph{Purpose.}
+Test H632 asks whether there are several values of \(\beta_{\rm sym}\): whether the corpus has a ground for the \(W\) mass to see the counting
+value and the \(\tau\) mass (reading H102) the wall value, and whether such an assignment describes the data better than one value. It is
+recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r149 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r149.1: Several values of \(\beta_{\rm sym}\)? (H632)}
+\label{subsec:v5-r149-h632}
+
+\paragraph{Test H632 / v5-r149.1 (k907, asked by the author; folder \texttt{notes/\allowbreak research/\allowbreak mehrere\_\allowbreak beta\_\allowbreak h632/}; advance note commit 5725fc2 before the calculation, calculation commit 9e58329, result commit 0eb67d9; 22 December 2026). Refuted by the wording of the advance rule (a, b with c, and d not met). Mostly not blind.}
+\emph{Set-up fixed in advance:} two values, \(\beta_Z=0.5494056410\) (counting postulate, register) and
+\(\beta_W=\tfrac12\ln3=0.5493061443\) (depth at the wall, alternative reading, not registered). Positions: \(E_Z\) (everything at
+\(\beta_Z\)), \(E_W\) (everything at \(\beta_W\)), \(S\) (\(m_W\) at \(\beta_Z\), \(m_\tau\) through \(\gamma_M\) from \(\beta_W\)) and
+\(\bar S\) (reversed). Measured values as in k527: \(m_W=80.3625\pm0.0079\) GeV, \(m_\tau=1776.93\pm0.09\) MeV.
+
+\emph{Result.}
+\textbf{(a) not met (not blind).}
+
+\begin{center}
+\begin{tabular}{lccccc}
+position & \(m_W\) [GeV] & \(m_\tau\) [MeV] & \(z_W\) & \(z_\tau\) & \(\chi^2\)\\
+\hline
+\(E_Z\) (register) & 80.361486 & 1777.134 & \(-0.13\) & \(+2.27\) & 5.16\\
+\(E_W\) & 80.357167 & 1776.997 & \(-0.67\) & \(+0.75\) & 1.01\\
+\(S\) & 80.361486 & 1776.997 & \(-0.13\) & \(+0.75\) & 0.58\\
+\(\bar S\) & 80.357167 & 1777.134 & \(-0.67\) & \(+2.27\) & 5.60
+\end{tabular}
+\end{center}
+
+\(\chi^2(E_W)-\chi^2(S)=0.44\), below the threshold of 4. The split gains almost nothing against the wall value alone; what the data show
+today is the known tension of H102 with the counting value (\(+2.27\sigma\)), not a need for two values. A freely fitted single \(\beta\)
+reaches \(\chi^2=0.79\); \(\beta_S\) of the wall chain alone gives 6.01.
+
+\textbf{(b) not met (blind).}
+Four register rows with a measured value depend on \(\beta\): \(m_W\), \(m_\tau\) (H102), \(\Omega_m\) and \(\sin^2\theta_{12}\) (H9); the
+last two change by less than \(0.02\sigma\) between the two values. \(\chi^2\): \(E_Z\) 6.08, \(E_W\) 1.89; ``rows that use \(\gamma_M\) only see
+the wall value'' 1.49; ``lepton rows see the wall value'' 1.46; ``rapidity rows see the wall value'' 6.08, in a second reading 1.93. The
+first two assign as asked but improve on the best single value by only 0.40 and 0.43. The rows H42 and H46 have bounds only and do not enter
+\(\chi^2\).
+
+\textbf{(c) not met.}
+2 of 16 assignments are at least as good as the best rule (share 0.125).
+
+\textbf{(d) not met (targeted search).}
+No passage of the corpus carries two values of \(\gamma_M\) or reads the phase \(\Phi_e\) at the wall. H102 takes \(\gamma_M\) from the
+counting rule; H492 records that E4 is the register with another \(\beta\); in H494 the one reading of \(\Phi_e\) as an angle of the depth
+drops out (\(m_\tau=1635.79\) MeV), and there is no ground in the stock for any binding.
+
+\textbf{(e) outlook, no criterion (assumed future errors, not measurements).}
+With \(m_W\pm0.5\) MeV and \(m_\tau\pm0.05\) MeV the two values lie 4.32 MeV apart in \(m_W\) and 0.137 MeV apart in \(m_\tau\). Distances in
+\(\sigma\):
+
+\begin{center}
+\begin{tabular}{lccc}
+\(m_W\) / \(m_\tau\) measured at & \(E_Z\) & \(E_W\) & \(S\)\\
+\hline
+counting / counting & 0 & 9.1 & 2.7\\
+counting / wall & 2.7 & 8.6 & 0\\
+wall / counting & 8.6 & 2.7 & 9.1\\
+wall / wall & 9.1 & 0 & 8.6
+\end{tabular}
+\end{center}
+
+The split would be needed only for ``\(m_W\) at the counting value, \(m_\tau\) at the wall value'', and there it separates from the counting
+value alone by only \(2.7\sigma\) (in \(m_\tau\)). With the model error from \(m_Z\) (1.76 MeV) the entries 9.1 and 8.6 fall to 3.6 and 2.4.
+
+\emph{Derived, set, post hoc.}
+Derived: nothing new; the numbers follow from the register formulas. Set (and remaining so): \(\cot\theta_W=\gamma_L\), the relation H102
+(found after the fact, 154 attempts), and ``\(\beta=\) depth'' for \(\tfrac12\ln3\). Two values with an assignment would be an additional
+setting; it is not introduced. Post hoc (not a finding): of the four rows only \(m_W\) and \(m_\tau\) separate the two values.
+
+\emph{Limits.}
+Defects of the advance note: criterion (c) could not be met with four rows (smallest possible share \(1/16\)); the data set for
+\(\Omega_m\) and \(\theta_{12}\) was not fixed (DESI and JUNO chosen; the other choices give the same verdicts); the rapidity rule was not
+unique for \(m_W\) and \(m_\tau\) (both readings computed); ``best single value'' is read as \(E_Z\) or \(E_W\). Measured values as in k527,
+not checked again at the original. The corpus search was by patterns, not complete. The paused strands (\(\beta\) running, \(\beta\) from the
+ring, ground for the depth) were not taken up.
+
+\emph{Tools.}
+Python (a, b and c FAIL) and a Wolfram cross-check over MCP (38 compared values, largest relative deviation \(1.7\cdot10^{-10}\)). Not
+independent: the measured values, the values of \(\beta\), the rule assignments and the H102 formula are taken over. The choice of rows, the
+variant data sets, the table of (e) and \(m_\tau\) of the transferred variants were not recomputed in Wolfram. A QAM record with MMA receipt
+\texttt{continue} is in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+In \(m_W\) the value \(\beta\) is a velocity (Lorentz factor between M and \(\bar{\rm M}\)); the wall value is a rapidity or depth at the wall
+to M, inserted as \(\beta\) (``\(\beta=\) depth'', set). The test compares exactly this mixed use. Read as a rapidity and transferred,
+nothing fits: \(\beta=\tanh(\tfrac12\ln3)=\tfrac12\) gives \(m_W=78.19\) GeV and \(m_\tau=1718.3\) MeV.
+The register of v5.16.0 keeps the counting value; \(\tfrac12\ln3\) remains an alternative reading. The Seed list is unchanged (6 numbers,
+1 bit, 8 settings). OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.
