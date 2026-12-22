@@ -270,3 +270,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 15.12.2026, v5-r128.** H618 (k891) als Runde v5-r128 im Companion: keine neue testbare Vorhersage (nur umbenannt: die Kern-Leiter harmonischer Moden wählt d = 2 nicht aus). Register v5.14.0 unverändert.
 
 **Nachtrag vom 21.12.2026, v5-r138.** H620 (k893) als Runde v5-r138 im Companion: keine neue testbare Vorhersage (widerlegt nach Wortlaut der Vorab-Regel; aus dem Befund folgt keine Messvorschrift für OP5, kein Wert für $r$ als Restkohärenz und kein $\tfrac12\ln3$ als $\beta$). Register v5.16.0 und Seed-Liste unverändert.
+
+**Nachtrag vom 22.12.2026, v5-r139.** H621 (k898) als Runde v5-r139 im Companion: keine neue testbare Vorhersage (widerlegt nach Wortlaut der Vorab-Regel; aus dem Befund folgen weder $\tfrac12\ln3$ als $\beta$ noch ein Wert für eine Restkohärenz oder eine Messvorschrift für OP5). Register v5.16.0 und Seed-Liste unverändert.
