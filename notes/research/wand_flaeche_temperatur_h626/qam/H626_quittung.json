@@ -1,0 +1,295 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "1c5e37f7e6c07acf74d4b71feb1c96672b6299d0ae54733b521dedf6884715ce6f412e2e05cfadd842eda4dc5e11326206f69573d13d0a74da3466499730a50b",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H626",
+  "files": [
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/Ergebnis_H626_Wand_Flaeche_Temperatur.md",
+    "role": "ergebnis",
+    "sha256": "f18be223b0b0bd10a548648a923a925ca0f2a013ee31e01fe04319c94533bd9b",
+    "found": "f18be223b0b0bd10a548648a923a925ca0f2a013ee31e01fe04319c94533bd9b"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/Vorab_H626_Wand_Flaeche_Temperatur.md",
+    "role": "vorab",
+    "sha256": "02d7591a3db9d00c597caf6400a32edbbf9253cc1c14efd20e092b5911b3332d",
+    "found": "02d7591a3db9d00c597caf6400a32edbbf9253cc1c14efd20e092b5911b3332d"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+    "role": "output",
+    "sha256": "e243756fc84dfa1f0cb14adf62e185699ec95d94da8d233f7da0a7e9e84be6b1",
+    "found": "e243756fc84dfa1f0cb14adf62e185699ec95d94da8d233f7da0a7e9e84be6b1"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901_test_h626.py",
+    "role": "script",
+    "sha256": "6844a20a881e0e51ecb2ccba52e29289bb446956b4879fb3ed30177005d323fb",
+    "found": "6844a20a881e0e51ecb2ccba52e29289bb446956b4879fb3ed30177005d323fb"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "2d7b83b602ef29245adf2a2a0a48dd51b4c4f3806c5719ec60964fb1906fa42d",
+    "found": "2d7b83b602ef29245adf2a2a0a48dd51b4c4f3806c5719ec60964fb1906fa42d"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "da96c10df95f7e7fdd775976ea179e940f514b71bbe9a3603eb153f3ebf3366d",
+    "found": "da96c10df95f7e7fdd775976ea179e940f514b71bbe9a3603eb153f3ebf3366d"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/vergleich.json",
+    "role": "output",
+    "sha256": "1b80cfd61367716c2ce6ae83e7ede6fb1e11fd99388576c8bea41a0ee001016c",
+    "found": "1b80cfd61367716c2ce6ae83e7ede6fb1e11fd99388576c8bea41a0ee001016c"
+   }
+  ],
+  "verdict": {
+   "line": "Nur umbenannt (nach Wortlaut der Vorab-Regel). a erfüllt, b nicht erfüllt, c nicht erfüllt.",
+   "class": "nur umbenannt"
+  },
+  "blindness": {
+   "note": "notes/research/wand_flaeche_temperatur_h626/Ergebnis_H626_Wand_Flaeche_Temperatur.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teil a (Zählgleichung = Unruh-Statistik steht in r10; Entropie je Fläche 2πγ)",
+    "Differenz durch Summe je Fläche = β² ist die Definition von β_sym (H625",
+    "Zählform r67)",
+    "vorab im Kopf überschlagen: s_T = ln 2; s_W = (3/2) ln 3; (s_W − s_T)/(s_W + s_T) ≈ 0",
+    "408; tanh d = ½; tanh(d/2) ≈ 0",
+    "268; tanh(πd/2) ≈ 0",
+    "698; 1 − 1/√γ_L ≈ 0",
+    "268"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "gamma_M",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.237532957965921",
+    "cross": "0.237532957965921",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "gamma_P",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.274066858232830",
+    "cross": "0.274066858232830",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "beta_sq",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.301846558334633",
+    "cross": "0.301846558334633",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s_M",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.96385499609293",
+    "cross": "1.96385499609293",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s_P",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "2.51459390180837",
+    "cross": "2.51459390180837",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_M",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.31584784200241",
+    "cross": "1.31584784200241",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_P",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.46026430164549",
+    "cross": "1.46026430164549",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s_W",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.64791843300216",
+    "cross": "1.64791843300216",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.349076720832683",
+    "cross": "0.349076720832683",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.296081910965865",
+    "cross": "0.296081910965865",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.299312965866705",
+    "cross": "0.299312965866705",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.302299674648368",
+    "cross": "0.302299674648368",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/wand_flaeche_temperatur_h626/Ergebnis_H626_Wand_Flaeche_Temperatur.md": "d7a44dd",
+    "notes/research/wand_flaeche_temperatur_h626/Vorab_H626_Wand_Flaeche_Temperatur.md": "17b89c8",
+    "notes/research/wand_flaeche_temperatur_h626/k901_out.txt": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/k901_test_h626.py": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/k901b_gegenprobe.wl": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/vergleich.json": "f775e5e"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "1f4279e877f95fb3e8889b7e251a3516820e529f68b17b8c2f1443c0d5a89220777b88c3450ae44f7c3c42dff4de9ef8be6bb68759ffb586fc1d14ff96abfa1f"
+}
