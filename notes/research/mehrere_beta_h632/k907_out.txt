@@ -1,0 +1,258 @@
+k907  Test H632: mehrere beta_sym
+Speicher vor dem Lauf (free -m):
+               total        used        free      shared  buff/cache   available
+Mem:           16087         408       15650          16         260       15678
+Swap:              0           0           0
+beta_Z = 0.5494056410
+beta_W = 0.5493061443
+beta_S = 0.5494175091
+S13_DATA (k527) = 0.02248
+Messwert: H15 m_W [GeV]      m_W (PDG 2026)                     80.3625 +- 0.0079076
+Messwert: H96 Ω_m            Ω_m (DESI DR2 BAO)                 0.2975 +- 0.0086000
+Messwert: H96 Ω_m            Ω_m (Planck 2018)                  0.315 +- 0.0070000
+Messwert: H9 sin²θ₁₂         sin²θ₁₂ (JUNO 2026), Lesart H9     0.3036 +- 0.0064000
+Messwert: H9 sin²θ₁₂         sin²θ₁₂ (NuFIT 6.1), Lesart H9     0.3088 +- 0.0067000
+Messwert: H102 m_τ [MeV]     m_τ (PDG), Lesart H102             1776.93 +- 0.0900000
+Kontrolle model() gegen k525.rows am Registerpunkt: H15 m_W [GeV]: 0.0e+00, H102 m_τ [MeV]: 0.0e+00, H96 Ω_m: 0.0e+00 ; H9 (k525 nutzt S13_H9 = 0.02215): 1.04e-04
+
+====================================================================================================
+Teil a: m_W und m_tau(H102)
+====================================================================================================
+Kontrolle gegen k527_out.txt: verlangte beta
+beta_req_mW = 0.549429015882
+sbeta_mW = 0.000182203995
+  (m_W (PDG 2026): k527 gibt 0.549429 +- 0.000182)
+beta_req_mtau = 0.549257236637
+sbeta_mtau = 0.000065452758
+  (m_τ (PDG), Lesart H102: k527 gibt 0.549257 +- 0.000065)
+mW_Z = 80.361485530200
+mtau_Z = 1777.134155497721
+z_mW_Z = -0.128290621312
+z_mtau_Z = 2.268394419118
+mW_W = 80.357167198687
+mtau_W = 1776.997260118856
+z_mW_W = -0.674390104161
+z_mtau_W = 0.747334653958
+mW_S = 80.362000607678
+mtau_S = 1777.150490207827
+z_mW_S = -0.063153532318
+z_mtau_S = 2.449891198075
+
+Stellung                     m_W [GeV]     m_tau [MeV]       z_W     z_tau      chi2
+E_Z                        80.36148553   1777.13415550   -0.1283   +2.2684    5.1621
+E_W                        80.35716720   1776.99726012   -0.6744   +0.7473    1.0133
+S                          80.36148553   1776.99726012   -0.1283   +0.7473    0.5750
+Sbar                       80.35716720   1777.13415550   -0.6744   +2.2684    5.6004
+E_S(beta_S, Zusatz)        80.36200061   1777.15049021   -0.0632   +2.4499    6.0060
+chi2a_E_Z = 5.162071724204
+chi2a_E_W = 1.013311097597
+chi2a_S = 0.574967568523
+chi2a_Sbar = 5.600415253278
+diff_a = 0.438343529074   (chi2(bester Einzelwert aus E_Z, E_W) - chi2(S); Schwelle >= 4)
+Zusatz (kein Kriterium): bester freier Einzelwert beta = 0.54927687, chi2 = 0.7873; gegen E_S: diff = 5.4310
+
+====================================================================================================
+Teil b: welche Register-Zeilen haengen an beta (maschinell, alle Zeilen aus k525.rows)
+====================================================================================================
+  H227 Σm_ν [meV]                d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H227 m₁ [meV]                  d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H227 m₂ [meV]                  d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H227 m₃ [meV]                  d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H227 m_β [meV]                 d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H227 m_ββ min [meV]            d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H227 m_ββ max [meV]            d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H100 R (A)                     d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H9 sin²θ₁₂                     d/dbeta = +1.123701e+00  rel. Aenderung Z->W = 3.622e-04  -> beta-abhaengig
+  H176 sin²θ₁₂                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H176 sin²θ₂₃                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H176 sin²θ₁₃                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H176 |sin δ|                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  K2-min sin²θ₁₂ (gepinnt)       d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  K2-min sin²θ₁₂ (tan φ)         d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H207 sin²θ₂₃                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H207 sin²θ₁₃                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  Voll sin²θ₁₂                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  Voll sin²θ₂₃                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  Voll sin²θ₁₃                   d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  Voll δ_CP [Grad]               d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+  H96 Ω_m                        d/dbeta = +1.098811e+00  rel. Aenderung Z->W = 3.622e-04  -> beta-abhaengig
+  H15 m_W [GeV]                  d/dbeta = +4.340033e+01  rel. Aenderung Z->W = 5.374e-05  -> beta-abhaengig
+  H102 m_τ [MeV]                 d/dbeta = +1.376304e+03  rel. Aenderung Z->W = 7.703e-05  -> beta-abhaengig
+  H227 m_τ Koide [MeV]           d/dbeta = +0.000000e+00  rel. Aenderung Z->W = 0.000e+00  -> unabhaengig
+Registerzeilen ohne k525-Zahlenzeile: H227-ordering, H42-s23, H46-s23, H125-sign-delta, H112-equality, H105-area-steps.
+  H227-ordering, H125: keine beta-Abhaengigkeit (Register-Abhaengigkeiten H227, H125). H105: 4 ln2 l_P^2, kein beta.
+  H112-equality: sin^2th12 cos^2th13 - Omega_m = beta(H9)^2 - beta(H96)^2: identisch 0 bei EINEM Wert; bei getrennter Zuordnung != 0.
+  H42-s23, H46-s23: Maske mit eps = artanh(beta) (Register: H42/H46 'set'); Registerwert ist eine Schranke <= 0,54 bzw. ein Fenster
+  [0,49; 0,50], kein Punktwert. Rasterrechnung k722c (Bestand): sin^2th23 in [0,4913; 0,4975] (beta_W) und [0,4908; 0,4975] (beta_Z),
+  Trefferzahl gitterabhaengig. -> eps-abhaengig, ohne Punktwert/Messfehler-Zug: aufgelistet, NICHT im chi2.
+
+====================================================================================================
+Teil b: Merkmale (aus dem Code von k525_modell abgelesen)
+====================================================================================================
+  H15 m_W [GeV]          K1 = gamma_L  K2 = EW/Kosmo   K3 = nein | rows(): p['mZ']*gl/sqrt(1+gl^2), gl = gamma_L(beta) = (1+b^2)/(1-b^2); elektroschwach; kein artanh im Code
+  H102 m_τ [MeV]         K1 = gamma_M  K2 = Lepton     K3 = nein | h102(): th = (pi/4 - gamma_M(beta)/2)/3, beta nur ueber gamma_M; tau-Masse; kein artanh
+  H96 Ω_m                K1 = beta     K2 = EW/Kosmo   K3 = nein | rows(): beta**2; kosmologisch; kein artanh
+  H9 sin²θ₁₂             K1 = beta     K2 = Lepton     K3 = nein | rows(): beta**2/(1 - S13_H9*f13); Lepton-Mischungswinkel; kein artanh
+  H42/H46 (ohne chi2)    K1 = beta     K2 = Lepton     K3 = ja | Maske: eps = artanh(beta) (k105/k722c)
+  H112 (ohne chi2)       K1 = beta     K2 = gemischt (H9 Lepton, H96 Kosmo): nicht eindeutig K3 = nein | Differenz zweier Stellen; kein eigener Messwert (waere Doppelzaehlung H9/H96)
+Nicht eindeutig: K3 fuer H15 und H102, denn mathematisch ist gamma_L = cosh(2 artanh beta) (Register: gamma_L = cosh(2 eta_M)).
+  Der Code rechnet ohne artanh -> Lesart K3 (Code) = nein; Zweitlesart K3' = ja fuer H15 und H102. Beide werden gerechnet.
+
+====================================================================================================
+Teil b: z je Zeile und Messung unter beta_Z / beta_W
+====================================================================================================
+  H15 m_W [GeV]      m_W (PDG 2026)                     z(Z) =   -0.1283  z(W) =   -0.6744  d|z| (W-Z) = +0.5461
+  H102 m_τ [MeV]     m_τ (PDG), Lesart H102             z(Z) =   +2.2684  z(W) =   +0.7473  d|z| (W-Z) = -1.5211
+  H96 Ω_m            Ω_m (DESI DR2 BAO)                 z(Z) =   +0.5054  z(W) =   +0.4927  d|z| (W-Z) = -0.0127
+  H96 Ω_m            Ω_m (Planck 2018)                  z(Z) =   -1.8791  z(W) =   -1.8947  d|z| (W-Z) = +0.0156
+  H9 sin²θ₁₂         sin²θ₁₂ (JUNO 2026), Lesart H9     z(Z) =   +0.8106  z(W) =   +0.7932  d|z| (W-Z) = -0.0175
+  H9 sin²θ₁₂         sin²θ₁₂ (NuFIT 6.1), Lesart H9     z(Z) =   -0.0018  z(W) =   -0.0185  d|z| (W-Z) = +0.0167
+val_Om_Z = 0.301846558363
+z_Om_Z = 0.505413763095
+val_Om_W = 0.301737240203
+z_Om_W = 0.492702349203
+val_s12_Z = 0.308788115192
+z_s12_Z = 0.810642998772
+val_s12_W = 0.308676283046
+z_s12_W = 0.793169225941
+
+====================================================================================================
+Teil b: chi2 je Regel; (i) m_W Zaehlwert und m_tau Wandwert, (ii) Differenz >= 4, (iii) keine Zeile um mehr als 1 in |z| schlechter
+====================================================================================================
+
+Datensatz P (eine Messung je Zeile: DESI, JUNO; wie k525/k526)
+chi2b_P_E_Z = 6.074656867588
+chi2b_P_E_W = 1.885184123487
+chi2b_P_R1 = 1.487552711907
+  R1 (nur-gamma_M -> Wand)                           Differenz = +0.3976; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_P_R2 = 1.459528061429
+  R2 (Lepton -> Wand)                                Differenz = +0.4257; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_P_R3 = 6.074656867588
+  R3 (Rapiditaet -> Wand, Code)                      Differenz = -4.1895; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_P_R3s = 1.925896240981
+  R3' (Rapiditaet, gamma_L = cosh 2eta mitgezaehlt)  Differenz = -0.0407; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.5461)
+  H112-Wert je Regel (b_H9^2 - b_H96^2): R1: +0.000e+00, R2: -1.093e-04, R3: +0.000e+00, R3s: +0.000e+00
+
+Datensatz V1 (DESI, NuFIT)
+chi2b_V1_E_Z = 5.417517942681
+chi2b_V1_E_W = 1.256407666747
+chi2b_V1_R1 = 0.830413787000
+  R1 (nur-gamma_M -> Wand)                           Differenz = +0.4260; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V1_R2 = 0.830751604689
+  R2 (Lepton -> Wand)                                Differenz = +0.4257; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0167)
+chi2b_V1_R3 = 5.417517942681
+  R3 (Rapiditaet -> Wand, Code)                      Differenz = -4.1611; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V1_R3s = 1.268757316074
+  R3' (Rapiditaet, gamma_L = cosh 2eta mitgezaehlt)  Differenz = -0.0123; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.5461)
+  H112-Wert je Regel (b_H9^2 - b_H96^2): R1: +0.000e+00, R2: -1.093e-04, R3: +0.000e+00, R3s: +0.000e+00
+
+Datensatz V2 (Planck, JUNO)
+chi2b_V2_E_Z = 9.350091895824
+chi2b_V2_E_W = 5.232240711006
+chi2b_V2_R1 = 4.762987740143
+  R1 (nur-gamma_M -> Wand)                           Differenz = +0.4693; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V2_R2 = 4.734963089664
+  R2 (Lepton -> Wand)                                Differenz = +0.4973; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V2_R3 = 9.350091895824
+  R3 (Rapiditaet -> Wand, Code)                      Differenz = -4.1179; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V2_R3s = 5.201331269217
+  R3' (Rapiditaet, gamma_L = cosh 2eta mitgezaehlt)  Differenz = +0.0309; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.5461)
+  H112-Wert je Regel (b_H9^2 - b_H96^2): R1: +0.000e+00, R2: -1.093e-04, R3: +0.000e+00, R3s: +0.000e+00
+
+Datensatz V3 (Planck, NuFIT)
+chi2b_V3_E_Z = 8.692952970917
+chi2b_V3_E_W = 4.603464254266
+chi2b_V3_R1 = 4.105848815236
+  R1 (nur-gamma_M -> Wand)                           Differenz = +0.4976; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V3_R2 = 4.106186632924
+  R2 (Lepton -> Wand)                                Differenz = +0.4973; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0167)
+chi2b_V3_R3 = 8.692952970917
+  R3 (Rapiditaet -> Wand, Code)                      Differenz = -4.0895; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V3_R3s = 4.544192344310
+  R3' (Rapiditaet, gamma_L = cosh 2eta mitgezaehlt)  Differenz = +0.0593; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.5461)
+  H112-Wert je Regel (b_H9^2 - b_H96^2): R1: +0.000e+00, R2: -1.093e-04, R3: +0.000e+00, R3s: +0.000e+00
+
+Datensatz V4 (alle sechs Messungen aus k527)
+chi2b_V4_E_Z = 9.605538114301
+chi2b_V4_E_W = 5.475337280156
+chi2b_V4_R1 = 5.018433958620
+  R1 (nur-gamma_M -> Wand)                           Differenz = +0.4569; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V4_R2 = 4.990747125830
+  R2 (Lepton -> Wand)                                Differenz = +0.4846; (i) PASS  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0167)
+chi2b_V4_R3 = 9.605538114301
+  R3 (Rapiditaet -> Wand, Code)                      Differenz = -4.1302; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.0000)
+chi2b_V4_R3s = 5.456777487694
+  R3' (Rapiditaet, gamma_L = cosh 2eta mitgezaehlt)  Differenz = +0.0186; (i) FAIL  (ii) FAIL  (iii) PASS (groesste Verschlechterung +0.5461)
+  H112-Wert je Regel (b_H9^2 - b_H96^2): R1: +0.000e+00, R2: -1.093e-04, R3: +0.000e+00, R3s: +0.000e+00
+
+====================================================================================================
+Teil c: alle 2^n Zuordnungen
+====================================================================================================
+n = 4 Zeilen im chi2 (2^4 = 16 <= 2^16, alle gerechnet). Die Zeilen ohne chi2 (H112, H42, H46) aendern chi2 nicht und damit den Anteil nicht.
+  P: beste Regel R1-R3: chi2 = 1.4595; Anteil Zuordnungen mit chi2 <= diesem = 0.1250
+  P: beste Regel inkl. R3': chi2 = 1.4595; Anteil Zuordnungen mit chi2 <= diesem = 0.1250
+anteil_c_P = 0.125000
+  alle 16 (chi2, Zeilen mit Wandwert): 1.447 [mtau+Om+s12]; 1.460 [mtau+s12]; 1.475 [mtau+Om]; 1.488 [mtau]; 1.885 [mW+mtau+Om+s12]; 1.898 [mW+mtau+s12]; 1.913 [mW+mtau+Om]; 1.926 [mW+mtau]; 6.034 [Om+s12]; 6.047 [s12]; 6.062 [Om]; 6.075 [-]; 6.472 [mW+Om+s12]; 6.485 [mW+s12]; 6.500 [mW+Om]; 6.513 [mW]
+  V1: beste Regel R1-R3: chi2 = 0.8304; Anteil Zuordnungen mit chi2 <= diesem = 0.1875
+  V1: beste Regel inkl. R3': chi2 = 0.8304; Anteil Zuordnungen mit chi2 <= diesem = 0.1875
+anteil_c_V1 = 0.187500
+  V2: beste Regel R1-R3: chi2 = 4.7350; Anteil Zuordnungen mit chi2 <= diesem = 0.0625
+  V2: beste Regel inkl. R3': chi2 = 4.7350; Anteil Zuordnungen mit chi2 <= diesem = 0.0625
+anteil_c_V2 = 0.062500
+  V3: beste Regel R1-R3: chi2 = 4.1058; Anteil Zuordnungen mit chi2 <= diesem = 0.0625
+  V3: beste Regel inkl. R3': chi2 = 4.1058; Anteil Zuordnungen mit chi2 <= diesem = 0.0625
+anteil_c_V3 = 0.062500
+  V4: beste Regel R1-R3: chi2 = 4.9907; Anteil Zuordnungen mit chi2 <= diesem = 0.0625
+  V4: beste Regel inkl. R3': chi2 = 4.9907; Anteil Zuordnungen mit chi2 <= diesem = 0.0625
+anteil_c_V4 = 0.062500
+Hinweis: bei n = 4 ist der kleinstmoegliche Anteil 1/16 = 0,0625 > 0,05 (die Regel zaehlt sich selbst mit).
+
+====================================================================================================
+Uebertragene Varianten (berichtet, kein Kriterium)
+====================================================================================================
+V_half: beta = tanh(1/2 ln 3) = 1/2: beta = 0.5000000000
+  m_W = 78.193065 GeV (z = -274.3); m_tau = 1718.2830 MeV (z = -651.6, rho^2 = 0.494943)
+  Omega_m = 0.250000 (z DESI = -5.5); sin^2 th12 = 0.255749 (z JUNO = -7.5)
+mW_half = 78.193064909875
+mtau_half = 1718.282994686161
+V_eta: eta = artanh(beta_Z) als beta eingesetzt: beta = 0.6175295849
+  m_W = 83.222611 GeV (z = +361.7); m_tau = 1895.4353 MeV (z = +1316.7, rho^2 = 0.509697)
+  Omega_m = 0.381343 (z DESI = +9.7); sin^2 th12 = 0.390113 (z JUNO = +13.5)
+mW_eta = 83.222610822402
+mtau_eta = 1895.435348580261
+
+====================================================================================================
+Teil e: Ausblick. ANNAHME (keine Messung): sigma(m_W) = 0,5 MeV, sigma(m_tau) = 0,05 MeV
+====================================================================================================
+Abstaende Zaehl-/Wandwert: m_W 4.3183 MeV, m_tau 0.13690 MeV
+dmW_MeV = 4.318331513716
+dmtau_MeV = 0.136895378864
+
+e1 (Wortlaut: nur 0,5 MeV): sigma_W = 0.5000 MeV, sigma_tau = 0.05 MeV
+  Fall (m_W, m_tau bei)     chi2 E_Z   (sig)  chi2 E_W   (sig)    chi2 S   (sig)  andere mit >=3 sigma ausgeschlossen
+  m_W Zaehl, m_tau Zaehl       0.000    0.00    82.088    9.06     7.496    2.74  passt: ['E_Z']; >=3: ['E_W']; nicht trennbar: ['S']
+  m_W Zaehl, m_tau Wand        7.496    2.74    74.592    8.64     0.000    0.00  passt: ['S']; >=3: ['E_W']; nicht trennbar: ['E_Z']
+  m_W Wand, m_tau Zaehl       74.592    8.64     7.496    2.74    82.088    9.06  passt: -; >=3: ['E_Z', 'S']; nicht trennbar: ['E_W']
+  m_W Wand, m_tau Wand        82.088    9.06     0.000    0.00    74.592    8.64  passt: ['E_W']; >=3: ['E_Z', 'S']; nicht trennbar: -
+
+e2 (Zusatz: zusaetzlich Modellfehler aus sigma(m_Z) = 2 MeV, 1.763 MeV quadratisch): sigma_W = 1.8321 MeV, sigma_tau = 0.05 MeV
+  Fall (m_W, m_tau bei)     chi2 E_Z   (sig)  chi2 E_W   (sig)    chi2 S   (sig)  andere mit >=3 sigma ausgeschlossen
+  m_W Zaehl, m_tau Zaehl       0.000    0.00    13.052    3.61     7.496    2.74  passt: ['E_Z']; >=3: ['E_W']; nicht trennbar: ['S']
+  m_W Zaehl, m_tau Wand        7.496    2.74     5.556    2.36     0.000    0.00  passt: ['S']; >=3: -; nicht trennbar: ['E_Z', 'E_W']
+  m_W Wand, m_tau Zaehl        5.556    2.36     7.496    2.74    13.052    3.61  passt: -; >=3: ['S']; nicht trennbar: ['E_Z', 'E_W']
+  m_W Wand, m_tau Wand        13.052    3.61     0.000    0.00     5.556    2.36  passt: ['E_W']; >=3: ['E_Z']; nicht trennbar: ['S']
+
+====================================================================================================
+PASS/FAIL nach Wortlaut (Datensatz P; Varianten darunter)
+====================================================================================================
+a      : FAIL  (Differenz 0.4383, Schwelle >= 4)
+b(i)   : R1 PASS, R2 PASS, R3 FAIL, R3s FAIL
+b(ii)  : R1 FAIL, R2 FAIL, R3 FAIL, R3s FAIL
+b(iii) : R1 PASS, R2 PASS, R3 PASS, R3s PASS
+b      : FAIL  (mindestens eine Regel R1-R3 erfuellt (i), (ii) und (iii)); mit R3': FAIL
+c      : FAIL  (Anteil 0.1250 <= 0,05: FAIL; b(ii): FAIL)
+Variante V1: b FAIL, c FAIL
+Variante V2: b FAIL, c FAIL
+Variante V3: b FAIL, c FAIL
+Variante V4: b FAIL, c FAIL
+Teil d: siehe k907_bestand.txt (hier nicht gerechnet). Kein Urteil.
