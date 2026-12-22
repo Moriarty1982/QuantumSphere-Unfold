@@ -1,0 +1,158 @@
+{
+ "id": "htest_h623",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H623",
+  "files": [
+   {
+    "path": "notes/research/beta_rest_vier_h623/Ergebnis_H623_Beta_Rest_Vier.md",
+    "role": "ergebnis",
+    "sha256": "af2306910ca699f27ba4e3a1786da4715faf38e1ad5f08145d6f7404da4c7a9b"
+   },
+   {
+    "path": "notes/research/beta_rest_vier_h623/Vorab_H623_Beta_Rest_Vier.md",
+    "role": "vorab",
+    "sha256": "54a81fc63d9906bebb29ce1740ac90ccbb0ceb66471f13fe6ffe05cb8b71b5a0"
+   },
+   {
+    "path": "notes/research/beta_rest_vier_h623/k897_beta_rest_vier.py",
+    "role": "script",
+    "sha256": "aa12d4ac57b42d2df2aae8183b122ef03319363565b90cea889dbd81de42bd56"
+   },
+   {
+    "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+    "role": "output",
+    "sha256": "8245f01a753e986867b0ed8d341ef92014b97df400f1a57ca95e3e0dccae4cab"
+   },
+   {
+    "path": "notes/research/beta_rest_vier_h623/k897b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "bdc19bc61e65bd8e443d7f2f8565901ae7c0cd029d922cdf9c221d336ffa108a"
+   },
+   {
+    "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2195ddcc7713e85b2946807bd605fd9374bb5e9e6c2d0500d8648d72c078b563"
+   },
+   {
+    "path": "notes/research/beta_rest_vier_h623/vergleich.json",
+    "role": "output",
+    "sha256": "443fab3fc811909d35cb3862c1935b83eb26f17f095a272d3bd91df6c72287d8"
+   }
+  ],
+  "compare": [
+   {
+    "name": "R",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "R = \\(beta_sym - 1/2\\)/Rest = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^R -> ([0-9.]+)"
+    },
+    "abs": "1e-8"
+   },
+   {
+    "name": "eps",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "eps = \\|R/4 - 1\\| = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^eps -> ([0-9.]+)"
+    },
+    "abs": "1e-8"
+   },
+   {
+    "name": "a1_sigma",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "Abstand = ([0-9.]+) sigma"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^a1sigma -> ([0-9.]+)"
+    },
+    "abs": "1e-2"
+   },
+   {
+    "name": "beta4",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "a2: beta_4 = 1/2 \\+ 4 Rest = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^beta4 -> ([0-9.]+)"
+    },
+    "abs": "1e-11"
+   },
+   {
+    "name": "beta4_R0",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "a3: beta_4\\(R0\\) = ([0-9.]+); - beta_sym"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^beta4R0 -> ([0-9.]+)"
+    },
+    "abs": "1e-11"
+   },
+   {
+    "name": "p1_N1",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "N1 \\(q<=4\\): \\|S\\| = 67, p1 exakt = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^p1N1 -> ([0-9.]+)"
+    },
+    "abs": "1e-5"
+   },
+   {
+    "name": "pg_N1",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "N1 \\(q<=4\\).*p_global = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^pgN1 -> ([0-9.]+)"
+    },
+    "abs": "1e-4"
+   },
+   {
+    "name": "p1_N2",
+    "main": {
+     "path": "notes/research/beta_rest_vier_h623/k897_out.txt",
+     "pattern": "N2 \\(ganz\\): \\|S\\| = 12, p1 exakt = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/beta_rest_vier_h623/k897b_out.txt",
+     "pattern": "^p1N2 -> ([0-9.]+)"
+    },
+    "abs": "1e-5"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/beta_rest_vier_h623/Ergebnis_H623_Beta_Rest_Vier.md": null,
+    "notes/research/beta_rest_vier_h623/Vorab_H623_Beta_Rest_Vier.md": "94e72e5",
+    "notes/research/beta_rest_vier_h623/k897_beta_rest_vier.py": null,
+    "notes/research/beta_rest_vier_h623/k897_out.txt": null,
+    "notes/research/beta_rest_vier_h623/k897b_gegenprobe.wl": null,
+    "notes/research/beta_rest_vier_h623/k897b_out.txt": null,
+    "notes/research/beta_rest_vier_h623/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

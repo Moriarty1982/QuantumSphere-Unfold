@@ -1,0 +1,16 @@
+phi1 = 0.679042242831276; Rest = 0.0123761015338 +- 2.3e-6; R0 = phi1 - 2/3 = 0.0123755761646095
+R = (beta_sym - 1/2)/Rest = 3.992019687 +- 0.00075 (nur aus phi)
+eps = |R/4 - 1| = 0.00199508
+
+a1: (beta_sym-1/2) - 4 Rest = -9.87652e-5; Unsicherheit 4 sigma(Rest) = 9.36e-6; Abstand = 10.55 sigma
+a1 NICHT erfuellt
+a2: beta_4 = 1/2 + 4 Rest = 0.549504406135 +- 9.4e-6; Fenster A [0.54907, 0.54978] -> im Fenster
+a3: beta_4(R0) = 0.549502304658; - beta_sym = 9.666e-5 = 0.545 sigma_beta
+a3: beta_4(R0) = 0.549502304658; - 1/2 ln 3 = 0.0001962 = 1.11 sigma_beta
+a3: beta_4(R0) = 0.549502304658; - beta_S = 8.48e-5 = 0.478 sigma_beta
+   sigma_beta (aus Fenster A, halbe Breite = 2 sigma) = 0.000177
+
+b: eps = 0.00199508, L = 5 Paare
+  N1 (q<=4): |S| = 67, p1 exakt = 0.10598, p1 MC = 0.10560, p_global = 0.4289
+  N2 (ganz): |S| = 12, p1 exakt = 0.01766, p1 MC = 0.01758, p_global = 0.0853
+b NICHT erfuellt (p_global(N1) > 0,01)

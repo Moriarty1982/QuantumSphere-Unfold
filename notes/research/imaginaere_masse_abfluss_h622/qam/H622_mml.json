@@ -1,0 +1,170 @@
+{
+ "id": "htest_h622",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H622",
+  "files": [
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/Ergebnis_H622_Imaginaere_Masse_Abfluss.md",
+    "role": "ergebnis",
+    "sha256": "060d0e23d07d44b7a45a3cdebd09c5a20900872eac0a60c088aa6da14590b9a4"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/Vorab_H622_Imaginaere_Masse_Abfluss.md",
+    "role": "vorab",
+    "sha256": "9c08af3b9a83512ddf2ec0db5a0fd5346306e290c78a4c6e3f46238a2918b20a"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896_imaginaere_masse.py",
+    "role": "script",
+    "sha256": "3ef253d8f12877213c48cbb8576c2232bef1a16347855e395dd9bd4fc7475754"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+    "role": "output",
+    "sha256": "5dd46314aee0ae15f9dc97ec707917f46f0d3c83ae312c5e181b5da98830a557"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out_lauf1_abgebrochen.txt",
+    "role": "output",
+    "sha256": "53ce31d3edf9f61d8c1dba5e9bb875bf3d2b9a7f732ac1a20dcba526e53720d1"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896_time.txt",
+    "role": "output",
+    "sha256": "031fde78e202b2bd6a2dad831637044cc2c20bb83a100eccd2f158f709a8d291"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "a665047a1e4f5983dc2d2a99f44724ba8d8e5cdb2d93cb79f30a1cc3467cd416"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2306af3f5bbada7caab0ab611f6f61b93b5a384a0d4c3fa5ab94c22d15747864"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896c_out.txt",
+    "role": "nachtrag",
+    "sha256": "bbd10e77071f7f95f4c949f3522ba65a0c7a113571e87eddabbbc64b14868dab"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/k896c_schnitt_grenze.py",
+    "role": "nachtrag",
+    "sha256": "743d05ad5980bd1cdc045e30f53b0ded9510d8436117a8ffe133cd5c3b045c92"
+   },
+   {
+    "path": "notes/research/imaginaere_masse_abfluss_h622/vergleich.json",
+    "role": "output",
+    "sha256": "e01c56e39ffcfa3d61e993c7fb315092fd64913851fc37a5c63cf4bf1de83024"
+   }
+  ],
+  "compare": [
+   {
+    "name": "d1_g05_mu1",
+    "main": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+     "pattern": "d=1 g=0.5 mu=1 +: Gamma/w = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+     "pattern": "\\{1, 1/2, 1.000000000, ([0-9.]+)"
+    },
+    "abs": "1e-7"
+   },
+   {
+    "name": "d1_g05_kette",
+    "main": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+     "pattern": "d=1 g=0.5 mu=1/1.344369 : Gamma/w = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+     "pattern": "\\{1, 1/2, 0.7438433942, ([0-9.]+)"
+    },
+    "abs": "1e-7"
+   },
+   {
+    "name": "d1_g1_bsym",
+    "main": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+     "pattern": "d=1 g=1.0 mu=beta_sym +: Gamma/w = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+     "pattern": "\\{1, 1, 0.5494056000, ([0-9.]+)"
+    },
+    "abs": "1e-7"
+   },
+   {
+    "name": "d3_g05_kette",
+    "main": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+     "pattern": "d=3 g=0.5 mu=1/1.344369 : Gamma/w = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+     "pattern": "\\{3, 1/2, 0.7438433942, ([0-9.]+)"
+    },
+    "abs": "1e-7"
+   },
+   {
+    "name": "d3_g1_kette",
+    "main": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+     "pattern": "d=3 g=1.0 mu=1/1.344369 : Gamma/w = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+     "pattern": "\\{3, 1, 0.7438433942, ([0-9.]+)"
+    },
+    "abs": "1e-7"
+   },
+   {
+    "name": "d3_g1_gL",
+    "main": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+     "pattern": "d=3 g=1.0 mu=1/gamma_L +: Gamma/w = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+     "pattern": "\\{3, 1, 0.5362793518, ([0-9.]+)"
+    },
+    "abs": "1e-7"
+   },
+   {
+    "name": "kontrolle_reell",
+    "main": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt",
+     "pattern": "d=1 g=0.5 M=2.0: omega = \\(([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt",
+     "pattern": "W3 Kontrolle reelle Masse d=1 g=1/2 M=2: ([0-9.]+)"
+    },
+    "abs": "1e-10"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/imaginaere_masse_abfluss_h622/Ergebnis_H622_Imaginaere_Masse_Abfluss.md": null,
+    "notes/research/imaginaere_masse_abfluss_h622/Vorab_H622_Imaginaere_Masse_Abfluss.md": "4a863b7",
+    "notes/research/imaginaere_masse_abfluss_h622/k896_imaginaere_masse.py": null,
+    "notes/research/imaginaere_masse_abfluss_h622/k896_out.txt": null,
+    "notes/research/imaginaere_masse_abfluss_h622/k896_out_lauf1_abgebrochen.txt": null,
+    "notes/research/imaginaere_masse_abfluss_h622/k896_time.txt": null,
+    "notes/research/imaginaere_masse_abfluss_h622/k896b_gegenprobe.wl": null,
+    "notes/research/imaginaere_masse_abfluss_h622/k896b_out.txt": null,
+    "notes/research/imaginaere_masse_abfluss_h622/k896c_out.txt": null,
+    "notes/research/imaginaere_masse_abfluss_h622/k896c_schnitt_grenze.py": null,
+    "notes/research/imaginaere_masse_abfluss_h622/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

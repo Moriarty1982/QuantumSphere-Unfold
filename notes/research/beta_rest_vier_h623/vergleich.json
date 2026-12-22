@@ -1,0 +1,10 @@
+[
+ {"name": "R", "main": {"path": "k897_out.txt", "pattern": "R = \\(beta_sym - 1/2\\)/Rest = ([0-9.]+)"}, "cross": {"path": "k897b_out.txt", "pattern": "^R -> ([0-9.]+)"}, "abs": "1e-8"},
+ {"name": "eps", "main": {"path": "k897_out.txt", "pattern": "eps = \\|R/4 - 1\\| = ([0-9.]+)"}, "cross": {"path": "k897b_out.txt", "pattern": "^eps -> ([0-9.]+)"}, "abs": "1e-8"},
+ {"name": "a1_sigma", "main": {"path": "k897_out.txt", "pattern": "Abstand = ([0-9.]+) sigma"}, "cross": {"path": "k897b_out.txt", "pattern": "^a1sigma -> ([0-9.]+)"}, "abs": "1e-2"},
+ {"name": "beta4", "main": {"path": "k897_out.txt", "pattern": "a2: beta_4 = 1/2 \\+ 4 Rest = ([0-9.]+)"}, "cross": {"path": "k897b_out.txt", "pattern": "^beta4 -> ([0-9.]+)"}, "abs": "1e-11"},
+ {"name": "beta4_R0", "main": {"path": "k897_out.txt", "pattern": "a3: beta_4\\(R0\\) = ([0-9.]+); - beta_sym"}, "cross": {"path": "k897b_out.txt", "pattern": "^beta4R0 -> ([0-9.]+)"}, "abs": "1e-11"},
+ {"name": "p1_N1", "main": {"path": "k897_out.txt", "pattern": "N1 \\(q<=4\\): \\|S\\| = 67, p1 exakt = ([0-9.]+)"}, "cross": {"path": "k897b_out.txt", "pattern": "^p1N1 -> ([0-9.]+)"}, "abs": "1e-5"},
+ {"name": "pg_N1", "main": {"path": "k897_out.txt", "pattern": "N1 \\(q<=4\\).*p_global = ([0-9.]+)"}, "cross": {"path": "k897b_out.txt", "pattern": "^pgN1 -> ([0-9.]+)"}, "abs": "1e-4"},
+ {"name": "p1_N2", "main": {"path": "k897_out.txt", "pattern": "N2 \\(ganz\\): \\|S\\| = 12, p1 exakt = ([0-9.]+)"}, "cross": {"path": "k897b_out.txt", "pattern": "^p1N2 -> ([0-9.]+)"}, "abs": "1e-5"}
+]

@@ -1,0 +1,9 @@
+[
+ {"name": "d1_g05_mu1", "main": {"path": "k896_out.txt", "pattern": "d=1 g=0.5 mu=1 +: Gamma/w = ([0-9.]+)"}, "cross": {"path": "k896b_out.txt", "pattern": "\\{1, 1/2, 1.000000000, ([0-9.]+)"}, "abs": "1e-7"},
+ {"name": "d1_g05_kette", "main": {"path": "k896_out.txt", "pattern": "d=1 g=0.5 mu=1/1.344369 : Gamma/w = ([0-9.]+)"}, "cross": {"path": "k896b_out.txt", "pattern": "\\{1, 1/2, 0.7438433942, ([0-9.]+)"}, "abs": "1e-7"},
+ {"name": "d1_g1_bsym", "main": {"path": "k896_out.txt", "pattern": "d=1 g=1.0 mu=beta_sym +: Gamma/w = ([0-9.]+)"}, "cross": {"path": "k896b_out.txt", "pattern": "\\{1, 1, 0.5494056000, ([0-9.]+)"}, "abs": "1e-7"},
+ {"name": "d3_g05_kette", "main": {"path": "k896_out.txt", "pattern": "d=3 g=0.5 mu=1/1.344369 : Gamma/w = ([0-9.]+)"}, "cross": {"path": "k896b_out.txt", "pattern": "\\{3, 1/2, 0.7438433942, ([0-9.]+)"}, "abs": "1e-7"},
+ {"name": "d3_g1_kette", "main": {"path": "k896_out.txt", "pattern": "d=3 g=1.0 mu=1/1.344369 : Gamma/w = ([0-9.]+)"}, "cross": {"path": "k896b_out.txt", "pattern": "\\{3, 1, 0.7438433942, ([0-9.]+)"}, "abs": "1e-7"},
+ {"name": "d3_g1_gL", "main": {"path": "k896_out.txt", "pattern": "d=3 g=1.0 mu=1/gamma_L +: Gamma/w = ([0-9.]+)"}, "cross": {"path": "k896b_out.txt", "pattern": "\\{3, 1, 0.5362793518, ([0-9.]+)"}, "abs": "1e-7"},
+ {"name": "kontrolle_reell", "main": {"path": "k896_out.txt", "pattern": "d=1 g=0.5 M=2.0: omega = \\(([0-9.]+)"}, "cross": {"path": "k896b_out.txt", "pattern": "W3 Kontrolle reelle Masse d=1 g=1/2 M=2: ([0-9.]+)"}, "abs": "1e-10"}
+]
