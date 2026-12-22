@@ -1,0 +1,301 @@
+{
+ "id": "htest_h626",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H626",
+  "files": [
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/Ergebnis_H626_Wand_Flaeche_Temperatur.md",
+    "role": "ergebnis",
+    "sha256": "f18be223b0b0bd10a548648a923a925ca0f2a013ee31e01fe04319c94533bd9b"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/Vorab_H626_Wand_Flaeche_Temperatur.md",
+    "role": "vorab",
+    "sha256": "02d7591a3db9d00c597caf6400a32edbbf9253cc1c14efd20e092b5911b3332d"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+    "role": "output",
+    "sha256": "e243756fc84dfa1f0cb14adf62e185699ec95d94da8d233f7da0a7e9e84be6b1"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901_test_h626.py",
+    "role": "script",
+    "sha256": "6844a20a881e0e51ecb2ccba52e29289bb446956b4879fb3ed30177005d323fb"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "2d7b83b602ef29245adf2a2a0a48dd51b4c4f3806c5719ec60964fb1906fa42d"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "da96c10df95f7e7fdd775976ea179e940f514b71bbe9a3603eb153f3ebf3366d"
+   },
+   {
+    "path": "notes/research/wand_flaeche_temperatur_h626/vergleich.json",
+    "role": "output",
+    "sha256": "1b80cfd61367716c2ce6ae83e7ede6fb1e11fd99388576c8bea41a0ee001016c"
+   }
+  ],
+  "compare": [
+   {
+    "name": "gamma_M",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )gamma_M = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )gamma_M = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "gamma_P",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )gamma_P = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )gamma_P = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "beta_sq",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )beta\\^2 = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )beta\\^2 = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "s_M",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )s_M = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )s_M = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "s_P",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )s_P = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )s_P = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "a_M",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )<a>_M = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )<a>_M = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "a_P",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )<a>_P = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )<a>_P = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "s_W",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "(?m)(?:^|:= )s_W = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "(?m)(?:^|:= )s_W = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "b1_hits",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b1 Trefferzahl = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b1 Trefferzahl = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b1_hits_nonidentity",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b1 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b1 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b1_nearest",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b1 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b1 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "b2_hits",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b2 Trefferzahl = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b2 Trefferzahl = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b2_hits_nonidentity",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b2 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b2 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b2_nearest",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b2 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b2 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "b3_hits",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b3 Trefferzahl = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b3 Trefferzahl = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b3_hits_nonidentity",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b3 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b3 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b3_nearest",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b3 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b3 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "b4_hits",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b4 Trefferzahl = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b4 Trefferzahl = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b4_hits_nonidentity",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b4 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b4 Treffer ohne Identitaet = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "b4_nearest",
+    "main": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901_out.txt",
+     "pattern": "b4 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt",
+     "pattern": "b4 naechster Wert ohne Identitaet = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/wand_flaeche_temperatur_h626/Ergebnis_H626_Wand_Flaeche_Temperatur.md": "d7a44dd",
+    "notes/research/wand_flaeche_temperatur_h626/Vorab_H626_Wand_Flaeche_Temperatur.md": "17b89c8",
+    "notes/research/wand_flaeche_temperatur_h626/k901_out.txt": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/k901_test_h626.py": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/k901b_gegenprobe.wl": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/k901b_out.txt": "f775e5e",
+    "notes/research/wand_flaeche_temperatur_h626/vergleich.json": "f775e5e"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}

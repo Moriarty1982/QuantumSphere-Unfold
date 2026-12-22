@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H626 (k901), Runde v5-r143 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet, Subagenten; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H626 (Wahl des Autors: „Wand mit Fläche und Temperatur“) **nur umbenannt** nach Wortlaut der Vorab-Regel (a erfüllt, b und c nicht erfüllt). Die Wand lässt sich mit Bestandsmitteln mit Fläche und Unruh-Temperatur ausstatten; β² erscheint dort nur als Differenz durch Summe der Entropien je Fläche (Definition von β_sym). Vorab 17b89c8, Rechnung f775e5e, Ergebnis d7a44dd. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue`, Runde v5-r143 (`sec:v5-r143-wall-area-temperature`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r143_wand_flaeche_temperatur/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H627, k902, v5-r144 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** die Folgetests der Ergebnis-Notiz, nicht begonnen: (1) Wand mit Strom (zwei Seiten bei verschiedener Temperatur, stationärer Fluss); (2) T-c der Bestandsaufnahme: gleiches relatives Defizit bei δ_e und δ_ν; (3) T-a: wählt eine globale Zählung k = 4 und den Drehsinn der Wandkette?
+
 ## 22.12.2026 · H625 (k900), Runde v5-r142 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche und Buchführung (Vergleich, QAM-Akte, Runde, Wiki) Claude Sonnet, Subagenten; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
