@@ -1,0 +1,218 @@
+{
+ "id": "htest_h625",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H625",
+  "files": [
+   {
+    "path": "notes/research/rand_im_modell_h625/Ergebnis_H625_Rand_im_Modell.md",
+    "role": "ergebnis",
+    "sha256": "aae37ee92898c7b1706ed0c02798e02f7c202eef8394b4399c5c59aae3a978f2"
+   },
+   {
+    "path": "notes/research/rand_im_modell_h625/Vorab_H625_Rand_im_Modell.md",
+    "role": "vorab",
+    "sha256": "b55440959ec982643caef6447c47a09dc60b6906e7cce2cb372c96fd014e0e8d"
+   },
+   {
+    "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+    "role": "output",
+    "sha256": "42d43d283d8d5d920a8ffbac7eef95a100a1133b214dfb5f4eb58dd6ff02f30a"
+   },
+   {
+    "path": "notes/research/rand_im_modell_h625/k900_test_h625.py",
+    "role": "script",
+    "sha256": "0375d5ffca9f21be06152639180ee31a28eace1490ebed807de983c17b6c8f2c"
+   },
+   {
+    "path": "notes/research/rand_im_modell_h625/k900b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "609f1263d0ed9050a4d8090bab789294188e12e2fedf2d6680f4a6daaa0a5974"
+   },
+   {
+    "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a51d5e6af4c95ca5ac56db6a9ecc2645a00b6119369bddc8c7096cd681abdc49"
+   },
+   {
+    "path": "notes/research/rand_im_modell_h625/vergleich.json",
+    "role": "output",
+    "sha256": "35e316a333642d3fa1f1ab8d1a93475bd93d966c59927345abab0ba11b7d80e4"
+   }
+  ],
+  "compare": [
+   {
+    "name": "gamma_M",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "gamma_M = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "gamma_M = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "gamma_L",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "gamma_L = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "gamma_L = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "beta_sq",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "beta\\^2 = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "beta\\^2 = ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "c1",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c1 1/gL +c = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "c1\\.\\.c9 = \\{(?:[0-9.]+, ){0}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "x1",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c1 1/gL +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "x\\* = beta\\^2/c = \\{(?:[0-9.]+, ){0}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "c3",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c3 2/\\(1\\+gL\\) +c = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "c1\\.\\.c9 = \\{(?:[0-9.]+, ){2}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "x3",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c3 2/\\(1\\+gL\\) +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "x\\* = beta\\^2/c = \\{(?:[0-9.]+, ){2}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "c5",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c5 gL\\^-1/2 +c = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "c1\\.\\.c9 = \\{(?:[0-9.]+, ){4}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "x5",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c5 gL\\^-1/2 +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "x\\* = beta\\^2/c = \\{(?:[0-9.]+, ){4}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "c8",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c8 1-1/gL +c = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "c1\\.\\.c9 = \\{(?:[0-9.]+, ){7}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "x8",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "c8 1-1/gL +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "x\\* = beta\\^2/c = \\{(?:[0-9.]+, ){7}([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "b4_nearest_product",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "naechstes Produkt c1 1/gL \\* e\\^-eta = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "b4 naechstes Produkt: ([0-9.]+)"
+    },
+    "rel": "1e-11"
+   },
+   {
+    "name": "b3_min_distance",
+    "main": {
+     "path": "notes/research/rand_im_modell_h625/k900_out.txt",
+     "pattern": "b3 Treffer: 0 von 72;  kleinster Abstand ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/rand_im_modell_h625/k900b_out.txt",
+     "pattern": "b3 kleinster Abstand: ([0-9.]+)"
+    },
+    "rel": "1e-5"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/rand_im_modell_h625/Ergebnis_H625_Rand_im_Modell.md": "5c73ec8",
+    "notes/research/rand_im_modell_h625/Vorab_H625_Rand_im_Modell.md": "0c35a1a",
+    "notes/research/rand_im_modell_h625/k900_out.txt": "5c73ec8",
+    "notes/research/rand_im_modell_h625/k900_test_h625.py": "5c73ec8",
+    "notes/research/rand_im_modell_h625/k900b_gegenprobe.wl": "5c73ec8",
+    "notes/research/rand_im_modell_h625/k900b_out.txt": "5c73ec8",
+    "notes/research/rand_im_modell_h625/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

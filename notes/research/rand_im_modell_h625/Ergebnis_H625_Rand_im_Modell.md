@@ -1,10 +1,7 @@
 ---
 test: H625
 blind: partial
-not_blind:
-  - "b1 (Clausius mit Entropiefaktor c gibt G_eff = G/c) ist Lehrbuch und steht in r06.2"
-  - "c7 = (γ_L − 1)/(γ_L + 1) = β² ist die Definition von β_sym (thm:symmetric-frame, H96)"
-  - "Ausgang von Teil a war nach der Bestandssuche absehbar; x* für c1, c3, c4 vorab überschlagen"
+not_blind: [b1 (Clausius mit Entropiefaktor c gibt G_eff = G/c) ist Lehrbuch und steht in r06.2, c7 = (γ_L − 1)/(γ_L + 1) = β² ist die Definition von β_sym (thm:symmetric-frame, H96), Ausgang von Teil a war nach der Bestandssuche absehbar; x* für c1, c3, c4 vorab überschlagen]
 ---
 
 # Ergebnis H625 (k900): Gibt es im Modell einen Rand, an dem β von selbst in eine Bilanz kommt?
