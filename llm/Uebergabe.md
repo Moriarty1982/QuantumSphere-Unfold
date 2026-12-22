@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H631 (k906), Runde v5-r148 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Vorwissen/Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H631 (Wahl des Autors: „Trägt N̂ dieselbe Zahl wie P“) **trägt teilweise** nach Wortlaut der Vorab-Regel (a, b erfüllt, d nicht erfüllt), in der Sache **nur umbenannt**: P und N̂ sind nach der Bauregel aus demselben o(π/6 − x) gebaut; den Wert legt die Regel nicht fest (b nur wegen eines Mangels der Vorab-Notiz erfüllt). Vorab 197b18c, Rechnung cf13b08, Ergebnis 19fd58f. Seed-Liste gleich (6/1/8), S3 nur umbenannt, Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (26 Vergleiche), Runde v5-r148 (`sec:v5-r148-building-rule-p-nhat`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r148_bauregel_p_nhat/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H632, k907, v5-r149 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Marc hat am 22.12.2026 als nächsten Test H632 gewählt („mehrere β_sym“: gibt es einen Grund, dass die W-Masse den Zählwert und die τ-Masse den Wandwert ½ ln 3 sieht?). Noch nicht begonnen.
+
 ## 22.12.2026 · H630 (k905), Runde v5-r147 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

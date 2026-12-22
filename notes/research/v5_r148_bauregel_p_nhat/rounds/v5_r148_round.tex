@@ -1,0 +1,89 @@
+\clearpage
+\section*{v5-r148 The building rule of P and the number carried by the neutral form}
+\addcontentsline{toc}{section}{v5-r148 The building rule of P and the number carried by the neutral form}
+\label{sec:v5-r148-building-rule-p-nhat}
+
+\paragraph{Purpose.}
+Test H631 asks whether the building rule of the perturbation \(P\) fixes which offset \(x\) the neutral form \(\hat N\) carries, and which value
+this number has. It is the follow-up of H630 (v5-r147). It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r148 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r148.1: Does the building rule of \(P\) fix the number in \(\hat N\)? (H631)}
+\label{subsec:v5-r148-h631}
+
+\paragraph{Test H631 / v5-r148.1 (k906, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak bauregel\_\allowbreak p\_\allowbreak nhat\_\allowbreak h631/}; advance note commit 197b18c before the calculation, calculation commit cf13b08, result commit 19fd58f; 22 December 2026). Holds partly by the wording of the advance rule (a met, b met, d not met); in substance only renamed. Partly blind.}
+\emph{Set-up fixed in advance:} the building rule (H261, H451) \(P=\lambda\,L(\Delta o(x))\) with \(\lambda=\tfrac23\),
+\(\Delta o(x)=o(\pi/6-x)-o(\pi/6)\), \(o_k=\cos(\delta+2\pi k/3)\); the neutral form \(\hat N(\pi/6-x)\) with \(c=\sqrt2\,o_k\) (H263);
+the map \(F\colon x\mapsto x_C(x)\), where \(x_C\) is the offset of the phase of \(C\) when \(C+P\) with \(P\) built from \(x\) is fitted to the
+charged masses.
+
+\emph{Result.}
+\textbf{(a) met (not blind; exact, two tools).}
+\(\Delta o(x)=2\sin(x/2)\,o(-\pi/3-x/2)\), \(\lVert\Delta o\rVert=\sqrt6\,\sin(x/2)\) on the interval considered and
+\(\kappa=4\sqrt{2/3}\,\sin(x/2)\). \(\tfrac23 L(\Delta o(x))\) is exactly the \(P\) of k525 (symbolic remainder 0). The entries of
+\(\hat N(\pi/6-x)\), \(c=\sqrt2\,o_1\) and \(b^2=\bigl((o_2-o_0)^2-o_1^2\bigr)/4\), come from the same vector \(o(\pi/6-x)\). Hence
+\(P=P[o_\nu-o_{\rm tree}]\) and \(\hat N=\hat N[o_\nu]\) with one \(o_\nu\). Versions with different numbers in \(P\) and \(\hat N\) (H630 b1) are
+not positions of the building rule. The mixed version ``\(P\) with \(x_A\), \(\hat N\) with \(x_C\)'' violates it by
+\(\lVert\Delta P\rVert/\lVert P\rVert=0.04175\) (angle \(0.047^\circ\)); the post hoc observation of H630 (pull of \(\sin^2\theta_{13}\)
+\(-0.06\)) belongs to no admissible position.
+
+\textbf{(b) met (blind in uniqueness and stability).}
+On \([0;0.2]\) the map \(F\) has exactly one fixed point, \(x_S=0.041384816730\), with \(F'(x_S)=0.0878\) (attracting).
+\(F(x_A)=x_C=0.041229561986\) and \(x_S-x_A=0.00180748\). \(x_S\) is the self-consistency number of H496 (distance \(3\cdot10^{-11}\)),
+not \(x_A\). The criterion holds only because its third part admitted the number of H496, which is defined as this very fixed point; this is a
+defect of the advance note.
+
+\textbf{(c) not met (not blind; does not decide the verdict).}
+Versions with one number:
+
+\begin{center}
+\begin{tabular}{lccc}
+number & \(x\) & \(\chi^2\) & \(z_R\)\\
+\hline
+\(x_A\) (register) & 0.0395773 & 6.72 & \(+1.78\)\\
+\(x_C\) & 0.0412296 & 3.44 & \(+1.00\)\\
+\(x_S\) (fixed point) & 0.0413848 & 3.56 & \(+0.93\)\\
+\(M_Z\) & 0.0407617 & 3.54 & \(+1.22\)
+\end{tabular}
+\end{center}
+
+The spread is 3.28, below the threshold of 4. Determined backwards, no derivation: the minimum lies at \(x^\ast=0.04106\) with the
+\(1\sigma\) range \([0.04025;0.04187]\), \(\chi^2=3.40\). \(x_A\) lies outside (\(\Delta\chi^2=3.32\), about \(1.8\sigma\)); \(x_C\), \(x_S\) and
+\(M_Z\) lie inside.
+
+\textbf{(d) not met (targeted search).}
+No passage of the corpus fixes at which quantity of the Im sector the common offset is read. v5-r147 records that no passage says whether the
+phase of \(C\) or that of the eigenvalues of \(M\) is meant; H496 records that no source says whether Z2 is read for \(C\) or for \(M=C+P\), and
+takes \(\varphi\) from \(m_e/m_\mu\) at the unperturbed form; that the common offset exists is set (H273).
+
+\emph{Derived, set, renamed, post hoc.}
+Derived (exact): the identities in (a); uniqueness and stability of the fixed point (numerically, two tools). Set: the building rule itself
+(H261, H451, with \(P(o_{\rm tree})=0\), which is S3), \(\lambda=\tfrac23\) (Z4), sign and basis, and the reading at which quantity the offset is
+taken (register: \(x_A\)). Only renamed: ``common offset'' in S3 reads ``\(P\) and \(\hat N\) are built from the same \(o_\nu\)''. Determined
+backwards: \(x^\ast\). Post hoc (not a finding): \(\cos\delta_e\) is a root of a cubic in \(\kappa\), and \(F(x)-x_A\) is not a polynomial
+\(\alpha\kappa^2+\beta\kappa^4\) (remainder \(9.4\cdot10^{-5}\)).
+
+\emph{Limits.}
+Defects of the advance note: see (b); a change of branch of the fit was not foreseen (with a fixed start value the fit jumps between \(x=0.1680\)
+and \(0.1685\) to the other sign of \(\sqrt{m_e}\); on the continuous branch \(F\) is strictly monotonic and the fixed point is the same); the
+step for \(F'\) was not stated (\(10^{-5}\) used). In the Wolfram \(\chi^2\) the values \(\sigma_x\) (Monte Carlo) and the measured values come
+from Python. Measured values as in k905 (NuFIT 6.1), not checked again at the original. Whether the transfer H45 is contained in the mixing
+angles was not checked, as in H630. The corpus search was targeted, not complete.
+
+\emph{Tools.}
+Python (numpy, sympy, mpmath; 5 PASS, 1 FAIL, the failure being criterion c) and a Wolfram cross-check over MCP (26 compared values, largest
+relative deviation \(7.1\cdot10^{-8}\) in \(\chi^2_{\min}\), else at most \(10^{-8}\)); a QAM record with MMA receipt \texttt{continue} is in the
+subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+All quantities are dimensionless form parameters of the mass matrices as in k525; no quantity is compared between M, T and P.
+The register of v5.16.0 keeps \(x_A\). The Seed list is unchanged (6 numbers, 1 bit, 8 settings); S3 remains a setting, its word ``common'' is
+rewritten as the building rule and not derived. It stays open at which quantity Z3 is read. OP1 to OP5, C5 and C6/T2 remain open. The articles
+stay at the state of v5.16.0.

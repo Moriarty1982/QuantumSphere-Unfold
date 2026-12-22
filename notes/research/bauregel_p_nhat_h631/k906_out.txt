@@ -1,0 +1,151 @@
+====================================================================================================
+k906 / H631: Bauregel von P und N-hat
+====================================================================================================
+freier Arbeitsspeicher vor dem Lauf: MemAvailable 16.03 GB (free -m vor dem ersten Lauf: 15709 MB verfuegbar)
+x_A = 0.03957734070128
+x_C = 0.04122956198630
+
+====================================================================================================
+Teil a: Bauregel R_P: P = lam L(Delta o(x)), Delta o = o(pi/6 - x) - o(pi/6), lam = 2/3, ||L u||_F = 2
+====================================================================================================
+a1 exakt (sympy): ||Delta o||^2 - 6 sin^2(x/2) = 0
+a1 exakt: Delta o - 2 sin(x/2) o(-pi/3 - x/2) = [0, 0, 0]   (also ||Delta o|| = sqrt6 |sin(x/2)|; Phase dreht mit -x/2)
+a1 exakt: Summe der Komponenten von Delta o = 0  (Ebene senkrecht zu (1,1,1))
+L(o) (Z01): j01 = -(sqrt2/3)(o0+o1-2 o2), j12,j02 = +-(o0-o1)/sqrt2 + (o0+o1-2 o2)/sqrt18; max |Rest| gegen k475 toP: 5.0e-16
+E1, E2 (exakt nachgeschrieben) gegen k525: max |Rest| = 1.1e-16
+symbolisch: (2/3) L(Delta o(x)) - P_k525(x) = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+numerisch ((2/3) toP(Delta o) aus k475 gegen P aus k525/k905), x = [0.001, 0.039577, 0.1, 0.2, 0.7, 1.9, -0.4]: max |Rest| = 4.3e-16
+kappa(x) - lam*2*||Delta o|| = 0   (c_N = 2: ||L u||_F = 2, lam = 2/3; kappa = 4 sqrt(2/3) sin(x/2))
+Festlegungen, die dabei eingehen (Konvention, nicht Folge): Zuordnung Z01 (Kopie<->Kante, H263/H264), Vorzeichen lam = +2/3
+(s = +1, Bit SA), Basis E1/E2 und a0 = 30 Grad (= Bild von Delta o bei x->0 unter Z01), edge = -1 (Drehsinn -x/2).
+Zum Vergleich Z11/edge = +1 (k525): a = -30 Grad + x/2 ist eine andere Zuordnung; die x-Abhaengigkeit geht auch dort nur ueber Delta o.
+
+a2: c - sqrt2 o_1 = 0; b^2 - ((o_2 - o_0)^2 - o_1^2)/4 = 0; N-hat aus o(pi/6 - x) gegen k525.Nhat, x in [0; 0,2] (401 Punkte): max |Rest| = 1.4e-15
+a2: Kopie mit kleinstem |l| auf dem Intervall: [1] (also k = 1); min b^2 = 1.943e-16 (Randwert b = 0 am Baum x = 0, sonst > 0)
+a2: N-hat = N[o_nu], P = P[o_nu - o_Baum] mit o_nu = o(pi/6 - x).  Dass es DASSELBE o_nu ist, steht in der Bauregel selbst
+(H451: Delta o = o(delta_Vak) - o_Baum, delta_Vak = pi/6 - x) und in N-hat(pi/6 - x) (k525); es ist nicht aus etwas Weiterem hergeleitet.
+
+a3: ||P(x_A) - P(x_C)||_F / ||P(x_A)||_F = 0.04174936732372
+a3: Winkel zwischen P(x_A) und P(x_C) = 0.00082611064264 rad = 0.0473326532 Grad  ((x_C - x_A)/2 = 0.00082611064251)
+a3: Betraege: kappa(x_A) = 0.06462530875026, kappa(x_C) = 0.06732282419910, Verhaeltnis - 1 = 0.0417408520
+
+====================================================================================================
+Teil b: F(x) = x_C(x), Raster [0; 0,2], Schritt 0,0005; Nullstellen von F(x) - x
+====================================================================================================
+Fit-Fehlschlaege: 0 []
+F(0) = 0.03957462589512; F(0,1) = 0.05036448872416; F(0,2) = 0.04865911780573; max |F(x_i+1) - F(x_i)| = 3.407e-02
+F - x: min -0.151341, max 0.039575; F monoton steigend auf dem Raster: False
+Vorzeichenwechsel: 1
+Fixpunkt 1: x_S = 0.04138481673048   F(x_S) - x_S = +6.86e-15   Fp = 0.087844801233  (zentrale Differenz h = 1e-05)
+F(x_A) = 0.04122956198630 (= x_C); Fp(x_A) = 0.083948344787
+x_S - x_A = +0.00180747602920;  x_S - 0,0413848167 (H496 k727) = +3.048e-11
+Uebereinstimmung auf 1e-8: mit x_A: False; mit der H496-Zahl: True (diese ist selbst als dieser Fixpunkt definiert: k727, nicht blind)
+
+Zusatz (Befund beim Lauf, nicht in der Vorab-Notiz): der Fit wie in k905 (fester Start [1, START_D]) wechselt den Ast:
+  x = 0.1680: F = 0.0715828477, rho = 0.98740283, Eigenwerte M = [0.04035044 0.58021674 2.37943282]
+  x = 0.1685: F = 0.0375089806, rho = 1.04255417, Eigenwerte M = [-0.04146589  0.5962562   2.44520968]
+  Jenseits des Sprungs ist der kleinste Eigenwert negativ (Fit an Betraege: anderes Vorzeichen von sqrt m_e, anderer Ast).
+  Stetiger Ast (Start = Loesung am Nachbarpunkt): Punkte mit negativem Eigenwert 0; F(0,1) = 0.05036448872416, F(0,17) = 0.07241450469694, F(0,2) = 0.08660954113516;
+  monoton steigend: True; Vorzeichenwechsel von F - x: 1; max |F_stetig - F_k905| bis zum Sprung: 1.3e-15
+
+Zusatz (nachtraeglich, kein Kriterium): F(x) - x_A gegen kappa(x); Fit alpha kappa^2 + beta kappa^4 (kleinste Quadrate, 401 Punkte)
+  (auf dem stetigen Ast)
+  Polmassen: F(0) - x_A = -2.714806e-06; alpha = 0.3912428731, beta = 0.4728831894, max |Rest| = 9.395e-05, RMS = 2.451e-05
+     mit freiem Absolutglied gamma: gamma = +2.034235e-05, alpha = 0.3903525960, beta = 0.4803991508, max |Rest| = 8.331e-05
+  Seed-Massen m_tau = 1776.969027 (K = 2/3): F(0) - x_A = +1.110223e-16; alpha = 0.3913638277, beta = 0.4718921978, max |Rest| = 9.538e-05, RMS = 2.518e-05
+     mit freiem Absolutglied gamma: gamma = +2.305825e-05, alpha = 0.3903546901, beta = 0.4804116122, max |Rest| = 8.331e-05
+  tr M^2 - (3 + 3 rho^2 + kappa^2) = 0
+  det C = sqrt(2)*rho**3*cos(3*delta)/2 - 3*rho**2/2 + 1
+  det(C + P) - det C = kappa**2*(sqrt(2)*rho*cos(delta) - 2)/4
+  Damit ist cos(delta_e) = c Wurzel der kubischen Gleichung 2*sqrt(2)*c**3*rho**3 + sqrt(2)*c*kappa**2*rho/4 - 3*sqrt(2)*c*rho**3/2 - kappa**2/2 - 3*rho**2/2 + 1 = r0 r1 r2 (unabhaengig von a),
+  mit rho aus der Spur; F(x) = pi/12 - (arccos c - 2 pi/3) ist geschlossen (implizit/trigonometrisch) eine Funktion von kappa(x) allein.
+  F aus rho^2 = (sum r^2 - 3 - kappa^2)/3 und det(C+P) = r0 r1 r2 (r = 3 sqrt m / sum sqrt m), x in (0, x_A, x_S, 0.1, 0.16, 0.2): max |Rest| gegen Fit-F (stetiger Ast) = 4.4e-16
+
+====================================================================================================
+Teil c: Ein-Zahl-Fassungen (b2: derselbe x in P und N-hat, rho, delta_e neu).  chi2 = z_R(D1,MC)^2 + 3 Zugquadrate
+====================================================================================================
+x_nu(D1) = 0.04335903468482; sigma_x MC = 0.00213003783622
+V_A (x_A = 0.03957734070128): z_R = +1.775412, z12 = +0.0696, z13 = -1.2202, z23 = +1.4404
+chi2_Ab2 = 6.7207766207   zR_A = 1.7754116473   (k905: 6.7207766207)
+V_C (x_C = 0.04122956198630): z_R = +0.999730, z12 = -0.1320, z13 = +0.6415, z23 = +1.4199
+chi2_Cb2 = 3.4444495853   zR_C = 0.9997303325   (k905: 3.4444495853)
+V_S (x_S = 0.04138481673048): z_R = +0.926842, z12 = -0.1510, z13 = +0.8171, z23 = +1.4179
+chi2_Sb2 = 3.5600519643   zR_S = 0.9268415757   (k905: 3.5600519643)
+V_Z (x_MZ = 0.04076172785113): z_R = +1.219345, z12 = -0.0749, z13 = +0.1129, z23 = +1.4257
+chi2_Zb2 = 3.5379149554   zR_Z = 1.2193446036   (k905: 3.5379149554)
+Abgleich mit k905_out.txt: max |Differenz| = 4.8e-11
+beste V_C (3.4444, |z_R| = 0.9997), schlechteste V_A (6.7208), Abstand 3.2763
+
+Zusatz, RUECKWAERTS BESTIMMT: chi2(x) der Ein-Zahl-Fassung auf [0,035; 0,048], Schritt 0,00025 (sigma_xV = 0)
+  x = 0.03500  chi2 = 57.765283
+  x = 0.03525  chi2 = 53.423708
+  x = 0.03550  chi2 = 49.258552
+  x = 0.03575  chi2 = 45.270395
+  x = 0.03600  chi2 = 41.459813
+  x = 0.03625  chi2 = 37.827379
+  x = 0.03650  chi2 = 34.373665
+  x = 0.03675  chi2 = 31.099241
+  x = 0.03700  chi2 = 28.004674
+  x = 0.03725  chi2 = 25.090530
+  x = 0.03750  chi2 = 22.357371
+  x = 0.03775  chi2 = 19.805760
+  x = 0.03800  chi2 = 17.436256
+  x = 0.03825  chi2 = 15.249416
+  x = 0.03850  chi2 = 13.245795
+  x = 0.03875  chi2 = 11.425947
+  x = 0.03900  chi2 = 9.790424
+  x = 0.03925  chi2 = 8.339776
+  x = 0.03950  chi2 = 7.074551
+  x = 0.03975  chi2 = 5.995295
+  x = 0.04000  chi2 = 5.102552
+  x = 0.04025  chi2 = 4.396867
+  x = 0.04050  chi2 = 3.878779
+  x = 0.04075  chi2 = 3.548829
+  x = 0.04100  chi2 = 3.407555
+  x = 0.04125  chi2 = 3.455492
+  x = 0.04150  chi2 = 3.693176
+  x = 0.04175  chi2 = 4.121139
+  x = 0.04200  chi2 = 4.739914
+  x = 0.04225  chi2 = 5.550030
+  x = 0.04250  chi2 = 6.552017
+  x = 0.04275  chi2 = 7.746401
+  x = 0.04300  chi2 = 9.133707
+  x = 0.04325  chi2 = 10.714462
+  x = 0.04350  chi2 = 12.489187
+  x = 0.04375  chi2 = 14.458404
+  x = 0.04400  chi2 = 16.622633
+  x = 0.04425  chi2 = 18.982394
+  x = 0.04450  chi2 = 21.538203
+  x = 0.04475  chi2 = 24.290577
+  x = 0.04500  chi2 = 27.240032
+  x = 0.04525  chi2 = 30.387080
+  x = 0.04550  chi2 = 33.732236
+  x = 0.04575  chi2 = 37.276009
+  x = 0.04600  chi2 = 41.018910
+  x = 0.04625  chi2 = 44.961449
+  x = 0.04650  chi2 = 49.104132
+  x = 0.04675  chi2 = 53.447468
+  x = 0.04700  chi2 = 57.991960
+  x = 0.04725  chi2 = 62.738115
+  x = 0.04750  chi2 = 67.686435
+  x = 0.04775  chi2 = 72.837423
+  x = 0.04800  chi2 = 78.191580
+x* = 0.0410617579 (rueckwaerts bestimmt), chi2_min = 3.401779, 1-sigma (Delta chi2 = 1): [0.0402479959, 0.0418730327]  = x* -0.000814 +0.000811
+   bei x*: z_R = +1.0785, z12 = -0.1115, z13 = +0.4518, z23 = +1.4220
+   x_A: innerhalb 1 sigma von x*: False; chi2(x_A) - chi2_min = 3.3190
+   x_C: innerhalb 1 sigma von x*: True; chi2(x_C) - chi2_min = 0.0427
+   x_S: innerhalb 1 sigma von x*: True; chi2(x_S) - chi2_min = 0.1583
+   x_Z: innerhalb 1 sigma von x*: True; chi2(x_Z) - chi2_min = 0.1362
+
+====================================================================================================
+Kriterien nach Wortlaut der Vorab-Notiz
+====================================================================================================
+PASS  a1: ||Delta o|| = sqrt6 sin(x/2), kappa(x) wie k525 bis auf die Normierung, Richtung = a(x) bis auf edge, s, a0 (exakt; Wolfram siehe k906b)
+PASS  a2: Eintraege von N-hat(pi/6 - x) sind Funktionen desselben Vektors o(pi/6 - x) (exakt)
+PASS  b1: genau ein Fixpunkt in [0; 0,2] (1)
+PASS  b2: |F'(x_S)| < 1 (0.087845)
+PASS  b3: x_S auf 1e-8 gleich einer Bestandszahl ohne Neutrino-Daten (x_A: False; H496 0,0413848167: True; letzteres nur Bestaetigung von H630 V_S, nicht blind)
+FAIL  c: Abstand beste/schlechteste >= 4 (3.2763) und beste |z_R| <= 2 (0.9997)
+Teil d: siehe k906_bestand.txt (Textsuche, hier nicht bewertet).
+
+Bilanz: 5 PASS, 1 FAIL

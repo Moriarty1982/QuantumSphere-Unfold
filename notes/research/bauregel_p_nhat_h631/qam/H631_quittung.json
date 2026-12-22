@@ -1,0 +1,356 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "118ee909741e9089917d69d92cf19317dfc215e130d0bf11155d95165a7ddee0d9d781ff21d9623cb50ffc855a6e8a6b36fddf51ca00f690bd635fb04a9352ba",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H631",
+  "files": [
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/Ergebnis_H631_Bauregel_P_Nhat.md",
+    "role": "ergebnis",
+    "sha256": "ad8364b60db5f93e713e38866681af344322a441854886237fe3fb477b87981f",
+    "found": "ad8364b60db5f93e713e38866681af344322a441854886237fe3fb477b87981f"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/Vorab_H631_Bauregel_P_Nhat.md",
+    "role": "vorab",
+    "sha256": "250203b6c50e0534a0dc2cc8a9e518fb1522eb92bc4c619b7c2b1fac848cd86c",
+    "found": "250203b6c50e0534a0dc2cc8a9e518fb1522eb92bc4c619b7c2b1fac848cd86c"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906_bestand.txt",
+    "role": "output",
+    "sha256": "b15782e720f05eea34ddd37e76a60f5cfbbc2deab9403437016724774be40dfd",
+    "found": "b15782e720f05eea34ddd37e76a60f5cfbbc2deab9403437016724774be40dfd"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+    "role": "output",
+    "sha256": "eee43a6a9d8471236652773f7a112a96a2e3d71fb48369c126bd3c02f8601ce1",
+    "found": "eee43a6a9d8471236652773f7a112a96a2e3d71fb48369c126bd3c02f8601ce1"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906_test_h631.py",
+    "role": "script",
+    "sha256": "f51f0eb23f306416dfc91e65c5b466dfef4122db13259078e52d2af758358dad",
+    "found": "f51f0eb23f306416dfc91e65c5b466dfef4122db13259078e52d2af758358dad"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "f55425a167ef0b6d4703eaaff136e20ca7e0bc7f833cb2dde5c51d2297879e68",
+    "found": "f55425a167ef0b6d4703eaaff136e20ca7e0bc7f833cb2dde5c51d2297879e68"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2594a9f6b5c3263405453377c9335ceb49c9a20d72d6ee275827acec43ba26f2",
+    "found": "2594a9f6b5c3263405453377c9335ceb49c9a20d72d6ee275827acec43ba26f2"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/vergleich.json",
+    "role": "output",
+    "sha256": "fcbc06477758fe032d3c118b0641b7449d56d8b3e6714b0b9e03bc884314e4e7",
+    "found": "fcbc06477758fe032d3c118b0641b7449d56d8b3e6714b0b9e03bc884314e4e7"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt teilweise nach Wortlaut der Vorab-Regel (a erfüllt, b erfüllt, d nicht erfüllt). In der Sache nur umbenannt.",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/bauregel_p_nhat_h631/Ergebnis_H631_Bauregel_P_Nhat.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teil a1 und a2 (Bauregel aus H261/H451",
+    "c aus H263; Gleichheit vor der Rechnung sichtbar)",
+    "Teil b3 (der Fixpunkt ist die H496-Zahl 0",
+    "0413848",
+    "die als dieser Fixpunkt definiert ist)",
+    "Teil c (Zahlen aus H630",
+    "Fassung b2)",
+    "Erwartung zu Teil d (H630 e)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "x_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03957734070128",
+    "cross": "0.039577340701281",
+    "difference": "1.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04122956198630",
+    "cross": "0.041229561986302",
+    "difference": "2.000E-15",
+    "agree": true
+   },
+   {
+    "name": "a3_rel",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04174936732372",
+    "cross": "0.041749367323742",
+    "difference": "2.200E-14",
+    "agree": true
+   },
+   {
+    "name": "a3_angle",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.00082611064264",
+    "cross": "0.00082611064251050",
+    "difference": "1.295E-13",
+    "agree": true
+   },
+   {
+    "name": "x_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04138481673048",
+    "cross": "0.041384816730489",
+    "difference": "9.000E-15",
+    "agree": true
+   },
+   {
+    "name": "Fp_xS",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "0.087844801233",
+    "cross": "0.087844801175136",
+    "difference": "5.786E-11",
+    "agree": true
+   },
+   {
+    "name": "Fp_xA",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "0.083948344787",
+    "cross": "0.083948344755792",
+    "difference": "3.121E-11",
+    "agree": true
+   },
+   {
+    "name": "F_0",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03957462589512",
+    "cross": "0.039574625895124",
+    "difference": "4.000E-15",
+    "agree": true
+   },
+   {
+    "name": "F_01",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.05036448872416",
+    "cross": "0.050364488724157",
+    "difference": "3.000E-15",
+    "agree": true
+   },
+   {
+    "name": "F_017",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.07241450469694",
+    "cross": "0.072414504696943",
+    "difference": "3.000E-15",
+    "agree": true
+   },
+   {
+    "name": "F_02",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.08660954113516",
+    "cross": "0.086609541135164",
+    "difference": "4.000E-15",
+    "agree": true
+   },
+   {
+    "name": "alpha_pol",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.3912428731",
+    "cross": "0.39124287307032",
+    "difference": "2.968E-11",
+    "agree": true
+   },
+   {
+    "name": "beta_pol",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.4728831894",
+    "cross": "0.47288318943124",
+    "difference": "3.124E-11",
+    "agree": true
+   },
+   {
+    "name": "x_nu_D1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04335903468482",
+    "cross": "0.043359034684820",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "chi2_Ab2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "6.7207766207",
+    "cross": "6.7207766207050",
+    "difference": "5.000E-12",
+    "agree": true
+   },
+   {
+    "name": "chi2_Cb2",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "3.4444495853",
+    "cross": "3.4444495856644",
+    "difference": "3.644E-10",
+    "agree": true
+   },
+   {
+    "name": "chi2_Sb2",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "3.5600519643",
+    "cross": "3.5600519630849",
+    "difference": "1.215E-9",
+    "agree": true
+   },
+   {
+    "name": "chi2_Zb2",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "3.5379149554",
+    "cross": "3.5379149902888",
+    "difference": "3.489E-8",
+    "agree": true
+   },
+   {
+    "name": "zR_A",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "1.7754116473",
+    "cross": "1.7754116472644",
+    "difference": "3.560E-11",
+    "agree": true
+   },
+   {
+    "name": "zR_C",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.9997303325",
+    "cross": "0.99973033262779",
+    "difference": "1.278E-10",
+    "agree": true
+   },
+   {
+    "name": "zR_S",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.9268415757",
+    "cross": "0.92684157508472",
+    "difference": "6.153E-10",
+    "agree": true
+   },
+   {
+    "name": "x_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04076172785113",
+    "cross": "0.040761727851131",
+    "difference": "1.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_star",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "0.0410617579",
+    "cross": "0.041061758238287",
+    "difference": "3.383E-10",
+    "agree": true
+   },
+   {
+    "name": "chi2_min",
+    "rel": "0.000001",
+    "abs": "0",
+    "main": "3.401779",
+    "cross": "3.4017787588317",
+    "difference": "2.412E-7",
+    "agree": true
+   },
+   {
+    "name": "x_lo",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "0.0402479959",
+    "cross": "0.040247995886846",
+    "difference": "1.315E-11",
+    "agree": true
+   },
+   {
+    "name": "x_hi",
+    "rel": "1E-7",
+    "abs": "0",
+    "main": "0.0418730327",
+    "cross": "0.041873032672826",
+    "difference": "2.717E-11",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/bauregel_p_nhat_h631/Ergebnis_H631_Bauregel_P_Nhat.md": "19fd58f",
+    "notes/research/bauregel_p_nhat_h631/Vorab_H631_Bauregel_P_Nhat.md": "197b18c",
+    "notes/research/bauregel_p_nhat_h631/k906_bestand.txt": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906_out.txt": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906_test_h631.py": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906b_gegenprobe.wl": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906b_out.txt": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/vergleich.json": "cf13b08"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "1488f59738376e47767833ab964b1c388148d3495ef9eaf537ae89631f018ed428388733bdf313a1e7f75bab94a6f47629cb03c969220b7d0bf51c2980237a25"
+}

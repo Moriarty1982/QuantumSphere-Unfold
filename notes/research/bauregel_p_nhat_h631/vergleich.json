@@ -1,0 +1,314 @@
+[
+ {
+  "name": "x_A",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^x_A = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_A = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "x_C",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^x_C = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_C = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "a3_rel",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^a3: \\|\\|P\\(x_A\\) - P\\(x_C\\)\\|\\|_F / \\|\\|P\\(x_A\\)\\|\\|_F = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= a3_rel = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "a3_angle",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^a3: Winkel zwischen P\\(x_A\\) und P\\(x_C\\) = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= a3_angle = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-8"
+ },
+ {
+  "name": "x_S",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^Fixpunkt 1: x_S = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_S = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "Fp_xS",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^Fixpunkt 1: .*Fp = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= Fp_xS = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ },
+ {
+  "name": "Fp_xA",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^F\\(x_A\\) = .*Fp\\(x_A\\) = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= Fp_xA = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ },
+ {
+  "name": "F_0",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^F\\(0\\) = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= F_0 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "F_01",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "Stetiger Ast.*F\\(0,1\\) = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= F_01 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "F_017",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "Stetiger Ast.*F\\(0,17\\) = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= F_017 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "F_02",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "Stetiger Ast.*F\\(0,2\\) = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= F_02 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "alpha_pol",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^  Polmassen: .*alpha = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= alpha_pol = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-8"
+ },
+ {
+  "name": "beta_pol",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^  Polmassen: .*beta = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= beta_pol = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-8"
+ },
+ {
+  "name": "x_nu_D1",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^x_nu\\(D1\\) = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_nu_D1 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "chi2_Ab2",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^chi2_Ab2 = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= chi2_Ab2 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-8"
+ },
+ {
+  "name": "chi2_Cb2",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^chi2_Cb2 = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= chi2_Cb2 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ },
+ {
+  "name": "chi2_Sb2",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^chi2_Sb2 = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= chi2_Sb2 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ },
+ {
+  "name": "chi2_Zb2",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^chi2_Zb2 = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= chi2_Zb2 = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ },
+ {
+  "name": "zR_A",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "zR_A = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= zR_A = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-8"
+ },
+ {
+  "name": "zR_C",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "zR_C = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= zR_C = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-8"
+ },
+ {
+  "name": "zR_S",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "zR_S = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= zR_S = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-8"
+ },
+ {
+  "name": "x_Z",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^V_Z \\(x_MZ = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_Z = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-9"
+ },
+ {
+  "name": "x_star",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "(?m)^x\\* = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_star = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ },
+ {
+  "name": "chi2_min",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "chi2_min = ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= chi2_min = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-6"
+ },
+ {
+  "name": "x_lo",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "Delta chi2 = 1\\): \\[([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_lo = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ },
+ {
+  "name": "x_hi",
+  "main": {
+   "path": "k906_out.txt",
+   "pattern": "Delta chi2 = 1\\): \\[[0-9.]+, ([0-9.]+[0-9])"
+  },
+  "cross": {
+   "path": "k906b_out.txt",
+   "pattern": "(?m)In\\[1\\]:= x_hi = ([0-9.]+[0-9])"
+  },
+  "rel": "1e-7"
+ }
+]
