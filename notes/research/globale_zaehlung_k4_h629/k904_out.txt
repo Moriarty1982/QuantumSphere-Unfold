@@ -1,0 +1,350 @@
+k904 - Test H629 (globale Bedingung auf dem Ring und Auswahl k = 4)
+Freier Arbeitsspeicher vor dem Lauf: MemAvailable:   16002712 kB
+
+== Teil a: beta_{k,s} = 2/(k + s c), c = tau0/(2 pi), tau0 = -2 atan(3/sqrt2) ==
+   cos(tau0) = -7/11 (sympy exakt)
+   [PASS] a.1 cos(tau0) = -7/11 exakt
+tau0 = -2.260571327580396279341358
+c = -0.3597811009962282589334977
+   [PASS] a.2 (3/sqrt2)^2 = 9/2 > 1, also atan in (pi/4, pi/2) und c in (-1/2, -1/4)
+   [PASS] a.3 Niven: cos(tau0) = -7/11 nicht in {0, +-1/2, +-1}, also tau0/pi irrational
+   Tabelle (20 Stellen); beta < 1 <=> k + s c > 2 (Nenner > 0 fuer k >= 1)
+beta_k1_sp = 3.1239315226591230934   beta<1: False
+beta_k2_sp = 1.2193494424523155855   beta<1: False
+beta_k3_sp = 0.75751294741305571471   beta<1: True
+beta_k4_sp = 0.54941750908093610758   beta<1: True
+beta_k5_sp = 0.43101414901555365745   beta<1: True
+beta_k6_sp = 0.35459616653411425603   beta<1: True
+beta_k7_sp = 0.30119488987028106268   beta<1: True
+beta_k8_sp = 0.26177260448136967201   beta<1: True
+beta_k1_sm = 1.4708249721478865965   beta<1: False
+beta_k2_sm = 0.8475362393383269524   beta<1: True
+beta_k3_sm = 0.59527687664144796624   beta<1: True
+beta_k4_sm = 0.45873862785060277808   beta<1: True
+beta_k5_sm = 0.37314956755011092822   beta<1: True
+beta_k6_sm = 0.31447623247389912374   beta<1: True
+beta_k7_sm = 0.27174721266224585776   beta<1: True
+beta_k8_sm = 0.23924071406147962893   beta<1: True
+   zulaessig (k = 1..8): s=+1 [3, 4, 5, 6, 7, 8]; s=-1 [2, 3, 4, 5, 6, 7, 8]
+   [PASS] a.4 exakt (Schranken in c, monoton in k): s=+1 genau k >= 3
+   [PASS] a.5 exakt: s=-1 genau k >= 2
+KRITERIUM a: PASS (nicht blind)
+
+== Teil b: Holonomie H = M N d(2 pi k + s tau0) ==
+   d(theta): Spin j: d_j = exp(-i theta J_z); Spin 1/2 in k820-Basis d(theta) = cos(theta/2) 1 - sin(theta/2) i_g = exp(-theta i_g/2)
+   (Vorab schreibt 'd(theta) = exp(theta i/2)', k820 rechnet exp(-theta i/2); hier k820. Bedingungen sind unter theta -> -theta gleich.)
+   M, N, d kommutieren: H = d(Theta), Theta = A pi + B tau0 (A, B rational).
+   M = d(mu pi), mu in {0,+1,-1}; N = 1 (nu=0) oder d(-s tau0) (nu=1).
+   Varianten (A, B):
+     V1 ein Umlauf (auch: L(2,1) 'halbe Faser, 1 Umlauf schliesst'): k=4, s=+1, mu=0, nu=0 -> (A,B) = ('8', '1')
+     V2 S3 geschlossener Lift (H^2, 2 Umlaeufe): k=4, s=+1, mu=0, nu=0 -> (A,B) = ('16', '2')
+     V3 L(2,1) Blatt-Zeile n=2k (Theta = pi n + s tau0): k=4, s=+1, mu=0, nu=0 -> (A,B) = ('8', '1')
+     V4 L(2,1) Winkel verdoppelt, Monodromie einmal M (N d)^2: k=4, s=+1, mu=0, nu=0 -> (A,B) = ('16', '2')
+     V5 L(2,1) Winkel halbiert M (N d)^(1/2): k=4, s=+1, mu=0, nu=0 -> (A,B) = ('4', '1/2')
+   [PASS] b.0 V3 ist fuer alle k, s, mu, nu identisch mit V1
+   [PASS] b.1 exakte Regeln = Matrixrechnung (float, tol 1e-9) in 1920 Faellen, Abweichungen: 0
+   [PASS] b.2 alle Mengen haben in k die Periode 4 (k und k+4 gleich entschieden)
+
+   Tabelle: Menge der k in 1..8 (s=+1; in Klammern s=-1, nur wenn verschieden). Spalten (mu, nu).
+   2j=1 | V1 | E H=1                         | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V1 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V1 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V1 | Paar PE (=1)                  | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V1 | Paar PG (in {1, sigma_x})     | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V1 | Paar PInv (Unterraum invariant)| (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V1 | Paar PP (=Phase*1)            | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V2 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V2 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V2 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V2 | Paar PE (=1)                  | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V2 | Paar PG (in {1, sigma_x})     | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V2 | Paar PInv (Unterraum invariant)| (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V2 | Paar PP (=Phase*1)            | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V3 | E H=1                         | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V3 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V3 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V3 | Paar PE (=1)                  | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V3 | Paar PG (in {1, sigma_x})     | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V3 | Paar PInv (Unterraum invariant)| (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V3 | Paar PP (=Phase*1)            | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V4 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V4 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V4 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V4 | Paar PE (=1)                  | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V4 | Paar PG (in {1, sigma_x})     | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V4 | Paar PInv (Unterraum invariant)| (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V4 | Paar PP (=Phase*1)            | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=1 | V5 | E H=1                         | (+0,0) leer | (+0,1) {4,8} | (+1,0) leer | (+1,1) {3,7} | (-1,0) leer | (-1,1) {1,5}
+   2j=1 | V5 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V5 | P H=Phase*1                   | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+   2j=1 | V5 | Paar PE (=1)                  | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+   2j=1 | V5 | Paar PG (in {1, sigma_x})     | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V5 | Paar PInv (Unterraum invariant)| (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=1 | V5 | Paar PP (=Phase*1)            | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+   2j=2 | V1 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=2 | V1 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=2 | V1 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=2 | V2 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=2 | V2 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=2 | V2 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=2 | V3 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=2 | V3 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=2 | V3 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=2 | V4 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=2 | V4 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=2 | V4 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=2 | V5 | E H=1                         | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+   2j=2 | V5 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=2 | V5 | P H=Phase*1                   | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+   2j=3 | V1 | E H=1                         | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=3 | V1 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=3 | V1 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=3 | V2 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=3 | V2 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=3 | V2 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=3 | V3 | E H=1                         | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=3 | V3 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=3 | V3 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=3 | V4 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=3 | V4 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=3 | V4 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=3 | V5 | E H=1                         | (+0,0) leer | (+0,1) {4,8} | (+1,0) leer | (+1,1) {3,7} | (-1,0) leer | (-1,1) {1,5}
+   2j=3 | V5 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=3 | V5 | P H=Phase*1                   | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+   2j=4 | V1 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=4 | V1 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=4 | V1 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=4 | V2 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=4 | V2 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=4 | V2 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=4 | V3 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=4 | V3 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=4 | V3 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=4 | V4 | E H=1                         | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=4 | V4 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=4 | V4 | P H=Phase*1                   | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) leer | (-1,0) leer | (-1,1) leer
+   2j=4 | V5 | E H=1                         | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+   2j=4 | V5 | G H in <d(pi)>                | (+0,0) leer | (+0,1) alle | (+1,0) leer | (+1,1) alle | (-1,0) leer | (-1,1) alle
+   2j=4 | V5 | P H=Phase*1                   | (+0,0) leer | (+0,1) gerade | (+1,0) leer | (+1,1) ungerade | (-1,0) leer | (-1,1) ungerade
+
+   k-abhaengige Faelle (Menge weder leer noch alle):
+   Anzahl 68 von 960; vorkommende Mengen: ['gerade', 'ungerade', '{1,5}', '{3,7}', '{4,8}']
+   davon reine Paritaet: 56; nicht durch Paritaet beschreibbar (mod 4): 12
+   V1: k-abhaengige Mengen ['gerade']
+   V2: k-abhaengige Mengen keine
+   V3: k-abhaengige Mengen ['gerade']
+   V4: k-abhaengige Mengen keine
+   V5: k-abhaengige Mengen ['gerade', 'ungerade', '{1,5}', '{3,7}', '{4,8}']
+
+   Auswahlen nach Kriterium b (s=+1: echte Teilmenge der k = 3..8, kleinstes Element 4):
+   2j=1 V1 E H=1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': 'leer', '(-1,0)': 'leer', '(-1,1)': 'leer'}
+   2j=1 V3 E H=1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': 'leer', '(-1,0)': 'leer', '(-1,1)': 'leer'}
+   2j=1 V5 E H=1 mu=+0 nu=1: k>=3 -> [4, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,7}', '(-1,0)': 'leer', '(-1,1)': '{5}'}
+   2j=1 V5 P H=Phase*1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   2j=1 V5 Paar PE (=1) mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   2j=1 V5 Paar PP (=Phase*1) mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   2j=2 V5 E H=1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   2j=2 V5 P H=Phase*1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   2j=3 V1 E H=1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': 'leer', '(-1,0)': 'leer', '(-1,1)': 'leer'}
+   2j=3 V3 E H=1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': 'leer', '(-1,0)': 'leer', '(-1,1)': 'leer'}
+   2j=3 V5 E H=1 mu=+0 nu=1: k>=3 -> [4, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,7}', '(-1,0)': 'leer', '(-1,1)': '{5}'}
+   2j=3 V5 P H=Phase*1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   2j=4 V5 E H=1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   2j=4 V5 P H=Phase*1 mu=+0 nu=1: k>=3 -> [4, 6, 8]; dieselbe Bedingung bei anderen (mu,nu): {'(+0,0)': 'leer', '(+1,0)': 'leer', '(+1,1)': '{3,5,7}', '(-1,0)': 'leer', '(-1,1)': '{3,5,7}'}
+   Zahl solcher Faelle: 14
+   Gruppe 2j=1 V1 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=1 V3 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=1 V5 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=1 V5 P H=Phase*1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=1 V5 Paar PE (=1): traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=1 V5 Paar PP (=Phase*1): traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=2 V5 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=2 V5 P H=Phase*1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=3 V1 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=3 V3 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=3 V5 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=3 V5 P H=Phase*1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=4 V5 E H=1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   Gruppe 2j=4 V5 P H=Phase*1: traegt Auswahl in 1 von 6 (mu,nu)-Wahlen
+   [FAIL] b.3 (Wortlaut 'erfuellt'): es gibt eine Auswahl mit kleinstem Element 4, die unter allen M-/N-Wahlen bestehen bleibt (0 Gruppen)
+   [PASS] b.4 (Wortlaut 'bedingt erfuellt'): es gibt eine Auswahl bei einer bestimmten Wahl (14 Faelle)
+KRITERIUM b: FAIL (nicht erfuellt); 'bedingt erfuellt' trifft zu: PASS
+n_b_cases = 960
+n_b_dep = 68
+n_b_parity = 56
+n_b_mod4 = 12
+n_b_members = 2520
+n_b_sel = 14
+n_b_robust = 0
+
+   Zusatz Klein-Gruppe: auf dem Paarraum span{CC,AA} ist keine Abbildung von J_B, X, J_L (16-dim, H570) definiert;
+   ersatzweise <sigma_x, sigma_z> bis auf Phase (offen: kein Woerterbuch Kern <-> Paarraum, H579).
+   [PASS] b.5 <sigma_x, sigma_z> hat bis auf Phase Exponent 2 (jedes Quadrat = +-1)
+   V1 (mu=+0, nu=0): H(x)H = Klein-Element, k=1..8: s=+1 [None, None, None, None, None, None, None, None]
+   V1 (mu=+0, nu=1): H(x)H = Klein-Element, k=1..8: s=+1 ['1', '1', '1', '1', '1', '1', '1', '1']
+   V1 (mu=+1, nu=0): H(x)H = Klein-Element, k=1..8: s=+1 [None, None, None, None, None, None, None, None]
+   V1 (mu=+1, nu=1): H(x)H = Klein-Element, k=1..8: s=+1 ['sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x']
+   V1 (mu=-1, nu=0): H(x)H = Klein-Element, k=1..8: s=+1 [None, None, None, None, None, None, None, None]
+   V1 (mu=-1, nu=1): H(x)H = Klein-Element, k=1..8: s=+1 ['sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x', 'sigma_x']
+   [PASS] b.6 Bild von H(x)H in der Klein-Gruppe haengt nicht von k ab (V1)
+
+== Teil c: Ring-Zaehlgleichung ==
+gamma_T = 0.1273840231409480328676042
+gamma_M = 0.2375329579659206643583771
+gamma_P = 0.2740668582328299962167637
+   [PASS] c.1 gamma_T, gamma_M, gamma_P wie in der Vorab-Notiz (15 Stellen)
+   A2: Abschneiden bei n < N = ceil(80 D/(2 pi gamma)) + 2; Fehlerschranke (a >= nu, geometrische Reihe) max 9.96e-34
+   [PASS] c.2 Abschneidefehler A2 < 1e-30
+   [PASS] c.3 Summe auf dem Gitter (Schritt 0.005) monoton wachsend in k (Verletzungen: 0); analytisch: d nu/dk < 0, also hoechstens eine Wurzel
+   [PASS] c.4 Residuen aller Wurzeln < 1e-22 (max 7.32e-28)
+
+   -- s = +1: alle 36 Gleichungen (Wurzel in (0.5, 12]) --
+kstar_sp_A1_g1_Z_T = 0.8024496872887844162489   naechste ganze Zahl 1, Abstand -0.19755, k*-4 = -3.19755, beta(k*) = 4.5180527
+kstar_sp_A1_g1_Z_M = 1.185225109655921451659   naechste ganze Zahl 1, Abstand 0.185225, k*-4 = -2.81477, beta(k*) = 2.4229384
+kstar_sp_A1_g1_Z_P = 1.312183024660784546781   naechste ganze Zahl 1, Abstand 0.312183, k*-4 = -2.68782, beta(k*) = 2.0999538
+kstar_sp_A1_g1_N0_T = 0.8537259879440578485392   naechste ganze Zahl 1, Abstand -0.146274, k*-4 = -3.14627, beta(k*) = 4.0490347
+kstar_sp_A1_g1_N0_M = 1.280840015417849236984   naechste ganze Zahl 1, Abstand 0.28084, k*-4 = -2.71916, beta(k*) = 2.1714138
+kstar_sp_A1_g1_N0_P = 1.422504038834149613721   naechste ganze Zahl 1, Abstand 0.422504, k*-4 = -2.5775, beta(k*) = 1.8819581
+kstar_sp_A1_g2_Z_T = 0.6224439439768758916702   naechste ganze Zahl 1, Abstand -0.377556, k*-4 = -3.37756, beta(k*) = 7.614324
+kstar_sp_A1_g2_Z_M = 0.8495684424738704862355   naechste ganze Zahl 1, Abstand -0.150432, k*-4 = -3.15043, beta(k*) = 4.0834048
+kstar_sp_A1_g2_Z_P = 0.9249004807677147924732   naechste ganze Zahl 1, Abstand -0.0750995, k*-4 = -3.0751, beta(k*) = 3.5390752
+kstar_sp_A1_g2_N0_T = 0.6289043369416567685921   naechste ganze Zahl 1, Abstand -0.371096, k*-4 = -3.3711, beta(k*) = 7.4315397
+kstar_sp_A1_g2_N0_M = 0.8616151357145814339657   naechste ganze Zahl 1, Abstand -0.138385, k*-4 = -3.13838, beta(k*) = 3.9853813
+kstar_sp_A1_g2_N0_P = 0.9388000229485097869746   naechste ganze Zahl 1, Abstand -0.0612, k*-4 = -3.0612, beta(k*) = 3.4541186
+kstar_sp_A2_g1_Z_T = 0.949727160738099768865   naechste ganze Zahl 1, Abstand -0.0502728, k*-4 = -3.05027, beta(k*) = 3.3901404
+kstar_sp_A2_g1_Z_M = 1.696982725075253555741   naechste ganze Zahl 2, Abstand -0.303017, k*-4 = -2.30302, beta(k*) = 1.4956608
+kstar_sp_A2_g1_Z_P = 1.993844524179748711311   naechste ganze Zahl 2, Abstand -0.00615548, k*-4 = -2.00616, beta(k*) = 1.2239427
+kstar_sp_A2_g1_N0_T = 1.063040410030441185662   naechste ganze Zahl 1, Abstand 0.0630404, k*-4 = -2.93696, beta(k*) = 2.8439012
+kstar_sp_A2_g1_N0_M = 2.011127620232022036004   naechste ganze Zahl 2, Abstand 0.0111276, k*-4 = -1.98887, beta(k*) = 1.2111328
+kstar_sp_A2_g1_N0_P = 2.395428186502222090682   naechste ganze Zahl 2, Abstand 0.395428, k*-4 = -1.60457, beta(k*) = 0.98248857
+kstar_sp_A2_g2_Z_T = 0.6955593959278393910342   naechste ganze Zahl 1, Abstand -0.304441, k*-4 = -3.30444, beta(k*) = 5.9563111
+kstar_sp_A2_g2_Z_M = 1.110392988714056537419   naechste ganze Zahl 1, Abstand 0.110393, k*-4 = -2.88961, beta(k*) = 2.6644928
+kstar_sp_A2_g2_Z_P = 1.274528080843033783601   naechste ganze Zahl 1, Abstand 0.274528, k*-4 = -2.72547, beta(k*) = 2.1863969
+kstar_sp_A2_g2_N0_T = 0.7129819749674642247922   naechste ganze Zahl 1, Abstand -0.287018, k*-4 = -3.28702, beta(k*) = 5.6625001
+kstar_sp_A2_g2_N0_M = 1.167660007686796636289   naechste ganze Zahl 1, Abstand 0.16766, k*-4 = -2.83234, beta(k*) = 2.4756185
+kstar_sp_A2_g2_N0_P = 1.351193440993325047709   naechste ganze Zahl 1, Abstand 0.351193, k*-4 = -2.64881, beta(k*) = 2.0173241
+kstar_sp_A3_g1_Z_T = 0.9880594610847094190052   naechste ganze Zahl 1, Abstand -0.0119405, k*-4 = -3.01194, beta(k*) = 3.1833024
+kstar_sp_A3_g1_Z_M = 1.976529147541613663348   naechste ganze Zahl 2, Abstand -0.0234709, k*-4 = -2.02347, beta(k*) = 1.2370511
+kstar_sp_A3_g1_Z_P = 2.441096549983311474048   naechste ganze Zahl 2, Abstand 0.441097, k*-4 = -1.5589, beta(k*) = 0.96093074
+kstar_sp_A3_g1_N0_T = 1.135279234999970450052   naechste ganze Zahl 1, Abstand 0.135279, k*-4 = -2.86472, beta(k*) = 2.5789875
+kstar_sp_A3_g1_N0_M = 2.57372796188765934644   naechste ganze Zahl 3, Abstand -0.426272, k*-4 = -1.42627, beta(k*) = 0.90336405
+kstar_sp_A3_g1_N0_P = 3.307731637814367767975   naechste ganze Zahl 3, Abstand 0.307732, k*-4 = -0.692268, beta(k*) = 0.67843743
+kstar_sp_A3_g2_Z_T = 0.7096759963247063838488   naechste ganze Zahl 1, Abstand -0.290324, k*-4 = -3.29032, beta(k*) = 5.7160022
+kstar_sp_A3_g2_Z_M = 1.222955546576616278462   naechste ganze Zahl 1, Abstand 0.222956, k*-4 = -2.77704, beta(k*) = 2.3170287
+kstar_sp_A3_g2_Z_P = 1.458918854509106387989   naechste ganze Zahl 1, Abstand 0.458919, k*-4 = -2.54108, beta(k*) = 1.8196081
+kstar_sp_A3_g2_N0_T = 0.7315650134748703189459   naechste ganze Zahl 1, Abstand -0.268435, k*-4 = -3.26843, beta(k*) = 5.3794689
+kstar_sp_A3_g2_N0_M = 1.33384233012614760813   naechste ganze Zahl 1, Abstand 0.333842, k*-4 = -2.66616, beta(k*) = 2.053259
+kstar_sp_A3_g2_N0_P = 1.633782149584740266018   naechste ganze Zahl 2, Abstand -0.366218, k*-4 = -2.36622, beta(k*) = 1.5698574
+
+   -- s = -1: alle 36 Gleichungen (Wurzel in (0.5, 12]) --
+kstar_sm_A1_g1_Z_T : keine Wurzel (Summe-1 bei k=0.5: +1.0905, bei k=12: +29.8808)
+kstar_sm_A1_g1_Z_M : keine Wurzel (Summe-1 bei k=0.5: +0.0496, bei k=12: +15.5552)
+kstar_sm_A1_g1_Z_P = 0.5926208226683280289138   naechste ganze Zahl 1, Abstand -0.407379, k*-4 = -3.40738, beta(k*) = 2.0999538
+kstar_sm_A1_g1_N0_T : keine Wurzel (Summe-1 bei k=0.5: +0.1809, bei k=12: +14.5806)
+kstar_sm_A1_g1_N0_M = 0.9841228055979486295017   naechste ganze Zahl 1, Abstand -0.0158772, k*-4 = -3.01588, beta(k*) = 1.4882016
+kstar_sm_A1_g1_N0_P = 1.190822758784511017602   naechste ganze Zahl 1, Abstand 0.190823, k*-4 = -2.80918, beta(k*) = 1.2898201
+kstar_sm_A1_g2_Z_T : keine Wurzel (Summe-1 bei k=0.5: +3.1809, bei k=12: +60.7615)
+kstar_sm_A1_g2_Z_M : keine Wurzel (Summe-1 bei k=0.5: +1.0993, bei k=12: +32.1105)
+kstar_sm_A1_g2_Z_P : keine Wurzel (Summe-1 bei k=0.5: +0.7661, bei k=12: +27.6923)
+kstar_sm_A1_g2_N0_T : keine Wurzel (Summe-1 bei k=0.5: +1.3618, bei k=12: +30.1612)
+kstar_sm_A1_g2_N0_M : keine Wurzel (Summe-1 bei k=0.5: +0.3002, bei k=12: +15.8355)
+kstar_sm_A1_g2_N0_P : keine Wurzel (Summe-1 bei k=0.5: +0.1247, bei k=12: +13.6264)
+kstar_sm_A2_g1_Z_T : keine Wurzel (Summe-1 bei k=0.5: +0.5150, bei k=12: +21.8331)
+kstar_sm_A2_g1_Z_M = 0.9774205230827970378744   naechste ganze Zahl 1, Abstand -0.0225795, k*-4 = -3.02258, beta(k*) = 1.4956608
+kstar_sm_A2_g1_Z_P = 1.274282322187292193444   naechste ganze Zahl 1, Abstand 0.274282, k*-4 = -2.72572, beta(k*) = 1.2239427
+kstar_sm_A2_g1_N0_T = 0.6409534391087051658723   naechste ganze Zahl 1, Abstand -0.359047, k*-4 = -3.35905, beta(k*) = 1.998532
+kstar_sm_A2_g1_N0_M = 1.932343225429714079672   naechste ganze Zahl 2, Abstand -0.0676568, k*-4 = -2.06766, beta(k*) = 0.87255302
+kstar_sm_A2_g1_N0_P = 2.447049657322915242623   naechste ganze Zahl 2, Abstand 0.44705, k*-4 = -1.55295, beta(k*) = 0.71254741
+kstar_sm_A2_g2_Z_T : keine Wurzel (Summe-1 bei k=0.5: +2.0301, bei k=12: +44.6662)
+kstar_sm_A2_g2_Z_M : keine Wurzel (Summe-1 bei k=0.5: +0.1885, bei k=12: +19.1004)
+kstar_sm_A2_g2_Z_P = 0.5549658788505772657337   naechste ganze Zahl 1, Abstand -0.445034, k*-4 = -3.44503, beta(k*) = 2.1863969
+kstar_sm_A2_g2_N0_T : keine Wurzel (Summe-1 bei k=0.5: +0.7290, bei k=12: +22.0950)
+kstar_sm_A2_g2_N0_M = 0.7726895006997110313911   naechste ganze Zahl 1, Abstand -0.22731, k*-4 = -3.22731, beta(k*) = 1.7660503
+kstar_sm_A2_g2_N0_P = 1.029260762114968030582   naechste ganze Zahl 1, Abstand 0.0292608, k*-4 = -2.97074, beta(k*) = 1.4398414
+kstar_sm_A3_g1_Z_T : keine Wurzel (Summe-1 bei k=0.5: +0.4010, bei k=12: +19.6961)
+kstar_sm_A3_g1_Z_M = 1.256966945549157145481   naechste ganze Zahl 1, Abstand 0.256967, k*-4 = -2.74303, beta(k*) = 1.2370511
+kstar_sm_A3_g1_Z_P = 1.721534347990854956181   naechste ganze Zahl 2, Abstand -0.278466, k*-4 = -2.27847, beta(k*) = 0.96093074
+kstar_sm_A3_g1_N0_T = 0.7427260995530914455942   naechste ganze Zahl 1, Abstand -0.257274, k*-4 = -3.25727, beta(k*) = 1.8140471
+kstar_sm_A3_g1_N0_M = 2.604399323918829624865   naechste ganze Zahl 3, Abstand -0.395601, k*-4 = -1.3956, beta(k*) = 0.67472276
+kstar_sm_A3_g1_N0_P = 3.498430285158408764321   naechste ganze Zahl 3, Abstand 0.49843, k*-4 = -0.50157, beta(k*) = 0.51837492
+kstar_sm_A3_g2_Z_T : keine Wurzel (Summe-1 bei k=0.5: +1.8020, bei k=12: +40.3922)
+kstar_sm_A3_g2_Z_M = 0.5033933445841597605953   naechste ganze Zahl 1, Abstand -0.496607, k*-4 = -3.49661, beta(k*) = 2.3170287
+kstar_sm_A3_g2_Z_P = 0.7393566525166498701217   naechste ganze Zahl 1, Abstand -0.260643, k*-4 = -3.26064, beta(k*) = 1.8196081
+kstar_sm_A3_g2_N0_T : keine Wurzel (Summe-1 bei k=0.5: +0.5829, bei k=12: +19.8840)
+kstar_sm_A3_g2_N0_M = 1.061865475901864697585   naechste ganze Zahl 1, Abstand 0.0618655, k*-4 = -2.93813, beta(k*) = 1.4068194
+kstar_sm_A3_g2_N0_P = 1.493157569649462427024   naechste ganze Zahl 1, Abstand 0.493158, k*-4 = -2.50684, beta(k*) = 1.0793665
+
+   s=+1: Wurzeln 36, Gleichungen ohne Wurzel 0; Treffer |k*-4|<=1e-3: 0; Kontrolle 1 (innerhalb 1e-3 einer ganzen Zahl 1..11): 0
+      naechste an 4: A3 g=1 N0 gamma_P: 3.307731638 (-0.6923); A3 g=1 N0 gamma_M: 2.573727962 (-1.426); A3 g=1 Z gamma_P: 2.44109655 (-1.559); A2 g=1 N0 gamma_P: 2.395428187 (-1.605); A2 g=1 N0 gamma_M: 2.01112762 (-1.989)
+      naechste an irgendeiner ganzen Zahl: A2 g=1 Z gamma_P: 1.993844524 (-0.006155); A2 g=1 N0 gamma_M: 2.01112762 (0.01113); A3 g=1 Z gamma_T: 0.9880594611 (-0.01194); A3 g=1 Z gamma_M: 1.976529148 (-0.02347); A2 g=1 Z gamma_T: 0.9497271607 (-0.05027)
+   s=-1: Wurzeln 20, Gleichungen ohne Wurzel 16; Treffer |k*-4|<=1e-3: 0; Kontrolle 1 (innerhalb 1e-3 einer ganzen Zahl 1..11): 0
+      naechste an 4: A3 g=1 N0 gamma_P: 3.498430285 (-0.5016); A3 g=1 N0 gamma_M: 2.604399324 (-1.396); A2 g=1 N0 gamma_P: 2.447049657 (-1.553); A2 g=1 N0 gamma_M: 1.932343225 (-2.068); A3 g=1 Z gamma_P: 1.721534348 (-2.278)
+      naechste an irgendeiner ganzen Zahl: A1 g=1 N0 gamma_M: 0.9841228056 (-0.01588); A2 g=1 Z gamma_M: 0.9774205231 (-0.02258); A2 g=2 N0 gamma_P: 1.029260762 (0.02926); A3 g=2 N0 gamma_M: 1.061865476 (0.06187); A2 g=1 N0 gamma_M: 1.932343225 (-0.06766)
+n_roots_sp = 36
+n_roots_sm = 20
+n_noroot_sp = 0
+n_noroot_sm = 16
+n_hit4_sp = 0
+n_hit4_sm = 0
+n_hitint_sp = 0
+n_hitint_sm = 0
+
+   Kontrolle 2: 2000 zufaellige c in (-1/2, 1/2), numpy default_rng(629), s=+1, 36 Gleichungen.
+   Da die Summe in k monoton waechst: Treffer bei m <=> F(m-1e-3) <= 0 <= F(m+1e-3) (gleichwertig zur Gitter+Bisektion-Logik).
+ctrl2_share_hit4 = 0.000000
+ctrl2_share_hitint = 0.048000
+   Saetze mit Treffer bei 4: 0; mit Treffer bei irgendeiner ganzen Zahl 1..11: 96; mittlere Trefferzahl bei 4 je Satz: 0.0000
+   je ganze Zahl: 1: 0.0405, 2: 0.0075, 3: 0.0000, 4: 0.0000, 5: 0.0000, 6: 0.0000, 7: 0.0000, 8: 0.0000, 9: 0.0000, 10: 0.0000, 11: 0.0000
+   [PASS] c.5 Endpunktlogik stimmt beim echten c mit den Wurzeln ueberein
+   Bedingung 'Treffer bei 4 fuer s=+1': False; 'Zufallsanteil < 0.01': True; 'keiner bei anderer ganzer Zahl in derselben Gleichung': automatisch (hoechstens eine Wurzel)
+KRITERIUM c: FAIL
+
+== Teil d: Drehsinn ==
+   b: Mengen fuer s=+1 und s=-1 identisch: True; Bedingungen, die nur bei einem Drehsinn ein zulaessiges k haben: 0
+   b: Bedingungen, deren zulaessige k bei s=-1 nur k=2 sind: 0
+   c, Lesart 'zulaessiges k = ganze Zahl mit beta<1, Treffer 1e-3': Gleichungen nur fuer einen Drehsinn: 0
+   c, Zusatzlesart 'reelle Wurzel mit beta<1': Gleichungen nur fuer einen Drehsinn: 1
+      ('A2', 1, 'N0', 'M'): s=+1 [], s=-1 ['1.93234']
+   nebeneinander (c): Wurzel s=+1 / s=-1 je Gleichung
+      A1 g=1 Z  gamma_T: ['0.8024496873'] / -
+      A1 g=1 Z  gamma_M: ['1.18522511'] / -
+      A1 g=1 Z  gamma_P: ['1.312183025'] / ['0.5926208227']
+      A1 g=1 N0 gamma_T: ['0.8537259879'] / -
+      A1 g=1 N0 gamma_M: ['1.280840015'] / ['0.9841228056']
+      A1 g=1 N0 gamma_P: ['1.422504039'] / ['1.190822759']
+      A1 g=2 Z  gamma_T: ['0.622443944'] / -
+      A1 g=2 Z  gamma_M: ['0.8495684425'] / -
+      A1 g=2 Z  gamma_P: ['0.9249004808'] / -
+      A1 g=2 N0 gamma_T: ['0.6289043369'] / -
+      A1 g=2 N0 gamma_M: ['0.8616151357'] / -
+      A1 g=2 N0 gamma_P: ['0.9388000229'] / -
+      A2 g=1 Z  gamma_T: ['0.9497271607'] / -
+      A2 g=1 Z  gamma_M: ['1.696982725'] / ['0.9774205231']
+      A2 g=1 Z  gamma_P: ['1.993844524'] / ['1.274282322']
+      A2 g=1 N0 gamma_T: ['1.06304041'] / ['0.6409534391']
+      A2 g=1 N0 gamma_M: ['2.01112762'] / ['1.932343225']
+      A2 g=1 N0 gamma_P: ['2.395428187'] / ['2.447049657']
+      A2 g=2 Z  gamma_T: ['0.6955593959'] / -
+      A2 g=2 Z  gamma_M: ['1.110392989'] / -
+      A2 g=2 Z  gamma_P: ['1.274528081'] / ['0.5549658789']
+      A2 g=2 N0 gamma_T: ['0.712981975'] / -
+      A2 g=2 N0 gamma_M: ['1.167660008'] / ['0.7726895007']
+      A2 g=2 N0 gamma_P: ['1.351193441'] / ['1.029260762']
+      A3 g=1 Z  gamma_T: ['0.9880594611'] / -
+      A3 g=1 Z  gamma_M: ['1.976529148'] / ['1.256966946']
+      A3 g=1 Z  gamma_P: ['2.44109655'] / ['1.721534348']
+      A3 g=1 N0 gamma_T: ['1.135279235'] / ['0.7427260996']
+      A3 g=1 N0 gamma_M: ['2.573727962'] / ['2.604399324']
+      A3 g=1 N0 gamma_P: ['3.307731638'] / ['3.498430285']
+      A3 g=2 Z  gamma_T: ['0.7096759963'] / -
+      A3 g=2 Z  gamma_M: ['1.222955547'] / ['0.5033933446']
+      A3 g=2 Z  gamma_P: ['1.458918855'] / ['0.7393566525']
+      A3 g=2 N0 gamma_T: ['0.7315650135'] / -
+      A3 g=2 N0 gamma_M: ['1.33384233'] / ['1.061865476']
+      A3 g=2 N0 gamma_P: ['1.63378215'] / ['1.49315757']
+KRITERIUM d (b und c mit ganzzahligem k): FAIL; mit Zusatzlesart reeller Wurzeln waere die Zahl einseitiger Gleichungen 1
+
+== Kriterium e: siehe k904_bestand.txt ==
+
+Pruefzeilen: 17; PASS 16; FAIL 1
+   FAIL: b.3 (Wortlaut 'erfuellt'): es gibt eine Auswahl mit kleinstem Element 4, die unter allen M-/N-Wahlen bestehen bleibt (0 Gruppen)
