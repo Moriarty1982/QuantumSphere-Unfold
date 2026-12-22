@@ -1,0 +1,253 @@
+=== Bestandszahlen ===
+gamma_T = 0.127384023140948
+gamma_M = 0.237532957965921
+gamma_P = 0.274066858232830
+gamma_W = 0.349699152566060
+gamma_L = 1.86469976460937
+beta_sym = 0.549405640974529
+beta^2 = 0.301846558334633
+eta = 0.617529584913165
+d = 0.549306144334055
+s_T = 0.693147180559945
+s_M = 1.96385499609293
+s_P = 2.51459390180837
+s_W = 1.64791843300216
+<a>_T = 0.866025403784439
+<a>_M = 1.31584784200241
+<a>_P = 1.46026430164549
+<a>_W = 0.750000000000000
+
+=== Teil a (Aufbau, nicht blind) ===
+[PASS] gamma_M Soll 0,237532957965921 
+[PASS] gamma_P Soll 0,274066858232830 
+[PASS] beta Soll 0,549405640974529 
+[PASS] a Summe p = 1 (T) Rest 0.0
+[PASS] a Summe p = 1 (M) Rest 1.97e-31
+[PASS] a Summe p = 1 (P) Rest 1.97e-31
+[PASS] a Summe p = 1 (W) Rest 0.0
+[PASS] a s_X = 2 pi gamma_X <a>_X (T) Rest 9.86e-32
+[PASS] a s_X = 2 pi gamma_X <a>_X (M) Rest 0.0
+[PASS] a s_X = 2 pi gamma_X <a>_X (P) Rest 0.0
+[PASS] a s_X = 2 pi gamma_X <a>_X (W) Rest 0.0
+[PASS] a s_T = ln 2 
+[PASS] a W exakt (sympy): Summe p = 1 = 1
+[PASS] a W exakt (sympy): <k> = 3/2 = 3/2
+[PASS] a W exakt (sympy): s_W = (3/2) ln 3 = 3*log(3)/2
+[PASS] a W numerisch: s_W = (3/2) ln 3 
+[PASS] a einseitiger Entropiefaktor c_T = sigma_T/sigma_M = gamma_T/gamma_M 
+[PASS] a einseitiger Entropiefaktor c_T = sigma_T/sigma_T = gamma_T/gamma_T 
+[PASS] a einseitiger Entropiefaktor c_M = sigma_M/sigma_M = gamma_M/gamma_M 
+[PASS] a einseitiger Entropiefaktor c_M = sigma_M/sigma_T = gamma_M/gamma_T 
+[PASS] a einseitiger Entropiefaktor c_P = sigma_P/sigma_M = gamma_P/gamma_M 
+[PASS] a einseitiger Entropiefaktor c_P = sigma_P/sigma_T = gamma_P/gamma_T 
+[PASS] a einseitiger Entropiefaktor c_W = sigma_W/sigma_M = gamma_W/gamma_M 
+[PASS] a einseitiger Entropiefaktor c_W = sigma_W/sigma_T = gamma_W/gamma_T 
+[PASS] a (sigma_M - sigma_T)/(sigma_M + sigma_T) = beta^2 
+
+=== b1: 20 Werte ===
+  (sM+sT)/(sM)                       1.53627936195374   Abstand      1.23443  
+  (sM+sT)/(sT)                       2.86469976460937   Abstand      2.56285  
+  (sM+sT)/(sM+sT)                    1.00000000000000   Abstand     0.698153  
+  (sM+sT)/(sqrt(sM sT))              2.09785107349476   Abstand        1.796  
+  (sM+sT)/((sM+sT)/2)                2.00000000000000   Abstand      1.69815  
+  (sM-sT)/(sM)                       0.463720638046262   Abstand     0.161874  
+  (sM-sT)/(sT)                       0.864699764609373   Abstand     0.562853  
+  (sM-sT)/(sM+sT)                    0.301846558334633   Abstand          0.0  TREFFER (Identitaet)
+  (sM-sT)/(sqrt(sM sT))              0.633229126433008   Abstand     0.331383  
+  (sM-sT)/((sM+sT)/2)                0.603693116669266   Abstand     0.301847  
+  (sM)/(sM)                          1.00000000000000   Abstand     0.698153  
+  (sM)/(sT)                          1.86469976460937   Abstand      1.56285  
+  (sM)/(sM+sT)                       0.650923279167317   Abstand     0.349077  
+  (sM)/(sqrt(sM sT))                 1.36554009996388   Abstand      1.06369  
+  (sM)/((sM+sT)/2)                   1.30184655833463   Abstand          1.0  
+  (sT)/(sM)                          0.536279361953738   Abstand     0.234433  
+  (sT)/(sT)                          1.00000000000000   Abstand     0.698153  
+  (sT)/(sM+sT)                       0.349076720832683   Abstand    0.0472302  
+  (sT)/(sqrt(sM sT))                 0.732310973530875   Abstand     0.430464  
+  (sT)/((sM+sT)/2)                   0.698153441665367   Abstand     0.396307  
+b1 Trefferzahl = 1
+b1 Treffer ohne Identitaet = 0
+   Treffer: (sM-sT)/(sM+sT) = 0.301846558334633  Abstand 0.0  Identitaet: ja
+b1 naechster Wert ohne Identitaet = 0.349076720832683  ((sT)/(sM+sT)), Abstand 0.0472302
+b1 fuenf naechste Werte ohne Identitaet:
+   (sT)/(sM+sT) = 0.349076720832683  Abstand 0.0472302
+   (sM-sT)/(sM) = 0.463720638046262  Abstand 0.161874
+   (sT)/(sM) = 0.536279361953738  Abstand 0.234433
+   (sM-sT)/((sM+sT)/2) = 0.603693116669266  Abstand 0.301847
+   (sM-sT)/(sqrt(sM sT)) = 0.633229126433008  Abstand 0.331383
+b1 naechste Nicht-Treffer:
+   (sT)/(sM+sT) = 0.349076720832683  Abstand 0.0472302
+   (sM-sT)/(sM) = 0.463720638046262  Abstand 0.161874
+   (sT)/(sM) = 0.536279361953738  Abstand 0.234433
+b1 Zufallsanteil = 0.00495  (99 von 20000, 19 Werte ohne Identitaet)
+
+=== b2: 48 Werte ===
+  (s_M-s_T)/(s_M+s_T)                0.478248691965222   Abstand     0.176402  
+  1-s_T/s_M                          0.647047678194697   Abstand     0.345201  
+  s_T/s_M                            0.352952321805303   Abstand    0.0511058  
+  s_T/(s_M+s_T)                      0.260875654017389   Abstand    0.0409709  
+  (s_P-s_M)/(s_P+s_M)                0.122975368988474   Abstand     0.178871  
+  1-s_M/s_P                          0.219017037033047   Abstand    0.0828295  
+  s_M/s_P                            0.780982962966953   Abstand     0.479136  
+  s_M/(s_P+s_M)                      0.438512315505763   Abstand     0.136666  
+  (s_M-s_W)/(s_M+s_W)                0.0874740814431219   Abstand     0.214372  
+  1-s_W/s_M                          0.160875708094192   Abstand     0.140971  
+  s_W/s_M                            0.839124291905808   Abstand     0.537278  
+  s_W/(s_M+s_W)                      0.456262959278439   Abstand     0.154416  
+  (s_P-s_T)/(s_P+s_T)                0.567828473208202   Abstand     0.265982  
+  1-s_T/s_P                          0.724350249930429   Abstand     0.422504  
+  s_T/s_P                            0.275649750069571   Abstand    0.0261968  
+  s_T/(s_P+s_T)                      0.216085763395899   Abstand    0.0857608  
+  (s_W-s_T)/(s_W+s_T)                0.407836178068270   Abstand      0.10599  
+  1-s_T/s_W                          0.579380164285695   Abstand     0.277534  
+  s_T/s_W                            0.420619835714305   Abstand     0.118773  
+  s_T/(s_W+s_T)                      0.296081910965865   Abstand   0.00576465  
+  (s_P-s_W)/(s_P+s_W)                0.208209705844789   Abstand    0.0936369  
+  1-s_W/s_P                          0.344658224209856   Abstand    0.0428117  
+  s_W/s_P                            0.655341775790144   Abstand     0.353495  
+  s_W/(s_P+s_W)                      0.395895147077606   Abstand    0.0940486  
+  (a_M-a_T)/(a_M+a_T)                0.206163414435997   Abstand    0.0956831  
+  1-a_T/a_M                          0.341849888611320   Abstand    0.0400033  
+  a_T/a_M                            0.658150111388680   Abstand     0.356304  
+  a_T/(a_M+a_T)                      0.396918292782001   Abstand    0.0950717  
+  (a_P-a_M)/(a_P+a_M)                0.0520211188058564   Abstand     0.249825  
+  1-a_M/a_P                          0.0988974800523116   Abstand     0.202949  
+  a_M/a_P                            0.901102519947688   Abstand     0.599256  
+  a_M/(a_P+a_M)                      0.473989440597072   Abstand     0.172143  
+  (a_M-a_W)/(a_M+a_W)                0.273905865910209   Abstand    0.0279407  
+  1-a_W/a_M                          0.430025284033845   Abstand     0.128179  
+  a_W/a_M                            0.569974715966155   Abstand     0.268128  
+  a_W/(a_M+a_W)                      0.363047067044895   Abstand    0.0612005  
+  (a_P-a_T)/(a_P+a_T)                0.255444924367763   Abstand    0.0464016  
+  1-a_T/a_P                          0.406939276123808   Abstand     0.105093  
+  a_T/a_P                            0.593060723876192   Abstand     0.291214  
+  a_T/(a_P+a_T)                      0.372277537816118   Abstand     0.070431  
+  (a_T-a_W)/(a_T+a_W)                0.0717967697244908   Abstand      0.23005  
+  1-a_W/a_T                          0.133974596215561   Abstand     0.167872  
+  a_W/a_T                            0.866025403784439   Abstand     0.564179  
+  a_W/(a_T+a_W)                      0.464101615137755   Abstand     0.162255  
+  (a_P-a_W)/(a_P+a_W)                0.321348130681348   Abstand    0.0195016  
+  1-a_W/a_P                          0.486394347136430   Abstand     0.184548  
+  a_W/a_P                            0.513605652863570   Abstand     0.211759  
+  a_W/(a_P+a_W)                      0.339325934659326   Abstand    0.0374794  
+b2 Trefferzahl = 0
+b2 Treffer ohne Identitaet = 0
+b2 naechster Wert ohne Identitaet = 0.296081910965865  (s_T/(s_W+s_T)), Abstand 0.00576465
+b2 fuenf naechste Werte ohne Identitaet:
+   s_T/(s_W+s_T) = 0.296081910965865  Abstand 0.00576465
+   (a_P-a_W)/(a_P+a_W) = 0.321348130681348  Abstand 0.0195016
+   s_T/s_P = 0.275649750069571  Abstand 0.0261968
+   (a_M-a_W)/(a_M+a_W) = 0.273905865910209  Abstand 0.0279407
+   a_W/(a_P+a_W) = 0.339325934659326  Abstand 0.0374794
+b2 naechste Nicht-Treffer:
+   s_T/(s_W+s_T) = 0.296081910965865  Abstand 0.00576465
+   (a_P-a_W)/(a_P+a_W) = 0.321348130681348  Abstand 0.0195016
+   s_T/s_P = 0.275649750069571  Abstand 0.0261968
+b2 Zufallsanteil = 0.08855  (1771 von 20000, 48 Werte ohne Identitaet)
+
+=== b3: 66 Werte ===
+  tanh(x/2), x=d                     0.267949192431123   Abstand    0.0338974  
+  tanh^2(x/2), x=d                   0.0717967697244908   Abstand      0.23005  
+  1/(1+e^x), x=d                     0.366025403784439   Abstand    0.0641788  
+  h(x)/ln2, x=d                      0.947571332770745   Abstand     0.645725  
+  1-h(x)/ln2, x=d                    0.0524286672292548   Abstand     0.249418  
+  tanh(x/2), x=2d                    0.500000000000000   Abstand     0.198153  
+  tanh^2(x/2), x=2d                  0.250000000000000   Abstand    0.0518466  
+  1/(1+e^x), x=2d                    0.250000000000000   Abstand    0.0518466  
+  h(x)/ln2, x=2d                     0.811278124459133   Abstand     0.509432  
+  1-h(x)/ln2, x=2d                   0.188721875540867   Abstand     0.113125  
+  tanh(x/2), x=pi d                  0.697722164197961   Abstand     0.395876  
+  tanh^2(x/2), x=pi d                0.486816218413087   Abstand      0.18497  
+  1/(1+e^x), x=pi d                  0.151138917901019   Abstand     0.150708  
+  h(x)/ln2, x=pi d                   0.612683123686503   Abstand     0.310837  
+  1-h(x)/ln2, x=pi d                 0.387316876313497   Abstand    0.0854703  
+  tanh(x/2), x=2pi d                 0.938545269492226   Abstand     0.636699  
+  tanh^2(x/2), x=2pi d               0.880867222886235   Abstand     0.579021  
+  1/(1+e^x), x=2pi d                 0.0307273652538871   Abstand     0.271119  
+  h(x)/ln2, x=2pi d                  0.198026545295231   Abstand      0.10382  
+  1-h(x)/ln2, x=2pi d                0.801973454704769   Abstand     0.500127  
+  tanh(x/2), x=eta                   0.299312965866705   Abstand   0.00253359  
+  tanh^2(x/2), x=eta                 0.0895882515359234   Abstand     0.212258  
+  1/(1+e^x), x=eta                   0.350343517066647   Abstand     0.048497  
+  h(x)/ln2, x=eta                    0.934374471139274   Abstand     0.632528  
+  1-h(x)/ln2, x=eta                  0.0656255288607261   Abstand     0.236221  
+  tanh(x/2), x=2eta                  0.549405640974529   Abstand     0.247559  
+  tanh^2(x/2), x=2eta                0.301846558334633   Abstand          0.0  TREFFER (Identitaet)
+  1/(1+e^x), x=2eta                  0.225297179512736   Abstand    0.0765494  
+  h(x)/ln2, x=2eta                   0.769722712664560   Abstand     0.467876  
+  1-h(x)/ln2, x=2eta                 0.230277287335440   Abstand    0.0715693  
+  tanh(x/2), x=pi eta                0.748710089157121   Abstand     0.446864  
+  tanh^2(x/2), x=pi eta              0.560566797605664   Abstand      0.25872  
+  1/(1+e^x), x=pi eta                0.125644955421440   Abstand     0.176202  
+  h(x)/ln2, x=pi eta                 0.545372322630682   Abstand     0.243526  
+  1-h(x)/ln2, x=pi eta               0.454627677369318   Abstand     0.152781  
+  tanh(x/2), x=2pi eta               0.959536099711780   Abstand      0.65769  
+  tanh^2(x/2), x=2pi eta             0.920709526650095   Abstand     0.618863  
+  1/(1+e^x), x=2pi eta               0.0202319501441099   Abstand     0.281615  
+  h(x)/ln2, x=2pi eta                0.142740902697128   Abstand     0.159106  
+  1-h(x)/ln2, x=2pi eta              0.857259097302872   Abstand     0.555413  
+  tanh(x/2), x=ln gL                 0.301846558334633   Abstand          0.0  TREFFER (Identitaet)
+  tanh^2(x/2), x=ln gL               0.0911113447784630   Abstand     0.210735  
+  1/(1+e^x), x=ln gL                 0.349076720832683   Abstand    0.0472302  
+  h(x)/ln2, x=ln gL                  0.933240784794077   Abstand     0.631394  
+  1-h(x)/ln2, x=ln gL                0.0667592152059231   Abstand     0.235087  
+  1-1/k, k=cosh eta                  0.164444231863984   Abstand     0.137402  
+  1-1/sqrt(k), k=cosh eta            0.0859126036663586   Abstand     0.215934  
+  (k-1)/(k+1), k=cosh eta            0.0895882515359234   Abstand     0.212258  
+  1-1/k, k=e^eta                     0.460724973474037   Abstand     0.158878  
+  1-1/sqrt(k), k=e^eta               0.265646524808412   Abstand       0.0362  
+  (k-1)/(k+1), k=e^eta               0.299312965866705   Abstand   0.00253359  
+  1-1/k, k=e^2eta                    0.709182445765422   Abstand     0.407336  
+  1-1/sqrt(k), k=e^2eta              0.460724973474037   Abstand     0.158878  
+  (k-1)/(k+1), k=e^2eta              0.549405640974529   Abstand     0.247559  
+  1-1/k, k=sqrt3                     0.422649730810374   Abstand     0.120803  
+  1-1/sqrt(k), k=sqrt3               0.240164314348407   Abstand    0.0616822  
+  (k-1)/(k+1), k=sqrt3               0.267949192431123   Abstand    0.0338974  
+  1-1/k, k=3                         0.666666666666667   Abstand      0.36482  
+  1-1/sqrt(k), k=3                   0.422649730810374   Abstand     0.120803  
+  (k-1)/(k+1), k=3                   0.500000000000000   Abstand     0.198153  
+  1-1/k, k=cosh d                    0.133974596215561   Abstand     0.167872  
+  1-1/sqrt(k), k=cosh d              0.0693951408979004   Abstand     0.232451  
+  (k-1)/(k+1), k=cosh d              0.0717967697244908   Abstand      0.23005  
+  1-1/k, k=cosh 2d                   0.400000000000000   Abstand    0.0981534  
+  1-1/sqrt(k), k=cosh 2d             0.225403330758517   Abstand    0.0764432  
+  (k-1)/(k+1), k=cosh 2d             0.250000000000000   Abstand    0.0518466  
+b3 Trefferzahl = 2
+b3 Treffer ohne Identitaet = 0
+   Treffer: tanh^2(x/2), x=2eta = 0.301846558334633  Abstand 0.0  Identitaet: ja
+   Treffer: tanh(x/2), x=ln gL = 0.301846558334633  Abstand 0.0  Identitaet: ja
+b3 naechster Wert ohne Identitaet = 0.299312965866705  (tanh(x/2), x=eta), Abstand 0.00253359
+b3 fuenf naechste Werte ohne Identitaet:
+   tanh(x/2), x=eta = 0.299312965866705  Abstand 0.00253359
+   (k-1)/(k+1), k=e^eta = 0.299312965866705  Abstand 0.00253359
+   tanh(x/2), x=d = 0.267949192431123  Abstand 0.0338974
+   (k-1)/(k+1), k=sqrt3 = 0.267949192431123  Abstand 0.0338974
+   1-1/sqrt(k), k=e^eta = 0.265646524808412  Abstand 0.0362
+b3 naechste Nicht-Treffer:
+   tanh(x/2), x=eta = 0.299312965866705  Abstand 0.00253359
+   (k-1)/(k+1), k=e^eta = 0.299312965866705  Abstand 0.00253359
+   tanh(x/2), x=d = 0.267949192431123  Abstand 0.0338974
+b3 Zufallsanteil = 0.05935  (1187 von 20000, 64 Werte ohne Identitaet)
+
+=== b4: 786 Werte ===
+b4 Trefferzahl = 1
+b4 Treffer ohne Identitaet = 1
+   Treffer: [b3] tanh^2(x/2), x=pi eta * e^-eta = 0.302299674648368  Abstand 0.000453116  Identitaet: nein
+b4 naechster Wert ohne Identitaet = 0.302299674648368  ([b3] tanh^2(x/2), x=pi eta * e^-eta), Abstand 0.000453116
+b4 fuenf naechste Werte ohne Identitaet:
+   [b3] tanh^2(x/2), x=pi eta * e^-eta = 0.302299674648368  Abstand 0.000453116  TREFFER
+   [b3] tanh^2(x/2), x=pi eta * 1/gamma_L = 0.300620404552416  Abstand 0.00122615
+   [b2] a_W/(a_M+a_W) * 1/cosh eta = 0.303346070974225  Abstand 0.00149951
+   [b2] 1-s_W/s_M * gamma_L = 0.299984895014607  Abstand 0.00186166
+   [b3] tanh^2(x/2), x=2d * cosh eta = 0.299202051537156  Abstand 0.00264451
+b4 naechste Nicht-Treffer:
+   [b3] tanh^2(x/2), x=pi eta * 1/gamma_L = 0.300620404552416  Abstand 0.00122615
+   [b2] a_W/(a_M+a_W) * 1/cosh eta = 0.303346070974225  Abstand 0.00149951
+   [b2] 1-s_W/s_M * gamma_L = 0.299984895014607  Abstand 0.00186166
+b4 Zufallsanteil = 0.55380  (11076 von 20000, 786 Werte ohne Identitaet)
+
+Zusaetzliche (nicht vorab markierte) Identitaeten auf 1e-20: 0 []
+
+[FAIL] b: mindestens ein Nicht-Identitaets-Treffer (in einer Familie mit Zufallsanteil < 1 %) Nicht-Identitaets-Treffer gesamt 1; qualifizierende Familien: []
+
+PASS: 25  FAIL: 1
