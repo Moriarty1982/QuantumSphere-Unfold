@@ -1,0 +1,77 @@
+\clearpage
+\section*{v5-r143 The wall with area and Unruh temperature}
+\addcontentsline{toc}{section}{v5-r143 The wall with area and Unruh temperature}
+\label{sec:v5-r143-wall-area-temperature}
+
+\paragraph{Purpose.}
+Test H626 asks whether the wall \(u^2=0\), once it carries an area and an Unruh temperature, gives the net counting
+\(\beta_{\mathrm{sym}}^2\) by itself. It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r143 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r143.1: Does the wall with area and temperature carry the net counting \(\beta^2\)? (H626)}
+\label{subsec:v5-r143-h626}
+
+\paragraph{Test H626 / v5-r143.1 (k901, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak wand\_\allowbreak flaeche\_\allowbreak temperatur\_\allowbreak h626/}; advance note commit 17b89c8 before the calculation, result commit f775e5e; 22 December 2026). Only renamed, by the wording of the advance rule (a met, b and c not met). Partly blind.}
+\emph{Set-up fixed in advance:} the wall carries the punctures of the counting surface (a reading); local Unruh temperature
+\(T_U=1/(2\pi\ell)\) and energy \(E_j=\gamma a(j)/\ell\) per puncture (r10); four countings T (only \(j=\tfrac12\), weight 2), M (all \(j\),
+weight 2), P (weight \(2j+1\)) and W, the depth counting of H486 (weight 2, Boltzmann factor \(3^{-k}\)). Target
+\(\beta_{\mathrm{sym}}^2=0.301846558\), tolerance \(5\cdot10^{-4}\).
+
+\emph{Result.}
+\textbf{(a) met (not blind):} \(\sum p=1\) and \(s_X=-\sum p\ln(p/g)=2\pi\gamma_X\langle a\rangle_X\) for all four countings (free energy zero,
+residues below \(10^{-25}\)); \(s_T=\ln 2\); exactly \(\langle k\rangle=\tfrac32\) and \(s_W=\tfrac32\ln 3\); and
+\((\sigma_M-\sigma_T)/(\sigma_M+\sigma_T)=\beta_{\mathrm{sym}}^2\) (an identity). Computed blind:
+\(s_M=1.963855\), \(s_P=2.514594\), \(\langle a\rangle_M=1.315848\), \(\langle a\rangle_P=1.460264\).
+
+\textbf{(b) not met.}
+(b1) Reference and sign per area (20 values): one hit, the difference over the sum, which is the identity; the nearest other value is
+\(\sigma_T/(\sigma_M+\sigma_T)=0.349077\) (distance \(0.047\)).
+(b2) Per puncture (48 values): no hit; nearest \(s_T/(s_W+s_T)=0.296082\) (distance \(0.0058\)).
+(b3) Thermal forms of the depth (66 values): two hits, both marked in advance as identities; nearest other value
+\(\tanh(\eta/2)=0.299313\) (distance \(0.0025\)).
+(b4) Mixed frames (786 values): one hit, \(\tanh^2(\pi\eta/2)\,e^{-\eta}=0.302300\) (distance \(4.5\cdot10^{-4}\)), in a family in which a
+random target is hit in \(55\,\%\) of cases; by the advance rule (chance share below \(1\,\%\)) it does not count.
+Per area the countings differ only by \(\gamma\), so ``net over sum'' is the definition. Per puncture the mean areas enter and the net form gives
+\((s_M-s_T)/(s_M+s_T)=0.478\), not \(\beta^2\).
+
+\textbf{(c) not met.}
+(c1) A second side with reversed sign and the other \(\gamma\) is not derived: H522 calls the reversed register temperature of T a renaming,
+by H596 and H436 \(J_B\) reverses the action and not the energy, r10.2 states that M and T see the same KMS temperature, H480 refutes the
+assignment ``one counting outside, the other inside'' as a derivation, and by H519 the other counting value belongs to the frozen frame R.
+(c2) The sum as reference is nowhere in the corpus: over both sides it forms only means (H480), and r63, r64 put both \(\gamma\) on the same area;
+r06.2 requires every frame to use its own \(\gamma\) for a measured \(G\).
+The corpus does not expressly contradict the net counting, hence not ``refuted''; r10.2 speaks against (c1).
+
+\emph{Time (addition d, not part of the verdict).}
+At a local wall, Clausius after r06.1 gives only the field equation with \(G_{\mathrm{eff}}=G/c\) and \(\Lambda\) as a constant of integration.
+No quantity of the wall in this set-up depends on \(a(t)\), because \(\ell\) drops out of \(E/T\). The conflict ``timeless number against
+fraction today'' (H323, H625 addition d) remains.
+
+\emph{Set, derived, renamed.}
+Derived: part (a) (exact or 25 digits, not blind); numerically and blind: \(s_M,s_P,\langle a\rangle_M,\langle a\rangle_P\) and the tables of
+(b2) to (b4). Set: the punctures on the wall, Unruh temperature and energy \(\gamma a/\ell\) there, the depth counting W as a fourth counting,
+the lists of forms, the tolerance. Only renamed: ``\(\beta^2\) from the two-sided wall'' is the counting form of r67, the definition of
+\(\beta_{\mathrm{sym}}\). Post hoc (not a finding): \(\tanh(\eta/2)\) lies \(0.8\,\%\) below \(\beta^2\) and
+\(\ln 2/(\ln 2+\tfrac32\ln 3)\) \(1.9\,\%\) below it. Determined backwards: nothing.
+
+\emph{Limits.}
+Spin sums cut at \(n=400\) (residue below \(10^{-25}\)); finite lists chosen in advance, with a few equivalent forms counted twice in (b3); the wall
+is an equilibrium without flux, and a set-up with two temperatures and a heat current was not built as dynamics; no curved horizon (H480).
+
+\emph{Tools.}
+Python (25 PASS, 1 FAIL, the failure being criterion b) and a Wolfram cross-check (exact sums for T and W, FindRoot for M and P, tables
+independent; all values equal in the 15 printed digits); a QAM record with MMA receipt \texttt{continue} in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+The calculation uses the local observer at the wall; the common time factor on energy and temperature drops out of \(E/T\). The mixed
+comparison (energy and temperature from different frames) is (b4). For the dual frame T there is no kinematic factor; whether \(J_B\) gives the
+T side a sign of the entropy is (c1), answered on the corpus by ``no, only renamed''.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings); P6 and Z1 stay set. OP1 to OP5, C5 and C6/T2 remain open; OP5 keeps the negative
+conclusion of v4.10.0-r56. The articles stay at the state of v5.16.0.
