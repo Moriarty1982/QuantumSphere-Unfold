@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H629 (k904), Runde v5-r146 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H629 (Wahl des Autors: „Globale Zählung wählt k = 4“) **nur umbenannt** nach Wortlaut der Vorab-Regel (a erfüllt, b nur bedingt, c, d, e nicht erfüllt), in der Sache negativ: Mengen mit kleinstem Element 4 nur ohne Monodromie, die Zählgleichung auf dem Ring trifft keine ganze Zahl. Vorab 13709c3, Rechnung 6359660, Ergebnis dcb7177. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (52 Vergleiche), Runde v5-r146 (`sec:v5-r146-global-condition-winding-four`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r146_globale_zaehlung_k4/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H630, k905, v5-r147 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** die Folgetests der Ergebnis-Notiz, nicht begonnen: (1) gibt es einen Grund im Bestand, dass der halbe Umlauf (Blattwechsel) ohne Monodromie schließen muss?; (2) welches Defizit gilt im Re-Sektor (aus H628); (3) Wand als Quelle des Reservoirs (r28.2(c)).
+
 ## 22.12.2026 · H628 (k903), Runde v5-r145 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
