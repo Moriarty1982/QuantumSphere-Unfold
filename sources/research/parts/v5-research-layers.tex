@@ -17109,3 +17109,74 @@ a QAM record with MMA receipt \texttt{continue} in the subfolder \texttt{qam/}.
 Only scalar products of real mode vectors in the H512 mode space are computed; nothing is translated to M.
 The Seed list is unchanged (6 numbers, 1 bit, 8 settings). OP1 to OP5, C5 and C6/T2 remain open.
 The articles stay at the state of v5.16.0.
+\clearpage
+\section*{v5-r139 The wall depth read as an angle}
+\addcontentsline{toc}{section}{v5-r139 The wall depth read as an angle}
+\label{sec:v5-r139-wall-depth-as-angle}
+
+\paragraph{Purpose.}
+Test H621 asks whether the wall depth \(\tfrac12\ln3\), read as an angle, gives the \(60^\circ\) of the copy step of H571 at the wall contact.
+It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r139 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r139.1: Does the wall depth, read as an angle, give the \(60^\circ\) of the copy step? (H621)}
+\label{subsec:v5-r139-h621}
+
+\paragraph{Test H621 / v5-r139.1 (k898, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak wandtiefe\_\allowbreak winkel\_\allowbreak h621/}; advance note commit ace167e before the calculation, result commit 205af56; 22 December 2026). Refuted by the wording of the advance rule (a met and not blind, b1, b2 and c not met).}
+Set-up: the H512 probe basis and the light pair \(E_0=(f,l)\) of layer v5-r138 (Section~\ref{sec:v5-r138-pair-half-copy-step}),
+the projector \(Z\) onto the core, \(Q=1-Z\), \(J=Z-Q\), the clock generator \(G\) on this space, and the 16 building blocks without
+the step \(U\). Two \emph{alternatives} are images \(W_1E_0\), \(W_2E_0\) (up to a factor and a sign); a hit at angle \(\theta\) is a pair
+that differs by the rotation of the pair \((f,l)\) by \(\theta\). Two letters are added by choice,
+\(H=\sqrt3\,Z+Q\) and \(H'=Z+\sqrt3\,Q\), and words of length at most 3 over the 18 letters are searched.
+\emph{Pre-registered criteria:} H621a (not blind): the identities below;
+H621b1 (blind): a \(60^\circ\) hit with a wall letter and with \(H\) or \(H'\), and none in the controls
+\(c\in\{\sqrt2,2,\sqrt5,3\}\) with \(H_c=cZ+Q\); H621b2 (blind): a \(U\)-free word with \(H\) acts on the pair as the copy step;
+H621c (blind): a passage of the corpus carries the half depth on the modes or assigns the depth, read as an angle, to the copy step.
+
+\emph{Result.}
+\textbf{(a) met (exact, not blind):} with \(O=-LJ\) orthogonal and \(d=\tfrac12\ln3\),
+\(G=O\,(3Z+Q)/2\), \(|G|=(\sqrt3/2)\,e^{dJ}\), \(H^2=2|G|\) and \(H=3^{1/4}e^{(d/2)J}\);
+\(\tanh d=\tfrac12\), \(\mathrm{sech}\,d=\sqrt3/2\), and \(H\) maps \((e_0+e_2)/\sqrt2\) to the ray with overlaps \(\sqrt3/2\) (core) and \(\tfrac12\) (shell).
+\textbf{(b1) not met (blind):} 399 alternatives up to length 3 (357 without \(H\), \(H'\)); no \(60^\circ\) hit, and none in the controls.
+\textbf{(b2) not met (blind):} no \(U\)-free word with \(H\) acts on the pair as a rotation by \(60^\circ\) or \(120^\circ\).
+\textbf{(c) not met (blind):} no passage of the corpus carries \(\sqrt{|G|}\) or a boost by \(d/2\) on the modes. The nearest passages are
+H288 (\(\tfrac12\ln3\) is the rapidity of \(\tfrac12+J\)), H296 and H582, none of which gives the object.
+
+\emph{Why it fails.}
+The boost along \(J\) changes only the weight between core and shell, which are rows of \(WE_0\). The copy step rotates the pair
+\((f,l)\), which are the columns. Two alternatives differing by a rotation of the pair have the same row weights, and the number \(c\)
+drops out of the rotation angle.
+
+\emph{Defect of the advance note.}
+The positive control counted hits at \(\arctan c\). It hits for \(c=2\) and \(c=3\), but these angles already occur among the building
+blocks without \(H\). The positive control therefore says nothing.
+
+\paragraph{Post hoc (k898c, not a finding of the advance rule, numerical).}
+Up to word length 4 (2377 alternatives) there is still no \(60^\circ\) hit, and the set of all rotation angles between alternatives is the
+same for \(c=\sqrt3,\sqrt2,2,\sqrt5,3\) as without \(H\):
+\(|\tan\theta|\in\{1/7,2/13,9/28,1/3,1/2,17/24,11/15,3/4,1,4/3,15/11,2,3,28/9,13/2,7\}\) and \(90^\circ\).
+Only the number of pairs grows. This is not a proof for all lengths.
+
+\emph{Set, derived, renamed.}
+Derived: part (a).
+Set: the reading of the depth as an angle (\(\cos\theta=\tanh d\)), the letter \(H\), the pair \((f,l)\) and the search frame.
+Renamed only: nothing.
+No \(\tfrac12\ln3\) as \(\beta\), no value for a residual coherence and no measurement law for OP5 follow.
+
+\emph{Tools.}
+Python (6 PASS, 2 FAIL, the two failures being the criteria b1 and b2) and a Wolfram cross-check:
+part (a) exact, and an independent count up to word length 2 (not 3) with identical values
+(75 alternatives without and 77 with \(H\), \(H'\), no hit at \(60^\circ\), 16 at \(45^\circ\));
+a QAM record with MMA receipt \texttt{continue} in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+Only the real H512 mode space is used; nothing is translated to M.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings). OP1 to OP5, C5 and C6/T2 remain open.
+The articles stay at the state of v5.16.0.
