@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H633 (k908), Runde v5-r150 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Vorwissen/Bestandssuche, Rechnung und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H633 (Wahl des Autors: woher kommt die Bindung von Φ_e an γ_M, H102) **nur umbenannt nach Wortlaut der Vorab-Regel** (a erfüllt, b nur mit E4, c und d nicht erfüllt): H102 ist gleichwertig mit Z3 = γ_M/6; mit dem Zählwert liegt keine Lesart innerhalb 2σ (L1/L4 −2,27σ, L2 −7,18σ, Kern C über 260σ), mit ½ ln 3 L1, L2, L4 innerhalb; γ_M als Winkel fehlt im Bestand. Vorab eadd117, Rechnung afda1f5, Ergebnis b0308e1. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue`, Runde v5-r150 (`sec:v5-r150-binding-phi-e-gamma-m`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r150_bindung_phi_e_gamma_m/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H634, k909, v5-r151 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Mögliche Folgetests (nicht gewählt):** d3 direkt (wirkt γ_M im Im-Sektor als Drehwinkel des Kerns), Z3 ≈ γ_W/6 als eigene Vorab-Behauptung mit Zufallskontrolle, JUNO-Vorhersage für R.
+
 ## 22.12.2026 · H632 (k907), Runde v5-r149 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Vorwissen/Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
