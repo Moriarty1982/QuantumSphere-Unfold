@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H636 (k911), Runde v5-r153 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread, Denktiefe „max“) für Hypothese, Vorab-Kriterien, Urteil und Ergebnis-Notiz; zwei Bestandssuchen, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki, PR) Claude Sonnet 5.6, Subagenten (Standard, Buchführung niedrig); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H636 (Wahl des Autors: Gleichung für den Versatz suchen) **widerlegt nach Wortlaut der Vorab-Regel** (a, b und c nicht erfüllt, e entfällt): Einzelterme haben ausgezeichnete Punkte nur bei 0°, 7,5°, 15°; das volle Modell läuft am Messwert glatt durch (erste eigene Punkte 7,4°, 8,3°, 10,4°, 12,3°); 231 Gleichgewichte an x_A, x_C, x_S: 0 strenge Treffer (T0, T1), grobe Nähen wie Zufall (699 gegen 693). Es bleibt die Tabelle q* (rückwärts bestimmt; Konjugationsterm 0,079320410 bei x_A, 0,082965183 bei x_S). Vorab a293977, Rechnung cec74f1, Ergebnis b404f91. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (vergleicht 55 der 835 Paare aus `vergleich.json`, Auszug `vergleich_akte.json`), Runde v5-r153 (`sec:v5-r153-equation-for-offset`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r153_gleichung_versatz/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, offener PR gegen main („ready for review“), nicht gemergt. Issues nicht nachgezogen (nach dem Merge). Artikel (Preprint, „One Object, Three Frames“) nicht geändert (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H636, k911, v5-r153. **Nächste freie Nummern:** H637, k912, v5-r154 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** H637 nach Idee des Autors vom 22.12.2026: hängen die drei HC-Klassen −1, 0, +1 mit den drei Kopien zusammen (Vorab-Notiz zuerst, Vorwissen prüfen).
+
 ## 22.12.2026 · H635 (k910), Runde v5-r152 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Urteil und Nachtrag k910c; Vorwissen-Suche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki, PR) Claude Sonnet, Subagenten; Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

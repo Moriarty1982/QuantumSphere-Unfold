@@ -431,3 +431,5 @@ fällt eine Prämisse der Klasse P, wird das hier vermerkt, die Kurzformel ände
 - 22.12.2026, H634 (widerlegt nach Wortlaut der Vorab-Regel, a, c, d und e nicht erfüllt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Z3 bleibt Messzahl. Vermerk: Z3 ist mit K = ⅔ auf 3,9·10⁻¹⁰ bestimmt; die früher benutzten σ_φ = 7,8·10⁻⁷ und 1,6·10⁻⁶ gehören zu einer anderen Definition (Berichtigung zu H633). [Ergebnis](versatz_gamma_wand_h634/Ergebnis_H634_Versatz_Gamma_Wand.md)
 
 - 22.12.2026, H635 (nur umbenannt nach Wortlaut der Vorab-Regel, a erfüllt, b und e nicht erfüllt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Z2 und Z3 bleiben, wie sie sind (nur Vermerk, Tabellenzeilen unverändert). [Ergebnis](invariante_kanaele_h635/Ergebnis_H635_Invariante_Kanaele.md)
+
+- 22.12.2026, H636 (widerlegt nach Wortlaut der Vorab-Regel, a, b und c nicht erfüllt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Z3 bleibt Messzahl; die nötigen Verhältnisse q* sind rückwärts bestimmt und zählen nicht. [Ergebnis](gleichung_versatz_h636/Ergebnis_H636_Gleichung_Versatz.md)
