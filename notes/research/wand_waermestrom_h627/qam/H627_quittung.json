@@ -1,0 +1,699 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "cb98fd6f9db2767ce7432d2e457d3abe482e6549232cd942577b99ea0285bcc2ceac039f1603709aeacef4d9644f5c8f6fca5244f131912d5b70b33130c50b14",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H627",
+  "files": [
+   {
+    "path": "notes/research/wand_waermestrom_h627/Ergebnis_H627_Wand_Waermestrom.md",
+    "role": "ergebnis",
+    "sha256": "7d3e8cde6834a633be975b5fe0d8cae5f1a5c080e7b388d83d06edf72936545a",
+    "found": "7d3e8cde6834a633be975b5fe0d8cae5f1a5c080e7b388d83d06edf72936545a"
+   },
+   {
+    "path": "notes/research/wand_waermestrom_h627/Vorab_H627_Wand_Waermestrom.md",
+    "role": "vorab",
+    "sha256": "7e7de503980b24ab12aa8789e878a874ea95c664da6d39bf631bd5b98a1ade69",
+    "found": "7e7de503980b24ab12aa8789e878a874ea95c664da6d39bf631bd5b98a1ade69"
+   },
+   {
+    "path": "notes/research/wand_waermestrom_h627/k902_out.txt",
+    "role": "output",
+    "sha256": "915fd175c53969e9b53f6beb9ab3f6122988a14883ca7de6086caa56877ba665",
+    "found": "915fd175c53969e9b53f6beb9ab3f6122988a14883ca7de6086caa56877ba665"
+   },
+   {
+    "path": "notes/research/wand_waermestrom_h627/k902_test_h627.py",
+    "role": "script",
+    "sha256": "20d6fe8a10fa72c1f3d778c1158a68f807be1c50b45dfc99266b3d96721bf3dc",
+    "found": "20d6fe8a10fa72c1f3d778c1158a68f807be1c50b45dfc99266b3d96721bf3dc"
+   },
+   {
+    "path": "notes/research/wand_waermestrom_h627/k902b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "ff9e15c3b2c54292dfb64a28f78ca54c992a4fb09ad3de2f757f55aa9cd7176d",
+    "found": "ff9e15c3b2c54292dfb64a28f78ca54c992a4fb09ad3de2f757f55aa9cd7176d"
+   },
+   {
+    "path": "notes/research/wand_waermestrom_h627/k902b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7b08e0d08f79aff22e56d8af26157ad8f1ddf047c5af835c190c73932f950c89",
+    "found": "7b08e0d08f79aff22e56d8af26157ad8f1ddf047c5af835c190c73932f950c89"
+   },
+   {
+    "path": "notes/research/wand_waermestrom_h627/vergleich.json",
+    "role": "output",
+    "sha256": "f73b4b14e4c0252dd149fa78fa71805443da87b363c73b2a40869420609e8329",
+    "found": "f73b4b14e4c0252dd149fa78fa71805443da87b363c73b2a40869420609e8329"
+   },
+   {
+    "path": "notes/research/wand_waermestrom_h627/vergleich_qam.json",
+    "role": "output",
+    "sha256": "0d6c1915bbb6cc2fcb9a6d6fd8329bceb70574453e4cb3aeb88d9a394f05fc3d",
+    "found": "0d6c1915bbb6cc2fcb9a6d6fd8329bceb70574453e4cb3aeb88d9a394f05fc3d"
+   }
+  ],
+  "verdict": {
+   "line": "Nur umbenannt (nach Wortlaut der Vorab-Regel). a erfüllt, b nicht erfüllt, c nicht erfüllt.",
+   "class": "nur umbenannt"
+  },
+  "blindness": {
+   "note": "notes/research/wand_waermestrom_h627/Ergebnis_H627_Wand_Waermestrom.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teil a ganz (Identitäten q₁(γ_L) = β² und q₁(e^(2η)) = q₂(e^η) = β; Register-Austausch 1/γ_L; Z_X(1) = 1 aus H626)",
+    "in b1 die drei vorab markierten Identitäten",
+    "vorab im Kopf überschlagen: q₂(γ_L) ≈ 0",
+    "553; Carnot 1 − 1/γ_L ≈ 0",
+    "464; 1 − 1/√γ_L ≈ 0",
+    "268; q₁(e^η) = tanh(η/2) ≈ 0",
+    "2993; q₁(3) = ½; q₁(√3) ≈ 0",
+    "268; Carnot(3) = ⅔",
+    "Kriterium c war nach der Vorwissen-Prüfung absehbar (r10.2 gleiche Temperatur; keine hergeleitete Stromrichtung)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "gamma_M",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.237532957965921",
+    "cross": "0.237532957965921",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "gamma_P",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.274066858232830",
+    "cross": "0.274066858232830",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "gamma_L",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.86469976460937",
+    "cross": "1.86469976460937",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "beta_sq",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.301846558334633",
+    "cross": "0.301846558334633",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "beta",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.549405640974529",
+    "cross": "0.549405640974529",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s_T",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.693147180559945",
+    "cross": "0.693147180559945",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s_M",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.96385499609293",
+    "cross": "1.96385499609293",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s_P",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "2.51459390180837",
+    "cross": "2.51459390180837",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s_W",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.64791843300216",
+    "cross": "1.64791843300216",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a2_net",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.536279361953738",
+    "cross": "0.536279361953738",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a2_back",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.0911113447784630",
+    "cross": "0.0911113447784630",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a4_L1",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "1.86469976460937",
+    "cross": "1.86469976460937",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_B2_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_B2_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_B2_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.299312965866705",
+    "cross": "0.299312965866705",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_B_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_B_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b1_B_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.553282778662556",
+    "cross": "0.553282778662556",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_B2_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_B2_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_B2_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.292893218813452",
+    "cross": "0.292893218813452",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_B_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_B_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_B_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.547324289737252",
+    "cross": "0.547324289737252",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_B2_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_B2_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_B2_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.304167339449478",
+    "cross": "0.304167339449478",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_B_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_B_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b3_B_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.595789425613096",
+    "cross": "0.595789425613096",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_B2_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_B2_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_B2_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.303440939679761",
+    "cross": "0.303440939679761",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_B_hits",
+    "rel": "0",
+    "abs": "0",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_B_hits_nonidentity",
+    "rel": "0",
+    "abs": "0",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_B_nearest",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.548954939915257",
+    "cross": "0.548954939915257",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V01",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.301846558334633",
+    "cross": "0.301846558334633",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V02",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.549405640974529",
+    "cross": "0.549405640974529",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V03",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.549405640974529",
+    "cross": "0.549405640974529",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V04",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.299312965866705",
+    "cross": "0.299312965866705",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V05",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.553282778662556",
+    "cross": "0.553282778662556",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V06",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.309401076758503",
+    "cross": "0.309401076758503",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V07",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.535208219037084",
+    "cross": "0.535208219037084",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V08",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.292893218813452",
+    "cross": "0.292893218813452",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V09",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.547324289737252",
+    "cross": "0.547324289737252",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V10",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.328736743873560",
+    "cross": "0.328736743873560",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V11",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.552786404500042",
+    "cross": "0.552786404500042",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V12",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.552999035870471",
+    "cross": "0.552999035870471",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V13",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.566097567186421",
+    "cross": "0.566097567186421",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V14",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.304167339449478",
+    "cross": "0.304167339449478",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V15",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.306744853440439",
+    "cross": "0.306744853440439",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V16",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.296563142742105",
+    "cross": "0.296563142742105",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V17",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.293617583583456",
+    "cross": "0.293617583583456",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V18",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.286816221691935",
+    "cross": "0.286816221691935",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V19",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.595789425613096",
+    "cross": "0.595789425613096",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V20",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.598760357984645",
+    "cross": "0.598760357984645",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V21",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.656993776896404",
+    "cross": "0.656993776896404",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V22",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.203673555770922",
+    "cross": "0.203673555770922",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V23",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.205826966379994",
+    "cross": "0.205826966379994",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V24",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.271449391685774",
+    "cross": "0.271449391685774",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V25",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.439414029653009",
+    "cross": "0.439414029653009",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V26",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.0520801591505682",
+    "cross": "0.0520801591505682",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V27",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.548954939915257",
+    "cross": "0.548954939915257",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "V28",
+    "rel": "1E-11",
+    "abs": "0",
+    "main": "0.303440939679761",
+    "cross": "0.303440939679761",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/wand_waermestrom_h627/Ergebnis_H627_Wand_Waermestrom.md": "89a856c",
+    "notes/research/wand_waermestrom_h627/Vorab_H627_Wand_Waermestrom.md": "f30b165",
+    "notes/research/wand_waermestrom_h627/k902_out.txt": "9c83452",
+    "notes/research/wand_waermestrom_h627/k902_test_h627.py": "9c83452",
+    "notes/research/wand_waermestrom_h627/k902b_gegenprobe.wl": "9c83452",
+    "notes/research/wand_waermestrom_h627/k902b_out.txt": "9c83452",
+    "notes/research/wand_waermestrom_h627/vergleich.json": "9c83452",
+    "notes/research/wand_waermestrom_h627/vergleich_qam.json": "a135492"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "6bc789f4224b292c13c5c8efde936843c760845cbd78e976ad171e226e794affffc094e41abbf1ed8a7ac8a0ee1c9acb307d53ee0d7f677fcb3785babd4b2eac"
+}
