@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H625 (k900), Runde v5-r142 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche und Buchführung (Vergleich, QAM-Akte, Runde, Wiki) Claude Sonnet, Subagenten; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H625 (Auftrag des Autors: „dann suche so einen Rand“) **nur umbenannt** nach Wortlaut der Vorab-Regel (a, b, c nicht erfüllt). Kein Rand im Bestand trägt Ort, Einbahn, Bilanz und β zugleich hergeleitet; an der Zählfläche (Lesart „Horizont“) gibt die Bilanz Ω_M = c, nur c7 = (γ_L − 1)/(γ_L + 1) trifft β² (Definition von β_sym). Vorab 0c35a1a, Rechnung 5c73ec8. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** `vergleich.json`, QAM-Akte mit MMA-Quittung `continue` (dafür der `not_blind`-Kopf der Ergebnis-Notiz von Block- in Listenform, Wortlaut gleich), Runde v5-r142 (`sec:v5-r142-boundary-in-model`, ohne eigene Rechnung, mit Nachtrag k899c zu H624, LaTeX nicht gebaut), Ordner `notes/research/v5_r142_rand_im_modell/`, Katalog, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, kein PR geöffnet. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H626, k901, v5-r143 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** die drei Folgetests der Ergebnis-Notiz, nicht begonnen: (1) der Wand u² = 0 Fläche und Temperatur geben (Tiefe ½ ln 3 als Unruh-artige Temperatur, Zählung mit c7); (2) zeitabhängiges c (S2-Leiter taut mit a(t) auf; braucht Wiederaufnahme von „β_sym läuft“ durch den Autor); (3) T-c der Bestandsaufnahme: gleiches relatives Defizit bei δ_e und δ_ν.
+
 ## 22.12.2026 · H624 (k899), Runde v5-r141 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Ausführung (Gegenprobe, QAM-Akte, Runde, Buchführung) Claude Sonnet, Subagent; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

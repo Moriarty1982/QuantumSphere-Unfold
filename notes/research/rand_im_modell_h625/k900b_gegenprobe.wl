@@ -1,0 +1,23 @@
+(* k900b: Wolfram-Gegenprobe zu H625 (k900). b1 symbolisch (Solve, DSolve), Tabellen unabhaengig. *)
+R[t_] := 1/H[t];
+eq = 4 Pi R[t]^2 (rho + pp) H[t] R[t] == (1/(2 Pi R[t])) D[c Pi R[t]^2/G, t];
+sol = Solve[eq, H'[t]][[1, 1, 2]];
+Print["b1 Hdot + 4 Pi G (rho+p)/c = ", Simplify[sol + 4 Pi G (rho + pp)/c]];
+ds = DSolve[{y'[a] == -8 Pi G rho0/(c a^4)}, y[a], a][[1, 1, 2]];
+Print["b1 H^2(a) = ", ds];
+Print["b1 Omega_M = ", Simplify[(8 Pi G rhoM/(3 Hq)) /. rhoM -> c x 3 Hq/(8 Pi G)]];
+gT = Log[2]/(Pi Sqrt[3]);
+gM = g /. FindRoot[NSum[2 Exp[-2 Pi g Sqrt[(n/2) (n/2 + 1)]], {n, 1, Infinity}, WorkingPrecision -> 40, NSumTerms -> 200] == 1, {g, 2375/10000}, WorkingPrecision -> 30];
+gL = gM/N[gT, 40]; b2 = (gL - 1)/(gL + 1); eta = ArcTanh[Sqrt[b2]];
+Print["gamma_M = ", N[gM, 15]]; Print["gamma_L = ", N[gL, 15]]; Print["beta^2 = ", N[b2, 15]];
+forms = {1/gL, gL, 2/(1 + gL), 2 gL/(1 + gL), gL^(-1/2), gL^(1/2), (gL - 1)/(gL + 1), 1 - 1/gL, gL - 1};
+Print["c1..c9 = ", N[forms, 12]];
+Print["x* = beta^2/c = ", N[b2/forms, 12]];
+ks = {Cosh[eta], 1/Cosh[eta], gL, 1/gL, Exp[eta], Exp[-eta]};
+prods = Flatten[Outer[Times, Delete[forms, 7], ks]];
+Print["b4 Treffer: ", Count[prods, v_ /; Abs[v - b2] <= 5/10000]];
+Print["b4 naechstes Produkt: ", N[First[SortBy[prods, Abs[# - b2] &]], 15]];
+cat = {2/3, 1/2, 0.262875350332402`15, 8/9, 0.997467988238`12, 0.556083923219699`15, 0.00279331159688236`15, 0.194635313587953`15, 0.883939893295323`15};
+xs = Select[b2/forms, # < 1 - 10^-20 &];
+Print["b3 Treffer: ", Count[Flatten[Outer[Abs[#1 - #2] &, xs, cat]], v_ /; v <= 5/10000]];
+Print["b3 kleinster Abstand: ", N[Min[Flatten[Outer[Abs[#1 - #2] &, xs, cat]]], 6]];

@@ -1,0 +1,66 @@
+=== b1 (nicht blind, exakt): Clausius mit S = c A/4G am scheinbaren Horizont ===
+[PASS] b1 Hdot = -4 pi G (rho+p)/c 
+[PASS] b1 H^2 = 8 pi G rho/(3c) + C 
+[PASS] b1 Omega_M (lokales G) = c x 
+[PASS] b1 q = 3x/2 - 1 (C=0: q = 1/2) 
+
+=== Zahlen des Bestands ===
+gamma_T = 0.127384023140948  gamma_M = 0.237532957965921  gamma_L = 1.86469976460937
+beta_sym = 0.549405640974529  beta^2 = 0.301846558334633  eta = 0.617529584913
+[PASS] Bestandswerte reproduziert 
+[PASS] cosh 2 eta = gamma_L (Definition) 
+
+=== b2: C = 0, Omega_M = c zu jeder Zeit ===
+c1 1/gL            c = 0.536279361953738   c - beta^2 = 0.234433   
+c2 gL              c = 1.86469976460937   c - beta^2 = 1.56285   
+c3 2/(1+gL)        c = 0.698153441665367   c - beta^2 = 0.396307   
+c4 2gL/(1+gL)      c = 1.30184655833463   c - beta^2 = 1.0   
+c5 gL^-1/2         c = 0.732310973530875   c - beta^2 = 0.430464   
+c6 gL^1/2          c = 1.36554009996388   c - beta^2 = 1.06369   
+c7 (gL-1)/(gL+1)   c = 0.301846558334633   c - beta^2 = 0.0   TREFFER
+c8 1-1/gL          c = 0.463720638046262   c - beta^2 = 0.161874   
+c9 gL-1            c = 0.864699764609373   c - beta^2 = 0.562853   
+b2 Treffer: ['c7 (gL-1)/(gL+1)']
+Kennzahlen: c3 = 1/cosh^2 eta: 0.0;  c4 = 1 + beta^2: -9.86e-32;  c8 = 2 beta^2/(1+beta^2): 4.93e-32
+
+=== b3: C > 0, Epoche x* = beta^2/c gegen den Katalog aus H624 (k899_out.txt) ===
+c1 1/gL            x* = 0.562853206275   naechster Katalogwert B7 = 0.5560839232, Abstand 0.00676928;  q(x*) = -0.15572
+c2 gL              x* = 0.161874079712   naechster Katalogwert B9 = 0.1946353136, Abstand 0.0327612;  q(x*) = -0.757189
+c3 2/(1+gL)        x* = 0.432349882305   naechster Katalogwert B2 = 0.5, Abstand 0.0676501;  q(x*) = -0.351475
+c4 2gL/(1+gL)      x* = 0.231860319023   naechster Katalogwert B3 = 0.2628753503, Abstand 0.031015;  q(x*) = -0.65221
+c5 gL^-1/2         x* = 0.412183579442   naechster Katalogwert B2 = 0.5, Abstand 0.0878164;  q(x*) = -0.381725
+c6 gL^1/2          x* = 0.221045546991   naechster Katalogwert B9 = 0.1946353136, Abstand 0.0264102;  q(x*) = -0.668432
+c7 (gL-1)/(gL+1)   x* = 1.0  (x* >= 1: keine Epoche mit C > 0)
+c8 1-1/gL          x* = 0.650923279167   naechster Katalogwert B1 = 0.6666666667, Abstand 0.0157434;  q(x*) = -0.0236151
+c9 gL-1            x* = 0.349076720833   naechster Katalogwert B3 = 0.2628753503, Abstand 0.0862014;  q(x*) = -0.476385
+b3 Treffer: 0 von 72;  kleinster Abstand 0.00676928 (c1 1/gL, B7)
+
+=== b4 (blind): gemischter Vergleich c*k gegen beta^2 ===
+c1 1/gL            0.641823541  0.448091314  1.0  0.287595554  0.994445015  0.289202067
+c2 gL              2.23168798  1.55806064  3.47710521  1.0  3.45778995  1.00558602
+c3 2/(1+gL)        0.835555768  0.583346135  1.30184656  0.374405282  1.29461482  0.376496716
+c4 2gL/(1+gL)      1.55806064  1.0877654  2.42755297  0.698153442  2.41406795  0.702053337
+c5 gL^-1/2         0.876435783  0.611886658  1.3655401  0.392723262  1.35795455  0.39491702
+c6 gL^1/2          1.6342896  1.14098491  2.5463223  0.732310974  2.53217752  0.736401674
+c8 1-1/gL          0.554984665  0.387464454  0.864699765  0.248683808  0.859896371  0.250072959
+c9 gL-1            1.03487977  0.722504876  1.61240545  0.463720638  1.60344856  0.466310988
+Spalten: cosh eta, 1/cosh eta, gamma_L, 1/gamma_L, e^eta, e^-eta
+b4 Treffer: 0 von 48: []
+b4 kleinster Abstand ausserhalb exakter Identitaeten: siehe Liste; naechstes Produkt c1 1/gL * e^-eta = 0.289202067142929, Abstand 0.0126445
+   c1 1/gL * e^-eta = 0.289202067142929  Abstand 0.0126445
+   c1 1/gL * 1/gamma_L = 0.287595554057508  Abstand 0.014251
+   c8 1-1/gL * e^-eta = 0.250072959383034  Abstand 0.0517736
+   c8 1-1/gL * 1/gamma_L = 0.24868380789623  Abstand 0.0531628
+   c3 2/(1+gL) * 1/gamma_L = 0.374405282242109  Abstand 0.0725587
+Zufallskontrolle: zufaelliges Ziel in [0,2; 0,4] trifft eines der 48 Produkte in 219 von 5000 Zuegen (Anteil 0.0438)
+[FAIL] b Kriterium: beta^2 ohne Einsetzen (b2 ohne c7, oder b3, oder b4) b2 ohne c7: 0, b3: 0, b4: 0
+
+=== Zusatz d: Folgen der Form c7 ===
+C = 0: Omega_M = beta^2 zu jeder Zeit, a ~ t^(2/3), q = 1/2, H t = 2/3 (keine Beschleunigung).
+C > 0: Omega_M(t) = beta^2 x(t) < beta^2; beta^2 nur als Grenzwert x -> 1 (fruehe Zeit).
+   x = 0.9: Omega_M = 0.2716619, q = 0.35
+   x = 0.666667: Omega_M = 0.20123104, q = -5.55112e-17
+   x = 0.5: Omega_M = 0.15092328, q = -0.25
+   x = 0.301847: Omega_M = 0.091111345, q = -0.54723
+
+Bilanz: 6 PASS, 1 FAIL
