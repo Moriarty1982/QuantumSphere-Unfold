@@ -1,0 +1,49 @@
+H630 (k905) Teil e: Bestand zu „offset as common rotation“ (Fundstellen gelesen am 22.12.2026; Textsuche, nicht erschöpfend)
+Zitate sind wörtlich (Zeilenumbrüche zusammengezogen; LaTeX-Markup wie in der Quelle). Pfade relativ zum Repo.
+Kürzel: NR = notes/research, HS = notes/research/hilbert_shift_felder_2026_11_24,
+T4 = sources/research/parts/v4100-post-release-layers.tex, T5 = sources/research/parts/v5-research-layers.tex
+
+1) Register
+- qam/recipes/data/register_v5_16_0.json:155: "offset as common rotation",
+  -> Eintrag unter den Abhängigkeiten von H227, Spalte „derived“.
+- T4:10514 und T4:11886 (Zeile H227): „offset as a common rotation (r73.4)“ (Spalte hergeleitet).
+
+2) Die Begründung (H221 = Theoremlet r73.4)
+- T4:9964-9966: „A common rotation \(\chi\to\chi+\varphi\) in both sectors moves both minima \emph{exactly} by \(\varphi\), to \(\pi/12-\varphi\) and \(\pi/6-\varphi\), for every \(\varphi\) (Wolfram: slope 0, curvature 4, symbolic).  Hence the common offset is an angle; a scale does not explain it.“
+  -> Bedingte Aussage: WENN beide Sektoren gemeinsam gedreht werden, verschieben sich beide Minima gleich. Modell: Zirkulantensektor, ohne P.
+- HS/skala_zwei_sektoren_h221/Ergebnis_H221_Skala_zwei_Sektoren.md:30-32: „Was gleiche Versätze von selbst liefert, ist eine Drehung. [...] Der gemeinsame Versatz beider Sektoren ist ein Winkel, keine Skala.“
+- ebd.:39: „Gesetzt: Universalität der dimensionslosen Koeffizienten zwischen den Sektoren (|α′| gleich, Λ_s ∝ v_s); [...]“ (Zeile 40: „Zirkulantensektor, Baumniveau, K = ⅔; [...] H99.“)
+  -> Ebd. unter „Was offen bleibt“: „Der Drehwinkel φ = x selbst ist nicht hergeleitet“.
+
+3) Gesetzt-Aussagen
+- HS/delta_h168/Vorab_Notiz_H168_Skala_und_Sektoren.md:43: „Gemeinsam ist ein Versatz x, der nicht hergeleitet ist.“
+- HS/delta_h168/Ergebnis_H168_Skala_und_Sektoren.md:29-30: „Der Versatz ist eine dimensionslose Zahl (Konjugationsterm oder ein gemeinsamer Drehwinkel der Mischung), oder die Skala hängt am Sektor, Λ_s ∝ v_s.“
+- HS/zweigwahl_skalenfrei_h222/Ergebnis_H222*.md:37: „Gesetzt: das Vorzeichen des kubischen Terms (q < 0, gleich in beiden Sektoren); die gemeinsame Drehung und ihr Wert φ (H221); Zirkulantensektor, Baumniveau, K = ⅔, H99; [...]“
+- HS/massen_bilanz_h227/Ergebnis_H227_Massen_Bilanz.md:50: „Gesetzt: Brannen-Form, K = ⅔, gemeinsames φ (H221), Zweig/normale Ordnung (H222), Polmassen-Schema (H214), Mischungsdaten [...]“
+- HS/sektor_drift_h273/Ergebnis_H273_Sektor_Drift.md:78: „keine Kopplung zwischen den Sektoren außer der Setzung φ_Im = φ_Re.“; :84: „Die Kopplung der beiden Lepton-Sektoren über einen gemeinsamen Versatz ist eine Setzung, kein Gleichgewicht.“
+- T4:12084: „The binding ``common offset'' of the two lepton sectors is a setting, not an equilibrium.“
+- T4:12466: „The setting ``common offset'' of r81.4 reads: the offset is one phase of \(\mathbb C^7\) against the kernel.  A restatement, not a reason.“
+- T4:10448: „common rotation angle \(\varphi=0.0395773\) & measured input“
+- NR/Seed_Liste.md:23 und :105 (Z3: „φ | 0,0395773 | reine Messzahl“), :49 und :125 (S3: „Bäume π/6 und π/12 mit gemeinsamem Versatz“).
+- T5:4192 (H413): „a common offset is well defined only under the diagonal \(\varepsilon_{\rm Re}=\varepsilon_{\rm Im}\) of \(D_3\times D_3\)“.
+
+4) Welche Phase bei vorhandenem P? (volles Modell)
+- NR/Seed_Liste.md:300 (H495): „Beide sind an der ungestörten Form (ρ = 1, `phi_from_masses`) definiert, der volle Fit des Modells (`solve_charged`, mit P) gibt ρ und δ_e frei [...]“
+- NR/Seed_Liste.md:301 (H496): „wenn Z2 und Z3 für die gemessenen Massen, also die volle Matrix, gelesen werden [...] die Lesart ist eine Umdeutung von Z2“
+- HS/rho_folge_oder_fit_h496/Ergebnis_H496.md:25 (K4): „φ aus m_e/m_μ und K = ⅔ an der ungestörten Form (ρ = 1, P = 0) [...] P hängt von φ ab, φ nicht von (ρ, δ_e).“ (ebd.: Selbstkonsistenz-Variante x = 0,04138, „nur berichtet, kein Teil des Urteils“)
+- ebd.:26 (K5): „Keine Quelle sagt, ob Z2 für C oder für M gelesen wird.“
+- ebd.:50: „Gesetzt: die Lesart (L), dass Z2 und Z3 für die gemessenen Massen und damit für die volle Matrix M gelten.“
+- HS/z2_volle_matrix_h497/Ergebnis_H497.md:71: „Alternativ: Gilt die Koide-Bedingung für die Neutrinos (Re-Sektor) im vollen Modell ebenfalls für die volle Matrix?“
+- NR/Seed_Liste.md:302 (H497): „die Lesart ist gesetzt, von den Daten verlangt und ohne Grund aus H386“
+- T5:7354 (Theoremlet r30.6, H496): „(1) \(\varphi\) from \(m_e/m_\mu\) and \(K=\tfrac23\) at the undisturbed form (\(\rho=1\), \(P=0\))“; T5:7355: „none names \(M=C+P\)“, „No source says whether Z2 is read for C or for M.“
+
+5) Rechnung: welche Zahl hängt an welcher Größe (gemessene Polmassen; Quelle k905_out.txt, Abschnitt e)
+- Eigenwerte von M: K_M = 0,66666446341450 (K − 2/3 = −2,2e-6), Phase x_M = 0,039574625895 (die Massenphase, x_B aus H628).
+- Phase von C (ρ = 0,9993003786): x_C = 0,041229561986; K_C = 0,66620041557772 (K − 2/3 = −4,7e-4).
+- Seed-Massen (m_τ = 1776,969027 MeV): K_M = 2/3, x_M = 0,039577340701 (= x_A, Registerwert φ).
+
+6) Sachliche Feststellung (kein Urteil)
+- Hergeleitet ist nur die bedingte Aussage „gemeinsame Drehung verschiebt beide Minima gleich“ (H221/r73.4), und zwar an der ungestörten Zirkulantenform ohne P.
+- Dass es eine gemeinsame Drehung gibt (Gleichheit des Versatzes beider Sektoren), ist gesetzt (H168, H222, H227, H273, r81.4).
+- Gefunden wurde keine Stelle, die bei vorhandenem P sagt, ob „der Versatz“ die Phase von C oder die Phase der Eigenwerte von M ist, und keine, die eine der Fassungen V_A, V_C, V_S, V_Z erzwingt. H496 liest Z2/Z3 entweder für M (Lesart L, gesetzt) oder definiert φ an der ungestörten Form.
+- In der Textsuche nach „Störung“, „x_C“, „solve_charged“ und „P“ in den Ergebnisnotizen von H168, H221, H222, H227 und H273 kam nichts dazu vor.
