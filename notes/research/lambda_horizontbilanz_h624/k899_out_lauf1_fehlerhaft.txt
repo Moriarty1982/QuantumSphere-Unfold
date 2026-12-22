@@ -1,0 +1,38 @@
+=== Teil a (nicht blind, exakt) ===
+[PASS] a1 E_M/(T_H S_H) = Omega_M 
+[PASS] a2 Hauptsatz <=> Hdot = -4 pi G (rho+p) 
+[PASS] a2 H^2 = 8 pi G rho/3 + C (C frei) 
+[PASS] a3 Ereignishorizont endlich fuer C>0 Integral ab u=1: 0.909604242638896
+[PASS] a3 kein Ereignishorizont fuer C=0 
+a3: fuer C<0 kehrt die Expansion um (H=0 bei endlichem a), kein Ereignishorizont der Expansion.
+
+=== Teil b: Katalog ===
+B1 q=0                 x* = 0.666666666666667   x* - beta^2 = 0.36482
+B2 rho_M=rho_L         x* = 0.5   x* - beta^2 = 0.198153
+B3 H t = 1             x* = 0.262875350332402   x* - beta^2 = -0.0389712
+B4 R_P = R_E           x* = 0.888888888888889   x* - beta^2 = 0.587042
+B5 dS_E/dt max         x* = 0.997467988237684   x* - beta^2 = 0.695621
+B6 E_M(R_E) max        keine Loesung in u in [1e-3, 1e2]; Werte an den Raendern: -1.0, -1.0
+B7 x H^2 R_E^2 = 1     x* = 0.556083923219699   x* - beta^2 = 0.254237
+B8 x H^2 R_P^2 = 1     x* = 0.00279331159688236   x* - beta^2 = -0.299053
+B9 t = R_E             x* = 0.194635313587953   x* - beta^2 = -0.107211
+B10 R_E^2 = 1/2        x* = 0.883939893295323   x* - beta^2 = 0.582093
+Ziel beta^2 = 0.301846558335; (ln3/2)^2 = 0.301737240203; beta_S^2 = 0.301859599285
+[FAIL] b Treffer |x* - beta^2| <= 5e-4 Treffer: 0; naechster Abstand 0.0389712
+[PASS] B1 = 2/3, B2 = 1/2 (Kontrolle) 
+[PASS] B1 dS_H/dt maximal bei x = 2/3 
+Zufallskontrolle: 27 von 5000 zufaelligen Zielen in [0,2; 0,4] haben einen Katalogwert innerhalb 5e-4 (Anteil 0.0054)
+
+=== Teil d: Rueckwaertssuche bei x = beta^2 (geht nicht in das Urteil ein) ===
+H t            = 0.962445668241   naechste Katalogzahl 1 (rel. Abstand -0.03755)
+H R_E          = 1.14176091295   naechste Katalogzahl ln3 (rel. Abstand 0.03928)
+H R_P          = 3.29685118623   naechste Katalogzahl 3 (rel. Abstand 0.09895)
+R_P/R_E        = 2.88751449524   naechste Katalogzahl 3 (rel. Abstand -0.0375)
+t/R_E          = 0.842948516916   naechste Katalogzahl 1/gamma_L (rel. Abstand 0.008848)
+x H^2 R_E^2    = 0.393492601351   naechste Katalogzahl 1/2 (rel. Abstand -0.213)
+x H^2 R_P^2    = 3.28083898633   naechste Katalogzahl 3 (rel. Abstand 0.09361)
+R_E^2          = 0.910125380983   naechste Katalogzahl sqrt3/2 (rel. Abstand 0.05092)
+Treffer (rel. <= 1e-3) bei beta^2: 0 []
+Kontrolle: 466 von 5000 zufaelligen x haben mindestens einen Treffer (Anteil 0.0932), mittlere Trefferzahl 0.1054
+
+Summe: 7 PASS, 1 FAIL
