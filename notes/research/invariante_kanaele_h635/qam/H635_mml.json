@@ -1,0 +1,854 @@
+{
+ "id": "htest_h635",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H635",
+  "files": [
+   {
+    "path": "notes/research/invariante_kanaele_h635/Ergebnis_H635_Invariante_Kanaele.md",
+    "role": "ergebnis",
+    "sha256": "027ebdc756b8fda3c59f79f9f2c8b2c23ce6ba6268fb991de4617483f04e8f17"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/Vorab_H635_Invariante_Kanaele.md",
+    "role": "vorab",
+    "sha256": "e21359a3ebae47157850620ed4c98e2b3fc8da6e024f6bcb074470ecb6b6aead"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/k910_bestand.txt",
+    "role": "output",
+    "sha256": "486aa2990e5370ebfcf351a38b383c8d02d1718e0e719483adf8b740956e2c52"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+    "role": "output",
+    "sha256": "f874bade86e6ab4b1f6336115814b4b95bd9f12c93afb6bd24f42205ad0e26d1"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/k910_test_h635.py",
+    "role": "script",
+    "sha256": "74878bc2c4f653e310c7d9fc7508c597f2dbe4bfb7cabea83e39a424c9844184"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/k910b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "b84e397100aedccbde434f4cb22a71fe491ff4dfbcfb6a1cd5cab3f32cb37743"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "694a4173836b8e337994028b343bf8501c64acc7daa5495e784af89d0dbde8eb"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/k910c_nachtrag_h635.py",
+    "role": "nachtrag",
+    "sha256": "7f534ea43b7e332f0231121da8c67fe4706476868e713a652124743eb9084c22"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/k910c_out.txt",
+    "role": "nachtrag",
+    "sha256": "6496182117e11535039a3b30a0cdf80ad00ec0142074123837a52985306df81c"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/vergleich.json",
+    "role": "output",
+    "sha256": "f6dab3a8e6928cda636705c7a0bd831a6a532cbbe6bddf63fef39cfe780de491"
+   },
+   {
+    "path": "notes/research/invariante_kanaele_h635/vergleich_akte.json",
+    "role": "output",
+    "sha256": "e95019d7ece10358711897eeeb9e7aad887a9033cc43f1f3577c08c7e92e135a"
+   }
+  ],
+  "compare": [
+   {
+    "name": "S01_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S01_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S01_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S01_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S01_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S01_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S01_bY",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S01_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S01_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S01_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S01_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S01_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S02_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S02_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S02_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S02_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S02_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S02_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S02_bY",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S02_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S02_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S02_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S02_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S02_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S03_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S03_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S03_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S03_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S03_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S03_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S03_bY",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S03_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S03_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S03_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S03_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S03_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S04_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S04_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S04_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S04_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S04_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S04_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S04_bY",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S04_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S04_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S04_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S04_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S04_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S05_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S05_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S05_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S05_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S05_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S05_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S05_bY",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S05_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S05_bY = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S05_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S05_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S05_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S06_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S06_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S06_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S06_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S06_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S06_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S06_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S06_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S06_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S07_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S07_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S07_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S07_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S07_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S07_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S07_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S07_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S07_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S08_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S08_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S08_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S08_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S08_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S08_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S09_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S09_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S09_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S09_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S09_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S09_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S09_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S09_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S09_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S10_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S10_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S10_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S10_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S10_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S10_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S10_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S10_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S10_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S11_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S11_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S11_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S11_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S11_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S11_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S11_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S11_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S11_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S12_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S12_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S12_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S12_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S12_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S12_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S12_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S12_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S12_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S13_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S13_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S13_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S13_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S13_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S13_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S13_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S13_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S13_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S14_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S14_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S14_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S14_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S14_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S14_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S14_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S14_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S14_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S15_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S15_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S15_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S15_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S15_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S15_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S15_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S15_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S15_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S16_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S16_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S16_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S16_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S16_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S16_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S16_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S16_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S16_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S17_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S17_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S17_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S17_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S17_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S17_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S17_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S17_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S17_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S18_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S18_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S18_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S18_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S18_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S18_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S18_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S18_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S18_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S19_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S19_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S19_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S19_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S19_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S19_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S19_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S19_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S19_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S20_bC",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S20_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S20_bC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S20_bS",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S20_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S20_bS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "S20_K",
+    "main": {
+     "path": "notes/research/invariante_kanaele_h635/k910_out.txt",
+     "pattern": "(?m)^S20_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/invariante_kanaele_h635/k910b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= S20_K = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/invariante_kanaele_h635/Ergebnis_H635_Invariante_Kanaele.md": "b014ca3",
+    "notes/research/invariante_kanaele_h635/Vorab_H635_Invariante_Kanaele.md": "cd2026c",
+    "notes/research/invariante_kanaele_h635/k910_bestand.txt": null,
+    "notes/research/invariante_kanaele_h635/k910_out.txt": "bebc990",
+    "notes/research/invariante_kanaele_h635/k910_test_h635.py": "bebc990",
+    "notes/research/invariante_kanaele_h635/k910b_gegenprobe.wl": "bebc990",
+    "notes/research/invariante_kanaele_h635/k910b_out.txt": "bebc990",
+    "notes/research/invariante_kanaele_h635/k910c_nachtrag_h635.py": "b014ca3",
+    "notes/research/invariante_kanaele_h635/k910c_out.txt": "b014ca3",
+    "notes/research/invariante_kanaele_h635/vergleich.json": "bebc990",
+    "notes/research/invariante_kanaele_h635/vergleich_akte.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
