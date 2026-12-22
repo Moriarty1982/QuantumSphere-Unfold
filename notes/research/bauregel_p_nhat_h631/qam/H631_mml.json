@@ -1,0 +1,379 @@
+{
+ "id": "htest_h631",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H631",
+  "files": [
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/Ergebnis_H631_Bauregel_P_Nhat.md",
+    "role": "ergebnis",
+    "sha256": "ad8364b60db5f93e713e38866681af344322a441854886237fe3fb477b87981f"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/Vorab_H631_Bauregel_P_Nhat.md",
+    "role": "vorab",
+    "sha256": "250203b6c50e0534a0dc2cc8a9e518fb1522eb92bc4c619b7c2b1fac848cd86c"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906_bestand.txt",
+    "role": "output",
+    "sha256": "b15782e720f05eea34ddd37e76a60f5cfbbc2deab9403437016724774be40dfd"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+    "role": "output",
+    "sha256": "eee43a6a9d8471236652773f7a112a96a2e3d71fb48369c126bd3c02f8601ce1"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906_test_h631.py",
+    "role": "script",
+    "sha256": "f51f0eb23f306416dfc91e65c5b466dfef4122db13259078e52d2af758358dad"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "f55425a167ef0b6d4703eaaff136e20ca7e0bc7f833cb2dde5c51d2297879e68"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2594a9f6b5c3263405453377c9335ceb49c9a20d72d6ee275827acec43ba26f2"
+   },
+   {
+    "path": "notes/research/bauregel_p_nhat_h631/vergleich.json",
+    "role": "output",
+    "sha256": "fcbc06477758fe032d3c118b0641b7449d56d8b3e6714b0b9e03bc884314e4e7"
+   }
+  ],
+  "compare": [
+   {
+    "name": "x_A",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^x_A = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_A = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_C",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^x_C = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_C = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "a3_rel",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^a3: \\|\\|P\\(x_A\\) - P\\(x_C\\)\\|\\|_F / \\|\\|P\\(x_A\\)\\|\\|_F = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= a3_rel = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "a3_angle",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^a3: Winkel zwischen P\\(x_A\\) und P\\(x_C\\) = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= a3_angle = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_S",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^Fixpunkt 1: x_S = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_S = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "Fp_xS",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^Fixpunkt 1: .*Fp = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= Fp_xS = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   },
+   {
+    "name": "Fp_xA",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^F\\(x_A\\) = .*Fp\\(x_A\\) = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= Fp_xA = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   },
+   {
+    "name": "F_0",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^F\\(0\\) = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= F_0 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "F_01",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "Stetiger Ast.*F\\(0,1\\) = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= F_01 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "F_017",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "Stetiger Ast.*F\\(0,17\\) = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= F_017 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "F_02",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "Stetiger Ast.*F\\(0,2\\) = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= F_02 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "alpha_pol",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^  Polmassen: .*alpha = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= alpha_pol = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "beta_pol",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^  Polmassen: .*beta = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= beta_pol = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_nu_D1",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^x_nu\\(D1\\) = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_nu_D1 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "chi2_Ab2",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^chi2_Ab2 = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Ab2 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Cb2",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^chi2_Cb2 = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Cb2 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   },
+   {
+    "name": "chi2_Sb2",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^chi2_Sb2 = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Sb2 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   },
+   {
+    "name": "chi2_Zb2",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^chi2_Zb2 = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Zb2 = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   },
+   {
+    "name": "zR_A",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "zR_A = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= zR_A = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "zR_C",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "zR_C = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= zR_C = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "zR_S",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "zR_S = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= zR_S = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_Z",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^V_Z \\(x_MZ = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_Z = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_star",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "(?m)^x\\* = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_star = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   },
+   {
+    "name": "chi2_min",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "chi2_min = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_min = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-6"
+   },
+   {
+    "name": "x_lo",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "Delta chi2 = 1\\): \\[([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_lo = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   },
+   {
+    "name": "x_hi",
+    "main": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906_out.txt",
+     "pattern": "Delta chi2 = 1\\): \\[[0-9.]+, ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/bauregel_p_nhat_h631/k906b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_hi = ([0-9.]+[0-9])"
+    },
+    "rel": "1e-7"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/bauregel_p_nhat_h631/Ergebnis_H631_Bauregel_P_Nhat.md": "19fd58f",
+    "notes/research/bauregel_p_nhat_h631/Vorab_H631_Bauregel_P_Nhat.md": "197b18c",
+    "notes/research/bauregel_p_nhat_h631/k906_bestand.txt": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906_out.txt": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906_test_h631.py": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906b_gegenprobe.wl": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/k906b_out.txt": "cf13b08",
+    "notes/research/bauregel_p_nhat_h631/vergleich.json": "cf13b08"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
