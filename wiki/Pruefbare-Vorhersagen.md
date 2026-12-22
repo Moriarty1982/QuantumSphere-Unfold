@@ -274,3 +274,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 22.12.2026, v5-r139.** H621 (k898) als Runde v5-r139 im Companion: keine neue testbare Vorhersage (widerlegt nach Wortlaut der Vorab-Regel; aus dem Befund folgen weder $\tfrac12\ln3$ als $\beta$ noch ein Wert für eine Restkohärenz oder eine Messvorschrift für OP5). Register v5.16.0 und Seed-Liste unverändert.
 
 **Nachtrag vom 22.12.2026, v5-r140.** H622 (k896) und H623 (k897) als Runde v5-r140 im Companion: keine neue testbare Vorhersage (beide widerlegt nach Wortlaut der Vorab-Regel; $\tfrac12+4\,\mathrm{Rest}=0{,}54950$ ist nur ein weiterer Kandidat im $m_W$-Fenster ohne Grund). Register v5.16.0 und Seed-Liste unverändert.
+
+**Nachtrag vom 22.12.2026, v5-r141.** H624 (k899) als Runde v5-r141 im Companion: keine neue testbare Vorhersage (widerlegt nach Wortlaut der Vorab-Regel; aus dem Befund folgen weder ein Wert für Λ noch eine Epoche). Die Zeile zu $\Omega_M=\beta^2$ bleibt wie im Register v5.16.0, die Epoche bleibt gesetzt; Seed-Liste unverändert.
