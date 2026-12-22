@@ -1,0 +1,308 @@
+
+====================================================================================================
+k910 / H635: invariante Groesse durch die Kanaele
+====================================================================================================
+freier Arbeitsspeicher vor dem Lauf: MemAvailable 16.02 GB (free -m vor dem ersten Lauf: total 16087, available 15746 MB)
+beta_sym = 0.5494056, alpha = atan(beta_sym) = 0.502386743222, cosh 2eps = 1.864699579868
+  Start R  : b = (+1.000000000000, +0.000000000000, +0.000000000000), |b|^2 = 1.000000000000
+  Start M  : b = (+0.536279415085, +0.000000000000, +0.844040513812), |b|^2 = 1.000000000000
+  Start P  : b = (+0.000000000000, +0.000000000000, +1.000000000000), |b|^2 = 1.000000000000
+  Start T  : b = (-0.536279415085, +0.000000000000, +0.844040513812), |b|^2 = 1.000000000000
+  Start Ktr: b = (+0.360000000000, +0.480000000000, +0.800000000000), |b|^2 = 1.000000000000
+Alphabet (14): J, C, G(alpha), G(pi/12), G(pi/6), G(pi/4), G(pi/3), G(pi/2), G(2pi/3), G(x_A), G(x_S), Psi, H, B   (Woerter werden von links nach rechts angewandt)
+Kanal Psi = -e^{(2pi/3)G} auf V: max |Psi - 1| = 1.2e-16  -> Psi ist auf V die Identitaet
+Kanal G(2pi/3): max |Bloch-Matrix - 1| = 0.0e+00  -> auch die Identitaet auf Zustaenden
+
+====================================================================================================
+Teil a: Erhaltungstabelle, exakt (sympy), allgemeiner Bloch-Vektor (bC, bS, bY)
+====================================================================================================
+  Bild J        : (bC', bS', bY') = [bC, -bS, -bY]
+  Bild C        : (bC', bS', bY') = [-bC, bS, -bY]
+  Bild G(theta) : (bC', bS', bY') = [-2*bC*sin(3*theta/2)**2 + bC - bS*sin(3*theta), bC*sin(3*theta) - 2*bS*sin(3*theta/2)**2 + bS, bY]
+  Bild Psi      : (bC', bS', bY') = [bC, bS, bY]
+  Bild H        : (bC', bS', bY') = [bC, 0, 0]
+  Bild B        : (bC', bS', bY') = [bC/f, bS/f, sqrt(bY**2 + (1 - 1/f**2)*(bC**2 + bS**2))*sign(bY)]
+
+Erhaltungstabelle (Aenderung neu minus alt; f = cosh 2 eps; K = 2/(3 (1 + bS)), K unendlich bei bS = -1)
+  J         | I1: erhalten
+            | I2: erhalten
+            | I3: gebrochen: dK = 4 bS/(3 (1 - bS^2)); erhalten nur bei bS = 0
+  C         | I1: erhalten
+            | I2: erhalten
+            | I3: erhalten
+  G(theta)  | I1: erhalten
+            | I2: erhalten
+            | I3: gebrochen: dK = 2/(3 (1 + bS cos3th + bC sin3th)) - 2/(3 (1 + bS)); erhalten bei sin(3th/2) = 0 (th = 0 mod 2pi/3) oder bC cos(3th/2) = bS sin(3th/2)
+  Psi       | I1: erhalten
+            | I2: erhalten
+            | I3: erhalten (Identitaet auf V)
+  H         | I1: gebrochen: dI1 = -(bS^2 + bY^2); erhalten nur bei bS = bY = 0
+            | I2: gebrochen: dI2 = -|bY|; erhalten nur bei bY = 0
+            | I3: gebrochen: dK = 2 bS/(3 (1 + bS)); erhalten nur bei bS = 0
+  B         | I1: erhalten (|b| wird gehalten)
+            | I2: gebrochen: dI2 = sqrt(bY^2 + (bC^2 + bS^2)(1 - 1/f^2)) - |bY|; erhalten nur bei bC = bS = 0
+            | I3: gebrochen: dK = 2 bS (1 - 1/f)/(3 (1 + bS)(1 + bS/f)); erhalten nur bei bS = 0
+
+  [ok] J: (bC, -bS, -bY), in (bC, bS, b3) wie H582
+  [ok] C: (-bC, bS, -bY), in (bC, bS, b3) wie H582
+  [ok] G(theta): Drehung in (bC, bS) um 3 theta, bY fest (H582: e^{t G_dial} dreht um 2t, t = 3 theta/2)
+  [ok] Psi: Identitaet
+  [ok] H: (bC, 0, 0), K = 2/3 (k852c)
+  [ok] k852c: K = 1/(3 w0) mit w0 = (1 + bS)/2
+  [ok] I1 erhalten fuer J, C, G, Psi, B
+  [ok] I2 = |bY| erhalten fuer J, C, G, Psi
+  [ok] I3 erhalten fuer C, Psi
+  [ok] J: dK = 4 bS / (3 (1 - bS^2))
+  [ok] G: bS' - bS = 2 sin(3th/2) (bC cos(3th/2) - bS sin(3th/2))
+  [ok] H: dI1 = -(bS^2 + bY^2)
+  [ok] H: dI3 = 2 bS / (3 (1 + bS))
+  [ok] B: dI3 = 2 bS (1 - 1/f) / (3 (1 + bS) (1 + bS/f))
+  [ok] B aendert b3 am Frame R: 0 -> tanh 2eps (H582)
+
+====================================================================================================
+Teil b: Zielwerte mit Fundstelle
+====================================================================================================
+  T1 = 2/3 - K(C)                      = 4.6625108895e-04   (notes/research/defizit_re_sektor_h630/k905_out.txt Z. 237)
+  T2 = 2/3 - K(M)                      = 2.2032521666e-06   (notes/research/defizit_re_sektor_h630/k905_out.txt Z. 236)
+  T3 = (x_S - x_A)/x_S                 = 4.3674858849e-02   (notes/research/bauregel_p_nhat_h631/k906_out.txt Z. 5; notes/research/bauregel_p_nhat_h631/k906_out.txt Z. 39)
+  T4 = (beta_sym - 1/2 ln3)/beta_sym   = 1.8109868844e-04   (notes/research/hilbert_shift_felder_2026_11_24/trennung_zwei_zahlen_h491/k722_out.txt Z. 32)
+  T5 = 2/9 - delta*                    = 1.7514912221e-07   (notes/research/hilbert_shift_felder_2026_11_24/abstand_zwei_neuntel_h495/k726_out.txt Z. 7)
+  T6 = gamma_W/6 - Z3                  = 1.9638902340e-06   (notes/research/versatz_gamma_wand_h634/k909_out.txt Z. 24)
+
+Woerter: 2954 (14 + 196 + 2744); jeder Schritt = letzter Buchstabe eines Praefixes, jedes Praefix einmal gezaehlt.
+Mangel der Vorab-Notiz: 'Delta I' ist nicht definiert (gegen Vorschritt oder gegen Start); gewaehlt: Aenderung im Schritt.
+Mangel der Vorab-Notiz: 'v > 0' ohne Rundungsschwelle; gewaehlt: v > 1e-12.
+Mangel der Vorab-Notiz: Vorzeichen von b_y in B bei b_y = 0 nicht festgelegt; gewaehlt: + (wie k855, b3 >= 0).
+Schritte mit Aenderung (4 Frames): 6356; Werte v: 12816; verschiedene Werte: 987; Schrittenden mit K = unendlich (b_S = -1): 130
+  K unendlich, kuerzeste Faelle: R: G(pi/2); R: J.G(pi/2); R: C.G(pi/6); R: G(pi/6).J; R: G(pi/6).G(pi/3); R: G(pi/4).G(pi/4); R: G(pi/3).G(pi/6); R: G(pi/2).C
+  kleinster relativer Abstand zweier als verschieden gezaehlter Werte: 8.03e-06
+
+====================================================================================================
+Teil b: Treffer (|v/T - 1| <= 0,01)
+====================================================================================================
+N_real = 0
+Eingebaute Treffer (T3, alle Woerter mit x_A/x_S; zaehlen nicht): 1
+  v = 4.400997168909e-02  Start M, Wort G(x_S).G(x_S).B, Groesse |I3-2/3|; v/T3 - 1 = +0.007673; Vorkommen 3
+
+Nullmodell (Saat 635, 2000 Saetze, 6 Ziele log-gleich in [1e-7; 1e-1]): Trefferzahl Mittel 3.319, Median 2.0, max 20
+p = Anteil mit >= N_real = 0 Treffern: 1.0000
+Mangel der Vorab-Notiz: ob die x_A/x_S-Ausnahme auch im Nullmodell (dritte Stelle) gilt, ist offen; Hauptwert ohne Ausnahme; mit Ausnahme p = 1.0000 (Mittel 2.864)
+N_real = 0
+p_null = 1.0000
+
+====================================================================================================
+Teil b, Zusatz ohne Kriterium: 15 kleinste positive Werte v (4 Frames)
+====================================================================================================
+   1. v = 2.238719346137e-05  Start M, Wort G(alpha).B.G(x_S), Groesse |dI3|; Vorkommen 2
+   2. v = 2.933848337094e-05  Start M, Wort G(alpha).G(x_S), Groesse |dI3|; Vorkommen 12
+   3. v = 3.229831255008e-05  Start R, Wort G(alpha).G(x_S), Groesse |dI3|; Vorkommen 7
+   4. v = 5.864401161004e-05  Start M, Wort G(alpha).B.G(x_A), Groesse |dI3|; Vorkommen 2
+   5. v = 7.295513747330e-05  Start T, Wort G(alpha).B.G(x_S), Groesse |dI3|; Vorkommen 2
+   6. v = 7.685012129105e-05  Start M, Wort G(alpha).G(x_A), Groesse |dI3|; Vorkommen 12
+   7. v = 8.459918269099e-05  Start R, Wort G(alpha).G(x_A), Groesse |dI3|; Vorkommen 7
+   8. v = 1.911459883688e-04  Start T, Wort G(alpha).B.G(x_A), Groesse |dI3|; Vorkommen 2
+   9. v = 3.201450930284e-04  Start T, Wort G(alpha).G(x_S), Groesse |dI3|; Vorkommen 10
+  10. v = 8.154756020209e-04  Start M, Wort G(pi/6).B.G(x_A), Groesse |dI3|; Vorkommen 4
+  11. v = 8.389929463564e-04  Start T, Wort G(alpha).G(x_A), Groesse |dI3|; Vorkommen 10
+  12. v = 8.916942674698e-04  Start M, Wort G(pi/6).B.G(x_S), Groesse |dI3|; Vorkommen 4
+  13. v = 1.069112897010e-03  Start M, Wort G(pi/6).G(x_A), Groesse |dI3|; Vorkommen 28
+  14. v = 1.112792304465e-03  Start M, Wort G(alpha).G(alpha).G(x_S), Groesse |I3-2/3|; Vorkommen 3
+  15. v = 1.116519667948e-03  Start T, Wort G(alpha).G(alpha).G(x_S), Groesse |I3-2/3|; Vorkommen 3
+
+====================================================================================================
+Teil b, Zusatz ohne Kriterium: naechstliegender Wert je Ziel
+====================================================================================================
+  T1 = 2/3 - K(C)                     : v = 3.201450930284e-04  Start T, Wort G(alpha).G(x_S), Groesse |dI3|; rel. Abstand v/T - 1 = -0.313363
+nearest_1 = 3.20145093028357e-04
+  T2 = 2/3 - K(M)                     : v = 2.238719346137e-05  Start M, Wort G(alpha).B.G(x_S), Groesse |dI3|; rel. Abstand v/T - 1 = +9.160976
+nearest_2 = 2.23871934613706e-05
+  T3 = (x_S - x_A)/x_S                : v = 4.400997168909e-02  Start M, Wort G(x_S).G(x_S).B, Groesse |I3-2/3|; rel. Abstand v/T - 1 = +0.007673
+nearest_3 = 4.40099716890902e-02
+     ohne x_A/x_S-Woerter             : v = 4.248746801822e-02  Start M, Wort G(alpha).G(alpha), Groesse |I3-2/3|; v/T - 1 = -0.027187
+  T4 = (beta_sym - 1/2 ln3)/beta_sym  : v = 1.911459883688e-04  Start T, Wort G(alpha).B.G(x_A), Groesse |dI3|; rel. Abstand v/T - 1 = +0.055480
+nearest_4 = 1.91145988368779e-04
+  T5 = 2/9 - delta*                   : v = 2.238719346137e-05  Start M, Wort G(alpha).B.G(x_S), Groesse |dI3|; rel. Abstand v/T - 1 = +126.817903
+nearest_5 = 2.23871934613706e-05
+  T6 = gamma_W/6 - Z3                 : v = 2.238719346137e-05  Start M, Wort G(alpha).B.G(x_S), Groesse |dI3|; rel. Abstand v/T - 1 = +10.399412
+nearest_6 = 2.23871934613706e-05
+
+Kontrollzustand (kein Kriterium): verschiedene Werte 770, K unendlich 0; Werte innerhalb 1 % eines Ziels: 0
+
+====================================================================================================
+Teil c: Lage der vier Frame-Spuren (kein Kriterium)
+====================================================================================================
+Mangel der Vorab-Notiz: 'Lage der Spuren' kann Endpunkt oder ganze Spur meinen; Hauptzaehlung Endpunkt nach dem Wort,
+zusaetzlich die ganze Spur (alle Schritte 1..n, dieselbe Operation).  'gespiegelt' = genau EIN Vorzeichenwechsel.
+  Paar (M,T), Endpunkt  : gleich 58, gespiegelt 1041 (Koordinate: {'b_C': 689, 'b_S': 352}), anders 1855
+  Paar (M,T), ganze Spur: gleich 0, gespiegelt 527 (Koordinate: {'b_C': 399, 'b_S': 128}), anders 2427
+  Paar (R,P), Endpunkt  : gleich 58, gespiegelt 0 (Koordinate: {}), anders 2896
+  Paar (R,P), ganze Spur: gleich 0, gespiegelt 0 (Koordinate: {}), anders 2954
+
+--- Bloch-Vektor b (mit Vorzeichen von b_y)
+Woerter mit gemeinsamem Endpunkt aller vier Frames: 58  (Laenge 1/2/3 = 0/2/56, davon mit H 58, mit B 6)
+   Punkt (0.0, 0.0, 0.0): 58 Woerter, z. B. G(pi/6).H; G(pi/2).H; J.G(pi/6).H; J.G(pi/2).H
+   kuerzeste (Laenge <= 2): G(pi/6).H; G(pi/2).H
+Frame -> anderer Frame: 251 (Wort, Start)-Faelle, Paare: 4
+   M -> T: 78 Woerter (Laenge 1/2/3 = 1/10/67, davon mit H 0, mit B 0); kuerzeste: G(pi/3); vorkommende Buchstaben: J, C, G(pi/12), G(pi/6), G(pi/4), G(pi/3), G(pi/2), G(2pi/3), Psi
+   T -> M: 78 Woerter (Laenge 1/2/3 = 1/10/67, davon mit H 0, mit B 0); kuerzeste: G(pi/3); vorkommende Buchstaben: J, C, G(pi/12), G(pi/6), G(pi/4), G(pi/3), G(pi/2), G(2pi/3), Psi
+   R -> M: 50 Woerter (Laenge 1/2/3 = 1/6/43, davon mit H 10, mit B 50); kuerzeste: B; vorkommende Buchstaben: J, C, G(pi/6), G(pi/3), G(pi/2), G(2pi/3), Psi, H, B
+   R -> T: 45 Woerter (Laenge 1/2/3 = 0/3/42, davon mit H 5, mit B 45); kuerzeste: C.B; G(pi/3).B; B.G(pi/3); vorkommende Buchstaben: J, C, G(pi/12), G(pi/6), G(pi/4), G(pi/3), G(pi/2), G(2pi/3), Psi, H, B
+
+--- Woerterbuch (b_C, b_S, b3 = |b_y|)
+Woerter mit gemeinsamem Endpunkt aller vier Frames: 58  (Laenge 1/2/3 = 0/2/56, davon mit H 58, mit B 6)
+   Punkt (0.0, 0.0, 0.0): 58 Woerter, z. B. G(pi/6).H; G(pi/2).H; J.G(pi/6).H; J.G(pi/2).H
+   kuerzeste (Laenge <= 2): G(pi/6).H; G(pi/2).H
+Frame -> anderer Frame: 395 (Wort, Start)-Faelle, Paare: 4
+   M -> T: 137 Woerter (Laenge 1/2/3 = 2/16/119, davon mit H 0, mit B 0); kuerzeste: C; G(pi/3); vorkommende Buchstaben: J, C, G(alpha), G(pi/12), G(pi/6), G(pi/4), G(pi/3), G(pi/2), G(2pi/3), G(x_A), G(x_S), Psi
+   T -> M: 137 Woerter (Laenge 1/2/3 = 2/16/119, davon mit H 0, mit B 0); kuerzeste: C; G(pi/3); vorkommende Buchstaben: J, C, G(alpha), G(pi/12), G(pi/6), G(pi/4), G(pi/3), G(pi/2), G(2pi/3), G(x_A), G(x_S), Psi
+   R -> M: 63 Woerter (Laenge 1/2/3 = 1/7/55, davon mit H 11, mit B 63); kuerzeste: B; vorkommende Buchstaben: J, C, G(pi/6), G(pi/3), G(pi/2), G(2pi/3), Psi, H, B
+   R -> T: 58 Woerter (Laenge 1/2/3 = 0/4/54, davon mit H 6, mit B 58); kuerzeste: C.B; G(pi/3).B; B.C; B.G(pi/3); vorkommende Buchstaben: J, C, G(pi/12), G(pi/6), G(pi/4), G(pi/3), G(pi/2), G(2pi/3), Psi, H, B
+
+====================================================================================================
+Teil d: Lepton-Spur (Zusatz ohne Kriterium)
+====================================================================================================
+x_A = 0.03957734070128, x_C = 0.04122956198630, x_S = 0.04138481673048  (Polmassen, Funktionen nach k525/k906)
+Im-Sektor (Phase = Brannen-Phase der Eigenwerte, K = Summe r^2/(Summe r)^2; P mit x_A):
+  Baum            : Phase = 0.261799387799, K = 0.66666666666667, K - 2/3 = +0.000000e+00
+  Kern C          : Phase = 0.220569825813, K = 0.66620041557772, K - 2/3 = -4.662511e-04
+  volle Matrix M  : Phase = 0.222224761904, K = 0.66666446341450, K - 2/3 = -2.203252e-06
+Re-Sektor (delta_nu = pi/6 - x, Eigenwerte von N-hat(pi/6 - x), Bit sb = +1, K = 2/3):
+  Baum            : Phase = 0.523598775598 (pi/6 - x = 0.523598775598), K = 0.66666666666667, K - 2/3 = +0.00e+00
+  x_A             : Phase = 0.484021434897 (pi/6 - x = 0.484021434897), K = 0.66666666666667, K - 2/3 = +1.11e-16
+  x_C             : Phase = 0.482369213612 (pi/6 - x = 0.482369213612), K = 0.66666666666667, K - 2/3 = +0.00e+00
+  x_S             : Phase = 0.482213958868 (pi/6 - x = 0.482213958868), K = 0.66666666666667, K - 2/3 = +1.11e-16
+Schrittvektoren:
+  Baum -> Kern C: dPhase = -0.041229561986, dK = -4.662511e-04, dK/dPhase = +1.13086598e-02
+  Kern C -> volle Matrix M: dPhase = +0.001654936091, dK = +4.640478e-04, dK/dPhase = +2.80402270e-01
+  Baum -> volle Matrix M: dPhase = -0.039574625895, dK = -2.203252e-06, dK/dPhase = +5.56733542e-05
+  Im: Verhaeltnis dPhase(Baum->C)/dPhase(C->M) = -24.91308408, dK(Baum->C)/dK(C->M) = -1.00474790
+  Baum -> x_A: dPhase = -0.039577340701, dK = +0.000000e+00, dK/dPhase = -0.00000000e+00
+  x_A -> x_C: dPhase = -0.001652221285, dK = +0.000000e+00, dK/dPhase = -0.00000000e+00
+  x_C -> x_S: dPhase = -0.000155254744, dK = +0.000000e+00, dK/dPhase = -0.00000000e+00
+  Baum -> x_C: dPhase = -0.041229561986, dK = +0.000000e+00, dK/dPhase = -0.00000000e+00
+  Baum -> x_S: dPhase = -0.041384816730, dK = +0.000000e+00, dK/dPhase = -0.00000000e+00
+d_phase_C = 0.22056982581285
+d_K_C = 0.66620041557772
+d_phase_M = 0.22222476190403
+d_K_M = 0.66666446341450
+d_x_C = 0.04122956198630
+d_x_S = 0.04138481673048
+
+====================================================================================================
+Stichprobe fuer die Wolfram-Gegenprobe: 20 feste Spuren (Endpunkt und K)
+====================================================================================================
+  S01: Start R, Wort B
+S01_bC = 0.536279415084675
+S01_bS = 0.000000000000000
+S01_bY = 0.844040513812245
+S01_K = 0.666666666666667
+  S02: Start M, Wort B
+S02_bC = 0.287595611043561
+S02_bS = 0.000000000000000
+S02_bY = 0.957751932657137
+S02_K = 0.666666666666667
+  S03: Start T, Wort H
+S03_bC = -0.536279415084675
+S03_bS = 0.000000000000000
+S03_bY = 0.000000000000000
+S03_K = 0.666666666666667
+  S04: Start M, Wort G(alpha)
+S04_bC = 0.034103700611299
+S04_bS = 0.535193935548765
+S04_bY = 0.844040513812245
+S04_K = 0.434255667137170
+  S05: Start R, Wort G(pi/12)
+S05_bC = 0.707106781186547
+S05_bS = 0.707106781186547
+S05_bY = 0.000000000000000
+S05_K = 0.390524291751270
+  S06: Start M, Wort B.H
+S06_bC = 0.287595611043561
+S06_bS = 0.000000000000000
+S06_bY = 0.000000000000000
+S06_K = 0.666666666666667
+  S07: Start T, Wort B.G(alpha).B
+S07_bC = -0.009808074616153
+S07_bS = -0.153919426920956
+S07_bY = 0.988034721904371
+S07_K = 0.787947020507211
+  S08: Start R, Wort G(pi/6).J
+S08_bC = 0.000000000000000
+S08_bS = -1.000000000000000
+S08_bY = 0.000000000000000
+S08_K = inf
+  S09: Start M, Wort G(pi/3)
+S09_bC = -0.536279415084675
+S09_bS = 0.000000000000000
+S09_bY = 0.844040513812245
+S09_K = 0.666666666666667
+  S10: Start P, Wort G(x_A).B
+S10_bC = 0.000000000000000
+S10_bS = 0.000000000000000
+S10_bY = 1.000000000000000
+S10_K = 0.666666666666667
+  S11: Start P, Wort G(x_S).H
+S11_bC = 0.000000000000000
+S11_bS = 0.000000000000000
+S11_bY = 0.000000000000000
+S11_K = 0.666666666666667
+  S12: Start T, Wort J.G(pi/4).B
+S12_bC = 0.203360806808391
+S12_bS = -0.203360806808391
+S12_bY = -0.957751932657137
+S12_K = 0.836848942864300
+  S13: Start M, Wort C.G(2pi/3).Psi
+S13_bC = -0.536279415084675
+S13_bS = 0.000000000000000
+S13_bY = -0.844040513812245
+S13_K = 0.666666666666667
+  S14: Start R, Wort B.G(x_S).B
+S14_bC = 0.285381910330293
+S14_bS = 0.035614614244046
+S14_bY = 0.957751932657137
+S14_K = 0.643740110942047
+  S15: Start T, Wort G(alpha).G(x_A).H
+S15_bC = 0.029531864161456
+S15_bS = 0.000000000000000
+S15_bY = 0.000000000000000
+S15_K = 0.666666666666667
+  S16: Start P, Wort B.J.B
+S16_bC = 0.000000000000000
+S16_bS = 0.000000000000000
+S16_bY = -1.000000000000000
+S16_K = 0.666666666666667
+  S17: Start M, Wort G(pi/2).B.C
+S17_bC = 0.000000000000000
+S17_bS = -0.287595611043561
+S17_bY = -0.957751932657137
+S17_K = 0.935798090243702
+  S18: Start T, Wort H.G(pi/12).B
+S18_bC = -0.203360806808391
+S18_bS = -0.203360806808391
+S18_bY = 0.452641553054999
+S18_K = 0.836848942864300
+  S19: Start R, Wort G(x_A).G(x_S).G(alpha)
+S19_bC = -0.178292009434351
+S19_bS = 0.983977621377570
+S19_bY = 0.000000000000000
+S19_K = 0.336025295589659
+  S20: Start Ktr, Wort B.G(pi/4).H
+S20_bC = -0.318533721254389
+S20_bS = 0.000000000000000
+S20_bY = 0.000000000000000
+S20_K = 0.666666666666667
+
+Grafik: k910_spuren.png
+
+====================================================================================================
+Abgleich mit der Wolfram-Gegenprobe (k910b_out.txt)
+====================================================================================================
+Spuren: 80 von 80 Werten verglichen, groesste Abweichung |Python - Wolfram| = 7.77e-16 (S04_bS)
+Wolfram-Tabelle Teil a (a_wolfram): True
+
+====================================================================================================
+Kriterien
+====================================================================================================
+PASS  a: Erhaltungstabelle in sympy und Wolfram gleich und H582/k852c reproduziert
+FAIL  b: N_real = 0 >= 1 und p = 1.0000 <= 0,01
+----   c und d: ohne Kriterium (Bericht oben).  e: Bestandsfrage, nicht Teil dieser Rechnung.

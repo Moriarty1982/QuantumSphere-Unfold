@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H635 (k910), Runde v5-r152 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Urteil und Nachtrag k910c; Vorwissen-Suche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki, PR) Claude Sonnet, Subagenten; Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H635 (Idee des Autors: eine invariante Größe durch die Kanäle führen) **nur umbenannt nach Wortlaut der Vorab-Regel** (a erfüllt, b und e nicht erfüllt): Reinheit bricht nur im HC-Schritt, K = ⅔ von einem Frame aus nur unter dem Fluss der Uhr (Rückkehr bei Vielfachen von 60°), die vier Frame-Spuren sind eine Spur in vier Maßstäben 1, 1/γ_L, 0, −1/γ_L; 0 Treffer bei den bekannten Resten (p = 1), ohne x_A/x_S im Wort kein Bruch unter 4·10⁻³. Vorab cd2026c, Rechnung bebc990, Ergebnis b014ca3. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** Bestandsstellen `k910_bestand.txt`, README, QAM-Akte mit MMA-Quittung `continue` (vergleicht 64 der 79 Paare aus `vergleich.json`, Grenze des Rezepts; Auszug `vergleich_akte.json`), Runde v5-r152 (`sec:v5-r152-invariant-through-channels`, ohne eigene Rechnung, LaTeX nicht gebaut), Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht geändert (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H636, k911, v5-r153 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Mögliche Folgetests (nicht gewählt):** Gleichung, deren Lösung der Versatz ist (x_S liegt 4,4 % über x_A, H631); dieselbe Sonde mit der Monodromie der Wand (D1, DW) und dem umgekehrten Schub; JUNO-Vorhersage für R vorab festschreiben (H630/H631); Wand als Quelle des Reservoirs (r28.2(c)).
+
 ## 22.12.2026 · H634 (k909), Runde v5-r151 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
