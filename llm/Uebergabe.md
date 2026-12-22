@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H622 (k896), H623 (k897), Runde v5-r140 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude-opus-5-5, Cloud-Thread) für Vorab, Rechnung, Urteil und Runde; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H622 (Idee des Autors: Reste als Abfluss über imaginäre Massen) **widerlegt** nach Wortlaut: Abfluss ohne Schwelle echt, Kanal selbst instabil, 0/24 Treffer. H623 (Karte des Autors: β − ½ gegen 4 × Rest) **widerlegt** nach Wortlaut: 3,99202 ± 0,00075, 10,6σ neben 4 bei exaktem β_sym, Nullmodell p_global 0,43/0,085. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** Tests in PR #1030 und #1031 (gemergt, Issue #17 kommentiert). Runde v5-r140 (`sec:v5-r140-imaginary-outflow-factor-four`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r140_abfluss_imaginaer_faktor_vier/`, Katalog, AGENTS.md, Wiki. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H624 (für die √3-Frage vorgesehen), k899, v5-r141 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** Abfluss über einen kosmologischen Horizont (Geometrie legt die Stärke fest), bisher nicht gerechnet. Bestandsaufnahme der Suchorte in den Projektdateien (`blinder-fleck-ops/Suchorte_der_OPs_2026_12_21.md`).
+
 ## 22.12.2026 · H621 (k898), Runde v5-r139 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Ausführung (Gegenprobe, QAM-Akte, Runde, Buchführung) Claude Sonnet; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
