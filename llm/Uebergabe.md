@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H637 (k912), Runde v5-r154 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Urteil, Ergebnis-Notiz und Bild; Bestandssuche, Rechnung/Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki, PR) Claude Sonnet 5.6, Subagenten (Buchführung mit niedriger Rechenstufe); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H637 (Idee des Autors: drei HC-Klassen und drei Kopien) **trägt teilweise nach Wortlaut der Vorab-Regel** (a, b1 und c erfüllt; b2, b3 und d nicht erfüllt); zur Zahl drei **nur umbenannt**, die Zählung im Turm **hergeleitet und blind bestätigt**: Abschluss ⇔ s̄² = s; Kopien 4^R − 1 mit R = 2^(n−4) (3, 15, 255, 65 535), davon 3^R oktonionisch; HS(6) genau 255 = 12 + 54 + 108 + 81; HC-Gruppe Ordnung 16 ohne Dreier-Element. Vorab 0eec770, Rechnung 2b54345, Ergebnis 38f94cc. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (52 Wertepaare), Runde v5-r154 (`sec:v5-r154-hc-classes-three-copies`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r154_hc_klassen_kopien/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, offener PR gegen main („ready for review“), nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H637, k912, v5-r154. **Nächste freie Nummern:** H638, k913, v5-r155 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Auswahlkarte für H638. Mögliche Folgetests aus der Ergebnis-Notiz: die 30° des Re-Sektors als Klassen-Achse (Risiko bloßer Umbenennung hoch); der Satz zum Turm (4^R − 1) mit Beweis in Lean und Literaturprüfung; dieselbe Zählung für nur farbstabile Unteralgebren.
+
 ## 22.12.2026 · H636 (k911), Runde v5-r153 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread, Denktiefe „max“) für Hypothese, Vorab-Kriterien, Urteil und Ergebnis-Notiz; zwei Bestandssuchen, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki, PR) Claude Sonnet 5.6, Subagenten (Standard, Buchführung niedrig); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.

@@ -1,0 +1,755 @@
+{
+ "id": "htest_h637",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H637",
+  "files": [
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/Ergebnis_H637_HC_Klassen_Kopien.md",
+    "role": "ergebnis",
+    "sha256": "5898cd09f020b2e9f6c17bda72dfdffba4d25ab32d71450a9d58a3e57ccd867f"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/Vorab_H637_HC_Klassen_Kopien.md",
+    "role": "vorab",
+    "sha256": "aac23f41c0b95223a06684dff71fee1bc0b425df123b943bdece072d7dd46df6"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/k912_bild.py",
+    "role": "script",
+    "sha256": "410a2579ddadd0bc775708d7b28fbeb59dcd9c704785cc742f94b1a65378d70c"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/k912_bilddaten.json",
+    "role": "output",
+    "sha256": "c724de90f72c94ca3532bbd6d26c304b269e22ae4900598cd86d7b9b111e3e96"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/k912_kopien_n6.csv",
+    "role": "output",
+    "sha256": "b50ac269e28d9a82613c8e1351a2bca0ec82a0dfc79d2d3d5364457cb88b8605"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+    "role": "output",
+    "sha256": "baf9df42de27e3dcc483703dd19846d48af1e0c980d7304d089ee58644c76baf"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/k912_test_h637.py",
+    "role": "script",
+    "sha256": "ac997419dcdccfdc38f938a5bf5dc3ef3998e1d54476fdfb123feb41fae7b37c"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/k912b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "77726885cc7ffe4b83abc9ada93ffebbe155061b43c1c0c42f4d52d73ed4e7fa"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "01578f6a68ab21a4895becc271c14d78ca236b89c26870aafe37f2487ff37e68"
+   },
+   {
+    "path": "notes/research/hc_klassen_kopien_h637/vergleich.json",
+    "role": "output",
+    "sha256": "2876e5a3ba9b00e3b1d1e4e015bac091002a2110aa5e36e20a00e59d3b35c102"
+   }
+  ],
+  "compare": [
+   {
+    "name": "N_4",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_5",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_6",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_4_r1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_4_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_4_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_5_r1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_5_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_5_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_5_r2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_5_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_5_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_6_r1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_6_r2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_6_r3",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "N_6_r4",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^N_6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= N_6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "OKT_4",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^OKT_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= OKT_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "OKT_5",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^OKT_5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= OKT_5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "OKT_6",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^OKT_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= OKT_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "LAMBDA_4_r1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^LAMBDA_4_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= LAMBDA_4_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "LAMBDA_5_r1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^LAMBDA_5_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= LAMBDA_5_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "LAMBDA_5_r2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^LAMBDA_5_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= LAMBDA_5_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "LAMBDA_6_r1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^LAMBDA_6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= LAMBDA_6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "LAMBDA_6_r2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^LAMBDA_6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= LAMBDA_6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "LAMBDA_6_r3",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^LAMBDA_6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= LAMBDA_6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "LAMBDA_6_r4",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^LAMBDA_6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= LAMBDA_6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "F_ABWEICHUNGEN_n4",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^F_ABWEICHUNGEN_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= F_ABWEICHUNGEN_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "F_ABWEICHUNGEN_n5",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^F_ABWEICHUNGEN_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= F_ABWEICHUNGEN_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "F_ABWEICHUNGEN_n6",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^F_ABWEICHUNGEN_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= F_ABWEICHUNGEN_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "F_ABWEICHUNGEN_n7",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^F_ABWEICHUNGEN_n7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= F_ABWEICHUNGEN_n7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "RE_S_0",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^RE_S_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= RE_S_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "IM_S_0",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^IM_S_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= IM_S_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "RE_S_1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^RE_S_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= RE_S_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "IM_S_1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^IM_S_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= IM_S_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "RE_S_2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^RE_S_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= RE_S_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "IM_S_2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^IM_S_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= IM_S_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "BEZUG_0",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^BEZUG_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= BEZUG_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "BEZUG_1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^BEZUG_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= BEZUG_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "BEZUG_2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^BEZUG_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= BEZUG_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "BEZUG_3",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^BEZUG_3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= BEZUG_3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "BEZUG_4",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^BEZUG_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= BEZUG_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "BEZUG_5",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^BEZUG_5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= BEZUG_5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "GRUPPE_ORDNUNG_auf_S",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^GRUPPE_ORDNUNG_auf_S = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= GRUPPE_ORDNUNG_auf_S = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "GRUPPE_ORDNUNG_Ebene",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^GRUPPE_ORDNUNG_Bild_Richtungsebene_Vektoren = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= GRUPPE_ORDNUNG_Ebene = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "GRUPPE_ORDNUNG_Geraden",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^GRUPPE_ORDNUNG_auf_Geraden = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= GRUPPE_ORDNUNG_Geraden = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_X_0",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_X_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= FIX_X_0 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_X_1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_X_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= FIX_X_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_S_ANZAHL",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_S_ANZAHL = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?s)Aufruf 3 KORRIGIERT.*?\\nDuring evaluation of In\\[1\\]:= FIX_S_ANZAHL = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_S_0_RE",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_S_0_RE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?s)Aufruf 3 KORRIGIERT.*?\\nDuring evaluation of In\\[1\\]:= FIX_S_0_RE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_S_0_IM",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_S_0_IM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?s)Aufruf 3 KORRIGIERT.*?\\nDuring evaluation of In\\[1\\]:= FIX_S_0_IM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_S_1_RE",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_S_1_RE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?s)Aufruf 3 KORRIGIERT.*?\\nDuring evaluation of In\\[1\\]:= FIX_S_1_RE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_S_1_IM",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_S_1_IM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?s)Aufruf 3 KORRIGIERT.*?\\nDuring evaluation of In\\[1\\]:= FIX_S_1_IM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "FIX_S_3_RE",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^FIX_S_3_RE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?s)Aufruf 3 KORRIGIERT.*?\\nDuring evaluation of In\\[1\\]:= FIX_S_3_RE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "ANTEIL_Paar",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^ANTEIL_Paar = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= ANTEIL_Paar = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "ALT_NULL_n6_r1",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^ALT_NULL_n6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= ALT_NULL_n6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "ALT_NULL_n6_r2",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^ALT_NULL_n6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= ALT_NULL_n6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "ALT_NULL_n6_r3",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^ALT_NULL_n6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= ALT_NULL_n6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "ALT_NULL_n6_r4",
+    "main": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912_out.txt",
+     "pattern": "(?m)^ALT_NULL_n6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/hc_klassen_kopien_h637/k912b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= ALT_NULL_n6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/hc_klassen_kopien_h637/Ergebnis_H637_HC_Klassen_Kopien.md": "38f94cc",
+    "notes/research/hc_klassen_kopien_h637/Vorab_H637_HC_Klassen_Kopien.md": "0eec770",
+    "notes/research/hc_klassen_kopien_h637/k912_bild.py": "38f94cc",
+    "notes/research/hc_klassen_kopien_h637/k912_bilddaten.json": "2b54345",
+    "notes/research/hc_klassen_kopien_h637/k912_kopien_n6.csv": "2b54345",
+    "notes/research/hc_klassen_kopien_h637/k912_out.txt": "2b54345",
+    "notes/research/hc_klassen_kopien_h637/k912_test_h637.py": "2b54345",
+    "notes/research/hc_klassen_kopien_h637/k912b_gegenprobe.wl": "2b54345",
+    "notes/research/hc_klassen_kopien_h637/k912b_out.txt": "2b54345",
+    "notes/research/hc_klassen_kopien_h637/vergleich.json": "2b54345"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}

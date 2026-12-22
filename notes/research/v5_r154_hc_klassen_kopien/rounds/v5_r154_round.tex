@@ -1,0 +1,117 @@
+\clearpage
+\section*{v5-r154 HC classes and the three copies; counting copies in the tower}
+\addcontentsline{toc}{section}{v5-r154 HC classes and the three copies; counting copies in the tower}
+\label{sec:v5-r154-hc-classes-three-copies}
+
+\paragraph{Purpose.}
+Test H637 follows an idea of the author of 22 December 2026: the HC distinguishes three classes \(-1,0,+1\), and perhaps there
+are exactly three copies for that reason. The test asks whether the class enters the copies and whether the number three follows
+from the three classes, and it counts the copies in the Cayley--Dickson tower. It is recorded here as it stands. The layer
+contains no computation of its own. No new data enter, no row of the register moves and no Seed-list entry falls. Earlier layers
+and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r154 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r154.1: HC classes and the copies (H637)}
+\label{subsec:v5-r154-h637}
+
+\paragraph{Test H637 / v5-r154.1 (k912, idea of the author; folder \texttt{notes/\allowbreak research/\allowbreak hc\_\allowbreak klassen\_\allowbreak kopien\_\allowbreak h637/}; advance note commit 0eec770 before the calculation, calculation commit 2b54345, result commit 38f94cc; 22 December 2026). Partly met by the wording of the advance rule (a, b1 and c met; b2, b3 and d not met); as to the number three only renamed, the count in the tower derived and confirmed blind. Partly blind.}
+\emph{Blindness.} Mostly not blind: criteria a, b1, b2, b3, the structure behind c and the expected verdict were fixed by a hand
+calculation before the advance note. Blind are c3, c4, the level HS(7) and the exact recomputation.
+
+\emph{Set-up.} Cayley--Dickson product \((a,b)(c,d)=(ac-\bar d b,\;da+b\bar c)\); \(A_n\) has dimension \(2^n\) with
+\(m=2^{n-3}\) octonion blocks, and \(G_2\) acts blockwise. For a unit vector \(v\in\mathbb R^m\) let
+\(O_v=\mathrm{span}\{1\}\oplus\mathrm{Im}\,\mathbb O\otimes v\). A copy (convention of H138) is a closed \(O_v\), counted as the
+line \(\pm v\); subalgebras of the core \(\mathrm{span}\{e_{8j}\}\) are not counted.
+
+\emph{Direction algebra.} By \(G_2\)-equivariance, for \(p,q\in\mathrm{Im}\,\mathbb O\),
+\[
+(p\otimes v)(q\otimes w)=(p\cdot q)\,\kappa_n(v,w)+(p\times q)\otimes M_n(v,w),
+\]
+with \(\kappa_n(v,w)\) in the core, \(\kappa_n(v,v)=-|v|^2\), and \(M_n\) bilinear on \(\mathbb R^m\). Hence \(O_v\) is closed iff
+\(M_n(v,v)=\lambda v\). The doubling formula gives the recursion
+\[
+M_{n+1}\big((v,v'),(w,w')\big)=\big(M_n(v,w)-M_n(w',v'),\;-M_n(w',v)-M_n(v',w)\big),\qquad M_3(v,w)=vw .
+\]
+By induction \(M_n(\mathcal Z,\mathcal W)=(\mathcal Z\mathcal W)^{*}\) in the multicomplex numbers \(\mathbb C_{n-3}\) (commuting
+units \(i_1,\dots,i_{n-3}\); \({}^{*}\) conjugates all units); for the sedenions \(M_4(z,w)=\overline{zw}\). In the standard basis
+\[
+e_{8j+1}\,e_{8k+2}=(-1)^{|j\vee k|}\,e_{8(j\oplus k)+3}
+\]
+(\(|j\vee k|\) = number of bits set in \(j\) OR \(k\)), checked exactly for \(n=4,\dots,8\).
+
+\emph{Components.} With \(b_a(j)\) the bits of \(j\),
+\(\alpha_\sigma(v)=\sum_j v_j\,i^{b_1(j)}\prod_{a\ge2}(\sigma_a i)^{b_a(j)}\), \(\sigma\in\{\pm1\}^{n-4}\), \(R=2^{n-4}\)
+components, \(\alpha_\sigma(M_n(v,w))=\overline{\alpha_\sigma(v)\,\alpha_\sigma(w)}\) and
+\(|v|^2=\tfrac1R\sum_\sigma|\alpha_\sigma(v)|^2\).
+
+\emph{Count of the copies.} \(O_v\) is closed iff \(\alpha_\sigma(v)\in\lambda\{0,1,\omega,\bar\omega\}\) for all \(\sigma\)
+(\(\omega=e^{2\pi i/3}\)). Copies correspond to the nonzero idempotents \(u=v/\lambda\) of \((\mathbb R^m,M_n)\):
+\[
+N_n=4^{R}-1=3,\;15,\;255,\;65\,535\qquad(n=4,\dots,7).
+\]
+With \(r\) nonzero components and \(|v|=1\) one has \(\lambda^2=R/r\), and there are \(\binom Rr3^r\) copies with exactly \(r\)
+nonzero components. \(O_v\cong\mathbb O\) iff \(\lambda^2=1\) iff \(r=R\) (isomorphism \(p\mapsto\lambda\,p\otimes v\); for
+\(\lambda^2\ne1\) the norm is not multiplicative on \(O_v\)): \(3^R=3,\,9,\,81,\,6561\) octonionic copies. On HS(6),
+\(255=12+54+108+81\) (\(r=1,\dots,4\)), and 174 are not alternative (numerically).
+
+\emph{Sedenions in the HC quantity.} Direction \(v=(\cos\theta,\sin\theta)\), \(z=e^{i\theta}\), \(s=z^2\). Then
+\(s(M_4(v,w))=\overline{s(v)\,s(w)}\), and \(O_v\) is closed iff \(\bar s^{\,2}=s\) iff \(s\in\{1,\omega,\bar\omega\}\) (the
+condition \(\mathrm{Im}\,z^3=0\) of H138).
+
+\begin{center}
+\begin{tabular}{lccc}
+copy & \(s\) & \(\mathrm{sgn\,Re}\,s\) (block axis, sector rule T3) & \(\mathrm{sgn\,Im}\,s\) (HC axis)\\
+\hline
+\(0^\circ\) & \(1\) & \(+\) & \(0\) (shares \(50{:}50\))\\
+\(60^\circ\) & \(\omega\) & \(-\) & \(+\) (shares \(93.3{:}6.7\))\\
+\(120^\circ\) & \(\bar\omega\) & \(-\) & \(-\) (shares \(6.7{:}93.3\))
+\end{tabular}
+\end{center}
+
+With the HC axis as reference the non-selective HC step sets \(\mathrm{Re}\,s\) to zero and keeps
+\(\mathrm{Im}\,s=p_{45^\circ}-p_{135^\circ}\). The three classes occur once each exactly for reference axes at
+\(15^\circ+30^\circ k\).
+
+\emph{HC letters on each direction plane.} \(R_8\colon z\mapsto iz\), \(L_8\colon z\mapsto-iz\), \(C_{16}\colon z\mapsto\bar z\),
+\(X\colon z\mapsto i\bar z\), \(J_B\colon z\mapsto-i\bar z\), \(J_L\colon z\mapsto-z\). The generated group has order 16 on the
+sedenions (8 on the direction plane, 4 on lines) and element orders 1, 2, 4 only. 8 elements preserve the copy set (identity or
+swap \(60^\circ\leftrightarrow120^\circ\)), 8 map copies to anti-copies (\(s^3=-1\); \(30^\circ,90^\circ,150^\circ\)); none
+permutes the copies cyclically. The clock \(G\), which is not an HC letter, rotates the directions by \(-60^\circ\) at
+\(t=2\pi/3\). The signs alone do not select the copies: the class pair is preserved under \(s\mapsto\bar s^{\,2}\) on a quarter of
+the circle. Product rule: copy \(j\) times copy \(k\) lies in copy \(-(j+k)\bmod3\) (H241).
+
+\emph{Blind checks.} All 3, 15 and 207 directions found in H138 lie in the predicted set (largest distance \(7.4\cdot10^{-7}\);
+by \(r\): 8, 34, 86, 79 of 12, 54, 108, 81). A new search with 3000 random starts finds 253 lines, none outside the 255. Both
+searches together give 254 of 255; the remaining one is verified directly.
+
+\emph{Verdict and status.}
+By the wording of the advance rule the test is partly met: a, b1 and c are met; b2, b3 and d are not met. As to the number three
+it is only renamed; the count in the tower is derived and confirmed blind.
+\emph{Derived:} closure iff \(\bar s^{\,2}=s\); the tower count; no element of order 3 in the HC group.
+\emph{Set:} the convention ``copy'' of H138; the dictionary lower/upper half for directions; the two reference axes; class 0 as
+balanced share (the HC of the stock has two outcomes); one \(s\) per component on higher levels; copy = generation (P3).
+\emph{Only renamed:} the labelling class \(\leftrightarrow\) copy; closure in \(s\) is the cubic of H138.
+The number three does not follow from the three classes.
+
+\emph{Defects of the advance note.}
+The HC group has order 8 only on the direction plane and 16 on the sedenions. Besides \(C_{16}\) also \(J_L\) preserves the copy
+set. Criterion a allowed two readings and is met only with the HC axis; the reading by \(\mathrm{Re}\,s\) is not met. The search
+of c4 cannot show completeness; that there are no further copies rests on the derivation and the exact recomputation. For \(n=7\)
+alternativity is checked on samples only.
+
+\emph{Limits and tools.}
+Python (exact in \(\mathbb Q(\sqrt3)\) for \(n\le6\)) and Wolfram Language with its own product (52 value pairs agree); one failed
+Wolfram call (\texttt{Solve} over the reals) is documented and replaced. A QAM record with MMA receipt \texttt{continue} is in the
+subfolder \texttt{qam/}. The count holds for the convention of H138 only: no colour-stable subalgebras and no core subalgebras
+(the core of HS(6) is itself an eight-dimensional octonion algebra). For \(n=7\) alternativity is checked on samples. The
+literature is not checked.
+
+\paragraph{Frames and guards.}
+Pure algebra in the fixed block frame of the doubling; no frame map and no measured values are used. The class of a copy depends on
+the reference axis. The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); the premise
+P3 and the bit B4 are untouched. OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.
