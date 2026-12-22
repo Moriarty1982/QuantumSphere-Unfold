@@ -1,0 +1,95 @@
+\clearpage
+\section*{v5-r151 Offset of the Im sector and the wall value of the counting quantity}
+\addcontentsline{toc}{section}{v5-r151 Offset of the Im sector and the wall value of the counting quantity}
+\label{sec:v5-r151-offset-gamma-wall}
+
+\paragraph{Purpose.}
+Test H634 takes up a closeness seen after the fact in H633 (Section~\ref{sec:v5-r150-binding-phi-e-gamma-m}): the offset
+\(\mathrm{Z3}=0.0395773407\) of the Im sector (charged leptons) lies \(2.0\cdot10^{-6}\) from \(\gamma_W/6\), where
+\(\gamma_W=\gamma_L(\tfrac12\ln3)\,\gamma_T\). The test asks whether this is more than chance and whether it holds once the precision of
+Z3 is taken seriously. It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten; a correction to v5-r150 is stated below.
+
+\noindent\textbf{Source-only status.}
+This v5-r151 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r151.1: Is the offset of the Im sector equal to \(\gamma(\tfrac12\ln3)/6\)? (H634)}
+\label{subsec:v5-r151-h634}
+
+\paragraph{Test H634 / v5-r151.1 (k909, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak versatz\_\allowbreak gamma\_\allowbreak wand\_\allowbreak h634/}; advance note commit 7262b88 before the calculation, calculation commit 3c01eb2, result commit d90573c; 22 December 2026). Refuted by the wording of the advance rule (a, c, d and e not met). Mostly not blind.}
+\emph{Set-up fixed in advance:} \(x_W=\gamma_W/6=0.0395793046\). Two quantities with their errors fixed before the calculation: \(G_1\), the
+offset of the unperturbed form with \(K=\tfrac23\) from \(m_e/m_\mu\) (this is Z3), and \(G_2\), the offset with \(r^2\) free from all three
+masses. Candidate catalogue of H494 (two forms, eleven factors, twelve quantities) plus \(\gamma_L(\beta)\gamma_T\) for three values of
+\(\beta\). Measured values as in k525/k527. The strand of \(\varphi\) stays paused; one existing closeness is tested, \(\varphi\) is not derived.
+
+\emph{Result.}
+\textbf{(a) not met (not blind).} \(\mathrm{Z3}=0.0395773407\pm3.9\cdot10^{-10}\), so \(z_1=-5064.7\). Mass ratios from \(x\) with
+\(K=\tfrac23\) (pull; in brackets the relative deviation):
+
+\begin{center}
+\begin{tabular}{lccc}
+\(x\) & \(m_\mu/m_e\) & \(m_\tau/m_e\) & \(m_\tau/m_\mu\)\\
+\hline
+\(x_W=\gamma_W/6\) & \(-5064\sigma\) (\(-1.1\cdot10^{-4}\)) & \(-1.55\sigma\) & \(+0.62\sigma\)\\
+\(x_Z=\gamma_Z/6\) & \(-29607\sigma\) (\(-6.4\cdot10^{-4}\)) & \(-11.2\sigma\) & \(+1.55\sigma\)\\
+\(x_9=\pi/12-2/9\) & \(+452\sigma\) (\(+9.8\cdot10^{-6}\)) & \(+0.61\sigma\) & \(+0.42\sigma\)
+\end{tabular}
+\end{center}
+
+\textbf{(b) no criterion (not blind).} With \(r^2\) free, \(G_2=0.0395746259\pm6.3\cdot10^{-6}\), \(z_2=-0.75\), \(m_\tau=1776.997\) MeV
+(\(+0.75\sigma\)). This is H102 with \(\tfrac12\ln3\) (E4, known since H492). That solution requires \(K-\tfrac23=+1.6\cdot10^{-6}\); the free fit
+to the three masses gives \(-2.2\cdot10^{-6}\).
+
+\textbf{(c) not met.} 267 trials, 221 different values, 13 in \([0.035,0.045]\). In the window \(w=1.96\cdot10^{-6}\) around Z3 lie \(N=2\)
+candidates; the nearest is \(\pi/12-2/9\) (\(-1.75\cdot10^{-7}\)), not \(x_W\). Null model \(p=0.0044\) (exact window coverage in Wolfram
+\(0.0047\)), with Bonferroni over all 221 values \(0.087\). The condition ``\(x_W\) is the nearest candidate'' fails. For \(G_2\) (window
+\(4.7\cdot10^{-6}\)): \(N=2\), \(p=0.0106\).
+
+\textbf{(d) not met (with a defect).} The full model \(M=C+P\) with one number \(x\) and without fitting \(\rho\) and \(\delta\) hits the mass
+ratios for no \(x\) of the list: \(m_\mu/m_e\) is off by \(+9.8\,\%\) (variant \(V_M\), \(K=\tfrac23\) on \(M\)) or \(+13.6\,\%\) (\(V_C\),
+\(\rho=1\)), \(m_\tau/m_\mu\) by \(-0.8\,\%\) or \(-0.6\,\%\). The four values of \(x\) hardly differ in this. The full model hits \(m_\mu/m_e\)
+at \(x_M=0.0413878\) (\(V_M\), there \(m_\tau/m_\mu\) \(+0.43\sigma\)) or \(0.0420996\) (\(V_C\), there \(+104\sigma\)); both lie far from
+\(x_W\) (\(+1.8\cdot10^{-3}\) and more).
+
+\textbf{(e) not met (targeted search).} No passage of the corpus reads the offset at the depth of the wall; H281 and H282 connect \(\varphi\) and
+\(\beta\) differently. The search was by patterns; not all hits were read (\texttt{k909\_bestand.txt}).
+
+\emph{What this means.}
+The closeness noted in H633 came from an error that was too large: \(\sigma_\varphi=1.6\cdot10^{-6}\) (and \(7.8\cdot10^{-7}\)) belong to other
+definitions, not to Z3. With \(K=\tfrac23\) the gap is \(5065\sigma\), and a nearer candidate of the same catalogue stands in between. Whoever wants
+\(x=\gamma/6\) has to give up \(K=\tfrac23\); then it is H102, and the difference between counting value and wall value sits in the \(m_\tau\) pull
+alone (\(+2.27\sigma\) against \(+0.75\sigma\)), as in H494 and H632. Every equation for the offset at \(K=\tfrac23\) has to agree to
+\(4\cdot10^{-10}\); no candidate of the catalogue does.
+
+\emph{Correction to v5-r150 (H633).}
+In the table of v5-r150.1(b) the reading L2 (unperturbed form, \(K=\tfrac23\)) was evaluated with \(\sigma=1.6\cdot10^{-6}\). With the error of
+that quantity, \(3.9\cdot10^{-10}\), its pull is \(-29620\) with the counting value and \(-5065\) with \(\tfrac12\ln3\), not \(-7.18\) and \(-1.23\).
+The statements there built on the old numbers change accordingly: with \(\tfrac12\ln3\) only L1 and L4 lie within \(|z|\le2\), not L2; and the
+sentence that H102 asserts \(\mathrm{Z3}=\gamma_M/6\) at \(7.2\sigma\) from the form with \(K=\tfrac23\) has to read about \(29620\sigma\).
+The verdict of H633 (only renamed) stays. The text of v5-r150 and the notes of H633 are not rewritten.
+
+\emph{Derived, set, post hoc.}
+Derived: nothing new; the numbers are evaluations. Set: the catalogue (from H494), the window, the null model and the two variants of the full
+model in (d). Post hoc (not a finding): \(x_M\) of variant \(V_M\) lies \(3.0\cdot10^{-6}\) from the fixed point \(0.0413848\) of H496/H631; not
+tested, and only one of two variants.
+
+\emph{Limits.}
+Defects of the advance note: (d) was underdetermined (the construction of k525/k906 fits \(\rho\) and \(\delta\) to the masses; without the fit
+the model is off by per cents, with \(\delta\) from the cubic of H496 the term \(P\) drops out and (d) becomes (a)), so (d) separates nothing; in
+(c) \(\pi/12-2/9\) was in the catalogue and known to be nearer, so ``nearest candidate'' could not be reached for Z3; ``required \(K-\tfrac23\)''
+had two readings (both reported). Measured values as in k525/k527, not checked again at the original.
+
+\emph{Tools.}
+Python (a, c and d FAIL), the Bonferroni number from \texttt{tools/krypto} (another null model) and a Wolfram cross-check: (a), (b), catalogue,
+\(N\), (d) and \(x_M\) computed independently; in the first run \(x_M\) was faulty and was recomputed in a second run, and the corrected file was
+not run again as a whole. 52 compared values, largest relative deviation \(1.4\cdot10^{-10}\). Not in Wolfram: the random draw of (c) (exact
+coverage there), the control with the cubic, part (e). A QAM record with MMA receipt \texttt{continue} is in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+All quantities are phases of the Im sector (charged leptons) in the matter frame; \(\gamma_W\) inserts the depth \(\tfrac12\ln3\) as \(\beta\) in
+\(\gamma_L\) (``\(\beta=\) depth'', set). No further frame map is used. The register of v5.16.0 is unchanged. The Seed list is unchanged
+(6 numbers, 1 bit, 8 settings); Z3 remains a measured number. OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.

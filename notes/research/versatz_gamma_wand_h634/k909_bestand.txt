@@ -1,0 +1,39 @@
+k909_bestand (H634 Teil e): gezielte Nachsuche, Zitate woertlich (ganze Zeile der Datei). Keine Volldurchsicht.
+Einstufung VORLAEUFIG; das Urteil faellt der Auftraggeber.
+Frage: Liest eine Bestandsstelle den Versatz des Im-Sektors an der Wandtiefe?
+
+Uebernommen: H632 d (notes/research/mehrere_beta_h632/k907_bestand.txt: keine Stelle liest Phi_e bzw. die Leptonmassen an der Wand;
+naechste Stellen H492 E4, H494 G2/G4) und H633 d (notes/research/bindung_phi_e_gamma_m_h633/k908_bestand.txt: fuer kein Stueck
+hergeleitet).
+
+Suchlaeufe (git grep -niE in notes/research ohne diesen Ordner und sources/research/parts; run/ und qam/ ausgefiltert):
+  1. '(offset|versatz).*(wall|depth|tiefe|wand|ln ?3|ln3)' und umgekehrt: zusammen 86 verschiedene Zeilen. Davon gelesen:
+     die nach Im-Sektor/Lepton/Versatz/phi vorgefilterten (gekuerzt auf ~330 Zeichen); Rest nicht einzeln gelesen.
+  2. '(phi|Versatz).{0,80}(Wandtiefe|wall depth|1/2 ln 3)' und umgekehrt.
+  3. 'gamma_W/6|x = gamma/6|gamma/6': Treffer nur H633/v5-r150 (diese Frage) und r63 CT-002.
+
+== Stellen, die Versatz und Wandtiefe zusammen nennen
+A. H281/H282: phi als Korrektur der Tiefen-Lesart von beta (nicht: Versatz = gamma(Tiefe)/6)
+  notes/research/hilbert_shift_felder_2026_11_24/sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md:22:- Datenpunkt φ = x: q² = 0,579 (N1) und 0,213 (N2), Lesart der Tiefe ½ ln 3 gleich 0,5194 und 0,5378. Das sind −166σ und −64σ in der W-Masse.
+  notes/research/hilbert_shift_felder_2026_11_24/sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md:62:- **φ und β_sym, Skala?** Kein Zusammenhang erster Ordnung. In zweiter Ordnung verschiebt φ die Lesart ½ ln 3 um −3,5·10⁻⁴ (N1) oder
+  notes/research/hilbert_shift_felder_2026_11_24/sektor_seite_h281/Ergebnis_H281_Sektortausch_und_Seitentausch.md:63:  −0,9·10⁻⁴ (N2). Eine Skala entsteht nicht.
+  notes/research/hilbert_shift_felder_2026_11_24/normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md:58:- Mit dem gemessenen φ passt die Lesart ½ ln 3 dann nicht mehr in den 2σ-Korridor. In der günstigsten zulässigen Auslese (von P aus, wie in
+  notes/research/hilbert_shift_felder_2026_11_24/normierung_lesart_h282/Ergebnis_H282_Normierung_der_Lesart.md:60:- Die Richtung steht fest: φ senkt β in jeder zulässigen Auslese und führt vom Zählpostulat weg.
+    -> liest den Versatz nicht an der Tiefe: phi verschiebt dort die Geschwindigkeits-Lesart beta, gamma_M/6 kommt nicht vor.
+B. H494 / H633 / Register
+  notes/research/hilbert_shift_felder_2026_11_24/h102_ohne_zaehlung_h494/Ergebnis_H494.md:25:| K1, G4 (Winkel der Tiefe) | γ = π/18 = 0,1745329, θ_e = 0,2327106, m_τ = 1635,79 MeV, z = −1568. | fällt aus |
+  notes/research/hilbert_shift_felder_2026_11_24/h102_ohne_zaehlung_h494/Ergebnis_H494.md:47:5. **Kein Grund im Bestand.** Die Bindung an γ_M ist nachträglich: Ein Mechanismus fehlt, die Einheit ist offen, CT-002 ist ein Platzhalter
+  notes/research/bindung_phi_e_gamma_m_h633/Ergebnis_H633_Bindung_Phi_e.md:55:- Der Wandwert ½ ln 3 passt an L1, L2 und L4 (0,75σ bis 1,2σ). Das ist dieselbe Beobachtung wie in H494 und H632, hier als
+  notes/research/bindung_phi_e_gamma_m_h633/Ergebnis_H633_Bindung_Phi_e.md:56:  Aussage über den Versatz: Z3 ≈ γ_L(½ ln 3)·γ_T/6 auf 2,0·10⁻⁶. Nachträglich gesehen, kein Befund.
+  notes/research/v4_10_0_r62_r63/rounds/v4100_r63_round.tex:68:quantity lies within \(1\%\) of \(\delta_{\rm fit}=0.222222\) (H149e).  Not evaluated: CT-002 (\(\delta=\pi/12-\gamma_M/6\)) lies \(5\cdot10^{-5}\)
+  notes/research/Seed_Liste.md:23:| Z3 | φ = 0,0395773 | zusammen mit Z6 gleichwertig zu m_e und m_μ (φ ist bei festem K eine Funktion von m_e/m_μ) |
+  notes/research/Seed_Liste.md:72:| P8 | Φ_e = π/4 − γ_M/2 (H102) | m_τ | gesetzte Relation, im Scan gefunden; gleichwertig mit „Z3 = γ_M/6“ (H633) |
+  notes/research/Seed_Liste.md:105:| Z3 | φ | 0,0395773 | reine Messzahl |
+    -> H633 Z. 55-56: die Gleichung selbst, dort ausdruecklich nachtraeglich und kein Befund (keine unabhaengige Bestandsstelle,
+       Anlass dieses Tests). H494 G4 (einzige gerechnete Tiefen-Lesart des Flusses) faellt aus. P8/CT-002: gamma_M aus der Zaehlung,
+       nicht von der Wand.
+
+== Vorlaeufige Einstufung
+e NICHT erfuellt: keine gesichtete Bestandsstelle liest den Versatz des Im-Sektors an der Wandtiefe. Naechste Stellen: H281/H282
+(phi korrigiert die Tiefen-Lesart von beta) und H633 (nachtraegliche Naehe).
+Grenze: mustergestuetzt und zeilenweise; Stellen, die beides ueber mehrere Zeilen verbinden, koennen fehlen.

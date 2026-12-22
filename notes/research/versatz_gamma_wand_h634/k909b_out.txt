@@ -1,0 +1,101 @@
+Ausfuehrung: Wolfram MCP (WolframLanguageEvaluator), 22.12.2026; Ausgabe von Hand aus der Dienstantwort uebernommen.
+Lauf 1: Ausfuehrung von k909b_gegenprobe.wl in der ersten Fassung (ohne mu1). Alle Werte ausser xM/sxM sind brauchbar; xM_VM, xM_VC
+waren dort fehlerhaft (206,768...: [[1]] griff auf das unausgewertete model[xx, v]; sxM entsprechend unbrauchbar) und stehen unten
+als 'ERSTLAUF FEHLERHAFT'. Lauf 2 (nur Teil xM, mit mu1[x_?NumericQ]) ersetzt sie; die .wl-Datei enthaelt die Korrektur,
+wurde aber nicht noch einmal als Ganzes ausgefuehrt.
+Warnungen: Lauf 1 Symbol::undefined2 (G1, G2), General::messages; Lauf 2 NSolve::precw, General::messages.
+
+== Lauf 1
+Symbol::undefined2: Warning: Global symbols "G1, G2, G1, G1, G1, G1, G2, G2, G2, G1, G1, G1, G2" are undefined.
+During evaluation of In[1]:= gamma_W = 0.237475827549092634
+During evaluation of In[1]:= x_W = 0.039579304591515439
+During evaluation of In[1]:= x_Z = 0.0395888263300915977
+During evaluation of In[1]:= x_9 = 0.0395771655769272143
+During evaluation of In[1]:= G1 = 0.03957734070128147
+During evaluation of In[1]:= sigma1 = 3.877596945e-10
+During evaluation of In[1]:= z1 = -5064.70956526
+During evaluation of In[1]:= a_Z3_mue = 206.7682829876656
+During evaluation of In[1]:= za_Z3_mue = 0.e-25
+During evaluation of In[1]:= a_Z3_taue = 3477.441640698114
+During evaluation of In[1]:= za_Z3_taue = 0.4336342557
+During evaluation of In[1]:= a_Z3_taumu = 16.81806121544064
+During evaluation of In[1]:= za_Z3_taumu = 0.4336342157
+During evaluation of In[1]:= a_xW_mue = 206.745486482111
+During evaluation of In[1]:= za_xW_mue = -5064.318003
+During evaluation of In[1]:= a_xW_taue = 3477.091824541082
+During evaluation of In[1]:= za_xW_taue = -1.552540066
+During evaluation of In[1]:= a_xW_taumu = 16.81822362222134
+During evaluation of In[1]:= za_xW_taumu = 0.6242968271
+During evaluation of In[1]:= a_xZ_mue = 206.6350097108727
+During evaluation of In[1]:= za_xZ_mue = -29607.09278
+During evaluation of In[1]:= a_xZ_taue = 3475.396514974419
+During evaluation of In[1]:= za_xZ_taue = -11.17811127
+During evaluation of In[1]:= a_xZ_taumu = 16.81901106611728
+During evaluation of In[1]:= za_xZ_taumu = 1.548741662
+During evaluation of In[1]:= a_x9_mue = 206.7703159727294
+During evaluation of In[1]:= za_x9_mue = 451.6342575
+During evaluation of In[1]:= a_x9_taue = 3477.472837104599
+During evaluation of In[1]:= za_x9_taue = 0.6107601552
+During evaluation of In[1]:= a_x9_taumu = 16.81804673337752
+During evaluation of In[1]:= za_x9_taumu = 0.4166325365
+During evaluation of In[1]:= G2 = 0.0395746258951238
+During evaluation of In[1]:= sigma2 = 6.260699959e-6
+During evaluation of In[1]:= z2 = -0.747312029355
+During evaluation of In[1]:= mtau_W = 1776.99726011885
+During evaluation of In[1]:= z_mtau_W = 0.747334653893
+During evaluation of In[1]:= dK_H102_W = 1.593848858e-6
+During evaluation of In[1]:= Versuche = 267
+During evaluation of In[1]:= n_distinct = 221
+During evaluation of In[1]:= 15 naechste an G1 (x, x - G1): {{0.03957716557692721, -1.7512e-7}, {0.03957930459151544, 1.9639e-6}, {0.03958882633009160, 0.000011486}, {0.03958996240862046, 0.000012622}, {0.03885546139622886, -0.00072188}, {0.03850817669777474, -0.0010692}, {0.04116378764649784, 0.0015864}, {0.04166666666666667, 0.0020893}, {0.03703703703703704, -0.0025403}, {0.03677260002544193, -0.0028047}, {0.04246134104698268, 0.0028840}, {0.04363323129985824, 0.0040559}, {0.04371239407075747, 0.0041351}, {0.03364981664489977, -0.0059275}, {0.03352636002257172, -0.0060510}}
+During evaluation of In[1]:= w_G1 = 1.96389023397e-6
+During evaluation of In[1]:= N_G1 = 2
+During evaluation of In[1]:= naechster Kandidat G1 = 0.03957716557692721
+During evaluation of In[1]:= p_exakt_G1 = 0.0046480678
+During evaluation of In[1]:= w_G2 = 4.67869639164e-6
+During evaluation of In[1]:= N_G2 = 2
+During evaluation of In[1]:= naechster Kandidat G2 = 0.03957716557692721
+During evaluation of In[1]:= p_exakt_G2 = 0.010620641
+During evaluation of In[1]:= d_VM_Z3_mue = 227.142026284255
+During evaluation of In[1]:= zd_VM_Z3_mue = 4.526093472e6
+During evaluation of In[1]:= d_VM_Z3_taumu = 16.68296362648893
+During evaluation of In[1]:= zd_VM_Z3_taumu = -158.1684821
+During evaluation of In[1]:= d_VM_xW_mue = 227.118358800606
+During evaluation of In[1]:= zd_VM_xW_mue = 4.520835663e6
+During evaluation of In[1]:= d_VM_xW_taumu = 16.68310980394143
+During evaluation of In[1]:= zd_VM_xW_taumu = -157.9968724
+During evaluation of In[1]:= d_VM_xZ_mue = 227.0036604413039
+During evaluation of In[1]:= zd_VM_xZ_mue = 4.495355049e6
+During evaluation of In[1]:= d_VM_xZ_taumu = 16.68381854316053
+During evaluation of In[1]:= zd_VM_xZ_taumu = -157.1648254
+During evaluation of In[1]:= d_VM_x9_mue = 227.14413694067
+During evaluation of In[1]:= zd_VM_x9_mue = 4.526562361e6
+During evaluation of In[1]:= d_VM_x9_taumu = 16.68295059156757
+During evaluation of In[1]:= zd_VM_x9_taumu = -158.1837848
+ERSTLAUF FEHLERHAFT xM_VM = 206.7682829876656
+ERSTLAUF FEHLERHAFT sxM_VM = 1.0186214e-6
+During evaluation of In[1]:= d_VC_Z3_mue = 234.9482419929303
+During evaluation of In[1]:= zd_VC_Z3_mue = 6.260269732e6
+During evaluation of In[1]:= d_VC_Z3_taumu = 16.71328174728521
+During evaluation of In[1]:= zd_VC_Z3_taumu = -122.5755588
+During evaluation of In[1]:= d_VC_xW_mue = 234.9241384125981
+During evaluation of In[1]:= zd_VC_xW_mue = 6.254915043e6
+During evaluation of In[1]:= d_VC_xW_taumu = 16.71343138933874
+During evaluation of In[1]:= zd_VC_xW_taumu = -122.3998817
+During evaluation of In[1]:= d_VC_xZ_mue = 234.8073263103123
+During evaluation of In[1]:= zd_VC_xZ_mue = 6.228964854e6
+During evaluation of In[1]:= d_VC_xZ_taumu = 16.71415692984437
+During evaluation of In[1]:= zd_VC_xZ_taumu = -121.5481103
+During evaluation of In[1]:= d_VC_x9_mue = 234.9503915391953
+During evaluation of In[1]:= zd_VC_x9_mue = 6.260747261e6
+During evaluation of In[1]:= d_VC_x9_taumu = 16.71326840342982
+During evaluation of In[1]:= zd_VC_x9_taumu = -122.5912242
+ERSTLAUF FEHLERHAFT xM_VC = 206.7682829876656
+ERSTLAUF FEHLERHAFT sxM_VC = 6.0984176e-7
+
+== Lauf 2
+During evaluation of In[1]:= xM_VM = 0.04138780466724277
+During evaluation of In[1]:= sxM_VM = 4.2865503e-10
+During evaluation of In[1]:= mu/e bei xM - Messwert = -3.2897e-21
+During evaluation of In[1]:= xM_VC = 0.04209955193243826
+During evaluation of In[1]:= sxM_VC = 4.4309531e-10
+During evaluation of In[1]:= mu/e bei xM - Messwert = -3.1864e-23

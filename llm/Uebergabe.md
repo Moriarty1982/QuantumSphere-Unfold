@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H634 (k909), Runde v5-r151 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H634 (Wahl des Autors: Versatz gleich γ(½ ln 3)/6 prüfen) **widerlegt nach Wortlaut der Vorab-Regel** (a, c, d und e nicht erfüllt): mit K = ⅔ liegt Z3 = 0,0395773407 ± 3,9·10⁻¹⁰ 5065σ neben γ_W/6; im Katalog aus H494 liegt π/12 − 2/9 näher (452σ); mit freiem r² ist es H102 mit ½ ln 3 (+0,75σ, bekannt). Vorab 7262b88, Rechnung 3c01eb2, Ergebnis d90573c. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Berichtigung zu H633:** Zug der Lesart L2 −29620 (Zählwert) bzw. −5065 (½ ln 3) statt −7,18 bzw. −1,23; mit ½ ln 3 nur L1 und L4 innerhalb 2σ; Urteil von H633 bleibt. v5-r150 und die H633-Notizen unverändert.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue`, Runde v5-r151 (`sec:v5-r151-offset-gamma-wall`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r151_versatz_gamma_wand/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht geändert (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H635, k910, v5-r152 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Mögliche Folgetests (nicht gewählt):** wirkt γ_M als Drehwinkel im Im-Sektor (d3 aus H633), JUNO-Vorhersage für R vorab festschreiben, Wand als Quelle des Reservoirs (r28.2(c)).
+
 ## 22.12.2026 · H633 (k908), Runde v5-r150 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Vorwissen/Bestandssuche, Rechnung und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

@@ -1,0 +1,586 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "2f655b38f89acaa92b74cc5f42dc25eee0267d7cf6aa60ddcaf523f91fcd47bef26859b19636d6c98be2036cb16151019d7f1c66ab67f951cee61d3e8ca06817",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H634",
+  "files": [
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/Ergebnis_H634_Versatz_Gamma_Wand.md",
+    "role": "ergebnis",
+    "sha256": "8e90c72680dc2ce5765b5c79a002415ddf9e4bf6da8f5be978e7246fdb53e690",
+    "found": "8e90c72680dc2ce5765b5c79a002415ddf9e4bf6da8f5be978e7246fdb53e690"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/Vorab_H634_Versatz_Gamma_Wand.md",
+    "role": "vorab",
+    "sha256": "25874aac65d86fa109c2e999f395eed8518ffa98d0fe32bfd6d4fa3c3f90a32e",
+    "found": "25874aac65d86fa109c2e999f395eed8518ffa98d0fe32bfd6d4fa3c3f90a32e"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909_bestand.txt",
+    "role": "output",
+    "sha256": "321b262aa644cf79e226cf6fc2c1c6f382ff35a381a9030a4e93a3c8bc60d3c0",
+    "found": "321b262aa644cf79e226cf6fc2c1c6f382ff35a381a9030a4e93a3c8bc60d3c0"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+    "role": "output",
+    "sha256": "c7848aed14c72f4aa2f954c3a0ae4eb373f21a1336dd937fc83226694ba60c6c",
+    "found": "c7848aed14c72f4aa2f954c3a0ae4eb373f21a1336dd937fc83226694ba60c6c"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909_test_h634.py",
+    "role": "script",
+    "sha256": "003835cb862408dd37c7c06810c91df161ee0d209b0af1df126573acd4698943",
+    "found": "003835cb862408dd37c7c06810c91df161ee0d209b0af1df126573acd4698943"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "42397c4e83330931a53b97ecf88f3d3d851d50ddf0630d783e09f0e4edbf7a4f",
+    "found": "42397c4e83330931a53b97ecf88f3d3d851d50ddf0630d783e09f0e4edbf7a4f"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "32f1b94c45f7b0ecae513464e7a9650850617c5e1ec1664190a4d77eb7f015b5",
+    "found": "32f1b94c45f7b0ecae513464e7a9650850617c5e1ec1664190a4d77eb7f015b5"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/vergleich.json",
+    "role": "output",
+    "sha256": "ee461efa402323edfb3b7b7306de9a1b1bc6e63a9e5bbec5f6d70ac98aa4a666",
+    "found": "ee461efa402323edfb3b7b7306de9a1b1bc6e63a9e5bbec5f6d70ac98aa4a666"
+   }
+  ],
+  "verdict": {
+   "line": "Widerlegt nach Wortlaut der Vorab-Regel (a, c, d und e nicht erfüllt). Die in H633 nachträglich gesehene Nähe",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/versatz_gamma_wand_h634/Ergebnis_H634_Versatz_Gamma_Wand.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teil a (z aus k908 bekannt)",
+    "Teil b (E4 aus H492/H494)",
+    "Erwartung zu Teil c (π/12 − 2/9 liegt näher)",
+    "Teil e (H632 d)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "gamma_W",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.23747582754909263393",
+    "cross": "0.237475827549092634",
+    "difference": "7.000E-20",
+    "agree": true
+   },
+   {
+    "name": "x_W",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.039579304591515438989",
+    "cross": "0.039579304591515439",
+    "difference": "1.100E-20",
+    "agree": true
+   },
+   {
+    "name": "x_Z",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.039588826330091597694",
+    "cross": "0.0395888263300915977",
+    "difference": "6.000E-21",
+    "agree": true
+   },
+   {
+    "name": "x_9",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.039577165576927214316",
+    "cross": "0.0395771655769272143",
+    "difference": "1.600E-20",
+    "agree": true
+   },
+   {
+    "name": "G1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.03957734070128147",
+    "cross": "0.03957734070128147",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sigma1",
+    "rel": "0.0001",
+    "abs": "0",
+    "main": "3.877596945e-10",
+    "cross": "3.877596945e-10",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-5064.70956526",
+    "cross": "-5064.70956526",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_xW_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "206.745486482111",
+    "cross": "206.745486482111",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "za_xW_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-5064.31800324",
+    "cross": "-5064.318003",
+    "difference": "2.400E-7",
+    "agree": true
+   },
+   {
+    "name": "a_xW_taue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "3477.091824541082",
+    "cross": "3477.091824541082",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "za_xW_taue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-1.55254006578",
+    "cross": "-1.552540066",
+    "difference": "2.200E-10",
+    "agree": true
+   },
+   {
+    "name": "a_xW_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.81822362222134",
+    "cross": "16.81822362222134",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "za_xW_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.624296827144",
+    "cross": "0.6242968271",
+    "difference": "4.400E-11",
+    "agree": true
+   },
+   {
+    "name": "za_Z3_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.433634215657",
+    "cross": "0.4336342157",
+    "difference": "4.300E-11",
+    "agree": true
+   },
+   {
+    "name": "a_xZ_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "206.6350097108727",
+    "cross": "206.6350097108727",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_x9_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "206.7703159727294",
+    "cross": "206.7703159727294",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "za_x9_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "451.634257454",
+    "cross": "451.6342575",
+    "difference": "4.600E-8",
+    "agree": true
+   },
+   {
+    "name": "G2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.0395746258951238",
+    "cross": "0.0395746258951238",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sigma2",
+    "rel": "0.0001",
+    "abs": "0",
+    "main": "6.260699959e-6",
+    "cross": "6.260699959e-6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-0.747312029355",
+    "cross": "-0.747312029355",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mtau_W",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "1776.99726011885",
+    "cross": "1776.99726011885",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_mtau_W",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.747334653893",
+    "cross": "0.747334653893",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "dK_H102_W",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "1.593848858e-6",
+    "cross": "1.593848858e-6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_distinct",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "221",
+    "cross": "221",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "w_G1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "1.96389023397e-6",
+    "cross": "1.96389023397e-6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "N_G1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "w_G2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "4.67869639164e-6",
+    "cross": "4.67869639164e-6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "N_G2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VM_xW_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "227.118358800606",
+    "cross": "227.118358800606",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "zd_VM_xW_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "4520835.66316",
+    "cross": "4.520835663e6",
+    "difference": "1.600E-4",
+    "agree": true
+   },
+   {
+    "name": "d_VM_xW_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.68310980394143",
+    "cross": "16.68310980394143",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "zd_VM_xW_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-157.996872379",
+    "cross": "-157.9968724",
+    "difference": "2.100E-8",
+    "agree": true
+   },
+   {
+    "name": "d_VM_Z3_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "227.142026284255",
+    "cross": "227.142026284255",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VM_Z3_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.68296362648893",
+    "cross": "16.68296362648893",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VM_x9_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "227.14413694067",
+    "cross": "227.14413694067",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VM_x9_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.68295059156757",
+    "cross": "16.68295059156757",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VM_xZ_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "227.0036604413039",
+    "cross": "227.0036604413039",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VM_xZ_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.68381854316053",
+    "cross": "16.68381854316053",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "xM_VM",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.04138780466724277",
+    "cross": "0.04138780466724277",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sxM_VM",
+    "rel": "0.0001",
+    "abs": "0",
+    "main": "4.2865503e-10",
+    "cross": "4.2865503e-10",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VC_xW_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "234.9241384125981",
+    "cross": "234.9241384125981",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "zd_VC_xW_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "6254915.04316",
+    "cross": "6.254915043e6",
+    "difference": "1.600E-4",
+    "agree": true
+   },
+   {
+    "name": "d_VC_xW_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.71343138933874",
+    "cross": "16.71343138933874",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "zd_VC_xW_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-122.399881715",
+    "cross": "-122.3998817",
+    "difference": "1.500E-8",
+    "agree": true
+   },
+   {
+    "name": "d_VC_Z3_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "234.9482419929303",
+    "cross": "234.9482419929303",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VC_Z3_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.71328174728521",
+    "cross": "16.71328174728521",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VC_x9_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "234.9503915391953",
+    "cross": "234.9503915391953",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VC_x9_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.71326840342982",
+    "cross": "16.71326840342982",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VC_xZ_mue",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "234.8073263103123",
+    "cross": "234.8073263103123",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d_VC_xZ_taumu",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "16.71415692984437",
+    "cross": "16.71415692984437",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "xM_VC",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.04209955193243826",
+    "cross": "0.04209955193243826",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sxM_VC",
+    "rel": "0.0001",
+    "abs": "0",
+    "main": "4.4309531e-10",
+    "cross": "4.4309531e-10",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/versatz_gamma_wand_h634/Ergebnis_H634_Versatz_Gamma_Wand.md": "d90573c",
+    "notes/research/versatz_gamma_wand_h634/Vorab_H634_Versatz_Gamma_Wand.md": "7262b88",
+    "notes/research/versatz_gamma_wand_h634/k909_bestand.txt": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909_out.txt": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909_test_h634.py": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909b_gegenprobe.wl": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909b_out.txt": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/vergleich.json": "3c01eb2"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "83587d31d933d3215d5df41c052137eb83799856d0055ff4b363afeea86934e2043c1e7e63b9dd5c7ad691c7d4a66a85945c626a4aa8440b5654de6e6554e5f2"
+}
