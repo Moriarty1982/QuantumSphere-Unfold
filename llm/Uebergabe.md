@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H627 (k902), Runde v5-r144 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet, Subagenten; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H627 (Wahl des Autors: „Wand mit Wärmestrom“) **nur umbenannt** nach Wortlaut der Vorab-Regel (a erfüllt, b und c nicht erfüllt). Mit zwei Temperaturen an der Wand geben β² und β nur die drei vorab markierten Identitäten (linearer Strom durch die Summe bei Temperaturverhältnis γ_L ist β²; tanh η = β bei e^(2η) bzw. e^η); der Bestand trägt weder zwei Temperaturen noch eine Stromrichtung. Vorab f30b165, Rechnung 9c83452, Ergebnis 89a856c. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (64 der 69 Vergleiche aus `vergleich.json` in `vergleich_qam.json`, weil das Rezept höchstens 64 annimmt; die übrigen 5 getrennt verglichen, ohne Abweichung), Runde v5-r144 (`sec:v5-r144-wall-heat-current`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r144_wand_waermestrom/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H628, k903, v5-r145 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** die Folgetests der Ergebnis-Notiz, nicht begonnen: (1) gleiches relatives Defizit bei δ_e und δ_ν (T-c der Liste vom 21.12.2026); (2) T-a: wählt eine globale Zählung k = 4 und den Drehsinn der Wandkette?; (3) das offene System aus r28.2(c) mit der Wand als Quelle des Reservoirs.
+
 ## 22.12.2026 · H626 (k901), Runde v5-r143 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet, Subagenten; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

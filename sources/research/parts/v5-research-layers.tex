@@ -17493,3 +17493,83 @@ comparison (energy and temperature from different frames) is (b4). For the dual 
 T side a sign of the entropy is (c1), answered on the corpus by ``no, only renamed''.
 The Seed list is unchanged (6 numbers, 1 bit, 8 settings); P6 and Z1 stay set. OP1 to OP5, C5 and C6/T2 remain open; OP5 keeps the negative
 conclusion of v4.10.0-r56. The articles stay at the state of v5.16.0.
+
+\clearpage
+\section*{v5-r144 A heat current across the wall}
+\addcontentsline{toc}{section}{v5-r144 A heat current across the wall}
+\label{sec:v5-r144-wall-heat-current}
+
+\paragraph{Purpose.}
+Test H627 asks whether a heat current across the wall \(u^2=0\), between two sides at two temperatures, gives
+\(\beta_{\mathrm{sym}}^2\) or \(\beta_{\mathrm{sym}}\) by itself. It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r144 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r144.1: Does a heat current across the wall give \(\beta^2\) or \(\beta\)? (H627)}
+\label{subsec:v5-r144-h627}
+
+\paragraph{Test H627 / v5-r144.1 (k902, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak wand\_\allowbreak waermestrom\_\allowbreak h627/}; advance note commit f30b165 before the calculation, result commit 89a856c; 22 December 2026). Only renamed, by the wording of the advance rule (a met, b and c not met). Partly blind.}
+\emph{Set-up fixed in advance:} the wall of H626 with two sides at temperatures \(T_h>T_c\), ratio \(r=T_h/T_c\). Readings for \(r\), all set:
+L1 (\(T_M/T_T=T_P/T_M=\gamma_L\), the downgraded statement of v4.7.0), L2 (one common area quantum, \(T_X\propto1/\gamma_X\)), L3 (a frame
+factor: \(\cosh\eta\), \(e^{\eta}\), \(e^{2\eta}\), \(\sqrt3\), \(3\)), L4 (the register of H522, \(\Theta_T=-\Theta_M\), only in part (a)) and
+L0 (corpus, r10.2: \(r=1\)). With \(q_n(r)=(r^n-1)/(r^n+1)\), \(\eta=\mathrm{artanh}\,\beta_{\mathrm{sym}}\). Targets
+\(\beta_{\mathrm{sym}}^2=0.301846558\) and \(\beta_{\mathrm{sym}}=0.549405641\), tolerance \(5\cdot10^{-4}\).
+
+\emph{Result.}
+\textbf{(a) met (not blind):} exactly \(q_1(\gamma_L)=\beta^2\) and \(q_1(e^{2\eta})=q_2(e^{\eta})=\beta\); two registers with exchanged occupations
+have the net rate \(1/\gamma_L=0.536279\) and the ratio of backward to forward rate \(\beta^4\); \(Z_X(1)=1\) and the entropies
+\(s_X\) of H626 are reproduced for T, M, P and W; L1 and L2 give opposite directions of the current for (M, T).
+
+\textbf{(b) not met.}
+(b1) Current and efficiency (seven forms at eleven ratios): \(\beta^2\) is hit only by \(q_1(\gamma_L)\) and \(\beta\) only by \(q_2(e^{\eta})\),
+\(q_1(e^{2\eta})\), all three marked in advance as identities; nearest other values \(q_1(e^{\eta})=\tanh(\eta/2)=0.299313\) and
+\(q_2(\gamma_L)=0.553283\).
+(b2) Temperature of the wall (66 values): no hit; nearest \(0.292893\) for \(\beta^2\) and \(0.547324\) for \(\beta\).
+(b3) Counting at a foreign temperature (75 values): no hit; nearest \(0.304167\) for \(\beta^2\) and \(0.595789\) for \(\beta\).
+(b4) Mixed frames (1290 values): no hit for \(\beta^2\); one hit for \(\beta\), \((1-1/Z_M(\gamma_L))/\cosh\eta=0.548955\) (distance
+\(4.5\cdot10^{-4}\)), in a family in which a random target is hit in \(58\,\%\) of cases; by the advance rule (chance share below \(1\,\%\)) it
+does not count. No further exact identity was found.
+The form \(q_1(\gamma_L)\) is the counting form of r67 with temperatures in place of entropies per area; under L2 it is literally the same
+number. ``Heat current'' is here a new name for ``difference over sum''.
+
+\textbf{(c) not met.}
+(c1) Two temperatures are not carried: r10.2 gives M and T the same KMS temperature and by H520 static observers give the ratio 1; the only
+passage with two temperatures (\texttt{thm:hawking-triolic}, v4.7.0) is downgraded by r01, P6 and r64, r65; the reversed register temperature
+of H522 is a renaming with a set register.
+(c2) No direction of the current is derived: the one-way wall is set (H488, H489), H312 is refuted as a reason for it, H482 keeps both
+orientations, and r28.2(c) assumes its reservoir without a source.
+
+\emph{Addition d (not part of the verdict).}
+Warm side: L1 gives \(P>M>T\), L2 gives \(T>M>P>W\), L4 a net transfer from T to M, L3 fixes no side. At \(r=1\) (L0) all forms of current and
+efficiency vanish, \(T_w/T_h=1\) and \(w_n\) has the limit \(\tfrac12\). Correction to the advance note: \(T_w/T_h=1\) was missing there.
+
+\emph{Set, derived, renamed.}
+Derived (exact): the identities of part (a), the register exchange \(1/\gamma_L\) and \(\beta^4\), the opposite directions of L1 and L2. Set: the
+wall as carrier of the punctures (as in H626), all readings L1 to L4 for the temperature ratio, the forms of the current (exponents,
+efficiencies), the wall in the middle, the counting W. Only renamed: \(\Omega_M=\beta^2\) as ``linear heat current over the sum at temperature
+ratio \(\gamma_L\)''. Post hoc (not a finding): \(q_2(\gamma_L)=0.5533\) lies \(0.7\,\%\) above \(\beta\) and \(\tanh(\eta/2)\) \(0.8\,\%\)
+below \(\beta^2\), both outside the tolerance. Determined backwards: nothing.
+
+\emph{Limits.}
+The pre-check of H626 had not named \texttt{thm:hawking-triolic}; it is added here and the verdict of H626 does not depend on it. For L3 no
+side is fixed as the warm one. The Wolfram output was transcribed by hand from the tool reply. There is no dynamical model of the current
+(conductance, coupling of the sides); only dimensionless forms were tested.
+
+\emph{Tools.}
+Python (32 PASS, 1 FAIL, the failure being criterion b) and a Wolfram cross-check (a1 and a2 exact, 69 comparisons without deviation;
+\texttt{NSum} reported \texttt{Infinity::indet} for one M sum, which was checked against the direct sum); a QAM record with MMA receipt
+\texttt{continue} in the subfolder \texttt{qam/}, which carries 64 of the 69 comparisons (limit of the recipe), the other five being compared
+separately.
+
+\paragraph{Frames and guards.}
+The calculation uses the local observer at the wall; all quantities are ratios. The frame factors enter as temperature ratios (L3), the mixed
+comparison is (b4). For the dual frame T there is no kinematic factor between M and T; only the set readings L1, L2, L4 exist there, and their
+directions contradict each other.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings); P6 and Z1 stay set. OP1 to OP5, C5 and C6/T2 remain open; OP5 keeps the negative
+conclusion of v4.10.0-r56. The articles stay at the state of v5.16.0.

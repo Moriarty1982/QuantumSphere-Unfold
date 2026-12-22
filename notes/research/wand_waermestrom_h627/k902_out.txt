@@ -1,0 +1,464 @@
+=== Bestandszahlen ===
+gamma_T = 0.127384023140948
+gamma_M = 0.237532957965921
+gamma_P = 0.274066858232830
+gamma_W = 0.349699152566060
+gamma_L = 1.86469976460937
+beta_sym = 0.549405640974529
+beta^2 = 0.301846558334633
+eta = 0.617529584913165
+
+=== Teil a (Aufbau, nicht blind) ===
+[PASS] beta Soll 0,549405640974529
+[PASS] beta^2 Soll 0,301846558334633
+[PASS] a1 exakt (sympy): q1(gamma_L) - beta^2 = 0 Rest 0
+[PASS] a1 exakt (sympy): q1(e^(2 eta)) - beta = 0 Rest 0
+[PASS] a1 exakt (sympy): q2(e^eta) - beta = 0 Rest 0
+[PASS] a1 exakt (sympy): cosh 2 eta = (e^(2 eta) + e^(-2 eta))/2 = (1+b^2)/(1-b^2) Rest 0
+[PASS] a1 numerisch: q1(gamma_L) = beta^2 Rest 0.0
+[PASS] a1 numerisch: q1(e^(2 eta)) = beta Rest 9.86e-32
+[PASS] a1 numerisch: q2(e^eta) = beta Rest 9.86e-32
+[PASS] a1 numerisch: gamma_L = cosh 2 eta Rest 0.0
+[PASS] a2 exakt (sympy): p+ + p- = 1
+[PASS] a2 exakt (sympy): p+^2 - p-^2 = (1-beta^2)/(1+beta^2) Rest 0
+[PASS] a2 exakt (sympy): p+^2 - p-^2 = 1/gamma_L Rest 0
+[PASS] a2 exakt (sympy): Rueckweg/Hinweg = p-^2/p+^2 = beta^4 Rest 0
+[PASS] a2 numerisch: Netto = 1/gamma_L Rest 0.0
+[PASS] a2 numerisch: Rueckweg/Hinweg = beta^4
+a2 Netto = 0.536279361953738
+a2 Rueckweg/Hinweg = 0.0911113447784630
+Z_T(1) = 1.00000000000000
+s_T = 0.693147180559945
+[PASS] a3 Z_T(1) = 1 Rest 0.0
+[PASS] a3 -dlnZ/d(1/theta) = Entropie je Flaeche (T) Rest -9.86e-32
+[PASS] a3 s_T = s_T aus H626 Rest -9.86e-32
+Z_M(1) = 1.00000000000000
+s_M = 1.96385499609293
+[PASS] a3 Z_M(1) = 1 Rest 1.97e-31
+[PASS] a3 -dlnZ/d(1/theta) = Entropie je Flaeche (M) Rest -1.97e-31
+[PASS] a3 s_M = s_M aus H626 Rest 2.63e-15
+Z_P(1) = 1.00000000000000
+s_P = 2.51459390180837
+[PASS] a3 Z_P(1) = 1 Rest 1.97e-31
+[PASS] a3 -dlnZ/d(1/theta) = Entropie je Flaeche (P) Rest -3.94e-31
+[PASS] a3 s_P = s_P aus H626 Rest 4.42e-16
+Z_W(1) = 1.00000000000000
+s_W = 1.64791843300216
+[PASS] a3 Z_W(1) = 1 Rest 1.97e-31
+[PASS] a3 -dlnZ/d(1/theta) = Entropie je Flaeche (W) Rest 0.0
+[PASS] a3 s_W = s_W aus H626 Rest 0.0
+[PASS] Kontrolle W geschlossen, theta = 1.0
+[PASS] Kontrolle W geschlossen, theta = 1.8647
+[PASS] Kontrolle W geschlossen, theta = 1.85434
+a4 T_M/T_T nach L1 = 1.86469976460937  (warm: M)
+a4 T_M/T_T nach L2 = 0.536279361953738  (warm: T)
+[PASS] a4 L1 und L2 geben fuer (M, T) entgegengesetzte Stromrichtung
+
+=== b1: 77 Werte (Wert, Abstand zu beta^2, Abstand zu beta) ===
+  q1(gamma_L)                    0.301846558334633           0.0     0.247559  TREFFER beta^2  (Identitaet, vorab markiert)
+  q2(gamma_L)                    0.553282778662556      0.251436   0.00387714
+  q3(gamma_L)                    0.732754560618899      0.430908     0.183349
+  q4(gamma_L)                    0.847214654274671      0.545368     0.297809
+  Carnot(gamma_L)                0.463720638046262      0.161874     0.085685
+  CA(gamma_L)                    0.267689026469125     0.0341575     0.281717
+  Sdot(gamma_L)                  0.400979126563111     0.0991326     0.148427
+  q1(gP/gT)                      0.365381773705238     0.0635352     0.184024
+  q2(gP/gT)                      0.644694372673704      0.342848    0.0952887
+  q3(gP/gT)                      0.817505014032985      0.515658     0.268099
+  q4(gP/gT)                      0.910822733043324      0.608976     0.361417
+  Carnot(gP/gT)                  0.535208219037084      0.233362    0.0141974
+  CA(gP/gT)                      0.318243605851096      0.016397     0.231162
+  Sdot(gP/gT)                    0.616292820693622      0.314446    0.0668872
+  q1(gP/gM)                      0.0714110895081251      0.230435     0.477995
+  q2(gP/gM)                      0.142097546368210      0.159749     0.407308
+  q3(gP/gM)                      0.211363854850095     0.0904827     0.338042
+  q4(gP/gM)                      0.278570281647137     0.0232763     0.270835
+  Carnot(gP/gM)                  0.133302875446080      0.168544     0.416103
+  CA(gP/gM)                      0.0690343053828889      0.232812     0.480371
+  Sdot(gP/gM)                    0.0205027293835074      0.281344     0.528903
+  q1(gW/gT)                      0.465988198170381      0.164142    0.0834174
+  q2(gW/gT)                      0.765706958252387       0.46386     0.216301
+  q3(gW/gT)                      0.907787227423437      0.605941     0.358382
+  q4(gW/gT)                      0.965395585872087      0.663549      0.41599
+  Carnot(gW/gT)                  0.635732536935775      0.333886    0.0863269
+  CA(gW/gT)                      0.396454257686938     0.0946077     0.152951
+  Sdot(gW/gT)                    1.10950304240469      0.807656     0.560097
+  q1(gW/gM)                      0.191008278649011      0.110838     0.358397
+  q2(gW/gM)                      0.368569603969641      0.066723     0.180836
+  q3(gW/gM)                      0.522774629415529      0.220928     0.026631
+  q4(gW/gM)                      0.648979523642664      0.347133    0.0995739
+  Carnot(gW/gM)                  0.320750547369286      0.018904     0.228655
+  CA(gW/gM)                      0.175834086709045      0.126012     0.373572
+  Sdot(gW/gM)                    0.151462637532120      0.150384     0.397943
+  q1(gW/gP)                      0.121251066944740      0.180595     0.428155
+  q2(gW/gP)                      0.238988566704525      0.062858     0.310417
+  q3(gW/gP)                      0.350094722278029     0.0482482     0.199311
+  q4(gW/gP)                      0.452152217592800      0.150306    0.0972534
+  Carnot(gW/gP)                  0.216278174477253     0.0855684     0.333127
+  CA(gW/gP)                      0.114719352113271      0.187127     0.434686
+  Sdot(gW/gP)                    0.0596847596071642      0.242162     0.489721
+  q1(cosh eta)                   0.0895882515359234      0.212258     0.459817
+  q2(cosh eta)                   0.177749872849308      0.124097     0.371656
+  q3(cosh eta)                   0.263147681673927     0.0386989     0.286258
+  q4(cosh eta)                   0.344611732063010     0.0427652     0.204794
+  Carnot(cosh eta)               0.164444231863984      0.137402     0.384961
+  CA(cosh eta)                   0.0859126036663586      0.215934     0.463493
+  Sdot(cosh eta)                 0.0323639742846391      0.269483     0.517042
+  q1(e^eta)                      0.299312965866705    0.00253359     0.250093
+  q2(e^eta)                      0.549405640974529      0.247559  9.86076e-32  TREFFER beta  (Identitaet, vorab markiert)
+  q3(e^eta)                      0.728861532065514      0.427015     0.179456
+  q4(e^eta)                      0.844040547570134      0.542194     0.294635
+  Carnot(e^eta)                  0.460724973474037      0.158878    0.0886807
+  CA(e^eta)                      0.265646524808412        0.0362     0.283759
+  Sdot(e^eta)                    0.393616412297247     0.0917699     0.155789
+  q1(e^2eta)                     0.549405640974529      0.247559  9.86076e-32  TREFFER beta  (Identitaet, vorab markiert)
+  q2(e^2eta)                     0.844040547570134      0.542194     0.294635
+  q3(e^2eta)                     0.951989165367375      0.650143     0.402584
+  q4(e^2eta)                     0.985795790906840      0.683949      0.43639
+  Carnot(e^2eta)                 0.709182445765422      0.407336     0.159777
+  CA(e^2eta)                     0.460724973474037      0.158878    0.0886807
+  Sdot(e^2eta)                   1.72939952921875       1.42755      1.17999
+  q1(sqrt3)                      0.267949192431123     0.0338974     0.281456
+  q2(sqrt3)                      0.500000000000000      0.198153    0.0494056
+  q3(sqrt3)                      0.677219044407182      0.375372     0.127813
+  q4(sqrt3)                      0.800000000000000      0.498153     0.250594
+  Carnot(sqrt3)                  0.422649730810374      0.120803     0.126756
+  CA(sqrt3)                      0.240164314348407     0.0616822     0.309241
+  Sdot(sqrt3)                    0.309401076758503    0.00755452     0.240005
+  q1(3)                          0.500000000000000      0.198153    0.0494056
+  q2(3)                          0.800000000000000      0.498153     0.250594
+  q3(3)                          0.928571428571429      0.626725     0.379166
+  q4(3)                          0.975609756097561      0.673763     0.426204
+  Carnot(3)                      0.666666666666667       0.36482     0.117261
+  CA(3)                          0.422649730810374      0.120803     0.126756
+  Sdot(3)                        1.33333333333333       1.03149     0.783928
+
+=== b2: 66 Werte (Wert, Abstand zu beta^2, Abstand zu beta) ===
+  w2(gamma_L)                    0.573816897501484       0.27197    0.0244113
+  Tw2/Th(gamma_L)                0.802370099784853      0.500524     0.252964
+  1-Tc/Tw2(gamma_L)              0.331630924310943     0.0297844     0.217775
+  w4(gamma_L)                    0.693284335289195      0.391438     0.143879
+  Tw4/Th(gamma_L)                0.857769616261522      0.555923     0.308364
+  1-Tc/Tw4(gamma_L)              0.374797904021079     0.0729513     0.174608
+  w2(gP/gT)                      0.588484673168986      0.286638     0.039079
+  Tw2/Th(gP/gT)                  0.779753614820309      0.477907     0.230348
+  1-Tc/Tw2(gP/gT)                0.403924814032411      0.102078     0.145481
+  w4(gP/gT)                      0.720744774421334      0.418898     0.171339
+  Tw4/Th(gP/gT)                  0.850540308061243      0.548694     0.301135
+  1-Tc/Tw4(gP/gT)                0.453533505046479      0.151687    0.0958721
+  w2(gP/gM)                      0.517830069977917      0.215984    0.0315756
+  Tw2/Th(gP/gM)                  0.935725361874421      0.633879      0.38632
+  1-Tc/Tw2(gP/gM)                0.0737697620829957      0.228077     0.475636
+  w4(gP/gM)                      0.552999035870471      0.251152   0.00359339
+  Tw4/Th(gP/gM)                  0.940413486154364      0.638567     0.391008
+  1-Tc/Tw4(gP/gM)                0.0783871804113446      0.223459     0.471018
+  w2(gW/gT)                      0.610778500116182      0.308932    0.0613729
+  Tw2/Th(gW/gT)                  0.752559228448913      0.450713     0.203154
+  1-Tc/Tw2(gW/gT)                0.515961735244400      0.214115    0.0334439
+  w4(gW/gT)                      0.755516064898393       0.45367      0.20611
+  Tw4/Th(gW/gT)                  0.844573607697814      0.542727     0.295168
+  1-Tc/Tw4(gW/gT)                0.568696606495713       0.26685     0.019291
+  w2(gW/gM)                      0.547324289737252      0.245478   0.00208135
+  Tw2/Th(gW/gM)                  0.854804018152443      0.552957     0.305398
+  1-Tc/Tw2(gW/gM)                0.205374052757928     0.0964725     0.344032
+  w4(gW/gM)                      0.633554320619751      0.331708    0.0841487
+  Tw4/Th(gW/gM)                  0.882462347757675      0.580616     0.333057
+  1-Tc/Tw4(gW/gM)                0.230279394518443     0.0715672     0.319126
+  w2(gW/gP)                      0.530202165056589      0.228356    0.0192035
+  Tw2/Th(gW/gP)                  0.898392981885073      0.596546     0.348987
+  1-Tc/Tw2(gW/gP)                0.127640307387214      0.174206     0.421765
+  w4(gW/gP)                      0.588285247477466      0.286439    0.0388796
+  Tw4/Th(gW/gP)                  0.910955084919072      0.609109     0.361549
+  1-Tc/Tw4(gW/gP)                0.139670178588035      0.162176     0.409735
+  w2(cosh eta)                   0.522352302316284      0.220506    0.0270533
+  Tw2/Th(cosh eta)               0.921453591252801      0.619607     0.372048
+  1-Tc/Tw2(cosh eta)             0.0932199124646084      0.208627     0.456186
+  w4(cosh eta)                   0.566097567186421      0.264251    0.0166919
+  Tw4/Th(cosh eta)               0.928647247732057      0.626801     0.379242
+  1-Tc/Tw4(cosh eta)             0.100244177564074      0.201602     0.449161
+  w2(e^eta)                      0.573223424163025      0.271377    0.0238178
+  Tw2/Th(e^eta)                  0.803373373418169      0.501527     0.253968
+  1-Tc/Tw2(e^eta)                0.328736743873560     0.0268902     0.220669
+  w4(e^eta)                      0.692090694235355      0.390244     0.142685
+  Tw4/Th(e^eta)                  0.858138493269175      0.556292     0.308733
+  1-Tc/Tw4(e^eta)                0.371575764569732     0.0697292      0.17783
+  w2(e^2eta)                     0.628306752453230       0.32646    0.0789011
+  Tw2/Th(e^2eta)                 0.736401673630289      0.434555     0.186996
+  1-Tc/Tw2(e^2eta)               0.605082980323884      0.303236    0.0556773
+  w4(e^2eta)                     0.777766794260357       0.47592     0.228361
+  Tw4/Th(e^2eta)                 0.842396111623270       0.54055      0.29299
+  1-Tc/Tw4(e^2eta)               0.654773389594377      0.352927     0.105368
+  w2(sqrt3)                      0.565826248793698       0.26398    0.0164206
+  Tw2/Th(sqrt3)                  0.816496580927726       0.51465     0.267091
+  1-Tc/Tw2(sqrt3)                0.292893218813452    0.00895334     0.256512
+  w4(sqrt3)                      0.676659018881847      0.374812     0.127253
+  Tw4/Th(sqrt3)                  0.863340021370450      0.561493     0.313934
+  1-Tc/Tw4(sqrt3)                0.331259695023578     0.0294131     0.218146
+  w2(3)                          0.618033988749895      0.316187    0.0686283
+  Tw2/Th(3)                      0.745355992499930      0.443509      0.19595
+  1-Tc/Tw2(3)                    0.552786404500042       0.25094   0.00338076
+  w4(3)                          0.765219767217621      0.463373     0.215814
+  Tw4/Th(3)                      0.843479844811748      0.541633     0.294074
+  1-Tc/Tw4(3)                    0.604811738675595      0.302965    0.0554061
+
+=== b3: 75 Werte (Wert, Abstand zu beta^2, Abstand zu beta) ===
+  M: Q(gamma_L)                  0.181156900106696       0.12069     0.368249
+  M: Qs(gamma_L)                 0.154602594948606      0.147244     0.394803
+  M: 1-a(1)/a(r) (gamma_L)       0.306744853440439     0.0048983     0.242661
+  M: lnZ(gamma_L)                1.07000668882161       0.76816     0.520601
+  M: 1-1/Z(gamma_L)              0.656993776896404      0.355147     0.107588
+  M: Q(gP/gT)                    0.227948500707522     0.0738981     0.321457
+  M: Qs(gP/gT)                   0.189039555043419      0.112807     0.360366
+  M: 1-a(1)/a(r) (gP/gT)         0.371267199847848     0.0694206     0.178138
+  M: lnZ(gP/gT)                  1.28241119436363      0.980565     0.733006
+  M: 1-1/Z(gP/gT)                0.722632293933023      0.420786     0.173227
+  M: Q(gP/gM)                    0.0373808152159212      0.264466     0.512025
+  M: Qs(gP/gM)                   0.0358729180135043      0.265974     0.513533
+  M: 1-a(1)/a(r) (gP/gM)         0.0720676817377633      0.229779     0.477338
+  M: lnZ(gP/gM)                  0.271449391685774     0.0303972     0.277956
+  M: 1-1/Z(gP/gM)                0.237726140113085     0.0641204      0.31168
+  M: Q(cosh eta)                 0.0474011648031874      0.254445     0.502004
+  M: Qs(cosh eta)                0.0450328870875184      0.256814     0.504373
+  M: 1-a(1)/a(r) (cosh eta)      0.0905119573971343      0.211335     0.458894
+  M: lnZ(cosh eta)               0.338016138192842     0.0361696      0.21139
+  M: 1-1/Z(cosh eta)             0.286816221691935     0.0150303     0.262589
+  M: Q(e^eta)                    0.179361647245746      0.122485     0.370044
+  M: Qs(e^eta)                   0.153250443298137      0.148596     0.396155
+  M: 1-a(1)/a(r) (e^eta)         0.304167339449478    0.00232078     0.245238
+  M: lnZ(e^eta)                  1.06153630893010       0.75969     0.512131
+  M: 1-1/Z(e^eta)                0.654076044174217      0.352229      0.10467
+  P: Q(gamma_L)                  0.235715221075788     0.0661313      0.31369
+  P: Qs(gamma_L)                 0.203673555770922      0.098173     0.345732
+  P: 1-a(1)/a(r) (gamma_L)       0.381504115277595     0.0796576     0.167902
+  P: lnZ(gamma_L)                1.44597314646247       1.14413     0.896568
+  P: 1-1/Z(gamma_L)              0.764483227313358      0.462637     0.215078
+  P: Q(gP/gT)                    0.293617583583456    0.00822897     0.255788
+  P: Qs(gP/gT)                   0.247906029436901     0.0539405       0.3015
+  P: 1-a(1)/a(r) (gP/gT)         0.453948040455827      0.152101    0.0954576
+  P: lnZ(gP/gT)                  1.75493367777964       1.45309      1.20553
+  P: 1-1/Z(gP/gT)                0.827081289735773      0.525235     0.277676
+  P: Q(gP/gM)                    0.0496308989476005      0.252216     0.499775
+  P: Qs(gP/gM)                   0.0476777688734407      0.254169     0.501728
+  P: 1-a(1)/a(r) (gP/gM)         0.0945682887143705      0.207278     0.454837
+  P: lnZ(gP/gM)                  0.351777161597512     0.0499306     0.197628
+  P: 1-1/Z(gP/gM)                0.296563142742105    0.00528342     0.252842
+  P: Q(cosh eta)                 0.0628892888177515      0.238957     0.486516
+  P: Qs(cosh eta)                0.0598346294232938      0.242012     0.489571
+  P: 1-a(1)/a(r) (cosh eta)      0.118336480533552       0.18351     0.431069
+  P: lnZ(cosh eta)               0.439414029653009      0.137567     0.109992
+  P: 1-1/Z(cosh eta)             0.355586082081547     0.0537395      0.19382
+  P: Q(e^eta)                    0.233463208082983     0.0683834     0.315942
+  P: Qs(e^eta)                   0.201924791152703     0.0999218     0.347481
+  P: 1-a(1)/a(r) (e^eta)         0.378549123400000     0.0767026     0.170857
+  P: lnZ(e^eta)                  1.43382280622231       1.13198     0.884417
+  P: 1-1/Z(e^eta)                0.761604163007290      0.459758     0.212199
+  W: Q(gamma_L)                  0.199175275927449      0.102671      0.35023
+  W: Qs(gamma_L)                 0.168631037679800      0.133216     0.380775
+  W: 1-a(1)/a(r) (gamma_L)       0.332187095457594     0.0303405     0.217219
+  W: lnZ(gamma_L)                0.913196419163056       0.61135     0.363791
+  W: 1-1/Z(gamma_L)              0.598760357984645      0.296914    0.0493547
+  W: Q(gP/gT)                    0.250140416799618     0.0517061     0.299265
+  W: Qs(gP/gT)                   0.205826966379994     0.0960196     0.343579
+  W: 1-a(1)/a(r) (gP/gT)         0.400179713315696     0.0983332     0.149226
+  W: lnZ(gP/gT)                  1.09911151725486      0.797265     0.549706
+  W: 1-1/Z(gP/gT)                0.666833034664299      0.364986     0.117427
+  W: Q(gP/gM)                    0.0410471712403082      0.260799     0.508358
+  W: Qs(gP/gM)                   0.0392624293843331      0.262584     0.510143
+  W: 1-a(1)/a(r) (gP/gM)         0.0788574665476579      0.222989     0.470548
+  W: lnZ(gP/gM)                  0.228588672331899     0.0732579     0.320817
+  W: 1-1/Z(gP/gM)                0.204344258573623     0.0975023     0.345061
+  W: Q(cosh eta)                 0.0520801591505682      0.249766     0.497325
+  W: Qs(cosh eta)                0.0492823172799245      0.252564     0.500123
+  W: 1-a(1)/a(r) (cosh eta)      0.0990041656001134      0.202842     0.450401
+  W: lnZ(cosh eta)               0.284915098618410     0.0169315     0.264491
+  W: 1-1/Z(cosh eta)             0.247921895921022     0.0539247     0.301484
+  W: Q(e^eta)                    0.197212511951697      0.104634     0.352193
+  W: Qs(e^eta)                   0.167166676060077       0.13468     0.382239
+  W: 1-a(1)/a(r) (e^eta)         0.329452808056944     0.0276062     0.219953
+  W: lnZ(e^eta)                  0.905819313080932      0.603973     0.356414
+  W: 1-1/Z(e^eta)                0.595789425613096      0.293943    0.0463838
+
+--- Familie b1, Ziel beta^2 (77 Werte) ---
+b1_B2 Trefferzahl = 1
+b1_B2 Treffer ohne Identitaet = 0
+   Treffer: q1(gamma_L) = 0.301846558334633  Abstand 0.0  Identitaet: ja
+b1_B2 naechster Wert ohne Identitaet = 0.299312965866705  (q1(e^eta)), Abstand 0.00253359
+b1_B2 fuenf naechste Werte ohne Identitaet:
+   q1(e^eta) = 0.299312965866705  Abstand 0.00253359
+   Sdot(sqrt3) = 0.309401076758503  Abstand 0.00755452
+   CA(gP/gT) = 0.318243605851096  Abstand 0.016397
+   Carnot(gW/gM) = 0.320750547369286  Abstand 0.018904
+   q4(gP/gM) = 0.278570281647137  Abstand 0.0232763
+b1_B2 naechste Nicht-Treffer:
+   q1(e^eta) = 0.299312965866705  Abstand 0.00253359
+   Sdot(sqrt3) = 0.309401076758503  Abstand 0.00755452
+b1_B2 Zufallsanteil = 0.09065  (1813 von 20000, 74 Werte ohne Identitaet)
+
+--- Familie b1, Ziel beta (77 Werte) ---
+b1_B Trefferzahl = 2
+b1_B Treffer ohne Identitaet = 0
+   Treffer: q2(e^eta) = 0.549405640974529  Abstand 9.86076e-32  Identitaet: ja
+   Treffer: q1(e^2eta) = 0.549405640974529  Abstand 9.86076e-32  Identitaet: ja
+b1_B naechster Wert ohne Identitaet = 0.553282778662556  (q2(gamma_L)), Abstand 0.00387714
+b1_B fuenf naechste Werte ohne Identitaet:
+   q2(gamma_L) = 0.553282778662556  Abstand 0.00387714
+   Carnot(gP/gT) = 0.535208219037084  Abstand 0.0141974
+   q3(gW/gM) = 0.522774629415529  Abstand 0.026631
+   q2(sqrt3) = 0.500000000000000  Abstand 0.0494056
+   q1(3) = 0.500000000000000  Abstand 0.0494056
+b1_B naechste Nicht-Treffer:
+   q2(gamma_L) = 0.553282778662556  Abstand 0.00387714
+   Carnot(gP/gT) = 0.535208219037084  Abstand 0.0141974
+b1_B Zufallsanteil = 0.06000  (1200 von 20000, 74 Werte ohne Identitaet)
+
+--- Familie b2, Ziel beta^2 (66 Werte) ---
+b2_B2 Trefferzahl = 0
+b2_B2 Treffer ohne Identitaet = 0
+b2_B2 naechster Wert ohne Identitaet = 0.292893218813452  (1-Tc/Tw2(sqrt3)), Abstand 0.00895334
+b2_B2 fuenf naechste Werte ohne Identitaet:
+   1-Tc/Tw2(sqrt3) = 0.292893218813452  Abstand 0.00895334
+   1-Tc/Tw2(e^eta) = 0.328736743873560  Abstand 0.0268902
+   1-Tc/Tw4(sqrt3) = 0.331259695023578  Abstand 0.0294131
+   1-Tc/Tw2(gamma_L) = 0.331630924310943  Abstand 0.0297844
+   1-Tc/Tw4(e^eta) = 0.371575764569732  Abstand 0.0697292
+b2_B2 naechste Nicht-Treffer:
+   1-Tc/Tw2(sqrt3) = 0.292893218813452  Abstand 0.00895334
+   1-Tc/Tw2(e^eta) = 0.328736743873560  Abstand 0.0268902
+b2_B2 Zufallsanteil = 0.03670  (734 von 20000, 66 Werte ohne Identitaet)
+
+--- Familie b2, Ziel beta (66 Werte) ---
+b2_B Trefferzahl = 0
+b2_B Treffer ohne Identitaet = 0
+b2_B naechster Wert ohne Identitaet = 0.547324289737252  (w2(gW/gM)), Abstand 0.00208135
+b2_B fuenf naechste Werte ohne Identitaet:
+   w2(gW/gM) = 0.547324289737252  Abstand 0.00208135
+   1-Tc/Tw2(3) = 0.552786404500042  Abstand 0.00338076
+   w4(gP/gM) = 0.552999035870471  Abstand 0.00359339
+   w2(sqrt3) = 0.565826248793698  Abstand 0.0164206
+   w4(cosh eta) = 0.566097567186421  Abstand 0.0166919
+b2_B naechste Nicht-Treffer:
+   w2(gW/gM) = 0.547324289737252  Abstand 0.00208135
+   1-Tc/Tw2(3) = 0.552786404500042  Abstand 0.00338076
+b2_B Zufallsanteil = 0.09050  (1810 von 20000, 66 Werte ohne Identitaet)
+
+--- Familie b3, Ziel beta^2 (75 Werte) ---
+b3_B2 Trefferzahl = 0
+b3_B2 Treffer ohne Identitaet = 0
+b3_B2 naechster Wert ohne Identitaet = 0.304167339449478  (M: 1-a(1)/a(r) (e^eta)), Abstand 0.00232078
+b3_B2 fuenf naechste Werte ohne Identitaet:
+   M: 1-a(1)/a(r) (e^eta) = 0.304167339449478  Abstand 0.00232078
+   M: 1-a(1)/a(r) (gamma_L) = 0.306744853440439  Abstand 0.0048983
+   P: 1-1/Z(gP/gM) = 0.296563142742105  Abstand 0.00528342
+   P: Q(gP/gT) = 0.293617583583456  Abstand 0.00822897
+   M: 1-1/Z(cosh eta) = 0.286816221691935  Abstand 0.0150303
+b3_B2 naechste Nicht-Treffer:
+   M: 1-a(1)/a(r) (e^eta) = 0.304167339449478  Abstand 0.00232078
+   M: 1-a(1)/a(r) (gamma_L) = 0.306744853440439  Abstand 0.0048983
+b3_B2 Zufallsanteil = 0.12350  (2470 von 20000, 75 Werte ohne Identitaet)
+
+--- Familie b3, Ziel beta (75 Werte) ---
+b3_B Trefferzahl = 0
+b3_B Treffer ohne Identitaet = 0
+b3_B naechster Wert ohne Identitaet = 0.595789425613096  (W: 1-1/Z(e^eta)), Abstand 0.0463838
+b3_B fuenf naechste Werte ohne Identitaet:
+   W: 1-1/Z(e^eta) = 0.595789425613096  Abstand 0.0463838
+   W: 1-1/Z(gamma_L) = 0.598760357984645  Abstand 0.0493547
+   P: 1-a(1)/a(r) (gP/gT) = 0.453948040455827  Abstand 0.0954576
+   M: 1-1/Z(e^eta) = 0.654076044174217  Abstand 0.10467
+   M: 1-1/Z(gamma_L) = 0.656993776896404  Abstand 0.107588
+b3_B naechste Nicht-Treffer:
+   W: 1-1/Z(e^eta) = 0.595789425613096  Abstand 0.0463838
+   W: 1-1/Z(gamma_L) = 0.598760357984645  Abstand 0.0493547
+b3_B Zufallsanteil = 0.01580  (316 von 20000, 75 Werte ohne Identitaet)
+
+--- Familie b4, Ziel beta^2 (1290 Werte) ---
+b4_B2 Trefferzahl = 0
+b4_B2 Treffer ohne Identitaet = 0
+b4_B2 naechster Wert ohne Identitaet = 0.303440939679761  ([b2] w2(sqrt3) * 1/(gamma_L)), Abstand 0.00159438
+b4_B2 fuenf naechste Werte ohne Identitaet:
+   [b2] w2(sqrt3) * 1/(gamma_L) = 0.303440939679761  Abstand 0.00159438
+   [b2] w4(cosh eta) * 1/(gamma_L) = 0.303586442134297  Abstand 0.00173988
+   [b3] W: Q(gP/gT) * cosh eta = 0.299370103515220  Abstand 0.00247645
+   [b1] Carnot(cosh eta) * e^eta = 0.304935744796755  Abstand 0.00308919
+   [b2] 1-Tc/Tw4(gW/gT) * 1/(gamma_L) = 0.304980253276777  Abstand 0.00313369
+b4_B2 naechste Nicht-Treffer:
+   [b2] w2(sqrt3) * 1/(gamma_L) = 0.303440939679761  Abstand 0.00159438
+   [b2] w4(cosh eta) * 1/(gamma_L) = 0.303586442134297  Abstand 0.00173988
+b4_B2 Zufallsanteil = 0.77945  (15589 von 20000, 1290 Werte ohne Identitaet)
+
+--- Familie b4, Ziel beta (1290 Werte) ---
+b4_B Trefferzahl = 1
+b4_B Treffer ohne Identitaet = 1
+   Treffer: [b3] M: 1-1/Z(gamma_L) * 1/(cosh eta) = 0.548954939915257  Abstand 0.000450701  Identitaet: nein
+b4_B naechster Wert ohne Identitaet = 0.548954939915257  ([b3] M: 1-1/Z(gamma_L) * 1/(cosh eta)), Abstand 0.000450701
+b4_B fuenf naechste Werte ohne Identitaet:
+   [b3] M: 1-1/Z(gamma_L) * 1/(cosh eta) = 0.548954939915257  Abstand 0.000450701  TREFFER
+   [b3] P: 1-1/Z(gP/gM) * e^eta = 0.549929309081082  Abstand 0.000523668
+   [b3] P: Q(gP/gT) * gamma_L = 0.547508638993243  Abstand 0.001897
+   [b1] Carnot(e^eta) * cosh eta = 0.551399429031335  Abstand 0.00199379
+   [b1] CA(e^2eta) * cosh eta = 0.551399429031335  Abstand 0.00199379
+b4_B naechste Nicht-Treffer:
+   [b3] P: 1-1/Z(gP/gM) * e^eta = 0.549929309081082  Abstand 0.000523668
+   [b3] P: Q(gP/gT) * gamma_L = 0.547508638993243  Abstand 0.001897
+b4_B Zufallsanteil = 0.58250  (11650 von 20000, 1290 Werte ohne Identitaet)
+
+=== Identitaeten auf 1e-20, die nicht vorab markiert sind ===
+Anzahl = 0
+
+=== Zusatz d (nicht im Urteil) ===
+Warme Seite je Lesart:
+  L1 (v470): T_M = gamma_L T_T, T_P = gamma_L T_M  -> P waermer als M, M waermer als T
+  L2 (ein Flaechenquant, T_X ~ 1/gamma_X): T > M > P > W
+  L3 (Frame-Faktoren): nur das Verhaeltnis r > 1 ist gesetzt, welche Seite warm ist, legt die Vorab-Notiz nicht fest
+  L4 (Theta_T = -Theta_M): T besetzt invertiert; netto fliesst Anregung von T nach M (a2)
+  L0 (r10.2): r = 1, keine warme Seite
+Werte bei r = 1 (L0):
+  q1 = 0.0
+  q2 = 0.0
+  q3 = 0.0
+  q4 = 0.0
+  Carnot = 0.0
+  CA = 0.0
+  Sdot = 0.0
+  w2 = 0/0 bei r = 1, Grenzwert r -> 1 numerisch (r = 1+1e-12): 0.5
+  Tw2/Th = 1.0,  1-Tc/Tw2 = 0.0
+  w4 = 0/0 bei r = 1, Grenzwert r -> 1 numerisch (r = 1+1e-12): 0.5
+  Tw4/Th = 1.0,  1-Tc/Tw4 = 0.0
+  M: Q = 0.0, Qs = 0, 1-a(1)/a(r) = 0.0, lnZ = 1.97e-31, 1-1/Z = 1.97e-31
+  P: Q = 0.0, Qs = 0, 1-a(1)/a(r) = 0.0, lnZ = 1.97e-31, 1-1/Z = 1.97e-31
+  W: Q = 0.0, Qs = 0, 1-a(1)/a(r) = 0.0, lnZ = 1.97e-31, 1-1/Z = 1.97e-31
+
+=== Vergleichswerte (Gegenprobe k902b) ===
+V01 = 0.301846558334633   # b1 q1(gamma_L)
+V02 = 0.549405640974529   # b1 q1(e^2eta)
+V03 = 0.549405640974529   # b1 q2(e^eta)
+V04 = 0.299312965866705   # b1 q1(e^eta)
+V05 = 0.553282778662556   # b1 q2(gamma_L)
+V06 = 0.309401076758503   # b1 Sdot(sqrt3)
+V07 = 0.535208219037084   # b1 Carnot(gP/gT)
+V08 = 0.292893218813452   # b2 1-Tc/Tw2(sqrt3)
+V09 = 0.547324289737252   # b2 w2(gW/gM)
+V10 = 0.328736743873560   # b2 1-Tc/Tw2(e^eta)
+V11 = 0.552786404500042   # b2 1-Tc/Tw2(3)
+V12 = 0.552999035870471   # b2 w4(gP/gM)
+V13 = 0.566097567186421   # b2 w4(cosh eta)
+V14 = 0.304167339449478   # b3 M: 1-a(1)/a(r) (e^eta)
+V15 = 0.306744853440439   # b3 M: 1-a(1)/a(r) (gamma_L)
+V16 = 0.296563142742105   # b3 P: 1-1/Z(gP/gM)
+V17 = 0.293617583583456   # b3 P: Q(gP/gT)
+V18 = 0.286816221691935   # b3 M: 1-1/Z(cosh eta)
+V19 = 0.595789425613096   # b3 W: 1-1/Z(e^eta)
+V20 = 0.598760357984645   # b3 W: 1-1/Z(gamma_L)
+V21 = 0.656993776896404   # b3 M: 1-1/Z(gamma_L)
+V22 = 0.203673555770922   # b3 P: Qs(gamma_L)
+V23 = 0.205826966379994   # b3 W: Qs(gP/gT)
+V24 = 0.271449391685774   # b3 M: lnZ(gP/gM)
+V25 = 0.439414029653009   # b3 P: lnZ(cosh eta)
+V26 = 0.0520801591505682   # b3 W: Q(cosh eta)
+V27 = 0.548954939915257   # b4 [b3] M: 1-1/Z(gamma_L) * 1/(cosh eta)
+V28 = 0.303440939679761   # b4 [b2] w2(sqrt3) * 1/(gamma_L)
+
+=== Kriterium b (Wortlaut) ===
+[FAIL] b: ein Nicht-Identitaets-Wert trifft beta^2 oder beta UND Zufallsanteil der Familie fuer dieses Ziel < 1 % qualifizierende (Familie, Ziel): []; Nicht-Identitaets-Treffer: {'b1/beta^2': 0, 'b1/beta': 0, 'b2/beta^2': 0, 'b2/beta': 0, 'b3/beta^2': 0, 'b3/beta': 0, 'b4/beta^2': 0, 'b4/beta': 1}
+
+PASS: 32, FAIL: 1
