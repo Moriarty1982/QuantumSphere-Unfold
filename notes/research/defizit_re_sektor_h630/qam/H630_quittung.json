@@ -1,0 +1,700 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "7361ad3bf6fbcf7df21f3f1dd509783f70b6a94df916f98996ec00860327add2f09e9665085c2d1ee6aec00402cd84030b12149564aa2371d5da9eee9c42d4ad",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H630",
+  "files": [
+   {
+    "path": "notes/research/defizit_re_sektor_h630/Ergebnis_H630_Defizit_Re_Sektor.md",
+    "role": "ergebnis",
+    "sha256": "778fb7781bc3a4441e016aa8bb4c3c3ae723e3f0be4b60c5b9bd4ac1d800a526",
+    "found": "778fb7781bc3a4441e016aa8bb4c3c3ae723e3f0be4b60c5b9bd4ac1d800a526"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/Vorab_H630_Defizit_Re_Sektor.md",
+    "role": "vorab",
+    "sha256": "2c947f31877dc9b49e9aabb95dea83cca52158f4e5f53f54c7b0bbdf0e057da2",
+    "found": "2c947f31877dc9b49e9aabb95dea83cca52158f4e5f53f54c7b0bbdf0e057da2"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905_bestand.txt",
+    "role": "output",
+    "sha256": "11c268dfea2637dfb7c57468d99476dcd126c6bb747a8a59f1fe0cd74f3344bd",
+    "found": "11c268dfea2637dfb7c57468d99476dcd126c6bb747a8a59f1fe0cd74f3344bd"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+    "role": "output",
+    "sha256": "8e2c9d4c01eb2bb2db17e781851352d1a76171e5bf886fe232bccef3afa58c17",
+    "found": "8e2c9d4c01eb2bb2db17e781851352d1a76171e5bf886fe232bccef3afa58c17"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905_test_h630.py",
+    "role": "script",
+    "sha256": "077eabd0a29933c4db34ea935a4f828158a67a57e24a651cc1678a48425e1b0c",
+    "found": "077eabd0a29933c4db34ea935a4f828158a67a57e24a651cc1678a48425e1b0c"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "6e0c00afb092375a9cd7b2501e8307c5b4401232722e52b9f61335e09327b8c1",
+    "found": "6e0c00afb092375a9cd7b2501e8307c5b4401232722e52b9f61335e09327b8c1"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9c04c214f4dbab878b6c77c15ffb99302d385956e89384aff36281092895ff18",
+    "found": "9c04c214f4dbab878b6c77c15ffb99302d385956e89384aff36281092895ff18"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/vergleich.json",
+    "role": "output",
+    "sha256": "4e5e39f0ff8e88803cf8f9c50c07cc14d2195a893d0ee5dbb7974ad34a8721c5",
+    "found": "4e5e39f0ff8e88803cf8f9c50c07cc14d2195a893d0ee5dbb7974ad34a8721c5"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: widerlegt nach Wortlaut der Vorab-Regel (a erfüllt, b, c und e nicht erfüllt). Die Wahl xν = xA im Register bleibt Teil",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/defizit_re_sektor_h630/Ergebnis_H630_Defizit_Re_Sektor.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teil a ganz (x_A",
+    "x_C",
+    "x_nu",
+    "1",
+    "78 und 1",
+    "00 sigma aus H628; R(x_A) im Register; V_S aus H496",
+    "V_Z aus H213)",
+    "Kern von Teil e (Register rechnet mit x_A",
+    "Z3 an der ungestoerten Form definiert)",
+    "Erwartung widerlegt stand in der Vorab-Notiz"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "x_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03957734070128",
+    "cross": "0.039577340701281",
+    "difference": "1.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04122956198630",
+    "cross": "0.041229561986302",
+    "difference": "2.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04138481673048",
+    "cross": "0.041384816730489",
+    "difference": "9.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04076172785113",
+    "cross": "0.040761727851131",
+    "difference": "1.000E-15",
+    "agree": true
+   },
+   {
+    "name": "R_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03083880066987",
+    "cross": "0.030838800669866",
+    "difference": "4.000E-15",
+    "agree": true
+   },
+   {
+    "name": "R_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03047688274152",
+    "cross": "0.030476882741518",
+    "difference": "2.000E-15",
+    "agree": true
+   },
+   {
+    "name": "R_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03044306690116",
+    "cross": "0.030443066901155",
+    "difference": "5.000E-15",
+    "agree": true
+   },
+   {
+    "name": "R_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03057898073167",
+    "cross": "0.030578980731671",
+    "difference": "1.000E-15",
+    "agree": true
+   },
+   {
+    "name": "m1_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.378921795217",
+    "cross": "0.37892179521729",
+    "difference": "2.900E-13",
+    "agree": true
+   },
+   {
+    "name": "m2_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.807940179686",
+    "cross": "8.8079401796859",
+    "difference": "1.000E-13",
+    "agree": true
+   },
+   {
+    "name": "m3_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "50.111311913847",
+    "cross": "50.111311913847",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sum_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "59.298173888750",
+    "cross": "59.298173888750",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mbeta_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.867665960314",
+    "cross": "8.8676659603138",
+    "difference": "2.000E-13",
+    "agree": true
+   },
+   {
+    "name": "m1_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.373742094884",
+    "cross": "0.37374209488412",
+    "difference": "1.200E-13",
+    "agree": true
+   },
+   {
+    "name": "m2_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.755977142355",
+    "cross": "8.7559771423548",
+    "difference": "2.000E-13",
+    "agree": true
+   },
+   {
+    "name": "m3_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "50.111273014697",
+    "cross": "50.111273014697",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sum_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "59.240992251936",
+    "cross": "59.240992251936",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mbeta_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.852047484961",
+    "cross": "8.8520474849610",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "m1_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.373256875219",
+    "cross": "0.37325687521888",
+    "difference": "1.200E-13",
+    "agree": true
+   },
+   {
+    "name": "m2_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.751106311987",
+    "cross": "8.7511063119869",
+    "difference": "1.000E-13",
+    "agree": true
+   },
+   {
+    "name": "m3_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "50.111269398159",
+    "cross": "50.111269398159",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sum_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "59.235632585365",
+    "cross": "59.235632585365",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mbeta_S",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.850586865097",
+    "cross": "8.8505868650966",
+    "difference": "4.000E-13",
+    "agree": true
+   },
+   {
+    "name": "m1_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.375205785642",
+    "cross": "0.37520578564211",
+    "difference": "1.100E-13",
+    "agree": true
+   },
+   {
+    "name": "m2_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.770667021316",
+    "cross": "8.7706670213163",
+    "difference": "3.000E-13",
+    "agree": true
+   },
+   {
+    "name": "m3_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "50.111283952635",
+    "cross": "50.111283952635",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sum_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "59.257156759593",
+    "cross": "59.257156759593",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mbeta_Z",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "8.856456085061",
+    "cross": "8.8564560850613",
+    "difference": "3.000E-13",
+    "agree": true
+   },
+   {
+    "name": "R_D1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03001592990840",
+    "cross": "0.030015929908403",
+    "difference": "3.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_nu_D1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04335903468482",
+    "cross": "0.043359034684820",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "s12_Ab1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.304045592978",
+    "cross": "0.30404559297807",
+    "difference": "7.000E-14",
+    "agree": true
+   },
+   {
+    "name": "s13_Ab1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.021796672610",
+    "cross": "0.021796672609885",
+    "difference": "1.150E-13",
+    "agree": true
+   },
+   {
+    "name": "s23_Ab1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.494487598688",
+    "cross": "0.49448759868804",
+    "difference": "4.000E-14",
+    "agree": true
+   },
+   {
+    "name": "chi2_Ab1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "6.7207766207",
+    "cross": "6.7207766208314",
+    "difference": "1.314E-10",
+    "agree": true
+   },
+   {
+    "name": "s12_Cb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.303581196510",
+    "cross": "0.30358119651048",
+    "difference": "4.800E-13",
+    "agree": true
+   },
+   {
+    "name": "s13_Cb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.022448972875",
+    "cross": "0.022448972874545",
+    "difference": "4.550E-13",
+    "agree": true
+   },
+   {
+    "name": "s23_Cb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.494404254156",
+    "cross": "0.49440425415640",
+    "difference": "4.000E-13",
+    "agree": true
+   },
+   {
+    "name": "chi2_Cb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "3.0633267639",
+    "cross": "3.0633267639313",
+    "difference": "3.130E-11",
+    "agree": true
+   },
+   {
+    "name": "s12_Cb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.302755128766",
+    "cross": "0.30275512876642",
+    "difference": "4.200E-13",
+    "agree": true
+   },
+   {
+    "name": "s13_Cb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.022839231151",
+    "cross": "0.022839231151128",
+    "difference": "1.280E-13",
+    "agree": true
+   },
+   {
+    "name": "s23_Cb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.494137964298",
+    "cross": "0.49413796429782",
+    "difference": "1.800E-13",
+    "agree": true
+   },
+   {
+    "name": "chi2_Cb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "3.4444495853",
+    "cross": "3.4444495854089",
+    "difference": "1.089E-10",
+    "agree": true
+   },
+   {
+    "name": "s12_Sb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.303537749744",
+    "cross": "0.30353774974435",
+    "difference": "3.500E-13",
+    "agree": true
+   },
+   {
+    "name": "s13_Sb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.022509954544",
+    "cross": "0.022509954544169",
+    "difference": "1.690E-13",
+    "agree": true
+   },
+   {
+    "name": "s23_Sb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.494396553185",
+    "cross": "0.49439655318466",
+    "difference": "3.400E-13",
+    "agree": true
+   },
+   {
+    "name": "chi2_Sb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "2.9214783434",
+    "cross": "2.9214783433467",
+    "difference": "5.330E-11",
+    "agree": true
+   },
+   {
+    "name": "s12_Sb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.302633673197",
+    "cross": "0.30263367319730",
+    "difference": "3.000E-13",
+    "agree": true
+   },
+   {
+    "name": "s13_Sb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.022937594671",
+    "cross": "0.022937594671013",
+    "difference": "1.300E-14",
+    "agree": true
+   },
+   {
+    "name": "s23_Sb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.494104730449",
+    "cross": "0.49410473044851",
+    "difference": "4.900E-13",
+    "agree": true
+   },
+   {
+    "name": "chi2_Sb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "3.5600519643",
+    "cross": "3.5600519642255",
+    "difference": "7.450E-11",
+    "agree": true
+   },
+   {
+    "name": "s12_Zb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.303712313001",
+    "cross": "0.30371231300092",
+    "difference": "8.000E-14",
+    "agree": true
+   },
+   {
+    "name": "s13_Zb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.022264892268",
+    "cross": "0.022264892267778",
+    "difference": "2.220E-13",
+    "agree": true
+   },
+   {
+    "name": "s23_Zb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.494427593554",
+    "cross": "0.49442759355399",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "chi2_Zb1",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "3.6993893657",
+    "cross": "3.6993893657136",
+    "difference": "1.360E-11",
+    "agree": true
+   },
+   {
+    "name": "s12_Zb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.303120914088",
+    "cross": "0.30312091408815",
+    "difference": "1.500E-13",
+    "agree": true
+   },
+   {
+    "name": "s13_Zb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.022543239700",
+    "cross": "0.022543239700137",
+    "difference": "1.370E-13",
+    "agree": true
+   },
+   {
+    "name": "s23_Zb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.494237715975",
+    "cross": "0.49423771597454",
+    "difference": "4.600E-13",
+    "agree": true
+   },
+   {
+    "name": "chi2_Zb2",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "3.5379149554",
+    "cross": "3.5379149553259",
+    "difference": "7.410E-11",
+    "agree": true
+   },
+   {
+    "name": "R_c1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03066732411371",
+    "cross": "0.030667324113713",
+    "difference": "3.000E-15",
+    "agree": true
+   },
+   {
+    "name": "R_c2",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03072073830297",
+    "cross": "0.030720738302967",
+    "difference": "3.000E-15",
+    "agree": true
+   },
+   {
+    "name": "K_M_pole",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.66666446341450",
+    "cross": "0.66666446341450",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "K_C_pole",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.66620041557772",
+    "cross": "0.66620041557772",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "x_M_pole",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.039574625895",
+    "cross": "0.039574625895124",
+    "difference": "1.240E-13",
+    "agree": true
+   },
+   {
+    "name": "x_C_pole",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.041229561986",
+    "cross": "0.041229561986302",
+    "difference": "3.020E-13",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/defizit_re_sektor_h630/Ergebnis_H630_Defizit_Re_Sektor.md": "ba4801d",
+    "notes/research/defizit_re_sektor_h630/Vorab_H630_Defizit_Re_Sektor.md": "9385b47",
+    "notes/research/defizit_re_sektor_h630/k905_bestand.txt": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905_out.txt": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905_test_h630.py": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905b_gegenprobe.wl": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905b_out.txt": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/vergleich.json": "20dff0d"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "08904d8915900bfd11816784af6184f0f1a124541cdc0267a769a0c596276e6f91d3bf3db9aa369eadc6f750cc27f309393eb53f15d64c2d21be27373b991efd"
+}
