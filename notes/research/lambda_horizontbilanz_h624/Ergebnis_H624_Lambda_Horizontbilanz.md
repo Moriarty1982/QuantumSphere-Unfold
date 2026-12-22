@@ -15,7 +15,7 @@ Urteil: widerlegt (nach Wortlaut der Vorab-Regel, Teil b nicht erfüllt).
 ## Kontrollen
 
 - Python 7 PASS, 1 FAIL. Der FAIL ist das Kriterium b (0 Treffer), keine Rundungsschwelle.
-- Wolfram-Gegenprobe: WOLFRAM_ZEILE
+- Wolfram-Gegenprobe: a1 bis a3 symbolisch bestätigt und die Katalogwerte B3–B5, B7–B10 (NIntegrate/FindRoot, WorkingPrecision 30) sowie die acht Größen aus Teil d in allen von Python ausgegebenen Stellen (12 bis 15) gleich, keine Abweichung; B6 ebenfalls leer (−1). B4 = 8/9 ist exakt bestätigt (auf y² = t³ + 1 mit t = a_Λ/a ist 2·(2, 3) = (0, 1), daraus ∫_0^∞ = 2∫_2^∞) und numerisch: beide Integrale bei u = ½ stimmen auf 35 ausgegebene Stellen überein. Der Kernel meldete beim DSolve-Aufruf Warnungen ohne Meldungstext (`k899b_out.txt`), das Ergebnis dort stimmt.
 - **Fehler im ersten Lauf (berichtigt vor dem Urteil):** In Teil d stand für γ_L irrtümlich 1/√(1 − β²) = 1,1968 statt des Bestandswerts
   γ_L = 1,8646998, den die Vorab-Notiz meint. Betroffen war nur die Katalogzahl 1/γ_L in Teil d (kein Treffer in beiden Läufen); Teil a
   und b sind in beiden Läufen zeichengleich. Der fehlerhafte Lauf bleibt als Datei erhalten.
@@ -73,7 +73,7 @@ x H² R_E² = 0,393493; x H² R_P² = 3,280839; R_E² = 0,910125. Der kleinste r
 - **Gesetzt:** flache Kosmologie mit Staub und Λ, die Auswahl der zehn Bedingungen, die Toleranz, β² als Zielzahl (P6), die Forderung
   „Ereignishorizont“ für Λ > 0.
 - **Nachträglich (kein Befund der Vorab-Regel):** B4 liegt bei x = 8/9, also u = ½: vergangene und verbleibende konforme Zeit sind
-  gleich, wenn a³ ein Achtel des Werts beim Gleichstand ρ_M = ρ_Λ ist. Eine reine Eigenschaft der Standardlösung ohne Bezug zum Bestand.
+  gleich, wenn a³ ein Achtel des Werts beim Gleichstand ρ_M = ρ_Λ ist. Eine reine Eigenschaft der Standardlösung ohne Bezug zum Bestand. (Wolfram bestätigt)
 - **Rückwärts bestimmt:** nichts.
 
 ## Seed-Liste

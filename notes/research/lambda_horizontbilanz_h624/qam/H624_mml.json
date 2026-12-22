@@ -1,0 +1,260 @@
+{
+ "id": "htest_h624",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H624",
+  "files": [
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/Ergebnis_H624_Lambda_Horizontbilanz.md",
+    "role": "ergebnis",
+    "sha256": "07e559277b633aa5fe29f6c887952836f21566d02d9f7a116e9dd578923fd4a2"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/Vorab_H624_Lambda_Horizontbilanz.md",
+    "role": "vorab",
+    "sha256": "56b94f4600e4f58aebd613fe647df6891f846c7ec32c5226efc20a3c9985db08"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+    "role": "output",
+    "sha256": "cd25384ad2b142262e77ecca252b8cc025ae653af40531e3ac24a2ef1291c8a9"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899_out_lauf1_fehlerhaft.txt",
+    "role": "output",
+    "sha256": "c4c597129fc1ab06182cb992a677c0806e967fa60935ac8dfaf530e0e1a21ccc"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899_test_h624.py",
+    "role": "script",
+    "sha256": "308381449127c58d92b8f7c61f8a8303a224ca6b64e0087f14f08f0f787b4bb1"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "ba2bc2970b4d948e045fa998e5cb6f7bb5283328c7516385566f3c443dea20cc"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a1fcf44e3c8ddc75e3ec26907f04ed383b2daef3ea077090688617b954a49afb"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/vergleich.json",
+    "role": "output",
+    "sha256": "387e30398486941eb2a992178a1313b0f86342100865d069850ab89c12544ddd"
+   }
+  ],
+  "compare": [
+   {
+    "name": "B3_x",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "B3 H t = 1 +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "B3 x\\* = \\{([0-9.]+)`"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "B4_x",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "B4 R_P = R_E +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "B4 x\\* = \\{([0-9.]+)`"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "B5_x",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "B5 dS_E/dt max +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "B5 x\\* = \\{([0-9.]+)`"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "B7_x",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "B7 x H\\^2 R_E\\^2 = 1 +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "B7 x\\* = \\{([0-9.]+)`"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "B8_x",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "B8 x H\\^2 R_P\\^2 = 1 +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "B8 x\\* = \\{([0-9.]+)`"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "B9_x",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "B9 t = R_E +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "B9 x\\* = \\{([0-9.]+)`"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "B10_x",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "B10 R_E\\^2 = 1/2 +x\\* = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "B10 x\\* = \\{([0-9.]+)`"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "a3_integral",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "Integral ab u=1: ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "-1\\], ([0-9.]+)`30"
+    },
+    "rel": "1e-13"
+   },
+   {
+    "name": "d_Ht",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "H t            = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "H t = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "d_HRE",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "H R_E          = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "H R_E = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "d_HRP",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "H R_P          = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "H R_P = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "d_RPRE",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "R_P/R_E        = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "R_P/R_E = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "d_tRE",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "t/R_E          = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "t/R_E = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "d_xH2RE2",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "x H\\^2 R_E\\^2    = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "x H\\^2 R_E\\^2 = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "d_xH2RP2",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "x H\\^2 R_P\\^2    = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "x H\\^2 R_P\\^2 = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "d_RE2",
+    "main": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
+     "pattern": "\\nR_E\\^2          = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/lambda_horizontbilanz_h624/k899b_out.txt",
+     "pattern": "\\nR_E\\^2 = ([0-9.]+)"
+    },
+    "rel": "1e-10"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/lambda_horizontbilanz_h624/Ergebnis_H624_Lambda_Horizontbilanz.md": "c49ee37",
+    "notes/research/lambda_horizontbilanz_h624/Vorab_H624_Lambda_Horizontbilanz.md": "b22fdb1",
+    "notes/research/lambda_horizontbilanz_h624/k899_out.txt": "c49ee37",
+    "notes/research/lambda_horizontbilanz_h624/k899_out_lauf1_fehlerhaft.txt": "c49ee37",
+    "notes/research/lambda_horizontbilanz_h624/k899_test_h624.py": "c49ee37",
+    "notes/research/lambda_horizontbilanz_h624/k899b_gegenprobe.wl": null,
+    "notes/research/lambda_horizontbilanz_h624/k899b_out.txt": null,
+    "notes/research/lambda_horizontbilanz_h624/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
