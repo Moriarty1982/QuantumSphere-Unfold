@@ -1,0 +1,158 @@
+{
+ "id": "htest_h621",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H621",
+  "files": [
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/Ergebnis_H621_Wandtiefe_als_Winkel.md",
+    "role": "ergebnis",
+    "sha256": "670789d80c497d4499383347b3d7c77abd0dd1b6900dd5ceee02cb47c703a84a"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/Vorab_H621_Wandtiefe_als_Winkel.md",
+    "role": "vorab",
+    "sha256": "b0d97ace470a0d1230fd1f67d0b135e0514b326246cbb2250dc19aa0319cea76"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898_out.txt",
+    "role": "output",
+    "sha256": "aee1dd1ba97fd5f60f0182f5f00b5ba272ba36e3558649292670ac7fd062f0e8"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt",
+    "role": "output",
+    "sha256": "65a308addaf6feec0182670a26bff0fda76089ad3918d56fe67974835f31d532"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898_test_h621.py",
+    "role": "script",
+    "sha256": "f02a07f10a5212914d2684b74e843811013b54027b75fa598d5531e302b8c339"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "27ca2ebb4c8543a9adfb175fd9efb8069e361fbc7457ed52e47baeac263e716e"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "ba443830ee8888adb69049310467cd9f754b246266999c7e302b76e799ce873c"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898c_nachtrag_winkelspektrum.py",
+    "role": "nachtrag",
+    "sha256": "624887c2fdd4028f543b04d8af461602003803cc62929c3d7fb26cea11ca9d3e"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898c_out.txt",
+    "role": "nachtrag",
+    "sha256": "a991c9717616fdf88e96d93441def697559f992e8ef51d1eddbd98022c4c612e"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/k898c_out_len4.txt",
+    "role": "nachtrag",
+    "sha256": "741f1c229e6a089bc098d67932840e58633d94ee2e300f53f0a48f8ff21d03bd"
+   },
+   {
+    "path": "notes/research/wandtiefe_winkel_h621/vergleich.json",
+    "role": "output",
+    "sha256": "867d59512fcba7e4522d2dc15b9d789d6b56c4d5ae08b0c6f55956ae5a1f2305"
+   }
+  ],
+  "compare": [
+   {
+    "name": "alternativen_bestand_len2",
+    "main": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt",
+     "pattern": "Bestand allein +Altern\\. +([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898b_out.txt",
+     "pattern": "Bestand allein \\(16 Buchstaben\\): Alternativen ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "alternativen_mit_h_len2",
+    "main": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt",
+     "pattern": "c = sqrt3 \\(H621\\) +Altern\\. +([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898b_out.txt",
+     "pattern": "mit H, H' \\(18 Buchstaben\\): Alternativen ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "treffer60_bestand_len2",
+    "main": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt",
+     "pattern": "Bestand allein +Altern\\. +[0-9]+ \\| 60: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898b_out.txt",
+     "pattern": "Bestand allein \\(16 Buchstaben\\): Alternativen [0-9]+, 60-Grad-Treffer ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "treffer60_mit_h_len2",
+    "main": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt",
+     "pattern": "c = sqrt3 \\(H621\\) +Altern\\. +[0-9]+ \\| 60: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898b_out.txt",
+     "pattern": "mit H, H' \\(18 Buchstaben\\): Alternativen [0-9]+, 60-Grad-Treffer ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "treffer45_bestand_len2",
+    "main": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt",
+     "pattern": "Bestand allein +Altern\\. +[0-9]+ \\| 60: [0-9]+  30: [0-9]+  45: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898b_out.txt",
+     "pattern": "Bestand allein \\(16 Buchstaben\\): .*45-Grad-Treffer ([0-9]+)"
+    },
+    "abs": "0"
+   },
+   {
+    "name": "treffer45_mit_h_len2",
+    "main": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt",
+     "pattern": "c = sqrt3 \\(H621\\) +Altern\\. +[0-9]+ \\| 60: [0-9]+  30: [0-9]+  45: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/wandtiefe_winkel_h621/k898b_out.txt",
+     "pattern": "mit H, H' \\(18 Buchstaben\\): .*45-Grad-Treffer ([0-9]+)"
+    },
+    "abs": "0"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/wandtiefe_winkel_h621/Ergebnis_H621_Wandtiefe_als_Winkel.md": "205af56",
+    "notes/research/wandtiefe_winkel_h621/Vorab_H621_Wandtiefe_als_Winkel.md": "ace167e",
+    "notes/research/wandtiefe_winkel_h621/k898_out.txt": "205af56",
+    "notes/research/wandtiefe_winkel_h621/k898_out_len2.txt": null,
+    "notes/research/wandtiefe_winkel_h621/k898_test_h621.py": "205af56",
+    "notes/research/wandtiefe_winkel_h621/k898b_gegenprobe.wl": null,
+    "notes/research/wandtiefe_winkel_h621/k898b_out.txt": null,
+    "notes/research/wandtiefe_winkel_h621/k898c_nachtrag_winkelspektrum.py": "205af56",
+    "notes/research/wandtiefe_winkel_h621/k898c_out.txt": "205af56",
+    "notes/research/wandtiefe_winkel_h621/k898c_out_len4.txt": "205af56",
+    "notes/research/wandtiefe_winkel_h621/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

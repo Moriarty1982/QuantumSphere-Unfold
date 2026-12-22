@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H621 (k898), Runde v5-r139 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Ausführung (Gegenprobe, QAM-Akte, Runde, Buchführung) Claude Sonnet; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H621 (Wahl des Autors: Wandtiefe als Winkel testen) **widerlegt** nach Wortlaut der Vorab-Regel (a erfüllt und nicht blind, b1, b2, c nicht erfüllt). Der Schub um die halbe Tiefe gibt keine 60°; er ändert das Gewicht Kern gegen Schale, der Kopienschritt dreht das Paar. Vorab ace167e, Ergebnis 205af56. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** Runde v5-r139 (`sec:v5-r139-wall-depth-as-angle`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r139_wandtiefe_winkel/`, Katalog, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, noch kein PR. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H624, k899, v5-r140 (H622/k896 und H623/k897 sind vergeben, noch in keiner Runde; vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** Die in der Ergebnis-Notiz genannten Fragen (i) bis (iii), etwa die Zählregel bei j = ½ als Quelle der 60° (V2 aus k894).
+
 ## 21.12.2026 · Erkundung k895, Suchlauf mit mehr Bausteinen · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude-fable-5-2), Claude-Code-Cloud-Thread; Buchführung Claude Sonnet; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
