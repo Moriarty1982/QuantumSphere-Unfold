@@ -1,0 +1,119 @@
+(* Ausgabe von k904b_gegenprobe.wl, aus dem MCP-Werkzeug mcp__Wolfram__WolframLanguageEvaluator uebertragen (22.12.2026).
+   Vier zustandslose Aufrufe. Warnungen sind mit aufgefuehrt: 'Symbol::undefined2' (Hinweis des Werkzeugs zu lokalen
+   Symbolen; Aufrufe 2 bis 4), 'General::munfl' (Unterlauf winziger Terme; Aufrufe 3 und 4), 'General::messages'.
+   Aufruf 1 ohne Warnung. Die Zeile 'cos_tau0' ist aus der zweizeiligen Bruchdarstellung in eine Zeile gesetzt;
+   die Zeile 'Bounds' zeigt: Element[..., Rationals] bleibt unausgewertet (kein Beweis der Irrationalitaet in Wolfram). *)
+
+(* --- Aufruf 1 --- *)
+During evaluation of In[1]:= cos_tau0 = -(7/11)
+During evaluation of In[1]:= tau0 = -2.260571327580396279341358
+During evaluation of In[1]:= c = -0.3597811009962282589334977
+During evaluation of In[1]:= beta_k1_sp = 3.1239315226591230934  beta<1: False
+During evaluation of In[1]:= beta_k2_sp = 1.2193494424523155855  beta<1: False
+During evaluation of In[1]:= beta_k3_sp = 0.75751294741305571471  beta<1: True
+During evaluation of In[1]:= beta_k4_sp = 0.54941750908093610758  beta<1: True
+During evaluation of In[1]:= beta_k5_sp = 0.43101414901555365745  beta<1: True
+During evaluation of In[1]:= beta_k6_sp = 0.35459616653411425603  beta<1: True
+During evaluation of In[1]:= beta_k7_sp = 0.30119488987028106268  beta<1: True
+During evaluation of In[1]:= beta_k8_sp = 0.26177260448136967201  beta<1: True
+During evaluation of In[1]:= beta_k1_sm = 1.4708249721478865965  beta<1: False
+During evaluation of In[1]:= beta_k2_sm = 0.84753623933832695240  beta<1: True
+During evaluation of In[1]:= beta_k3_sm = 0.59527687664144796624  beta<1: True
+During evaluation of In[1]:= beta_k4_sm = 0.45873862785060277808  beta<1: True
+During evaluation of In[1]:= beta_k5_sm = 0.37314956755011092822  beta<1: True
+During evaluation of In[1]:= beta_k6_sm = 0.31447623247389912374  beta<1: True
+During evaluation of In[1]:= beta_k7_sm = 0.27174721266224585776  beta<1: True
+During evaluation of In[1]:= beta_k8_sm = 0.23924071406147962893  beta<1: True
+During evaluation of In[1]:= Bounds: {True, False}  Element[ArcCos[-7/11]/Pi, Algebraics]: ArcCos[-(7/11)]/Pi ∈ Rationals   (* 2D-Darstellung einzeilig *)
+During evaluation of In[1]:= gamma_T = 0.1273840231409480328676042
+During evaluation of In[1]:= gamma_M = 0.2375329579659206643583771
+During evaluation of In[1]:= gamma_P = 0.2740668582328299962167637
+
+(* --- Aufruf 2 (Warnung: Symbol::undefined2, General::messages) --- *)
+During evaluation of In[1]:= check v^4 = Exp[-I t0]: 0
+During evaluation of In[1]:= n_b_cases = 960
+During evaluation of In[1]:= n_b_dep = 68
+During evaluation of In[1]:= n_b_parity = 56
+During evaluation of In[1]:= n_b_mod4 = 12
+During evaluation of In[1]:= n_b_members = 2520
+During evaluation of In[1]:= dep_tally = {{{2, 4, 6, 8}, 24}, {{4, 8}, 4}, {{3, 7}, 4}, {{1, 3, 5, 7}, 32}, {{1, 5}, 4}}
+During evaluation of In[1]:= n_b_sel = 14
+During evaluation of In[1]:= n_b_robust = 0
+During evaluation of In[1]:= sel (2j,V,cond[1=E,2=P,3=G,4=PairE,5=PairP,6=PairG,7=PairInv],mu,nu,s -> k): {{1, 1, 1, 0, 1, 1} -> {2, 4, 6, 8}, {1, 3, 1, 0, 1, 1} -> {2, 4, 6, 8}, {1, 5, 1, 0, 1, 1} -> {4, 8}, {1, 5, 2, 0, 1, 1} -> {2, 4, 6, 8}, {1, 5, 4, 0, 1, 1} -> {2, 4, 6, 8}, {1, 5, 5, 0, 1, 1} -> {2, 4, 6, 8}, {2, 5, 1, 0, 1, 1} -> {2, 4, 6, 8}, {2, 5, 2, 0, 1, 1} -> {2, 4, 6, 8}, {3, 1, 1, 0, 1, 1} -> {2, 4, 6, 8}, {3, 3, 1, 0, 1, 1} -> {2, 4, 6, 8}, {3, 5, 1, 0, 1, 1} -> {4, 8}, {3, 5, 2, 0, 1, 1} -> {2, 4, 6, 8}, {4, 5, 1, 0, 1, 1} -> {2, 4, 6, 8}, {4, 5, 2, 0, 1, 1} -> {2, 4, 6, 8}}
+During evaluation of In[1]:= sdiff = 0
+
+(* --- Aufruf 3 (Warnungen: Symbol::undefined2, General::munfl Exp[-1571.58...], General::stop, General::messages) --- *)
+During evaluation of In[1]:= kstar_sp_A1_g1_Z_T = 0.8024496872887844162489  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g1_Z_M = 1.185225109655921451659  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g1_Z_P = 1.312183024660784546781  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g1_N0_T = 0.8537259879440578485392  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g1_N0_M = 1.280840015417849236984  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g1_N0_P = 1.422504038834149613721  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g2_Z_T = 0.6224439439768758916702  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g2_Z_M = 0.8495684424738704862355  spread=4.4*^-30
+During evaluation of In[1]:= kstar_sp_A1_g2_Z_P = 0.9249004807677147924732  spread=0.
+During evaluation of In[1]:= kstar_sp_A1_g2_N0_T = 0.6289043369416567685921  spread=1.1*^-29
+During evaluation of In[1]:= kstar_sp_A1_g2_N0_M = 0.8616151357145814339657  spread=4.4*^-29
+During evaluation of In[1]:= kstar_sp_A1_g2_N0_P = 0.9388000229485097869746  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g1_Z_T = 0.9880594610847094190052  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g1_Z_M = 1.976529147541613663348  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g1_Z_P = 2.441096549983311474048  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g1_N0_T = 1.135279234999970450052  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g1_N0_M = 2.573727961887659346440  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g1_N0_P = 3.307731637814367767975  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g2_Z_T = 0.7096759963247063838488  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g2_Z_M = 1.222955546576616278462  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g2_Z_P = 1.458918854509106387989  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g2_N0_T = 0.7315650134748703189459  spread=3.8*^-27
+During evaluation of In[1]:= kstar_sp_A3_g2_N0_M = 1.333842330126147608130  spread=0.
+During evaluation of In[1]:= kstar_sp_A3_g2_N0_P = 1.633782149584740266018  spread=0.
+During evaluation of In[1]:= kstar_sm_A1_g1_Z_T : no root, F(0.5)=1.0905 F(12)=29.881
+During evaluation of In[1]:= kstar_sm_A1_g1_Z_M : no root, F(0.5)=0.049627 F(12)=15.555
+During evaluation of In[1]:= kstar_sm_A1_g1_Z_P = 0.5926208226683280289138  spread=0.
+During evaluation of In[1]:= kstar_sm_A1_g1_N0_T : no root, F(0.5)=0.18090 F(12)=14.581
+During evaluation of In[1]:= kstar_sm_A1_g1_N0_M = 0.9841228055979486295017  spread=0.
+During evaluation of In[1]:= kstar_sm_A1_g1_N0_P = 1.190822758784511017602  spread=0.
+During evaluation of In[1]:= kstar_sm_A1_g2_Z_T : no root, F(0.5)=3.1809 F(12)=60.762
+During evaluation of In[1]:= kstar_sm_A1_g2_Z_M : no root, F(0.5)=1.0993 F(12)=32.110
+During evaluation of In[1]:= kstar_sm_A1_g2_Z_P : no root, F(0.5)=0.76608 F(12)=27.692
+During evaluation of In[1]:= kstar_sm_A1_g2_N0_T : no root, F(0.5)=1.3618 F(12)=30.161
+During evaluation of In[1]:= kstar_sm_A1_g2_N0_M : no root, F(0.5)=0.30018 F(12)=15.836
+During evaluation of In[1]:= kstar_sm_A1_g2_N0_P : no root, F(0.5)=0.12471 F(12)=13.626
+During evaluation of In[1]:= kstar_sm_A3_g1_Z_T : no root, F(0.5)=0.40102 F(12)=19.696
+During evaluation of In[1]:= kstar_sm_A3_g1_Z_M = 1.256966945549157145481  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g1_Z_P = 1.721534347990854956181  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g1_N0_T = 0.7427260995530914455942  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g1_N0_M = 2.604399323918829624865  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g1_N0_P = 3.498430285158408764321  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g2_Z_T : no root, F(0.5)=1.8020 F(12)=40.392
+During evaluation of In[1]:= kstar_sm_A3_g2_Z_M = 0.5033933445841597605953  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g2_Z_P = 0.7393566525166498701217  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g2_N0_T : no root, F(0.5)=0.58286 F(12)=19.884
+During evaluation of In[1]:= kstar_sm_A3_g2_N0_M = 1.061865475901864697585  spread=0.
+During evaluation of In[1]:= kstar_sm_A3_g2_N0_P = 1.493157569649462427024  spread=0.
+
+(* --- Aufruf 4 (Warnungen: Symbol::undefined2, General::munfl Exp[-1571.58...], General::stop, General::messages) --- *)
+During evaluation of In[1]:= kstar_sp_A2_g1_Z_T = 0.9497271607380997688650  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g1_Z_M = 1.696982725075253555741  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g1_Z_P = 1.993844524179748711311  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g1_N0_T = 1.063040410030441185662  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g1_N0_M = 2.011127620232022036004  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g1_N0_P = 2.395428186502222090682  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g2_Z_T = 0.6955593959278393910342  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g2_Z_M = 1.110392988714056537419  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g2_Z_P = 1.274528080843033783601  spread=1.9*^-25
+During evaluation of In[1]:= kstar_sp_A2_g2_N0_T = 0.7129819749674642247922  spread=1.*^-28
+During evaluation of In[1]:= kstar_sp_A2_g2_N0_M = 1.167660007686796636289  spread=0.
+During evaluation of In[1]:= kstar_sp_A2_g2_N0_P = 1.351193440993325047709  spread=0.
+During evaluation of In[1]:= kstar_sm_A2_g1_Z_T : no root, F(0.5)=0.51503 F(12)=21.833
+During evaluation of In[1]:= kstar_sm_A2_g1_Z_M = 0.9774205230827970378744  spread=0.
+During evaluation of In[1]:= kstar_sm_A2_g1_Z_P = 1.274282322187292193444  spread=0.
+During evaluation of In[1]:= kstar_sm_A2_g1_N0_T = 0.6409534391087051658723  spread=0.
+During evaluation of In[1]:= kstar_sm_A2_g1_N0_M = 1.932343225429714079672  spread=0.
+During evaluation of In[1]:= kstar_sm_A2_g1_N0_P = 2.447049657322915242623  spread=0.
+During evaluation of In[1]:= kstar_sm_A2_g2_Z_T : no root, F(0.5)=2.0301 F(12)=44.666
+During evaluation of In[1]:= kstar_sm_A2_g2_Z_M : no root, F(0.5)=0.18846 F(12)=19.100
+During evaluation of In[1]:= kstar_sm_A2_g2_Z_P = 0.5549658788505772657337  spread=1.9*^-25
+During evaluation of In[1]:= kstar_sm_A2_g2_N0_T : no root, F(0.5)=0.72904 F(12)=22.095
+During evaluation of In[1]:= kstar_sm_A2_g2_N0_M = 0.7726895006997110313911  spread=0.
+During evaluation of In[1]:= kstar_sm_A2_g2_N0_P = 1.029260762114968030582  spread=0.
