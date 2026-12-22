@@ -1,0 +1,21 @@
+== k898 Test H621, MAXLEN = 3 ==
+-- Teil a (nicht blind, exakt) --
+  [PASS] a1 O = -L(Z-Q) orthogonal
+  [PASS] a1 G = O (3Z+Q)/2
+  [PASS] a1 |G| = (sqrt3/2) exp(dJ)
+  [PASS] a1 H^2 = 2|G|, H = 3^(1/4) exp((d/2)J)
+  [PASS] a2 tanh d = 1/2, sech d = sqrt3/2, cos 60 = tanh d
+  [PASS] a3 H auf (e0+e2)/sqrt2: Ueberlappungen sqrt3/2 (Kern) und 1/2 (Schale)
+     Wert a3: Kern sqrt(3)/2, Schale 1/2
+-- Teil b (blind): Suche --
+Bestand allein         Altern.    357 | 60: 0  30: 0  45: 72  15: 0  75: 0 | 60 mit Wand und H: 0 | 60 gegen leeres Wort: 0
+c = sqrt3 (H621)       Altern.    399 | 60: 0  30: 0  45: 72  15: 0  75: 0  atan c: 0 | 60 mit Wand und H: 0 | 60 gegen leeres Wort: 0
+Kontrolle c = sqrt2    Altern.    399 | 60: 0  30: 0  45: 72  15: 0  75: 0  atan c: 0 | 60 mit Wand und H: 0 | 60 gegen leeres Wort: 0
+Kontrolle c = 2        Altern.    399 | 60: 0  30: 0  45: 72  15: 0  75: 0  atan c: 18 | 60 mit Wand und H: 0 | 60 gegen leeres Wort: 0
+Kontrolle c = sqrt5    Altern.    399 | 60: 0  30: 0  45: 72  15: 0  75: 0  atan c: 0 | 60 mit Wand und H: 0 | 60 gegen leeres Wort: 0
+Kontrolle c = 3        Altern.    399 | 60: 0  30: 0  45: 72  15: 0  75: 0  atan c: 10 | 60 mit Wand und H: 0 | 60 gegen leeres Wort: 0
+Zusammenfassung: Alternativen (c=sqrt3) 399; 60-Treffer 0; mit Wand und H 0; gegen leeres Wort 0; 60-Treffer in Kontrollen zusammen 0
+Positivkontrolle atan c: sqrt2: 0; 2: 18; sqrt5: 0; 3: 10; sqrt3: 0
+  [FAIL] b1 60-Treffer mit Wand und H vorhanden und keine Kontrolle mit 60
+  [FAIL] b2 U-freies Wort wirkt auf dem Paar als Drehung um 60/120
+PASS 6, FAIL 2
