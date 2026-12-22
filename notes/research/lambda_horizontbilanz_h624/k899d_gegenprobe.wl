@@ -1,0 +1,25 @@
+(* k899d: Wolfram-Gegenprobe zum Nachtrag k899c (H624, Frame-Uebertragung). Unabhaengig: NIntegrate/FindRoot, WorkingPrecision 30. *)
+beta = 549405640974529/10^15; b2 = beta^2; eta = ArcTanh[beta];
+ch = Cosh[eta]; gl = Cosh[2 eta]; ee = Exp[eta];
+Hu[u_] := Sqrt[1 + u^-3]; xu[u_] := 1/(1 + u^3); tt[u_] := 2/3 ArcSinh[u^(3/2)];
+RE[u_?NumericQ] := u NIntegrate[1/Sqrt[v^4 + v], {v, u, Infinity}, WorkingPrecision -> 30];
+RP[u_?NumericQ] := u NIntegrate[1/Sqrt[v^4 + v], {v, 0, u}, WorkingPrecision -> 30];
+q["B3"][u_] := Hu[u] tt[u]; q["B4"][u_] := RP[u]/RE[u]; q["B7"][u_] := Sqrt[xu[u]] Hu[u] RE[u];
+q["B8"][u_] := Sqrt[xu[u]] Hu[u] RP[u]; q["B9"][u_] := tt[u]/RE[u]; q["B10"][u_] := Sqrt[2] RE[u];
+sol[b_, c_, u0_] := xu[u /. FindRoot[q[b][u] == c, {u, u0, u0 11/10}, WorkingPrecision -> 30]];
+ub = ((1 - b2)/b2)^(1/3);
+Print["konstanten: ", N[{eta, ch, gl, ee, b2}, 15]];
+Print["q(beta^2): ", N[#, 12] & /@ {q["B3"][N[ub, 30]], q["B4"][N[ub, 30]], q["B7"][N[ub, 30]], q["B8"][N[ub, 30]], q["B9"][N[ub, 30]], q["B10"][N[ub, 30]]}];
+Print["F1 Ziele z(f): ", N[b2/(b2 + # (1 - b2)) & /@ {ch^2, 1/ch^2, gl, 1/gl}, 12]];
+Print["B9 c=1/cosh: ", N[sol["B9", 1/ch, 13/10], 12]];
+Print["B9 c=cosh: ", N[sol["B9", ch, 2], 12]];
+Print["B3 c=cosh: ", N[sol["B3", ch, 19/10], 12]];
+Print["B3 c=1/cosh: ", N[sol["B3", 1/ch, 1], 12]];
+Print["B7 c=1/gl: ", N[sol["B7", 1/gl, 3/2], 12]];
+Print["B7 c=e^-eta: ", N[sol["B7", 1/ee, 3/2], 12]];
+Print["B8 c=gl: ", N[sol["B8", gl, 11/10], 12]];
+Print["B8 c=e^eta: ", N[sol["B8", ee, 12/10], 12]];
+Print["B4 c=gl: ", N[sol["B4", gl, 9/10], 12]];
+Print["B10 c=cosh: ", N[sol["B10", ch, 3/4], 12]];
+Print["B3 Minimum von H t (u->0): ", Limit[Sqrt[1 + u^-3] 2/3 ArcSinh[u^(3/2)], u -> 0, Direction -> "FromAbove"]];
+Print["B10 Supremum sqrt2 R_E (u->inf): ", N[Sqrt[2], 12]];
