@@ -1,0 +1,104 @@
+k902b: Wolfram-Gegenprobe zu H627, ausgefuehrt ueber Wolfram-MCP (WolframLanguageEvaluator), 22.12.2026, ein Aufruf. Ausgabe des Laufs von
+k902b_gegenprobe.wl (Kommentarzeilen beim Aufruf weggelassen). Darunter die zurueckgegebenen Ausgaben (Meldungen "During evaluation of" auf
+eine Zeile je Ausgabe zusammengezogen, zweidimensionale Zehnerpotenzen linear geschrieben).
+
+Warnungen: Der Lauf gab mehrfach "Infinity::indet: -- Message text not found --" mit (-Infinity + Infinity), (0*Infinity) bzw.
+((0*Infinity)/Sqrt[2]) aus und am Ende "General::messages". Nachpruefung (zweiter Aufruf, nur Z_M(1)-Summand): die Meldung entsteht in NSum
+mit Standardmethode; das Ergebnis stimmt mit der direkten Summe ueber 600 Glieder und mit Method -> "WynnEpsilon" ueberein
+(Differenzen jeweils 0 auf rund 39 Stellen). Rueckgabe dieses Aufrufs: {0.99999999999999474469..., 0``39.528, 0``39.528}
+(der erste Wert ist nicht 1, weil dort gamma_M nur auf 16 Stellen eingesetzt war).
+
+a1 Reste = {0, 0, 0, 0}
+a2 Reste = {0, 0, 0, 0}
+Z_T(1) = 1.00000000000000
+s_T = 0.693147180559945
+a3 T: Z(1) - 1 = 0.*10^-39, Differenzenquotient - s = 0.*10^-30
+Z_M(1) = 1.00000000000000
+s_M = 1.96385499609293
+a3 M: Z(1) - 1 = 0.*10^-40, Differenzenquotient - s = 3.44*10^-19
+Z_P(1) = 1.00000000000000
+s_P = 2.51459390180837
+a3 P: Z(1) - 1 = 0.*10^-40, Differenzenquotient - s = 6.31*10^-19
+Z_W(1) = 1.00000000000000
+s_W = 1.64791843300216
+a3 W: Z(1) - 1 = 0.*10^-40, Differenzenquotient - s = 3.31*10^-19
+gamma_M = 0.237532957965921
+gamma_P = 0.274066858232830
+gamma_L = 1.86469976460937
+beta^2 = 0.301846558334633
+beta_sym = 0.549405640974529
+a2 Netto = 0.536279361953738
+a2 Rueckweg/Hinweg = 0.0911113447784630
+a4 T_M/T_T L1 = 1.86469976460937, L2 = 0.536279361953738
+b1_B2 Trefferzahl = 1
+b1_B2 Treffer ohne Identitaet = 0
+b1_B2 Treffer = q1(gamma_L) : 0.301846558334633
+b1_B2 naechster Wert ohne Identitaet = 0.299312965866705  (q1(e^eta))
+b1_B2 Zufallsanteil (exakt, Intervallmass) = 0.0913008298099982
+b1_B Trefferzahl = 2
+b1_B Treffer ohne Identitaet = 0
+b1_B Treffer = q2(e^eta) : 0.549405640974529; q1(e^2eta) : 0.549405640974529
+b1_B naechster Wert ohne Identitaet = 0.553282778662556  (q2(gamma_L))
+b1_B Zufallsanteil (exakt, Intervallmass) = 0.0600000000000067
+b1 Anzahl Werte = 77
+b2_B2 Trefferzahl = 0
+b2_B2 Treffer ohne Identitaet = 0
+b2_B2 Treffer = 
+b2_B2 naechster Wert ohne Identitaet = 0.292893218813452  (1-Tc/Tw2(sqrt3))
+b2_B2 Zufallsanteil (exakt, Intervallmass) = 0.0368561464368297
+b2_B Trefferzahl = 0
+b2_B Treffer ohne Identitaet = 0
+b2_B Treffer = 
+b2_B naechster Wert ohne Identitaet = 0.547324289737252  (w2(gW/gM))
+b2_B Zufallsanteil (exakt, Intervallmass) = 0.0877404522071068
+b2 Anzahl Werte = 66
+b3_B2 Trefferzahl = 0
+b3_B2 Treffer ohne Identitaet = 0
+b3_B2 Treffer = 
+b3_B2 naechster Wert ohne Identitaet = 0.304167339449478  (M: 1-a(1)/a(r) (e^eta))
+b3_B2 Zufallsanteil (exakt, Intervallmass) = 0.128235137977524
+b3_B Trefferzahl = 0
+b3_B Treffer ohne Identitaet = 0
+b3_B Treffer = 
+b3_B naechster Wert ohne Identitaet = 0.595789425613096  (W: 1-1/Z(e^eta))
+b3_B Zufallsanteil (exakt, Intervallmass) = 0.0150000000000017
+b3 Anzahl Werte = 75
+b4_B2 Trefferzahl = 0
+b4_B2 Treffer ohne Identitaet = 0
+b4_B2 Treffer = 
+b4_B2 naechster Wert ohne Identitaet = 0.303440939679761  ([b2] w2(sqrt3) * 1/(gamma_L))
+b4_B2 Zufallsanteil (exakt, Intervallmass) = 0.780919092735097
+b4_B Trefferzahl = 1
+b4_B Treffer ohne Identitaet = 1
+b4_B Treffer = [b3] M: 1-1/Z(gamma_L) * 1/(cosh eta) : 0.548954939915257
+b4_B naechster Wert ohne Identitaet = 0.548954939915257  ([b3] M: 1-1/Z(gamma_L) * 1/(cosh eta))
+b4_B Zufallsanteil (exakt, Intervallmass) = 0.586254583952036
+b4 Anzahl Werte = 1290
+V01 = 0.301846558334633   # b1 q1(gamma_L)
+V02 = 0.549405640974529   # b1 q1(e^2eta)
+V03 = 0.549405640974529   # b1 q2(e^eta)
+V04 = 0.299312965866705   # b1 q1(e^eta)
+V05 = 0.553282778662556   # b1 q2(gamma_L)
+V06 = 0.309401076758503   # b1 Sdot(sqrt3)
+V07 = 0.535208219037084   # b1 Carnot(gP/gT)
+V08 = 0.292893218813452   # b2 1-Tc/Tw2(sqrt3)
+V09 = 0.547324289737252   # b2 w2(gW/gM)
+V10 = 0.328736743873560   # b2 1-Tc/Tw2(e^eta)
+V11 = 0.552786404500042   # b2 1-Tc/Tw2(3)
+V12 = 0.552999035870471   # b2 w4(gP/gM)
+V13 = 0.566097567186421   # b2 w4(cosh eta)
+V14 = 0.304167339449478   # b3 M: 1-a(1)/a(r) (e^eta)
+V15 = 0.306744853440439   # b3 M: 1-a(1)/a(r) (gamma_L)
+V16 = 0.296563142742105   # b3 P: 1-1/Z(gP/gM)
+V17 = 0.293617583583456   # b3 P: Q(gP/gT)
+V18 = 0.286816221691935   # b3 M: 1-1/Z(cosh eta)
+V19 = 0.595789425613096   # b3 W: 1-1/Z(e^eta)
+V20 = 0.598760357984645   # b3 W: 1-1/Z(gamma_L)
+V21 = 0.656993776896404   # b3 M: 1-1/Z(gamma_L)
+V22 = 0.203673555770922   # b3 P: Qs(gamma_L)
+V23 = 0.205826966379994   # b3 W: Qs(gP/gT)
+V24 = 0.271449391685774   # b3 M: lnZ(gP/gM)
+V25 = 0.439414029653009   # b3 P: lnZ(cosh eta)
+V26 = 0.0520801591505682   # b3 W: Q(cosh eta)
+V27 = 0.548954939915257   # b4 [b3] M: 1-1/Z(gamma_L) * 1/(cosh eta)
+V28 = 0.303440939679761   # b4 [b2] w2(sqrt3) * 1/(gamma_L)
