@@ -1,0 +1,94 @@
+
+\section*{v5-r140 An outflow through an imaginary-mass channel and the factor four}
+\addcontentsline{toc}{section}{v5-r140 An outflow through an imaginary-mass channel and the factor four}
+\label{sec:v5-r140-imaginary-outflow-factor-four}
+
+\paragraph{Purpose.}
+Two tests on an idea of the author of 21 December 2026 are recorded here as they stand: that the small residuals
+of the model look as if energy leaks out of the universe, and that the leak could run through imaginary masses.
+Test H622 asks whether a channel with imaginary mass gives the residuals as a decay rate; test H623 asks whether the
+ratio of about four between \(\beta_{\mathrm{sym}}-\tfrac12\) and the lepton residual, seen post hoc in H622, has a reason.
+The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r140 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r140.1: A channel with imaginary mass as the outflow of the residual (H622)}
+\label{subsec:v5-r140-h622}
+
+\paragraph{Test H622 / v5-r140.1 (k896, idea of the author; folder \texttt{notes/\allowbreak research/\allowbreak imaginaere\_\allowbreak masse\_\allowbreak abfluss\_\allowbreak h622/}; advance note commit 4a863b7 before the calculation, merged with PR \#1030 as 426549b; 21 December 2026). Refuted by the wording of the advance rule (a met in 3 of 4 points, b and c not met).}
+Set-up: a mode \(x\) of frequency \(\omega_0\) coupled at a point with strength \(g\) to a channel in \(d\) space dimensions
+with \(m^2=-M^2<0\) (the image under the tachyon map \(z\mapsto iz\), not time reversal).
+With a retarded, outgoing boundary condition (the choice of time direction S6) the channel gives
+\(\omega^2=\omega_0^2-g^2G_d(\omega)\) with
+\(\mathrm{Im}\,G_d=\{1/(2Q),\,1/4,\,Q/(4\pi)\}\) for \(d=1,2,3\), \(Q=\sqrt{\omega^2+M^2}\),
+and in leading order \(\Gamma/\omega_0=\tilde g^2\tilde I_d(\mu)/2\) with \(\mu=M/\omega_0\).
+\emph{Pre-registered criteria:} H622a (not blind): a decay rate without threshold for \(m^2<0\), none below threshold for
+\(m^2>0\), agreement of a lattice simulation for \(d=1\) within 5\,\% and energy conservation;
+H622b: a passage in the existing corpus that stabilises the channel itself;
+H622c (blind): \(\Gamma/\omega_0\) hits \(\varphi\), \(3\varphi\), the residual \(3\varphi-(\pi/4-\varphi_1)=0.012376\) or
+\(\beta_{\mathrm{sym}}-\tfrac12\) within \(10^{-3}\) for some of 24 combinations taken from the corpus (\(d=1,3\);
+\(\tilde g=\tfrac12,1\); \(\mu\) from the chain point of H562, \(\beta_{\mathrm{sym}}\), \(1/\gamma_L\)), with \(p<0.01\) in a null model.
+
+\emph{Result.}
+\textbf{(a) three of four points met (not blind):} \(\mathrm{Im}\,\omega<0\) in all 20 cases with \(m^2<0\);
+\(|\mathrm{Im}\,\omega|\le 7\cdot10^{-37}\) below threshold with \(m^2>0\); energy conserved to \(7\cdot10^{-9}\);
+the lattice simulation with the cut \(|q|\ge|m|\) agrees to 0.6\,\% for \(\tilde g=\tfrac12\) but is unstable for \(\tilde g=1\).
+\textbf{(b) not met:} without the cut the channel modes with \(|q|<|m|\) grow at the rate \(|m|\) (vacuum decay of H76 in channel form);
+with the cut the static sum diverges logarithmically in the continuum (k896c), so every coupling \(g>0\) becomes unstable.
+No passage of the corpus supplies the cut or a gap.
+\textbf{(c) not met:} 0 of 24 hits. The nearest values all lie at the chain point \(\mu=1/1.344369\):
+\(+0.17\,\%\) to the residual (\(d=3,\tilde g=\tfrac12\)) and \(+0.39\,\%\) to \(\beta_{\mathrm{sym}}-\tfrac12\) (\(d=3,\tilde g=1\));
+null model \(p=0.052\) for at least one hit.
+
+\emph{Sign.} A single outgoing channel gives only deficits. The lepton phases are deficits, but
+\(\beta_{\mathrm{sym}}-\tfrac12\), \(D/B-1\) and the quark Koide values are excesses; one outflow does not explain all residuals.
+
+\emph{Set, derived, renamed.}
+Derived: the threshold-free outflow for \(m^2<0\) and its instability.
+Set: the outgoing boundary condition, the strength \(\tilde g\), the cut and the dictionary ``decay per radian \(\leftrightarrow\) phase deficit''.
+A fourth generation with imaginary mass stays excluded by the structural part of H339, which does not depend on the mass.
+Not tested: an outflow through a cosmological horizon, where geometry instead of a set coupling would fix the strength.
+
+\subsection*{v5-r140.2: \(\beta_{\mathrm{sym}}-\tfrac12\) against four times the residual (H623)}
+\label{subsec:v5-r140-h623}
+
+\paragraph{Test H623 / v5-r140.2 (k897, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak beta\_\allowbreak rest\_\allowbreak vier\_\allowbreak h623/}; advance note commit 94e72e5 before the calculation, merged with PR \#1031 as d96a9d3; 22 December 2026). Refuted by the wording of the advance rule (b and c not met; part a not blind).}
+The ratio \(R=(\beta_{\mathrm{sym}}-\tfrac12)/\mathrm{Rest}\) was noticed after H622 and chosen because it lies near 4.
+With \(\varphi_1=3\arccos(1-1/\sqrt2)-\pi=0.679042242831\) and \(\varphi=0.0395773407\pm7.8\cdot10^{-7}\),
+\(\mathrm{Rest}=3\varphi-(\pi/4-\varphi_1)=0.0123761\pm2.3\cdot10^{-6}\); since \(\delta_e\) lies \(1.75\cdot10^{-7}\) from \(2/9\) (H495),
+this is up to \(5\cdot10^{-7}\) the pure number \(\varphi_1-\tfrac23\).
+\emph{Pre-registered criteria:} H623a (not blind): a1 \(|(\beta_{\mathrm{sym}}-\tfrac12)-4\,\mathrm{Rest}|\) within \(2\sigma\) with
+\(\beta_{\mathrm{sym}}\) exact; a2 \(\beta_4=\tfrac12+4\,\mathrm{Rest}\) inside the \(2\sigma\) window of \(m_W\);
+H623b: in a null model with \(\ln r\) uniform on \([0,\ln12]\), the probability that one of the five non-trivial ratios of H622
+lies as close to a fraction \(p/q\) with \(q\le4\) is at most 0.01;
+H623c: a passage of the corpus links the Bargmann phase, \(\delta_e\) or the residual to \(\beta\), the wall or the counting postulate.
+
+\emph{Result.}
+\(R=3.99202\pm0.00075\), relative distance to 4 \(\varepsilon=1.995\cdot10^{-3}\).
+\textbf{(a1) not met:} \((\beta_{\mathrm{sym}}-\tfrac12)-4\,\mathrm{Rest}=-9.88\cdot10^{-5}\) against an uncertainty \(9.4\cdot10^{-6}\), i.e.\ \(10.6\sigma\).
+\(\beta_{\mathrm{sym}}=\tfrac12+4\,\mathrm{Rest}\) is no identity, and \(\varphi\) does not follow from \(\beta_{\mathrm{sym}}\).
+\textbf{(a2) met:} \(\beta_4=0.5495044\) lies in the window, \(0.55\sigma_\beta\) above \(\beta_{\mathrm{sym}}\), as \(\tfrac12\ln3\) and \(\beta_S\) do.
+\textbf{(b) not met:} \(p_1=0.106\) and \(p_{\mathrm{global}}=0.43\) for fractions with \(q\le4\); with integers only \(p_1=0.018\), \(p_{\mathrm{global}}=0.085\).
+\textbf{(c) not met:} among 188 files naming the Bargmann phase or the residual, none links it to \(\beta\), the wall or the counting postulate,
+and no map between the frame of \(\beta\) (rapidity \(R\to M\)) and the phase in the Im sector is declared.
+
+\emph{Set, derived, renamed.}
+Derived: nothing new; \(\varphi_1-\tfrac23\) as a pure number follows from the corpus. Set: the null model.
+Post hoc, not a finding: \(\tfrac12+4(\varphi_1-\tfrac23)=0.5495023\) is one more candidate in the window, separable only by a future \(m_W\) measurement with \(\sigma\lesssim1\)\,MeV.
+
+\emph{Tools.}
+H622: Python (9 PASS, 2 FAIL, the failures being a3 at \(\tilde g=1\) and criterion c) and a Wolfram cross-check agreeing in all 24 values to at least 10 digits.
+H623: Python and a Wolfram cross-check agreeing in 8 values. Both with a QAM record and MMA receipt \texttt{continue} in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+H622 compares only \(\Gamma/\omega_0\), which is invariant under the time factor between frames; the channel sits in T through the tachyon map (set).
+H623 compares pure numbers; no frame map enters.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings). \(\beta_{\mathrm{sym}}\) stays the counting postulate, \(\varphi\) a measured number,
+\(\tfrac12\ln3\) an alternative reading. OP1 to OP5, C5 and C6/T2 remain open.
+The articles stay at the state of v5.16.0.
