@@ -69,7 +69,7 @@ oder in anderen Einträgen mitgedacht. Sie sind hier erstmals aufgeführt; ob ei
 | **Brücken-Relationen** | | | |
 | P6 | Ω_M = β² (H96), „Epoche heute“ | Ω_m | gesetzte Identifikation |
 | P7 | cot θ_W = γ_L (H15) | m_W | gesetzte Relation, nachträglich gefunden |
-| P8 | Φ_e = π/4 − γ_M/2 (H102) | m_τ | gesetzte Relation, im Scan gefunden |
+| P8 | Φ_e = π/4 − γ_M/2 (H102) | m_τ | gesetzte Relation, im Scan gefunden; gleichwertig mit „Z3 = γ_M/6“ (H633) |
 | P9 | \|U_e2\|² = β² (H9) | sin²θ₁₂ (H9-Zeile) | gesetzte Lesart |
 | **Messungen als Eingabe, Angepasstes, Platzhalter** | | | |
 | P10 | gemessene sin²θ₁₂ und sin²θ₁₃ | m_β, m_ββ (H227), H9, K2-minimal | Messung; durch die eigenen Winkel des vollen Modells ersetzbar (k838: m_β 8,826 statt 8,868 meV), Umstellung erst in einem neuen Register |
@@ -425,3 +425,5 @@ fällt eine Prämisse der Klasse P, wird das hier vermerkt, die Kurzformel ände
 - 22.12.2026, H631 (trägt teilweise nach Wortlaut der Vorab-Regel, a und b erfüllt, d nicht erfüllt; in der Sache nur umbenannt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** S3 nur umbenannt: „gemeinsamer Versatz“ heißt „P und N̂ sind aus demselben o_ν gebaut“ (Bauregel H261/H451, gesetzt, nicht hergeleitet; nur Vermerk, Tabellenzeilen unverändert); an welcher Größe Z3 gelesen wird, bleibt offen. [Ergebnis](bauregel_p_nhat_h631/Ergebnis_H631_Bauregel_P_Nhat.md)
 
 - 22.12.2026, H632 (widerlegt nach Wortlaut der Vorab-Regel, a, b mit c und d nicht erfüllt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Kein Eintrag konnte fallen; zwei β-Werte mit Zuordnungsregel wären eine zusätzliche Setzung und werden nicht eingeführt (nur Vermerk, Tabellenzeilen unverändert). [Ergebnis](mehrere_beta_h632/Ergebnis_H632_Mehrere_Beta.md)
+
+- 22.12.2026, H633 (nur umbenannt nach Wortlaut der Vorab-Regel, a erfüllt, b nur mit E4, c und d nicht erfüllt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Z3 bleibt Messzahl, P8 bleibt ungezählte gesetzte Relation; H102 ist gleichwertig mit „Z3 = γ_M/6“ (Vermerk bei P8). [Ergebnis](bindung_phi_e_gamma_m_h633/Ergebnis_H633_Bindung_Phi_e.md)

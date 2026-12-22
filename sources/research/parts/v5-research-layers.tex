@@ -18029,3 +18029,99 @@ to M, inserted as \(\beta\) (``\(\beta=\) depth'', set). The test compares exact
 nothing fits: \(\beta=\tanh(\tfrac12\ln3)=\tfrac12\) gives \(m_W=78.19\) GeV and \(m_\tau=1718.3\) MeV.
 The register of v5.16.0 keeps the counting value; \(\tfrac12\ln3\) remains an alternative reading. The Seed list is unchanged (6 numbers,
 1 bit, 8 settings). OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.
+
+\clearpage
+\section*{v5-r150 Binding of the lepton phase to the counting value of M}
+\addcontentsline{toc}{section}{v5-r150 Binding of the lepton phase to the counting value of M}
+\label{sec:v5-r150-binding-phi-e-gamma-m}
+
+\paragraph{Purpose.}
+Test H633 asks where the binding of the phase \(\Phi_e\) to \(\gamma_M\) in the relation H102, \(\Phi_e=3\theta_e=\pi/4-\gamma_M/2\), comes from:
+whether it follows from pieces of the corpus, and at which quantity of the model (unperturbed form, core \(C\), full matrix) it would have to be
+read to be compatible with Z3. It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r150 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r150.1: Where does the binding of \(\Phi_e\) to \(\gamma_M\) come from? (H633)}
+\label{subsec:v5-r150-h633}
+
+\paragraph{Test H633 / v5-r150.1 (k908, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak bindung\_\allowbreak phi\_\allowbreak e\_\allowbreak gamma\_\allowbreak m\_\allowbreak h633/}; advance note commit eadd117 before the calculation, calculation commit afda1f5, result commit b0308e1; 22 December 2026). Only renamed by the wording of the advance rule (a met, b only with E4, c and d not met). Partly blind.}
+\emph{Set-up fixed in advance:} two values, \(\gamma_Z=0.2375329580\) (counting value, register) and \(\gamma_W=0.2374758275\) (E4,
+\(\tfrac12\ln3\), not registered); target \(x_\gamma=\gamma/6\). Readings of the quantity at which ``offset \(=\gamma/6\)'' holds: L1 the
+unperturbed Brannen form with \(r^2\) free from \(m_e/m_\mu\) (H102 as written), L2 the unperturbed form with \(K=\tfrac23\) exactly (the offset is
+then Z3 itself), L3 the phase of the core \(C\) in the full model, L4 the phase of the full matrix \(M=C+P\). Measured lepton masses as in
+k525/k527.
+
+\emph{Result.}
+\textbf{(a) met (not blind; exact, two tools).}
+\(\Phi_e=3\theta_e=\pi/4-\gamma/2\) is equivalent to \(\theta_e=\pi/12-\gamma/6\), that is to the offset \(x=\gamma/6\) of the Im sector
+(charged leptons). With \(\gamma_Z\): \(x=0.0395888263\), \(m_\tau=1777.134\) MeV (\(+2.27\sigma\)); with \(\gamma_W\): \(x=0.0395793046\),
+\(m_\tau=1776.997\) MeV (\(+0.75\sigma\)). \(\mathrm{Z3}=0.0395773407\) corresponds to \(\gamma^\ast=0.2374640\).
+
+\textbf{(b) not met.}
+Pull of the quantity at the data point against \(x_\gamma\), with the larger \(\sigma\):
+
+\begin{center}
+\begin{tabular}{llcccc}
+reading & quantity & value & \(\sigma\) used & \(z\) (\(\gamma_Z\)) & \(z\) (\(\gamma_W\))\\
+\hline
+L1 & unperturbed, \(r^2\) free & 0.0395746259 & \(6.3\cdot10^{-6}\) & \(-2.27\) & \(-0.75\)\\
+L2 & unperturbed, \(K=\tfrac23\) & 0.0395773407 & \(1.6\cdot10^{-6}\) & \(-7.18\) & \(-1.23\)\\
+L3 & phase of the core \(C\) & 0.0412295620 & \(6.3\cdot10^{-6}\) & \(+261\) & \(+263\)\\
+L4 & phase of the full matrix \(M\) & 0.0395746259 & \(6.3\cdot10^{-6}\) & \(-2.27\) & \(-0.75\)
+\end{tabular}
+\end{center}
+
+With the counting value no reading lies within \(|z|\le2\). With \(\gamma_W\) L1, L2 and L4 lie inside; by the advance rule this does not count
+(E4 is not registered and violates the counting equation by \(4.7\cdot10^{-4}\)). L2 against \(\gamma_W\) depends on the choice of
+\(\sigma_\varphi\): \(-1.23\) with \(1.6\cdot10^{-6}\), \(-2.52\) with \(7.8\cdot10^{-7}\).
+
+\textbf{(c) not met, because (b) is not met.}
+Null model: \(p=0.00475\), the quantities cover 0.5\,\% of the interval, so the control would have been decidable.
+
+\textbf{(d) met for none of the four pieces (targeted search).}
+(d1, factor \(\tfrac13\)) set: the charge ratio 3 : 1 is derived (H247), ``copies = generations'' and the read-out are not. (d2, factor
+\(\tfrac12\)) set: CT-001 gives the \(\tfrac12\) only under a new assumption or under GUARD-CT001-SEKTORNORM, and the spinor half angle of H247
+is not shown to be the same quantity. (d3, \(\gamma_M\) as an angle) missing: CT-001 records that \(\gamma_M\) as an angle is classified, not
+derived. (d4, sign and tree value \(\pi/4\)) set (H386, r14, Seed list Z2). The findings are in \texttt{k908\_bestand.txt}.
+
+\textbf{(e) determined backwards, no criterion.}
+The data require \(f^\ast=0.166607\pm0.000026\) (L1/L4) or \(0.166618\pm0.000007\) (L2) instead of \(\tfrac16=0.166667\), that is
+\(\gamma^\ast=0.237448\pm0.000038\) or \(0.237464\pm0.000010\). L3 requires \(f^\ast=0.17357\).
+
+\emph{What this means.}
+H102 and Z3 are not two independent inputs: H102 asserts \(\mathrm{Z3}=\gamma_M/6\). With the counting value this assertion lies \(7.2\sigma\)
+(\(\sigma_\varphi=1.6\cdot10^{-6}\)) from Z3 of the form with \(K=\tfrac23\) and \(2.27\sigma\) from the free form. At the core \(C\) the relation
+is excluded (more than \(260\sigma\)); if it holds, then at the full matrix or the unperturbed form. Exactly one piece is missing which no test
+so far supplies: a ground for the counting quantity \(\gamma_M\) to act as an angle in the Im sector.
+
+\emph{Derived, set, post hoc.}
+Derived (exact): the rewriting \(x=\gamma/6\) and the equality L4 = L1. Set (and remaining so): the relation itself (P8), the pieces d1, d2 and
+d4, the counting rule (S2) and the Brannen form. Determined backwards: \(f^\ast\) and \(\gamma^\ast\) of (e). Post hoc (not a finding):
+\(\mathrm{Z3}\approx\gamma_W/6\) (agreement to \(2.0\cdot10^{-6}\)) and the dependence of the L2 pull on \(\sigma_\varphi\).
+
+\emph{Limits.}
+Defects of the advance note: L4 equals L1 by construction (the eigenvalues of \(M\) are fitted to the measured masses, \(P\) drops out), so
+there are three different quantities and six comparisons, not eight; L1 against \(\gamma_Z\) is the known \(m_\tau\) pull of H102 in another
+variable and therefore not blind; ``the larger \(\sigma\)'' takes part in deciding L2 against \(\gamma_W\), and one value of \(\sigma_\varphi\)
+should have been fixed in advance. Measured values as in k525/k527, not checked again at the original; \(\beta_Z\) is taken over as a corpus
+value. Part (d) is a targeted search, not a full review. The counting rule as the source of \(\gamma_M\) (OP1) and the ground for
+\(\tfrac12\ln3\) were not the subject.
+
+\emph{Tools.}
+Python (a PASS, b and c FAIL) and a Wolfram cross-check over MCP (42 compared values; largest relative deviation \(2.0\cdot10^{-10}\) among the
+29 tightly compared ones; the output was taken over by hand from the service response, and a first run with a FindRoot error was corrected and
+is noted there). Not recomputed in Wolfram: \(p\) of (c), the variants L2b/L2c and part (d). A QAM record with MMA receipt \texttt{continue} is
+in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+All quantities are phases of the Im sector (charged leptons) in the matter frame; \(\gamma_M\) is the counting quantity of M. The relation
+equates a counting quantity with an angle of the generation plane, and this identification is the subject of the test; no further frame map is
+used. The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); Z3 remains a measured number, P8 remains
+an uncounted set relation. OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.

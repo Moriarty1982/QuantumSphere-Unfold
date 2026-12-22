@@ -1,0 +1,112 @@
+k908  Test H633: Bindung von Phi_e an gamma_M
+Speicher vor dem Lauf (free -m):
+               total        used        free      shared  buff/cache   available
+Mem:           16087         485       15423          16         417       15601
+Swap:              0           0           0
+m_e = 0.51099895 +- 0.00000000015; m_mu = 105.6583755 +- 0.0000023; m_tau = 1776.93 +- 0.09 MeV (PDG, wie k525_modell INPUTS / k905)
+Z3 = 0.0395773407; sigma_phi (H494/k725) = 7.8e-7 (H158d, r73, k525) und 1.6e-6 (v5-r03)
+gamma_T = 0.12738402314094803287
+beta_Z = 0.549405641 (Bestandswert, Wurzel der Zaehlgleichung); Gegenprobe Zaehlgleichung sum_k 2^(1-gamma c_k) = 1 (k <= 1500): gamma_L = 1.86469976460937 gegen gamma_L(beta_Z) = 1.86469976472421
+beta_W = ln3/2 = 0.5493061443340548457
+
+====================================================================================================
+Teil a: Identitaet, x_gamma, gamma*, m_tau-Zuege
+====================================================================================================
+sympy: theta_e aus 3 theta_e = pi/4 - g/2 ist -g/6 + pi/12; theta_e - (pi/12 - g/6) = 0; (pi/12 - theta_e) - g/6 = 0
+gamma_Z = 0.23753295798054958616
+x_gamma_Z = 0.039588826330091597694
+gamma_W = 0.23747582754909263393
+x_gamma_W = 0.039579304591515438989
+gstar_Z3 = 0.2374640442
+mtau_Z = 1777.13415549771
+z_mtau_Z = 2.26839441903   (r^2 = 0.500013982512)
+mtau_W = 1776.99726011885
+z_mtau_W = 0.747334653893   (r^2 = 0.500002390773)
+
+====================================================================================================
+Teil b: die Groessen am Datenpunkt
+====================================================================================================
+L1: freie Brannen-Form an alle drei Massen: theta = 0.222224761904026, r^2 = 0.499996695122, K = 0.6666644634145
+L1 = 0.0395746258951238
+sL1 = 6.2607e-6   (Anteile m_e, m_mu, m_tau: ['2.051e-12', '2.843e-9', '6.261e-6'])
+L2 (massgeblich): r^2 = 1/2, theta aus m_e/m_mu (Definition von Z3, k525 phi_from_masses): L2 = 0.0395773407012815
+L2 = 0.0395773407012815
+sL2 = 3.8775969e-10
+  Abweichung des anderen Verhaeltnisses: m_tau(L2) = 1776.96902708 MeV, gegen Messwert 0.43363 sigma(m_tau)
+  Kontrolle k525.phi_from_masses: 0.03957734070128; Abstand zu Z3: 1.281e-12
+L2b (Variante, nur m_tau/m_mu): 0.0395728740257144 +- 1.03007e-5; m_e/m_mu weicht dann um -11518.3 sigma ab
+L2c (Variante, gewichtete kleinste Quadrate beider Verhaeltnisse): 0.0395773407012751  (chi2 = 0.18804; Abstand zu L2: -6.33e-15)
+L3: Phase des Kerns C (P mit x = x_A = Z3; rho = 0.9993003786, delta_e = 2.314964928206)
+L3 = 0.0412295619863   (Soll 0,0412295620)
+sL3 = 6.2831219e-6
+L3S (Variante, P selbstkonsistent mit x_C, wie k905 V_S): 0.041384816730 +- 6.8905e-06
+L3g_Z (Variante, P mit x = gamma_Z/6 gebaut): 0.041230526328
+L3g_W (Variante, P mit x = gamma_W/6 gebaut): 0.041229726856
+L4: Phase der vollen Matrix M = C + P: Eigenwerte [0.04035044 0.58021674 2.37943282]; alle positiv: True; K_M = 0.66666446341450; Amplitude 1.4142088886
+L4 = 0.03957462589512
+sL4 = 6.2607e-6
+L4 - L1 = 1.192e-17; K_M - K(L1) = +2.22e-16
+  Die Eigenwerte von M sind durch den Fit proportional zu den gemessenen sqrt(m); Phase und K von M sind damit per Konstruktion die der freien Brannen-Form (L4 == L1).
+
+====================================================================================================
+Teil b: Zuege z = (Groesse - x_gamma)/sigma; massgeblich ist das groessere sigma
+====================================================================================================
+Lesart           Groesse   sigma_lin  sigma massg.        z_Z        z_W   z bei sigma_lin | 7.8e-7 | 1.6e-6 (Z; W)
+L1      0.03957462589512    6.261e-6      6.261e-6   -2.26819  -0.747312   -2.2682 | -18.206 | -8.8753; -0.74731 | -5.9983 | -2.9242
+L2      0.03957734070128   3.878e-10        1.6e-6   -7.17852   -1.22743   -29620.0 | -14.725 | -7.1785; -5064.7 | -2.5178 | -1.2274
+L3       0.0412295619863    6.283e-6      6.283e-6    261.134    262.649   261.13 | 2103.5 | 1025.5; 262.65 | 2115.7 | 1031.4
+L4      0.03957462589512    6.261e-6      6.261e-6   -2.26819  -0.747312   -2.2682 | -18.206 | -8.8753; -0.74731 | -5.9983 | -2.9242
+z_L1_Z = -2.26818647443
+z_L1_W = -0.747312029355
+z_L2_Z = -7.17851800633
+z_L2_W = -1.22743139623
+z_L3_Z = 261.133826518
+z_L3_W = 262.649273579
+z_L4_Z = -2.26818647445
+z_L4_W = -0.747312029358
+Varianten (kein Kriterium), sigma massgeblich = max(linear, 1.6e-6):
+  L2b: z_Z = -1.54866, z_W = -0.624284  (sigma 1.03e-5)
+  L3S: z_Z = 260.646, z_W = 262.027  (sigma 6.891e-6)
+
+====================================================================================================
+Teil c: Nullmodell, 20000 Zielwerte gleichverteilt in [0,035; 0,045], default_rng(633)
+====================================================================================================
+  L1: Anteil 0.00240
+  L2: Anteil 0.00065
+  L3: Anteil 0.00235
+  L4: Anteil 0.00240
+p_c = 0.004750
+abdeckung_c = 0.005018   (Vereinigung der vier 2-sigma-Intervalle / 0,01; Grenze fuer 'nicht entscheidbar' 0,05)
+
+====================================================================================================
+Teil e (rueckwaerts bestimmt, kein Kriterium)
+====================================================================================================
+fstar_L1 = 0.1666068836577
+sfstar_L1 = 2.6357e-5
+gstar_L1 = 0.2374477553707
+sgstar_L1 = 3.7564e-5
+  L1: (f* - 1/6)/sf = -2.26819; (gamma* - gamma_Z)/sg = -2.26819; (gamma* - gamma_W)/sg = -0.747312
+fstar_L2 = 0.1666183128344
+sfstar_L2 = 6.7359e-6
+gstar_L2 = 0.2374640442077
+sgstar_L2 = 9.6e-6
+  L2: (f* - 1/6)/sf = -7.17852; (gamma* - gamma_Z)/sg = -7.17852; (gamma* - gamma_W)/sg = -1.22743
+fstar_L3 = 0.1735740687811
+sfstar_L3 = 2.6452e-5
+gstar_L3 = 0.2473773719178
+sgstar_L3 = 3.7699e-5
+  L3: (f* - 1/6)/sf = 261.134; (gamma* - gamma_Z)/sg = 261.134; (gamma* - gamma_W)/sg = 262.649
+fstar_L4 = 0.1666068836577
+sfstar_L4 = 2.6357e-5
+gstar_L4 = 0.2374477553707
+sgstar_L4 = 3.7564e-5
+  L4: (f* - 1/6)/sf = -2.26819; (gamma* - gamma_Z)/sg = -2.26819; (gamma* - gamma_W)/sg = -0.747312
+
+====================================================================================================
+PASS/FAIL nach Wortlaut der Vorab-Notiz (kein Urteil)
+====================================================================================================
+PASS  a: Identitaet exakt (sympy) und m_tau-Zuege +2,27 sigma / +0,75 sigma reproduziert
+FAIL  b: eine Lesart mit |z| <= 2 beim Zaehlwert gamma_Z (Treffer: []; nur mit gamma_W/E4: ['L1', 'L2', 'L4'])
+FAIL  c: b erfuellt (False) und p = 0.0047 <= 0,05
+Teil d: siehe k908_bestand.txt (hier nicht gerechnet).
+Bilanz: 1 PASS, 2 FAIL
