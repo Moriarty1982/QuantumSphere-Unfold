@@ -1,0 +1,76 @@
+====================================================================================================
+k910c / H635: Nachtrag (Nachzaehlung, stetige Spuren, Grafik); nach der Rechnung, ohne eigenes Kriterium
+====================================================================================================
+beta_sym = 0.549405640974529 (15 Stellen), alpha = 0.502386774695966, cosh 2 eps = 1.864699764609373
+x_A = 0.03957734070128, x_S = 0.04138481673048 (aus k910_out.txt); Zielwerte T1..T6 aus k910_out.txt:
+  T1 = 4.6625108895e-04, T2 = 2.2032521666e-06, T3 = 4.3674858849e-02, T4 = 1.8109868844e-04, T5 = 1.7514912221e-07, T6 = 1.9638902340e-06
+
+----------------------------------------------------------------------------------------------------
+Teil 1: Nachzaehlung von Teil b (2x2-Dichtematrizen, alle Woerter der Laenge 1 bis 3, vier Frame-Starts)
+----------------------------------------------------------------------------------------------------
+verschiedene Werte (auf 10 Stellen gleich = einmal gezaehlt): 989
+  innerhalb 1 % von T3: v = 4.400996357e-02 (v/T - 1 = +0.00767), Start M, Wort G(x_S).G(x_S).B, Groesse |I3-2/3|, Vorkommen 3  -> eingebaut (alle Vorkommen mit x_A/x_S, Ziel T3), zaehlt nicht
+N_real (Nachzaehlung) = 0   [k910: N_real = 0]
+kleinster Wert ueberhaupt:            2.238583e-05 (G(alpha).B.G(x_S))
+kleinster Wert ohne x_A/x_S im Wort:  4.044078e-03 (Start R, Wort G(alpha).G(pi/6).H, Groesse |dI1|)
+Zahl der Werte unter 1e-2: alle 62, ohne x_A/x_S 5;  unter 1e-3: alle 12, ohne x_A/x_S 0
+  T1 = 4.6625e-04: naechster Wert 3.201256e-04 (v/T - 1 = -0.3134); ohne x_A/x_S 4.044078e-03 (v/T - 1 = +7.6736)
+  T2 = 2.2033e-06: naechster Wert 2.238583e-05 (v/T - 1 = +9.1604); ohne x_A/x_S 4.044078e-03 (v/T - 1 = +1834.5037)
+  T3 = 4.3675e-02: naechster Wert 4.400996e-02 (v/T - 1 = +0.0077); ohne x_A/x_S 4.248741e-02 (v/T - 1 = -0.0272)
+  T4 = 1.8110e-04: naechster Wert 1.911417e-04 (v/T - 1 = +0.0555); ohne x_A/x_S 4.044078e-03 (v/T - 1 = +21.3308)
+  T5 = 1.7515e-07: naechster Wert 2.238583e-05 (v/T - 1 = +126.8101); ohne x_A/x_S 4.044078e-03 (v/T - 1 = +23088.3394)
+  T6 = 1.9639e-06: naechster Wert 2.238583e-05 (v/T - 1 = +10.3987); ohne x_A/x_S 4.044078e-03 (v/T - 1 = +2058.2177)
+Hinweis: die kleinsten Werte sind Differenzen fast gleicher Terme; mit 15 statt 7 Stellen von beta_sym aendern
+sie sich um einige 1e-5 relativ (k910: 2.238719e-05, hier 2.238583e-05).  Fuer die Trefferzahl ohne Belang.
+
+----------------------------------------------------------------------------------------------------
+Teil 2: stetige Spuren (folgt aus der Erhaltungstabelle von Teil a; kein neuer Befund)
+----------------------------------------------------------------------------------------------------
+K(theta) = 2/(3 (1 + b_C sin 3 theta)) fuer Starts mit b_S = 0: groesste Abweichung von der Matrixrechnung 4.9e-12
+b_C der Starts: R = 1, M = +1/gamma_L = +0.536279361954, P = 0, T = -0.536279361954
+K = 2/3 fuer alle vier Starts zugleich genau bei sin 3 theta = 0, also theta = 0, pi/3, 2pi/3 (0, 60, 120 Grad).
+Extremwerte: R: 1/3 bei pi/6, unendlich bei pi/2;  M: 0.433949 bei pi/6, 1.437647 bei pi/2;  T: 1.437647 bei pi/6, 0.433949 bei pi/2
+Lichtpunkt P: groesste Abweichung |K - 2/3| ueber alle 2954 Woerter der Laenge 1 bis 3: 2.2e-16
+  Start R: K wird in einem Schritt geaendert durch: G(alpha), G(pi/12), G(pi/6), G(pi/4), G(pi/2), G(x_A), G(x_S)
+  Start M: K wird in einem Schritt geaendert durch: G(alpha), G(pi/12), G(pi/6), G(pi/4), G(pi/2), G(x_A), G(x_S)
+  Start P: K wird in einem Schritt geaendert durch: keinen Kanal
+  Start T: K wird in einem Schritt geaendert durch: G(alpha), G(pi/12), G(pi/6), G(pi/4), G(pi/2), G(x_A), G(x_S)
+
+Lage der vier Spuren zueinander (alle 2954 Woerter, Endpunkt jedes Praefixes); folgt aus Teil a, nachtraeglich gefasst:
+  In der Ebene (b_C, b_S) wirkt jeder Kanal linear und unabhaengig von b_y:
+  J = diag(1, -1), C = diag(-1, 1), G(theta) = Drehung um 3 theta, H = diag(1, 0), B = 1/gamma_L mal Eins.
+  Die vier Frames starten auf einer Geraden durch den Lichtpunkt: (b_C, b_S) = s_F (1, 0) mit s_R = 1, s_M = 1/gamma_L,
+  s_P = 0, s_T = -1/gamma_L (1/gamma_L = 0.536279361954).  Also ist die Spur jedes Frames die R-Spur mal s_F:
+    Start M: groesste Abweichung von (b_C, b_S) = s_F (b_C, b_S)_R ueber alle Woerter: 4.4e-16
+    Start P: groesste Abweichung von (b_C, b_S) = s_F (b_C, b_S)_R ueber alle Woerter: 1.7e-16
+    Start T: groesste Abweichung von (b_C, b_S) = s_F (b_C, b_S)_R ueber alle Woerter: 5.6e-16
+  T-Spur = M-Spur, um die b_y-Achse halb gedreht (das ist der Kanal G(pi/3), er vertauscht mit allen Kanaelen):
+    groesste Abweichung im vollen Bloch-Vektor ueber alle Woerter: 7.8e-16
+  Fuer K heisst das (1/K - 3/2 = (3/2) b_S):  1/K_F - 3/2 = s_F (1/K_R - 3/2) an jedem Schritt;
+    groesste Abweichung ueber 2824 Woerter mit endlichem K_R: 8.9e-16
+  Folge: alle vier Spuren haben K = 2/3 genau dort, wo die R-Spur b_S = 0 hat; der Unterschied der Spuren ist
+  allein der Massstab s_F, und der ist die Lage der Frames auf dem Meridian (H582), also beta_sym.  Der Vergleich
+  der Spuren gibt deshalb keine neue Gleichung, er gibt 1/gamma_L zurueck.
+  M, erst H, dann G(alpha): K = 0.434255681 (K - 2/3 = -2.324e-01)
+  M, erst H, dann G(pi/6): K = 0.433948853 (K - 2/3 = -2.327e-01)
+  M, erst H, dann G(x_A): K = 0.626846827 (K - 2/3 = -3.982e-02)
+
+----------------------------------------------------------------------------------------------------
+Teil 3: nachtraeglich gesehen, kein Befund
+----------------------------------------------------------------------------------------------------
+3 alpha = 86.353926 Grad (ein Viertelkreis waere 90), cos 3 alpha = 0.0635930620
+Nach G(alpha) liegt ein Frame fast auf der b_S-Achse; ein weiterer Fluss um x laesst K genau dann unveraendert,
+wenn x = x0 = 2 (pi/6 - alpha) = 0.0424240018.
+  x_S/x0 - 1 = -0.02450, x_C/x0 - 1 = -0.02815, x_A/x0 - 1 = -0.06710  (keine Uebereinstimmung; x_A ist auf 1e-8 relativ bekannt)
+Das erklaert, warum die kleinsten Werte aus Teil b alle Woerter der Form G(alpha)...G(x) sind.
+
+Mittel ueber einen Umlauf der Uhr (theta von 0 bis 2pi/3, Drehung um 2pi); folgt aus Teil a, nicht geprueft gegen den Bestand:
+  Start R  : Mittel von w0 = 0.500000000000, daraus 1/(3 <w0>) = 0.666666666667;  Mittel von K = divergiert (Formel 2/(3 sqrt(1 - b_C^2 - b_S^2)) = unendlich)
+  Start M  : Mittel von w0 = 0.500000000000, daraus 1/(3 <w0>) = 0.666666666667;  Mittel von K = 0.789851469 (Formel 2/(3 sqrt(1 - b_C^2 - b_S^2)) = 0.789851469)
+  Start P  : Mittel von w0 = 0.500000000000, daraus 1/(3 <w0>) = 0.666666666667;  Mittel von K = 0.666666667 (Formel 2/(3 sqrt(1 - b_C^2 - b_S^2)) = 0.666666667)
+  Start T  : Mittel von w0 = 0.500000000000, daraus 1/(3 <w0>) = 0.666666666667;  Mittel von K = 0.789851469 (Formel 2/(3 sqrt(1 - b_C^2 - b_S^2)) = 0.789851469)
+  Start Ktr: Mittel von w0 = 0.500000000000, daraus 1/(3 <w0>) = 0.666666666667;  Mittel von K = 0.833333333 (Formel 2/(3 sqrt(1 - b_C^2 - b_S^2)) = 0.833333333)
+Das Mittel des Gewichts w0 ueber einen Umlauf ist fuer jeden Start 1/2 (also 1/(3 <w0>) = 2/3); das Mittel von K selbst
+ist 2/(3 b3) fuer reine Zustaende und nur am Lichtpunkt 2/3.  Welches Mittel eine Masse liest, sagt der Bestand nicht.
+
+Grafik: k910c_spuren_fluss.png
