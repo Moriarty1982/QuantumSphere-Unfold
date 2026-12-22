@@ -1,0 +1,37 @@
+Wolfram Language, MCP-Kernel (mcp__Wolfram__WolframLanguageEvaluator, zustandslos), 22.12.2026. Skript k899b_gegenprobe.wl in zwei Aufrufen
+(Teil A/B, dann B4 exakt und Teil D; die Kommentarzeilen des Skripts wurden dabei weggelassen). Meldungen des Kernels sind wörtlich
+übernommen; die Meldungstexte zu InverseFunction::ifun und Part::pkspec1 standen nicht zur Verfügung ("-- Message text not found --").
+Sie erschienen zwischen den Ausgaben a1 und a2; das Ergebnis von a2 stimmt mit dem symbolischen Ergebnis aus k899 überein.
+
+== Aufruf 1 ==
+a1 E_M/(T S) - Omega_M = 0
+InverseFunction::ifun: -- Message text not found --
+InverseFunction::ifun: -- Message text not found --
+Part::pkspec1: -- Message text not found -- (#1)
+Part::pkspec1: -- Message text not found -- (Internal`ProcessEquations`ProcessEquationsDump`i)
+a2 H^2(a) = (8*g*Pi*rho0)/(3*a^3) + C[1]
+a3 C>0: {Hypergeometric2F1[1/3, 1/2, 4/3, -1], 0.9096042426388957739124959592210011809748252171451815541427`30.}
+Integrate::idiv: Integral of 1/Sqrt[u] does not converge on {1, Infinity}.
+a3 C=0: Integrate[1/(Sqrt[u^(-3)]*u^2), {u, 1, Infinity}]
+B3 x* = {0.2628753503324016645416205680827584066`18.}
+B4 x* = {0.88888888888888888888888888888888888939`18.}
+B5 x* = {0.99746798823768355869605294488648371722`18.}
+B7 x* = {0.55608392321969869975751486569840604778`18.}
+B8 x* = {0.00279331159688235904843706602845225428`18.}
+B9 x* = {0.19463531358795256678138447739416225429`18.}
+B10 x* = {0.88393989329532345219623430368533897396`18.}
+B6 (H R_E - 1) - H R_E = -1
+General::messages: Messages were generated which may indicate errors.
+
+== Aufruf 2 ==
+B4 Punkte: (2,3) auf Kurve True, 2(2,3) = {0, 1}, 2(0,1) = {0, -1}
+B4 bei u=1/2: R_P/u = 1.4021821053254542611750190790502941  R_E/u = 1.4021821053254542611750190790502941  Differenz = 0.*10^-49  x = 8/9
+beta^2 = 0.301846558334633
+H t = 0.96244566824115207856213468947074047753`15.
+H R_E = 1.14176091294721266961178910943055791163`15.
+H R_P = 3.2968511862303127416524064497475521649`15.
+R_P/R_E = 2.88751449523718011821029949607773706731`15.
+t/R_E = 0.84294851691568555248380214900732371486`15.
+x H^2 R_E^2 = 0.39349260135067224076543792839070553577`15.
+x H^2 R_P^2 = 3.28083898632644785663469264292550764022`15.
+R_E^2 = 0.91012538098338030715959595215259001973`15.

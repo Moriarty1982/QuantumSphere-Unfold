@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H624 (k899), Runde v5-r141 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Ausführung (Gegenprobe, QAM-Akte, Runde, Buchführung) Claude Sonnet, Subagent; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H624 (Wahl des Autors: „Λ aus einer Horizontbilanz“) **widerlegt** nach Wortlaut der Vorab-Regel (a erfüllt und nicht blind, b und c nicht erfüllt, d ohne Fund). Keine von zehn Horizont-Bedingungen gibt Ω_M = β² (nächste: Ht = 1 bei 0,262875); Λ bleibt Integrationskonstante. Vorab b22fdb1, Rechnung c49ee37. Seed-Liste gleich (6/1/8), P6 gesetzt, Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** Runde v5-r141 (`sec:v5-r141-lambda-horizon-balance`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r141_lambda_horizontbilanz/`, Katalog, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, noch kein PR. Issues nicht nachgezogen. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H625, k900, v5-r142 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** Die in der Ergebnis-Notiz genannten Folgetests (Flächenbilanz an der Wand u² = 0; gleiches relatives Defizit bei δ_e und δ_ν), nicht begonnen.
+
 ## 22.12.2026 · H622 (k896), H623 (k897), Runde v5-r140 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude-opus-5-5, Cloud-Thread) für Vorab, Rechnung, Urteil und Runde; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
