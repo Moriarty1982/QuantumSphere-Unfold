@@ -1,0 +1,66 @@
+k907_bestand (H632 Teil d): gezielte Suche, Fundstellen woertlich, Einordnung je Zeile. Kein Urteil.
+Stand: HEAD 5725fc2
+Einordnung: 'fuehrt' = die Stelle fuehrt zwei gamma_M bzw. eine Wand-Lesart fuer Phi_e; 'fuehrt nicht' = sonst.
+
+== Suchlaeufe (git grep in notes/research ohne diesen Ordner, v4100-post-release-layers.tex, v5-research-layers.tex)
+  Phi_e: muster 'Φ_e\|\\Phi_e\|Phi_e': 93 Zeilen in 48 Dateien
+  pi/4 - gamma_M/2 bzw. gamma_M/2: muster 'π/4 − γ_M/2\|π/4 - γ_M/2\|pi/4 - gamma_M/2\|pi/4-gamma_M/2\|\\gamma_M/2\|gamma_{M}/2\|gamma_{\\rm BI}/2': 79 Zeilen in 59 Dateien
+  two counting / beide|zwei Zaehlungen: muster 'two counting\|beide Zählungen\|zwei Zählungen': 48 Zeilen in 24 Dateien
+  zwei gamma / two translations: muster 'zwei γ\|zwei gamma\|two translations\|zwei Übersetzungen': 8 Zeilen in 8 Dateien
+  H102 zusammen mit Wand|wall|depth|Tiefe bzw. Phi_e/gamma_M/2 im Abstand von +-2 Zeilen: eigenes Fenstersuchen; Treffer unten.
+  E4 (H492): Ergebnis_H492.md, k723*, h102_ohne_zaehlung_h494, v5-research-layers.tex (Abschnitt v5-r30).
+
+== A. H102 / Phi_e: Herkunft von gamma_M
+notes/research/predictions/Vorab_Notiz_H102_Tau_Masse_aus_gamma.md:14: - Beziehung: Φ_e = 3θ_e = π/4 − γ_M/2 mit γ_M = 0,237533 aus der Zählregel (alle Spins, Gewicht 2), also θ_e = 0,2222106.
+    -> fuehrt nicht: ein gamma_M, aus der Zaehlregel (kein Wandwert).
+notes/research/op3_flux_two_thirds_2026_11_13.md:54: Raumwinkel). Die Formel Φ_e = π/4 − γ_M/2 hieße dann: Beide Anteile des Flusses der geladenen Leptonen sind
+    -> fuehrt nicht: Phi_e als Oktant plus gamma-gewichtete Holonomie; ein gamma, keine Wand-Lesart (bedingte Deutung).
+notes/research/seed_minimum_2026_12_11/Anhang_A_Register_Eingaben.md:118: 8. Relationen/Identifikationen: Ω_M = β² (H96), cot θ_W = γ_L (H15), Φ_e = π/4 − γ_M/2 (H102), |U_e2|² = β² (H9); Platzhalter CT-001, CT-002, CT-004; V1 (H105).
+    -> fuehrt nicht: gesetzte Relation, ein gamma_M.
+
+== B. H492 E4 (gamma_M mit beta = 1/2 ln 3) und H494
+notes/research/hilbert_shift_felder_2026_11_24/lesart_vollstaendig_h492/Ergebnis_H492.md:23: | K1, K2 | E4 (B4 und γ_T behalten, γ_M = γ_L γ_T): γ_L = 1,8642513, γ_M = 0,2374758, β nach B4 = 0,5493061 (im Fenster). B2 bis B4 gelten, B1 verletzt (Rest 4,72·10⁻⁴; mit dem linearen Spektrum 0,804). Verletzt: B1 (eine). | nicht stimmig |
+    -> fuehrt nicht zwei gamma_M: E4 setzt gamma_L und gamma_M gemeinsam auf beta_A (ein gamma_M, anderes beta).
+notes/research/hilbert_shift_felder_2026_11_24/lesart_vollstaendig_h492/Ergebnis_H492.md:38: - **Weg E4** (B4 und γ_T behalten): γ_M = 0,237476 und m_τ = 1776,997 MeV (z = +0,75 gegen 1776,93 ± 0,09; Register +2,27). Aber γ_M ist dann
+    -> fuehrt nicht: Wandwert-gamma_M nur unter Verlust der Zaehlung in M.
+notes/research/hilbert_shift_felder_2026_11_24/lesart_vollstaendig_h492/Ergebnis_H492.md:40: keine Ergänzung der Kette, sondern das Register mit einem anderen β.
+    -> fuehrt nicht: E4 = Register mit anderem beta.
+notes/research/hilbert_shift_felder_2026_11_24/lesart_vollstaendig_h492/Ergebnis_H492.md:67: Trägt H102 eine Lesart, in der γ_M nicht aus der Zählung kommt (zum Beispiel als Winkel aus der Tiefe)? Oder ist die lineare Fläche von E1 dieselbe
+    -> fuehrt nicht: offene Frage (nicht gerechnet), nennt eine Tiefen-Lesart nur als Moeglichkeit.
+notes/research/hilbert_shift_felder_2026_11_24/h102_ohne_zaehlung_h494/Vorab_H494.md:35: - **G4** Winkel der Tiefe: γ/2 = Winkel, dessen Sinus tanh η ist, geteilt durch die Zahl der Generationen mal Kern-Dimension, also
+    -> Wand-Lesart fuer Phi_e nur als Testkandidat (Vorab), keine Bestandsaussage.
+notes/research/hilbert_shift_felder_2026_11_24/h102_ohne_zaehlung_h494/Ergebnis_H494.md:25: | K1, G4 (Winkel der Tiefe) | γ = π/18 = 0,1745329, θ_e = 0,2327106, m_τ = 1635,79 MeV, z = −1568. | fällt aus |
+    -> fuehrt nicht: die einzige gerechnete Tiefen-Lesart fuer Phi_e faellt aus (z = -1568).
+notes/research/hilbert_shift_felder_2026_11_24/h102_ohne_zaehlung_h494/Ergebnis_H494.md:47: 5. **Kein Grund im Bestand.** Die Bindung an γ_M ist nachträglich: Ein Mechanismus fehlt, die Einheit ist offen, CT-002 ist ein Platzhalter
+    -> fuehrt nicht: kein Grund fuer irgendeine Bindung, E4 ohne Bindung an den Fluss.
+
+== C. zwei Uebersetzungen / zwei Zaehlungen (H491, r03/r07, r67.P)
+notes/research/hilbert_shift_felder_2026_11_24/trennung_zwei_zahlen_h491/Ergebnis_H491.md:21: | K5 | ln 2 in ΔA = 4 ln 2 l_P² (H105) kommt aus der Zählung von T (nur Spin ½, Gewicht 2: γ_T = ln 2/(π√3)), nicht aus β. Lesart (A) legt γ_L, γ_M, γ_T und die Regel für T nicht fest; H105 bleibt 4 ln 2. Kontrolle: γ_L = −log₂(1/3) gäbe β = 0,4757 und m_W = 77,12 GeV; umgekehrt gehört zu β_A der Faktor 0,2747 statt 1/3. Die Beziehung β = √((γ_L − 1)/(γ_L + 1)) des Registers und „β = Tiefe“ der Kette sind also zwei verschiedene Übersetzungen. | keine weitere trennende Größe; offen |
+    -> fuehrt nicht: zwei Uebersetzungen Zaehlung -> beta (Alternativen), keine Verteilung auf Messgroessen; legt fuer (A) gamma_M nicht fest.
+notes/research/hilbert_shift_felder_2026_11_24/trennung_zwei_zahlen_h491/Ergebnis_H491.md:40: - Nachträglich: die zwei Übersetzungen fallen in (A) nicht zusammen; die Beobachtung zur Zeile H9.
+    -> fuehrt nicht: Vergleich zweier Lesarten.
+sources/research/parts/v5-research-layers.tex:1988: \item[(xx)] \emph{The two counting formulas (r67.P).}  The dual frame T counts spin \(\tfrac12\) only, \(2\exp(-2\pi\gamma_T\sqrt3/2)=1\); the matter frame M counts all spins,
+    -> fuehrt nicht zwei gamma_M: die zwei Zaehlungen sind T (gamma_T) und M (gamma_M).
+sources/research/parts/v5-research-layers.tex:2269: counting formulas, \(\gamma_L\), \(\beta_{\rm sym}\) & M counts all spins, T spin \(\tfrac12\) (r67.P) & ratio of two countings, no cross-frame comparison of values\\
+    -> fuehrt nicht: ein gamma_M, Verhaeltnis gamma_L.
+sources/research/parts/v4100-post-release-layers.tex:746: the counting of Domagala--Lewandowski and Meissner.  At one common value of \(\gamma\) the two countings differ by the factor
+    -> fuehrt nicht: DL/Meissner gegen ABCK, betrifft die Zaehlregel, nicht cot theta_W gegen Phi_e.
+sources/research/parts/v4100-post-release-layers.tex:8540: \item[(b)] Two values of \(\gamma_L\) appear in the Companion: \(1.864700\) from \(\gamma_M=0.23753296\) and \(1.86444\) from the rounded input
+    -> fuehrt nicht: zwei gamma_L aus Rundung (exakt gegen gerundete Eingabe), keine Wand-Lesart.
+
+== D. Fundstellen mit H102/Phi_e nahe Wand/Tiefe (Fenster +-2 Zeilen), uebrige
+notes/research/hilbert_shift_felder_2026_11_24/beta_grenzfaelle_h319/Ergebnis_H319_Beta_Grenzfaelle.md:131: | Zählpostulat, H9, H96, H15, H102, Tiefe ½ ln 3 | **gesetzt** (unverändert) |
+    -> fuehrt nicht: Aufzaehlung der gesetzten Groessen.
+notes/research/hilbert_shift_felder_2026_11_24/beta_lauf_h323/Ergebnis_H323_Beta_Lauf.md:77: Vorhersage zu einer Definition, und H102 gälte nur für z < 1,36. Nur mit Freigabe.
+    -> fuehrt nicht: Alternative (beta laeuft), angehaltener Strang.
+sources/research/parts/v5-research-layers.tex:7389: H492 & holds partly & none of five completions meets B1 to B4; \(\log_23\) against \(1.864\) and \(5/3\); E1 lets H102 fall, E4 violates the count by \(4.7\cdot10^{-4}\) & linear area (E1) replaces C2; E4 only the register with another \(\beta\); rule did not foresee the case\\
+    -> fuehrt nicht: E4 = Register mit anderem beta.
+sources/research/parts/v5-research-layers.tex:7367: \item[(4)] \emph{Tau relation without the count.}  H102 sits nearer the measurement for the self reference \(\Phi_e=K\) (\(+0.41\,\sigma\)) and for E4 (\(+0.75\,\sigma\)) than for the register (\(+2.27\,\sigma\)); there is no ground in the stock for any binding; the self reference is known since H166a (a gap of the prior-knowledge check stated openly); self reference and exact Koide exclude each other at pole masses (H494, holds partly).
+    -> fuehrt nicht: kein Grund fuer eine Bindung von Phi_e.
+notes/research/pleccative_h576_erkundung/Winkel.md:48: 0.47 Standardfehler über dem gemeinsamen k527-Wert, ohne H102 0.69 darunter.
+    -> fuehrt nicht: bedingter Profilvergleich eines gemeinsamen beta.
+
+== Ergebnis der Suche (Sachstand, kein Urteil)
+Keine der gesichteten Fundstellen fuehrt zwei gamma_M (eines fuer gamma_L, eines fuer Phi_e) oder liest Phi_e bzw. die Leptonmassen
+an der Wand bei gleichzeitigem cot theta_W ueber das Zaehlverhaeltnis. Naechste Stellen: H492 (E4), H494 (G2, G4).
+Grenze: Musterbasierte Suche; nicht jede der Fundstellen der Suchlaeufe wurde einzeln gelesen (Register-, CT- und Rundendateien nur ueber das Muster).

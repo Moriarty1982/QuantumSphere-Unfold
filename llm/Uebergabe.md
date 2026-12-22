@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H632 (k907), Runde v5-r149 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Vorwissen/Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H632 (Auftrag des Autors: mehrere β_sym, m_W Zählwert, m_τ Wandwert ½ ln 3) **widerlegt nach Wortlaut der Vorab-Regel** (a, b mit c und d nicht erfüllt): weder Grund im Bestand noch Bedarf in den Daten (χ² 0,58 Spaltung gegen 1,01 für ½ ln 3 allein). Vorab 5725fc2, Rechnung 9e58329, Ergebnis 0eb67d9. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue`, Runde v5-r149 (`sec:v5-r149-several-beta-values`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r149_mehrere_beta/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Angehaltene Stränge:** „β läuft“, „β aus dem Ring“ und „Grund der Tiefe“ wurden nicht aufgenommen.
+- **Nächste freie Nummern:** H633, k908, v5-r150 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Die Karte für H633 liegt bei Marc.
+
 ## 22.12.2026 · H631 (k906), Runde v5-r148 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Vorwissen/Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
