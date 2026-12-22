@@ -1,0 +1,80 @@
+\clearpage
+\section*{v5-r146 A global condition on the ring and the winding number four}
+\addcontentsline{toc}{section}{v5-r146 A global condition on the ring and the winding number four}
+\label{sec:v5-r146-global-condition-winding-four}
+
+\paragraph{Purpose.}
+Test H629 asks whether a condition on the whole closed ring of the wall chain selects the winding number \(k=4\) or the sense of rotation \(s\)
+without the \(m_W\) window. It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r146 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r146.1: Does a global condition on the ring select \(k=4\)? (H629)}
+\label{subsec:v5-r146-h629}
+
+\paragraph{Test H629 / v5-r146.1 (k904, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak globale\_\allowbreak zaehlung\_\allowbreak k4\_\allowbreak h629/}; advance note commit 13709c3 before the calculation, calculation commit 6359660, result commit dcb7177; 22 December 2026). Only renamed, by the wording of the advance rule (a met, b only conditionally met, c, d and e not met). In substance negative. Partly blind.}
+\emph{Set-up fixed in advance:} the chain \(K\cdot L=2\pi k+s\,\tau_0\) with \(K=2\), \(\cos\tau_0=-7/11\), \(c=\tau_0/2\pi=-0.3597811\ldots\) and
+\(\beta_{k,s}=2/(k+s\,c)\). The holonomy of one turn \(H=M\cdot N\cdot d(2\pi k+s\,\tau_0)\) in spin \(2j=1,\ldots,4\), with the seam factor
+\(N\in\{1,d(-s\,\tau_0)\}\) and the monodromy \(M\in\{1,d(+\pi),d(-\pi)\}\), in five versions (V1 one turn, V2 the closed lift on \(S^3\) with two
+turns, V3 the sheet line \(n=2k\), V4 angle doubled, V5 angle halved): 960 conditions for \(k=1,\ldots,8\) and both senses.
+In addition a counting equation over the ring modes, \(\sum_n g\,e^{-2\pi\gamma a_n}=1\) with \(\nu_n=|n+s\,c|/(k+s\,c)\), areas
+\(a=\nu\), \(\sqrt{\nu(\nu+1)}\) or \(\nu+\tfrac12\), \(g\in\{1,2\}\), \(n\in\mathbb Z\) or \(\mathbb N_0\), targets
+\(\gamma\in\{\gamma_T,\gamma_M,\gamma_P\}\): 36 equations per sense, unknown \(k\) real in \((0.5,12]\).
+
+\emph{Result.}
+\textbf{(a) met (not blind):} \(\beta<1\) allows exactly \(k\ge3\) for \(s=+1\) and \(k\ge2\) for \(s=-1\) (exact).
+
+\textbf{(b) only conditionally met.}
+68 of the 960 conditions depend on \(k\), 56 of them only through the parity and 12 through \(k\bmod4\); the closed lift on \(S^3\) never
+depends on \(k\). A subset of \(k\ge3\) with smallest element 4 is chosen in 14 cases (12 without the duplicates V3 = V1), all of them only at
+\(M=1\) and \(N=d(-s\,\tau_0)\): one turn with \(H=1\) and spin \(\tfrac12\) or \(\tfrac32\) gives \(k\) even; the halved angle gives
+\(k\equiv0\bmod4\), that is \(\{4,8\}\). With \(M=d(+\pi)\) the set \(\{4,8\}\) becomes \(\{3,7\}\), with \(M=d(-\pi)\) it becomes
+\(\{1,5\}\); with \(N=1\) every set is empty. The image on the pair space in \(\langle\sigma_x,\sigma_z\rangle\) up to a phase (exponent 2)
+does not depend on \(k\).
+
+\textbf{(c) not met (blind).}
+For \(s=+1\) there are 36 roots in 36 equations, for \(s=-1\) 20 roots; none lies at 4. The nearest ones are
+\(k^\ast=3.3077\) (\(s=+1\)) and \(3.4984\) (\(s=-1\)), for \(a=\nu+\tfrac12\), \(g=1\), \(\mathbb N_0\), \(\gamma_P\). No root lies within
+\(10^{-3}\) of an integer from 1 to 11. Of 2000 random values of \(c\) none gives a hit at 4, 96 (\(4.8\,\%\)) one at 1 or 2.
+
+\textbf{(d) not met (blind).}
+The sets of part (b) are the same for both senses and part (c) has no integer hit, so no condition separates the senses of rotation.
+
+\textbf{(e) not met (keyword search).}
+No passage of the corpus requires the uniqueness of a state after one turn as a condition of the chain (H549 rejected the version without
+monodromy, H545 requires uniqueness only for the coefficients of the operator), there is no counting equation over ring modes, and
+``smallest \(k\)'' appears only as a setting or after the fact (H354, k793, k795, H559).
+
+\emph{Derived, set, renamed, post hoc.}
+Derived (exact, two tools): holonomy conditions see \(k\) at most modulo 4, and only where a half turn is counted; through the closed lift on
+\(S^3\) they do not see \(k\) at all, since \(d(2\pi k)=(\pm1)^k\) and \(d(\pi k)\) runs through \(1\), \(d(\pi)\), \(-1\), \(d(-\pi)\).
+Only renamed: the choice \(\{4,8\}\) is the choice \(M=1\) (no monodromy) together with ``a half turn counts'' under another name; in the corpus
+the monodromy acts as \(d(\pm\pi)\) (H551). The order 4 comes from \(d(\pi)\) on the strand (\(d(\pi)^2=-1\)), not from the Klein group, which
+has exponent 2. Set: the ring counting equation as a family, the readings of \(L(2,1)\) (V3 to V5; the advance note had not fixed them
+uniquely), the substitute \(\langle\sigma_x,\sigma_z\rangle\) for the Klein group on the pair space. Post hoc (not a finding): \(\{4,8\}\) also
+admits \(k=8\) (\(\beta=0.2618\)), so ``exactly \(k=4\)'' would still need ``smallest \(k\)''. Determined backwards: \(k=4\) and \(s=+1\) stay
+determined by the \(m_W\) window and the set minimality (H540).
+
+\emph{Limits.}
+Defects of the advance note: \(d(\theta)\) was written with the opposite sign of the exponent to k820, which was used (the conditions do not
+change); \(L(2,1)\) was not fixed uniquely; the Klein group is not defined on the pair space in the corpus; ``conditionally met'' left open
+whether an empty set counts as the opposite. ``No counting hits'' holds only for the chosen finite family. Not checked: the random control in
+Wolfram and for \(s=-1\), roots outside \((0.5,12]\), the pair space for spins above \(\tfrac12\); the corpus passages were found by keyword.
+A counting over the six \((1,1)\) copies or over the area of the wall was not tested.
+
+\emph{Tools.}
+Python (sympy exact, mpmath, numpy with seed 629; 16 PASS, 1 FAIL, the failure being the line ``met'' of criterion b) and a Wolfram
+cross-check (parts a and b exact, 56 roots; 84 common values without deviation in the printed digits; the output was transcribed from the tool
+reply, with the warnings \texttt{Symbol::undefined2}, \texttt{General::munfl} and \texttt{General::messages}); a QAM record with MMA receipt
+\texttt{continue} in the subfolder \texttt{qam/}, which carries 52 comparisons.
+
+\paragraph{Frames and guards.}
+The wall algebra is frame-free and the \(m_W\) window enters no criterion; the three countings (M, T, P) stand as targets in the family and none
+hits. The residual assumptions of the wall chain are unchanged (choice of \(k=4\) by the window, sense of rotation H540 by the window).
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings). OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.
