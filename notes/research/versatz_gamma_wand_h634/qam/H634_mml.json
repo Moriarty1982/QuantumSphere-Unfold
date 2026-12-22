@@ -1,0 +1,691 @@
+{
+ "id": "htest_h634",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H634",
+  "files": [
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/Ergebnis_H634_Versatz_Gamma_Wand.md",
+    "role": "ergebnis",
+    "sha256": "8e90c72680dc2ce5765b5c79a002415ddf9e4bf6da8f5be978e7246fdb53e690"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/Vorab_H634_Versatz_Gamma_Wand.md",
+    "role": "vorab",
+    "sha256": "25874aac65d86fa109c2e999f395eed8518ffa98d0fe32bfd6d4fa3c3f90a32e"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909_bestand.txt",
+    "role": "output",
+    "sha256": "321b262aa644cf79e226cf6fc2c1c6f382ff35a381a9030a4e93a3c8bc60d3c0"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+    "role": "output",
+    "sha256": "c7848aed14c72f4aa2f954c3a0ae4eb373f21a1336dd937fc83226694ba60c6c"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909_test_h634.py",
+    "role": "script",
+    "sha256": "003835cb862408dd37c7c06810c91df161ee0d209b0af1df126573acd4698943"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "42397c4e83330931a53b97ecf88f3d3d851d50ddf0630d783e09f0e4edbf7a4f"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "32f1b94c45f7b0ecae513464e7a9650850617c5e1ec1664190a4d77eb7f015b5"
+   },
+   {
+    "path": "notes/research/versatz_gamma_wand_h634/vergleich.json",
+    "role": "output",
+    "sha256": "ee461efa402323edfb3b7b7306de9a1b1bc6e63a9e5bbec5f6d70ac98aa4a666"
+   }
+  ],
+  "compare": [
+   {
+    "name": "gamma_W",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^gamma_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gamma_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_W",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^x_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_Z",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^x_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_9",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^x_9 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_9 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "G1",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^G1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= G1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "sigma1",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^sigma1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sigma1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "z1",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^z1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "a_xW_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^a_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= a_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "za_xW_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^za_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= za_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "a_xW_taue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^a_xW_taue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= a_xW_taue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "za_xW_taue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^za_xW_taue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= za_xW_taue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "a_xW_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^a_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= a_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "za_xW_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^za_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= za_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "za_Z3_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^za_Z3_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= za_Z3_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "a_xZ_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^a_xZ_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= a_xZ_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "a_x9_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^a_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= a_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "za_x9_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^za_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= za_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "G2",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^G2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= G2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "sigma2",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^sigma2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sigma2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "z2",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^z2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "mtau_W",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_mtau_W",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^z_mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "dK_H102_W",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^dK_H102_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= dK_H102_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "n_distinct",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^verschiedene Werte: (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= n_distinct = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "w_G1",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^w_G1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= w_G1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "N_G1",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^N_G1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= N_G1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "w_G2",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^w_G2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= w_G2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "N_G2",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^N_G2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= N_G2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_xW_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "zd_VM_xW_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^zd_VM_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= zd_VM_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_xW_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "zd_VM_xW_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^zd_VM_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= zd_VM_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_Z3_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_Z3_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_Z3_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_Z3_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_Z3_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_Z3_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_x9_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_x9_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_x9_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_x9_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_xZ_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_xZ_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_xZ_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VM_xZ_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VM_xZ_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VM_xZ_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "xM_VM",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^xM_VM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= xM_VM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "sxM_VM",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^sxM_VM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sxM_VM = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "d_VC_xW_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "zd_VC_xW_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^zd_VC_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= zd_VC_xW_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VC_xW_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "zd_VC_xW_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^zd_VC_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= zd_VC_xW_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VC_Z3_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_Z3_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_Z3_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VC_Z3_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_Z3_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_Z3_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VC_x9_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_x9_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VC_x9_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_x9_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_x9_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VC_xZ_mue",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_xZ_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_xZ_mue = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "d_VC_xZ_taumu",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^d_VC_xZ_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= d_VC_xZ_taumu = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "xM_VC",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^xM_VC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= xM_VC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "sxM_VC",
+    "main": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909_out.txt",
+     "pattern": "(?m)^sxM_VC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/versatz_gamma_wand_h634/k909b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sxM_VC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/versatz_gamma_wand_h634/Ergebnis_H634_Versatz_Gamma_Wand.md": "d90573c",
+    "notes/research/versatz_gamma_wand_h634/Vorab_H634_Versatz_Gamma_Wand.md": "7262b88",
+    "notes/research/versatz_gamma_wand_h634/k909_bestand.txt": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909_out.txt": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909_test_h634.py": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909b_gegenprobe.wl": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/k909b_out.txt": "3c01eb2",
+    "notes/research/versatz_gamma_wand_h634/vergleich.json": "3c01eb2"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
