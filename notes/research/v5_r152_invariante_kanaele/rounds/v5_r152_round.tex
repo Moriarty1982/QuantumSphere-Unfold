@@ -1,0 +1,138 @@
+\clearpage
+\section*{v5-r152 An invariant quantity driven through the channels of the kernel}
+\addcontentsline{toc}{section}{v5-r152 An invariant quantity driven through the channels of the kernel}
+\label{sec:v5-r152-invariant-through-channels}
+
+\paragraph{Purpose.}
+Test H635 follows an idea of the author of 22 December 2026: drive a uniquely invariant quantity through the channels of the kernel
+and compare the traces. The test asks where conservation breaks, whether a break matches one of the known remainders and whether the
+comparison of the traces of the four frames gives a new relation. It is recorded here as it stands. The layer contains no computation
+of its own. No new data enter, no row of the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r152 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r152.1: An invariant quantity through the channels (H635)}
+\label{subsec:v5-r152-h635}
+
+\paragraph{Test H635 / v5-r152.1 (k910, idea of the author; folder \texttt{notes/\allowbreak research/\allowbreak invariante\_\allowbreak kanaele\_\allowbreak h635/}; advance note commit cd2026c before the calculation, calculation commit bebc990, result and addendum k910c commit b014ca3; 22 December 2026). Only renamed by the wording of the advance rule (a met, b and e not met). Partly blind.}
+\emph{Set-up fixed in advance:} probe is the kernel state with Bloch vector \((b_C,b_S,b_y)\), height \(b_3=|b_y|\). Channels:
+\(J\) (frame exchange), \(C\) (time reversal), \(G(\theta)\) (flow of the clock), \(\Psi\) (copy rotation), \(H\) (HC step),
+\(B\) (boost as a mask). Words of length 1 to 3 from the four frames. Not blind: part (a) (H582, k852c, r70.2(c)), the expected
+verdict, the Im sector in part (d) and the position of the frames on the meridian (H582).
+
+\emph{Result.}
+\textbf{(a) met (not blind).} Exact in sympy, the same table in Wolfram; it reproduces H582 and k852c.
+
+\begin{center}
+\begin{tabular}{lccp{6.6cm}}
+channel & purity \(|b|^2\) & height \(b_3\) & \(K=2/(3(1+b_S))\)\\
+\hline
+\(J\) & kept & kept & breaks by \(4b_S/(3(1-b_S^2))\); kept at \(b_S=0\)\\
+\(C\) & kept & kept & kept\\
+\(G(\theta)\) & kept & kept & breaks; kept at \(\theta\equiv0\) mod \(120^\circ\) or \(b_C\cos(3\theta/2)=b_S\sin(3\theta/2)\) (at \(b_S=0\): every multiple of \(60^\circ\))\\
+\(\Psi\) & kept & kept & kept (identity on the kernel)\\
+\(H\) & breaks by \(-(b_S^2+b_y^2)\) & breaks by \(-b_3\) & is set to \(\tfrac23\) (change \(2b_S/(3(1+b_S))\))\\
+\(B\) & kept (by construction) & grows & breaks by \(2b_S(1-1/\gamma_L)/(3(1+b_S)(1+b_S/\gamma_L))\); kept at \(b_S=0\)
+\end{tabular}
+\end{center}
+
+Under the flow of the clock alone, \(K(\theta)=2/(3(1+b_C\sin3\theta))\) for a start with \(b_S=0\).
+
+\textbf{(b) not met (blind).} 2954 words from the four frames give 6356 steps with a change, 987 different values and 130 step ends
+with \(K\to\infty\) (\(b_S=-1\), from R only). The number of hits is \(N_{\rm real}=0\). The null model has on average 3.3 hits per set
+(median 2, largest 20), \(p=1\). A built-in hit does not count: start M, word \(G(x_S)G(x_S)B\), \(|K-\tfrac23|=0.04401\), \(0.77\,\%\)
+above T3.
+
+\begin{center}
+\begin{tabular}{lcccl}
+target & value & nearest value & distance & start and word\\
+\hline
+T1 \(=\tfrac23-K\)(kernel \(C\)) & \(4.663\cdot10^{-4}\) & \(3.201\cdot10^{-4}\) & \(-31\,\%\) & T: \(G(\alpha)G(x_S)\)\\
+T2 \(=\tfrac23-K\)(full matrix) & \(2.203\cdot10^{-6}\) & \(2.239\cdot10^{-5}\) & factor 10 & M: \(G(\alpha)BG(x_S)\)\\
+T3 \(=(x_S-x_A)/x_S\) & \(0.043675\) & \(0.042487\) (no \(x_A,x_S\) in the word) & \(-2.7\,\%\) & M: \(G(\alpha)G(\alpha)\)\\
+T4 \(=(\beta_{\rm sym}-\tfrac12\ln3)/\beta_{\rm sym}\) & \(1.811\cdot10^{-4}\) & \(1.911\cdot10^{-4}\) & \(+5.5\,\%\) & T: \(G(\alpha)BG(x_A)\)\\
+T5 \(=2/9-\delta^*\) & \(1.751\cdot10^{-7}\) & \(2.239\cdot10^{-5}\) & factor 128 & as T2\\
+T6 \(=\gamma_W/6-\mathrm{Z3}\) & \(1.964\cdot10^{-6}\) & \(2.239\cdot10^{-5}\) & factor 11 & as T2
+\end{tabular}
+\end{center}
+
+The recount k910c (own version with \(2\times2\) density matrices, \(\beta_{\rm sym}\) to 15 digits) also finds no hit. Without \(x_A\) or
+\(x_S\) in the word the smallest value at all is \(4.04\cdot10^{-3}\) (R: \(G(\alpha)G(\pi/6)H\), that is \(\cos^23\alpha\)). Twelve values
+lie below \(10^{-3}\), all with \(x_A\) or \(x_S\) in the word. Control state: 770 values, none within \(1\,\%\) of a target.
+
+\textbf{(c) no threshold.} End point, counted as in the advance note (``mirrored'' = exactly one sign): pair (M, T) equal 58,
+mirrored 1041, other 1855; pair (R, P) equal 58, mirrored 0, other 2896. All four traces end at the same point after 58 words;
+each contains \(H\) and the point is always the centre. Frame onto frame: M \(\leftrightarrow\) T 78 words each (shortest
+\(G(\pi/3)\); with \(b_3\) instead of \(b_y\) 137, then also \(C\)), R \(\to\) M 50 (shortest \(B\)), R \(\to\) T 45. No word leads to P,
+from P to another frame or back to R.
+
+\emph{Exact form of the position of the traces (k910c, follows from (a)).} In the top view \((b_C,b_S)\) every channel acts linearly and
+independently of \(b_y\) (\(J=\mathrm{diag}(1,-1)\), \(C=\mathrm{diag}(-1,1)\), \(G(\theta)\) a rotation by \(3\theta\),
+\(H=\mathrm{diag}(1,0)\), \(B=1/\gamma_L\)). The four frames start on a line through the light point, \((b_C,b_S)=s_F\,(1,0)\) with
+\(s_R=1\), \(s_M=1/\gamma_L=0.536279\), \(s_P=0\), \(s_T=-1/\gamma_L\). Hence:
+\begin{itemize}[leftmargin=2em]
+\item It is one trace in four scales \(1\), \(1/\gamma_L\), \(0\), \(-1/\gamma_L\): the trace of each frame is the R trace times \(s_F\)
+(all 2954 words, largest deviation \(6\cdot10^{-16}\)).
+\item The T trace is the M trace after \(G(\pi/3)\), a half turn about the \(b_y\) axis that commutes with all channels
+(full Bloch vector, \(8\cdot10^{-16}\)). The 1855 ``other'' cases above are this half turn.
+\item \(1/K_F-\tfrac32=s_F\,(1/K_R-\tfrac32)\) at every step (2824 words with finite \(K_R\), \(9\cdot10^{-16}\)).
+\item All four traces have \(K=\tfrac23\) exactly where the R trace has \(b_S=0\). Under the flow alone this is every multiple of
+\(60^\circ\). At the light point \(K=\tfrac23\) stays under all 2954 words (largest deviation \(2\cdot10^{-16}\)).
+\end{itemize}
+
+\textbf{(d) addition without criterion.} Lepton trace in the matter frame: Im sector, tree \(\pi/12\), \(K-\tfrac23=0\); kernel \(C\) alone
+(phase 0.220570) \(-4.6625\cdot10^{-4}\); full matrix (0.222225) \(-2.2033\cdot10^{-6}\). Re sector, tree and the positions
+\(x_A,x_C,x_S\): \(K-\tfrac23=0\) (to \(10^{-16}\)). The two changes of \(K\) in the Im sector cancel to \(0.5\,\%\) (ratio \(-1.0047\)).
+
+\textbf{(e) not met.} Without a hit no prescribed word can carry one. The corpus names paths for the frames (boost and then dephasing
+from R, r66.2(b) and r66.4(b), here the word \(BH\); the duality rotation along the rim, r70.2(d)), but no order of the channels for
+the kernel of the masses (H579 part b, H582). On the path \(BH\) from R, \(K=\tfrac23\) at every step; the purity goes
+\(1\to1\to1/\gamma_L^2=0.2876\), the height \(0\to\tanh2\varepsilon=0.8440\to0\). The search for passages was by patterns
+(\texttt{k910\_bestand.txt}).
+
+\emph{What this means.}
+Purity breaks only in the HC step (measurement). The height breaks in the boost and the HC step. From a frame, \(K\) breaks only under
+the flow of the clock; \(J\), \(H\) and \(B\) change \(K\) only after the flow has turned \(b_S\) away from zero. The HC step always
+resets \(K\) to \(\tfrac23\). On the kernel the exactly closing form is \(K=\tfrac23\Leftrightarrow b_S=0\). That all traces meet at
+\(\tfrac23\) again at multiples of \(60^\circ\) is the kernel charge 3 of the flow of \(G\) (H571), said anew. The difference of the
+traces is the factor \(s_F\) alone, and that is the position of the frames on the meridian (H582); the comparison therefore gives no
+new equation. With angles of the corpus no break is smaller than \(4\cdot10^{-3}\); smaller values arise only when \(x_A\) or \(x_S\)
+is put into the word. The remainders of the Im sector appear in no trace.
+
+\emph{Derived, set, only renamed, post hoc.}
+Derived (exact, two tools): the conservation table; from it the linear action in the top view and the scale relation of the traces
+(formulated afterwards, recomputed on all words). Set: the probe and the reading ``kernel on the meridian of the frames'' (k852c),
+\(K\) on the kernel doublet as a Koide number only in the reading of the circulant kernel, alphabet, list of angles, word length up to
+3, boost as a mask (r66.2(b), H45), target values, tolerance \(1\,\%\), null model. Only renamed: the traces are H582 and k852c in
+another representation. Post hoc (not a finding): (i) after \(G(\alpha)\) a further flow by \(x_0=2(\pi/6-\alpha)=0.042424\) leaves
+\(K\) unchanged; \(x_S\) lies \(2.5\,\%\), \(x_C\) \(2.8\,\%\) and \(x_A\) \(6.7\,\%\) below it, so no agreement. (ii) Averaged over a
+full turn of the clock the weight is \(w_0=\tfrac12\) for every start, hence \(1/(3\langle w_0\rangle)=\tfrac23\); the mean of \(K\) itself
+is \(2/(3\sqrt{1-b_C^2-b_S^2})\) and equals \(\tfrac23\) only at the light point. Which mean a mass reads, the corpus does not say
+(not checked).
+
+\emph{Defects of the advance note.}
+\(\Psi\) is the identity on the kernel and so is \(G(2\pi/3)\) (known from H571, overlooked), so the alphabet has 12 effective letters.
+``\(\Delta I\)'' was not fixed (chosen: change in the step), nor the rounding threshold for \(v>0\) (\(10^{-12}\)), the sign of \(b_y\) in
+the boost at \(b_y=0\) (chosen \(+\)) and whether the exception for \(x_A,x_S\) also holds in the null model (both versions \(p=1\)).
+``Position of the traces'' allowed the end point or the whole trace (both reported); the class ``mirrored'' with exactly one sign misses
+the half turn, which is the most frequent case. ``Frames fixed under \(J\)'' (H582) holds only with \(b_3=|b_y|\); in the Bloch vector
+\(J\) reverses the sign of \(b_y\). The alphabet has no inverse boost, so the paths only run from R to M and on towards P. Purity is
+conserved under the boost by construction, which is no statement of the model. k910 computes with \(\beta_{\rm sym}\) to 7 digits;
+k910c with 15 digits changes the smallest values in the fourth digit, not the number of hits.
+
+\emph{Limits and tools.}
+Python (a PASS, b FAIL) and a Wolfram cross-check: table (a) equal, 20 traces, 79 value pairs, largest relative deviation
+\(3\cdot10^{-14}\). The hit count runs only in Python, in two independent versions (k910, k910c). A QAM record with MMA receipt
+\texttt{continue} is in the subfolder \texttt{qam/} (it compares 64 of the 79 pairs, the limit of the recipe). Not carried: the
+monodromy of the wall (its image on the kernel depends on the open dictionary, H575), the sectors as channels on the same probe, the
+inverse boost, words longer than 3, other angles. Part (e) rests on the search for earlier findings (by patterns).
+
+\paragraph{Frames and guards.}
+The channels act on the kernel state; the heights of the four frames R, M, P, T enter through the set reading ``kernel on the meridian
+of the frames'' (k852c), the boost as the mask r66.2(b). Part (d) is stated in the matter frame. No further frame map is used. The
+register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); Z2 and Z3 remain as they are. The strand
+Z2 stays paused, \(\varphi\) rests. OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.
