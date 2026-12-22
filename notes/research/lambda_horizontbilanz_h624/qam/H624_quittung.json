@@ -6,7 +6,7 @@
   "regime": "local"
  },
  "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
- "request_hash": "36537578747e3d4bdfc7171ec73bbd72b688f052df12959a091fc5975f89c569ee6cc9cb688905022399af99ddf714d91d2756bc4cef75529e81014e466174e7",
+ "request_hash": "4d571387305c32c6296a3ec77c85c8a67587117b853235d452b6dd32f4c5f341962042a9809af7a8c99ae8d1fb525dde0128ec264d28cc602bceef3cc6ef1b70",
  "mma_status": "continue",
  "errors": [],
  "obligations": [],
@@ -18,14 +18,20 @@
    {
     "path": "notes/research/lambda_horizontbilanz_h624/Ergebnis_H624_Lambda_Horizontbilanz.md",
     "role": "ergebnis",
-    "sha256": "2cffc98c1f4690aa9da259187cfeffb1cb433f3351d06c5800f0ae5ccb5ec5a1",
-    "found": "2cffc98c1f4690aa9da259187cfeffb1cb433f3351d06c5800f0ae5ccb5ec5a1"
+    "sha256": "cf75d167ecf21257d0174b9a49ba07de0af8ca04c8eb52188e3a6e18550ede14",
+    "found": "cf75d167ecf21257d0174b9a49ba07de0af8ca04c8eb52188e3a6e18550ede14"
    },
    {
     "path": "notes/research/lambda_horizontbilanz_h624/Vorab_H624_Lambda_Horizontbilanz.md",
     "role": "vorab",
     "sha256": "56b94f4600e4f58aebd613fe647df6891f846c7ec32c5226efc20a3c9985db08",
     "found": "56b94f4600e4f58aebd613fe647df6891f846c7ec32c5226efc20a3c9985db08"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/Vorab_H624_Nachtrag_Frames.md",
+    "role": "vorab",
+    "sha256": "6fad52f966ad3aef6dd7d0acaae92f80d4bf5853ae626c3dbe826ce787c33e09",
+    "found": "6fad52f966ad3aef6dd7d0acaae92f80d4bf5853ae626c3dbe826ce787c33e09"
    },
    {
     "path": "notes/research/lambda_horizontbilanz_h624/k899_out.txt",
@@ -58,10 +64,34 @@
     "found": "a1fcf44e3c8ddc75e3ec26907f04ed383b2daef3ea077090688617b954a49afb"
    },
    {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899c_frames.py",
+    "role": "nachtrag",
+    "sha256": "fc86e427ec1bb9ed92f125e058c8407a8c1afcbf51db3bdd1610fd56d25f08d6",
+    "found": "fc86e427ec1bb9ed92f125e058c8407a8c1afcbf51db3bdd1610fd56d25f08d6"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899c_out.txt",
+    "role": "nachtrag",
+    "sha256": "50e14c7a338ea52eeff524413c5cff45f869796f32ac4cc96ed4069e5f96b9d5",
+    "found": "50e14c7a338ea52eeff524413c5cff45f869796f32ac4cc96ed4069e5f96b9d5"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899d_gegenprobe.wl",
+    "role": "nachtrag",
+    "sha256": "149b743e2588c0c91c5e1d880a83a1cee447e93485d3d1a818a9f946d30cd144",
+    "found": "149b743e2588c0c91c5e1d880a83a1cee447e93485d3d1a818a9f946d30cd144"
+   },
+   {
+    "path": "notes/research/lambda_horizontbilanz_h624/k899d_out.txt",
+    "role": "nachtrag",
+    "sha256": "6f173eae078dcd1f4e927ef6c03cad98e97466122241535c94e181b4618e1e77",
+    "found": "6f173eae078dcd1f4e927ef6c03cad98e97466122241535c94e181b4618e1e77"
+   },
+   {
     "path": "notes/research/lambda_horizontbilanz_h624/vergleich.json",
     "role": "output",
-    "sha256": "387e30398486941eb2a992178a1313b0f86342100865d069850ab89c12544ddd",
-    "found": "387e30398486941eb2a992178a1313b0f86342100865d069850ab89c12544ddd"
+    "sha256": "2033558e264732c839b31c8cd6fefa89c2152b7bde42e70748d9e201c3603010",
+    "found": "2033558e264732c839b31c8cd6fefa89c2152b7bde42e70748d9e201c3603010"
    }
   ],
   "verdict": {
@@ -222,20 +252,89 @@
     "cross": "0.91012538098338030715959595215259001973",
     "difference": "3.803E-13",
     "agree": true
+   },
+   {
+    "name": "c_B9_invcosh",
+    "rel": "1E-10",
+    "abs": "0",
+    "main": "0.307958084281",
+    "cross": "0.307958084281",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_B3_cosh",
+    "rel": "1E-10",
+    "abs": "0",
+    "main": "0.131460566925",
+    "cross": "0.131460566925",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_B7_invgl",
+    "rel": "1E-10",
+    "abs": "0",
+    "main": "0.235666849645",
+    "cross": "0.235666849645",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_B8_eeta",
+    "rel": "1E-10",
+    "abs": "0",
+    "main": "0.390092186428",
+    "cross": "0.390092186428",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_B4_gl",
+    "rel": "1E-10",
+    "abs": "0",
+    "main": "0.572270507349",
+    "cross": "0.572270507349",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_B10_cosh",
+    "rel": "1E-10",
+    "abs": "0",
+    "main": "0.685016162308",
+    "cross": "0.685016162308",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_z_gl",
+    "rel": "1E-10",
+    "abs": "0",
+    "main": "0.188219650753",
+    "cross": "0.188219650753",
+    "difference": "0",
+    "agree": true
    }
   ],
   "git_declared": {
    "first_commits": {
     "notes/research/lambda_horizontbilanz_h624/Ergebnis_H624_Lambda_Horizontbilanz.md": "c49ee37",
     "notes/research/lambda_horizontbilanz_h624/Vorab_H624_Lambda_Horizontbilanz.md": "b22fdb1",
+    "notes/research/lambda_horizontbilanz_h624/Vorab_H624_Nachtrag_Frames.md": "4e36c15",
     "notes/research/lambda_horizontbilanz_h624/k899_out.txt": "c49ee37",
     "notes/research/lambda_horizontbilanz_h624/k899_out_lauf1_fehlerhaft.txt": "c49ee37",
     "notes/research/lambda_horizontbilanz_h624/k899_test_h624.py": "c49ee37",
     "notes/research/lambda_horizontbilanz_h624/k899b_gegenprobe.wl": "804c426",
     "notes/research/lambda_horizontbilanz_h624/k899b_out.txt": "804c426",
+    "notes/research/lambda_horizontbilanz_h624/k899c_frames.py": null,
+    "notes/research/lambda_horizontbilanz_h624/k899c_out.txt": null,
+    "notes/research/lambda_horizontbilanz_h624/k899d_gegenprobe.wl": null,
+    "notes/research/lambda_horizontbilanz_h624/k899d_out.txt": null,
     "notes/research/lambda_horizontbilanz_h624/vergleich.json": "804c426"
    },
-   "vorab_before_computation": true
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
   },
   "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
  },
@@ -257,5 +356,5 @@
  "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
  "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
  "set_premises": [],
- "receipt_hash": "b4e44cf68275cb0c99effceebc3cdd82658991e558b625fc5ae52e4367348ad5412ace07d036aa3c829b91f35f516c69e0db758dd7bba7d8656652b26efd4705"
+ "receipt_hash": "00e01157e349648ac2d09b32be7a87e6db3c4dd7a3274b78f6bd53056e9e56e17d8cf0c7a9757d53dcd087bd9495eca36a5d6d8a71b7c3291b54d2cc92b19df1"
 }

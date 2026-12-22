@@ -1,0 +1,76 @@
+eta = 0.617529584913, cosh eta = 1.19680820615, gamma_L = 1.86469976461, e^eta = 1.85434138577, beta^2 = 0.301846558335
+
+=== Kontrolle: k899-Werte (c = 1) und Wertebereiche der Verhaeltnisse ===
+B3 H t             c=1: x* = ['0.262875350332402'];  q von 0.666667 bis 5.06727;  q(beta^2) = 0.962445668241
+B4 R_P/R_E         c=1: x* = ['0.888888888888889'];  q von 0.0230729 bis 279.436;  q(beta^2) = 2.88751449524
+B7 sqrt(x) H R_E   c=1: x* = ['0.556083923219699'];  q von 0.001 bis 86.6818;  q(beta^2) = 0.627289886217
+B8 sqrt(x) H R_P   c=1: x* = ['0.00279331159688236'];  q von 0.279436 bis 2.0;  q(beta^2) = 1.81130863917
+B9 t/R_E           c=1: x* = ['0.194635313587953'];  q von 0.00769097 bis 5.06727;  q(beta^2) = 0.842948516916
+B10 sqrt2 R_E      c=1: x* = ['0.883939893295323'];  q von 0.00387653 bis 1.41421;  q(beta^2) = 1.34916669169
+
+=== N-a: gemeinsamer Faktor auf alle Zeiten und Laengen ===
+Jedes q ist ein Verhaeltnis gleicher Dimension (B3: Rate*Zeit; B4, B9, B10: Laenge/Laenge bzw. Zeit/Laenge mit c=1;
+B7, B8: x H^2 R^2). Ein gemeinsamer Faktor s auf alle Zeiten und Laengen (Raten 1/s) laesst q exakt fest: x* unveraendert.
+[PASS] N-a Zahlenprobe bei u = 0,9, s = cosh eta: Abweichung 1.29e-26
+
+=== F1: uebertragene Zielwerte z(f) = beta^2/(beta^2 + f (1-beta^2)) gegen den Katalog ===
+f = cosh^2 eta    (1.432349882): Ziel z = 0.231860319023;  naechster Katalogwert B3 = 0.262875350332, Abstand 0.031015
+f = 1/cosh^2 eta  (0.6981534417): Ziel z = 0.382440169027;  naechster Katalogwert B2 = 0.5, Abstand 0.11756
+f = gamma_L       (1.864699765): Ziel z = 0.188219650753;  naechster Katalogwert B9 = 0.194635313588, Abstand 0.00641566
+f = 1/gamma_L     (0.536279362): Ziel z = 0.446352291;  naechster Katalogwert B2 = 0.5, Abstand 0.0536477
+F1 Treffer: 0 von 36;  kleinster Abstand 0.00641566 (B9, f = gamma_L)
+
+=== F2: gemischter Vergleich q = c, Loesungen gegen beta^2 ===
+B3 H t             c = cosh eta   : x* = 0.131460566925;  x* - beta^2 = -0.170386
+B3 H t             c = 1/cosh eta : x* = 0.490961168082;  x* - beta^2 = 0.189115
+B3 H t             c = gamma_L    : x* = 0.0154172511551;  x* - beta^2 = -0.286429
+B3 H t             c = 1/gamma_L  : keine Loesung
+B3 H t             c = e^eta      : x* = 0.0159183589863;  x* - beta^2 = -0.285928
+B3 H t             c = e^-eta     : keine Loesung
+B4 R_P/R_E         c = cosh eta   : x* = 0.821962872275;  x* - beta^2 = 0.520116
+B4 R_P/R_E         c = 1/cosh eta : x* = 0.934914657695;  x* - beta^2 = 0.633068
+B4 R_P/R_E         c = gamma_L    : x* = 0.572270507349;  x* - beta^2 = 0.270424
+B4 R_P/R_E         c = 1/gamma_L  : x* = 0.986355830103;  x* - beta^2 = 0.684509
+B4 R_P/R_E         c = e^eta      : x* = 0.575885297449;  x* - beta^2 = 0.274039
+B4 R_P/R_E         c = e^-eta     : x* = 0.986058430308;  x* - beta^2 = 0.684212
+B7 sqrt(x) H R_E   c = cosh eta   : x* = 0.661423444524;  x* - beta^2 = 0.359577
+B7 sqrt(x) H R_E   c = 1/cosh eta : x* = 0.450815104608;  x* - beta^2 = 0.148969
+B7 sqrt(x) H R_E   c = gamma_L    : x* = 0.869053511718;  x* - beta^2 = 0.567207
+B7 sqrt(x) H R_E   c = 1/gamma_L  : x* = 0.235666849645;  x* - beta^2 = -0.0661797
+B7 sqrt(x) H R_E   c = e^eta      : x* = 0.867142033274;  x* - beta^2 = 0.565295
+B7 sqrt(x) H R_E   c = e^-eta     : x* = 0.237816431841;  x* - beta^2 = -0.0640301
+B8 sqrt(x) H R_P   c = cosh eta   : x* = 0.00961243644376;  x* - beta^2 = -0.292234
+B8 sqrt(x) H R_P   c = 1/cosh eta : x* = 0.000859756932775;  x* - beta^2 = -0.300987
+B8 sqrt(x) H R_P   c = gamma_L    : x* = 0.41540563725;  x* - beta^2 = 0.113559
+B8 sqrt(x) H R_P   c = 1/gamma_L  : x* = 5.30225997786e-5;  x* - beta^2 = -0.301794
+B8 sqrt(x) H R_P   c = e^eta      : x* = 0.390092186428;  x* - beta^2 = 0.0882456
+B8 sqrt(x) H R_P   c = e^-eta     : x* = 5.48760919255e-5;  x* - beta^2 = -0.301792
+B9 t/R_E           c = cosh eta   : x* = 0.109830672355;  x* - beta^2 = -0.192016
+B9 t/R_E           c = 1/cosh eta : x* = 0.307958084281;  x* - beta^2 = 0.00611153
+B9 t/R_E           c = gamma_L    : x* = 0.0149240193464;  x* - beta^2 = -0.286923
+B9 t/R_E           c = 1/gamma_L  : x* = 0.637516412953;  x* - beta^2 = 0.33567
+B9 t/R_E           c = e^eta      : x* = 0.0153956317614;  x* - beta^2 = -0.286451
+B9 t/R_E           c = e^-eta     : x* = 0.63361585344;  x* - beta^2 = 0.331769
+B10 sqrt2 R_E      c = cosh eta   : x* = 0.685016162308;  x* - beta^2 = 0.38317
+B10 sqrt2 R_E      c = 1/cosh eta : x* = 0.95113665459;  x* - beta^2 = 0.64929
+B10 sqrt2 R_E      c = gamma_L    : keine Loesung
+B10 sqrt2 R_E      c = 1/gamma_L  : x* = 0.992293137252;  x* - beta^2 = 0.690447
+B10 sqrt2 R_E      c = e^eta      : keine Loesung
+B10 sqrt2 R_E      c = e^-eta     : x* = 0.992124911044;  x* - beta^2 = 0.690278
+F2 Treffer: 0 von 36 Vergleichen;  kleinster Abstand 0.00611153 (B9 t/R_E, c = 1/cosh eta, x* = 0.307958084281)
+Noetiger Faktor c_req = q(beta^2) je Bedingung (Rueckwaertsrichtung) und naechster zulaessiger Faktor:
+  B3 H t             c_req = 0.962445668241;  naechster: 1/cosh eta = 0.8355557681, relativ -0.13184
+  B4 R_P/R_E         c_req = 2.88751449524;  naechster: gamma_L = 1.864699765, relativ -0.35422
+  B7 sqrt(x) H R_E   c_req = 0.627289886217;  naechster: e^-eta = 0.5392750265, relativ -0.14031
+  B8 sqrt(x) H R_P   c_req = 1.81130863917;  naechster: e^eta = 1.854341386, relativ 0.023758
+  B9 t/R_E           c_req = 0.842948516916;  naechster: 1/cosh eta = 0.8355557681, relativ -0.0087701
+  B10 sqrt2 R_E      c_req = 1.34916669169;  naechster: cosh eta = 1.196808206, relativ -0.11293
+
+[FAIL] N-b mindestens ein Treffer |dx| <= 5e-4 in F1 oder F2: Treffer 0 von 72
+
+=== Zufallskontrollen ===
+F2: zufaelliges Ziel in [0,2; 0,4] trifft einen der 32 verschobenen Werte in 100 von 5000 Zuegen (Anteil 0.0200)
+F1: vier zufaellige Faktoren f in [0,5; 2] geben einen Treffer in 252 von 5000 Saetzen (Anteil 0.0504)
+
+=== Zur Kenntnis (nicht im Kriterium, nachtraeglich): F1 und F2 zugleich ===
+Kombinationen: 128, Treffer 0, kleinster Abstand 0.00380653 (B7 sqrt(x) H R_E, c = 1/gamma_L, f = cosh^2 eta)

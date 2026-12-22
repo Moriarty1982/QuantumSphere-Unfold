@@ -1,18 +1,278 @@
 [
- {"name": "B3_x", "main": {"path": "k899_out.txt", "pattern": "B3 H t = 1 +x\\* = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "B3 x\\* = \\{([0-9.]+)`"}, "rel": "1e-13"},
- {"name": "B4_x", "main": {"path": "k899_out.txt", "pattern": "B4 R_P = R_E +x\\* = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "B4 x\\* = \\{([0-9.]+)`"}, "rel": "1e-13"},
- {"name": "B5_x", "main": {"path": "k899_out.txt", "pattern": "B5 dS_E/dt max +x\\* = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "B5 x\\* = \\{([0-9.]+)`"}, "rel": "1e-13"},
- {"name": "B7_x", "main": {"path": "k899_out.txt", "pattern": "B7 x H\\^2 R_E\\^2 = 1 +x\\* = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "B7 x\\* = \\{([0-9.]+)`"}, "rel": "1e-13"},
- {"name": "B8_x", "main": {"path": "k899_out.txt", "pattern": "B8 x H\\^2 R_P\\^2 = 1 +x\\* = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "B8 x\\* = \\{([0-9.]+)`"}, "rel": "1e-13"},
- {"name": "B9_x", "main": {"path": "k899_out.txt", "pattern": "B9 t = R_E +x\\* = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "B9 x\\* = \\{([0-9.]+)`"}, "rel": "1e-13"},
- {"name": "B10_x", "main": {"path": "k899_out.txt", "pattern": "B10 R_E\\^2 = 1/2 +x\\* = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "B10 x\\* = \\{([0-9.]+)`"}, "rel": "1e-13"},
- {"name": "a3_integral", "main": {"path": "k899_out.txt", "pattern": "Integral ab u=1: ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "-1\\], ([0-9.]+)`30"}, "rel": "1e-13"},
- {"name": "d_Ht", "main": {"path": "k899_out.txt", "pattern": "H t            = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "H t = ([0-9.]+)"}, "rel": "1e-10"},
- {"name": "d_HRE", "main": {"path": "k899_out.txt", "pattern": "H R_E          = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "H R_E = ([0-9.]+)"}, "rel": "1e-10"},
- {"name": "d_HRP", "main": {"path": "k899_out.txt", "pattern": "H R_P          = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "H R_P = ([0-9.]+)"}, "rel": "1e-10"},
- {"name": "d_RPRE", "main": {"path": "k899_out.txt", "pattern": "R_P/R_E        = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "R_P/R_E = ([0-9.]+)"}, "rel": "1e-10"},
- {"name": "d_tRE", "main": {"path": "k899_out.txt", "pattern": "t/R_E          = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "t/R_E = ([0-9.]+)"}, "rel": "1e-10"},
- {"name": "d_xH2RE2", "main": {"path": "k899_out.txt", "pattern": "x H\\^2 R_E\\^2    = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "x H\\^2 R_E\\^2 = ([0-9.]+)"}, "rel": "1e-10"},
- {"name": "d_xH2RP2", "main": {"path": "k899_out.txt", "pattern": "x H\\^2 R_P\\^2    = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "x H\\^2 R_P\\^2 = ([0-9.]+)"}, "rel": "1e-10"},
- {"name": "d_RE2", "main": {"path": "k899_out.txt", "pattern": "\\nR_E\\^2          = ([0-9.]+)"}, "cross": {"path": "k899b_out.txt", "pattern": "\\nR_E\\^2 = ([0-9.]+)"}, "rel": "1e-10"}
+ {
+  "name": "B3_x",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "B3 H t = 1 +x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "B3 x\\* = \\{([0-9.]+)`"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "B4_x",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "B4 R_P = R_E +x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "B4 x\\* = \\{([0-9.]+)`"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "B5_x",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "B5 dS_E/dt max +x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "B5 x\\* = \\{([0-9.]+)`"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "B7_x",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "B7 x H\\^2 R_E\\^2 = 1 +x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "B7 x\\* = \\{([0-9.]+)`"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "B8_x",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "B8 x H\\^2 R_P\\^2 = 1 +x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "B8 x\\* = \\{([0-9.]+)`"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "B9_x",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "B9 t = R_E +x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "B9 x\\* = \\{([0-9.]+)`"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "B10_x",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "B10 R_E\\^2 = 1/2 +x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "B10 x\\* = \\{([0-9.]+)`"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "a3_integral",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "Integral ab u=1: ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "-1\\], ([0-9.]+)`30"
+  },
+  "rel": "1e-13"
+ },
+ {
+  "name": "d_Ht",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "H t            = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "H t = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "d_HRE",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "H R_E          = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "H R_E = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "d_HRP",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "H R_P          = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "H R_P = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "d_RPRE",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "R_P/R_E        = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "R_P/R_E = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "d_tRE",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "t/R_E          = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "t/R_E = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "d_xH2RE2",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "x H\\^2 R_E\\^2    = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "x H\\^2 R_E\\^2 = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "d_xH2RP2",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "x H\\^2 R_P\\^2    = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "x H\\^2 R_P\\^2 = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "d_RE2",
+  "main": {
+   "path": "k899_out.txt",
+   "pattern": "\\nR_E\\^2          = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899b_out.txt",
+   "pattern": "\\nR_E\\^2 = ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "c_B9_invcosh",
+  "main": {
+   "path": "k899c_out.txt",
+   "pattern": "B9 t/R_E +c = 1/cosh eta +: x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899d_out.txt",
+   "pattern": "B9 c=1/cosh: ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "c_B3_cosh",
+  "main": {
+   "path": "k899c_out.txt",
+   "pattern": "B3 H t +c = cosh eta +: x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899d_out.txt",
+   "pattern": "B3 c=cosh: ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "c_B7_invgl",
+  "main": {
+   "path": "k899c_out.txt",
+   "pattern": "B7 sqrt\\(x\\) H R_E +c = 1/gamma_L +: x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899d_out.txt",
+   "pattern": "B7 c=1/gl: ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "c_B8_eeta",
+  "main": {
+   "path": "k899c_out.txt",
+   "pattern": "B8 sqrt\\(x\\) H R_P +c = e\\^eta +: x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899d_out.txt",
+   "pattern": "B8 c=e\\^eta: ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "c_B4_gl",
+  "main": {
+   "path": "k899c_out.txt",
+   "pattern": "B4 R_P/R_E +c = gamma_L +: x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899d_out.txt",
+   "pattern": "B4 c=gl: ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "c_B10_cosh",
+  "main": {
+   "path": "k899c_out.txt",
+   "pattern": "B10 sqrt2 R_E +c = cosh eta +: x\\* = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899d_out.txt",
+   "pattern": "B10 c=cosh: ([0-9.]+)"
+  },
+  "rel": "1e-10"
+ },
+ {
+  "name": "c_z_gl",
+  "main": {
+   "path": "k899c_out.txt",
+   "pattern": "f = gamma_L +\\([0-9.]+\\): Ziel z = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k899d_out.txt",
+   "pattern": "F1 Ziele[^\\n]*\\{[0-9.]+, [0-9.]+, ([0-9.]+),"
+  },
+  "rel": "1e-10"
+ }
 ]

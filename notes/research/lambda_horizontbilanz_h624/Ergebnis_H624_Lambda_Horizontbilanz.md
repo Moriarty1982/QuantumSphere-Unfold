@@ -90,3 +90,12 @@ QSC-Modell selbst) ist nicht geprüft, weil der Bestand keinen solchen Rand füh
 
 - Ein Rand im Modell selbst: Hat die Wand u² = 0 (lichtartig, H482) eine Flächenbilanz mit Temperatur, die sich als Horizont lesen lässt?
 - T-c der Bestandsaufnahme: gleiches relatives Defizit bei δ_e und δ_ν.
+
+## Nachtrag vom 22.12.2026: Frame-Übertragung (k899c)
+
+Auf Frage des Autors nachgerechnet, mit eigener Vorab-Notiz (`Vorab_H624_Nachtrag_Frames.md`, Commit 4e36c15): siehe
+`Nachtrag_H624_Frames.md`. Ein gemeinsamer Faktor fällt aus allen Bedingungen heraus; überträgt man den Zielwert β² mit cosh² η oder
+γ_L in einen anderen Frame oder vergleicht die zwei Seiten einer Bedingung über Frames hinweg (cosh η, γ_L, e^η und Kehrwerte), gibt es
+0 Treffer in 72 Vergleichen (nächster: B9 mit 1/cosh η, x* = 0,30796, Abstand 0,0061). Der Bestand ordnet das mitbewegte System keinem
+Frame zu. Das Urteil oben bleibt. Der Satz im Kopf „kann das Urteil nicht ändern“ war ohne Rechnung behauptet und ist durch den
+Nachtrag ersetzt.
