@@ -1,0 +1,571 @@
+{
+ "id": "htest_h633",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H633",
+  "files": [
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/Ergebnis_H633_Bindung_Phi_e.md",
+    "role": "ergebnis",
+    "sha256": "14208f84cf7808ba08a09cd1f64bb6e5ed9a1d30a02ffff400636c1fc3024dbe"
+   },
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/Vorab_H633_Bindung_Phi_e.md",
+    "role": "vorab",
+    "sha256": "202fed2ccc0d0ef4478129de9bcbd8865bb6ba561f803d32b72fffb9774d9f9f"
+   },
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_bestand.txt",
+    "role": "output",
+    "sha256": "978f974969c7d334abd8e908ff708afea27205bbc226cacecd28a232e9b84a36"
+   },
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+    "role": "output",
+    "sha256": "38507ffc4c8ca9046a15af7f2136946b23c313ec838d2511ade8791ffafc981f"
+   },
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_test_h633.py",
+    "role": "script",
+    "sha256": "a2cfe09d7b215599f21c4cf130b3cac751f75da76a1c95a8937056688b7a59cf"
+   },
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "bf7e8f53ff34531a51270c0e5029fc014e907d04555ff6f00017c6ec99ae3301"
+   },
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "5281039381b6ed02166110692962119c8e83ae3c01384588a230ad472408c255"
+   },
+   {
+    "path": "notes/research/bindung_phi_e_gamma_m_h633/vergleich.json",
+    "role": "output",
+    "sha256": "6932c9615c1b57b6b625d80a220d08021cf345aa1f3236d92e0d1f39d02bb528"
+   }
+  ],
+  "compare": [
+   {
+    "name": "gamma_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^gamma_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gamma_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "gamma_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^gamma_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gamma_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_gamma_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^x_gamma_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_gamma_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "x_gamma_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^x_gamma_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_gamma_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "gstar_Z3",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^gstar_Z3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gstar_Z3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "mtau_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^mtau_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= mtau_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "mtau_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_mtau_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_mtau_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_mtau_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_mtau_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_mtau_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "L1",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "L2",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "L3",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "L4",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "sL1",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sL1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sL1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sL2",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sL2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sL2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sL3",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sL3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sL3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sL4",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sL4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sL4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "z_L1_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L1_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L1_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_L1_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L1_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L1_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_L2_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L2_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L2_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_L2_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L2_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L2_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_L3_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L3_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L3_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_L3_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L3_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L3_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_L4_Z",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L4_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L4_Z = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "z_L4_W",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^z_L4_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= z_L4_W = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "fstar_L1",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^fstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= fstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "fstar_L2",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^fstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= fstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "fstar_L3",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^fstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= fstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "fstar_L4",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^fstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= fstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "sfstar_L1",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sfstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sfstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sfstar_L2",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sfstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sfstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sfstar_L3",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sfstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sfstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sfstar_L4",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sfstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sfstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "gstar_L1",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^gstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "gstar_L2",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^gstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "gstar_L3",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^gstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "gstar_L4",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^gstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= gstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "sgstar_L1",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sgstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sgstar_L1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sgstar_L2",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sgstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sgstar_L2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sgstar_L3",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sgstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sgstar_L3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "sgstar_L4",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^sgstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sgstar_L4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "abdeckung_c",
+    "main": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt",
+     "pattern": "(?m)^abdeckung_c = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= abdeckung_c = (-?[0-9]+(?:\\.[0-9]+)?(?:e-?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/bindung_phi_e_gamma_m_h633/Ergebnis_H633_Bindung_Phi_e.md": "b0308e1",
+    "notes/research/bindung_phi_e_gamma_m_h633/Vorab_H633_Bindung_Phi_e.md": "eadd117",
+    "notes/research/bindung_phi_e_gamma_m_h633/k908_bestand.txt": "afda1f5",
+    "notes/research/bindung_phi_e_gamma_m_h633/k908_out.txt": "afda1f5",
+    "notes/research/bindung_phi_e_gamma_m_h633/k908_test_h633.py": "afda1f5",
+    "notes/research/bindung_phi_e_gamma_m_h633/k908b_gegenprobe.wl": "afda1f5",
+    "notes/research/bindung_phi_e_gamma_m_h633/k908b_out.txt": "afda1f5",
+    "notes/research/bindung_phi_e_gamma_m_h633/vergleich.json": "afda1f5"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
