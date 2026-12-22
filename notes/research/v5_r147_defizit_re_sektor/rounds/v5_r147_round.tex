@@ -1,0 +1,110 @@
+\clearpage
+\section*{v5-r147 Which offset belongs in the Re sector}
+\addcontentsline{toc}{section}{v5-r147 Which offset belongs in the Re sector}
+\label{sec:v5-r147-offset-re-sector}
+
+\paragraph{Purpose.}
+Test H630 asks whether the corpus or the data fix which offset of the Brannen phase belongs in the Re sector (neutral leptons): the one of the
+unperturbed form or the one of the full model of the Im sector (charged leptons). It is recorded here as it stands. The layer contains no
+computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r147 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r147.1: Which offset belongs in the Re sector? (H630)}
+\label{subsec:v5-r147-h630}
+
+\paragraph{Test H630 / v5-r147.1 (k905, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak defizit\_\allowbreak re\_\allowbreak sektor\_\allowbreak h630/}; advance note commit 9385b47 before the calculation, calculation commit 20dff0d, result commit ba4801d; 22 December 2026). Refuted by the wording of the advance rule (a met, b, c and e not met). Partly blind.}
+\emph{Set-up fixed in advance:} \(\delta_\nu=\pi/6-x\), \(K=\tfrac23\), normal ordering. Four variants for \(x\) in the Re sector:
+\(V_A\): \(x_A\) (register; phase of the masses); \(V_C\): \(x_C\) (phase of \(C\) in the full model \(M=C+P\)); \(V_S\): the
+self-consistency value of H496; \(V_Z\): from running masses at \(M_Z\) (H213). Data D1: \(R=0.030016\pm0.000457\)
+(\(x_\nu=0.04336\pm0.00213\)); D2 (without SK) in brackets. The distance \(z_R\) is determined as in k903, in \(x\) space with Monte Carlo.
+
+\begin{center}
+\begin{tabular}{lccccc}
+variant & \(x\) & \(R\) & \(z_R\) D1 (D2) & \(\Sigma m\) (meV) & \(m_\beta\) (meV)\\
+\hline
+\(V_A\) & 0.0395773407 & 0.0308388 & 1.775 (1.997) & 59.2982 & 8.8677\\
+\(V_C\) & 0.0412295620 & 0.0304769 & 1.000 (1.236) & 59.2410 & 8.8520\\
+\(V_S\) & 0.0413848167 & 0.0304431 & 0.927 (1.165) & 59.2356 & 8.8506\\
+\(V_Z\) & 0.0407617279 & 0.0305790 & 1.219 (1.451) & 59.2572 & 8.8565
+\end{tabular}
+\end{center}
+
+\emph{Result.}
+\textbf{(a) met (not blind):} \(V_A\) lies at \(1.775\sigma\) and \(V_C\) at \(1.000\sigma\) as in H628. No variant lies above \(3\sigma\).
+
+\textbf{(b) not met (blind).}
+Mixing of the full model in two versions, b1 with only \(\hat N\) carrying the new \(x_\nu\), b2 with \(x\) replaced everywhere. Pulls against
+\(\sin^2\theta_{12}=0.3036(64)\), \(\sin^2\theta_{13}=0.02248(56)\), \(\sin^2\theta_{23}=0.470(17)\):
+
+\begin{center}
+\begin{tabular}{lccccc}
+variant/version & \(z_R\) & \(z_{12}\) & \(z_{13}\) & \(z_{23}\) & \(\chi^2\)\\
+\hline
+\(V_A\) (b1 = b2) & 1.78 & \(0.07\) & \(-1.22\) & 1.44 & 6.72\\
+\(V_C\)/b1 & 1.00 & \(0.00\) & \(-0.06\) & 1.44 & 3.06\\
+\(V_C\)/b2 & 1.00 & \(-0.13\) & \(0.64\) & 1.42 & 3.44\\
+\(V_S\)/b1 & 0.93 & \(-0.01\) & \(0.05\) & 1.44 & 2.92\\
+\(V_S\)/b2 & 0.93 & \(-0.15\) & \(0.82\) & 1.42 & 3.56\\
+\(V_Z\)/b1 & 1.22 & \(0.02\) & \(-0.38\) & 1.44 & 3.70\\
+\(V_Z\)/b2 & 1.22 & \(-0.07\) & \(0.11\) & 1.43 & 3.54
+\end{tabular}
+\end{center}
+
+All pulls are at most 2. The smallest \(\chi^2\) (\(V_S\)/b1, 2.92) lies 3.80 below \(V_A\) but only 0.14 to 0.78 below \(V_C\) and \(V_Z\).
+The threshold of 4 against every other variant is not reached. Control: \(V_A\)/b1 gives the register values
+\(0.30405\), \(0.49449\), \(0.02180\), \(101.5^\circ\).
+
+\textbf{(c) not met (blind).}
+A perturbation of its own in the Re sector with \(\kappa_\nu=0.0646253\) gives \(R=0.0306673\) (\(z=1.41\)) with \(\rho=1\) and
+\(R=0.0307207\) (\(z=1.52\)) with \(\rho\) from \(\kappa\). There is no hit with \(|z_R|\le1\). The random control reaches \(|z_R|\le1\) in
+\(20\,\%\) of cases (\(26.6\,\%\) at \(\rho=1\), \(11.9\,\%\) at \(\rho\) from \(\kappa\)), far above \(0.05\): a hit would have been
+reachable by the choice of the strength.
+
+\textbf{(d) addition, no verdict.}
+With the JUNO goals \(\sigma_R=0.000108\). Distances in \(\sigma_R\): \(V_A\) against \(V_C\) 3.34, against \(V_S\) 3.66, against \(V_Z\) 2.40;
+\(V_C\), \(V_S\) and \(V_Z\) lie 0.31 to 1.26 apart. \(\Sigma m\) differs by at most 0.063 meV, \(m_\beta\) by at most 0.017 meV.
+
+\textbf{(e) not met.}
+``Offset as common rotation'' in the register goes back to H221 (r73.4): a common rotation in both sectors shifts both minima by exactly
+\(\varphi\). That is a conditional derivation on the circulant form without \(P\). That the common rotation exists is set (H273: ``a setting,
+not an equilibrium''). No passage says whether, with \(P\) present, the phase of \(C\) or that of the eigenvalues of \(M\) is meant; H496
+records that no source says whether Z2 is read for \(C\) or for \(M\). Computed: the eigenvalues of \(M\) have \(K=0.6666645\) and phase
+\(0.0395746\) (measured pole masses), \(C\) alone has \(K=0.6662004\) and phase \(0.0412296\).
+
+\emph{Derived, set, post hoc.}
+Derived (two tools): the numbers of the four variants and their mixing angles; \(\det(C+P)\) does not depend on the angle \(a\) of the
+perturbation (exact in Wolfram), so the spectrum of a perturbation of its own in the Re sector depends only on its strength and on \(\rho\).
+Set: the common offset (S3) and, as part of it, the choice \(x_\nu=x_A\). The difference between \(x_A\) and \(x_C\) is the open reading of
+H496/H497 (``\(K=\tfrac23\) on the unperturbed form or on the full matrix'') on the neutrino side.
+Post hoc (not a finding): with \(x_\nu=x_C\) (or \(V_S\)) in \(\hat N\) the pull of \(\sin^2\theta_{13}\) goes from \(-1.22\) to \(-0.06\)
+(\(0.05\)) without a change of \(\lambda\) (Z4), and together with \(R\) \(\chi^2\) falls from 6.72 to about 3. This was noticed after looking at
+the numbers and is below the threshold fixed in advance. With the other octant value \(\sin^2\theta_{23}=0.561\), \(z_{23}\) would be about
+\(-4.4\) for all variants. Not decidable today, decidable with JUNO: \(V_A\) against the group \(V_C\), \(V_S\), \(V_Z\) (3.3 to
+\(3.7\sigma\) at the goal precisions); not within the group.
+
+\emph{Limits.}
+Defects of the advance note: the eight variants of part (c) are only two spectra, so the choice of \(a_0'\) and \(s\) was empty; \(z_R\) was not
+explicitly fixed as a distance in \(x\) space; \(\rho\) was not fixed for the random control (three versions computed). \texttt{k525\_modell.py}
+has no mask step of its own and was used unchanged; whether the transfer to M (H45) is contained in it was not checked. Not checked: measured
+values, errors and JUNO goals against the original sources, the asymmetric error of \(\theta_{23}\), mixing data for D2; \(\delta_{CP}\) does
+not count in \(\chi^2\). The corpus search is a text search.
+
+\emph{Tools.}
+Python (numpy, scipy, mpmath; Monte Carlo \(10^6\), seed 630; a PASS, b FAIL, c FAIL) and a Wolfram cross-check over MCP (64 compared values,
+largest relative deviation \(3.2\cdot10^{-11}\)). Not independent: the \(z_R\) part of \(\chi^2\) in Wolfram uses the Monte Carlo values from
+Python, and Wolfram calls 2 to 5 take over the \(x\) values of call 1; the Wolfram output was transcribed by hand from the tool reply. A QAM
+record with MMA receipt \texttt{continue} is in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+The calculation frame is M; the reading at another scale is computed as \(V_Z\) and does not change the picture. A frame factor between the
+sectors was tested in H628 and is not repeated.
+The register of v5.16.0 keeps the H227 rows and H100-R with \(x_A\); the values with \(x_C\), \(V_S\) and \(V_Z\) are only recorded.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings); S3 remains a setting and includes the choice ``phase of the masses''. OP1 to OP5, C5
+and C6/T2 remain open. The articles stay at the state of v5.16.0.

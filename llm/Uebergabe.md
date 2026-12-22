@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H630 (k905), Runde v5-r147 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H630 (Wahl des Autors: „Welches Defizit im Re-Sektor“) **widerlegt** nach Wortlaut der Vorab-Regel (a erfüllt, b, c, e nicht erfüllt): weder Bestand noch Daten legen fest, ob x_A oder x_C in den Re-Sektor (neutrale Leptonen) gehört; alle vier Varianten höchstens 2,0σ. Vorab 9385b47, Rechnung 20dff0d, Ergebnis ba4801d. Seed-Liste gleich (6/1/8), S3 bleibt Setzung, Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (64 Vergleiche), Runde v5-r147 (`sec:v5-r147-offset-re-sector`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r147_defizit_re_sektor/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H631, k906, v5-r148 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** die Folgetests der Ergebnis-Notiz, nicht begonnen: (1) vorab festschreiben, was JUNO für R sehen muss, damit x_A gegen x_C entschieden ist; (2) folgt aus der Bauregel von P (mit x_A), dass N̂ mit derselben Zahl gebaut sein muss?; (3) Wand als Quelle des Reservoirs (r28.2(c)).
+
 ## 22.12.2026 · H629 (k904), Runde v5-r146 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

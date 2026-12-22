@@ -1,0 +1,243 @@
+====================================================================================================
+k905 / H630: welcher Versatz gehoert in den Re-Sektor
+====================================================================================================
+freier Arbeitsspeicher vor dem Lauf: MemAvailable 15.99 GB
+
+Versatz je Variante:
+x_A = 0.03957734070128   sigma = 3.878e-10
+x_C = 0.04122956198630   sigma = 6.283e-06
+x_S = 0.04138481673048   sigma = 6.891e-06
+x_Z = 0.04076172785113   sigma = 1.407e-05
+V_S: Fixpunkt x' = pi/12 - (delta_e(x) - 2pi/3), Start x_A, 11 Schritte (H496 k727: 0,0413848167)
+V_Z: laufende Massen bei M_Z (MeV) 0.486570161, 102.7181359, 1746.24 (Xing-Zhang-Zhou 2008, k426_test_h213.py Z. MZ)
+
+D1: R = 0.03001592990840, sigma_R = 0.00045746976024, x_nu = 0.04335903468482, sigma_x lin = 0.0021277255, sigma_x MC(Saat 630) = 0.0021300378
+
+D2: R = 0.02989686632289, sigma_R = 0.00046488238475, x_nu = 0.04391374015696, sigma_x lin = 0.0021697661, sigma_x MC(Saat 630) = 0.0021716481
+
+====================================================================================================
+Teil a: R, z_R, Massen.  z_R = (x_nu - x_V)/hypot(sigma_x, sigma_xV) wie k903 (x-Raum; positiv = R_V > R_obs);
+zR_R = (R_V - R_obs)/sigma_R (R-Raum, nur berichtet)
+====================================================================================================
+
+V_A: R_A = 0.03083880066987
+zR_A_D1 = 1.7754116473   linear: 1.7773410667   R-Raum: 1.7987435083
+zR_A_D2 = 1.9968241938   linear: 1.9985561737   R-Raum: 2.0261777557
+m1_A = 0.378921795217 meV
+m2_A = 8.807940179686 meV
+m3_A = 50.111311913847 meV
+sum_A = 59.298173888750 meV
+mbeta_A = 8.867665960314 meV   (Mischungsdaten 0.307/0.022 wie Register H227; Ordnung normal)
+
+V_C: R_C = 0.03047688274152
+zR_C_D1 = 0.9997303325   linear: 1.0008167748   R-Raum: 1.0076137773
+zR_C_D2 = 1.2360045547   linear: 1.2370766156   R-Raum: 1.2476627157
+m1_C = 0.373742094884 meV
+m2_C = 8.755977142355 meV
+m3_C = 50.111273014697 meV
+sum_C = 59.240992251936 meV
+mbeta_C = 8.852047484961 meV   (Mischungsdaten 0.307/0.022 wie Register H227; Ordnung normal)
+
+V_S: R_S = 0.03044306690116
+zR_S_D1 = 0.9268415757   linear: 0.9278488055   R-Raum: 0.9336944862
+zR_S_D2 = 1.1645121982   linear: 1.1655222478   R-Raum: 1.1749220796
+m1_S = 0.373256875219 meV
+m2_S = 8.751106311987 meV
+m3_S = 50.111269398159 meV
+sum_S = 59.235632585365 meV
+mbeta_S = 8.850586865097 meV   (Mischungsdaten 0.307/0.022 wie Register H227; Ordnung normal)
+
+V_Z: R_Z = 0.03057898073167
+zR_Z_D1 = 1.2193446036   linear: 1.2206696621   R-Raum: 1.2307935348
+zR_Z_D2 = 1.4514074009   linear: 1.4526662512   R-Raum: 1.4672838360
+m1_Z = 0.375205785642 meV
+m2_Z = 8.770667021316 meV
+m3_Z = 50.111283952635 meV
+sum_Z = 59.257156759593 meV
+mbeta_Z = 8.856456085061 meV   (Mischungsdaten 0.307/0.022 wie Register H227; Ordnung normal)
+
+PASS  a: V_A |z_R(D1)| = 1.7754 gegen 1,78 (+-0,02)
+PASS  a: V_C |z_R(D1)| = 0.9997 gegen 1,00 (+-0,02)
+a, Zusatz: alle Varianten mehr als 3 sigma neben D1 oder D2: False
+
+====================================================================================================
+Teil b: Mischung des vollen Modells.  b1: N-hat mit x_V, P mit x_A.  b2: x_V in P und N-hat (rho, delta_e neu).
+Geladener Fit immer an die Polmassen (Bestandscode).  Messwerte: s12 0.3036(64) JUNO 2026, s13 0.02248(56) NuFIT 6.1,
+s23 0.470(17) (k729_strom_massenterm_h498.py Z. 29-31).  chi2 = z_R(D1,MC)^2 + Summe der drei Zugquadrate.
+====================================================================================================
+
+V_A/b1: rho = 0.9993003786, delta_e = 132.6377201 Grad
+s12_Ab1 = 0.304045592978
+s13_Ab1 = 0.021796672610
+s23_Ab1 = 0.494487598688
+dcp_Ab1 = 101.5106371989
+  Zuege: z_R +1.7754, s12 +0.0696, s13 -1.2202, s23 +1.4404
+chi2_Ab1 = 6.7207766207
+
+V_A/b2: rho = 0.9993003786, delta_e = 132.6377201 Grad
+s12_Ab2 = 0.304045592978
+s13_Ab2 = 0.021796672610
+s23_Ab2 = 0.494487598688
+dcp_Ab2 = 101.5106371989
+  Zuege: z_R +1.7754, s12 +0.0696, s13 -1.2202, s23 +1.4404
+chi2_Ab2 = 6.7207766207
+
+V_C/b1: rho = 0.9993003786, delta_e = 132.6377201 Grad
+s12_Cb1 = 0.303581196510
+s13_Cb1 = 0.022448972875
+s23_Cb1 = 0.494404254156
+dcp_Cb1 = 101.3609072124
+  Zuege: z_R +0.9997, s12 -0.0029, s13 -0.0554, s23 +1.4355
+chi2_Cb1 = 3.0633267639
+
+V_C/b2: rho = 0.9992410133, delta_e = 132.6296046 Grad
+s12_Cb2 = 0.302755128766
+s13_Cb2 = 0.022839231151
+s23_Cb2 = 0.494137964298
+dcp_Cb2 = 101.7385796660
+  Zuege: z_R +0.9997, s12 -0.1320, s13 +0.6415, s23 +1.4199
+chi2_Cb2 = 3.4444495853
+
+V_S/b1: rho = 0.9993003786, delta_e = 132.6377201 Grad
+s12_Sb1 = 0.303537749744
+s13_Sb1 = 0.022509954544
+s23_Sb1 = 0.494396553185
+dcp_Sb1 = 101.3472354585
+  Zuege: z_R +0.9268, s12 -0.0097, s13 +0.0535, s23 +1.4351
+chi2_Sb1 = 2.9214783434
+
+V_S/b2: rho = 0.9992353100, delta_e = 132.6288247 Grad
+s12_Sb2 = 0.302633673197
+s13_Sb2 = 0.022937594671
+s23_Sb2 = 0.494104730449
+dcp_Sb2 = 101.7597368944
+  Zuege: z_R +0.9268, s12 -0.1510, s13 +0.8171, s23 +1.4179
+chi2_Sb2 = 3.5600519643
+
+V_Z/b1: rho = 0.9993003786, delta_e = 132.6377201 Grad
+s12_Zb1 = 0.303712313001
+s13_Zb1 = 0.022264892268
+s23_Zb1 = 0.494427593554
+dcp_Zb1 = 101.4025092681
+  Zuege: z_R +1.2193, s12 +0.0175, s13 -0.3841, s23 +1.4369
+chi2_Zb1 = 3.6993893657
+
+V_Z/b2: rho = 0.9992580695, delta_e = 132.6319368 Grad
+s12_Zb2 = 0.303120914088
+s13_Zb2 = 0.022543239700
+s23_Zb2 = 0.494237715975
+dcp_Zb2 = 101.6745575746
+  Zuege: z_R +1.2193, s12 -0.0749, s13 +0.1129, s23 +1.4257
+chi2_Zb2 = 3.5379149554
+
+Tabelle (z_R, z12, z13, z23, chi2, |delta_CP| Grad):
+  V_A/b1:  +1.775  +0.070  -1.220  +1.440  chi2   6.7208   dCP 101.511
+  V_A/b2:  +1.775  +0.070  -1.220  +1.440  chi2   6.7208   dCP 101.511
+  V_C/b1:  +1.000  -0.003  -0.055  +1.436  chi2   3.0633   dCP 101.361
+  V_C/b2:  +1.000  -0.132  +0.641  +1.420  chi2   3.4444   dCP 101.739
+  V_S/b1:  +0.927  -0.010  +0.053  +1.435  chi2   2.9215   dCP 101.347
+  V_S/b2:  +0.927  -0.151  +0.817  +1.418  chi2   3.5601   dCP 101.760
+  V_Z/b1:  +1.219  +0.018  -0.384  +1.437  chi2   3.6994   dCP 101.403
+  V_Z/b2:  +1.219  -0.075  +0.113  +1.426  chi2   3.5379   dCP 101.675
+
+kleinstes chi2: V_S/b1 = 2.9215; naechstes chi2 einer anderen Variante (beliebige Fassung): 3.0633; Abstand 0.1418
+nur innerhalb b1: kleinstes V_S = 2.9215, naechstes V_C = 3.0633, Abstand 0.1418
+nur innerhalb b2: kleinstes V_C = 3.4444, naechstes V_Z = 3.5379, Abstand 0.0935
+FAIL  b: eine Variante/Fassung mit chi2 um >= 4 unter jeder anderen Variante und alle vier |Zug| <= 2 (Treffer: [])
+Kontrolle V_A/b1 gegen Register (0.30405 / 0.49449 / 0.02180 / 101.5):
+PASS  b-Kontrolle: 0.30405 / 0.49449 / 0.02180 / 101.5
+Zusatz (nicht in der Vorab-Notiz, kein Kriterium): Differenzen der chi2 bleiben bei s23-Messwert 0.561 (ohne SK, +0,012/-0,015; Vorab_H42):
+  V_A/b1: z23' = -4.434, chi2' = 24.3077
+  V_A/b2: z23' = -4.434, chi2' = 24.3077
+  V_C/b1: z23' = -4.440, chi2' = 20.7136
+  V_C/b2: z23' = -4.457, chi2' = 21.2974
+  V_S/b1: z23' = -4.440, chi2' = 20.5776
+  V_S/b2: z23' = -4.460, chi2' = 21.4383
+  V_Z/b1: z23' = -4.438, chi2' = 21.3319
+  V_Z/b2: z23' = -4.451, chi2' = 21.3149
+
+====================================================================================================
+Teil c: eigene Stoerung im Re-Sektor.  M_nu = C(rho_nu, pi/6 - x_A) + s kappa (cos a E1 + sin a E2), a = -a0' - x_A/2,
+kappa = lambda 6 sqrt(2/3) sin(x_A/2).  Eigenwerte r_i = vorzeichenbehaftete Wurzeln, m_i ~ r_i^2, Ordnung nach m.
+====================================================================================================
+kappa_nu = 0.06462530875026
+rho_nu(kappa) = 0.99930368581810
+|z_R(D1)| <= 1  <=>  R in [0.0295609900, 0.0304770059]
+|z_R(D2)| <= 1  <=>  R in [0.0294347164, 0.0303653744]
+
+c1: a0' = 30, s = +1, rho1: Wurzeln (nach m geordnet) -0.1962343711 +0.9432464255 +2.2529879456; m2-m1 < m3-m2 (m^2): True
+R_c1 = 0.03066732411371
+  x_nu wirksam = 0.0403580264; z_R(D1) = +1.4089 (R-Raum +1.4239); z_R(D2) = +1.6373 (R-Raum +1.6573); |z_R(D1)| <= 1: False
+
+c2: a0' = 30, s = +1, rhok: Wurzeln (nach m geordnet) -0.1954020106 +0.9432848344 +2.2521171762; m2-m1 < m3-m2 (m^2): True
+R_c2 = 0.03072073830297
+  x_nu wirksam = 0.0401144358; z_R(D1) = +1.5233 (R-Raum +1.5407); z_R(D2) = +1.7495 (R-Raum +1.7722); |z_R(D1)| <= 1: False
+
+c3: a0' = 30, s = -1, rho1: Wurzeln (nach m geordnet) -0.1962343711 +0.9432464255 +2.2529879456; m2-m1 < m3-m2 (m^2): True
+R_c3 = 0.03066732411371
+  x_nu wirksam = 0.0403580264; z_R(D1) = +1.4089 (R-Raum +1.4239); z_R(D2) = +1.6373 (R-Raum +1.6573); |z_R(D1)| <= 1: False
+
+c4: a0' = 30, s = -1, rhok: Wurzeln (nach m geordnet) -0.1954020106 +0.9432848344 +2.2521171762; m2-m1 < m3-m2 (m^2): True
+R_c4 = 0.03072073830297
+  x_nu wirksam = 0.0401144358; z_R(D1) = +1.5233 (R-Raum +1.5407); z_R(D2) = +1.7495 (R-Raum +1.7722); |z_R(D1)| <= 1: False
+
+c5: a0' = 60, s = +1, rho1: Wurzeln (nach m geordnet) -0.1962343711 +0.9432464255 +2.2529879456; m2-m1 < m3-m2 (m^2): True
+R_c5 = 0.03066732411371
+  x_nu wirksam = 0.0403580264; z_R(D1) = +1.4089 (R-Raum +1.4239); z_R(D2) = +1.6373 (R-Raum +1.6573); |z_R(D1)| <= 1: False
+
+c6: a0' = 60, s = +1, rhok: Wurzeln (nach m geordnet) -0.1954020106 +0.9432848344 +2.2521171762; m2-m1 < m3-m2 (m^2): True
+R_c6 = 0.03072073830297
+  x_nu wirksam = 0.0401144358; z_R(D1) = +1.5233 (R-Raum +1.5407); z_R(D2) = +1.7495 (R-Raum +1.7722); |z_R(D1)| <= 1: False
+
+c7: a0' = 60, s = -1, rho1: Wurzeln (nach m geordnet) -0.1962343711 +0.9432464255 +2.2529879456; m2-m1 < m3-m2 (m^2): True
+R_c7 = 0.03066732411371
+  x_nu wirksam = 0.0403580264; z_R(D1) = +1.4089 (R-Raum +1.4239); z_R(D2) = +1.6373 (R-Raum +1.6573); |z_R(D1)| <= 1: False
+
+c8: a0' = 60, s = -1, rhok: Wurzeln (nach m geordnet) -0.1954020106 +0.9432848344 +2.2521171762; m2-m1 < m3-m2 (m^2): True
+R_c8 = 0.03072073830297
+  x_nu wirksam = 0.0401144358; z_R(D1) = +1.5233 (R-Raum +1.5407); z_R(D2) = +1.7495 (R-Raum +1.7722); |z_R(D1)| <= 1: False
+
+FAIL  c: mindestens eine der 8 Varianten mit |z_R(D1)| <= 1 (Treffer: [])
+
+Zufallskontrolle: 2000 Stoerungen, a0' gleichverteilt [0,360), Staerke kappa*u, u gleichverteilt [0,2], Saat 630, s = +1
+(s = -1 ist a0' + 180).  rho ist in der Vorab-Notiz fuer die Kontrolle nicht festgelegt: drei Fassungen.
+  rho=1                             : Anteil |z_R(D1)| <= 1: 0.2660; D2: 0.1535; D1 im R-Raum: 0.2630
+  rho aus kappa*u                   : Anteil |z_R(D1)| <= 1: 0.1190; D2: 0.0000; D1 im R-Raum: 0.1130
+  rho zufaellig 1 oder aus kappa*u  : Anteil |z_R(D1)| <= 1: 0.2005; D2: 0.0780; D1 im R-Raum: 0.1990
+c als Befund (Treffer und Anteil < 0,05): False  (Anteile [0.266, 0.119, 0.2005])
+
+Nachtraeglich bemerkt (nicht in der Vorab-Notiz): das Spektrum haengt nicht von a ab (also nicht von a0' und s).
+  rho1: a = 0..355 Grad (72 Werte): Spannweite det = 2.78e-16, Spannweite R = 1.84e-16
+  rhok: a = 0..355 Grad (72 Werte): Spannweite det = 3.33e-16, Spannweite R = 1.80e-16
+  Die 8 Varianten sind damit nur 2 verschiedene Spektren; die Zufallskontrolle haengt nur an u (und der rho-Fassung).
+  rho=1: |z_R(D1)| <= 1 fuer u in [1.456, 2.000] (Raster 0,001)
+  rho aus kappa*u: |z_R(D1)| <= 1 fuer u in [1.755, 2.000] (Raster 0,001)
+
+====================================================================================================
+Teil d (Zusatz, kein Urteil): JUNO-Ziele dm21 0,3 %, dm31 0,2 % (wie H628, nicht am Original geprueft), D1
+====================================================================================================
+sigma_R_future = 0.00010822397437
+V_A - V_C: |dR|/sigma_R(Zukunft) = 3.3442; |dR|/sigma_R(heute) = 0.7911; d(Sigma m) = +0.057182 meV; d(m_beta) = +0.015618 meV
+V_A - V_S: |dR|/sigma_R(Zukunft) = 3.6566; |dR|/sigma_R(heute) = 0.8650; d(Sigma m) = +0.062541 meV; d(m_beta) = +0.017079 meV
+V_A - V_Z: |dR|/sigma_R(Zukunft) = 2.4008; |dR|/sigma_R(heute) = 0.5679; d(Sigma m) = +0.041017 meV; d(m_beta) = +0.011210 meV
+V_C - V_S: |dR|/sigma_R(Zukunft) = 0.3125; |dR|/sigma_R(heute) = 0.0739; d(Sigma m) = +0.005360 meV; d(m_beta) = +0.001461 meV
+V_C - V_Z: |dR|/sigma_R(Zukunft) = 0.9434; |dR|/sigma_R(heute) = 0.2232; d(Sigma m) = -0.016165 meV; d(m_beta) = -0.004409 meV
+V_S - V_Z: |dR|/sigma_R(Zukunft) = 1.2559; |dR|/sigma_R(heute) = 0.2971; d(Sigma m) = -0.021524 meV; d(m_beta) = -0.005869 meV
+V_A gegen heutigen D1-Zentralwert in sigma_R(Zukunft): +7.6034
+V_C gegen heutigen D1-Zentralwert in sigma_R(Zukunft): +4.2592
+V_S gegen heutigen D1-Zentralwert in sigma_R(Zukunft): +3.9468
+V_Z gegen heutigen D1-Zentralwert in sigma_R(Zukunft): +5.2026
+
+====================================================================================================
+Teil e (Rechnung): K und Brannen-Phase der Eigenwerte von M = C + P gegen die von C allein (V_A, P mit x_A)
+====================================================================================================
+
+gemessene Polmassen: m_tau = 1776.930000 MeV; rho = 0.9993003786; Eigenwerte M [0.04035044 0.58021674 2.37943282]; Eigenwerte C [0.04273789 0.57827623 2.37898588]
+  M: K_M_pole = 0.66666446341450 (K - 2/3 = -2.203e-06), Amplitude a = 1.4142088886, delta = 0.222224761904, x_M_pole = 0.039574625895
+  C: K_C_pole = 0.66620041557772 (K - 2/3 = -4.663e-04), Amplitude a = 1.4132241483, x_C_pole = 0.041229561986, Phase der Eigenwerte 0.220569825813 -> pi/12 - = 0.041229561986
+
+Koide-Seed-Massen (m_tau aus K=2/3): m_tau = 1776.969027 MeV; rho = 0.9993036858; Eigenwerte M [0.04035009 0.58021168 2.37943823]; Eigenwerte C [0.04273755 0.57827116 2.37899129]
+  M: K_M_seed = 0.66666666666667 (K - 2/3 = +4.441e-16), Amplitude a = 1.4142135624, delta = 0.222222047098, x_M_seed = 0.039577340701
+  C: K_C_seed = 0.66620261882988 (K - 2/3 = -4.640e-04), Amplitude a = 1.4132288254, x_C_seed = 0.041232286515, Phase der Eigenwerte 0.220567101284 -> pi/12 - = 0.041232286515
+
+Bilanz: 3 PASS, 2 FAIL

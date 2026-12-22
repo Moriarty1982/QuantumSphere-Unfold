@@ -1,0 +1,835 @@
+{
+ "id": "htest_h630",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H630",
+  "files": [
+   {
+    "path": "notes/research/defizit_re_sektor_h630/Ergebnis_H630_Defizit_Re_Sektor.md",
+    "role": "ergebnis",
+    "sha256": "778fb7781bc3a4441e016aa8bb4c3c3ae723e3f0be4b60c5b9bd4ac1d800a526"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/Vorab_H630_Defizit_Re_Sektor.md",
+    "role": "vorab",
+    "sha256": "2c947f31877dc9b49e9aabb95dea83cca52158f4e5f53f54c7b0bbdf0e057da2"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905_bestand.txt",
+    "role": "output",
+    "sha256": "11c268dfea2637dfb7c57468d99476dcd126c6bb747a8a59f1fe0cd74f3344bd"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+    "role": "output",
+    "sha256": "8e2c9d4c01eb2bb2db17e781851352d1a76171e5bf886fe232bccef3afa58c17"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905_test_h630.py",
+    "role": "script",
+    "sha256": "077eabd0a29933c4db34ea935a4f828158a67a57e24a651cc1678a48425e1b0c"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "6e0c00afb092375a9cd7b2501e8307c5b4401232722e52b9f61335e09327b8c1"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9c04c214f4dbab878b6c77c15ffb99302d385956e89384aff36281092895ff18"
+   },
+   {
+    "path": "notes/research/defizit_re_sektor_h630/vergleich.json",
+    "role": "output",
+    "sha256": "4e5e39f0ff8e88803cf8f9c50c07cc14d2195a893d0ee5dbb7974ad34a8721c5"
+   }
+  ],
+  "compare": [
+   {
+    "name": "x_A",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^x_A = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_A = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_C",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^x_C = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_C = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_S",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^x_S = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_S = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_Z",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^x_Z = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_Z = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "R_A",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^V_A: R_A = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= R_A = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "R_C",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^V_C: R_C = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= R_C = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "R_S",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^V_S: R_S = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= R_S = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "R_Z",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^V_Z: R_Z = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= R_Z = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m1_A",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m1_A = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m1_A = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m2_A",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m2_A = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m2_A = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m3_A",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m3_A = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m3_A = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "sum_A",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^sum_A = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sum_A = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "mbeta_A",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^mbeta_A = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= mbeta_A = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m1_C",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m1_C = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m1_C = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m2_C",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m2_C = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m2_C = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m3_C",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m3_C = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m3_C = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "sum_C",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^sum_C = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sum_C = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "mbeta_C",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^mbeta_C = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= mbeta_C = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m1_S",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m1_S = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m1_S = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m2_S",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m2_S = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m2_S = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m3_S",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m3_S = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m3_S = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "sum_S",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^sum_S = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sum_S = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "mbeta_S",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^mbeta_S = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= mbeta_S = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m1_Z",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m1_Z = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m1_Z = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m2_Z",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m2_Z = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m2_Z = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "m3_Z",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^m3_Z = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= m3_Z = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "sum_Z",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^sum_Z = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= sum_Z = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "mbeta_Z",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^mbeta_Z = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= mbeta_Z = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "R_D1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^D1: R = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= R_D1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_nu_D1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^D1: .*x_nu = ([0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_nu_D1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "s12_Ab1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s12_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s12_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s13_Ab1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s13_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s13_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s23_Ab1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s23_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s23_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Ab1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^chi2_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Ab1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s12_Cb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s12_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s12_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s13_Cb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s13_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s13_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s23_Cb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s23_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s23_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Cb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^chi2_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Cb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s12_Cb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s12_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s12_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s13_Cb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s13_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s13_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s23_Cb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s23_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s23_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Cb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^chi2_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Cb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s12_Sb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s12_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s12_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s13_Sb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s13_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s13_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s23_Sb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s23_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s23_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Sb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^chi2_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Sb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s12_Sb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s12_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s12_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s13_Sb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s13_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s13_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s23_Sb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s23_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s23_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Sb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^chi2_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Sb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s12_Zb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s12_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s12_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s13_Zb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s13_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s13_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s23_Zb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s23_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s23_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Zb1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^chi2_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Zb1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s12_Zb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s12_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s12_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s13_Zb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s13_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s13_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "s23_Zb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^s23_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= s23_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "chi2_Zb2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^chi2_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= chi2_Zb2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "R_c1",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^R_c1 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= R_c1 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "R_c2",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "(?m)^R_c2 = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= R_c2 = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "K_M_pole",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "K_M_pole = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= K_M_pole = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "K_C_pole",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "K_C_pole = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= K_C_pole = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_M_pole",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "x_M_pole = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_M_pole = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   },
+   {
+    "name": "x_C_pole",
+    "main": {
+     "path": "notes/research/defizit_re_sektor_h630/k905_out.txt",
+     "pattern": "x_C_pole = (-?[0-9.]+[0-9])"
+    },
+    "cross": {
+     "path": "notes/research/defizit_re_sektor_h630/k905b_out.txt",
+     "pattern": "(?m)In\\[1\\]:= x_C_pole = (-?[0-9.]+[0-9])"
+    },
+    "rel": "1e-9"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/defizit_re_sektor_h630/Ergebnis_H630_Defizit_Re_Sektor.md": "ba4801d",
+    "notes/research/defizit_re_sektor_h630/Vorab_H630_Defizit_Re_Sektor.md": "9385b47",
+    "notes/research/defizit_re_sektor_h630/k905_bestand.txt": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905_out.txt": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905_test_h630.py": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905b_gegenprobe.wl": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/k905b_out.txt": "20dff0d",
+    "notes/research/defizit_re_sektor_h630/vergleich.json": "20dff0d"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
