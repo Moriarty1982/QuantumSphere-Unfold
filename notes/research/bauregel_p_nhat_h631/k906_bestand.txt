@@ -1,0 +1,87 @@
+k906 / H631 Teil d: Bestandssuche (git grep, 22.12.2026, Stand Commit 197b18c). Keine Bewertung des Tests.
+Durchsucht: notes/research und sources/research/parts/{v4100-post-release-layers,v5-research-layers}.tex, ohne den Ordner von H631.
+Muster (-i -E) und Trefferzeilen:
+  'gemeinsame[nmrs]* Versatz': 213
+  'common (offset|detuning|shift|phase)': 95
+  'Phase von C': 20
+  'phase of C\\b': 0
+  'Selbstkonsisten|selbstkonsistent|self-consisten': 220
+  'Fixpunkt|fixed.point': 975
+  '\\bZ2\\b.{0,80}(\\bC\\b|\\bM = |M = C|von M\\b|an M\\b|an C\\b|of C\\b|of M\\b)': 92
+Die grossen Trefferlisten wurden nicht Zeile fuer Zeile gelesen; gelesen sind die Treffer, die den Versatz zusammen mit C, M, Z2,
+Fixpunkt oder Selbstkonsistenz nennen, und die Stellen aus k905_bestand.txt. Die Suche ist damit gezielt, nicht vollstaendig.
+
+----------------------------------------------------------------------------------------------------
+1 H496, K4: Reihenfolge der Kette
+  notes/research/hilbert_shift_felder_2026_11_24/rho_folge_oder_fit_h496/Ergebnis_H496.md:25: | K4 | Die Kette schließt ohne Zirkel: (1) φ aus m_e/m_μ und K = ⅔ an der ungestörten Form (ρ = 1, P = 0), (2) P aus φ, λ, a₀ und s (κ = 0,0646253, a = −31,1338°), (3) Seed-Massen (m_τ = 1776,969027 MeV, +0,434σ), (4) ρ und δ_e als Ausgabe. P hängt von φ ab, φ nicht von (ρ, δ_e). Hält man dagegen ρ = 1 fest, ist Spur(M²) = 6 + κ², also K der Massen = ⅔ + 4,64·10⁻⁴; mit den gemessenen Massen verfehlt das die Massen wie in H495 C4 (zum Beispiel m_μ/m_e +2,05 Prozent, m_τ +57σ in der Klasse 2/9). Die Selbstkonsistenz-Variante (φ′ = π/12 − δ_e,bare, Fit an die gemessenen Massen) konvergiert nach 11 Schritten auf x = 0,04138, das liegt 4,6 Prozent neben φ (+2317σ_φ); nur berichtet, kein Teil des Urteils. | gerechnet |
+  Einordnung: legt teilweise fest (als Vorgehen), keine Herleitung — P wird mit phi aus der ungestoerten Form gebaut (Phase der Massen, x_A); der Fixpunkt ist „nur berichtet“; N-hat nicht genannt.
+
+----------------------------------------------------------------------------------------------------
+2 H496, K5: Z2 an C oder M
+  notes/research/hilbert_shift_felder_2026_11_24/rho_folge_oder_fit_h496/k727_fundstellen.md:30: Keine Quelle sagt, ob Z2 für C (ρ = 1) oder für M = C + P gelesen wird. Die rechnerische Antwort steht in `k727_out.txt` (K5): K = ⅔ gilt für M exakt bei ρ² = 1 − κ²/3, für C allein nur bei ρ = 1.
+  Einordnung: legt nicht fest — an welcher Matrix K = 2/3 gelesen wird, sagt keine Quelle.
+
+----------------------------------------------------------------------------------------------------
+3 H496 im Companion (Urteil)
+  sources/research/parts/v5-research-layers.tex:7357: Verdict: holds partly.  By the advance rule \(\rho\) and \(\delta_e\) follow exactly and uniquely (K1 to K4 met), no number is missing.  But by K5 all justifications of Z2 in the stock refer to the undisturbed form (kern state at \(45^\circ\) resp.\ root vector with \(\rho=1\)); none names the full matrix \(M=C+P\).  The reading (L), that Z2 and Z3 hold for the measured masses and hence for the full matrix, is therefore a re-interpretation of Z2; this is exactly the second condition of the clause ``holds partly''.  \emph{Meaning:} (1) No fit in the proper sense: because P is traceless and \(\mathrm{tr}\,CP=0\) holds identically, \(\mathrm{tr}\,M^2=3+3\rho^2+\kappa^2\); \(K=\tfrac23\) for the measured masses (all eigenvalues positive) is therefore equivalent to \(\rho^2=1-\kappa^2/3\); with \(\kappa=4\sqrt{2/3}\sin(\varphi/2)\) (\(\lambda=\tfrac23\)) that is \(\rho^2=(16\cos\varphi-7)/9\), which gives \(\rho=0.9993036858\) (remainder to the fit to the seed masses \(6.9\cdot10^{-42}\)); the value \(0.9993004\) of the fit to the measured masses differs by \(3.3\cdot10^{-6}\), exactly the known deviation of the measured values from Koide (\(0.43\,\sigma\) in \(m_\tau\)).  (2) \(\delta_e\) follows from a cubic; the roots are the three classes; position \(a\) and sign \(s\) do not enter the spectrum.  (3) Uniqueness: of \(24\) solutions exactly \(6\) (three classes times mirroring) hang continuously on \(\rho=1\) with P switched off; the \(18\) others have a negative eigenvalue and end at \(\rho\ne1\); beside the class noted in H429 and the mirroring no choice remains.  (4) The chain closes without a circle; the seed list is complete for the charged leptons in the full model.  (5) What changes in the reading: \(K=\tfrac23\) holds in the full model for the full matrix \(M\) (lightlike condition \(N_M=0\) from H471), not for C alone (\(N_C=9(1-\rho^2)=1.26\cdot10^{-2}\), \(K_C=\tfrac23-4.66\cdot10^{-4}\)); the justifications of Z2 speak of the kern state resp.\ the undisturbed form; whether they hold for M, i.e.\ whether the disturbance P carries the ``Koide part'' \(\kappa^2/3\), is not shown; reported, nothing changed, the classification is a matter for the author.  (6) For H495: the observation made there (\(\rho=0.9993\)) is thereby clarified; no fitted number is missing; the nearness of \(\delta\) to \(2/9\) still belongs to the undisturbed form.  The register stays; no recommendation to stop the strand is made.  \emph{Derived (exact):} the trace identities, \(\rho^2=1-\kappa^2/3\), the cubic for \(\delta_e\), the uniqueness of the branch (\(24\) solutions, \(6\) at \(\rho=1\)), \(K_C\), \(N_C\) and \(N_M\).  \emph{Set:} the reading (L) that Z2 and Z3 hold for the measured masses and hence for the full matrix \(M\).  \emph{Renamed only:} nothing.  \emph{After the fact:} the closed form \((16\cos\varphi-7)/9\); the fixed point of the self consistency variant (\(x=0.04138\), \(4.6\) per cent beside \(\varphi\); reported only).  \emph{Not blind:} the form \(\rho^2=1-c\,\kappa^2\) with \(c=\tfrac13\) (named as a conjecture of Fable in the advance note); blind were K2 to K5.  Seed list unchanged (\(6\) numbers, \(1\) bit, \(8\) settings): the test could lower no entry and did not; in the full model \(\rho\) and \(\delta_e\) are consequences of Z2, Z3 and the strength of P if Z2 and Z3 are read for the full matrix; no further number is needed; the justifications of Z2 refer to the undisturbed form; the table is not changed.  \emph{Limits:} Wolfram first run: \texttt{FindRoot} with the default method (secant) ran in call 1 onto a wrong root (\(\rho=0.0179\), eigenvalues \(0.956\), \(0.988\), \(1.056\); remainder to the closed form \(-0.98\)); the fault lay in the solver and at the jump of the sorting, not in the matrix; call 2 with Newton gives the right root; the three affected outputs stand in \texttt{k727b\_\allowbreak out.txt} marked as faulty first run; Wolfram warnings \texttt{Symbol::undefined2} and \texttt{General::messages}, \texttt{Part::partw} in an earlier attempt of call 2 (Table without \texttt{?NumericQ} guard), fixed in call 3; \texttt{k727b\_\allowbreak out.txt} transferred by hand from three calls of the evaluator, the script \texttt{k727b\_\allowbreak gegenprobe.wl} was not rerun as a whole; the Python output holds corrected additional outputs (details not in the output files), \texttt{k727\_\allowbreak out.txt} is the output of the corrected run; the grid of H429 (start values \(\rho_0\le1.5\)) was too narrow for K3, extended by \(\rho_0=2\) and \(2.5\), the exact construction covers all \(24\); K5 is for the places a text check; the self consistency variant in K4 is an exploration without a criterion and does not count; the statements hold for the fit with Z3 at \(m_e/m_\mu\) and the scale at \(m_\mu\), the seed masses differ in \(m_\tau\) by \(0.434\,\sigma\) from the measurement.
+  Einordnung: legt nicht fest — die Begruendungen von Z2 betreffen die ungestoerte Form; Lesart (L) (volle Matrix) ist gesetzt.
+
+----------------------------------------------------------------------------------------------------
+4 Seed-Liste Z3
+  notes/research/Seed_Liste.md:23: | Z3 | φ = 0,0395773 | zusammen mit Z6 gleichwertig zu m_e und m_μ (φ ist bei festem K eine Funktion von m_e/m_μ) |
+  Einordnung: legt nicht fest — phi als Funktion von m_e/m_mu bei festem K; nicht, ob K an C oder M.
+
+----------------------------------------------------------------------------------------------------
+5 Seed-Liste S3
+  notes/research/Seed_Liste.md:125: | S3 | Bäume π/6 und π/12 mit gemeinsamem Versatz | H173, H273; H422: Im-Baumwert ⇔ K = ⅔ + Massenordnung (Kopien-Lesart) + Klammerungs-Bit, im Fenster (0°, 60°); H424: das Klammerungs-Bit hängt nicht an der Hand von G (K bildet beide Klassen auf sich ab); H425: Klammerungs-Bit ⇔ sign(c) mit Lesart ‚Ankunft‘ (c > 0 gibt π/12, c < 0 keinen Baum); H426: Vorzeichen des Im-Baums bezüglich I ⇔ Klammerungs-Bit mit Lesart ‚Ankunft‘ (Kette trifft nur δ_I = +π/12); sign(c) fällt heraus; H427: Kettenbaum = Zustand, den der Fluss von G aus dem reellen Feld vorwärts erreicht (Lesart ‚Ankunft‘ = Lesart (a) aus H325); H429/H430: Z₃-Klasse von δ_e hergeleitet aus T ↔ g, Elektron auf der g-festen Richtung (H174/H300), Bahn τ = ψ∘g und S8; der Versatz j = k + 1 ist ψ (keine verdeckte Wahl mehr im Startwert des Massenfits) |
+  Einordnung: legt nicht fest — gemeinsamer Versatz ist Setzungseintrag; keine Im-Groesse benannt.
+
+----------------------------------------------------------------------------------------------------
+6 k525, Definition der Eingabe
+  notes/research/abhaengigkeiten_modellgroessen_k525/k525_modell.py:26:     "phi":   (0.0395773407, "Messzahl", 0.00000078, "gemeinsamer Versatz φ (aus m_e/m_μ unter J)", "H158d, H168"),
+  Einordnung: legt fest im Code (Definition), keine Herleitung — „aus m_e/m_mu unter J“ = x_A; full_model benutzt diese Zahl an allen drei Stellen.
+
+----------------------------------------------------------------------------------------------------
+7 r73.4 (H221), gemeinsame Drehung
+  sources/research/parts/v4100-post-release-layers.tex:9961: \paragraph{Theoremlet v4.10.0-r73.4 (the common offset is a rotation angle, not a scale; H221, k434; partly, criterion ``scale free'').}
+  sources/research/parts/v4100-post-release-layers.tex:9962: With universal dimensionless coefficients the Re sector separates the two ways of H167 by which the electron leaves the octant: the
+  sources/research/parts/v4100-post-release-layers.tex:9963: conjugation term coincides with the spin-1 term for \(c=0\) and gives \(x_\nu=0\) (\(+23\sigma\)); the sixth-order term with a sector scale
+  sources/research/parts/v4100-post-release-layers.tex:9964: shifts the Re sector by \(1.59\) times the Im sector (linear \(\sqrt2\)) and misses by \(9.2\sigma\).  A common rotation \(\chi\to\chi+\varphi\) in both
+  sources/research/parts/v4100-post-release-layers.tex:9965: sectors moves both minima \emph{exactly} by \(\varphi\), to \(\pi/12-\varphi\) and \(\pi/6-\varphi\), for every \(\varphi\) (Wolfram: slope 0,
+  sources/research/parts/v4100-post-release-layers.tex:9966: curvature 4, symbolic).  Hence the common offset is an angle; a scale does not explain it.  Open after this step: the value of \(\varphi\), and the
+  sources/research/parts/v4100-post-release-layers.tex:9967: twofold degeneracy of each minimum without the sixth-order term.
+  Einordnung: legt nicht fest — gezeigt an der zirkulanten Form ohne P.
+
+----------------------------------------------------------------------------------------------------
+8 H273
+  notes/research/hilbert_shift_felder_2026_11_24/sektor_drift_h273/Ergebnis_H273_Sektor_Drift.md:84: Die Kopplung der beiden Lepton-Sektoren über einen gemeinsamen Versatz ist eine Setzung, kein Gleichgewicht. Gibt man sie frei, laufen die
+  Einordnung: legt nicht fest — die Kopplung der Sektoren ist Setzung.
+
+----------------------------------------------------------------------------------------------------
+9 v5-r147 (H630 e)
+  sources/research/parts/v5-research-layers.tex:17802: \textbf{(e) not met.}
+  sources/research/parts/v5-research-layers.tex:17803: ``Offset as common rotation'' in the register goes back to H221 (r73.4): a common rotation in both sectors shifts both minima by exactly
+  sources/research/parts/v5-research-layers.tex:17804: \(\varphi\). That is a conditional derivation on the circulant form without \(P\). That the common rotation exists is set (H273: ``a setting,
+  sources/research/parts/v5-research-layers.tex:17805: not an equilibrium''). No passage says whether, with \(P\) present, the phase of \(C\) or that of the eigenvalues of \(M\) is meant; H496
+  sources/research/parts/v5-research-layers.tex:17806: records that no source says whether Z2 is read for \(C\) or for \(M\). Computed: the eigenvalues of \(M\) have \(K=0.6666645\) and phase
+  sources/research/parts/v5-research-layers.tex:17807: \(0.0395746\) (measured pole masses), \(C\) alone has \(K=0.6662004\) and phase \(0.0412296\).
+  sources/research/parts/v5-research-layers.tex:17808: 
+  sources/research/parts/v5-research-layers.tex:17809: \emph{Derived, set, post hoc.}
+  Einordnung: legt nicht fest — ausdruecklich: keine Stelle sagt, ob Phase von C oder der Eigenwerte von M gemeint ist.
+
+----------------------------------------------------------------------------------------------------
+10 H498: Drehungsform
+  notes/research/hilbert_shift_felder_2026_11_24/strom_massenterm_h498/Ergebnis_H498.md:27: 2. **In der Drehungsform hat die volle Matrix exakt das Spektrum von C₀.** ρ = 1 und K = ⅔ gelten für C und für die volle Matrix zugleich; die Frage „Kern aus C
+  Einordnung: legt nicht fest (bedingt) — in der Drehungsform fielen beide Lesarten zusammen; die Form folgt nach H498 Z. 54-55 nicht aus dem Bestand.
+  notes/research/hilbert_shift_felder_2026_11_24/strom_massenterm_h498/Ergebnis_H498.md:54: Zahl der Einträge **gleich** (6 Zahlen, 1 Bit, 8 Setzungen). Kein Eintrag fällt. Anmerkung zu Z2: In der Drehungsform gilt K = ⅔ für C und die volle Matrix zugleich;
+  notes/research/hilbert_shift_felder_2026_11_24/strom_massenterm_h498/Ergebnis_H498.md:55: die Drehungsform folgt aber nicht aus dem Bestand, die Anmerkung aus H496/H497 („für die volle Matrix nur gelesen“) bleibt daher bestehen. Die Tabelle der Einträge
+
+----------------------------------------------------------------------------------------------------
+11 H451, Vorbehalt 1: Bauregel (tex)
+  sources/research/parts/v5-research-layers.tex:5760: \emph{Reservations.} (1) \(P(o_{\rm tree})=0\) is an additional input and no consequence of equivariance (variant (a) is empty).  It is the form in which S3 (``tree undisturbed, offset common'') enters the coupling; it stands in S3 and is counted there, not anew.  (2) Force and node copy are only formally not affine: at the tree they deviate from \(\Delta o\) only in third order of the strength (position up to \(2.3^\circ\)).  The choice of offset against force or node copy is therefore a choice of form (affine, without further input), not of number, within the measurement accuracy.
+  Einordnung: legt nicht fest — P(o_Baum) = 0 ist zusaetzliche Eingabe (S3); ueber den Wert des Versatzes nichts.
+
+----------------------------------------------------------------------------------------------------
+12 v4.10.0, Zeile zum gemeinsamen Versatz
+  sources/research/parts/v4100-post-release-layers.tex:12084: \emph{Reading.}  The binding ``common offset'' of the two lepton sectors is a setting, not an equilibrium.  If the sectors drift today, then through the neutrino angle; at fixed
+  Einordnung: legt nicht fest — Setzung, keine Im-Groesse benannt.
