@@ -1650,6 +1650,14 @@ In der reellen Skizze ist 45° Konvention. φ = 2,27° folgt nicht; eine Abweich
 
 Python 9 PASS, 2 FAIL, Wolfram gleich; QAM-Akte mit MMA-Quittung `continue`. Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.16.0 unverändert, OP1–OP5, C5 und C6/T2 offen. Offen bleibt ein Abfluss über einen kosmologischen Horizont (nicht gerechnet). [Testordner](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/notes/research/imaginaere_masse_abfluss_h622)
 
+**Test vom 22.12.2026 nach v5-r138 (H623, k897, noch in keiner Runde).** Wahl des Autors: Hat das in H622 nachträglich gesehene Verhältnis $(\beta_{\mathrm{sym}} - \tfrac12)/\mathrm{Rest} \approx 3{,}99$ einen Grund? Rest $= 3\varphi - (\pi/4 - \varphi_1) = 0{,}0123761 \pm 2{,}3\cdot10^{-6}$ mit der Bargmann-Phase $\varphi_1 = 3\arccos(1 - 1/\sqrt2) - \pi$ des Spin-1-Dreiecks; bis auf $5\cdot10^{-7}$ ist das die reine Zahl $\varphi_1 - \tfrac23$. **Urteil: widerlegt** (nach Wortlaut der Vorab-Regel, Teil a nicht blind).
+
+- **Genauigkeit:** Das Verhältnis ist $3{,}99202 \pm 0{,}00075$. Mit $\beta_{\mathrm{sym}}$ als exaktem Postulat liegt es $10{,}6\sigma$ neben 4; die Abweichung liegt also nicht in der Genauigkeit der beiden Größen. Als Messgröße gelesen liegt $\beta_4 = \tfrac12 + 4\,\mathrm{Rest} = 0{,}54950$ im $m_W$-Fenster, $0{,}55\sigma$ über $\beta_{\mathrm{sym}}$, so gut wie $\tfrac12\ln 3$ und $\beta_S$.
+- **Zufall:** Ein Zufallsverhältnis liegt so nah an einer ganzen Zahl in 1,8 % der Fälle; mit den fünf Paaren aus H622 und Brüchen mit Nenner $\le 4$ in 43 % (ganze Zahlen 8,5 %). Schwelle 1 %, nicht erreicht.
+- **Bestand:** Keine Stelle verbindet die Bargmann-Phase oder $\delta_e$ mit $\beta$, der Wand oder dem Zählpostulat.
+
+Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), $\beta_{\mathrm{sym}}$ bleibt Zählpostulat, $\varphi$ Messzahl, OP1–OP5 offen. Ordner `notes/research/beta_rest_vier_h623/`.
+
 **Schwingungen im Spalt, H351 (02.12.2026; trägt, überwiegend nicht blind):** Planck-Spalt und elektroschwache Frequenz von M (H301) liegen 17
 Größenordnungen auseinander (ω·ε ≈ 4·10⁻¹⁸); eine Casimir-Brücke unter der Cassini-Schranke bräuchte einen elektroschwachen Spalt (8·10⁻¹⁸ bis
 3·10⁻¹⁶ m) (k578, Gegenprobe k578b). [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/schwingungen_spalt_h351/Ergebnis_H351_Schwingungen_im_Spalt.md)
