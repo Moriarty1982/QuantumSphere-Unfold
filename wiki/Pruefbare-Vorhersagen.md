@@ -298,3 +298,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 22.12.2026, v5-r151.** H634 (k909) als Runde v5-r151 im Companion: keine neue registrierte Vorhersage (widerlegt nach Wortlaut der Vorab-Regel). $x=\gamma(\tfrac12\ln3)/6$ ist bei $K=\tfrac23$ mit 5065σ ausgeschlossen und wird nicht registriert; $m_\tau$ aus H102 bleibt mit dem Zählwert unverändert (1777,134 MeV, +2,27σ). Berichtigt ist der L2-Zug aus H633 (−29620 bzw. −5065). Register und Seed-Liste unverändert.
 
 **Nachtrag vom 22.12.2026, v5-r152.** H635 (k910) als Runde v5-r152 im Companion: keine neue registrierte Vorhersage (nur umbenannt nach Wortlaut der Vorab-Regel). Kein Bruch der Erhaltung trifft einen bekannten Rest; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 22.12.2026, v5-r153.** H636 (k911) als Runde v5-r153 im Companion: keine neue registrierte Vorhersage (widerlegt nach Wortlaut der Vorab-Regel). Die nötigen Verhältnisse q* sind rückwärts bestimmt und werden nicht registriert. Register und Seed-Liste unverändert.

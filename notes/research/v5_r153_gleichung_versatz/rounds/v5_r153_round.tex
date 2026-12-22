@@ -1,0 +1,108 @@
+\clearpage
+\section*{v5-r153 Is there a condition among the admissible terms whose solution is the measured offset?}
+\addcontentsline{toc}{section}{v5-r153 Is there a condition among the admissible terms whose solution is the measured offset?}
+\label{sec:v5-r153-equation-for-offset}
+
+\paragraph{Purpose.}
+Test H636 follows the choice of the author of 22 December 2026 after H635: search for an equation for the offset
+\(x\) (Seed entry Z3, \(\varphi\)), which shifts both lepton phases together. Sought is not a formula for the number but a
+condition: a term that may depend on the angle by the rules of the corpus and whose distinguished point is the measured offset.
+It is recorded here as it stands. The layer contains no computation of its own. No new data enter, no row of the register
+moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r153 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r153.1: An equation for the offset from admissible terms (H636)}
+\label{subsec:v5-r153-h636}
+
+\paragraph{Test H636 / v5-r153.1 (k911, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak gleichung\_\allowbreak versatz\_\allowbreak h636/}; advance note commit a293977 before the calculation, calculation commit cec74f1, result commit b404f91; 22 December 2026). Refuted by the wording of the advance rule (a, b and c not met; e does not apply). Partly blind.}
+\emph{Set-up fixed in advance:} three readings of the offset (rad): \(x_A=0.03957734070128\) (unperturbed form, \(=\mathrm{Z3}\)),
+\(x_C=0.04123228651530\) (core phase, \(P\) built with \(x_A\)), \(x_S=0.04138780466724\) (the same offset in \(P\), \(\rho\) and
+core phase), with \(\sigma\approx4\cdot10^{-10}\). A list of 22 harmonic terms of orders 1, 2, 3, 6 and 12; ten quantities of the
+full model \(M=C+P\) along the offset; all 231 stationary balances of two terms; a catalogue of numbers of the corpus
+(T0 791 fractions, T1 1440 numbers, T2 25\,252 for report only) with 2000 random control targets; an open inverse search.
+Not blind: part (a), the controls (H167), the target values, the expectation for part (e) and the expected verdict.
+
+\emph{Result.}
+\textbf{(a) not met (not blind).} The 22 terms have zeros and stationary points on \([0^\circ;15^\circ]\) only at \(0^\circ\),
+\(7.5^\circ\) and \(15^\circ\) (Python exact, Wolfram \texttt{Reduce}). The nearest point to every target is \(0^\circ\).
+
+\textbf{(b) not met (blind).} On \(0^\circ<x<15^\circ\) there are four distinguished points:
+
+\begin{center}
+\begin{tabular}{llcc}
+quantity & kind & \(x\) & distance to \(x_A/x_C/x_S\)\\
+\hline
+\(\sin\delta_{CP}\) & minimum (0.93943) & \(7.403^\circ\) & 226 / 213 / 212 \%\\
+Jarlskog invariant & maximum (0.056629) & \(8.308^\circ\) & 266 / 252 / 250 \%\\
+\(\det M\) & maximum & \(10.372^\circ\) & 357 / 339 / 337 \%\\
+\(\sin\delta_{CP}=1\) & maximum and crossing & \(12.278^\circ\) & 441 / 420 / 418 \%
+\end{tabular}
+\end{center}
+
+The mixing angles, \((1+\rho^2)/3\) and \(\Delta m^2_{21}/\Delta m^2_{31}\) pass the measured value without a distinguished point.
+
+\textbf{(c) not met (blind).} 231 pairs at three targets give 693 needed ratios \(q^*\).
+\begin{center}
+\begin{tabular}{lcccc}
+level & strict hits (\(x_A/x_C/x_S\)) & random targets with a hit & \(p_{\rm fam}\) & within 1\,\%: counted / expected\\
+\hline
+T0 & 0 / 0 / 0 & 0.0015 & 0.0045 & 699, 674, 671 / 693\\
+T1 & 0 / 0 / 0 & 0.0010 & 0.0030 & 1224, 1190, 1173 / 1193\\
+T2 (report) & 0 / 0 / 0 & 0.0245 & 0.0717 & 19936, 20271, 20412 / 20114
+\end{tabular}
+\end{center}
+The nearest candidate in T1, the pair \((\cos(\pi/3-2x),\sin12x)\) at \(x_A\) with \(\operatorname{artanh}(\beta_{\rm sym})/4\), is
+\(300\,\sigma_q\) off. The controls hold (\(0.0793204104\) and \(0.0852479136\), both H167).
+
+\textbf{(d) no criterion.} In 146 of 147 combinations there is no integer relation up to height 12; the one relation
+(\(x_S\), \(\tan6x\)) has height 12, while random targets already reach height 3. Not conspicuous.
+
+\emph{Needed ratios} (determined backwards from the measured offset, not a prediction):
+\begin{center}
+\begin{tabular}{lccc}
+pair & at \(x_A\) & at \(x_C\) & at \(x_S\)\\
+\hline
+\((\cos2x,\sin2x)\) (conjugation term, H167) & 0.079320410 & 0.082652014 & 0.082965183\\
+\((\cos2x,\cos(\pi/4-3x))\) (H167) & 0.085247914 & 0.089369682 & 0.089759773\\
+\((\cos2x,\sin3x)\) (H221) & 0.053088463 & 0.055336906 & 0.055548376\\
+\((\cos2x,\sin6x)\) & 0.027118355 & 0.028319256 & 0.028432539\\
+\((\cos(\pi/4-3x),\sin3x)\) (H225) & \(-0.622753807\) & \(-0.619191038\) & \(-0.618856015\)\\
+\((\sin6x,\cos6x)\) & 4.131710003 & 3.959336785 & 3.943833210
+\end{tabular}
+\end{center}
+
+\emph{What this means.}
+\(x=0\) is the symmetric point of the model; single admissible terms have their distinguished points there or at \(7.5^\circ\) and
+\(15^\circ\). A point in the interior arises only when two terms stand against each other, and then the unknown number \(x\) is
+replaced by the unknown strength ratio of the two terms. No number of the corpus supplies that ratio. The full model, read as a
+function of the one offset, has no quantity that selects the measured value. In H221 the offset is a flat direction; a condition
+would need a term of fixed strength, that is a dynamics for the common rotation.
+
+\emph{Derived, set, determined backwards, post hoc.}
+Derived (exact): the distinguished points of the single terms. Set: the list of terms, the catalogue, the three readings, \(Z2\)
+on the full matrix, \(\lambda=\tfrac23\). Determined backwards: all ratios \(q^*\). Post hoc (not a finding): along the family
+\(\mathrm{Tr}\,M=3\) and \(\mathrm{Tr}\,M^2=6\) are fixed, so the spectrum depends on the offset only through \(\det M\).
+
+\emph{Defects of the advance note.}
+Three of the ten quantities of part (b) (\(g_6\), \(g_7\), \(g_9\)) are the same function because the traces are fixed; only eight
+were independent. Part (d) had little power. The list mixes folded and unfolded forms without saying which potential of the
+corpus uses which. ``\(|g_4|=1\)'' and ``\(A^{\pm1}B^{\pm1}\)'' were not fixed unambiguously.
+
+\emph{Limits and tools.}
+Python (k911) and an independent Wolfram cross-check (k911b): target values, all 693 \(q^*\), the points of part (b), part (a)
+exactly, the relation of part (d). A first Wolfram run with wrong roots is discarded and disclosed in the output. Not recomputed
+in Wolfram: catalogue, hit counts, random controls, the values of \(g\) at the targets. A QAM record with MMA receipt
+\texttt{continue} is in the subfolder \texttt{qam/} (it compares 55 of the 835 pairs). Only balances of two terms (with three
+terms every position can be reached); only stationarity; only harmonic terms of orders 1, 2, 3, 6, 12; only pole masses and
+\(\lambda=\tfrac23\); a mechanism in which the angle arises linearly (flow, holonomy; H166) is covered only by part (d).
+
+\paragraph{Frames and guards.}
+Brannen form, Koide value and full matrix are computed in the matter frame (pole masses). The catalogue numbers from boost,
+counting and wall enter as pure numbers only; a hit without a stated map would be determined backwards. No further frame map is
+used. The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); Z3 remains a measured
+number. OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.

@@ -1,0 +1,733 @@
+{
+ "id": "htest_h636",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H636",
+  "files": [
+   {
+    "path": "notes/research/gleichung_versatz_h636/Ergebnis_H636_Gleichung_Versatz.md",
+    "role": "ergebnis",
+    "sha256": "607c16fa7acb6147ffee7aa61a304c07717749b0a53a257b131a434a0ea65556"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/Vorab_H636_Gleichung_Versatz.md",
+    "role": "vorab",
+    "sha256": "2e54c7fe231520118bfe65916f8177a12610172496af0d029b5b2a4516ee8b85"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+    "role": "output",
+    "sha256": "6df7387c961df551cfba9994e012546bee69a877114e9d408e1592f5e85679ef"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/k911_qstar.csv",
+    "role": "output",
+    "sha256": "2bf3d7b9591f33420e8349d47e7c26a0ab736f873df20c1ed3422035f10885f5"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/k911_test_h636.py",
+    "role": "script",
+    "sha256": "2e85d56fc5b42a9ec38257ced1550e90fe3c6dec4a9c0631302b79a87a5e4af7"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/k911b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "d1653483eca52657e8553f46ac1db8a9df86212fb1da50693ebb58f26090f17d"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "5c3b7f8072171bc5682b23e542d640cb17df3f81b91a652f0d2f7610d302be69"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/vergleich.json",
+    "role": "output",
+    "sha256": "dd0f3fe8c75748aece9eea2085caf03444e9cbdad2f9941b9c14ec964e470eca"
+   },
+   {
+    "path": "notes/research/gleichung_versatz_h636/vergleich_akte.json",
+    "role": "output",
+    "sha256": "6226822083f8957a71eebeb54286b3ee77f305e7f5562348cdecf4ac11749dd4"
+   }
+  ],
+  "compare": [
+   {
+    "name": "Z_xA",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Z_xA = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Z_xA = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "SIG_xA",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^SIG_xA = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= SIG_xA = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "Z_xC",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Z_xC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Z_xC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "SIG_xC",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^SIG_xC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= SIG_xC = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "Z_xS",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Z_xS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Z_xS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "SIG_xS",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^SIG_xS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= SIG_xS = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-4"
+   },
+   {
+    "name": "B_g4_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^B_g4_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= B_g4_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "B_g4_2",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^B_g4_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= B_g4_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "B_g4_3",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^B_g4_3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= B_g4_3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "B_g5_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^B_g5_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= B_g5_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "B_g6_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^B_g6_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= B_g6_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "B_g7_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^B_g7_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= B_g7_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "B_g9_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^B_g9_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= B_g9_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-8"
+   },
+   {
+    "name": "Q_xA_09_10",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_09_10 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_09_10 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_09_10",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_09_10 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_09_10 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_09_10",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_09_10 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_09_10 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xA_09_15",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_09_15 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_09_15 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_09_15",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_09_15 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_09_15 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_09_15",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_09_15 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_09_15 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xA_09_17",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_09_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_09_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_09_17",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_09_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_09_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_09_17",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_09_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_09_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xA_09_19",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_09_19 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_09_19 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_09_19",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_09_19 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_09_19 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_09_19",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_09_19 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_09_19 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xA_15_17",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_15_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_15_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_15_17",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_15_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_15_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_15_17",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_15_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_15_17 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xA_19_20",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_19_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_19_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_19_20",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_19_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_19_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_19_20",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_19_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_19_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xA_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xA_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xA_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xA_4",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xA_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xA_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xA_6",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xA_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xA_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xC_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xC_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xC_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xC_4",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xC_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xC_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xC_6",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xC_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xC_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xS_1",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xS_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xS_1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xS_4",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xS_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xS_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "D_xS_6",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^D_xS_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= D_xS_6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xA_1_2",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xA_1_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xA_1_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xA_2_4",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xA_2_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xA_2_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xA_5_7",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xA_5_7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xA_5_7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xC_1_2",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xC_1_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xC_1_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xC_2_4",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xC_2_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xC_2_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xC_5_7",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xC_5_7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xC_5_7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xS_1_2",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xS_1_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xS_1_2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xS_2_4",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xS_2_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xS_2_4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "R_xS_5_7",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^R_xS_5_7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= R_xS_5_7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xA_14_21",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_14_21 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_14_21 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_14_21",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_14_21 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_14_21 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_14_21",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_14_21 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_14_21 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xA_18_20",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xA_18_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xA_18_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xC_18_20",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xC_18_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xC_18_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   },
+   {
+    "name": "Q_xS_18_20",
+    "main": {
+     "path": "notes/research/gleichung_versatz_h636/k911_out.txt",
+     "pattern": "(?m)^Q_xS_18_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/gleichung_versatz_h636/k911b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= Q_xS_18_20 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-10"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/gleichung_versatz_h636/Ergebnis_H636_Gleichung_Versatz.md": "b404f91",
+    "notes/research/gleichung_versatz_h636/Vorab_H636_Gleichung_Versatz.md": "a293977",
+    "notes/research/gleichung_versatz_h636/k911_out.txt": "cec74f1",
+    "notes/research/gleichung_versatz_h636/k911_qstar.csv": "cec74f1",
+    "notes/research/gleichung_versatz_h636/k911_test_h636.py": "cec74f1",
+    "notes/research/gleichung_versatz_h636/k911b_gegenprobe.wl": "cec74f1",
+    "notes/research/gleichung_versatz_h636/k911b_out.txt": "cec74f1",
+    "notes/research/gleichung_versatz_h636/vergleich.json": "cec74f1",
+    "notes/research/gleichung_versatz_h636/vergleich_akte.json": "cec74f1"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
