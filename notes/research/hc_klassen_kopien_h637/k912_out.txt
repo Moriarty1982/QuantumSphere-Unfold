@@ -1,0 +1,406 @@
+k912 (Test H637). Python 3.13.18 numpy 2.5.3 sympy 1.14.0
+
+====================================================================================================
+Kontrolle: Basis-Vorzeichenrekursion gegen das Vektorprodukt wie k321
+====================================================================================================
+KONTROLLE_TAFEL_n3 = 0.0
+KONTROLLE_TAFEL_n4 = 0.0
+KONTROLLE_TAFEL_n5 = 0.0
+KONTROLLE_TAFEL_n6 = 0.0
+VORZEICHEN_e1e2_auf_e3 = 1
+
+====================================================================================================
+Teil A (S1, S2, b1), n = 4
+====================================================================================================
+  M4(f0, f0) = [1, 0]
+  M4(f0, f1) = [0, -1]
+  M4(f1, f0) = [0, -1]
+  M4(f1, f1) = [-1, 0]
+M4_GLEICH_CONJ_ZW = True
+ABSCHLUSS_NULLSTELLEN_grad_0_bis_180 = [0.0, 60.0, 120.0, 180.0]
+ABSCHLUSS_kleinster_Defekt_ausserhalb_Nullstellen = 0.0033933077396037046
+  (180 Grad ist dieselbe Gerade wie 0 Grad)
+S_PRODUKTREGEL_max_Abweichung_2000 = 3.7238012298709097e-16
+FIXPUNKTE_x_2x2m1 = [-1/2, 1]
+FIXPUNKTE_s_conj_s2 = [(-1/2, -sqrt(3)/2), (-1/2, sqrt(3)/2), (0, 0), (1, 0)]
+FIX_X_0 = -0.500000000000000
+FIX_X_1 = 1.000000000000000
+FIX_S_ANZAHL = 4
+FIX_S_0_RE = -0.500000000000000
+FIX_S_0_IM = -0.866025403784439
+FIX_S_1_RE = -0.500000000000000
+FIX_S_1_IM = 0.866025403784439
+FIX_S_2_RE = 0.000000000000000
+FIX_S_2_IM = 0.000000000000000
+FIX_S_3_RE = 1.000000000000000
+FIX_S_3_IM = 0.000000000000000
+SYMB_conj(s)^2-s = t1**4 - 4*I*t1**3*t2 - 6*t1**2*t2**2 - t1**2 + 4*I*t1*t2**3 - 2*I*t1*t2 + t2**4 + t2**2
+SYMB_Re_und_Im_bei_0_60_120 = [0, 0, 0]
+GERADEN_aus_x_allein_grad = [0.0, 60.0, 120.0]
+GERADEN_Abschluss_mod180 = [0.0, 60.0, 120.0]
+  Hinweis: x = Re s allein unterscheidet theta und -theta (180-theta) nicht; Vergleich der Geradenmengen oben.
+
+====================================================================================================
+Teil B (S3, a): drei Kopien in S
+====================================================================================================
+  theta=   0.0  s=+1.000000000000+0.000000000000i  K-Re=+1  K-Im=+0
+  theta=  60.0  s=-0.500000000000+0.866025403784i  K-Re=-1  K-Im=+1
+  theta= 120.0  s=-0.500000000000-0.866025403784i  K-Re=-1  K-Im=-1
+RE_S_0 = 1.000000000000000
+IM_S_0 = 0.000000000000000
+RE_S_1 = -0.500000000000000
+IM_S_1 = 0.866025403784439
+RE_S_2 = -0.500000000000000
+IM_S_2 = -0.866025403784438
+K_Re = [1, -1, -1]
+K_Im = [0, 1, -1]
+a_Re = False
+a_Im = True
+BEZUGSACHSEN_je_einmal_grad = [15.0, 45.0, 75.0, 105.0, 135.0, 165.0]
+SYMB_Nullstellen_der_drei_Kosinus_grad = [15, 45, 75, 105, 135, 165]
+SYMB_je_einmal_an_15_45_75_105_135_165 = True
+SYMB_je_einmal_an_Zwischenpunkten_0_30_60_90_120_150 = [False, False, False, False, False, False]
+  Zwischen zwei Nullstellen sind alle drei Vorzeichen ungleich 0, also nie alle drei Klassen.
+HC_ACHSE_45_dabei = True
+BLOCKACHSE_0_dabei = False
+BEZUG_0 = 15.000000
+BEZUG_1 = 45.000000
+BEZUG_2 = 75.000000
+BEZUG_3 = 105.000000
+BEZUG_4 = 135.000000
+BEZUG_5 = 165.000000
+
+====================================================================================================
+Teil C (S4, b2): HC-Buchstaben
+====================================================================================================
+  L8   auf span(e_i, e_i+8), i=1..7: fuer alle i gleich: True; Matrix [[0, 1], [-1, 0]]; z -> -iz
+  R8   auf span(e_i, e_i+8), i=1..7: fuer alle i gleich: True; Matrix [[0, -1], [1, 0]]; z -> iz
+  C16  auf span(e_i, e_i+8), i=1..7: fuer alle i gleich: True; Matrix [[1, 0], [0, -1]]; z -> zbar
+  J_B  auf span(e_i, e_i+8), i=1..7: fuer alle i gleich: True; Matrix [[0, -1], [-1, 0]]; z -> -i zbar
+  X    auf span(e_i, e_i+8), i=1..7: fuer alle i gleich: True; Matrix [[0, 1], [1, 0]]; z -> i zbar
+  J_L  auf span(e_i, e_i+8), i=1..7: fuer alle i gleich: True; Matrix [[-1, 0], [0, -1]]; z -> -z
+  L8   Geradenbilder: {'0': 90.0, '30': 120.0, '60': 150.0, '90': 0.0, '120': 30.0, '150': 60.0}
+  R8   Geradenbilder: {'0': 90.0, '30': 120.0, '60': 150.0, '90': 0.0, '120': 30.0, '150': 60.0}
+  C16  Geradenbilder: {'0': 0.0, '30': 150.0, '60': 120.0, '90': 90.0, '120': 60.0, '150': 30.0}
+  J_B  Geradenbilder: {'0': 90.0, '30': 60.0, '60': 30.0, '90': 0.0, '120': 150.0, '150': 120.0}
+  X    Geradenbilder: {'0': 90.0, '30': 60.0, '60': 30.0, '90': 0.0, '120': 150.0, '150': 120.0}
+  J_L  Geradenbilder: {'0': 0.0, '30': 30.0, '60': 60.0, '90': 90.0, '120': 120.0, '150': 150.0}
+EIGENGERADE_J_B_45grad_Eigenwert = -1.0
+EIGENGERADE_J_B_135grad_Eigenwert = 1.0
+  J_B: numpy Eigenwerte [1.0, -1.0], Winkel [135.0, 45.0]
+EIGENGERADE_X_45grad_Eigenwert = 1.0
+EIGENGERADE_X_135grad_Eigenwert = -1.0
+  X: numpy Eigenwerte [1.0, -1.0], Winkel [45.0, 135.0]
+GRUPPE_ORDNUNG_auf_S = 16
+GRUPPE_ORDNUNG_Bild_Richtungsebene_Vektoren = 8
+GRUPPE_ORDNUNG_auf_Geraden = 4
+ELEMENTORDNUNGEN_auf_S = {1: 1, 2: 11, 4: 4}
+ELEMENTORDNUNGEN_Richtungsebene = {1: 1, 2: 5, 4: 2}
+ELEMENTORDNUNGEN_Geraden = {1: 1, 2: 3}
+  Bild der Kopien-Geraden (0,60,120) je Bild-Element auf der Richtungsebene:
+    [[1, 0], [0, 1]] z->z        Bilder [0.0, 60.0, 120.0]  auf sich: True  Permutation (0, 1, 2)
+    [[0, 1], [-1, 0]] z->-iz      Bilder [90.0, 150.0, 30.0]  auf sich: False  Permutation None
+    [[0, -1], [1, 0]] z->iz       Bilder [90.0, 150.0, 30.0]  auf sich: False  Permutation None
+    [[1, 0], [0, -1]] z->zbar     Bilder [0.0, 120.0, 60.0]  auf sich: True  Permutation (0, 2, 1)
+    [[0, -1], [-1, 0]] z->-i zbar  Bilder [90.0, 30.0, 150.0]  auf sich: False  Permutation None
+    [[0, 1], [1, 0]] z->i zbar   Bilder [90.0, 30.0, 150.0]  auf sich: False  Permutation None
+    [[-1, 0], [0, -1]] z->-z       Bilder [0.0, 60.0, 120.0]  auf sich: True  Permutation (0, 1, 2)
+    [[-1, 0], [0, 1]] z->-zbar    Bilder [0.0, 120.0, 60.0]  auf sich: True  Permutation (0, 2, 1)
+ELEMENTE_auf_S_Kopienmenge_erhaltend = 8
+ELEMENTE_auf_S_Permutationen = {'(0, 1, 2)': 4, '(0, 2, 1)': 4}
+ELEMENTE_auf_S_zyklisch = 0
+ELEMENTE_auf_S_auf_Gegenkopien = 8
+  Uhr (Vergleich, kein HC-Buchstabe): G = -L8/2 - R8
+    t=2pi/3: Richtungsebene i=1: Matrix [[0.5, 0.866025404], [-0.866025404, 0.5]], Drehwinkel -60.000000 Grad
+    t=2pi/3: Kern span(e0,e8): Matrix [[-1.0, 0.0], [-0.0, -1.0]], Drehwinkel -180.000000 Grad
+    t=2pi: Richtungsebene i=1: Matrix [[-1.0, -0.0], [0.0, -1.0]], Drehwinkel +180.000000 Grad
+    t=2pi: Kern span(e0,e8): Matrix [[-1.0, 0.0], [-0.0, -1.0]], Drehwinkel -180.000000 Grad
+UHR_Permutation_t_2pi_3 = (2, 0, 1)
+  Nichtselektiver HC-Schritt rho -> (rho + J_B rho J_B)/2 auf der Richtungsebene
+    theta=  0.0: vor (Re s, Im s)=(+1.000000000, +0.000000000); nach (+0.000000000, +0.000000000); p45=0.500000000, p135=0.500000000, p45-p135=+0.000000000
+    theta= 60.0: vor (Re s, Im s)=(-0.500000000, +0.866025404); nach (+0.000000000, +0.866025404); p45=0.933012702, p135=0.066987298, p45-p135=+0.866025404
+    theta=120.0: vor (Re s, Im s)=(-0.500000000, -0.866025404); nach (+0.000000000, -0.866025404); p45=0.066987298, p135=0.933012702, p45-p135=-0.866025404
+HC_Schritt_Raster_0.5grad_max_Re_nach = 0.0
+HC_Schritt_Raster_max_Aenderung_Im = 0.0
+HC_Schritt_max_(p45-p135)-Im_s = 3.3306690738754696e-16
+    Benennung: p45 = J_B-Eigenrichtung 45 Grad (Eigenwert -1), p135 = 135 Grad (Eigenwert +1); Im s = p45 - p135.
+
+====================================================================================================
+Teil D (b3): Klassenpaar unter s -> conj(s)^2
+====================================================================================================
+  Paar: Anteil 0.249944 (4499 von 18000 Rasterpunkten)
+    Intervalle (Grad, Rasterpunkte von..bis): [(0.0, 0.0), (45.01, 67.49), (112.51, 134.99)]
+ANTEIL_Paar = 0.2499444444
+  K_Re_allein: Anteil 0.499833 (8997 von 18000 Rasterpunkten)
+    Intervalle (Grad, Rasterpunkte von..bis): [(0.0, 22.49), (45.01, 67.49), (112.51, 134.99), (157.51, 179.99)]
+ANTEIL_K_Re_allein = 0.4998333333
+  K_Im_allein: Anteil 0.500000 (9000 von 18000 Rasterpunkten)
+    Intervalle (Grad, Rasterpunkte von..bis): [(0.0, 0.0), (45.01, 134.99)]
+ANTEIL_K_Im_allein = 0.5000000000
+
+====================================================================================================
+Teil E (S5): Produkte zweier Kopien
+====================================================================================================
+  (j,k)=(0,0): l = {0: 21} (erwartet 0), groesster Rest 2.8e-16
+  (j,k)=(0,1): l = {2: 21} (erwartet 2), groesster Rest 4.7e-16
+  (j,k)=(0,2): l = {1: 21} (erwartet 1), groesster Rest 4.3e-16
+  (j,k)=(1,0): l = {2: 21} (erwartet 2), groesster Rest 4.9e-16
+  (j,k)=(1,1): l = {1: 21} (erwartet 1), groesster Rest 5.3e-16
+  (j,k)=(1,2): l = {0: 21} (erwartet 0), groesster Rest 5.0e-16
+  (j,k)=(2,0): l = {1: 21} (erwartet 1), groesster Rest 4.6e-16
+  (j,k)=(2,1): l = {0: 21} (erwartet 0), groesster Rest 4.9e-16
+  (j,k)=(2,2): l = {2: 21} (erwartet 2), groesster Rest 7.6e-16
+S5_alle_wie_erwartet = True
+
+====================================================================================================
+Teil F (S6, c1): Strukturformel
+====================================================================================================
+F_ABWEICHUNGEN_n4 = 0
+F_PAARE_n4 = 4
+F_ABWEICHUNGEN_n5 = 0
+F_PAARE_n5 = 16
+F_ABWEICHUNGEN_n6 = 0
+F_PAARE_n6 = 64
+F_ABWEICHUNGEN_n7 = 0
+F_PAARE_n7 = 256
+F_ABWEICHUNGEN_n8 = 0
+F_PAARE_n8 = 1024
+F_(p x f_j)(q x f_k)_max_Abw_n4 = 2.220446049250313e-16
+F_(p x f_j)(q x f_k)_max_Abw_n5 = 2.0122792321330962e-16
+F_(p x f_j)(q x f_k)_max_Abw_n6 = 2.220446049250313e-16
+F_KOMPONENTEN_max_Abw_n4 = 1.2412670766236366e-16
+F_KOMPONENTEN_max_Abw_n5 = 4.577566798522237e-16
+F_KOMPONENTEN_max_Abw_n6 = 9.930136612989092e-16
+F_KOMPONENTEN_max_Abw_n7 = 8.95090418262362e-16
+F_KOMPONENTEN_max_Abw_n8 = 1.3506446028928517e-15
+
+====================================================================================================
+Teil G (c2): vorhergesagte Geraden
+====================================================================================================
+N_4 = 3
+OKT_4 = 3
+N_4_r1 = 3
+LAMBDA_4_r1 = 1.000000000000000
+G_EXAKT_n4_Reste_M(u,u)-u = 0
+G_EXAKT_n4_Reste_|u|^2-r/R = 0
+G_EXAKT_n4_max_Abw_zu_Gleitkomma_v = 2.7755575615628914e-16
+G_max_|M(v,v)-lambda v|_n4_alle_3 = 6.106226635438361e-16
+G_kleinster_Abstand_zweier_Geraden_n4 = 0.9999999999999996
+G_voller_Abschlussdefekt_max_n4_(3_Geraden) = 4.607091135532577e-15
+  n=4: Alternator/Normdefekt an 3 Geraden: oktonionisch 3, mit r=R 3, Widersprueche 0
+    r=1: 3 geprueft, Alternator min/max 7.11e-15/7.11e-15, Norm min/max 1.78e-15/3.55e-15
+G_OKT_Widersprueche_n4 = 0
+  [Zeit 21 s]
+N_5 = 15
+OKT_5 = 9
+N_5_r1 = 6
+LAMBDA_5_r1 = 1.414213562373095
+N_5_r2 = 9
+LAMBDA_5_r2 = 1.000000000000000
+G_EXAKT_n5_Reste_M(u,u)-u = 0
+G_EXAKT_n5_Reste_|u|^2-r/R = 0
+G_EXAKT_n5_max_Abw_zu_Gleitkomma_v = 2.7755575615628914e-16
+G_max_|M(v,v)-lambda v|_n5_alle_15 = 6.106226635438361e-16
+G_kleinster_Abstand_zweier_Geraden_n5 = 0.7653668647301795
+G_voller_Abschlussdefekt_max_n5_(15_Geraden) = 5.4797232006676974e-15
+  n=5: Alternator/Normdefekt an 15 Geraden: oktonionisch 9, mit r=R 9, Widersprueche 0
+    r=1: 6 geprueft, Alternator min/max 1.73e+01/2.50e+01, Norm min/max 3.93e+00/5.78e+00
+    r=2: 9 geprueft, Alternator min/max 5.33e-15/1.07e-14, Norm min/max 1.78e-15/3.55e-15
+G_OKT_Widersprueche_n5 = 0
+  [Zeit 21 s]
+N_6 = 255
+OKT_6 = 81
+N_6_r1 = 12
+LAMBDA_6_r1 = 2.000000000000000
+N_6_r2 = 54
+LAMBDA_6_r2 = 1.414213562373095
+N_6_r3 = 108
+LAMBDA_6_r3 = 1.154700538379251
+N_6_r4 = 81
+LAMBDA_6_r4 = 1.000000000000000
+G_EXAKT_n6_Reste_M(u,u)-u = 0
+G_EXAKT_n6_Reste_|u|^2-r/R = 0
+G_EXAKT_n6_max_Abw_zu_Gleitkomma_v = 2.7755575615628914e-16
+G_max_|M(v,v)-lambda v|_n6_alle_255 = 8.326672684688674e-16
+G_kleinster_Abstand_zweier_Geraden_n6 = 0.5176380902050409
+G_voller_Abschlussdefekt_max_n6_(255_Geraden) = 9.92070626326735e-15
+  n=6: Alternator/Normdefekt an 255 Geraden: oktonionisch 81, mit r=R 81, Widersprueche 0
+    r=1: 12 geprueft, Alternator min/max 3.68e+01/6.18e+01, Norm min/max 9.65e+00/1.42e+01
+    r=2: 54 geprueft, Alternator min/max 1.26e+01/3.42e+01, Norm min/max 3.80e+00/7.07e+00
+    r=3: 108 geprueft, Alternator min/max 4.04e+00/1.45e+01, Norm min/max 1.32e+00/2.63e+00
+    r=4: 81 geprueft, Alternator min/max 5.33e-15/2.13e-14, Norm min/max 1.78e-15/7.11e-15
+G_OKT_Widersprueche_n6 = 0
+ALT_NULL_n6_r1 = 0
+ALT_NULL_n6_r2 = 0
+ALT_NULL_n6_r3 = 0
+ALT_NULL_n6_r4 = 1
+  [Zeit 22 s]
+N_7 = 65535
+OKT_7 = 6561
+N_7_r1 = 24
+LAMBDA_7_r1 = 2.828427124746190
+N_7_r2 = 252
+LAMBDA_7_r2 = 2.000000000000000
+N_7_r3 = 1512
+LAMBDA_7_r3 = 1.632993161855452
+N_7_r4 = 5670
+LAMBDA_7_r4 = 1.414213562373095
+N_7_r5 = 13608
+LAMBDA_7_r5 = 1.264911064067352
+N_7_r6 = 20412
+LAMBDA_7_r6 = 1.154700538379251
+N_7_r7 = 17496
+LAMBDA_7_r7 = 1.069044967649698
+N_7_r8 = 6561
+LAMBDA_7_r8 = 1.000000000000000
+G_max_|M(v,v)-lambda v|_n7_alle_65535 = 2.55351295663786e-15
+G_kleinster_Abstand_zweier_Geraden_n7 = 0.35940409932696743
+G_voller_Abschlussdefekt_max_n7_(500_Geraden) = 9.339976570667853e-15
+  n=7: Alternator/Normdefekt an 1424 Geraden: oktonionisch 200, mit r=R 200, Widersprueche 0
+    r=1: 24 geprueft, Alternator min/max 5.24e+01/1.38e+02, Norm min/max 1.70e+01/3.58e+01
+    r=2: 200 geprueft, Alternator min/max 2.29e+01/8.35e+01, Norm min/max 8.52e+00/1.88e+01
+    r=3: 200 geprueft, Alternator min/max 1.45e+01/6.71e+01, Norm min/max 5.34e+00/1.36e+01
+    r=4: 200 geprueft, Alternator min/max 6.84e+00/4.03e+01, Norm min/max 3.16e+00/8.15e+00
+    r=5: 200 geprueft, Alternator min/max 5.39e+00/3.54e+01, Norm min/max 2.24e+00/4.77e+00
+    r=6: 200 geprueft, Alternator min/max 2.33e+00/1.51e+01, Norm min/max 1.21e+00/3.12e+00
+    r=7: 200 geprueft, Alternator min/max 1.39e+00/5.90e+00, Norm min/max 5.69e-01/1.25e+00
+    r=8: 200 geprueft, Alternator min/max 7.11e-15/5.68e-14, Norm min/max 1.78e-15/1.24e-14
+G_OKT_Widersprueche_n7 = 0
+  [Zeit 86 s]
+
+====================================================================================================
+Teil H (c3, blind): alte Richtungen aus k321_out.txt und k321_out_n6.txt
+====================================================================================================
+H_ALT_n4_gelesen = 3
+H_ALT_n4_Abstand_kleiner_1e-5 = 3
+H_ALT_n4_groesster_Abstand = 2.0189229016579898e-07
+H_ALT_n4_verschiedene_Geraden = 3
+H_ALT_n4_je_r = {1: 3}
+H_ALT_n4_Marke_oktonionisch_(Alternator<1e-9) = 3
+H_ALT_n4_Marke_Alternator_und_Norm<1e-9 = 3
+H_ALT_n4_davon_r=R = 3
+H_ALT_n4_Widersprueche_Marke_gegen_r=R = 0
+H_ALT_n4_damals_fehlend_je_r = {}
+H_ALT_n5_gelesen = 15
+H_ALT_n5_Abstand_kleiner_1e-5 = 15
+H_ALT_n5_groesster_Abstand = 3.3329454495247723e-07
+H_ALT_n5_verschiedene_Geraden = 15
+H_ALT_n5_je_r = {1: 6, 2: 9}
+H_ALT_n5_Marke_oktonionisch_(Alternator<1e-9) = 9
+H_ALT_n5_Marke_Alternator_und_Norm<1e-9 = 9
+H_ALT_n5_davon_r=R = 9
+H_ALT_n5_Widersprueche_Marke_gegen_r=R = 0
+H_ALT_n5_damals_fehlend_je_r = {}
+H_ALT_n6_gelesen = 207
+H_ALT_n6_Abstand_kleiner_1e-5 = 207
+H_ALT_n6_groesster_Abstand = 7.419041657572153e-07
+H_ALT_n6_verschiedene_Geraden = 207
+H_ALT_n6_je_r = {1: 8, 2: 34, 3: 86, 4: 79}
+H_ALT_n6_Marke_oktonionisch_(Alternator<1e-9) = 79
+H_ALT_n6_Marke_Alternator_und_Norm<1e-9 = 79
+H_ALT_n6_davon_r=R = 79
+H_ALT_n6_Widersprueche_Marke_gegen_r=R = 0
+H_ALT_n6_damals_fehlend_je_r = {1: 4, 2: 20, 3: 22, 4: 2}
+  n=6: 27 Produkte, kron(a,b,..): groesster Abstand 4.64e-16, verschiedene Geraden 27, je r {4: 27}, davon damals gefunden 27
+  n=6: 27 Produkte, kron(..,b,a): groesster Abstand 4.64e-16, verschiedene Geraden 27, je r {4: 27}, davon damals gefunden 27
+  n=5: 9 Produkte, kron(a,b,..): groesster Abstand 4.64e-16, verschiedene Geraden 9, je r {2: 9}, davon damals gefunden 9
+  n=5: 9 Produkte, kron(..,b,a): groesster Abstand 4.64e-16, verschiedene Geraden 9, je r {2: 9}, davon damals gefunden 9
+
+====================================================================================================
+Teil I (c4, blind): neue Suche n = 6, 3000 Starts
+====================================================================================================
+I_Laufzeit_je_Start_s_(20_Probestarts,_eigene_Saat_99999,_nicht_gezaehlt) = 0.054
+I_Prozesse = 4
+I_Schaetzung_Minuten = 0.7
+  Saat: np.random.SeedSequence(637).spawn(30), je Block 100 Starts; verteilt auf 4 Prozesse.
+    Block  1/30: Starts 100, verschiedene Geraden 74, ohne Konvergenz 0
+    Block  2/30: Starts 200, verschiedene Geraden 123, ohne Konvergenz 0
+    Block  3/30: Starts 300, verschiedene Geraden 159, ohne Konvergenz 0
+    Block  4/30: Starts 400, verschiedene Geraden 186, ohne Konvergenz 0
+    Block  5/30: Starts 500, verschiedene Geraden 205, ohne Konvergenz 0
+    Block  6/30: Starts 600, verschiedene Geraden 213, ohne Konvergenz 0
+    Block  7/30: Starts 700, verschiedene Geraden 221, ohne Konvergenz 0
+    Block  8/30: Starts 800, verschiedene Geraden 223, ohne Konvergenz 0
+    Block  9/30: Starts 900, verschiedene Geraden 227, ohne Konvergenz 0
+    Block 10/30: Starts 1000, verschiedene Geraden 234, ohne Konvergenz 0
+    Block 11/30: Starts 1100, verschiedene Geraden 239, ohne Konvergenz 0
+    Block 12/30: Starts 1200, verschiedene Geraden 243, ohne Konvergenz 0
+    Block 13/30: Starts 1300, verschiedene Geraden 247, ohne Konvergenz 0
+    Block 14/30: Starts 1400, verschiedene Geraden 249, ohne Konvergenz 0
+    Block 15/30: Starts 1500, verschiedene Geraden 249, ohne Konvergenz 0
+    Block 16/30: Starts 1600, verschiedene Geraden 249, ohne Konvergenz 0
+    Block 17/30: Starts 1700, verschiedene Geraden 250, ohne Konvergenz 0
+    Block 18/30: Starts 1800, verschiedene Geraden 250, ohne Konvergenz 0
+    Block 19/30: Starts 1900, verschiedene Geraden 250, ohne Konvergenz 0
+    Block 20/30: Starts 2000, verschiedene Geraden 251, ohne Konvergenz 0
+    Block 21/30: Starts 2100, verschiedene Geraden 251, ohne Konvergenz 0
+    Block 22/30: Starts 2200, verschiedene Geraden 252, ohne Konvergenz 0
+    Block 23/30: Starts 2300, verschiedene Geraden 253, ohne Konvergenz 0
+    Block 24/30: Starts 2400, verschiedene Geraden 253, ohne Konvergenz 0
+    Block 25/30: Starts 2500, verschiedene Geraden 253, ohne Konvergenz 0
+    Block 26/30: Starts 2600, verschiedene Geraden 253, ohne Konvergenz 0
+    Block 27/30: Starts 2700, verschiedene Geraden 253, ohne Konvergenz 0
+    Block 28/30: Starts 2800, verschiedene Geraden 253, ohne Konvergenz 0
+    Block 29/30: Starts 2900, verschiedene Geraden 253, ohne Konvergenz 0
+    Block 30/30: Starts 3000, verschiedene Geraden 253, ohne Konvergenz 0
+I_Laufzeit_s = 48
+I_STARTS = 3000
+I_GEFUNDEN = 253
+I_AUSSERHALB = 0
+I_groesster_Abstand = 1.9028139727615554e-15
+I_je_r_gefunden = {1: 11, 2: 53, 3: 108, 4: 81}
+I_ohne_Konvergenz = 0
+
+====================================================================================================
+Teil J (e, S7, Zusaetze, kein Kriterium)
+====================================================================================================
+  (1) Klassen-Muster s_sigma = (alpha_sigma/lambda)^2
+J_MUSTER_n4_Geraden = 3
+J_MUSTER_n4_K_Re = 2
+J_MUSTER_n4_K_Im = 3
+J_MUSTER_n4_beide = 3
+J_MUSTER_n5_Geraden = 15
+J_MUSTER_n5_K_Re = 8
+J_MUSTER_n5_K_Im = 9
+J_MUSTER_n5_beide = 15
+J_MUSTER_n6_Geraden = 255
+J_MUSTER_n6_K_Re = 80
+J_MUSTER_n6_K_Im = 81
+J_MUSTER_n6_beide = 255
+  (2) H -> O: Q_v = span(1) + Im H x v
+J_HO_abgeschlossen_bei_grad = [0.0, 60.0, 120.0, 180.0]
+  (3) Kern span(e_8j)
+    n=5: Dimension 4, abgeschlossen True, Alternator 3.55e-15, Normdefekt 1.78e-15, Assoziator 5.33e-15
+    n=6: Dimension 8, abgeschlossen True, Alternator 1.07e-14, Normdefekt 3.55e-15, Assoziator 5.14e+01
+    n=7: Dimension 16, abgeschlossen True, Alternator 5.63e+01, Normdefekt 5.35e+00, Assoziator 9.47e+01
+  (4) n = 6: senkrechte Mengen und Winkel
+J_o6_groesste_senkrechte_Menge = 5
+J_Zahl_solcher_Mengen = 648
+J_oktonionische_Mitglieder_je_Menge = [0]
+J_Traeger_Typen_((Traegergroesse,Anzahl)):Zahl_der_Mengen = {'((1, 1), (3, 4))': 648}
+    Beispielmenge: [(0, '0 0 0 1'), (91, '1 1 wb 0'), (99, '1 w 1 0'), (147, 'w 1 1 0'), (171, 'w w wb 0')]
+J_senkrechte_Menge_unter_81 = 1
+J_senkrechte_Paare_oktonionisch = 0
+J_Winkel_neu = [30.0, 35.2644, 45.0, 48.1897, 51.3178, 54.7356, 60.0, 64.3411, 65.9052, 69.2952, 70.5288, 73.2213, 75.5225, 78.2218, 79.8179, 80.4059, 82.8192, 90.0]
+J_Winkel_Zahl = 18
+J_Winkel_alt_Zahl = 18
+J_Winkel_fehlen = []
+J_Winkel_kommen_dazu = []
+
+====================================================================================================
+Tabelle: Kriterium | Messwert | Schwelle | erfuellt (nach Wortlaut der Vorab-Notiz, ohne Urteil)
+====================================================================================================
+b1    | Abschluss-Nullstellen [0.0, 60.0, 120.0]; Geraden aus 2x^2-1=x: [0.0, 60.0, 120.0]; s-Regel max Abw. 3.7e-16 | Abschluss <=> conj(s)^2=s exakt; x-Gleichung gibt dieselben drei Geraden | ja
+a-Re  | [1, -1, -1] | jede Klasse -1,0,+1 genau einmal | nein
+a-Im  | [0, 1, -1] | jede Klasse -1,0,+1 genau einmal | ja
+a     | a-Re=False, a-Im=True | a-Re oder a-Im | ja
+b2    | Elemente mit zyklischer Vertauschung: 0 von 16 | >= 1 | nein
+b3    | Anteil gleichbleibender Richtungen 0.249944 | Menge = genau die drei Kopien-Geraden | nein
+c1    | Abweichungen n=4..8 siehe F_ABWEICHUNGEN | 0 (exakt) | ja
+c2    | Werte in Teil G | Defekt<1e-10, lambda^2=R/r, oktonionisch genau r=R | ja
+c3    | n=4/5/6 in der Menge: [3, 15, 207] von [3, 15, 207] | alle Abstand<1e-5; die 79 oktonionischen haben r=4 | ja
+c4    | gefunden 253, ausserhalb 0, Starts 3000 | keine ausserhalb der 255 | ja
+c     | c1=True, c2=True, c3=True, c4=True | c1 bis c4 | ja
+d     | Bestandsfrage, nicht durch diese Rechnung geprueft (Stand Vorab-Notiz: keine Stelle) | Bestandsstelle vorhanden | nicht gerechnet
+
+[Gesamtlaufzeit 135 s]
