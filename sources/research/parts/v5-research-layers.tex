@@ -17573,3 +17573,74 @@ comparison is (b4). For the dual frame T there is no kinematic factor between M 
 directions contradict each other.
 The Seed list is unchanged (6 numbers, 1 bit, 8 settings); P6 and Z1 stay set. OP1 to OP5, C5 and C6/T2 remain open; OP5 keeps the negative
 conclusion of v4.10.0-r56. The articles stay at the state of v5.16.0.
+
+\clearpage
+\section*{v5-r145 An equal deficit of the two lepton phases}
+\addcontentsline{toc}{section}{v5-r145 An equal deficit of the two lepton phases}
+\label{sec:v5-r145-equal-deficit-lepton-phases}
+
+\paragraph{Purpose.}
+Test H628 asks whether the Brannen phases of the charged leptons and of the neutrinos have the same deficit against their tree values,
+and in which measure. It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r145 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r145.1: Do the two lepton phases have the same deficit? (H628)}
+\label{subsec:v5-r145-h628}
+
+\paragraph{Test H628 / v5-r145.1 (k903, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak gleiches\_\allowbreak defizit\_\allowbreak phasen\_\allowbreak h628/}; advance note commit db7bb69 before the calculation, calculation commit e9c7807; 22 December 2026). Refuted by the wording of the advance rule (a met, b and c not met). Partly blind.}
+\emph{Set-up fixed in advance:} the Brannen form with \(K=\tfrac23\) in both sectors, normal ordering,
+\(\delta_e=\pi/12-x\) and \(\delta_\nu=\pi/6-x_\nu\). Data sets for the neutrinos: D1 (NuFIT 6.1 with SK, decisive), D2 (without SK) and
+D3 (\(\Delta m^2_{21}\) of JUNO). Sixteen fixed candidates for \(q=x_\nu/x\), among them \(1\) (the common shift S3), \(2\) (the same relative
+deficit), the value of the full model with the perturbation P, and frame factors with \(\eta=\mathrm{artanh}\,\beta_{\mathrm{sym}}\).
+
+\emph{Result.}
+\(x_A=0.03957734070\) (\(K=\tfrac23\), \(\varphi\) from Z3), \(x_B=0.03957462590(626)\) (three free masses),
+\(x_C=0.04122956199(628)\) (full model) and, from D1, \(x_\nu=0.043359\pm0.002129\); hence
+\(q_{\mathrm{obs}}=x_\nu/x_A=1.0956\pm0.0538\).
+
+\textbf{(a) met (not blind):} \(x_B\), \(x_\nu\) and \(\varphi\) reproduce H213 and H495; \(q=1\) lies at \(1.78\sigma\) and \(q=2\) at \(16.8\sigma\).
+
+\textbf{(b) not met.}
+\(q=1\) is not excluded at \(3\sigma\), so the data select no other measure. The only candidate at the \(1\sigma\) window, \(x_C/x_A\), lies
+exactly on the edge (a hit with the Monte Carlo spread of seed 628, \(|d|=0.99999\), no hit linearly, \(1.0008\); a hit in 6 of the seeds 1 to 40);
+the chance share is \(0.593\) (threshold \(0.05\)). With D2 and D3, \(2/\sqrt3\) lies in the window instead (chance share \(0.59\) and \(0.65\)).
+No frame factor fits better than \(q=1\).
+
+\textbf{(c) not met.}
+The corpus carries the common shift as the setting S3 (H168, H173); no passage derives a factor between the deficits of the two sectors
+(H166d, H299 T6, H235), and there is no outflow that feeds both sectors (H622, H436, H416).
+
+\emph{Addition d (not part of the verdict).}
+With the JUNO goals (\(0.3\,\%\) on \(\Delta m^2_{21}\), \(0.2\,\%\) on \(\Delta m^2_{31}\); the numbers were not checked against the original)
+\(\sigma_q=0.0127\), and today's central value would put \(q=1\) at \(7.5\sigma\). The nearest candidate, \(x_C/x_A\), would be separated from
+\(q=1\) by \(3.3\sigma\). Also \(dx_\nu/dK=-0.530\) at fixed \(R\).
+
+\emph{Set, derived, post hoc.}
+Derived (calculation): the distances above, and that ``relative to the tree value'' and ``relative to the phase itself'' are the same equation
+\(q=2\). Set: the Brannen form for neutrinos (H99, P1), \(K=\tfrac23\) in both sectors (Z2), normal ordering, the branch choice, the candidate
+list and the \(1\sigma\) window. \(x_\nu\) is not an independent measurement; only \(R\) is measured.
+Post hoc (not a finding): with the deficit of the full model (\(x_C\) instead of \(x_A\)) as the measure, the common shift lies at \(1.00\sigma\)
+instead of \(1.78\sigma\) (D1), at \(1.24\sigma\) (D2) and \(1.12\sigma\) (D3). No passage of the corpus fixes whether \(x_A\) or \(x_C\) belongs
+in the Re sector (H496).
+
+\emph{Limits.}
+The advance note did not define the \(\sigma\) distance exactly (the Monte Carlo \(\sigma_q\) was fixed before the run); \(\sigma(\Delta m^2_{31})\)
+was rounded there; \(\Delta m^2_{21}\) of the column without SK is inferred; the number of Monte Carlo draws (\(10^6\)) was not prescribed.
+
+\emph{Tools.}
+Python (mpmath and numpy; 7 PASS, 0 FAIL) and a Wolfram cross-check (61 compared values, largest relative deviation \(7.9\cdot10^{-10}\);
+Monte Carlo and random control were not repeated there, and the output was transcribed from the tool reply); a QAM record with MMA receipt
+\texttt{continue} in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+The calculation reads the pole masses and \(R\) in the matter frame M; no transfer rule for \(\delta\) between frames or sectors is in the corpus.
+The frame factors between R and M enter as candidates for \(q\); between M and T there is no kinematic factor.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings); S3 remains a setting. OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the
+state of v5.16.0.

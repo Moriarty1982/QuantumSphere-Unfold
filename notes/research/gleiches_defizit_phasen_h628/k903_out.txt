@@ -1,0 +1,379 @@
+==========================================================================================
+k903 / H628: gleiches Defizit bei delta_e und delta_nu
+==========================================================================================
+volles Modell: rho = 0.9993003786, delta_e = 132.6377201 Grad
+delta_e_deg = 132.63772010702
+
+--- Teil a: Defizite der geladenen Leptonen ---
+x_A = 0.03957734070128
+sigma_x_A = 3.877597e-10
+x_B = 0.03957462589512
+sigma_x_B = 6.260700e-06
+x_C = 0.04122956198619
+sigma_x_C = 6.283122e-06
+
+D1: dm21 = 7.5370e-05 (9.700e-07), dm31 = 2.5110e-03 (2.050e-05)
+R_D1 = 0.03001592990840
+sigma_R_D1 = 0.00045746976024
+x_nu_D1 = 0.04335903468482
+sigma_x_nu_lin_D1 = 0.00212772554148
+sigma_x_nu_mc_D1 = 0.00212949663846
+  MC: Median 0.04336007, 16 % 0.04123250, 84 % 0.04549150 (-0.00212757 / +0.00213142)
+
+D2: dm21 = 7.5370e-05 (9.700e-07), dm31 = 2.5210e-03 (2.200e-05)
+R_D2 = 0.02989686632289
+sigma_R_D2 = 0.00046488238475
+x_nu_D2 = 0.04391374015696
+sigma_x_nu_lin_D2 = 0.00216976611055
+sigma_x_nu_mc_D2 = 0.00217144537083
+  MC: Median 0.04391435, 16 % 0.04174369, 84 % 0.04608658 (-0.00217066 / +0.00217223)
+
+D3: dm21 = 7.5000e-05 (1.200e-06), dm31 = 2.5110e-03 (2.050e-05)
+R_D3 = 0.02986857825568
+sigma_R_D3 = 0.00053651497234
+x_nu_D3 = 0.04404581656003
+sigma_x_nu_lin_D3 = 0.00250623661875
+sigma_x_nu_mc_D3 = 0.00250910984790
+  MC: Median 0.04404713, 16 % 0.04154553, 84 % 0.04656375 (-0.00250160 / +0.00251662)
+
+D2-Fundstelle: notes/research/predictions/Ergebnis_H99_Neutrino_Phase_Bogenrand.md, 'Nachtrag H99b' (Spalte 'IC23 without SK
+  atmospheric data', dm31 = 2,521 +0,026/-0,018) und predictions/k221_out.txt ('Spalte IC23 (2.521e-3, 0.022e-3) -> +2.03 sigma').
+  dm21 der Spalte ohne SK steht dort nicht getrennt; 7.537e-5 (0.097e-5) wie D1 reproduziert die +2.03 sigma.
+  Probe: (0.030839 - R)/sigma_R = +2.0266 sigma
+Empfindlichkeit: D1 mit sigma_dm31 = 0,021 statt 0,0205: sigma_x_nu_lin = 0.00214275
+
+beta_sym = 0.5494056410, eta = artanh beta_sym = 0.617529584950
+
+--- q_obs, Ausschluss q = 1 / q = 2, Teil b ---
+
+### D1_xA
+q_obs_D1_xA = 1.09555199810119
+sigma_q_mc_D1_xA = 0.05380595564850
+sigma_q_lin_D1_xA = 0.05376120537090
+excl_q1_D1_xA: (x_nu - 1 x)/sigma_mc = +1.7759; linear +1.7773; R-Raum -1.7987; MC-Anteil jenseits 1x = 0.037365
+excl_q2_D1_xA: (x_nu - 2 x)/sigma_mc = -16.8094; linear -16.8234; R-Raum +15.0526; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.7759    -1.7773    -1.7987
+   2 2             2.0000000000   +16.8094   +16.8234   +15.0526
+   3 x_C/x_A       1.0417466473    -1.0000    -1.0008    -1.0076   TREFFER<=1
+   4 cosh eta      1.1968082062    +1.8819    +1.8834    +1.8600
+   5 1/cosh eta    0.8355557681    -4.8321    -4.8361    -4.9960
+   6 gamma_L       1.8646997647   +14.2948   +14.3067   +13.0135
+   7 1/gamma_L     0.5362793619   -10.3943   -10.4029   -11.1590
+   8 e^eta         1.8543413858   +14.1023   +14.1141   +12.8545
+   9 e^-eta        0.5392750265   -10.3386   -10.3472   -11.0950
+  10 cosh^2 eta    1.4323498824    +6.2595    +6.2647    +6.0090
+  11 1+beta^2      1.3018465584    +3.8340    +3.8372    +3.7404
+  12 3/2           1.5000000000    +7.5168    +7.5230    +7.1560
+  13 3             3.0000000000   +35.3947   +35.4242   +28.1120
+  14 sqrt2         1.4142135624    +5.9224    +5.9274    +5.6981
+  15 sqrt3         1.7320508076   +11.8295   +11.8394   +10.9453
+  16 2/sqrt3       1.1547005384    +1.0993    +1.1002    +1.0922
+hits_D1_xA = 1
+  Treffer (MC): ['x_C/x_A']; linear: []; R-Raum: []
+rand_frac_D1_xA = 0.59315   (linear-sigma: 1.00000; Mittel Treffer je Zufallsliste 0.8774; Anteil >=1 Treffer 0.59315)
+excl_q1_lin = 1.7773410667037
+excl_q2_lin = -16.8234323553394
+qc01 = 1.00000000000000
+siglin01 = -1.777341066704
+qc02 = 2.00000000000000
+siglin02 = 16.823432355340
+qc03 = 1.04174664734003
+siglin03 = -1.000821138402
+qc04 = 1.19680820617261
+siglin04 = 1.883443783912
+qc05 = 0.83555576811927
+siglin05 = -4.836130964479
+qc06 = 1.86469976472421
+siglin06 = 14.306743335026
+qc07 = 0.53627936192071
+siglin07 = -10.402903586742
+qc08 = 1.85434138583894
+siglin08 = 14.114069476361
+qc09 = 0.53927502650629
+siglin09 = -10.347181908537
+qc10 = 1.43234988236211
+siglin10 = 6.264701134161
+qc11 = 1.30184655836262
+siglin11 = 3.837238373623
+qc12 = 1.50000000000000
+siglin12 = 7.523045644318
+qc13 = 3.00000000000000
+siglin13 = 35.424205777384
+qc14 = 1.41421356237310
+siglin14 = 5.927351555336
+qc15 = 1.73205080756888
+siglin15 = 11.839370138309
+qc16 = 1.15470053837925
+siglin16 = 1.100208595957
+
+### D1_xB
+q_obs_D1_xB = 1.09562715260341
+sigma_q_mc_D1_xB = 0.05380992587481
+sigma_q_lin_D1_xB = 0.05376517275972
+excl_q1_D1_xB: (x_nu - 1 x)/sigma_mc = +1.7771; linear +1.7786; R-Raum -1.8001; MC-Anteil jenseits 1x = 0.037265
+excl_q2_D1_xB: (x_nu - 2 x)/sigma_mc = -16.8066; linear -16.8206; R-Raum +15.0506; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.7771    -1.7786    -1.8001
+   2 2             2.0000000000   +16.8068   +16.8208   +15.0506
+   3 x_C/x_A       1.0417466473    -1.0013    -1.0021    -1.0090
+   4 cosh eta      1.1968082062    +1.8803    +1.8819    +1.8585
+   5 1/cosh eta    0.8355557681    -4.8331    -4.8372    -4.9972
+   6 gamma_L       1.8646997647   +14.2924   +14.3043   +13.0116
+   7 1/gamma_L     0.5362793619   -10.3949   -10.4035   -11.1597
+   8 e^eta         1.8543413858   +14.0999   +14.1116   +12.8526
+   9 e^-eta        0.5392750265   -10.3392   -10.3478   -11.0958
+  10 cosh^2 eta    1.4323498824    +6.2576    +6.2628    +6.0073
+  11 1+beta^2      1.3018465584    +3.8324    +3.8356    +3.7389
+  12 3/2           1.5000000000    +7.5148    +7.5211    +7.1543
+  13 3             3.0000000000   +35.3907   +35.4202   +28.1096
+  14 sqrt2         1.4142135624    +5.9206    +5.9255    +5.6965
+  15 sqrt3         1.7320508076   +11.8273   +11.8371   +10.9434
+  16 2/sqrt3       1.1547005384    +1.0978    +1.0987    +1.0908
+hits_D1_xB = 0
+  Treffer (MC): []; linear: []; R-Raum: []
+rand_frac_D1_xB = 1.00000   (linear-sigma: 1.00000; Mittel Treffer je Zufallsliste 0.8773; Anteil >=1 Treffer 0.59295)
+
+### D1_xC
+q_obs_D1_xC = 1.05164917103265
+sigma_q_mc_D1_xC = 0.05165000032279
+sigma_q_lin_D1_xC = 0.05160704356155
+excl_q1_D1_xC: (x_nu - 1 x)/sigma_mc = +1.0000; linear +1.0008; R-Raum -1.0076; MC-Anteil jenseits 1x = 0.158319
+excl_q2_D1_xC: (x_nu - 2 x)/sigma_mc = -18.3609; linear -18.3762; R-Raum +16.2762; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.0000    -1.0008    -1.0076   TREFFER<=1
+   2 2             2.0000000000   +18.3611   +18.3764   +16.2762
+   3 x_C/x_A       1.0417466473    -0.1917    -0.1919    -0.1921   TREFFER<=1
+   4 cosh eta      1.1968082062    +2.8104    +2.8128    +2.7606
+   5 1/cosh eta    0.8355557681    -4.1838    -4.1873    -4.3069
+   6 gamma_L       1.8646997647   +15.7415   +15.7546   +14.1953
+   7 1/gamma_L     0.5362793619    -9.9781    -9.9864   -10.6820
+   8 e^eta         1.8543413858   +15.5410   +15.5539   +14.0329
+   9 e^-eta        0.5392750265    -9.9201    -9.9284   -10.6158
+  10 cosh^2 eta    1.4323498824    +7.3708    +7.3769    +7.0238
+  11 1+beta^2      1.3018465584    +4.8441    +4.8481    +4.6942
+  12 3/2           1.5000000000    +8.6806    +8.6878    +8.2005
+  13 3             3.0000000000   +37.7222   +37.7536   +29.5207
+  14 sqrt2         1.4142135624    +7.0196    +7.0255    +6.7048
+  15 sqrt3         1.7320508076   +13.1733   +13.1843   +12.0813
+  16 2/sqrt3       1.1547005384    +1.9952    +1.9968    +1.9705
+hits_D1_xC = 2
+  Treffer (MC): ['1', 'x_C/x_A']; linear: ['x_C/x_A']; R-Raum: ['x_C/x_A']
+rand_frac_D1_xC = 0.21770   (linear-sigma: 0.59220; Mittel Treffer je Zufallsliste 0.8746; Anteil >=1 Treffer 0.59270)
+
+### D2_xA
+q_obs_D2_xA = 1.10956773191016
+sigma_q_mc_D2_xA = 0.05486587356182
+sigma_q_lin_D2_xA = 0.05482344372062
+excl_q1_D2_xA: (x_nu - 1 x)/sigma_mc = +1.9970; linear +1.9986; R-Raum -2.0262; MC-Anteil jenseits 1x = 0.022700
+excl_q2_D2_xA: (x_nu - 2 x)/sigma_mc = -16.2293; linear -16.2418; R-Raum +14.5565; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.9970    -1.9986    -2.0262
+   2 2             2.0000000000   +16.2293   +16.2418   +14.5565
+   3 x_C/x_A       1.0417466473    -1.2361    -1.2371    -1.2477
+   4 cosh eta      1.1968082062    +1.5901    +1.5913    +1.5742
+   5 1/cosh eta    0.8355557681    -4.9942    -4.9981    -5.1725
+   6 gamma_L       1.8646997647   +13.7632   +13.7739   +12.5499
+   7 1/gamma_L     0.5362793619   -10.4489   -10.4570   -11.2371
+   8 e^eta         1.8543413858   +13.5744   +13.5849   +12.3934
+   9 e^-eta        0.5392750265   -10.3943   -10.4024   -11.1742
+  10 cosh^2 eta    1.4323498824    +5.8831    +5.8877    +5.6570
+  11 1+beta^2      1.3018465584    +3.5045    +3.5072    +3.4247
+  12 3/2           1.5000000000    +7.1161    +7.1216    +6.7858
+  13 3             3.0000000000   +34.4555   +34.4822   +27.4076
+  14 sqrt2         1.4142135624    +5.5526    +5.5569    +5.3511
+  15 sqrt3         1.7320508076   +11.3455   +11.3543   +10.5146
+  16 2/sqrt3       1.1547005384    +0.8226    +0.8232    +0.8187   TREFFER<=1
+hits_D2_xA = 1
+  Treffer (MC): ['2/sqrt3']; linear: ['2/sqrt3']; R-Raum: ['2/sqrt3']
+rand_frac_D2_xA = 0.59290   (linear-sigma: 0.59280; Mittel Treffer je Zufallsliste 0.8773; Anteil >=1 Treffer 0.59290)
+
+### D2_xB
+q_obs_D2_xB = 1.10964384788706
+sigma_q_mc_D2_xB = 0.05486991815480
+sigma_q_lin_D2_xB = 0.05482748562026
+excl_q1_D2_xB: (x_nu - 1 x)/sigma_mc = +1.9983; linear +1.9998; R-Raum -2.0275; MC-Anteil jenseits 1x = 0.022622
+excl_q2_D2_xB: (x_nu - 2 x)/sigma_mc = -16.2265; linear -16.2390; R-Raum +14.5545; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.9983    -1.9998    -2.0275
+   2 2             2.0000000000   +16.2267   +16.2392   +14.5545
+   3 x_C/x_A       1.0417466473    -1.2374    -1.2384    -1.2490
+   4 cosh eta      1.1968082062    +1.5886    +1.5898    +1.5728
+   5 1/cosh eta    0.8355557681    -4.9952    -4.9991    -5.1736
+   6 gamma_L       1.8646997647   +13.7608   +13.7715   +12.5480
+   7 1/gamma_L     0.5362793619   -10.4495   -10.4576   -11.2379
+   8 e^eta         1.8543413858   +13.5721   +13.5826   +12.3915
+   9 e^-eta        0.5392750265   -10.3949   -10.4030   -11.1750
+  10 cosh^2 eta    1.4323498824    +5.8813    +5.8858    +5.6554
+  11 1+beta^2      1.3018465584    +3.5029    +3.5056    +3.4231
+  12 3/2           1.5000000000    +7.1142    +7.1197    +6.7841
+  13 3             3.0000000000   +34.4516   +34.4783   +27.4053
+  14 sqrt2         1.4142135624    +5.5508    +5.5551    +5.3495
+  15 sqrt3         1.7320508076   +11.3433   +11.3521   +10.5128
+  16 2/sqrt3       1.1547005384    +0.8212    +0.8218    +0.8173   TREFFER<=1
+hits_D2_xB = 1
+  Treffer (MC): ['2/sqrt3']; linear: ['2/sqrt3']; R-Raum: ['2/sqrt3']
+rand_frac_D2_xB = 0.59305   (linear-sigma: 0.59265; Mittel Treffer je Zufallsliste 0.8775; Anteil >=1 Treffer 0.59305)
+
+### D2_xC
+q_obs_D2_xC = 1.06510324246619
+sigma_q_mc_D2_xC = 0.05266744487440
+sigma_q_lin_D2_xC = 0.05262671554770
+excl_q1_D2_xC: (x_nu - 1 x)/sigma_mc = +1.2361; linear +1.2371; R-Raum -1.2477; MC-Anteil jenseits 1x = 0.107933
+excl_q2_D2_xC: (x_nu - 2 x)/sigma_mc = -17.7507; linear -17.7645; R-Raum +15.7606; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.2361    -1.2371    -1.2477
+   2 2             2.0000000000   +17.7509   +17.7647   +15.7606
+   3 x_C/x_A       1.0417466473    -0.4435    -0.4438    -0.4452   TREFFER<=1
+   4 cosh eta      1.1968082062    +2.5007    +2.5026    +2.4605
+   5 1/cosh eta    0.8355557681    -4.3584    -4.3618    -4.4943
+   6 gamma_L       1.8646997647   +15.1820   +15.1937   +13.7128
+   7 1/gamma_L     0.5362793619   -10.0408   -10.0486   -10.7678
+   8 e^eta         1.8543413858   +14.9853   +14.9969   +13.5530
+   9 e^-eta        0.5392750265    -9.9839    -9.9917   -10.7026
+  10 cosh^2 eta    1.4323498824    +6.9729    +6.9783    +6.6557
+  11 1+beta^2      1.3018465584    +4.4951    +4.4985    +4.3632
+  12 3/2           1.5000000000    +8.2574    +8.2638    +7.8136
+  13 3             3.0000000000   +36.7380   +36.7664   +28.7939
+  14 sqrt2         1.4142135624    +6.6286    +6.6337    +6.3418
+  15 sqrt3         1.7320508076   +12.6634   +12.6732   +11.6326
+  16 2/sqrt3       1.1547005384    +1.7012    +1.7025    +1.6830
+hits_D2_xC = 1
+  Treffer (MC): ['x_C/x_A']; linear: ['x_C/x_A']; R-Raum: ['x_C/x_A']
+rand_frac_D2_xC = 0.59425   (linear-sigma: 0.59385; Mittel Treffer je Zufallsliste 0.8820; Anteil >=1 Treffer 0.59425)
+
+### D3_xA
+q_obs_D3_xA = 1.11290490415906
+sigma_q_mc_D3_xA = 0.06339763620912
+sigma_q_lin_D3_xA = 0.06332503837650
+excl_q1_D3_xA: (x_nu - 1 x)/sigma_mc = +1.7809; linear +1.7829; R-Raum -1.8084; MC-Anteil jenseits 1x = 0.036624
+excl_q2_D3_xA: (x_nu - 2 x)/sigma_mc = -13.9926; linear -14.0086; R-Raum +12.5602; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.7809    -1.7829    -1.8084
+   2 2             2.0000000000   +13.9926   +14.0086   +12.5602
+   3 x_C/x_A       1.0417466473    -1.1224    -1.1237    -1.1338
+   4 cosh eta      1.1968082062    +1.3234    +1.3250    +1.3113
+   5 1/cosh eta    0.8355557681    -4.3748    -4.3798    -4.5346
+   6 gamma_L       1.8646997647   +11.8584   +11.8720   +10.8216
+   7 1/gamma_L     0.5362793619    -9.0954    -9.1058    -9.7895
+   8 e^eta         1.8543413858   +11.6950   +11.7084   +10.6860
+   9 e^-eta        0.5392750265    -9.0481    -9.0585    -9.7350
+  10 cosh^2 eta    1.4323498824    +5.0388    +5.0445    +4.8490
+  11 1+beta^2      1.3018465584    +2.9803    +2.9837    +2.9147
+  12 3/2           1.5000000000    +6.1058    +6.1128    +5.8270
+  13 3             3.0000000000   +29.7660   +29.8001   +23.6956
+  14 sqrt2         1.4142135624    +4.7527    +4.7581    +4.5840
+  15 sqrt3         1.7320508076    +9.7661    +9.7773    +9.0580
+  16 2/sqrt3       1.1547005384    +0.6593    +0.6600    +0.6567   TREFFER<=1
+hits_D3_xA = 1
+  Treffer (MC): ['2/sqrt3']; linear: ['2/sqrt3']; R-Raum: ['2/sqrt3']
+rand_frac_D3_xA = 0.64790   (linear-sigma: 0.64745; Mittel Treffer je Zufallsliste 1.0135; Anteil >=1 Treffer 0.64790)
+
+### D3_xB
+q_obs_D3_xB = 1.11298124906487
+sigma_q_mc_D3_xB = 0.06340222975194
+sigma_q_lin_D3_xB = 0.06332962721942
+excl_q1_D3_xB: (x_nu - 1 x)/sigma_mc = +1.7820; linear +1.7840; R-Raum -1.8095; MC-Anteil jenseits 1x = 0.036529
+excl_q2_D3_xB: (x_nu - 2 x)/sigma_mc = -13.9902; linear -14.0063; R-Raum +12.5585; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.7820    -1.7840    -1.8095
+   2 2             2.0000000000   +13.9903   +14.0064   +12.5585
+   3 x_C/x_A       1.0417466473    -1.1235    -1.1248    -1.1350
+   4 cosh eta      1.1968082062    +1.3221    +1.3237    +1.3101
+   5 1/cosh eta    0.8355557681    -4.3756    -4.3807    -4.5356
+   6 gamma_L       1.8646997647   +11.8563   +11.8699   +10.8199
+   7 1/gamma_L     0.5362793619    -9.0959    -9.1064    -9.7902
+   8 e^eta         1.8543413858   +11.6930   +11.7064   +10.6843
+   9 e^-eta        0.5392750265    -9.0487    -9.0590    -9.7357
+  10 cosh^2 eta    1.4323498824    +5.0372    +5.0430    +4.8476
+  11 1+beta^2      1.3018465584    +2.9788    +2.9823    +2.9134
+  12 3/2           1.5000000000    +6.1042    +6.1112    +5.8256
+  13 3             3.0000000000   +29.7627   +29.7968   +23.6936
+  14 sqrt2         1.4142135624    +4.7511    +4.7566    +4.5825
+  15 sqrt3         1.7320508076    +9.7642    +9.7754    +9.0564
+  16 2/sqrt3       1.1547005384    +0.6580    +0.6588    +0.6554   TREFFER<=1
+hits_D3_xB = 1
+  Treffer (MC): ['2/sqrt3']; linear: ['2/sqrt3']; R-Raum: ['2/sqrt3']
+rand_frac_D3_xB = 0.64800   (linear-sigma: 0.64755; Mittel Treffer je Zufallsliste 1.0135; Anteil >=1 Treffer 0.64800)
+
+### D3_xC
+q_obs_D3_xC = 1.06830668186043
+sigma_q_mc_D3_xC = 0.06085727583061
+sigma_q_lin_D3_xC = 0.06078758751173
+excl_q1_D3_xC: (x_nu - 1 x)/sigma_mc = +1.1224; linear +1.1237; R-Raum -1.1338; MC-Anteil jenseits 1x = 0.130036
+excl_q2_D3_xC: (x_nu - 2 x)/sigma_mc = -15.3093; linear -15.3269; R-Raum +13.6036; MC-Anteil jenseits 2x = 0.000000
+  Nr Kandidat              Wert    sig(MC)   sig(lin)     sig(R)   (sig MC/lin: (q_c-q_obs)/sigma_q; R: (R_obs-R(q_c x))/sigma_R)
+   1 1             1.0000000000    -1.1224    -1.1237    -1.1338
+   2 2             2.0000000000   +15.3095   +15.3270   +13.6036
+   3 x_C/x_A       1.0417466473    -0.4364    -0.4369    -0.4385   TREFFER<=1
+   4 cosh eta      1.1968082062    +2.1115    +2.1139    +2.0792
+   5 1/cosh eta    0.8355557681    -3.8245    -3.8289    -3.9470
+   6 gamma_L       1.8646997647   +13.0862   +13.1012   +11.8292
+   7 1/gamma_L     0.5362793619    -8.7422    -8.7522    -9.3829
+   8 e^eta         1.8543413858   +12.9160   +12.9308   +11.6907
+   9 e^-eta        0.5392750265    -8.6930    -8.7030    -9.3264
+  10 cosh^2 eta    1.4323498824    +5.9819    +5.9888    +5.7143
+  11 1+beta^2      1.3018465584    +3.8375    +3.8419    +3.7279
+  12 3/2           1.5000000000    +7.0935    +7.1017    +6.7177
+  13 3             3.0000000000   +31.7414   +31.7778   +24.8968
+  14 sqrt2         1.4142135624    +5.6839    +5.6904    +5.4423
+  15 sqrt3         1.7320508076   +10.9066   +10.9191   +10.0267
+  16 2/sqrt3       1.1547005384    +1.4196    +1.4212    +1.4055
+hits_D3_xC = 1
+  Treffer (MC): ['x_C/x_A']; linear: ['x_C/x_A']; R-Raum: ['x_C/x_A']
+rand_frac_D3_xC = 0.64790   (linear-sigma: 0.64745; Mittel Treffer je Zufallsliste 1.0175; Anteil >=1 Treffer 0.64790)
+
+--- Teil d: Genauigkeit (D1, Nenner x_A) ---
+rel_sigma_R_future = 0.00360555127546
+sigma_q_future = 0.01271757757243
+dx_nu_dR = -4.650782220200
+dev_q1_future = 7.513380402596   (heutiger Zentralwert gegen q = 1)
+  Nr Kandidat      |q_c-1|/sigma_q(Zukunft)    noetige rel. sigma_R fuer 3 sigma
+   2 2                              78.6313                            9.450343%
+   3 x_C/x_A                         3.2826                            0.394520%
+   4 cosh eta                       15.4753                            1.859905%
+   5 1/cosh eta                     12.9305                            1.554054%
+   6 gamma_L                        67.9925                            8.171709%
+   7 1/gamma_L                      36.4630                            4.382319%
+   8 e^eta                          67.1780                            8.073819%
+   9 e^-eta                         36.2274                            4.354009%
+  10 cosh^2 eta                     33.9962                            4.085854%
+  11 1+beta^2                       23.7346                            2.852553%
+  12 3/2                            39.3157                            4.725171%
+  13 3                             157.2627                           18.900685%
+  14 sqrt2                          32.5702                            3.914460%
+  15 sqrt3                          57.5621                            6.918131%
+  16 2/sqrt3                        12.1643                            1.461973%
+naechster Kandidat zu q = 1: x_C/x_A
+sep_nearest_future = 3.282594275701
+need_relR_3sigma = 0.00394520115799
+
+dx_nu_dK = -0.5298274583   (bei festem R_D1)
+DeltaK_lin = 0.00713759531419
+DeltaK_exact = 0.00724147765062   (K mit x_nu = x_A bei R_D1: 0.673908144317)
+
+--- Zusatz (nicht in der Vorab-Notiz): Grenzfall x_C/x_A mit D1 / Nenner x_A an der 1-sigma-Kante ---
+MC Saat 628 (massgeblich): |d_03| = 0.99998876  -> <= 1 (Treffer)
+linear: |d_03| = 1.00082114  -> > 1 (kein Treffer)
+MC mit den Saaten 1..40: x_C/x_A innerhalb 1 sigma in 6 von 40 Faellen
+
+--- PASS/FAIL Kriterium a (Kontrolle) ---
+PASS  x_A = 0.0395773407 gegen phi = 0.0395773407 (1e-8)
+PASS  x_B = 0.0395746259 gegen H213 0.03957463 (1e-8)
+PASS  x_nu(D1) = 0.04335903 gegen H213 0.043359 (2e-5)
+PASS  sigma x_nu lin = 0.002128 gegen H213 0.002128 (2e-5)
+PASS  delta_e volles Modell = 132.6377 gegen 132.6377 Grad (5e-5)
+PASS  q = 1 mit D1 bei 1.776 sigma (1,5 bis 2,1)
+PASS  q = 2 mit D1 bei 16.809 sigma (> 10)
+Bilanz: 7 PASS, 0 FAIL
+
+--- Kriterium b: Fakten ---
+b D1_xA: Kandidaten q != 1 innerhalb 1 sigma: 1 ['x_C/x_A']; q = 1 bei 1.776 sigma (Schwelle > 3); Zufallsanteil >= 1 Treffer: 0.5931 (Schwelle <= 0.05)
+b D1_xB: Kandidaten q != 1 innerhalb 1 sigma: 0 []; q = 1 bei 1.777 sigma (Schwelle > 3); Zufallsanteil >= 0 Treffer: 1.0000 (Schwelle <= 0.05)
+b D1_xC: Kandidaten q != 1 innerhalb 1 sigma: 1 ['x_C/x_A']; q = 1 bei 1.000 sigma (Schwelle > 3); Zufallsanteil >= 2 Treffer: 0.2177 (Schwelle <= 0.05)
+b D2_xA: Kandidaten q != 1 innerhalb 1 sigma: 1 ['2/sqrt3']; q = 1 bei 1.997 sigma (Schwelle > 3); Zufallsanteil >= 1 Treffer: 0.5929 (Schwelle <= 0.05)
+b D2_xB: Kandidaten q != 1 innerhalb 1 sigma: 1 ['2/sqrt3']; q = 1 bei 1.998 sigma (Schwelle > 3); Zufallsanteil >= 1 Treffer: 0.5930 (Schwelle <= 0.05)
+b D2_xC: Kandidaten q != 1 innerhalb 1 sigma: 1 ['x_C/x_A']; q = 1 bei 1.236 sigma (Schwelle > 3); Zufallsanteil >= 1 Treffer: 0.5942 (Schwelle <= 0.05)
+b D3_xA: Kandidaten q != 1 innerhalb 1 sigma: 1 ['2/sqrt3']; q = 1 bei 1.781 sigma (Schwelle > 3); Zufallsanteil >= 1 Treffer: 0.6479 (Schwelle <= 0.05)
+b D3_xB: Kandidaten q != 1 innerhalb 1 sigma: 1 ['2/sqrt3']; q = 1 bei 1.782 sigma (Schwelle > 3); Zufallsanteil >= 1 Treffer: 0.6480 (Schwelle <= 0.05)
+b D3_xC: Kandidaten q != 1 innerhalb 1 sigma: 1 ['x_C/x_A']; q = 1 bei 1.122 sigma (Schwelle > 3); Zufallsanteil >= 1 Treffer: 0.6479 (Schwelle <= 0.05)

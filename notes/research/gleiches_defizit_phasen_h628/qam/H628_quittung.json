@@ -1,0 +1,666 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "1799be07783bafcbd1c48b1293b4f300d273b6b29bb66b28d1231c830a60076abeb094e58618f8b16ea67d3d0d09526006bf4186245b5e1696aa40c5941dc8c3",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H628",
+  "files": [
+   {
+    "path": "notes/research/gleiches_defizit_phasen_h628/Ergebnis_H628_Gleiches_Defizit_Phasen.md",
+    "role": "ergebnis",
+    "sha256": "5820ec2e9a5c2610de89af18b6d72d5809d59a59aef000160404ae94b50924cd",
+    "found": "5820ec2e9a5c2610de89af18b6d72d5809d59a59aef000160404ae94b50924cd"
+   },
+   {
+    "path": "notes/research/gleiches_defizit_phasen_h628/Vorab_H628_Gleiches_Defizit_Phasen.md",
+    "role": "vorab",
+    "sha256": "8d430aca567d0aef3d7967a986bc7cea634172be612a852a0f7526727e1dcee5",
+    "found": "8d430aca567d0aef3d7967a986bc7cea634172be612a852a0f7526727e1dcee5"
+   },
+   {
+    "path": "notes/research/gleiches_defizit_phasen_h628/k903_out.txt",
+    "role": "output",
+    "sha256": "1f9c4ba4ff8840ffde7dbcc6e198885a025a6729f742037515568d17ad602f58",
+    "found": "1f9c4ba4ff8840ffde7dbcc6e198885a025a6729f742037515568d17ad602f58"
+   },
+   {
+    "path": "notes/research/gleiches_defizit_phasen_h628/k903_test_h628.py",
+    "role": "script",
+    "sha256": "454f5cbd3490aa3060f9bc26c118bd6bd0d059ce6cbb28bc5911ba821a41dc14",
+    "found": "454f5cbd3490aa3060f9bc26c118bd6bd0d059ce6cbb28bc5911ba821a41dc14"
+   },
+   {
+    "path": "notes/research/gleiches_defizit_phasen_h628/k903b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "c2b7cd97adbd794615f8c8e31946d0442936e9177628709ba1a7a2310a864864",
+    "found": "c2b7cd97adbd794615f8c8e31946d0442936e9177628709ba1a7a2310a864864"
+   },
+   {
+    "path": "notes/research/gleiches_defizit_phasen_h628/k903b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a56fe8b292b9163ce39b0e9f5051b595c749fa1311a6432fb2fd7926d4496f51",
+    "found": "a56fe8b292b9163ce39b0e9f5051b595c749fa1311a6432fb2fd7926d4496f51"
+   },
+   {
+    "path": "notes/research/gleiches_defizit_phasen_h628/vergleich.json",
+    "role": "output",
+    "sha256": "5eebcd6643d55baa291b4adccb355ccf7d49d8c869cb507d638d9a02ba0404c7",
+    "found": "5eebcd6643d55baa291b4adccb355ccf7d49d8c869cb507d638d9a02ba0404c7"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: widerlegt nach Wortlaut der Vorab-Regel (b und c nicht erfüllt, „dasselbe relative Defizit“ q = 2 mit 16,8σ ausgeschlossen).",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/gleiches_defizit_phasen_h628/Ergebnis_H628_Gleiches_Defizit_Phasen.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teil a ganz (x",
+    "x_nu",
+    "1",
+    "78 sigma aus H213; q = 2 aus H299 T6)",
+    "Lage von q = 1",
+    "2",
+    "x_C/x_A",
+    "cosh eta",
+    "2/sqrt3 gegen q_obs vor der Rechnung überschlagen",
+    "Erwartung: b mit heutigen Daten nicht erfüllbar"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "x_A",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03957734070128",
+    "cross": "0.039577340701281",
+    "difference": "1.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_B",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03957462589512",
+    "cross": "0.039574625895124",
+    "difference": "4.000E-15",
+    "agree": true
+   },
+   {
+    "name": "x_C",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04122956198619",
+    "cross": "0.041229561986194",
+    "difference": "4.000E-15",
+    "agree": true
+   },
+   {
+    "name": "delta_e_deg",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "132.63772010702",
+    "cross": "132.63772010702",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "R_D1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.03001592990840",
+    "cross": "0.030015929908403",
+    "difference": "3.000E-15",
+    "agree": true
+   },
+   {
+    "name": "sigma_R_D1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.00045746976024",
+    "cross": "0.00045746976024058",
+    "difference": "5.800E-16",
+    "agree": true
+   },
+   {
+    "name": "x_nu_D1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04335903468482",
+    "cross": "0.043359034684820",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sigma_x_nu_lin_D1",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.00212772554148",
+    "cross": "0.0021277255414757",
+    "difference": "4.300E-15",
+    "agree": true
+   },
+   {
+    "name": "R_D2",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.02989686632289",
+    "cross": "0.029896866322888",
+    "difference": "2.000E-15",
+    "agree": true
+   },
+   {
+    "name": "sigma_R_D2",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.00046488238475",
+    "cross": "0.00046488238474573",
+    "difference": "4.270E-15",
+    "agree": true
+   },
+   {
+    "name": "x_nu_D2",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04391374015696",
+    "cross": "0.043913740156956",
+    "difference": "4.000E-15",
+    "agree": true
+   },
+   {
+    "name": "sigma_x_nu_lin_D2",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.00216976611055",
+    "cross": "0.0021697661105486",
+    "difference": "1.400E-15",
+    "agree": true
+   },
+   {
+    "name": "R_D3",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.02986857825568",
+    "cross": "0.029868578255675",
+    "difference": "5.000E-15",
+    "agree": true
+   },
+   {
+    "name": "sigma_R_D3",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.00053651497234",
+    "cross": "0.00053651497233717",
+    "difference": "2.830E-15",
+    "agree": true
+   },
+   {
+    "name": "x_nu_D3",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.04404581656003",
+    "cross": "0.044045816560030",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sigma_x_nu_lin_D3",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.00250623661875",
+    "cross": "0.0025062366187483",
+    "difference": "1.700E-15",
+    "agree": true
+   },
+   {
+    "name": "q_obs_D1_xA",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.09555199810119",
+    "cross": "1.0955519981012",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "sigma_q_lin_D1_xA",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.05376120537090",
+    "cross": "0.053761205370903",
+    "difference": "3.000E-15",
+    "agree": true
+   },
+   {
+    "name": "q_obs_D1_xB",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.09562715260341",
+    "cross": "1.0956271526034",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "q_obs_D1_xC",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.05164917103265",
+    "cross": "1.0516491710326",
+    "difference": "5.000E-14",
+    "agree": true
+   },
+   {
+    "name": "excl_q1_lin",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.7773410667037",
+    "cross": "1.7773410667033",
+    "difference": "4.000E-13",
+    "agree": true
+   },
+   {
+    "name": "excl_q2_lin",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "-16.8234323553394",
+    "cross": "-16.823432355337",
+    "difference": "2.400E-12",
+    "agree": true
+   },
+   {
+    "name": "qc01",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.00000000000000",
+    "cross": "1.0000000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin01",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "-1.777341066704",
+    "cross": "-1.7773410667033",
+    "difference": "7.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc02",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "2.00000000000000",
+    "cross": "2.0000000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin02",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "16.823432355340",
+    "cross": "16.823432355338",
+    "difference": "2.000E-12",
+    "agree": true
+   },
+   {
+    "name": "qc03",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.04174664734003",
+    "cross": "1.0417466473400",
+    "difference": "3.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin03",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "-1.000821138402",
+    "cross": "-1.0008211384016",
+    "difference": "4.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc04",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.19680820617261",
+    "cross": "1.1968082061726",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin04",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.883443783912",
+    "cross": "1.8834437839119",
+    "difference": "1.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc05",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.83555576811927",
+    "cross": "0.83555576811927",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin05",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "-4.836130964479",
+    "cross": "-4.8361309644785",
+    "difference": "5.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc06",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.86469976472421",
+    "cross": "1.8646997647242",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin06",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "14.306743335026",
+    "cross": "14.306743335024",
+    "difference": "2.000E-12",
+    "agree": true
+   },
+   {
+    "name": "qc07",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.53627936192071",
+    "cross": "0.53627936192071",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin07",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "-10.402903586742",
+    "cross": "-10.402903586741",
+    "difference": "1.000E-12",
+    "agree": true
+   },
+   {
+    "name": "qc08",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.85434138583894",
+    "cross": "1.8543413858389",
+    "difference": "4.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin08",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "14.114069476361",
+    "cross": "14.114069476360",
+    "difference": "1.000E-12",
+    "agree": true
+   },
+   {
+    "name": "qc09",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.53927502650629",
+    "cross": "0.53927502650629",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin09",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "-10.347181908537",
+    "cross": "-10.347181908536",
+    "difference": "1.000E-12",
+    "agree": true
+   },
+   {
+    "name": "qc10",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.43234988236211",
+    "cross": "1.4323498823621",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin10",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "6.264701134161",
+    "cross": "6.2647011341605",
+    "difference": "5.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc11",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.30184655836262",
+    "cross": "1.3018465583626",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin11",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "3.837238373623",
+    "cross": "3.8372383736228",
+    "difference": "2.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc12",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.50000000000000",
+    "cross": "1.5000000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin12",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "7.523045644318",
+    "cross": "7.5230456443174",
+    "difference": "6.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc13",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "3.00000000000000",
+    "cross": "3.0000000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin13",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "35.424205777384",
+    "cross": "35.424205777380",
+    "difference": "4.000E-12",
+    "agree": true
+   },
+   {
+    "name": "qc14",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.41421356237310",
+    "cross": "1.4142135623731",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "siglin14",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "5.927351555336",
+    "cross": "5.9273515553353",
+    "difference": "7.000E-13",
+    "agree": true
+   },
+   {
+    "name": "qc15",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.73205080756888",
+    "cross": "1.7320508075689",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin15",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "11.839370138309",
+    "cross": "11.839370138308",
+    "difference": "1.000E-12",
+    "agree": true
+   },
+   {
+    "name": "qc16",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.15470053837925",
+    "cross": "1.1547005383793",
+    "difference": "5.000E-14",
+    "agree": true
+   },
+   {
+    "name": "siglin16",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "1.100208595957",
+    "cross": "1.1002085959570",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sigma_q_future",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.01271757757243",
+    "cross": "0.012717577572430",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "dx_nu_dR",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-4.650782220200",
+    "cross": "-4.6507822187283",
+    "difference": "1.472E-9",
+    "agree": true
+   },
+   {
+    "name": "dev_q1_future",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "7.513380402596",
+    "cross": "7.5133804025949",
+    "difference": "1.100E-12",
+    "agree": true
+   },
+   {
+    "name": "sep_nearest_future",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "3.282594275701",
+    "cross": "3.2825942757000",
+    "difference": "1.000E-12",
+    "agree": true
+   },
+   {
+    "name": "need_relR_3sigma",
+    "rel": "1E-9",
+    "abs": "0",
+    "main": "0.00394520115799",
+    "cross": "0.0039452011592432",
+    "difference": "1.253E-12",
+    "agree": true
+   },
+   {
+    "name": "dx_nu_dK",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "-0.5298274583",
+    "cross": "-0.52982745787994",
+    "difference": "4.201E-10",
+    "agree": true
+   },
+   {
+    "name": "DeltaK_exact",
+    "rel": "1E-8",
+    "abs": "0",
+    "main": "0.00724147765062",
+    "cross": "0.0072414776506199",
+    "difference": "1.000E-16",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/gleiches_defizit_phasen_h628/Ergebnis_H628_Gleiches_Defizit_Phasen.md": "4f3edd8",
+    "notes/research/gleiches_defizit_phasen_h628/Vorab_H628_Gleiches_Defizit_Phasen.md": "db7bb69",
+    "notes/research/gleiches_defizit_phasen_h628/k903_out.txt": "e9c7807",
+    "notes/research/gleiches_defizit_phasen_h628/k903_test_h628.py": "e9c7807",
+    "notes/research/gleiches_defizit_phasen_h628/k903b_gegenprobe.wl": "e9c7807",
+    "notes/research/gleiches_defizit_phasen_h628/k903b_out.txt": "e9c7807",
+    "notes/research/gleiches_defizit_phasen_h628/vergleich.json": "e9c7807"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "f5ad2825f114c75865792f7bd00fd297646c8ce544f596db810218e3b9fc68e047cf9125ad9ec6994937d68b2aa6ba30cbb7189a2becfe07fcda0ad8fa5bf0b3",
+ "set_premises": [],
+ "receipt_hash": "c0cfc2e6fc9367a7a3afd6d1806f56cca7f163fbf1eb0f83190948820885c52e8f7cfbe453146da89865d558821e0893daa9e2c89dbd340d7a1db905db35841a"
+}

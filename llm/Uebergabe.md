@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 22.12.2026 · H628 (k903), Runde v5-r145 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet 5.6, Subagenten; Gegenprobe in Wolfram über MCP; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H628 (Wahl des Autors: „Gleiches Defizit bei δ_e und δ_ν“) **widerlegt** nach Wortlaut der Vorab-Regel (a erfüllt, b und c nicht erfüllt). x_ν/x = 1,0956 ± 0,0538: q = 1 bei 1,78σ, q = 2 mit 16,8σ ausgeschlossen, kein Maß ausgezeichnet. Vorab db7bb69, Rechnung e9c7807, Ergebnis 4f3edd8. Seed-Liste gleich (6/1/8), S3 bleibt Setzung, Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (61 Vergleiche), Runde v5-r145 (`sec:v5-r145-equal-deficit-lepton-phases`, ohne eigene Rechnung, LaTeX nicht gebaut), Ordner `notes/research/v5_r145_gleiches_defizit_phasen/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR gegen main als „ready for review“, nicht gemergt. Issues nicht nachgezogen. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Nächste freie Nummern:** H629, k904, v5-r146 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Möglicher nächster Schritt:** die Folgetests der Ergebnis-Notiz, nicht begonnen: (1) welches Defizit gehört in den Re-Sektor: φ der ungestörten Form oder das des vollen Modells; (2) Vorhersage für JUNO festschreiben (R für q = 1 mit x_A und mit x_C als zwei getrennte Zeilen), vor der Messung.
+
 ## 22.12.2026 · H627 (k902), Runde v5-r144 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Kriterien und Urteil; Bestandssuche, Rechnung, Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki) Claude Sonnet, Subagenten; Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
