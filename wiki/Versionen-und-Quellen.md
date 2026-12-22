@@ -254,3 +254,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (15.12.2026, sechsundvierzigster Nachtrag):** Auch die Companion-Runde v5-r128 (H618, Grund für d = 2 der Zählfläche von M; keine neue Vorhersage, Register v5.14.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.14.0.
 
 **Quellstand nach der Veröffentlichung (21.12.2026, v5-r138):** Die Companion-Runde v5-r138 (H620, Hälfte der Paarüberlappung und Kopienschritt; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
+
+**Quellstand nach der Veröffentlichung (22.12.2026, v5-r139):** Die Companion-Runde v5-r139 (H621, Wandtiefe als Winkel; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
