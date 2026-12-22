@@ -17274,3 +17274,71 @@ H623 compares pure numbers; no frame map enters.
 The Seed list is unchanged (6 numbers, 1 bit, 8 settings). \(\beta_{\mathrm{sym}}\) stays the counting postulate, \(\varphi\) a measured number,
 \(\tfrac12\ln3\) an alternative reading. OP1 to OP5, C5 and C6/T2 remain open.
 The articles stay at the state of v5.16.0.
+\clearpage
+\section*{v5-r141 Lambda from a horizon balance}
+\addcontentsline{toc}{section}{v5-r141 Lambda from a horizon balance}
+\label{sec:v5-r141-lambda-horizon-balance}
+
+\paragraph{Purpose.}
+Test H624 asks whether a balance at a cosmological horizon fixes the sign \(\Lambda>0\) and an epoch with \(\Omega_M=\beta_{\mathrm{sym}}^2\)
+without setting the epoch. It is recorded here as it stands. The layer contains no computation of its own.
+No new data enter, no row of the register moves and no Seed-list entry falls.
+Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r141 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r141.1: Does a horizon balance fix \(\Lambda>0\) and the epoch \(\Omega_M=\beta_{\mathrm{sym}}^2\)? (H624)}
+\label{subsec:v5-r141-h624}
+
+\paragraph{Test H624 / v5-r141.1 (k899, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak lambda\_\allowbreak horizontbilanz\_\allowbreak h624/}; advance note commit b22fdb1 before the calculation, result commit c49ee37, cross-check added afterwards; 22 December 2026). Refuted by the wording of the advance rule (a met and not blind, b and c not met, d without a find).}
+Set-up: flat Friedmann cosmology with dust and \(\Lambda\) (no radiation), \(8\pi G/3=c=1\), \(H_\Lambda=1\),
+\(u=a/a_\Lambda\), \(x=\Omega_M=1/(1+u^3)\), \(H=(1-x)^{-1/2}\), with the Hubble, event and particle horizons \(1/H\),
+\(R_E=u\int_u^\infty dv/\sqrt{v^4+v}\), \(R_P=u\int_0^u dv/\sqrt{v^4+v}\). Target \(\beta_{\mathrm{sym}}^2=0.301846558\),
+tolerance \(5\cdot10^{-4}\), catalogue of ten horizon conditions fixed in advance.
+\emph{Pre-registered criteria:} H624a (not blind): the identities below; H624b (blind for seven of the values): at least one catalogue
+condition has a solution within the tolerance of \(\beta_{\mathrm{sym}}^2\); H624c (blind): a passage of the corpus carries such a balance;
+H624d (blind, backward search, not part of the verdict): eight quantities at \(x=\beta_{\mathrm{sym}}^2\) against a fixed list of numbers.
+
+\emph{Result.}
+\textbf{(a) met (exact, not blind, textbook):} on the Hubble sphere \(E_M/(T_HS_H)=\Omega_M\), so a balance
+``\(E_M=\beta^2TS\)'' is \(\Omega_M=\beta^2\) in another notation.
+The first law \(-dE=T\,dS\) at the apparent horizon is equivalent to \(\dot H=-4\pi G(\rho+p)\); integration gives
+\(H^2=8\pi G\rho/3+C\), and \(\Lambda=3C\) is a constant of integration without a fixed sign or value.
+With dust an event horizon exists for \(C>0\) and not for \(C=0\).
+\textbf{(b) not met:} no catalogue value lies within the tolerance. The nearest is \(Ht=1\) at \(x=0.262875\), \(0.0390\) away.
+The other values are \(q=0\): \(2/3\); \(\rho_M=\rho_\Lambda\): \(1/2\); \(R_P=R_E\): \(8/9\); maximal \(dS_E/dt\): \(0.997468\);
+\(xH^2R_E^2=1\): \(0.556084\); \(xH^2R_P^2=1\): \(0.002793\); \(t=R_E\): \(0.194635\); \(R_E^2=\tfrac12\): \(0.883940\).
+Of \(5000\) random targets in \([0.2,0.4]\), \(27\) have a catalogue value within the tolerance.
+\textbf{(c) not met (blind):} no passage of the corpus defines a horizon with a flux or entropy balance, and the OP5 run has no event horizon.
+\textbf{(d) no find:} none of the eight quantities lies within \(10^{-3}\) of a listed number; \(7.9\,\%\) of random \(x\) have such a hit.
+
+\emph{Defect of the advance note.}
+Condition B6 (maximal matter energy inside \(R_E\)) is empty: it would require \(HR_E-1=HR_E\). The matter inside the event horizon
+decreases at all times. Six conditions, not seven, were counted blind.
+
+\paragraph{Post hoc (not a finding of the advance rule).}
+\(R_P=R_E\) holds exactly at \(x=8/9\), that is \(u=\tfrac12\): with \(t=1/v\) both integrals become elliptic integrals on
+\(y^2=t^3+1\), where twice the point \((2,3)\) is \((0,1)\). This is a property of the standard solution without relation to the corpus.
+
+\emph{Set, derived, renamed.}
+Derived: part (a) (exact) and the catalogue values (numerical). Set: the cosmology, the choice of the ten conditions, the tolerance,
+\(\beta_{\mathrm{sym}}^2\) as target, and the demand of an event horizon for \(\Lambda>0\). Determined backwards: nothing.
+The epoch in \(\Omega_M=\beta_{\mathrm{sym}}^2\) stays a set premise (Seed list, P6).
+
+\emph{Limits.}
+Only dust and \(\Lambda\), flat, only balances of standard thermodynamics at the three horizons; no proof that no other balance gives
+\(\beta_{\mathrm{sym}}^2\). A balance with dynamics of the model itself was not tested.
+
+\emph{Tools.}
+Python (7 PASS, 1 FAIL, the failure being criterion b; a first run with a wrong value of \(\gamma_L\) in part (d) is kept) and a Wolfram
+cross-check: part (a) symbolically, the values B3 to B5 and B7 to B10 and the eight quantities of part (d) equal in all printed digits;
+a QAM record with MMA receipt \texttt{continue} in the subfolder \texttt{qam/}.
+
+\paragraph{Frames and guards.}
+The calculation uses the comoving rest system of standard cosmology; \(\Omega_M\) is a ratio in one system and nothing is translated between frames.
+The Seed list is unchanged (6 numbers, 1 bit, 8 settings). OP1 to OP5, C5 and C6/T2 remain open; OP5 keeps the negative conclusion of v4.10.0-r56.
+The articles stay at the state of v5.16.0.
