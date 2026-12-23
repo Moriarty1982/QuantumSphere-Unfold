@@ -14,6 +14,7 @@ Der Test fragt, ob sich der in H640 zitierte Satz von Moreno (Theorem 3.3, alter
 - `k916_moreno_satz.py`, `k916_out.txt`, `k916_vektoren.json`: Hauptrechnung in Python, ihre Ausgabe und die an Wolfram übergebenen Vektoren.
 - `k916b_gegenprobe.wl`, `k916b_out.txt`: Wolfram-Gegenprobe und ihre Ausgabe (von Hand aus dem MCP-Werkzeug übertragen).
 - `k916d_vergleich.py`, `k916d_out.txt`, `vergleich.json`: Wertevergleich Python gegen Wolfram (60 Paare).
+- `qam/H641.qam`, `qam/H641_mml.json`, `qam/H641_quittung.json`: QAM-Akte und MMA-Quittung (prüfen mit `python -m qam.tools.htest_record verify notes/research/moreno_satz_h641`).
 - `k916_bild.py`, `k916_rho.png`: Bild und sein Skript.
 
 Der Rundentext steht in `../v5_r158_moreno_satz/rounds/v5_r158_round.tex` (Runde v5-r158, Label `sec:v5-r158-alternative-elements-doubling`).
