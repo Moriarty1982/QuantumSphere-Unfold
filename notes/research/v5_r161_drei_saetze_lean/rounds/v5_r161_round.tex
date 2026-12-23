@@ -1,0 +1,193 @@
+\clearpage
+\section*{v5-r161 Three theorems on the Cayley--Dickson tower, checked in Lean}
+\addcontentsline{toc}{section}{v5-r161 Three theorems on the Cayley--Dickson tower, checked in Lean}
+\label{sec:v5-r161-three-tower-theorems-lean}
+
+\paragraph{Purpose.}
+Test H644 follows the choice of the author of 23 December 2026 on the card after H643
+(Section~\ref{sec:v5-r160-wilmot-sedenion-automorphisms}): to check in Lean the theorem on the kinds of copies
+(Section~\ref{sec:v5-r157-copy-orbits-tower}), Moreno's theorem on alternative elements
+(Section~\ref{sec:v5-r158-alternative-elements-doubling}) and the theorem on the full automorphism group
+(Section~\ref{sec:v5-r159-full-automorphism-group-tower}), so that their proofs are not only read by model instances. The
+theorems are known (Moreno 2004, Brown 1967, Eakin and Sathaye 1990). This is a safeguard of earlier statements and no new
+physics. The layer records the result as it stands and contains no computation of its own. No new data enter, no row of the
+register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r161 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r161.1: Test and verdict (H644)}
+\label{subsec:v5-r161-h644}
+
+\paragraph{Test H644 / v5-r161.1 (k919, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak drei\_\allowbreak saetze\_\allowbreak lean\_\allowbreak h644/}; advance note with the skeleton of the 48 target statements commit c3636f0, before the first proof step; proofs, comparison script and CI step commit adc5586; samples and comparison file commit 03f08ed; 23 December 2026). Holds by the wording of the advance rule (a, b, c, d and e met). Partly blind.}
+
+\emph{Question.} The proofs of Theoremlets v5-r157.2, v5-r158.3 and v5-r159.3 had so far been read by model instances only.
+Does Lean check these theorems for all levels?
+
+\emph{Blindness.} Partial. Blind were: whether the proofs go through in Lean with the wording unchanged, whether an error or a
+gap of the written proofs becomes visible, whether the theorems hold over every formally real field and whether the build runs
+in the CI. Not blind are: the mathematics (the three theorems and their written proofs, since H640, H641 and H642); the 48
+target statements, which were formulated in Lean, type checked, evaluated on small levels and read against the theorems by two
+model instances before the advance note; and the numbers \(1,2,7\) and \(6,36,216\) (since H640). The expected verdict of the
+advance note was ``holds in part'', with \texttt{moreno\_\allowbreak hin}, \texttt{moreno\_\allowbreak B},
+\texttt{aut\_\allowbreak u} and \texttt{aut\_\allowbreak zerlegung} the most likely to stay open. That was wrong: all four are
+proved.
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (\emph{met}, block M) \texttt{moreno\_\allowbreak A} and \texttt{moreno\_\allowbreak B} are proved with unchanged
+wording, and so are the five other statements of the block (\texttt{adjungierte}, \texttt{flexibel},
+\texttt{assoz\_\allowbreak antisymm}, \texttt{moreno\_\allowbreak hin}, \texttt{moreno\_\allowbreak rueck}).
+\item[b.] (\emph{met}, block A) The ten main statements \texttt{aut\_\allowbreak zerlegung}, \texttt{aut\_\allowbreak
+eindeutig}, \texttt{hebe\_\allowbreak vertauscht}, \texttt{aut\_\allowbreak produkt}, \texttt{aut\_\allowbreak turm},
+\texttt{aut\_\allowbreak turm\_\allowbreak eindeutig}, \texttt{aut\_\allowbreak turm\_\allowbreak umkehr},
+\texttt{aut\_\allowbreak turm\_\allowbreak produkt}, \texttt{aut\_\allowbreak bahnen} and \texttt{aut\_\allowbreak sorten} are
+proved with unchanged wording, and so are the twelve other statements of the block.
+\item[c.] (\emph{met}, block S) The nine main statements \texttt{auf\_\allowbreak aut}, \texttt{auf\_\allowbreak relationen},
+\texttt{sorte\_\allowbreak wirkung}, \texttt{tWirk\_\allowbreak produkt}, \texttt{tWirk\_\allowbreak treu},
+\texttt{sorte\_\allowbreak iff}, \texttt{sorte\_\allowbreak treu}, \texttt{sorten\_\allowbreak zahlen} and
+\texttt{sortenZahl\_\allowbreak korrekt} are proved with unchanged wording, and so are the nine other statements of the block.
+\item[d.] (\emph{met}, cleanliness) 48 of 48 statements have the wording of the skeleton of commit c3636f0;
+\texttt{Basis.lean} (definitions only) is byte-identical to the skeleton; there is no new public declaration, no
+\texttt{sorry}, no \texttt{admit}, no \texttt{native\_decide} and no new axiom. Each of the 48 statements is elaborated anew at
+a neutral place from the wording of the skeleton and filled with the finished theorem (48 \texttt{example}, without errors).
+\texttt{\#print axioms} shows for all 48 only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} or a subset of
+them. The CI run \texttt{lean} checks wording and axioms in a step of its own and is green. On the form see the deviations in
+v5-r161.3.
+\item[e.] (\emph{met}, satisfiability) \texttt{turmsaetze\_\allowbreak erfuellbar} is proved, with the witness
+\(\mathbb Q(\sqrt3)\), \(h=\tfrac12\), \(w=\sqrt3\). So the hypotheses of the theorems are not empty.
+\item[f.] (finding on the proofs) While formalizing, \textbf{no error and no gap} became visible in the written proofs of
+H640, H641 and H642. No correction is needed. Several steps hold literally over \(\mathbb R\) only and are replaced in Lean by
+other arguments (v5-r161.2).
+\end{enumerate}
+
+\emph{Verdict.} \textbf{The test holds by the wording of the advance rule} (a, b, c, d and e met). The weakest point of the
+verdict: Lean checks the proofs, not whether the 48 statements say what the three theorems say. That has been judged by two
+model instances, not by a person. And the list ``not in Lean'' of the advance note still applies (v5-r161.3).
+
+\subsection*{v5-r161.2: What is now proven in Lean}
+\label{subsec:v5-r161-lean}
+
+All statements are over a field \(F\) of characteristic 0 that is formally real (a sum of squares of the coordinates is zero
+only for the zero vector), with \(h\) (\(2h=1\)) and, where \(\psi\) occurs, \(w\) (\(w^2=3\)). This is more general than
+\(\mathbb R\).
+
+\begin{center}
+\begin{tabular}{lp{0.52\textwidth}rrr}
+block & content & stmts & lines & private\\
+\hline
+M & Theoremlet v5-r158.3: for \(n\ge3\) and pure \(a,b\), \((a,b)\) is alternative in \(A_{n+1}\) exactly if \(a,b\) are
+alternative and linearly dependent (A); from \((a,x,b)=0\) for all \(x\) follows linear dependence (B). &
+7 & 1019 & 85\\
+A & Theoremlet v5-r159.3: for \(n\ge3\) every automorphism of \(A_{n+1}\) is uniquely
+\(\varepsilon^e\psi^c(g\oplus g)\); in the tower every automorphism of \(A_{k+3}\) is uniquely an element of \(\Sigma\) (list
+from \(S_3^k\)) times the lift of an automorphism of the octonions, with product rule and inversion; orbits of the copies under
+all automorphisms \(=\) orbits under \(\Sigma\). & 22 & 2370 & 167\\
+S & Theoremlet v5-r157.2, parts (1), (2) and first half of (3): the lifts are automorphisms with the \(S_3\) relations,
+\(\Sigma\) acts on the tuples as stated, faithfully, as \(S_3^k\); same kind exactly if the tuples lie in one orbit; number of
+kinds \(1,2,7\) for \(n=4,5,6\). & 18 & 1431 & 117\\
+E & the hypotheses are satisfiable (\(\mathbb Q(\sqrt3)\)) & 1 & 263 & 25\\
+\texttt{Basis} & definitions & 0 & 197 & 0
+\end{tabular}
+\end{center}
+
+Together 48 statements in 5280 lines under \texttt{formal/\allowbreak QSFormal/\allowbreak Turmsaetze/}, Lean core only (no
+Mathlib). The column ``private'' counts private auxiliary lemmas. The build takes about 75 seconds locally, of which about 45
+seconds are for \texttt{sorten\_\allowbreak zahlen} (\texttt{decide +kernel}).
+
+\paragraph{What is proved differently from the written proofs.}
+None of these points is an error of the text; over \(\mathbb R\) the written steps hold. Over \(F\) roots, normalization and
+order are missing.
+\begin{enumerate}
+\item Block M. The trace argument of Lemma v5-r158.6 (\(\sum_x|a\,e_x|^2=2^n|a|^2\), comparison of 4 with \(2^n\)) is
+replaced. The text uses an orthonormal basis of \(H^\perp\), which need not exist over \(F\). In Lean: on every level \(m\ge2\)
+there are two pure orthogonal units \(e,f\) with \(|ye|^2=|yf|^2=|y|^2\); from ``\(ax=0\) on \(H^\perp\)'' follows an equation
+\(|a|^2+|r_1|^2+|r_2|^2=0\), and formal reality gives \(a=0\). The hypothesis \(n\ge3\) enters because level \(n-1\ge2\) needs
+two such units. In (B) nothing is normalized; \(N=|a|^2\) stays a scalar \(\ne0\). Flexibility (Lemma v5-r158.5(a)) is proved
+over every commutative ring, without \(\tfrac12\). In (A), ``only if'', one needs \(1+\lambda^2\ne0\); over \(\mathbb R\) this
+is obvious and not written in the text, in Lean it comes from formal reality.
+\item Block A. Lemma v5-r159.4 characterizes pure elements by ``\(x^2\) is a negative multiple of \(1\)''. In Lean without an
+order: for pure \(x\), \(\varphi(x)=\xi 1+y\) with \(2\xi y=0\), and \(\xi\ne0\) contradicts injectivity. The normalization
+\(|z_0|=1\) in Lemmas v5-r159.7 and v5-r159.8 is replaced by scalars \((a,b)\ne0\) with
+\(b\,\varphi(p,0)_1=a\,\varphi(p,0)_2\); from this \(a\ne0\), \(t=b/a\) and \(t(3-t^2)=0\), so \(t\in\{0,w,-w\}\). The
+dimension argument in Lemma v5-r159.8 drops out; the bijectivity of \(g\) follows at the end from \(\varphi'=g\oplus g\).
+``Spans \(\mathrm{Im}\,A_n\)'' (Lemma v5-r159.5(c)) is an induction principle: what is closed under addition and holds for all
+pure alternative elements holds for all pure elements. Moreno's theorem is needed only for pairs of pure elements, part (B) not
+at all. Lemmas v5-r159.9 and v5-r159.10 (second proof for \(n=3\)) are not formalized and not needed.
+\item Block S. That lifts of different levels commute is proved directly on \(A_n\) (in the text through the injectivity of
+\(g\mapsto\Lambda_g\)). The action on the directions runs over recursive maps and \(\chi\) instead of the multicomplex maps
+\(\kappa_b,\mu_b\). Faithfulness: an element that acts trivially is the identity (induction, the top entry of the list checked
+on constant tuples), instead of through the normal form \(\gamma(s,\tau,A)\).
+\end{enumerate}
+
+\paragraph{Hypotheses stronger than needed.}
+No point makes a statement false; the statements stay as fixed in advance. \texttt{hc} (characteristic 0) is used in blocks M
+and A only for \(2\ne0\) and follows from formal reality. \texttt{moreno\_\allowbreak rueck} (``if'' in (A)) needs neither
+\(n\ge3\) nor formal reality. \texttt{aut\_\allowbreak eindeutig} needs only \(n\ge1\) instead of \(n\ge3\).
+\texttt{aut\_\allowbreak isometrie}, \texttt{hebe\_\allowbreak aut}, \texttt{hebe\_\allowbreak vertauscht},
+\texttt{aut\_\allowbreak produkt}, \texttt{aut\_\allowbreak turm\_\allowbreak umkehr} and \texttt{aut\_\allowbreak
+turm\_\allowbreak produkt} do not need formal reality. Block S needs neither characteristic 0 nor formal reality, only
+\(2h=1\), \(w^2=3\) and in three places \(3\ne0\). \texttt{auf\_\allowbreak ordnung} says only \(\psi\ne1\); with \(\psi^3=1\)
+from \texttt{auf\_\allowbreak relationen} this is order 3.
+
+Seen after the fact, as a consequence: the three theorems hold over every formally real field of characteristic 0 with
+\(\sqrt3\) (Moreno's theorem without \(\sqrt3\)), not only over \(\mathbb R\). This was open in the advance note and is a side
+result, not a criterion of its own.
+
+\subsection*{v5-r161.3: Not in Lean, checks, deviations, status}
+\label{subsec:v5-r161-checks}
+
+\paragraph{Not in Lean from the outset (as in the advance note).}
+The formula for \(p\otimes v\) with arbitrary \(v\) (part (1)); the group \(\Gamma_k\) and \(\Sigma_n\cong\Gamma_k\); the
+criterion (3) with supports and affine functions (in Lean stands ``same kind exactly if the tuples lie in one orbit''); the
+general counting formula (4) and the number 111 for level 7; part (5) (kind of the standard copy \(=\) copies made of
+alternative elements); \(\mathbb R\) itself; \(\Sigma\) as ``generated group'' (in Lean lists from \(S_3^k\)); Corollary
+v5-r158.9; Lemmas v5-r159.9 and v5-r159.10.
+
+\paragraph{Recomputation and comparison.}
+\texttt{k919\_\allowbreak lean\_\allowbreak eval.lean} evaluates the definitions of block S: \(1,2,7\) kinds and group order
+\(6,36,216\) for \(n=4,5,6\). These are the values of H640 (k915, Python, computed directly in the algebra). 6 of 6 value
+pairs agree. There is no Wolfram cross-check in this test: the task is a proof for all levels, and the numbers stand in Python
+and Wolfram since H640.
+
+\paragraph{Deviations and defects.}
+(1) Form of the additions (to d). The advance note allows additions as \texttt{private} or \texttt{local}. Added are 394 private
+auxiliary lemmas, private definitions, in \texttt{Erfuellbar.lean} a private structure \(\mathbb Q(\sqrt3)\) with instances
+(rebuilt from \texttt{Kopienturm/\allowbreak Koerper.\allowbreak lean}, private there), local macros and local syntax (in \texttt{Moreno.lean} and
+\texttt{Sorten.\allowbreak lean}), sections with \texttt{variable} for the auxiliary lemmas and in \texttt{Sorten.lean} twice
+\texttt{set\_\allowbreak option} \texttt{linter.\allowbreak unused\allowbreak Section\allowbreak Vars} \texttt{false} (a linter warning only, no effect on proofs). The sections and
+the linter option are neither \texttt{private} nor \texttt{local}; they introduce no declaration and change no target
+statement (the new elaboration of the 48 statements shows this). The result note counts d as met and names the deviation.
+(2) Assembly. The three core statements \texttt{aut\_\allowbreak u}, \texttt{aut\_\allowbreak zerlegung} and
+\texttt{aut\_\allowbreak eindeutig} were proved in a working file of their own and then inserted before \texttt{aut\_\allowbreak
+u} into \texttt{Automorphismen.lean} (auxiliary lemmas with the prefix \texttt{ak\_}). Only statements that stand earlier in
+the file are used there; the order of the file excludes a cycle, and Lean checks this.
+(3) Level 7. The number 111 for \(n=7\) is not evaluated in Lean. A trial with \texttt{\#eval sortenZahl 3} before the advance
+note ran 25 minutes without a result and was stopped. The advance note does not ask for the number.
+(4) The expected verdict was wrong.
+(5) Who proved. The proofs were written by model instances (Opus for blocks M, A and S, Sonnet for E) under the rules in
+\texttt{beweis\_\allowbreak auftrag/\allowbreak REGELN.md}. The Lean kernel checked them. Assembly, build of the whole chain,
+wording comparison and axiom check were run by the model that wrote the result note.
+
+\paragraph{Derived, set, post hoc.}
+\emph{Derived (proved in Lean):} the 48 statements, over every field with the hypotheses named. \emph{Set:} the translation of
+the theorems into the statements (automorphism as a map with five properties, \(S_3\) and \(\Sigma\) as data, copies as sets
+through \texttt{InO}, number of kinds through \texttt{sortenZahl}); the convention ``copy \(=O_v\)'' of H138 stays.
+\emph{Post hoc:} the list of hypotheses that are too strong and the consequence ``holds over every formally real field''.
+\emph{Not touched:} physics. The test safeguards the mathematics behind the number and the kinds of the copies. With it the
+contradiction with Wilmot's preprint (Section~\ref{sec:v5-r160-wilmot-sedenion-automorphisms}) is covered from our side by a
+machine-checked proof; Wilmot's text itself has not been read anew here.
+
+\paragraph{Limits and models.}
+No human has checked the statements or the proofs. Lean checks the proofs, not the agreement of the statements with the
+theorems; that was judged by two readers, both model instances (\texttt{gegenlesen/}). Models: Claude Fable 5.2 (cloud thread)
+for target statements, criteria and verdict; proofs by Opus model instances for blocks M, A and S and Sonnet for E;
+bookkeeping Claude Sonnet (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Frames and guards.}
+Pure algebra of the tower; no frame is involved and no measured values enter. The register of v5.16.0 is unchanged. The Seed
+list is unchanged (6 numbers, 1 bit, 8 settings); no entry could fall. OP1 to OP5 remain open. The articles stay at the state
+of v5.16.0. Nothing is published.
