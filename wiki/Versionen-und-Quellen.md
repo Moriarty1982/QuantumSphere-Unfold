@@ -294,3 +294,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (23.12.2026, v5-r157):** Die Companion-Runde v5-r157 (H640, die Sorten von Kopien im Turm als Satz mit Beweis; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
 
 **Quellstand nach der Veröffentlichung (23.12.2026, v5-r158):** Die Companion-Runde v5-r158 (H641, Morenos Satz über alternative Elemente mit eigenem Beweis; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
+
+**Quellstand nach der Veröffentlichung (23.12.2026, v5-r159):** Die Companion-Runde v5-r159 (H642, die volle Automorphismengruppe im Turm mit eigenem Beweis; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).

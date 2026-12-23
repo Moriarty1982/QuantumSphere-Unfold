@@ -310,3 +310,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 23.12.2026, v5-r157.** H640 (k915) als Runde v5-r157 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der Satz zu den Sorten von Kopien im Turm (1, 2, 7, 111, 561 431 für n = 4 bis 8) ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 23.12.2026, v5-r158.** H641 (k916) als Runde v5-r158 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der eigene Beweis von Morenos Satz über alternative Elemente ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 23.12.2026, v5-r159.** H642 (k917) als Runde v5-r159 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der eigene Beweis des Satzes über die volle Automorphismengruppe ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.

@@ -89,7 +89,9 @@ Der Weg in einem Satz je Schritt:
   zweiter Beweis gekennzeichnet; gesagt, wo F1 eingeht (schon in Lemma .5(c)); Satz v5-r157.2 in die Liste der Hilfsmittel;
   ein Halbsatz zu „g vertauscht mit der Konjugation“ in Lemma .7; ein Satz zu Im 𝕆 = ⊕U_λ in Lemma .10. Vor dem Gegenlesen
   hatte ich selbst drei Stellen nachgeschärft (hermitesche Form in Lemma .10, Eindeutigkeit in A, inneres direktes Produkt
-  in B). Die geänderten Stellen hat eine dritte Instanz gegen die Berichte gelesen (`gegenlesen/Gegenlesen_3_Aenderungen.md`).
+  in B). Die geänderten Stellen hat eine dritte Instanz gegen die Berichte gelesen (`gegenlesen/Gegenlesen_3_Aenderungen.md`): alle acht Änderungen richtig,
+  kein Fehler, keine Lücke, Lemma .8 für n = 3 neu hergeleitet. Von ihren drei weiteren Hinweisen zum Wortlaut sind zwei
+  eingearbeitet (wo F1 und Satz v5-r158.3 eingehen); diese letzten zwei Änderungen am Wortlaut sind nicht erneut gelesen.
 
 ## Zahlen
 
