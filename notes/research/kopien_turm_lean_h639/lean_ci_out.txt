@@ -1,0 +1,334 @@
+# Auszug aus dem CI-Lauf "lean" (Workflow lean-build.yml, Lauf 51265440267, Job 158357314017, "lake build (Mathlib cache)")
+# zum Commit e1c7b0e, 23.12.2026 06:24 bis 06:28 UTC. Zeitstempel und Farbcodes sind entfernt, sonst wörtlich.
+# Alle Schritte des Jobs endeten mit "success": No sorry, admit or native_decide in the sources; Set up Lean and fetch the
+# Mathlib cache; lake build; Axioms of the main statements; H639, wording and axioms of the pre-registered statements.
+
+## Schritt "lake build": Zeilen zu QSFormal.Kopienturm und Abschluss
+✔ [9052/9078] Built QSFormal.Kopienturm.Koerper (1.0s)
+✔ [9064/9078] Built QSFormal.Kopienturm (90s)
+✔ [9065/9078] Built QSFormal.Kopienturm.Grund (1.2s)
+✔ [9067/9078] Built QSFormal.Kopienturm.Tupel (891ms)
+✔ [9068/9078] Built QSFormal.Kopienturm.Struktur (1.4s)
+⚠ [9069/9078] Built QSFormal.Kopienturm.Vorzeichen (2.0s)
+warning: QSFormal/Kopienturm/Vorzeichen.lean:248:37: Variable name `ha` is not explicitly referenced.
+✔ [9070/9078] Built QSFormal.Kopienturm.Chi (3.0s)
+✔ [9071/9078] Built QSFormal.Kopienturm.Komponenten (1.2s)
+✔ [9072/9078] Built QSFormal.Kopienturm.Algebra (6.2s)
+⚠ [9073/9078] Built QSFormal.Kopienturm.Zaehlsatz (637ms)
+warning: QSFormal/Kopienturm/Zaehlsatz.lean:156:5: Variable name `h3` is not explicitly referenced.
+✔ [9074/9078] Built QSFormal.Kopienturm.Typ (3.3s)
+✔ [9075/9078] Built QSFormal.Kopienturm.Gesamt (371ms)
+✔ [9076/9078] Built QSFormal.Kopienturm.Ergaenzung (1.0s)
+Build completed successfully (9078 jobs).
+
+## Schritt "Axioms of the main statements": die zwölf für H639 ergänzten Zeilen (die 35 Zeilen aus H638 stehen unverändert davor)
+'QSFormal.Kopienturm.dirMul_basis_alle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.struktur_allgemein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_dirMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.zaehlsatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.alternativ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.iso_nur_gleiches_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.voraussetzungen_erfuellbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.hauptsatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kopien_nach_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.iso_iff_gleiches_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kopien_bijektion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.hauptsatz_voll' depends on axioms: [propext, Classical.choice, Quot.sound]
+# Zeilen dieses Schritts zu QSFormal.Kopienturm: 47 (35 aus H638, 12 neu). Im ganzen Schritt stehen 87 Aussagen aller
+# Dateien unter QSFormal (77 mit Axiomen, 10 ohne); keine hängt an einem anderen Axiom als propext, Classical.choice, Quot.sound.
+
+## Schritt "H639, wording and axioms of the pre-registered statements": vollständige Ausgabe
+k914: Wortlautvergleich der vorab festgeschriebenen Lean-Aussagen (H639)
+fertig:             formal/QSFormal/Kopienturm
+Gerüst:             notes/research/kopien_turm_lean_h639/geruest/QSFormal/Kopienturm
+Ergänzungsgerüst:   notes/research/kopien_turm_lean_h639/ergaenzung_geruest/QSFormal/Kopienturm
+
+[1] [hart] Jede Aussage des Gerüsts steht mit gleichem Wortlaut in der fertigen Datei
+  Struktur.lean: 10/10 unverändert
+  Vorzeichen.lean: 5/5 unverändert
+  Algebra.lean: 14/14 unverändert
+  Chi.lean: 12/12 unverändert
+  Komponenten.lean: 8/8 unverändert
+  Tupel.lean: 13/13 unverändert
+  Zaehlsatz.lean: 13/13 unverändert
+  Typ.lean: 7/7 unverändert
+  Koerper.lean: 1/1 unverändert
+  Gesamt.lean: 1/1 unverändert
+  Ergaenzung.lean: 17/17 unverändert
+
+[2] [hart] Keine öffentlichen Sätze ohne Gerüst
+  Anzahl: 0
+
+[3] [hart] Verbotene Wörter (auch in Kommentaren): sorry, admit, native_decide, axiom, unsafe, implemented_by, ofReduceBool
+  Grund.lean: 0
+  Struktur.lean: 0
+  Vorzeichen.lean: 0
+  Algebra.lean: 0
+  Chi.lean: 0
+  Komponenten.lean: 0
+  Tupel.lean: 0
+  Zaehlsatz.lean: 0
+  Typ.lean: 0
+  Koerper.lean: 0
+  Gesamt.lean: 0
+  Ergaenzung.lean: 0
+
+[4] [hart] Gleiche import-Zeilen in gleicher Reihenfolge
+  Dateien mit geänderten Importen: 0
+
+[5] [info] Sätze mit geändertem Doc-Kommentar
+  Struktur.lean: struktur_allgemein
+  Zaehlsatz.lean: zaehlsatz
+  Typ.lean: okt_kopie_iso
+  Typ.lean: iso_gleiches_r
+  Gesamt.lean: hauptsatz
+  Ergaenzung.lean: kreuz_im
+  Ergaenzung.lean: teil3
+  Ergaenzung.lean: hauptsatz_voll
+  Anzahl: 8
+
+[6] [info] Zusätze außerhalb von Beweisen (Zeilen in Spalte 0, die das Gerüst nicht hat)
+  Grund.lean: 0
+  Struktur.lean: 8
+    | attribute [local instance] gesetzeR_von_ring
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest
+    | Mit `Re(p q) = −⟨p, q⟩` (`re_mul_imag`) und `Im(p q) = p × q = ½(p q − q p)` (`kreuz_im`,
+    | Datei `Ergaenzung.lean`) ist das Teil 1 des Satzes; dass `K_n` bilinear ist, steht in
+    | `kern_add_links`, `kern_add_rechts`, `kern_smul_links`, `kern_smul_rechts` (ebenda). -/
+  Vorzeichen.lean: 0
+  Algebra.lean: 9
+    | attribute [local instance] gesetzeR_von_ring
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest
+    | section Okt
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Okt
+  Chi.lean: 2
+    | attribute [local instance] gesetzeR_von_ring
+    | local macro "cx_tupel" : tactic =>
+  Komponenten.lean: 0
+  Tupel.lean: 2
+    | private def woerter : Nat → List (List T4)
+    | private def gew (l : List T4) : Nat := (l.map gewicht).sum
+  Zaehlsatz.lean: 3
+    | also eineindeutig den Einträgen der Liste. Dass damit auch die Kopien als Teilräume `O_v`
+    | eineindeutig den Einträgen entsprechen (genau `4^R − 1` Kopien), braucht zusätzlich `InO_gerade`
+    | und `InO_skal` und steht in `kopien_bijektion` (Datei `Ergaenzung.lean`). -/
+  Typ.lean: 11
+    | attribute [local instance] gesetzeR_von_ring
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest
+    | `p ⊗ u` mit `|p|² |u|² = N`. -/
+    | Dass sie auch additiv und homogen ist, steht in `einb_add` und `einb_smul`
+    | (Datei `Ergaenzung.lean`). -/
+    | `(a, p) ↦ a + p ⊗ u` dieselbe Multiplikationstafel. Dass `a + p ⊗ u ↦ a + p ⊗ u'` damit ein
+    | linearer Isomorphismus ist (mit `el_inj`, `el_add`, `el_smul`), steht in `iso_iff_gleiches_r`
+    | (Datei `Ergaenzung.lean`). -/
+  Koerper.lean: 30
+    | @[ext] private structure Q3 where
+    | private instance (n : Nat) : OfNat Q3 n := ⟨⟨(n : Rat), 0⟩⟩
+    | private instance : NatCast Q3 := ⟨fun n => ⟨(n : Rat), 0⟩⟩
+    | private instance : IntCast Q3 := ⟨fun i => ⟨(i : Rat), 0⟩⟩
+    | private instance : Add Q3 := ⟨fun a b => ⟨a.x + b.x, a.y + b.y⟩⟩
+    | private instance : Sub Q3 := ⟨fun a b => ⟨a.x - b.x, a.y - b.y⟩⟩
+    | private instance : Neg Q3 := ⟨fun a => ⟨-a.x, -a.y⟩⟩
+    | private instance : Mul Q3 := ⟨fun a b => ⟨a.x * b.x + 3 * (a.y * b.y), a.x * b.y + a.y * b.x⟩⟩
+    | private instance : SMul Nat Q3 := ⟨fun n a => ⟨(n : Rat) * a.x, (n : Rat) * a.y⟩⟩
+    | private instance : SMul Int Q3 := ⟨fun i a => ⟨(i : Rat) * a.x, (i : Rat) * a.y⟩⟩
+    | private def Q3.norm (a : Q3) : Rat := a.x * a.x - 3 * (a.y * a.y)
+    | private instance : Inv Q3 := ⟨fun a => ⟨a.x / a.norm, -(a.y / a.norm)⟩⟩
+    | private instance : Div Q3 := ⟨fun a b => a * b⁻¹⟩
+    | private def Q3.npow (a : Q3) : Nat → Q3
+    | private instance : HPow Q3 Nat Q3 := ⟨Q3.npow⟩
+    | private def Q3.zpow (a : Q3) : Int → Q3
+    | private instance : HPow Q3 Int Q3 := ⟨Q3.zpow⟩
+    | @[simp] private theorem Q3.add_x (a b : Q3) : (a + b).x = a.x + b.x := rfl
+    | @[simp] private theorem Q3.add_y (a b : Q3) : (a + b).y = a.y + b.y := rfl
+    | @[simp] private theorem Q3.sub_x (a b : Q3) : (a - b).x = a.x - b.x := rfl
+    | @[simp] private theorem Q3.sub_y (a b : Q3) : (a - b).y = a.y - b.y := rfl
+    | @[simp] private theorem Q3.neg_x (a : Q3) : (-a).x = -a.x := rfl
+    | @[simp] private theorem Q3.neg_y (a : Q3) : (-a).y = -a.y := rfl
+    | @[simp] private theorem Q3.mul_x (a b : Q3) : (a * b).x = a.x * b.x + 3 * (a.y * b.y) := rfl
+    | @[simp] private theorem Q3.mul_y (a b : Q3) : (a * b).y = a.x * b.y + a.y * b.x := rfl
+    | @[simp] private theorem Q3.zero_x : (0 : Q3).x = 0 := rfl
+    | @[simp] private theorem Q3.zero_y : (0 : Q3).y = 0 := rfl
+    | @[simp] private theorem Q3.one_x : (1 : Q3).x = 1 := rfl
+    | @[simp] private theorem Q3.one_y : (1 : Q3).y = 0 := rfl
+    | private instance : Field Q3 where
+  Gesamt.lean: 11
+    | Diese Datei bindet zugleich alle Teile mit den 84 vorab festgeschriebenen Aussagen ein. Die nach
+    | der Vorab-Notiz ergänzten Aussagen stehen in `Ergaenzung.lean`.
+    | Eintrags ist; zwei Einträge auf derselben Geraden sind gleich; die Liste `oktonionische` der
+    | Lösungen zu den Tupeln ohne Null hat die Länge `3^R`; und `O_u` ist genau für die Tupel ohne Null
+    | alternativ.
+    | Die Aussage nennt `2h = 1` und `w² = 3` nicht ausdrücklich, und sie sagt nicht, dass die Liste
+    | `oktonionische` doppelfrei ist und in `loesungen` liegt. Das steht in `oktonionische_nodup` und
+    | `okt_teil`. Die Aussage `hauptsatz_voll` (Datei `Ergaenzung.lean`) nennt `2h = 1` und `w² = 3`
+    | und enthält dazu die Aufteilung nach `r`, die Isomorphietypen und die Produktregel. Die Liste
+    | `oktonionische` kommt dort nicht vor; Punkt 3 sagt dort für `r = R` dasselbe über die Liste der
+    | Lösungen zu den Tupeln mit `R` Zeichen ≠ 0. -/
+  Ergaenzung.lean: 16
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | `Im(p q) = ½(p q − q p)`, und so ist `p × q` im Satz definiert. -/
+    | end Fest
+    | section Fest2
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest2
+    | `μ ≠ 0` gibt, sodass jede Komponente von `χ(v)` zulässig ist (`Zulaessig`). Dass „zulässig“
+    | dasselbe heißt wie „liegt in `μ · {0, 1, ω, ω̄}`“, sagt erst `zulaessig_iff` (braucht `w² = 3`). -/
+    | 7. Produktregel: `M(u_s, u_t) = u_{s ⋆ t}` mit `s ⋆ t = conj(s t)` komponentenweise.
+    | In Punkt 3 ist `r` die Zahl der Komponenten ≠ 0 von `χ(u)`, in den Punkten 4 bis 6 die Zahl der
+    | Zeichen ≠ 0 des Tupels `t` mit `u = u_t` (`anzahlNN`). Dass beides dieselbe Zahl ist, folgt aus
+    | Punkt 3. Nicht in dieser Aussage stehen Teil 3 des Satzes als Kriterium (`abschluss_wirklich`,
+    | `teil3`), `λ² = R/r` (`loesung_norm`) und dass jedes `r ≤ R` vorkommt (`klassen_existenz`). -/
+
+    [hart] darunter keine öffentlichen Deklarationen außer Sätzen aus dem Gerüst
+  Anzahl: 0
+
+[7] [hart] Grund.lean ist byte-gleich
+  sha256 Gerüst: afca8088cdcbd4044e3b44dff34c42e0372d63727bdefa5f7dbebfef0bad1ed9
+  sha256 fertig: afca8088cdcbd4044e3b44dff34c42e0372d63727bdefa5f7dbebfef0bad1ed9
+
+Lean-Prüfdatei geschrieben: formal/H639Aussagen.lean (101 example)
+Lean-Axiomdatei geschrieben: formal/H639Axiome.lean (101 Aussagen)
+
+ZIEL_AUSSAGEN_GERUEST = 84
+ZIEL_AUSSAGEN_UNVERAENDERT = 84
+ZIEL_AUSSAGEN_GEAENDERT_ODER_FEHLEND = 0
+ZUSATZ_AUSSAGEN_GERUEST = 17
+ZUSATZ_AUSSAGEN_UNVERAENDERT = 17
+ZUSATZ_AUSSAGEN_GEAENDERT_ODER_FEHLEND = 0
+OEFFENTLICHE_AUSSAGEN_OHNE_GERUEST = 0
+VERBOTENE_WOERTER = 0
+IMPORTE_GEAENDERT = 0
+OEFFENTLICHE_ZUSATZDEKLARATIONEN = 0
+GRUND_IDENTISCH = 1
+KOMMENTARE_GEAENDERT = 8
+WEITERE_DATEIEN_UNGEPRUEFT = 0
+ERGEBNIS = OK
+'QSFormal.Kopienturm.eins_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.mul_add_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.mul_add_rechts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.dirMul_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.dirMul_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.dirMul_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kern_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kern_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.re_mul_imag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.struktur_allgemein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.dirMul_basis_alle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.bits_eq_popcount' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.ef_basis_alle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.p1a_alle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.p1c_alle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.InO_eins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.InO_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.InO_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.InO_gerade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.InO_skal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.produkt_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.abschluss_wirklich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.okt_alternativ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.einb_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.einb_bild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.alternativ_okt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.alternator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.el_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.einb_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.dirMul_eq_dagger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_mcMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_dagger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_dirMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chiInv_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_chiInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_stufe4' does not depend on any axioms
+'QSFormal.Kopienturm.chi_stufe5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_stufe6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.abschluss_komponenten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.zulaessig_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.wert_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.chi_loesung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.loesung_gleichung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.dirMul_selbst_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.produktregel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.produkt_tupel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.alle_length' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.alle_vollstaendig' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.alle_nodup' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.alleNN_length' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.alleNN_nodup' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.mem_alleNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.anzahlNN_le' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.anzahlNN_null' depends on axioms: [propext]
+'QSFormal.Kopienturm.klassen_existenz' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.zaehlung_nach_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.zahlen' does not depend on any axioms
+'QSFormal.Kopienturm.zahlen_okt' does not depend on any axioms
+'QSFormal.Kopienturm.aufteilung_stufe6' does not depend on any axioms
+'QSFormal.Kopienturm.loesung_null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.loesung_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.loesungen_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.loesungen_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.mem_loesungen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.gerade_hat_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.idempotent_eindeutig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kopien_genau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.loesung_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.oktonionische_length' depends on axioms: [propext, Quot.sound]
+'QSFormal.Kopienturm.oktonionische_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.mem_oktonionische' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.zaehlsatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.okt_kopie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.okt_kopie_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.okt_kopie_alternativ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.nicht_alternativ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.alternativ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.iso_gleiches_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.iso_nur_gleiches_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.voraussetzungen_erfuellbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.hauptsatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kern_add_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kern_add_rechts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kern_smul_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kern_smul_rechts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kreuz_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.el_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.el_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.einb_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.einb_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kopien_nach_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.iso_iff_gleiches_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.teil3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.eintrag_kopie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.kopien_bijektion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.okt_teil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSFormal.Kopienturm.stern_z3' depends on axioms: [propext]
+'QSFormal.Kopienturm.hauptsatz_voll' depends on axioms: [propext, Classical.choice, Quot.sound]
+k914: Axiome der vorab festgeschriebenen Lean-Aussagen (H639)
+Ausgabe:            formal/h639_axiome.log
+erlaubt:            propext, Classical.choice, Quot.sound
+
+[hart] Jede Aussage des Gerüsts kommt vor und hängt nur an erlaubten Axiomen
+   86 Aussagen: propext, Classical.choice, Quot.sound
+    9 Aussagen: propext, Quot.sound
+    4 Aussagen: (keine Axiome)
+    2 Aussagen: propext
+
+AXIOME_AUSSAGEN = 101
+AXIOME_FEHLEND = 0
+AXIOME_NICHT_ERLAUBT = 0
+AXIOME_ERGEBNIS = OK
