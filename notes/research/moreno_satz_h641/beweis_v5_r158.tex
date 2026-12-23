@@ -2,8 +2,9 @@
 \label{subsec:v5-r158-proof}
 
 \paragraph{What is used.}
-Only the doubling formula, Lemma v5-r155.3 and elementary linear algebra. The standard facts F1 and F2 of
-Section~\ref{sec:v5-r155-copy-count-tower-theorem}, Lemma v5-r155.5 and the literature are not used.
+For (A) and (B): only the doubling formula, Lemma v5-r155.3 and elementary linear algebra. The standard facts F1 and F2 of
+Section~\ref{sec:v5-r155-copy-count-tower-theorem}, Lemma v5-r155.5 and the literature are not used there.
+Corollary v5-r158.9 still uses F1 for the octonions, as stated in it.
 
 \paragraph{Notation.}
 \(A_k\) (\(k\ge0\)) is the tower with \((a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)\) and \(\overline{(a,b)}=(\bar a,-b)\);
@@ -17,7 +18,7 @@ is an \emph{alternative element} if \((xx)y=x(xy)\) for all \(y\in A_k\). In \(A
 \(u=(0,1)\), \(\tilde z=zu\) and \(D=\{(w_1,w_2):\ w_1,w_2\ \text{pure}\}=\{1,u\}^\perp\). Real multiples of \(1\) commute and
 associate with everything (Lemma v5-r155.3(a),(b)), so an associator vanishes if one entry is real.
 
-\paragraph{Theoremlet v5-r158.3 (alternative elements of a doubling; Moreno's Theorem 3.3).}
+\paragraph{Theoremlet v5-r158.3 (alternative elements of a doubling; (A) is Moreno's Theorem 3.3).}
 Let \(n\ge3\).
 \begin{enumerate}
 \item[(A)] For pure \(a,b\in A_n\), the element \((a,b)\) is an alternative element of \(A_{n+1}\) iff \(a\) and \(b\) are
@@ -55,7 +56,7 @@ For all \(k\ge0\) and \(x,y,z\in A_k\): (a) \((xy)x=x(yx)\); (b) \((x,y,z)=-(z,y
 \(b(bc)=(cb)b\).
 
 \paragraph{Proof.}
-(b) follows from (a) applied to \(x+z\), \(x\) and \(z\), since the associator is trilinear. (c) follows from (b):
+(b) follows from (a): \((x+z,y,x+z)=0\), \((x,y,x)=0\) and \((z,y,z)=0\), and the associator is trilinear. (c) follows from (b):
 \(0=(b,b,c)+(c,b,b)=(bb)c-b(bc)+(cb)b-c(bb)\), and \(bb=-|b|^2\) is real, so the first and the last term cancel.
 (a) Induction on \(k\); \(A_0=\mathbb R\) is associative. Assume (a), hence (b) and (c), for \(A_k\). As the associator
 vanishes if an entry is real, it suffices to take pure \(x,y\in A_{k+1}\): \(x=(a,b)\), \(y=(c,d)\) with pure \(a,c\in A_k\)
@@ -118,9 +119,9 @@ Hence \(X\) is an alternative element of \(A_{k+1}\) iff \(\mathcal A=-N\,\mathr
 
 \paragraph{Proof.}
 \(X\) is pure, so \(XX=-|X|^2=-N\) (Lemma v5-r158.4(c)). Further \(X(c,d)=(ac-\bar d\,b,\;da+b\bar c)\),
-\(\overline{da+b\bar c}=-a\bar d-cb\) and \(\overline{ac-\bar d\,b}=-\bar ca+bd\), so
+\(\overline{da+b\bar c}=-a\bar d-cb\) and \(\overline{ac-\bar d\,b}=-\bar c\,a+bd\), so
 \[
-X\big(X(c,d)\big)=\big(a(ac)-a(\bar d\,b)+(a\bar d)b+(cb)b,\;\;(da)a+(b\bar c)a-b(\bar ca)+b(bd)\big).
+X\big(X(c,d)\big)=\big(a(ac)-a(\bar d\,b)+(a\bar d)b+(cb)b,\;\;(da)a+(b\bar c)a-b(\bar c\,a)+b(bd)\big).
 \]
 By Lemma v5-r158.5(c), \((cb)b=b(bc)\) and \((da)a=a(ad)\). The first entry is
 \(\mathcal Ac+(a,\bar d,b)\). The second is \(\mathcal Ad+(b,\bar c,a)=\mathcal Ad-(a,\bar c,b)\) by Lemma v5-r158.5(b).
@@ -129,10 +130,10 @@ By Lemma v5-r158.5(c), \((cb)b=b(bc)\) and \((da)a=a(ad)\). The first entry is
 
 \paragraph{Proof of (B).}
 Let \(n\ge3\), and let \(a_0,b_0\in A_n\) be pure and linearly independent with \(S_{a_0,b_0}=0\); a contradiction is derived.
-\emph{Reduction.} Let \(V=\mathrm{span}\{a_0,b_0\}\). By Lemma v5-r158.5, \(S_{v,v}=0\) and \(S_{w,v}=-S_{v,w}\) for all
+\emph{Reduction.} Let \(V=\mathrm{span}\{a_0,b_0\}\). By Lemma v5-r158.5(a),(b), \(S_{v,v}=0\) and \(S_{w,v}=-S_{v,w}\) for all
 \(v,w\), and \(S_{v,w}\) is bilinear in \((v,w)\); so \(S_{v,w}=0\) for all \(v,w\in V\). \(V\) consists of pure elements and
 has dimension 2, so there is \(a\in V\) with \(a\perp u\) and \(|a|=1\); then \(a\in D\). Let \(b\in V\) with \(b\perp a\) and
-\(|b|=1\), and write \(b=b'+qu\) with \(b'\in D\) and \(q=\langle b,u\rangle\). So
+\(|b|=1\), and write \(b=b'+qu\) with \(q=\langle b,u\rangle\); then \(b'\in D\), as \(b\) is pure and \(b'\perp u\). So
 \[
 (a,x,b)=0\ \text{for all }x\in A_n,\qquad a\in D,\ |a|=1,\ b\perp a,\ |b|=1 .
 \]
@@ -153,7 +154,7 @@ orthogonal to \(u\); \(\langle\tilde a,1\rangle=\langle a,\bar u\rangle=0\), \(\
 \(a1=a\), \(aa=-1\), \(a\tilde a=-u\), \(au=\tilde a\), all of norm 1.
 \emph{Associators on \(H^\perp\).} Let \(x\in H^\perp\). Then \(x\in D\), \(x\perp a\) and \(x\perp\tilde a\). So \(ax\) is
 pure and \(xa=-ax\) (Lemma v5-r158.4(c)), and \(\langle ax,u\rangle=\langle x,\bar au\rangle=-\langle x,\tilde a\rangle=0\);
-hence \(ax\in D\) and \((ax)u=-u(ax)\). By Lemma v5-r158.7(e) with \((w,w')=(a,x)\): \(a(xu)=u(ax)\). So
+hence \(ax\in D\) and \((ax)u=-u(ax)\) (Lemma v5-r158.7(e)). By Lemma v5-r158.7(e) with \((w,w')=(a,x)\): \(a(xu)=u(ax)\). So
 \[
 (a,x,u)=(ax)u-a(xu)=-2\,u(ax).
 \]
@@ -166,7 +167,8 @@ Lemma v5-r158.7(e) with \((w,w')=(x,a)\), \(x\tilde a=u(xa)=-u(ax)\), and by Lem
 \emph{Conclusion.} For \(x\in H^\perp\):
 \(0=(a,x,b)=-s(a,x,\tilde a)+q(a,x,u)=2u\big(s\,a(ax)-q\,ax\big)\). Left multiplication by \(u\) is injective
 (\(u(uz)=-z\): by Lemma v5-r158.7(a), \(u(uz)=u(-\bar z_2,\bar z_1)=(-z_1,-z_2)\)). So \(s\,a(ax)=q\,ax\). Taking the inner
-product with \(ax\) and using that \(L_a\) is skew (Lemma v5-r158.4(b)) gives \(q\,|ax|^2=0\). If \(q\ne0\), then \(ax=0\).
+product with \(ax\) and using that \(L_a\) is skew (Lemma v5-r158.4(b)), so \(\langle a(ax),ax\rangle=0\), gives
+\(q\,|ax|^2=0\). If \(q\ne0\), then \(ax=0\).
 If \(q=0\), then \(s\ne0\) and \(a(ax)=0\), so \(|ax|^2=-\langle x,a(ax)\rangle=0\). In both cases
 \[
 ax=0\quad\text{for all }x\in H^\perp .

@@ -1,0 +1,200 @@
+== 1 Kontrollen der Implementierung
+PASS A3 Kompositionsalgebra |xy|=|x||y|
+  geordnete Nullteilerpaare e_i+-e_j in A4: 336 Beispiel (1, 10, 1, 4, 15, -1)
+PASS A4 hat Nullteiler dieser Form (168 Paare x 2 Ordnungen) | 336
+PASS L155.3 k=0: e_xe_y=+-e_(x^y)
+PASS L155.3 k=1: e_xe_y=+-e_(x^y)
+PASS L155.3 k=2: e_xe_y=+-e_(x^y)
+PASS L155.3 k=3: e_xe_y=+-e_(x^y)
+PASS L155.3 k=4: e_xe_y=+-e_(x^y)
+PASS L155.3 k=5: e_xe_y=+-e_(x^y)
+PASS L155.3 k=6: e_xe_y=+-e_(x^y)
+== 2 Lemmata 4-8, k=0..6, je 6000 Tripel (1500 zufaellig, 4500 boesartig)
+PASS L4a k=0
+PASS L4b k=0
+PASS L4c k=0
+PASS L5a k=0
+PASS L5b k=0
+PASS L5c k=0
+PASS (*) alle vier Faelle + voll k=0
+PASS L6 k=0
+PASS L8 k=0
+PASS L4a k=1
+PASS L4b k=1
+PASS L4c k=1
+PASS L5a k=1
+PASS L5b k=1
+PASS L5c k=1
+PASS (*) alle vier Faelle + voll k=1
+PASS L6 k=1
+PASS L8 k=1
+PASS L7a k=1
+PASS L7b k=1 | 6000 kommutieren
+PASS L7c k=1
+PASS L7d k=1
+PASS L7e k=1
+  ohne Voraussetzung k=1 (Zahl der Verletzungen): L7c w bel. 3544, L7d w bel. 3544, L7e w rein statt D 0, L7e w' rein 0, L5c b bel. 0, L4c p bel. 3542
+PASS L4a k=2
+PASS L4b k=2
+PASS L4c k=2
+PASS L5a k=2
+PASS L5b k=2
+PASS L5c k=2
+PASS (*) alle vier Faelle + voll k=2
+PASS L6 k=2
+PASS L8 k=2
+PASS L7a k=2
+PASS L7b k=2 | 1758 kommutieren
+PASS L7c k=2
+PASS L7d k=2
+PASS L7e k=2
+  ohne Voraussetzung k=2 (Zahl der Verletzungen): L7c w bel. 4531, L7d w bel. 4531, L7e w rein statt D 2652, L7e w' rein 2656, L5c b bel. 1960, L4c p bel. 2917
+PASS L4a k=3
+PASS L4b k=3
+PASS L4c k=3
+PASS L5a k=3
+PASS L5b k=3
+PASS L5c k=3
+PASS (*) alle vier Faelle + voll k=3
+PASS L6 k=3
+PASS L8 k=3
+PASS L7a k=3
+PASS L7b k=3 | 790 kommutieren
+PASS L7c k=3
+PASS L7d k=3
+PASS L7e k=3
+  ohne Voraussetzung k=3 (Zahl der Verletzungen): L7c w bel. 3186, L7d w bel. 3186, L7e w rein statt D 1886, L7e w' rein 1848, L5c b bel. 1929, L4c p bel. 2447
+PASS L4a k=4
+PASS L4b k=4
+PASS L4c k=4
+PASS L5a k=4
+PASS L5b k=4
+PASS L5c k=4
+PASS (*) alle vier Faelle + voll k=4
+PASS L6 k=4
+PASS L8 k=4
+PASS L7a k=4
+PASS L7b k=4 | 600 kommutieren
+PASS L7c k=4
+PASS L7d k=4
+PASS L7e k=4
+  ohne Voraussetzung k=4 (Zahl der Verletzungen): L7c w bel. 2302, L7d w bel. 2302, L7e w rein statt D 1792, L7e w' rein 2073, L5c b bel. 1571, L4c p bel. 1581
+PASS L4a k=5
+PASS L4b k=5
+PASS L4c k=5
+PASS L5a k=5
+PASS L5b k=5
+PASS L5c k=5
+PASS (*) alle vier Faelle + voll k=5
+PASS L6 k=5
+PASS L8 k=5
+PASS L7a k=5
+PASS L7b k=5 | 452 kommutieren
+PASS L7c k=5
+PASS L7d k=5
+PASS L7e k=5
+  ohne Voraussetzung k=5 (Zahl der Verletzungen): L7c w bel. 2022, L7d w bel. 2022, L7e w rein statt D 1493, L7e w' rein 1732, L5c b bel. 1660, L4c p bel. 1669
+PASS L4a k=6
+PASS L4b k=6
+PASS L4c k=6
+PASS L5a k=6
+PASS L5b k=6
+PASS L5c k=6
+PASS (*) alle vier Faelle + voll k=6
+PASS L6 k=6
+PASS L8 k=6
+PASS L7a k=6
+PASS L7b k=6 | 286 kommutieren
+PASS L7c k=6
+PASS L7d k=6
+PASS L7e k=6
+  ohne Voraussetzung k=6 (Zahl der Verletzungen): L7c w bel. 1718, L7d w bel. 1718, L7e w rein statt D 1402, L7e w' rein 1659, L5c b bel. 1562, L4c p bel. 1425
+== 3 Zwischengleichungen des Beweises von (B), |a|^2 mitskaliert
+PASS k=2 a(au)=-|a|^2u, (a,u,u)=0
+PASS k=2 (a,u,b')=u(ab')-(ab')u
+PASS k=2 H orthogonal, |au|=|a|
+PASS k=2 x in H^perp: ax in D, xa=-ax | 0 Faelle x!=0
+PASS k=2 (a,x,u)=-2u(ax)
+PASS k=2 (ax)a~=-u(a(ax)), a(xa~)=u(a(ax))
+PASS k=2 (a,x,a~)=-2u(a(ax))
+PASS k=2 (a,x,b)=2u(s a(ax)-q ax)
+PASS k=2 <a(ax),ax>=0
+  k=2: x nur in D statt H^perp verletzt (a,x,u)=-2u(ax) in 2447 Faellen; ax=0 mit a,x!=0 in 0 Faellen (Nullteiler)
+PASS k=3 a(au)=-|a|^2u, (a,u,u)=0
+PASS k=3 (a,u,b')=u(ab')-(ab')u
+PASS k=3 H orthogonal, |au|=|a|
+PASS k=3 x in H^perp: ax in D, xa=-ax | 3273 Faelle x!=0
+PASS k=3 (a,x,u)=-2u(ax)
+PASS k=3 (ax)a~=-u(a(ax)), a(xa~)=u(a(ax))
+PASS k=3 (a,x,a~)=-2u(a(ax))
+PASS k=3 (a,x,b)=2u(s a(ax)-q ax)
+PASS k=3 <a(ax),ax>=0
+  k=3: x nur in D statt H^perp verletzt (a,x,u)=-2u(ax) in 2896 Faellen; ax=0 mit a,x!=0 in 0 Faellen (Nullteiler)
+PASS k=4 a(au)=-|a|^2u, (a,u,u)=0
+PASS k=4 (a,u,b')=u(ab')-(ab')u
+PASS k=4 H orthogonal, |au|=|a|
+PASS k=4 x in H^perp: ax in D, xa=-ax | 4792 Faelle x!=0
+PASS k=4 (a,x,u)=-2u(ax)
+PASS k=4 (ax)a~=-u(a(ax)), a(xa~)=u(a(ax))
+PASS k=4 (a,x,a~)=-2u(a(ax))
+PASS k=4 (a,x,b)=2u(s a(ax)-q ax)
+PASS k=4 <a(ax),ax>=0
+  k=4: x nur in D statt H^perp verletzt (a,x,u)=-2u(ax) in 2660 Faellen; ax=0 mit a,x!=0 in 315 Faellen (Nullteiler)
+PASS k=5 a(au)=-|a|^2u, (a,u,u)=0
+PASS k=5 (a,u,b')=u(ab')-(ab')u
+PASS k=5 H orthogonal, |au|=|a|
+PASS k=5 x in H^perp: ax in D, xa=-ax | 5048 Faelle x!=0
+PASS k=5 (a,x,u)=-2u(ax)
+PASS k=5 (ax)a~=-u(a(ax)), a(xa~)=u(a(ax))
+PASS k=5 (a,x,a~)=-2u(a(ax))
+PASS k=5 (a,x,b)=2u(s a(ax)-q ax)
+PASS k=5 <a(ax),ax>=0
+  k=5: x nur in D statt H^perp verletzt (a,x,u)=-2u(ax) in 2245 Faellen; ax=0 mit a,x!=0 in 310 Faellen (Nullteiler)
+PASS k=6 a(au)=-|a|^2u, (a,u,u)=0
+PASS k=6 (a,u,b')=u(ab')-(ab')u
+PASS k=6 H orthogonal, |au|=|a|
+PASS k=6 x in H^perp: ax in D, xa=-ax | 5380 Faelle x!=0
+PASS k=6 (a,x,u)=-2u(ax)
+PASS k=6 (ax)a~=-u(a(ax)), a(xa~)=u(a(ax))
+PASS k=6 (a,x,a~)=-2u(a(ax))
+PASS k=6 (a,x,b)=2u(s a(ax)-q ax)
+PASS k=6 <a(ax),ax>=0
+  k=6: x nur in D statt H^perp verletzt (a,x,u)=-2u(ax) in 1966 Faellen; ax=0 mit a,x!=0 in 301 Faellen (Nullteiler)
+== 4a (B) fuer festes a gegen ALLE b: Kern von b -> S_{a,b} exakt
+  n=2: 45 a; Kerndimension:Anzahl {4: 45}
+PASS n=2: Kern ganz A2 (S=0), n>=3 noetig, Verfahren findet Gegenbeispiele
+  n=3: 105 a; Kerndimension:Anzahl {2: 105}
+PASS n=3: Kern immer span(1,a), also kein Gegenbeispiel zu (B) mit diesen a
+  n=4: 281 a; Kerndimension:Anzahl {2: 281}
+PASS n=4: Kern immer span(1,a), also kein Gegenbeispiel zu (B) mit diesen a
+  n=5: 175 a; Kerndimension:Anzahl {2: 175}
+PASS n=5: Kern immer span(1,a), also kein Gegenbeispiel zu (B) mit diesen a
+== 4b Aus ab' in span(1,u), (a,a,b)=0, b perp 1,a folgt b in span(a~,u): Loesungsraum exakt 2-dimensional
+PASS n=3: 89 a | {(2, True): 89}
+PASS n=4: 265 a | {(2, True): 265}
+PASS n=5: 191 a | {(2, True): 191}
+== 4c float: min ueber b perp 1,a von ||S_{a,b}||_F^2 (|a|=|b|=1), minimiert ueber a
+  n=3: Startwerte 10, kleinster gefundener Wert 16.000000, groesster 16.000000
+PASS n=3: Minimum deutlich > 0
+  n=4: Startwerte 40, kleinster gefundener Wert 16.000000, groesster 16.000000
+PASS n=4: Minimum deutlich > 0
+  n=5: Startwerte 12, kleinster gefundener Wert 8.000000, groesster 16.000387
+PASS n=5: Minimum deutlich > 0
+== 4d Aus dem Beweis folgende Schranke: fuer b=-s a~+q u ist ||S||_F^2 >= 4 q^2 (2^n-4) + 4 s^2 sum|a(ax)|^2
+PASS n=3: Gleichheit exakt fuer alle a, s, q | kleinster normierter Wert 16.0000
+PASS n=4: Gleichheit exakt fuer alle a, s, q | kleinster normierter Wert 48.0000
+PASS n=5: Gleichheit exakt fuer alle a, s, q | kleinster normierter Wert 112.0000
+== 5 (A): (a,b) alternativ <=> a,b alternativ und abhaengig (direkt in A_{n+1})
+  n=2 (Kontrolle, Satz gilt dort nicht): 1300 Paare, 1300 alternativ, abh. aber nicht alternativ 0, Abweichungen 356
+PASS n=3 | 3700 Paare, 1048 alternativ, abh. aber nicht alternativ 0, Abweichungen 0
+PASS n=4 | 52276 Paare, 1024 alternativ, abh. aber nicht alternativ 552, Abweichungen 0
+PASS n=5 | 13200 Paare, 621 alternativ, abh. aber nicht alternativ 323, Abweichungen 0
+== 6 Folgerung 9: p(x)v, v = Koeffizienten; Kopien aus lauter alternativen Elementen
+PASS n=4: 3 Kopien, 3 aus lauter alternativen Elementen (float), alle mit vollem Traeger | 3^(n-3)=3
+PASS n=5: 15 Kopien, 9 aus lauter alternativen Elementen (float), alle mit vollem Traeger | 3^(n-3)=9
+PASS n=6: 255 Kopien, 27 aus lauter alternativen Elementen (float), alle mit vollem Traeger | 3^(n-3)=27
+== Summe FAIL: 0
+
+real	7m15.718s
+user	7m18.605s
+sys	0m0.768s
