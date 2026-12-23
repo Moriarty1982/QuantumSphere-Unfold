@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 23.12.2026 · H642 (k917), Runde v5-r159 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Beweis und Urteil; Claude Sonnet (Subagent) für Rechnung, Gegenprobe, Runde, Wiki und Buchführung; Claude Opus als Gegenleser (Subagenten); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H642 (Wahl des Autors: Automorphismen ab Stufe 7 beweisen) **trägt nach Wortlaut der Vorab-Regel** (a, a′, b, c und d erfüllt); überwiegend nicht blind (blind nur 5376 und 10 752 der Ansage A2, die Dimensionen aus A1 als Rechnung, Gegenlesen und Gegenprobe). Für n ≥ 3 ist jeder Automorphismus von A_{n+1} eindeutig ε^e ψ^k (g ⊕ g), also Aut(A_{n+1}) ≅ Aut(A_n) × S₃; Aut(A_m) ≅ Aut(𝕆) × S₃^(m−3) für m ≥ 4; Teil 6 aus H640 gilt ohne Zitat, die Zahl der Sorten hängt an keinem Zitat mehr. Python 79 PASS, 0 FAIL; Derivationen 14 auf den Stufen 3 bis 6; 1344, 2688, 5376, 10 752 Vorzeichen-Permutations-Automorphismen; Wolfram 128 von 128. Zwei Gegenleser ohne Fehler und ohne Lücke, geänderte Stellen von dritter Instanz gelesen. Nachträglich: Lemma .8 deckt n = 3 mit ab, Lemma .10 ist zweiter Beweis. Kein Mensch hat den Beweis geprüft, kein Lean; Brown und Eakin–Sathaye nicht gelesen, Wilmot-Preprint ungeklärt. Vorab 0a1b87b, Beweis 59f0f51/e6d17eb. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k917_automorphismen.png`, Runde v5-r159 (`sec:v5-r159-full-automorphism-group-tower`), Ordner `notes/research/v5_r159_automorphismen_turm/`, Seed-Liste, AGENTS.md, Wiki, QAM-Akte mit MMA-Quittung `continue`. Zweig `claude/project-thread-2qz5lb`, PR #1053. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H642, k917, v5-r159. **Nächste freie Nummern:** H643, k918, v5-r160 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Aus H640 weiter offen: Teile 1 bis 4 in Lean. Aus H642 offen: wo das Argument von Wilmot (arXiv:2512.07210) abweicht. Aus H641 offen: ob das Minimum von ρ mit wachsender Stufe weiter fällt.
+
 ## 23.12.2026 · H641 (k916), Runde v5-r158 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis, Vorab-Kriterien und Urteil; Claude Sonnet (Subagent, niedrige Rechenstufe) für Rechnung, Gegenprobe, Runde und Buchführung; Claude Opus 5.6 als Gegenleser 1 und 2 (Subagenten); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.
