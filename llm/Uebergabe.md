@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 23.12.2026 · H643 (k918), Runde v5-r160 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Rechnungsskripte und Urteil; Claude Sonnet (Subagent) für Runde, Wiki und Übergabe; Wolfram-Kern über MCP für die Gegenprobe. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H643 (Wahl des Autors: Wilmots Widerspruch klären) **trägt teilweise nach Wortlaut der Vorab-Regel** (a, b, c1, c2, d und e erfüllt, c3 nur zum Teil); teilweise blind (blind: partial, der Preprint war vor der Vorab-Notiz gelesen). Wilmots 3-Form definiert genau unsere Sedenionen; Derivationen Dimension 14; 21 der 84 gerechneten Elemente sind Derivationen; ψ mit reellem √3 lässt die 3-Form fest. Abweichung an drei Stellen: Bedingung φ(xy) = φ(x)φ(y) im Clifford-Produkt, „weak isomorphisms“ als Automorphismen gezählt, β als Pseudoskalar gelesen. c3: dim span(B49) = 42 statt 49. Nachträglich (k918c): alle 168 Elemente spannen so(7) ⊕ so(8) auf; „49 = dim(so(7) ⊕ so(8))“ ist Deutung. Python 17 PASS, 1 FAIL; Wolfram 31 von 31. Wilmots Sätze über Kalibrierungen in Cl(15) werden nicht bestritten; keine Berichtigung zu H642. Kein Mensch hat geprüft. Vorab 9b6a7b5. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k918_wilmot.png`, Runde v5-r160 (`sec:v5-r160-wilmot-sedenion-automorphisms`), Ordner `notes/research/v5_r160_wilmot_widerspruch/`, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR #1054. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H643, k918, v5-r160. **Nächste freie Nummern:** H644, k919, v5-r161 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Aus H640 weiter offen: Teile 1 bis 4 in Lean. Aus H643 nur genannt: die drei Sätze (Sorten, Moreno, Automorphismen) in Lean; die Schranken von ρ je Stufe als Satz.
+
 ## 23.12.2026 · H642 (k917), Runde v5-r159 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Beweis und Urteil; Claude Sonnet (Subagent) für Rechnung, Gegenprobe, Runde, Wiki und Buchführung; Claude Opus als Gegenleser (Subagenten); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.

@@ -1,0 +1,159 @@
+\clearpage
+\section*{v5-r160 Where Wilmot's sedenion result departs from the automorphism theorem}
+\addcontentsline{toc}{section}{v5-r160 Where Wilmot's sedenion result departs from the automorphism theorem}
+\label{sec:v5-r160-wilmot-sedenion-automorphisms}
+
+\paragraph{Purpose.}
+Test H643 follows the choice of the author of 23 December 2026 on the card after H642
+(Section~\ref{sec:v5-r159-full-automorphism-group-tower}): to clarify Wilmot's contradiction, that is, to read the preprint of
+2025 (G.~P.~Wilmot, ``Automorphisms of Sedenions'', arXiv:2512.07210v4) and to find the place where its result for the
+sedenions departs from Theoremlet v5-r159.3. The preprint was read as a text extract of the PDF (sections 1 to 5 and the
+appendix). The computation and the cross-check are recorded as they stand; the layer contains no computation of its own.
+This is a safeguard of an earlier statement and no new physics. No new data enter, no row of the register moves and no
+Seed-list entry falls. No correction of H642 follows. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r160 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r160.1: Question and reading}
+\label{subsec:v5-r160-h643}
+
+\paragraph{Test H643 / v5-r160.1 (k918, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak wilmot\_\allowbreak widerspruch\_\allowbreak h643/}; advance note commit 9b6a7b5, before every computation; 23 December 2026). Holds in part by the wording of the advance rule (a, b, c1, c2, d and e met, c3 only in part). Blind: partial.}
+
+\emph{Question.} Theoremlet v5-r159.3 gives \(\mathrm{Aut}(A_4)\cong\mathrm{Aut}(\mathbb O)\times S_3\), so the derivations of
+the sedenions have dimension 14. Theorem 8 of the preprint states that the automorphisms of the sedenions are given by an
+independent basis \(\Phi^{U(1)}+\Phi^{W}\), a ``rank 49 algebra'', rejects Brown's map \(\psi\) and disputes Brown's result
+\(\mathrm{Aut}(A_N)\cong\mathrm{Aut}(A_{N-1})\times S_3\). Where do the two results part, as a statement that can be
+recomputed?
+
+\emph{Reading of the preprint.} The sedenions stand there as a 3-form \(\Theta\) on \(\mathbb R^{15}\) (equation (9), 35 terms
+with signs). Candidates for automorphisms are elements \(\tfrac12(\pm e_{ij}\pm e_{kl}\pm e_{mn}\pm e_{op})\) of
+\(\mathrm{spin}(15)\) (Tables 11 to 15, four sign variants each). The condition (15) named for automorphisms is
+\(\varphi(xy)=\varphi(x)\varphi(y)\), and the preprint notes that every conjugation with an element of \(\mathrm{Pin}(n)\)
+satisfies it. A map that takes the calibration into another calibration is called a ``weak isomorphism'', and such pieces are
+counted in Theorem 8.
+
+\emph{Hypothesis of the advance note.} The contradiction is a difference of definition, not a counterexample to Theoremlet
+v5-r159.3.
+
+\emph{Blindness.} Partial. The preprint had been read before the advance note. Not blind were criterion b (the dimension 14
+had been in the corpus since H642) and the core of criterion d (\(\psi\) is proved to be an automorphism in H640 and H642), as
+well as the addendum in Section~\ref{subsec:v5-r160-post-hoc} (after the run k918, without an advance note). Blind were
+criterion a, the numbers in criterion c and everything in criterion e.
+
+\subsection*{v5-r160.2: Computation and criteria}
+\label{subsec:v5-r160-checks}
+
+\paragraph{Set-up.}
+\(W\) is \(\mathbb R^{16}\) with the product read off from \(\Theta\) (the factor \(\tfrac13\) omitted, \(e_i^2=-1\)). \(A_4\) is
+the tower of this corpus. A generator \(\tfrac12(s_1e_{ij}+s_2e_{kl}+s_3e_{mn}+s_4e_{op})\) becomes
+\(X=s_1R_{ij}+s_2R_{kl}+s_3R_{mn}+s_4R_{op}\), where \(R_{ij}\) rotates the plane \((i,j)\); its ``fourfold \(90^\circ\)
+rotation'' is \(g=\exp(\pm\tfrac{\pi}{2}X)\). In the sense used here an infinitesimal automorphism is \(X\in\mathrm{so}(15)\)
+with \(X\cdot\Theta=0\). The set K84 consists of the 21 elements of Table 12 and the 21 of Table 13, each in variant 1 (as
+printed) and variant 2 (read as the signs \((+,+,-,-)\)). The set B49 is \(\Phi^{U(1)}\) (the first 14 elements of Table 12 in
+variant 1) together with the 35 elements of \(\Phi^{W}\), under the assumption N that the element names follow the order in the
+tables.
+
+\paragraph{Criteria.}
+\begin{enumerate}
+\item[a.] (\emph{met}) \(\Theta\) defines exactly our \(A_4\): the identity map \(e_i\mapsto e_i\), with no reordering and no
+signs, preserves all 256 products of the basis. That it is the identity was blind.
+\item[b.] (\emph{met, not blind}) \(\{X\in\mathrm{so}(15):X\cdot\Theta=0\}\) has dimension 14, exactly over \(\mathbb Q\) (rank
+91 of 105).
+\item[c1.] (\emph{met, announcement correct}) Of the 84 elements of K84 exactly 21 satisfy \(X\cdot\Theta=0\), namely the 21 of
+Table 12 in variant 1. They span a space of dimension 14 (\(g_2\), diagonal on the indices 1 to 7 and 9 to F).
+\item[c2.] (\emph{met}) The span of K84 has dimension 42, its intersection with the derivations has dimension 14.
+\item[c3.] (\emph{met only in part, under assumption N}) No element of \(\Phi^{W}\) is a derivation (0 of 35), and the
+intersection of the span of B49 with the derivations has dimension 14. But the span of B49 has dimension \textbf{42, not 49}.
+The reading ``variant 2 \(=(+,+,-,-)\)'' together with the assignment of the names by table order therefore does not hit
+Wilmot's basis: from the variants 1 and 2 in this reading only 42 independent elements can be formed at all. The preprint
+itself says that the sign variants were ``juggled''; which variant carries the number 2 there is not in the text extract.
+\item[d.] (\emph{met}) The rotation by \(+120^\circ\) and by \(-120^\circ\) in the seven planes \((e_i,e_ie_8)\), with the real
+number \(\sqrt3\), fixes \(\Theta\) exactly (computed in \(\mathbb Q(\sqrt3)\)). So \(\psi\) is an automorphism of the sedenions
+in Wilmot's presentation too.
+\item[e.] (\emph{met}) For each of the 35 elements of \(\Phi^{W}\) (assumption N) and each of the 63 elements of K84 that are
+not derivations, the fourfold \(90^\circ\) rotation in both directions takes \(\Theta\) into a \emph{different} 3-form with the
+same 35 triples and other signs. The 21 derivations return \(\Theta\) in both directions and have the form \(h\oplus h\) with
+\(e_8\) fixed.
+\end{enumerate}
+
+\paragraph{Where the two results part.}
+\begin{enumerate}
+\item \emph{Condition (15) is checked in the wrong product.} The statement that every conjugation with an element of
+\(\mathrm{Pin}(n)\) satisfies \(\varphi(xy)=\varphi(x)\varphi(y)\) is true for the Clifford product of \(\mathrm{Cl}(15)\), and
+there it holds for every element. It says nothing about the product of the sedenions. The sedenion condition is
+\(g\cdot\Theta=\Theta\), infinitesimally \(X\cdot\Theta=0\).
+\item \emph{``Weak isomorphisms'' are counted as automorphisms.} The rotations in question reverse the sign of 8 or 16 of the
+35 quaternion triples (these two numbers are from the post hoc addendum). The result is another multiplication table on the same
+triples. It is isomorphic to the sedenions (every rotation of \(\Theta\) gives an isomorphic algebra), but the map is not an
+automorphism of the fixed algebra.
+\item \emph{Brown's \(\beta\) is read as a pseudoscalar.} The preprint sets \(\beta=\sqrt3\,e_{1\ldots F}\) and rejects
+\(\psi\) because the pseudoscalar negates the calibration. For the real sedenions Brown's \(\beta\) is the real number
+\(\sqrt3\). With it \(\psi\) is an automorphism (criterion d).
+\end{enumerate}
+
+\paragraph{Computation and cross-check.}
+Python, exact (integers, fractions, \(\mathbb Q(\sqrt3)\)): 17 PASS, 1 FAIL; the FAIL is ``c3: the span of B49 has dimension
+49'', a genuine failure of the reading and not a rounding threshold. In addition to the advance note, the main run finds that
+the Lie closure of \(\Phi^{U(1)}\) has dimension 14 and that of B49 (in this reading) 42. Wolfram Language, written
+independently (own input of \(\Theta\) and the tables, action on 3-forms by tensor contraction): 31 of 31 value pairs agree.
+
+\subsection*{v5-r160.3: Addendum k918c (post hoc, without an advance note)}
+\label{subsec:v5-r160-post-hoc}
+
+The occasion was the failure of ``the span of B49 has dimension 49''. Computed without names and without a choice of the
+variant, with all four sign variants of Tables 12 and 13 (168 elements):
+\begin{enumerate}
+\item All 168 elements lie in \(\mathrm{so}(7)\oplus\mathrm{so}(8)\) (pairs only inside the indices 1 to 7 or inside 8 to F).
+They span exactly this space: dimension \(49=21+28\). Variants 1 and 2 give 42, variants 1 and 3 give 42, variants 1 and 4 give
+48, variants 1, 2 and 3 give 49.
+\item Every choice of 49 independent elements from these tables therefore spans \(\mathrm{so}(7)\oplus\mathrm{so}(8)\). As an
+\emph{interpretation} of this layer, not said in the preprint: the ``rank 49 algebra'', as far as it is formed from these
+tables, is the Lie algebra of the rotations that preserve the decomposition \(\mathrm{Im}\,\mathbb O\oplus\mathbb O\,e_8\).
+\item The derivations of the sedenions lie in it, with dimension 14. Among the 168 elements exactly 21 are derivations (the
+same as in c1). 35 of the 49 dimensions change the multiplication.
+\item Fourfold \(90^\circ\) rotations: 21 elements fix \(\Theta\), 42 reverse 8 triples, 105 reverse 16 triples. No element
+changes the set of triples.
+\end{enumerate}
+This version depends neither on assumption N nor on the reading of the variants. It does not replace c3 (c3 stays ``in part''),
+but it answers the question of the test without the assignment of the names.
+
+\subsection*{v5-r160.4: Verdict, limits, ledger}
+\label{subsec:v5-r160-verdict}
+
+\paragraph{Verdict.}
+\textbf{The test holds in part by the wording of the advance rule} (a, b, c1, c2, d and e met; c3 only in part: two of the
+three statements hold, ``the span of B49 has dimension 49'' does not). In substance the place of the departure is named, and
+Theoremlet v5-r159.3 is not touched by Wilmot's material. No correction of H642.
+
+\emph{What is derived, set, after the fact.} \emph{Derived} (computed exactly, two tools): a, b, c1, c2, the two parts of c3
+that hold, d, e and all numbers of the addendum. \emph{Set (reading):} that ``automorphism of the sedenions'' has the usual
+meaning; the action of \(\tfrac12e_{ij}\) as a rotation in the plane \((i,j)\); assumption N; ``variant 2 \(=(+,+,-,-)\)''
+(which does not hit Wilmot's basis, see c3). \emph{After the fact:} the addendum k918c, the interpretation of 49 as
+\(\dim(\mathrm{so}(7)\oplus\mathrm{so}(8))\), the numbers 8 and 16. \emph{Only renamed:} nothing.
+
+\emph{Defect of the advance note.} Criterion e asks whether the table of \(g\cdot\Theta\) is again isomorphic to \(A_4\) or not.
+That is true by itself for every orthogonal \(g\) (\(g\) is the isomorphism) and distinguishes nothing. The classification of
+the cases stays meaningful. Also, the probe ``K84 spans at most 42 dimensions'' could have been seen by hand before the advance
+note.
+
+\paragraph{Limits and tools.}
+A text extract of the PDF was read, not the typeset PDF. The names of the table elements and the numbers of the sign variants are
+missing in the extract, so the exact basis \(\Phi^{W}\) is not reconstructed (c3). What was checked is the preprint's
+\emph{statement on automorphisms} in the usual sense. Its theorems on calibrations, ideals and the 92 representations in
+\(\mathrm{Cl}(15)\) are not checked and are \textbf{not disputed} here; in its own sense (maps that take calibrations into
+calibrations) its count may be right. The interpretation \(49=\dim(\mathrm{so}(7)\oplus\mathrm{so}(8))\) holds for the elements
+of Tables 12 and 13; whether the preprint means the 49 that way is not certain. Whether the typeset PDF says something else on
+the relations of \(\varepsilon\) and \(\psi\) than the extract is not checked. \textbf{No human has checked.} Wilmot has not been
+asked. The proofs of Brown and of Eakin and Sathaye are still not read. \emph{Tools.} Python (main computation) and Wolfram
+Language (cross-check); Qiskit was not used (no circuit, no state). Models: Claude Fable 5.2 (cloud thread) for hypothesis,
+criteria, computation scripts and verdict; round, wiki and handover by Claude Sonnet; Wolfram kernel through MCP
+(\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Frames and guards.}
+Pure algebra; no frame is involved and no measured values enter. The register of v5.16.0 is unchanged. The Seed list is
+unchanged (6 numbers, 1 bit, 8 settings). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is
+published.
