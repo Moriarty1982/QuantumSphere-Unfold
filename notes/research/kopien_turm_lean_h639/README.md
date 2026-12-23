@@ -32,7 +32,7 @@ Die Lean-Beweise liegen unter `formal/QSFormal/Kopienturm/` (eingebunden über `
 python notes/research/kopien_turm_lean_h639/k914_aussagen_vergleich.py
 python notes/research/kopien_turm_lean_h639/k914_nachrechnung.py
 python notes/research/kopien_turm_lean_h639/k914_bild.py
-python -m qam.tools.htest_record verify notes/research/kopien_turm_lean_h639 --test H639
+python -m qam.tools.htest_record verify notes/research/kopien_turm_lean_h639
 ```
 
 Der erste Befehl vergleicht nur den Wortlaut und schreibt nichts. Die Beweise und Axiome prüfen der Lean-Bau und der CI-Lauf `lean` (Schritt „H639, wording and axioms of the pre-registered statements“ in `.github/workflows/lean-build.yml`). Der zweite Befehl läuft etwa anderthalb Minuten und überschreibt `k914_out.txt`; die Zeitangaben darin können dann abweichen, und der Hash in der QAM-Akte passt nicht mehr (die Datei danach mit `git checkout` zurücksetzen). Der dritte Befehl zeichnet das Bild neu.
