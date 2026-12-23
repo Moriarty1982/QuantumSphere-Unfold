@@ -5,11 +5,12 @@ not_blind: [Satz und Beweisidee (seit H637 als Handrechnung S1 bis S6, vor der V
 ---
 # Ergebnis H638 (k913): Die Zählung der Kopien im Turm als Satz
 
-**Stand:** 23.12.2026. Vorab-Notiz `Vorab_H638_Kopien_Turm_Satz.md` (Commit ea2b6ee, vor Lean-Bau, Literatursuche, Nachrechnung
-und Beweisprüfung). Ausführung: Commit eb58bc4 (Lean-Datei, Nachrechnung, Literatur) und Commit aae6f87 (Nachtrag k913c). Satz
-und Beweis: Rundentext `notes/research/v5_r155_kopien_turm_satz/rounds/v5_r155_round.tex` (Commit efd830f, englisch, zehn
-Seiten im Satz; Runde v5-r155). Wahl des Autors vom 23.12.2026 auf der Karte nach H637: „Zählung im Turm beweisen“. Bild:
-`k913_kopien_turm.png` (Skript `k913_bild.py`).
+**Stand:** 23.12.2026. Vorab-Notiz `Vorab_H638_Kopien_Turm_Satz.md` (Commit ea2b6ee, vor Lean-Bau, Literatursuche,
+Nachrechnung und Beweisprüfung). Ausführung: Commit eb58bc4 (Lean-Datei, Nachrechnung, Literatur) und Commit aae6f87 (Nachtrag
+k913c). Satz und Beweis: Rundentext `notes/research/v5_r155_kopien_turm_satz/rounds/v5_r155_round.tex` (Commit efd830f, vier
+Formulierungen nach dem zweiten Gegenlesen im Commit mit der Runde; englisch, zehn Seiten im Satz; Runde v5-r155). Wahl des
+Autors vom 23.12.2026 auf der Karte nach H637: „Zählung im Turm beweisen“. Bild: `k913_kopien_turm.png` (Skript
+`k913_bild.py`).
 
 ## Urteil
 
@@ -28,8 +29,9 @@ geplanten Umfang, c3 für n = 6, c4, c6 und die Literatursuche.
   durchsuchten 19 Quellen nicht gefunden.
 
 Die schwächste Stelle des Urteils ist a. Ob ein geschriebener Beweis vollständig ist, haben das Modell beurteilt, das ihn
-geschrieben hat, und eine zweite Modell-Instanz als unabhängiger Gegenleser. Kein Mensch hat den Beweis geprüft. Lean deckt
-die Stufen 4 bis 6 und zwei Induktionsformeln für alle Stufen ab, nicht den Satz als Ganzes.
+geschrieben hat, und zwei weitere Modell-Instanzen als unabhängige Gegenleser (die zweite las die Stellen, die nach dem ersten
+Gegenlesen geändert wurden). Kein Mensch hat den Beweis geprüft. Lean deckt die Stufen 4 bis 6 und zwei Induktionsformeln für
+alle Stufen ab, nicht den Satz als Ganzes.
 
 Die Erwartung der Vorab-Notiz („trägt“, Literatur „Teilresultate“) ist eingetreten.
 
@@ -156,11 +158,13 @@ erhalten es.
 Die Automorphismen ε_t und ψ_t von Brown erhalten alle Basisprodukte exakt und haben die Ordnungen 2 und 3; die von ihnen
 erzeugte Gruppe wirkt auf den Geraden mit der Ordnung 6, 36, 216. Keine Bahn mischt r. Auf Stufe 6 gilt die Phasenregel
 k₊₊ + k₋₋ ≡ k₊₋ + k₋₊ (mod 3) genau für die 27. Ohne Browns Satz folgt daraus schon: Die Standard-Kopie besteht aus
-alternativen Elementen (für die sieben Einheiten in k913c gerechnet, für die übrigen Elemente mit F3, der Transitivität von
-G₂ auf der Einheitssphäre von Im 𝕆; diese Standardtatsache braucht der Satz oben nicht). Jede der anderen 54 oktonionischen
-Kopien enthält ein Element, das keines ist. Also bildet kein Automorphismus von A₆ die Standard-Kopie auf eine dieser 54 ab,
-obwohl alle 81 als Algebren zu 𝕆 isomorph sind. Mit Browns Theorem 1 (zitiert, nicht neu bewiesen) sind die 7 Bahnen die
-Bahnen der vollen Automorphismengruppe.
+alternativen Elementen. Für die sieben Einheiten ist das in k913c gerechnet. Jedes p ⊗ f₀ mit |p| = 1 ist das Bild von
+e₁ ⊗ f₀ unter einem Automorphismus g ⊗ 1 (mit F3, der Transitivität von G₂ auf der Einheitssphäre von Im 𝕆; diese
+Standardtatsache braucht der Satz oben nicht). Und (xx)y − x(xy) ändert sich nicht, wenn man zu x ein reelles Vielfaches der
+Eins addiert, und ist in x homogen vom Grad 2. Jede der 54 oktonionischen Kopien außerhalb der 27 enthält ein Element, das
+nicht alternativ ist. Also bildet kein Automorphismus von A₆ die Standard-Kopie auf eine dieser 54 ab, obwohl alle 81 als
+Algebren zu 𝕆 isomorph sind. Mit Browns Theorem 1 (zitiert, nicht neu bewiesen) sind die 7 Bahnen die Bahnen der vollen
+Automorphismengruppe.
 
 **k913d, Zusatzprüfung der Beweisschritte (nur Python).** Exakt nachgerechnet sind die Schritte des geschriebenen Beweises,
 die c1 bis c6 nicht abdecken: die Hilfssätze zum Turm und zum Kreuzprodukt an Zufallsvektoren, die acht
@@ -214,11 +218,14 @@ rationalen Punkten und det(2L_u − 1) = (−3)^r an allen 4^R Lösungen für n 
 - **Eigene Prüfung:** Der Beweis ist fünfmal vollständig von Hand durchgegangen, viermal vor dem Einarbeiten der Befunde des
   Gegenlesers und einmal danach; beim letzten Durchgang ist jede Formel der Hilfssätze und der Beweise der Teile 1 bis 7
   noch einmal nachgerechnet. Der Rundentext ist mit pdfLaTeX gesetzt (zehn Seiten, keine Fehler).
-- **Unabhängiger Gegenleser:** Eine zweite Modell-Instanz (Claude Opus) hat nur den Rundentext und die Vorab-Notiz bekommen,
+- **Unabhängige Gegenleser:** Eine zweite Modell-Instanz (Claude Opus) hat nur den Rundentext und die Vorab-Notiz bekommen,
   ohne Kenntnis der eigenen Prüfungen, mit dem Auftrag, den Beweis zu brechen. Sie hat jede Formel mit eigenen exakten
   Skripten nachgerechnet. Ergebnis: kein Fehler und keine Lücke in einem Beweisschritt; eine ungenaue Definition (die
-  multikomplexen Zahlen) und Formulierungen, alle eingearbeitet. Die geänderten Stellen hat der Gegenleser nicht noch einmal
-  gelesen.
+  multikomplexen Zahlen) und Formulierungen, alle eingearbeitet. Eine dritte Modell-Instanz (Claude Opus) hat danach die
+  geänderten Stellen gelesen (Definition der multikomplexen Zahlen, Beweise der Teile 1, 2, 4 und 7, dazu die Hilfssätze und
+  die Teile 3, 5 und 6, auf die sie sich stützen), wieder mit eigenem exaktem Skript. Ergebnis: kein Fehler und keine Lücke
+  im Satz und im Beweis; ein fehlender Schritt in der nachträglichen Bemerkung zur Standard-Kopie (außerhalb des Satzes) und
+  drei Formulierungen, alle eingearbeitet (Commit mit der Runde).
 - **Maschinell:** Lean wie oben, Nachrechnung in zwei Werkzeugen, Zusatzprüfung k913d (deren Skript vollständig gelesen ist).
 - **Grenzen.** Kein Mensch hat den Beweis geprüft. Der Beweis stammt von dem Modell, das auch die Kriterien gesetzt hat. Lean
   deckt nicht den Satz als Ganzes ab; die Lean-Datei definiert den Turm selbst (mit der Verdopplungsformel aus

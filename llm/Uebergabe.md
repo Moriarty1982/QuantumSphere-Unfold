@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 23.12.2026 · H638 (k913), Runde v5-r155 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Satz, Vorab-Kriterien, Beweis, Urteil und Ergebnis-Notiz; Lean-Datei, Nachrechnung/Gegenprobe, Literatursuche, Zusatzprüfung, Bild und Buchführung (QAM-Akte, Runde, Wiki, PR) Claude Sonnet 5.6, Subagenten (Buchführung mit niedriger Rechenstufe); unabhängiges Gegenlesen des Beweises Claude Opus (zwei Subagenten, Version nicht dokumentiert); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H638 (Wahl des Autors: Zählung im Turm beweisen) **trägt nach Wortlaut der Vorab-Regel** (a, b und c erfüllt; d, Literatur, kein Kriterium: Teilresultate); überwiegend nicht blind. Satz für alle n ≥ 4: Kopien ↔ Idempotente der Richtungsalgebra M_n(x, y) = (xy)† ↔ {0, 1, ω, ω̄}^R ohne 0, R = 2^(n−4); 4^R − 1 = 3, 15, 255, 65 535 Kopien, davon 3^R oktonionisch; λ² = R/r; isomorph genau bei gleichem r. Präzisierung zu H138 (der Satz dort gilt nur für n ≤ 5). Lean: Stufen 4 bis 6 und zwei Induktionsformeln (`formal/QSFormal/Kopienturm.lean`), nicht der Satz als Ganzes. Nachtrag k913c: auf Stufe 6 nur 27 der 81 oktonionischen Kopien aus alternativen Elementen; Bahnen 1, 2, 7. Kein Mensch hat den Beweis geprüft. Vorab ea2b6ee, Ausführung eb58bc4 und aae6f87, Beweistext efd830f, Ergebnis e78f35e. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5, C5, C6/T2 offen.
+- **Buchführung:** README, QAM-Akte mit MMA-Quittung `continue` (61 Wertepaare), Runde v5-r155 (`sec:v5-r155-copy-count-tower-theorem`, Satz mit Beweis, zehn Seiten, probeweise mit pdfLaTeX gesetzt), Ordner `notes/research/v5_r155_kopien_turm_satz/`, Katalog, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR #1049 gegen main. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H638, k913, v5-r155. **Nächste freie Nummern:** H639, k914, v5-r156 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Auswahlkarte für H639. Mögliche Folgetests aus der Ergebnis-Notiz: Bahnen der Kopien für alle Stufen als Satz; drei Kopien nur mit Farbe (su(3) statt G₂); Klasse 0 und Generation (Bit B4); der Rest des Satzes in Lean.
+
 ## 22.12.2026 · H637 (k912), Runde v5-r154 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Urteil, Ergebnis-Notiz und Bild; Bestandssuche, Rechnung/Gegenprobe und Buchführung (QAM-Akte, Runde, Wiki, PR) Claude Sonnet 5.6, Subagenten (Buchführung mit niedriger Rechenstufe); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.

@@ -435,3 +435,5 @@ fällt eine Prämisse der Klasse P, wird das hier vermerkt, die Kurzformel ände
 - 22.12.2026, H636 (widerlegt nach Wortlaut der Vorab-Regel, a, b und c nicht erfüllt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Z3 bleibt Messzahl; die nötigen Verhältnisse q* sind rückwärts bestimmt und zählen nicht. [Ergebnis](gleichung_versatz_h636/Ergebnis_H636_Gleichung_Versatz.md)
 
 - 22.12.2026, H637 (trägt teilweise nach Wortlaut der Vorab-Regel, a, b1 und c erfüllt, b2, b3 und d nicht erfüllt; zur Zahl drei nur umbenannt): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Kein Eintrag fällt; P3 und B4 unberührt. Die Drei bleibt Folge der Setzung „Kopie“ aus H138. [Ergebnis](hc_klassen_kopien_h637/Ergebnis_H637_HC_Klassen_Kopien.md)
+
+- 23.12.2026, H638 (trägt nach Wortlaut der Vorab-Regel, a, b und c erfüllt; überwiegend nicht blind): **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen).** Kein Eintrag konnte fallen; die Zahl der Kopien ist kein Eintrag, P3 (Kopie = Generation) bleibt gesetzt, B4 unberührt. [Ergebnis](kopien_turm_satz_h638/Ergebnis_H638_Kopien_Turm_Satz.md)

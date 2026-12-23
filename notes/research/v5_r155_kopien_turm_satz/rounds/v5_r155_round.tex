@@ -21,7 +21,7 @@ The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not tou
 \subsection*{v5-r155.1: Statement and verdict (H638)}
 \label{subsec:v5-r155-h638}
 
-\paragraph{Test H638 / v5-r155.1 (k913, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak kopien\_\allowbreak turm\_\allowbreak satz\_\allowbreak h638/}; advance note commit ea2b6ee before any execution, execution commits eb58bc4 and aae6f87; 23 December 2026). Holds by the wording of the advance rule (a, b and c met). Mostly not blind.}
+\paragraph{Test H638 / v5-r155.1 (k913, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak kopien\_\allowbreak turm\_\allowbreak satz\_\allowbreak h638/}; advance note commit ea2b6ee before any execution, execution commits eb58bc4 and aae6f87, proof text commit efd830f, result commit e78f35e; 23 December 2026). Holds by the wording of the advance rule (a, b and c met). Mostly not blind.}
 
 \emph{Blindness.} Mostly not blind: the statement and the idea of the proof stand since H637 (hand calculation there, recomputed
 in k912), the numbers \(3,15,255,65\,535\) and \(3,9,81,6561\) were known, and the proof had been gone through by hand before the
@@ -67,7 +67,9 @@ binary digit of value \(2^{j-1}\) of \(a\) is 1, and \(i_j=i^{2^{j-1}}\) for \(1
 \(i^a=\prod_{j\in a}i_j\). \(\mathbb R^m\) is identified with \(\mathbb C_k\) by \(f_a\leftrightarrow i^a\). The linear map
 \(\dagger\) with \((i^a)^\dagger=(-1)^{\operatorname{wt}(a)}i^a\) is an automorphism of the algebra \(\mathbb C_k\) (by the
 congruence for \(\operatorname{wt}(a\oplus b)\)); it maps every \(i_j\) to \(-i_j\). For
-\(\sigma=(\sigma_2,\dots,\sigma_k)\in\{\pm1\}^{k-1}\) put \(c_1=i\) and \(c_j=\sigma_ji\) for \(j\ge2\), and let
+\(\sigma=(\sigma_2,\dots,\sigma_k)\in\{\pm1\}^{k-1}\) put \(c_1=i\) and \(c_j=\sigma_ji\) for \(j\ge2\) (here and in powers such as
+\(i^{\operatorname{wt}(a)}\) below, \(i\) is the imaginary unit of \(\mathbb C\); \(i^a\) with an index \(a\) is only the name of a
+basis element of \(\mathbb C_k\)), and let
 \(\chi_\sigma\colon\mathbb C_k\to\mathbb C\) be the linear map with \(\chi_\sigma(i^a)=\prod_{j\in a}c_j\). It is a
 homomorphism of real algebras, because
 \(\prod_{j\in a}c_j\prod_{j\in b}c_j=\prod_{j\in a\wedge b}c_j^2\,\prod_{j\in a\oplus b}c_j\) and \(c_j^2=-1\). Let
@@ -123,7 +125,8 @@ Two copies are isomorphic as algebras iff they have the same \(r\); there are \(
 
 \emph{(7) Place of the definition (precision to H138).} An eight-dimensional subspace \(W\ni1\) of \(A_n\) that is stable under
 \(G_2\) is either an \(O_v\) or lies in the core \(C_n\); the second case needs \(n\ge6\). Hence for \(n=4\) and \(n=5\) the
-copies of part (4) are all eight-dimensional \(G_2\)-stable subalgebras containing \(1\). For \(n=6\) there is exactly one more,
+copies of part (4) are exactly the eight-dimensional \(G_2\)-stable subalgebras containing \(1\). For \(n=6\) there is exactly one
+more,
 the core \(C_6\) itself; it is isomorphic to \(\mathbb O\), and \(G_2\) acts trivially on it. For \(n\ge7\) the core contains
 infinitely many eight-dimensional subalgebras with \(1\), all of them \(G_2\)-stable. The sentence of H138 that
 \(G_2\)-stability and unitality force the form \(O_v\) therefore holds for
@@ -467,11 +470,13 @@ units \(e_i\otimes u\) against all basis elements): 3 of 3 copies for \(n=4\), 9
 \(\varepsilon_t\) and \(\psi_t\) of Brown (\(t=4,\dots,n\)) preserve all basis products exactly and have the orders 2 and 3; the
 group they generate acts on the lines with order \(6\), \(36\), \(216\) and has \(1\), \(2\), \(7\) orbits for \(n=4,5,6\), of
 lengths \(3\); \(6,9\); and \(12,18,18,18,108,27,54\) (with \(r=1,2,2,2,3,4,4\)); no orbit mixes \(r\).
-\emph{Without Brown's theorem:} the standard copy \(O_{f_0}\) consists of alternative elements of \(A_6\) (k913c for the
-seven units; for the other elements by F3, the transitivity of \(G_2\) on the unit sphere of \(\mathrm{Im}\,\mathbb O\), a
-standard fact that the theorem above does not need). Each of the other 54 octonionic copies contains an element that is not
-one. So no automorphism of \(A_6\) maps the standard copy to one of these 54, although all 81 are isomorphic to \(\mathbb O\)
-as algebras.
+\emph{Without Brown's theorem:} the standard copy \(O_{f_0}\) consists of alternative elements of \(A_6\). k913c shows it for
+the seven units. Every \(p\otimes f_0\) with \(p\in\mathrm{Im}\,\mathbb O\), \(|p|=1\), is the image of \(e_1\otimes f_0\) under an
+automorphism \(g\otimes1\), by F3 (the transitivity of \(G_2\) on the unit sphere of \(\mathrm{Im}\,\mathbb O\), a standard fact
+that the theorem above does not need) and Lemma v5-r155.4(c). And \((xx)y-x(xy)\) does not change when a real multiple of
+\(1\) is added to \(x\), and it is homogeneous of degree 2 in \(x\). Each of the 54 octonionic copies outside the 27 found
+above contains an element that is not alternative. So no automorphism of \(A_6\) maps the standard copy to one of these 54,
+although all 81 are isomorphic to \(\mathbb O\) as algebras.
 \emph{With Brown's Theorem 1 (cited):} the seven orbits are the orbits under the full automorphism group of \(A_6\). A preprint
 of Wilmot (arXiv:2512.07210) disagrees with Brown's theorem; this was not evaluated.
 
@@ -491,9 +496,11 @@ advance note listed the orbits under \(\mathrm{Aut}(A_n)\) as not determined; th
 not part of the verdict.
 \emph{Limits.} The proof was written by the model that also set the criteria. A second model instance, without knowledge of the
 author's own checks, read the proof as a referee and recomputed the steps: no error and no gap in a proof step; one imprecise
-definition (the multicomplex numbers) and wording points, all corrected in this text; the corrected passages were not read
-again by the referee. Lean covers levels 4 to 6 and the two induction formulas, not the theorem as a whole, and no person has
-refereed the written proof. The Lean file defines the
+definition (the multicomplex numbers) and wording points, all corrected in this text. A third model instance then read the
+corrected passages as a second referee, again with its own exact scripts: no error and no gap in parts (1) to (7); one missing
+step in the post hoc remark on the standard copy and three wording points, all corrected in this text. Lean covers levels 4
+to 6 and the two induction formulas, not the theorem as a whole, and no person has refereed the written proof. The Lean file
+defines the
 tower itself, with the doubling formula of \texttt{Sedenion.lean}, and is not linked to that file by a theorem. ``Copy'' is
 the convention of H138: subalgebras that are only colour-stable (\(\mathfrak{su}(3)\)) and subalgebras of the core are not
 counted. The literature search cannot show novelty.
