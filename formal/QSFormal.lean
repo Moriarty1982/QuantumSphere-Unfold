@@ -16,3 +16,5 @@ import QSFormal.Sektoren
 import QSFormal.Zaehlung
 import QSFormal.Sedenion
 import QSFormal.Kopienturm
+import QSFormal.Kopienturm.Gesamt
+import QSFormal.Kopienturm.Ergaenzung

@@ -1,0 +1,179 @@
+k914: Wortlautvergleich der vorab festgeschriebenen Lean-Aussagen (H639)
+fertig:             formal/QSFormal/Kopienturm
+Gerüst:             notes/research/kopien_turm_lean_h639/geruest/QSFormal/Kopienturm
+Ergänzungsgerüst:   notes/research/kopien_turm_lean_h639/ergaenzung_geruest/QSFormal/Kopienturm
+
+[1] [hart] Jede Aussage des Gerüsts steht mit gleichem Wortlaut in der fertigen Datei
+  Struktur.lean: 10/10 unverändert
+  Vorzeichen.lean: 5/5 unverändert
+  Algebra.lean: 14/14 unverändert
+  Chi.lean: 12/12 unverändert
+  Komponenten.lean: 8/8 unverändert
+  Tupel.lean: 13/13 unverändert
+  Zaehlsatz.lean: 13/13 unverändert
+  Typ.lean: 7/7 unverändert
+  Koerper.lean: 1/1 unverändert
+  Gesamt.lean: 1/1 unverändert
+  Ergaenzung.lean: 17/17 unverändert
+
+[2] [hart] Keine öffentlichen Sätze ohne Gerüst
+  Anzahl: 0
+
+[3] [hart] Verbotene Wörter (auch in Kommentaren): sorry, admit, native_decide, axiom, unsafe, implemented_by, ofReduceBool
+  Grund.lean: 0
+  Struktur.lean: 0
+  Vorzeichen.lean: 0
+  Algebra.lean: 0
+  Chi.lean: 0
+  Komponenten.lean: 0
+  Tupel.lean: 0
+  Zaehlsatz.lean: 0
+  Typ.lean: 0
+  Koerper.lean: 0
+  Gesamt.lean: 0
+  Ergaenzung.lean: 0
+
+[4] [hart] Gleiche import-Zeilen in gleicher Reihenfolge
+  Dateien mit geänderten Importen: 0
+
+[5] [info] Sätze mit geändertem Doc-Kommentar
+  Struktur.lean: struktur_allgemein
+  Zaehlsatz.lean: zaehlsatz
+  Typ.lean: okt_kopie_iso
+  Typ.lean: iso_gleiches_r
+  Gesamt.lean: hauptsatz
+  Ergaenzung.lean: kreuz_im
+  Ergaenzung.lean: teil3
+  Ergaenzung.lean: hauptsatz_voll
+  Anzahl: 8
+
+[6] [info] Zusätze außerhalb von Beweisen (Zeilen in Spalte 0, die das Gerüst nicht hat)
+  Grund.lean: 0
+  Struktur.lean: 8
+    | attribute [local instance] gesetzeR_von_ring
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest
+    | Mit `Re(p q) = −⟨p, q⟩` (`re_mul_imag`) und `Im(p q) = p × q = ½(p q − q p)` (`kreuz_im`,
+    | Datei `Ergaenzung.lean`) ist das Teil 1 des Satzes; dass `K_n` bilinear ist, steht in
+    | `kern_add_links`, `kern_add_rechts`, `kern_smul_links`, `kern_smul_rechts` (ebenda). -/
+  Vorzeichen.lean: 0
+  Algebra.lean: 9
+    | attribute [local instance] gesetzeR_von_ring
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest
+    | section Okt
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Okt
+  Chi.lean: 2
+    | attribute [local instance] gesetzeR_von_ring
+    | local macro "cx_tupel" : tactic =>
+  Komponenten.lean: 0
+  Tupel.lean: 2
+    | private def woerter : Nat → List (List T4)
+    | private def gew (l : List T4) : Nat := (l.map gewicht).sum
+  Zaehlsatz.lean: 3
+    | also eineindeutig den Einträgen der Liste. Dass damit auch die Kopien als Teilräume `O_v`
+    | eineindeutig den Einträgen entsprechen (genau `4^R − 1` Kopien), braucht zusätzlich `InO_gerade`
+    | und `InO_skal` und steht in `kopien_bijektion` (Datei `Ergaenzung.lean`). -/
+  Typ.lean: 11
+    | attribute [local instance] gesetzeR_von_ring
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest
+    | `p ⊗ u` mit `|p|² |u|² = N`. -/
+    | Dass sie auch additiv und homogen ist, steht in `einb_add` und `einb_smul`
+    | (Datei `Ergaenzung.lean`). -/
+    | `(a, p) ↦ a + p ⊗ u` dieselbe Multiplikationstafel. Dass `a + p ⊗ u ↦ a + p ⊗ u'` damit ein
+    | linearer Isomorphismus ist (mit `el_inj`, `el_add`, `el_smul`), steht in `iso_iff_gleiches_r`
+    | (Datei `Ergaenzung.lean`). -/
+  Koerper.lean: 30
+    | @[ext] private structure Q3 where
+    | private instance (n : Nat) : OfNat Q3 n := ⟨⟨(n : Rat), 0⟩⟩
+    | private instance : NatCast Q3 := ⟨fun n => ⟨(n : Rat), 0⟩⟩
+    | private instance : IntCast Q3 := ⟨fun i => ⟨(i : Rat), 0⟩⟩
+    | private instance : Add Q3 := ⟨fun a b => ⟨a.x + b.x, a.y + b.y⟩⟩
+    | private instance : Sub Q3 := ⟨fun a b => ⟨a.x - b.x, a.y - b.y⟩⟩
+    | private instance : Neg Q3 := ⟨fun a => ⟨-a.x, -a.y⟩⟩
+    | private instance : Mul Q3 := ⟨fun a b => ⟨a.x * b.x + 3 * (a.y * b.y), a.x * b.y + a.y * b.x⟩⟩
+    | private instance : SMul Nat Q3 := ⟨fun n a => ⟨(n : Rat) * a.x, (n : Rat) * a.y⟩⟩
+    | private instance : SMul Int Q3 := ⟨fun i a => ⟨(i : Rat) * a.x, (i : Rat) * a.y⟩⟩
+    | private def Q3.norm (a : Q3) : Rat := a.x * a.x - 3 * (a.y * a.y)
+    | private instance : Inv Q3 := ⟨fun a => ⟨a.x / a.norm, -(a.y / a.norm)⟩⟩
+    | private instance : Div Q3 := ⟨fun a b => a * b⁻¹⟩
+    | private def Q3.npow (a : Q3) : Nat → Q3
+    | private instance : HPow Q3 Nat Q3 := ⟨Q3.npow⟩
+    | private def Q3.zpow (a : Q3) : Int → Q3
+    | private instance : HPow Q3 Int Q3 := ⟨Q3.zpow⟩
+    | @[simp] private theorem Q3.add_x (a b : Q3) : (a + b).x = a.x + b.x := rfl
+    | @[simp] private theorem Q3.add_y (a b : Q3) : (a + b).y = a.y + b.y := rfl
+    | @[simp] private theorem Q3.sub_x (a b : Q3) : (a - b).x = a.x - b.x := rfl
+    | @[simp] private theorem Q3.sub_y (a b : Q3) : (a - b).y = a.y - b.y := rfl
+    | @[simp] private theorem Q3.neg_x (a : Q3) : (-a).x = -a.x := rfl
+    | @[simp] private theorem Q3.neg_y (a : Q3) : (-a).y = -a.y := rfl
+    | @[simp] private theorem Q3.mul_x (a b : Q3) : (a * b).x = a.x * b.x + 3 * (a.y * b.y) := rfl
+    | @[simp] private theorem Q3.mul_y (a b : Q3) : (a * b).y = a.x * b.y + a.y * b.x := rfl
+    | @[simp] private theorem Q3.zero_x : (0 : Q3).x = 0 := rfl
+    | @[simp] private theorem Q3.zero_y : (0 : Q3).y = 0 := rfl
+    | @[simp] private theorem Q3.one_x : (1 : Q3).x = 1 := rfl
+    | @[simp] private theorem Q3.one_y : (1 : Q3).y = 0 := rfl
+    | private instance : Field Q3 where
+  Gesamt.lean: 11
+    | Diese Datei bindet zugleich alle Teile mit den 84 vorab festgeschriebenen Aussagen ein. Die nach
+    | der Vorab-Notiz ergänzten Aussagen stehen in `Ergaenzung.lean`.
+    | Eintrags ist; zwei Einträge auf derselben Geraden sind gleich; die Liste `oktonionische` der
+    | Lösungen zu den Tupeln ohne Null hat die Länge `3^R`; und `O_u` ist genau für die Tupel ohne Null
+    | alternativ.
+    | Die Aussage nennt `2h = 1` und `w² = 3` nicht ausdrücklich, und sie sagt nicht, dass die Liste
+    | `oktonionische` doppelfrei ist und in `loesungen` liegt. Das steht in `oktonionische_nodup` und
+    | `okt_teil`. Die Aussage `hauptsatz_voll` (Datei `Ergaenzung.lean`) nennt `2h = 1` und `w² = 3`
+    | und enthält dazu die Aufteilung nach `r`, die Isomorphietypen und die Produktregel. Die Liste
+    | `oktonionische` kommt dort nicht vor; Punkt 3 sagt dort für `r = R` dasselbe über die Liste der
+    | Lösungen zu den Tupeln mit `R` Zeichen ≠ 0. -/
+  Ergaenzung.lean: 16
+    | section Fest
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | `Im(p q) = ½(p q − q p)`, und so ist `p × q` im Satz definiert. -/
+    | end Fest
+    | section Fest2
+    | set_option allowUnsafeReducibility true in
+    | attribute [local reducible] CD
+    | end Fest2
+    | `μ ≠ 0` gibt, sodass jede Komponente von `χ(v)` zulässig ist (`Zulaessig`). Dass „zulässig“
+    | dasselbe heißt wie „liegt in `μ · {0, 1, ω, ω̄}`“, sagt erst `zulaessig_iff` (braucht `w² = 3`). -/
+    | 7. Produktregel: `M(u_s, u_t) = u_{s ⋆ t}` mit `s ⋆ t = conj(s t)` komponentenweise.
+    | In Punkt 3 ist `r` die Zahl der Komponenten ≠ 0 von `χ(u)`, in den Punkten 4 bis 6 die Zahl der
+    | Zeichen ≠ 0 des Tupels `t` mit `u = u_t` (`anzahlNN`). Dass beides dieselbe Zahl ist, folgt aus
+    | Punkt 3. Nicht in dieser Aussage stehen Teil 3 des Satzes als Kriterium (`abschluss_wirklich`,
+    | `teil3`), `λ² = R/r` (`loesung_norm`) und dass jedes `r ≤ R` vorkommt (`klassen_existenz`). -/
+
+    [hart] darunter keine öffentlichen Deklarationen außer Sätzen aus dem Gerüst
+  Anzahl: 0
+
+[7] [hart] Grund.lean ist byte-gleich
+  sha256 Gerüst: afca8088cdcbd4044e3b44dff34c42e0372d63727bdefa5f7dbebfef0bad1ed9
+  sha256 fertig: afca8088cdcbd4044e3b44dff34c42e0372d63727bdefa5f7dbebfef0bad1ed9
+
+Lean-Prüfdatei geschrieben: notes/research/kopien_turm_lean_h639/k914_aussagen_pruefung.lean (101 example)
+Lean-Axiomdatei geschrieben: notes/research/kopien_turm_lean_h639/k914_axiome.lean (101 Aussagen)
+
+ZIEL_AUSSAGEN_GERUEST = 84
+ZIEL_AUSSAGEN_UNVERAENDERT = 84
+ZIEL_AUSSAGEN_GEAENDERT_ODER_FEHLEND = 0
+ZUSATZ_AUSSAGEN_GERUEST = 17
+ZUSATZ_AUSSAGEN_UNVERAENDERT = 17
+ZUSATZ_AUSSAGEN_GEAENDERT_ODER_FEHLEND = 0
+OEFFENTLICHE_AUSSAGEN_OHNE_GERUEST = 0
+VERBOTENE_WOERTER = 0
+IMPORTE_GEAENDERT = 0
+OEFFENTLICHE_ZUSATZDEKLARATIONEN = 0
+GRUND_IDENTISCH = 1
+KOMMENTARE_GEAENDERT = 8
+WEITERE_DATEIEN_UNGEPRUEFT = 0
+ERGEBNIS = OK

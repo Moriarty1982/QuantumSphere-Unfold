@@ -1,0 +1,40 @@
+# Lokaler Bau der Kopienturm-Dateien aus dem Arbeitsbaum (Test H639, k914), 23.12.2026
+# Werkzeug: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+# Aufruf je Datei: lean -o <bau>/QSFormal/Kopienturm/<Datei>.olean QSFormal/Kopienturm/<Datei>.lean (im Ordner formal/, LEAN_PATH=<bau>, frisches Bauverzeichnis, ohne lake und ohne Mathlib)
+# Zuerst die Basisdatei formal/QSFormal/Kopienturm.lean (aus H638), dann die zwölf Dateien in der Reihenfolge der Abhängigkeiten.
+# rc = Rückgabewert von lean, danach die Laufzeit und die Zahl der Ausgabezeilen.
+
+Kopienturm (Basis) rc=0 93s
+Grund rc=0 1s, Logzeilen 0
+Struktur rc=0 1s, Logzeilen 0
+Vorzeichen rc=0 1s, Logzeilen 6
+Algebra rc=0 6s, Logzeilen 0
+Chi rc=0 1s, Logzeilen 0
+Komponenten rc=0 2s, Logzeilen 0
+Tupel rc=0 0s, Logzeilen 0
+Zaehlsatz rc=0 1s, Logzeilen 6
+Typ rc=0 4s, Logzeilen 0
+Koerper rc=0 1s, Logzeilen 0
+Gesamt rc=0 0s, Logzeilen 0
+Ergaenzung rc=0 2s, Logzeilen 0
+gesamt 114s
+
+# Ausgaben (nur zwei Dateien haben eine):
+## Vorzeichen.lean
+QSFormal/Kopienturm/Vorzeichen.lean:248:37: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+## Zaehlsatz.lean
+QSFormal/Kopienturm/Zaehlsatz.lean:156:5: warning: Variable name `h3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+
+# Lean-Prüfdatei k914_aussagen_pruefung.lean (101 example): rc=0, keine Ausgabe
+# Axiom-Datei k914_axiome.lean: rc=0, Ausgabe in k914_axiome_out.txt, Auswertung in k914_axiome_pruefung_out.txt
+# Prüfdateien des zweiten Gegenlesens gegenlesen/L1.lean bis L4.lean: rc=0, Ausgaben in gegenlesen/L1_out.txt bis L4_out.txt

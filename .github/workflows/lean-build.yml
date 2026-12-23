@@ -2,18 +2,22 @@ name: Lean build (formal/)
 
 # Builds the Lean formalisation in formal/ with Mathlib from the cache and fails on any `sorry`,
 # `admit` or `native_decide`. Runs on every pull request and push to main that touches formal/.
+# It also checks that the Lean statements of test H639 keep the wording that was fixed in advance
+# (skeletons under notes/research/kopien_turm_lean_h639/).
 
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - "formal/**"
+      - "notes/research/kopien_turm_lean_h639/**"
       - ".github/workflows/lean-build.yml"
   push:
     branches:
       - main
     paths:
       - "formal/**"
+      - "notes/research/kopien_turm_lean_h639/**"
       - ".github/workflows/lean-build.yml"
 
 permissions:
@@ -136,8 +140,39 @@ jobs:
           #print axioms QSFormal.Kopienturm.tafel_6
           #print axioms QSFormal.Kopienturm.nicht_alternativ_5
           #print axioms QSFormal.Kopienturm.nicht_alternativ_6
+          #print axioms QSFormal.Kopienturm.dirMul_basis_alle
+          #print axioms QSFormal.Kopienturm.struktur_allgemein
+          #print axioms QSFormal.Kopienturm.chi_dirMul
+          #print axioms QSFormal.Kopienturm.zaehlsatz
+          #print axioms QSFormal.Kopienturm.alternativ_iff
+          #print axioms QSFormal.Kopienturm.iso_nur_gleiches_r
+          #print axioms QSFormal.Kopienturm.voraussetzungen_erfuellbar
+          #print axioms QSFormal.Kopienturm.hauptsatz
+          #print axioms QSFormal.Kopienturm.kopien_nach_r
+          #print axioms QSFormal.Kopienturm.iso_iff_gleiches_r
+          #print axioms QSFormal.Kopienturm.kopien_bijektion
+          #print axioms QSFormal.Kopienturm.hauptsatz_voll
           EOF
           lake env lean AxiomCheck.lean | tee axioms.log
           if grep -qE "sorryAx|ofReduceBool" axioms.log; then
             echo "::error::non-standard axiom in a main statement"; exit 1
           fi
+
+      # H639: the 84 statements fixed in advance and the 17 statements added afterwards (files
+      # formal/QSFormal/Kopienturm/*.lean) must keep the wording of the committed skeletons, and
+      # each may depend only on propext, Classical.choice and Quot.sound. The script compares the
+      # text, writes one Lean file that elaborates every skeleton statement again and closes it
+      # with the proven theorem, and one Lean file that prints the axioms of all 101 statements.
+      # A later test that has to change one of these statements must say so and adjust this step.
+      - name: H639, wording and axioms of the pre-registered statements
+        run: |
+          set -o pipefail
+          S=notes/research/kopien_turm_lean_h639/k914_aussagen_vergleich.py
+          if [ ! -f "$S" ]; then
+            echo "::warning::H639 statement check skipped, $S not found"; exit 0
+          fi
+          python3 "$S" --lean-pruefung formal/H639Aussagen.lean --lean-axiome formal/H639Axiome.lean
+          cd formal
+          lake env lean H639Aussagen.lean
+          lake env lean H639Axiome.lean | tee h639_axiome.log
+          python3 "../$S" --axiome h639_axiome.log
