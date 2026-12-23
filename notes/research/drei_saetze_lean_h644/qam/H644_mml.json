@@ -1,0 +1,169 @@
+{
+ "id": "htest_h644",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H644",
+  "files": [
+   {
+    "path": "notes/research/drei_saetze_lean_h644/Ergebnis_H644_Drei_Saetze_in_Lean.md",
+    "role": "ergebnis",
+    "sha256": "d4c437dc0f962d6a27e095595d1876f85523173b3217b4b97086fb8312d1befb"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/Vorab_H644_Drei_Saetze_in_Lean.md",
+    "role": "vorab",
+    "sha256": "033d497e20f6fe040aebe6fbeeea8c5f72510fb770d57f048a4c343f4f9e7f46"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919_aussagen_vergleich.py",
+    "role": "script",
+    "sha256": "8e0a963c681bc5aadd19daf7b48712339f84bdf4c0fd3a7bf66a3fc409073ca3"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919_aussagen_vergleich_out.txt",
+    "role": "output",
+    "sha256": "ce2bc930d25ec2727794ca5a3b1b4b751b7f54339defaf0aa9d70a2299da9f0b"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919_axiome_out.txt",
+    "role": "output",
+    "sha256": "a60c2d6909a9d76ad88ec3ac61d57fc3d2065d8fca860b9a5843d452788978c7"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919_axiome_pruefung_out.txt",
+    "role": "output",
+    "sha256": "c9e845021f085f81ba3efc5fbf16d5eb59677bbf78f78a039574a1ee8fa6eb5d"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919_bild.py",
+    "role": "script",
+    "sha256": "ecafeb608e9565c495cdd4d38ca103e45b50c7fbdd3eae373a191e318975d430"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919_lean_eval.lean",
+    "role": "script",
+    "sha256": "6ea1bd8415f0d22ef978b2ceb4a7158ed1b14a840abf62e8edd79787539da31d"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919_lean_out.txt",
+    "role": "output",
+    "sha256": "b1456bdd627fa02033a1e2d3ebfc06ad35d1a24d3fa2e1e8f7f7485eccfffbe5"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9485c6308e5ce3a76c21c2b9130d5d2d8a1df1449ebb1da80825d5657d7d2a53"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/k919b_referenz.py",
+    "role": "gegenprobe",
+    "sha256": "cef96705f8a4e66ad370df4632a1a8045819797d60ebd97c13af8509c5d5bb3a"
+   },
+   {
+    "path": "notes/research/drei_saetze_lean_h644/vergleich.json",
+    "role": "output",
+    "sha256": "6a5b4ec500b57de61431482e7bbeb640e0970d146080aab5cf12f1c92dbd9e3f"
+   }
+  ],
+  "compare": [
+   {
+    "name": "sorten_n4",
+    "main": {
+     "path": "notes/research/drei_saetze_lean_h644/k919_lean_out.txt",
+     "pattern": "(?m)^sorten_n4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/drei_saetze_lean_h644/k919b_out.txt",
+     "pattern": "(?m)^sorten_n4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "gruppenordnung_n4",
+    "main": {
+     "path": "notes/research/drei_saetze_lean_h644/k919_lean_out.txt",
+     "pattern": "(?m)^gruppenordnung_n4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/drei_saetze_lean_h644/k919b_out.txt",
+     "pattern": "(?m)^gruppenordnung_n4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sorten_n5",
+    "main": {
+     "path": "notes/research/drei_saetze_lean_h644/k919_lean_out.txt",
+     "pattern": "(?m)^sorten_n5 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/drei_saetze_lean_h644/k919b_out.txt",
+     "pattern": "(?m)^sorten_n5 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "gruppenordnung_n5",
+    "main": {
+     "path": "notes/research/drei_saetze_lean_h644/k919_lean_out.txt",
+     "pattern": "(?m)^gruppenordnung_n5 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/drei_saetze_lean_h644/k919b_out.txt",
+     "pattern": "(?m)^gruppenordnung_n5 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sorten_n6",
+    "main": {
+     "path": "notes/research/drei_saetze_lean_h644/k919_lean_out.txt",
+     "pattern": "(?m)^sorten_n6 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/drei_saetze_lean_h644/k919b_out.txt",
+     "pattern": "(?m)^sorten_n6 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "gruppenordnung_n6",
+    "main": {
+     "path": "notes/research/drei_saetze_lean_h644/k919_lean_out.txt",
+     "pattern": "(?m)^gruppenordnung_n6 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/drei_saetze_lean_h644/k919b_out.txt",
+     "pattern": "(?m)^gruppenordnung_n6 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/drei_saetze_lean_h644/Ergebnis_H644_Drei_Saetze_in_Lean.md": "2018ace",
+    "notes/research/drei_saetze_lean_h644/Vorab_H644_Drei_Saetze_in_Lean.md": "c3636f0",
+    "notes/research/drei_saetze_lean_h644/k919_aussagen_vergleich.py": "adc5586",
+    "notes/research/drei_saetze_lean_h644/k919_aussagen_vergleich_out.txt": "adc5586",
+    "notes/research/drei_saetze_lean_h644/k919_axiome_out.txt": "adc5586",
+    "notes/research/drei_saetze_lean_h644/k919_axiome_pruefung_out.txt": "adc5586",
+    "notes/research/drei_saetze_lean_h644/k919_bild.py": "2018ace",
+    "notes/research/drei_saetze_lean_h644/k919_lean_eval.lean": "03f08ed",
+    "notes/research/drei_saetze_lean_h644/k919_lean_out.txt": "03f08ed",
+    "notes/research/drei_saetze_lean_h644/k919b_out.txt": "03f08ed",
+    "notes/research/drei_saetze_lean_h644/k919b_referenz.py": "03f08ed",
+    "notes/research/drei_saetze_lean_h644/vergleich.json": "03f08ed"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
