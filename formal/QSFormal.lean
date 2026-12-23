@@ -18,3 +18,4 @@ import QSFormal.Sedenion
 import QSFormal.Kopienturm
 import QSFormal.Kopienturm.Gesamt
 import QSFormal.Kopienturm.Ergaenzung
+import QSFormal.Turmsaetze.Erfuellbar
