@@ -1,0 +1,175 @@
+# k915, Hauptrechnung zu H640 (Python, exakt), Stufe n = 7
+# --- A. Vorzeichentabelle
+a_e0_ist_eins = 1
+a_quadrate_minus_eins = 1
+# --- B. Generatoren eps_4..eps_7, psi_4..psi_7
+# verletzte Basisprodukte eps_4: 0 von 16384
+# verletzte Basisprodukte eps_5: 0 von 16384
+# verletzte Basisprodukte eps_6: 0 von 16384
+# verletzte Basisprodukte eps_7: 0 von 16384
+# verletzte Basisprodukte psi_4: 0 von 16384
+# verletzte Basisprodukte psi_5: 0 von 16384
+# verletzte Basisprodukte psi_6: 0 von 16384
+# verletzte Basisprodukte psi_7: 0 von 16384
+b1_verletzungen_summe = 0
+b1_ordnungen_ok = 8
+b1_vertauschen_verletzt = 0
+# --- C. Kopien
+kopien_n7 = 65535
+kopien_abschluss_verletzt = 0
+kopien_verschiedene_u = 65535
+# --- D. Wirkung in der Algebra
+b1_bilder_keine_kopie = 0
+b5_abweichungen_teil2 = 0
+# Stichprobe: 200 Kopien (Saat 640), i = 1..7, alle 8 Generatoren; gezaehlt werden (g, Kopie, i)
+d_stichprobe_abweichungen = 0
+# --- E. Bahnen
+b2_bahnen_n7 = 111
+b2_bahnen_mischen_r = 0
+b3_bahnen_n7_r1 = 1
+b3_bahnen_n7_r2 = 7
+b3_bahnen_n7_r3 = 7
+b3_bahnen_n7_r4 = 20
+b3_bahnen_n7_r5 = 14
+b3_bahnen_n7_r6 = 32
+b3_bahnen_n7_r7 = 14
+b3_bahnen_n7_r8 = 16
+b4_n7_r1_len24 = 1
+b4_n7_r2_len36 = 7
+b4_n7_r3_len216 = 7
+b4_n7_r4_len54 = 6
+b4_n7_r4_len108 = 6
+b4_n7_r4_len162 = 1
+b4_n7_r4_len648 = 7
+b4_n7_r5_len648 = 7
+b4_n7_r5_len1296 = 7
+b4_n7_r6_len324 = 7
+b4_n7_r6_len648 = 22
+b4_n7_r6_len1296 = 3
+b4_n7_r7_len648 = 1
+b4_n7_r7_len1296 = 13
+b4_n7_r8_len81 = 1
+b4_n7_r8_len162 = 4
+b4_n7_r8_len324 = 6
+b4_n7_r8_len648 = 4
+b4_n7_r8_len1296 = 1
+b4_n7_verschiedene_laengen_r1 = 1
+b4_n7_verschiedene_laengen_r2 = 1
+b4_n7_verschiedene_laengen_r3 = 1
+b4_n7_verschiedene_laengen_r4 = 4
+b4_n7_verschiedene_laengen_r5 = 2
+b4_n7_verschiedene_laengen_r6 = 3
+b4_n7_verschiedene_laengen_r7 = 2
+b4_n7_verschiedene_laengen_r8 = 5
+b6_bahn_standard = 81
+# Zahl der Tupel mit vollem Traeger und affiner Phase: 81
+b6_affin_gleich_bahn = 1
+# --- F. Gruppe auf den Kopien
+b5_gruppenordnung_n7 = 1296
+# --- G. Alternative Elemente
+# float64-Schranke: groesster Eintrag |P|,|Q| = 16 <= 16; Eintraege von P^2 + 3 Q^2 und PQ + QP
+# hoechstens 4*128*16^2 = 131072, weit unter 2^53; Ganzzahligkeit je Block geprueft
+# Gegenpruefung reines Python, Standard-Kopie, Tupel [1, 1, 1, 1, 1, 1, 1, 1]: alternativ = True; Matrixrechnung: True; gleich: True
+# Gegenpruefung reines Python, r = 8 ohne affine Phase, Tupel [1, 1, 1, 1, 1, 1, 1, 2]: alternativ = False; Matrixrechnung: False; gleich: True
+# Gegenpruefung reines Python, r = 4, Tupel [0, 0, 0, 0, 1, 1, 1, 1]: alternativ = False; Matrixrechnung: False; gleich: True
+b6_alternative_kopien = 81
+b6_alternative_gleich_bahn = 1
+b6_alternative_bahnen = 1
+b6_polarisiert_verletzt = 0
+# --- H. Stufen 4, 5, 6 (nicht blind)
+bahnen_n4 = 1
+gruppenordnung_n4 = 6
+# n = 4, r = 1: Bahnlaengen [3]
+# n = 4: Ordnungen ok 2, Vertauschen verletzt 0, Abschluss verletzt 0, verschiedene u 3, Abweichungen Teil 2 0, Bahnen mit gemischtem r 0
+bahnen_n5 = 2
+gruppenordnung_n5 = 36
+# n = 5, r = 1: Bahnlaengen [6]
+# n = 5, r = 2: Bahnlaengen [9]
+# n = 5: Ordnungen ok 4, Vertauschen verletzt 0, Abschluss verletzt 0, verschiedene u 15, Abweichungen Teil 2 0, Bahnen mit gemischtem r 0
+bahnen_n6 = 7
+gruppenordnung_n6 = 216
+# n = 6, r = 1: Bahnlaengen [12]
+# n = 6, r = 2: Bahnlaengen [18, 18, 18]
+# n = 6, r = 3: Bahnlaengen [108]
+# n = 6, r = 4: Bahnlaengen [27, 54]
+# n = 6: Ordnungen ok 6, Vertauschen verletzt 0, Abschluss verletzt 0, verschiedene u 255, Abweichungen Teil 2 0, Bahnen mit gemischtem r 0
+verletzungen_n456 = 0
+# --- I. Zaehlformel aus Teil 4
+formel_T1_k1 = 6
+formel_T2_k1 = 6
+formel_Splus_k1 = 0
+formel_Sminus_k1 = 0
+fixpunktsumme_k1 = 12
+formel_sorten_k1 = 1
+formel_sorten_k1_r1 = 1
+formel_T1_k2 = 36
+formel_T2_k2 = 36
+formel_Splus_k2 = 18
+formel_Sminus_k2 = 18
+fixpunktsumme_k2 = 108
+formel_sorten_k2 = 2
+formel_sorten_k2_r1 = 1
+formel_sorten_k2_r2 = 1
+formel_T1_k3 = 486
+formel_T2_k3 = 432
+formel_Splus_k3 = 378
+formel_Sminus_k3 = 432
+fixpunktsumme_k3 = 1728
+formel_sorten_k3 = 7
+formel_sorten_k3_r1 = 1
+formel_sorten_k3_r2 = 3
+formel_sorten_k3_r3 = 1
+formel_sorten_k3_r4 = 2
+formel_T1_k4 = 73224
+formel_T2_k4 = 20736
+formel_Splus_k4 = 20088
+formel_Sminus_k4 = 31104
+fixpunktsumme_k4 = 145152
+formel_sorten_k4 = 111
+formel_sorten_k4_r1 = 1
+formel_sorten_k4_r2 = 7
+formel_sorten_k4_r3 = 7
+formel_sorten_k4_r4 = 20
+formel_sorten_k4_r5 = 14
+formel_sorten_k4_r6 = 32
+formel_sorten_k4_r7 = 14
+formel_sorten_k4_r8 = 16
+formel_T1_k5 = 4297969674
+formel_T2_k5 = 15925248
+formel_Splus_k5 = 17088246
+formel_Sminus_k5 = 34712064
+fixpunktsumme_k5 = 4365695232
+formel_sorten_k5 = 561431
+formel_sorten_k5_r1 = 1
+formel_sorten_k5_r2 = 15
+formel_sorten_k5_r3 = 35
+formel_sorten_k5_r4 = 165
+formel_sorten_k5_r5 = 359
+formel_sorten_k5_r6 = 1301
+formel_sorten_k5_r7 = 3665
+formel_sorten_k5_r8 = 11890
+formel_sorten_k5_r9 = 29315
+formel_sorten_k5_r10 = 62426
+formel_sorten_k5_r11 = 99645
+formel_sorten_k5_r12 = 126490
+formel_sorten_k5_r13 = 114835
+formel_sorten_k5_r14 = 75570
+formel_sorten_k5_r15 = 29525
+formel_sorten_k5_r16 = 6194
+stufe8_sorten = 561431
+stufe8_oktonionisch = 6194
+# --- J. Vergleich mit der Ansage der Vorab-Notiz
+# b1: PASS (0 Verletzungen, 8 Ordnungen, jedes Bild eine Kopie)
+# b2: PASS (111 Bahnen)
+# b3: PASS (Bahnen je r: 1, 7, 7, 20, 14, 32, 14, 16)
+# b4: PASS (Bahnlaengen je r wie in der Tabelle)
+# b5: PASS (Ordnung 1296, Wirkung wie Teil 2)
+# b6: PASS (Standard-Bahn 81 = affine Phasen = alternative Kopien)
+# Zusatz Kontrollen n7: PASS (A, Vertauschen, Kopienzahl, Abschluss, Stichprobe, polarisiert)
+# Zusatz Stufen 4-6: PASS (Bahnen 1, 2, 7; Ordnungen 6, 36, 216)
+# Zusatz Formel Anzahlen: PASS (1, 2, 7, 111, 561431; oktonionisch 1, 1, 2, 16, 6194)
+# Zusatz Formel Zwischenwerte: PASS (T1, T2, S+, S- fuer k = 4, 5; Fixpunktsummen)
+# Zusatz Formel nach r gegen direkte Rechnung: PASS (Koeffizienten = Bahnen je r, n = 4 bis 7)
+k915_fail_gesamt = 0
+# Laufzeit s: 114.7
+# Spitzenspeicher MB: 659

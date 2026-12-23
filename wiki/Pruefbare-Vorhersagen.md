@@ -306,3 +306,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 23.12.2026, v5-r155.** H638 (k913) als Runde v5-r155 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der Satz zur Zahl der Kopien im Turm ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 23.12.2026, v5-r156.** H639 (k914) als Runde v5-r156 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Die Lean-Prüfung des Satzes zur Zahl der Kopien im Turm ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 23.12.2026, v5-r157.** H640 (k915) als Runde v5-r157 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der Satz zu den Sorten von Kopien im Turm (1, 2, 7, 111, 561 431 für n = 4 bis 8) ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
