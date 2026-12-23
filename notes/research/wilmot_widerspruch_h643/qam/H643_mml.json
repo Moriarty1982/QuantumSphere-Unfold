@@ -1,0 +1,494 @@
+{
+ "id": "htest_h643",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H643",
+  "files": [
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/Ergebnis_H643_Wilmot_Widerspruch.md",
+    "role": "ergebnis",
+    "sha256": "06be74e4e1e9b6ee2c32d576c2527c72ebcb8485b994e6468d0a699b0e8531f8"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/Vorab_H643_Wilmot_Widerspruch.md",
+    "role": "vorab",
+    "sha256": "e80ce98518b32d9490ac39fef43a5d5592946786f0c1dd698e7aeeac5622867a"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918_bild.py",
+    "role": "script",
+    "sha256": "044c08c1ff18feab1a8a820f4a10dc7c070858bbff0928dfd6871365e6c1ade9"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+    "role": "output",
+    "sha256": "ed3088808ac4e588efbf6326b3d11690272b913f1979c0d06eb558d98d8a313e"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918_werte.json",
+    "role": "output",
+    "sha256": "707c6d1709c05fa73961060bd1c2ac460c8fc2502c2b5c161823a12b62d41732"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918_wilmot_widerspruch.py",
+    "role": "script",
+    "sha256": "94dd5abf6134e75eafbc4ad5e3822ac079f70e9f59699dbbbf857c8e692143ca"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "1d1a5ef11c5760fb7b77edd6dc3ccea84f748daa905e3efffec175f0be8e51e6"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b003b0cb5bf9ee78addf718b4cc071a93047c1a790df5de3b4a7d4ddf2c7212e"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918c_alle_varianten.py",
+    "role": "nachtrag",
+    "sha256": "92f3eebb9e542bb7820e69ce95fe4a63c62a38bcfe48b76e8fecd09399aa3804"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+    "role": "nachtrag",
+    "sha256": "4a0dc44a0af1d47b37b1f283c9947720229564a8ea04f4de9256ee786f8a3663"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/k918c_werte.json",
+    "role": "nachtrag",
+    "sha256": "6366ce3d45e2f78b35b3187c592241fffe568f2aea9e15b101e1d5ed18839974"
+   },
+   {
+    "path": "notes/research/wilmot_widerspruch_h643/vergleich.json",
+    "role": "output",
+    "sha256": "2e64076a4966fa8b52a21ddb7b894d224cc7e082092e789bae89bde02f64bbee"
+   }
+  ],
+  "compare": [
+   {
+    "name": "b_dim_Der",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT b_dim_Der = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT b_dim_Der = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_anzahl_derivationen_in_K84",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT c1_anzahl_derivationen_in_K84 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT c1_anzahl_derivationen_in_K84 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_dim_span_T12_var1",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT c1_dim_span_T12_var1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT c1_dim_span_T12_var1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_dim_span_K84",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT c2_dim_span_K84 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT c2_dim_span_K84 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_dim_K84_cap_Der",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT c2_dim_K84_cap_Der = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT c2_dim_K84_cap_Der = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_dim_span_B49",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT c3_dim_span_B49 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT c3_dim_span_B49 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_derivationen_in_PhiW",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT c3_derivationen_in_PhiW = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT c3_derivationen_in_PhiW = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_dim_B49_cap_Der",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT c3_dim_B49_cap_Der = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT c3_dim_B49_cap_Der = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "d_psi_plus_erhaelt_Theta",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT d_psi_plus_erhaelt_Theta = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT d_psi_plus_erhaelt_Theta = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "d_psi_minus_erhaelt_Theta",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT d_psi_minus_erhaelt_Theta = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT d_psi_minus_erhaelt_Theta = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "e_PhiW_e2_beide_Richtungen",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT e_PhiW_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT e_PhiW_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "e_PhiW_e1_beide_Richtungen",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT e_PhiW_e1_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT e_PhiW_e1_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "e_PhiU1_e1_beide_Richtungen",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT e_PhiU1_e1_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT e_PhiU1_e1_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "e_anzahl_e1_in_K84",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT e_anzahl_e1_in_K84 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT e_anzahl_e1_in_K84 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "e_Tabelle13_var1_e2_beide_Richtungen",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT e_Tabelle13_var1_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT e_Tabelle13_var1_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "e_Tabelle12_var2_e2_beide_Richtungen",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT e_Tabelle12_var2_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT e_Tabelle12_var2_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "e_Tabelle13_var2_e2_beide_Richtungen",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918_out.txt",
+     "pattern": "(?m)^WERT e_Tabelle13_var2_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT e_Tabelle13_var2_e2_beide_Richtungen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "n_elemente",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT n_elemente = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT n_elemente = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "dim_span_alle_Varianten",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT dim_span_alle_Varianten = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT dim_span_alle_Varianten = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "anzahl_Derivationen_unter_168",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT anzahl_Derivationen_unter_168 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT anzahl_Derivationen_unter_168 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "dim_span168_cap_Der",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT dim_span168_cap_Der = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT dim_span168_cap_Der = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "alle_Paare_in_so7_plus_so8",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT alle_Paare_in_so7_plus_so8 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT alle_Paare_in_so7_plus_so8 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "klasse_e1_e1",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT klasse_e1_e1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT klasse_e1_e1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "klasse_e2_e2",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT klasse_e2_e2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT klasse_e2_e2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "elemente_mit_0_umgedrehten_Tripeln",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT elemente_mit_0_umgedrehten_Tripeln = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT elemente_mit_0_umgedrehten_Tripeln = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "elemente_mit_8_umgedrehten_Tripeln",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT elemente_mit_8_umgedrehten_Tripeln = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT elemente_mit_8_umgedrehten_Tripeln = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "elemente_mit_16_umgedrehten_Tripeln",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT elemente_mit_16_umgedrehten_Tripeln = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT elemente_mit_16_umgedrehten_Tripeln = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "dim_span_Varianten_12",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT dim_span_Varianten_12 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT dim_span_Varianten_12 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "dim_span_Varianten_13",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT dim_span_Varianten_13 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT dim_span_Varianten_13 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "dim_span_Varianten_14",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT dim_span_Varianten_14 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT dim_span_Varianten_14 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "dim_span_Varianten_123",
+    "main": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918c_out.txt",
+     "pattern": "(?m)^WERT dim_span_Varianten_123 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/wilmot_widerspruch_h643/k918b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[[0-9]+\\]:= )?WERT dim_span_Varianten_123 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/wilmot_widerspruch_h643/Ergebnis_H643_Wilmot_Widerspruch.md": "d083966",
+    "notes/research/wilmot_widerspruch_h643/Vorab_H643_Wilmot_Widerspruch.md": "9b6a7b5",
+    "notes/research/wilmot_widerspruch_h643/k918_bild.py": "d083966",
+    "notes/research/wilmot_widerspruch_h643/k918_out.txt": "9663273",
+    "notes/research/wilmot_widerspruch_h643/k918_werte.json": "9663273",
+    "notes/research/wilmot_widerspruch_h643/k918_wilmot_widerspruch.py": "9663273",
+    "notes/research/wilmot_widerspruch_h643/k918b_gegenprobe.wl": "9663273",
+    "notes/research/wilmot_widerspruch_h643/k918b_out.txt": "d083966",
+    "notes/research/wilmot_widerspruch_h643/k918c_alle_varianten.py": "9663273",
+    "notes/research/wilmot_widerspruch_h643/k918c_out.txt": "9663273",
+    "notes/research/wilmot_widerspruch_h643/k918c_werte.json": "9663273",
+    "notes/research/wilmot_widerspruch_h643/vergleich.json": "d083966"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
