@@ -1,0 +1,684 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "a04a66873fee18918630bd26e7cf51e2941f8d0d429a1b95aadeb3df7303a25251e101b928e218a4eec802e49b433be9dc07849b541bf62770499429ba04cd14",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H641",
+  "files": [
+   {
+    "path": "notes/research/moreno_satz_h641/Ergebnis_H641_Moreno_Satz.md",
+    "role": "ergebnis",
+    "sha256": "306f8cb7133c508095460e892936ed701534286968de064c2a16f2b96050f6f0",
+    "found": "306f8cb7133c508095460e892936ed701534286968de064c2a16f2b96050f6f0"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/Vorab_H641_Moreno_Satz.md",
+    "role": "vorab",
+    "sha256": "7f60c040fe12b2ce83d86c2a1af7ab3edd21499dbd083e2b0c9436428a6d8e75",
+    "found": "7f60c040fe12b2ce83d86c2a1af7ab3edd21499dbd083e2b0c9436428a6d8e75"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_bild.py",
+    "role": "script",
+    "sha256": "555abdf53dd46c56a66e39c4f76d9ec92cf18e62350f3d5905b245224f8a8910",
+    "found": "555abdf53dd46c56a66e39c4f76d9ec92cf18e62350f3d5905b245224f8a8910"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_moreno_satz.py",
+    "role": "script",
+    "sha256": "3aa036433232c3088e6870eda3b033140f9323500a3975dcffc13ebfa7f4bb41",
+    "found": "3aa036433232c3088e6870eda3b033140f9323500a3975dcffc13ebfa7f4bb41"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_out.txt",
+    "role": "output",
+    "sha256": "5bae6c573d15e4282fad0d58a91c9ba89703f1595416a8d885dd0b4cfac382d8",
+    "found": "5bae6c573d15e4282fad0d58a91c9ba89703f1595416a8d885dd0b4cfac382d8"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_vektoren.json",
+    "role": "output",
+    "sha256": "a5b691c143442df98e4e3cd8175c9c71d295c3697807b0dd329905550cadd34a",
+    "found": "a5b691c143442df98e4e3cd8175c9c71d295c3697807b0dd329905550cadd34a"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "550cd8faa8a7a23fc613804695b2f6657137b77fe637c0f192ad8f654bc7c313",
+    "found": "550cd8faa8a7a23fc613804695b2f6657137b77fe637c0f192ad8f654bc7c313"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "555d1044f238297056ad567774b07a4e496db285431babac97cc8502d4159dc6",
+    "found": "555d1044f238297056ad567774b07a4e496db285431babac97cc8502d4159dc6"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916d_out.txt",
+    "role": "nachtrag",
+    "sha256": "33149f1d51deb492e5c5b936e3a221318c186b29d45c289964295b81f13fb12f",
+    "found": "33149f1d51deb492e5c5b936e3a221318c186b29d45c289964295b81f13fb12f"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916d_vergleich.py",
+    "role": "nachtrag",
+    "sha256": "789a4abc1690f49ab97a46e33d6a70d94c7a7fad9547893020fd7225bcc2fcba",
+    "found": "789a4abc1690f49ab97a46e33d6a70d94c7a7fad9547893020fd7225bcc2fcba"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/vergleich.json",
+    "role": "output",
+    "sha256": "e74ca293ccb63555deef68a53103e0a667e6685542e810a124cde5f03b9faf0f",
+    "found": "e74ca293ccb63555deef68a53103e0a667e6685542e810a124cde5f03b9faf0f"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt nach Wortlaut der Vorab-Regel (a, b, c und d erfüllt). Der Test war überwiegend nicht blind: Der Beweis stand vor",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/moreno_satz_h641/Ergebnis_H641_Moreno_Satz.md",
+   "blind": "partial",
+   "not_blind": [
+    "Satz A",
+    "Satz B",
+    "Folgerung C und der ganze Beweis (vor der Vorab-Notiz von Hand geführt",
+    "Kriterium a)",
+    "die Proben b1 bis b5 (prüfen Aussagen",
+    "die der Beweis schon gibt)",
+    "die Ansage A1 (16 auf den Oktonionen",
+    "vorab von Hand)",
+    "die nach dem Gegenlesen eingearbeiteten Kleinigkeiten im Wortlaut"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "b2_G3_summe_n3_v0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "696",
+    "cross": "696",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n3_v1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "528",
+    "cross": "528",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n3_v2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "768",
+    "cross": "768",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n4_v0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3152",
+    "cross": "3152",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n4_v1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "2864",
+    "cross": "2864",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n4_v2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1680",
+    "cross": "1680",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n5_v0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "10688",
+    "cross": "10688",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n5_v1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "7872",
+    "cross": "7872",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n5_v2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "11328",
+    "cross": "11328",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n6_v0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "39232",
+    "cross": "39232",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n6_v1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "48960",
+    "cross": "48960",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_G3_summe_n6_v2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36992",
+    "cross": "36992",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n3_v0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "14526812",
+    "cross": "14526812",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n3_v1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "9686912",
+    "cross": "9686912",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n3_v2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3218546",
+    "cross": "3218546",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n4_v0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "32604012",
+    "cross": "32604012",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n4_v1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36875848",
+    "cross": "36875848",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n4_v2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "23947273",
+    "cross": "23947273",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n5_v0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "429827017",
+    "cross": "429827017",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n5_v1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "391964572",
+    "cross": "391964572",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_normquadrat_n5_v2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "375135452",
+    "cross": "375135452",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b4_abweichungen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n3_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n3_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n3_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n3_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "71520",
+    "cross": "71520",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n3_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "317952",
+    "cross": "317952",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n3_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "76576",
+    "cross": "76576",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n4_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n4_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n4_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n4_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "2295456",
+    "cross": "2295456",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n4_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1203872",
+    "cross": "1203872",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n4_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3853760",
+    "cross": "3853760",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_iii_n4_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "8878400",
+    "cross": "8878400",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_iii_n4_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "511337216",
+    "cross": "511337216",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_iii_n4_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "387584",
+    "cross": "387584",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n5_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n5_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_i_n5_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n5_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "32171392",
+    "cross": "32171392",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n5_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "27322976",
+    "cross": "27322976",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_ii_n5_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "16213120",
+    "cross": "16213120",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_iii_n5_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "704716096",
+    "cross": "704716096",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_iii_n5_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "13794304",
+    "cross": "13794304",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b5_iii_n5_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "2494400",
+    "cross": "2494400",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A1_summe_p0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "27392",
+    "cross": "27392",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A1_summe_p1",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "122096",
+    "cross": "122096",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A1_summe_p2",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "114608",
+    "cross": "114608",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A1_summe_p3",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "92064",
+    "cross": "92064",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A1_summe_p4",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "50256",
+    "cross": "50256",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A1_abweichungen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_min_n4_an_stelle",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "16.0000000000",
+    "cross": "16.00000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_min_n4_eigene_suche",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "16.0000000000",
+    "cross": "16.00000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_max_n4_an_stelle",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "80.0000000000",
+    "cross": "80.00000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_max_n4_eigene_suche",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "80.0000000000",
+    "cross": "80.00000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_min_n5_an_stelle",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "8.0000000000",
+    "cross": "8.00000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_min_n5_eigene_suche",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "8.0000000000",
+    "cross": "8.00000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_max_n5_an_stelle",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "336.0000000000",
+    "cross": "336.00000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "A2_max_n5_eigene_suche",
+    "rel": "0",
+    "abs": "5E-7",
+    "main": "336.0000000000",
+    "cross": "336.00000000",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/moreno_satz_h641/Ergebnis_H641_Moreno_Satz.md": "ce8c316",
+    "notes/research/moreno_satz_h641/Vorab_H641_Moreno_Satz.md": "f009075",
+    "notes/research/moreno_satz_h641/k916_bild.py": "ce80fc8",
+    "notes/research/moreno_satz_h641/k916_moreno_satz.py": "3015f47",
+    "notes/research/moreno_satz_h641/k916_out.txt": "3015f47",
+    "notes/research/moreno_satz_h641/k916_vektoren.json": "3015f47",
+    "notes/research/moreno_satz_h641/k916b_gegenprobe.wl": "3015f47",
+    "notes/research/moreno_satz_h641/k916b_out.txt": "3015f47",
+    "notes/research/moreno_satz_h641/k916d_out.txt": "3015f47",
+    "notes/research/moreno_satz_h641/k916d_vergleich.py": "3015f47",
+    "notes/research/moreno_satz_h641/vergleich.json": "3015f47"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "f65f49bb81d4a32c8b359993d712311f490f0f3d44553860ebb0f7b8d62afe61624adecc1e418112dfaad9473faf0d273ab33c6cadcd95af56d073464cc268b8"
+}
