@@ -28,3 +28,4 @@ python notes/research/automorphismen_turm_h642/k917_bild.py
 Der erste Befehl läuft etwa zehn Minuten und überschreibt `k917_out.txt` und `k917_vektoren.json`, der zweite zeichnet das Bild neu. Die Wolfram-Blöcke in `k917b_gegenprobe.wl` laufen über das MCP-Werkzeug (je Block ein Aufruf).
 
 Werkzeuge: Python (Hauptrechnung), Wolfram Language (Gegenprobe). Qiskit nicht eingesetzt (kein Schaltkreis), kein Lean. Modelle: `llm/Modell-Einsatz.md`.
+- `qam/`: QAM-Akte `H642.qam`, MML-Anfrage und MMA-Quittung (Hashes aller Dateien, Wertevergleich Python ↔ Wolfram, 128 Wertepaare).
