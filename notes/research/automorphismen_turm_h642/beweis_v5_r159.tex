@@ -2,12 +2,12 @@
 \label{subsec:v5-r159-proof}
 
 \paragraph{What is used.}
-The doubling formula, Lemma v5-r155.3, Lemmas v5-r157.3 and v5-r157.4 (one doubling, Brown's maps), Theoremlet v5-r158.3 with
+The doubling formula, Lemma v5-r155.3, Lemmas v5-r157.3 and v5-r157.4 (one doubling, Brown's maps), the definition of \(\Sigma_n\) and the proof of part (6) of Theoremlet v5-r157.2 (only in (B) and (C)), Theoremlet v5-r158.3 with
 Lemmas v5-r158.4 and v5-r158.7, elementary linear algebra including the spectral theorem for unitary maps, and the standard
 fact F1 of Section~\ref{sec:v5-r155-copy-count-tower-theorem} in the two-sided form: for all \(x,y\in\mathbb O=A_3\),
 \((xx)y=x(xy)\) and \((yx)x=y(xx)\). (The second follows from the first by the conjugation, Lemma v5-r155.3(c):
 \(\overline{(\bar x\bar x)\bar y}=y(xx)\) and \(\overline{\bar x(\bar x\bar y)}=(yx)x\).) Not used: F2, Lie theory, the
-structure of \(G_2\), and the literature. \(\mathrm{Aut}(\mathbb O)\) appears only as a group.
+structure of \(G_2\), and the literature. \(\mathrm{Aut}(\mathbb O)\) appears only as a group. F1 enters in three places: as the start \(\mathcal A_3=\mathrm{Im}\,\mathbb O\) of Lemma v5-r159.5(c), and through it in Lemmas v5-r159.6 and v5-r159.8 and in every case of the theorem; and in Lemmas v5-r159.9 and v5-r159.10.
 
 \paragraph{Notation.}
 As in Sections~\ref{sec:v5-r157-copy-orbits-tower} and \ref{sec:v5-r158-alternative-elements-doubling}. \(A_k\) is the tower
@@ -64,7 +64,7 @@ Let \(n\ge3\).
 (b) \(\mathcal A_{n+1}=\{[p;z]+\beta u:\ p\in\mathcal A_n,\ z\in\mathbb C_u,\ \beta\in\mathbb R\}\), and
 \(\mathcal A_{n+1}\cap P=\{[p;z]:\ p\in\mathcal A_n,\ z\in\mathbb C_u\}\).
 (c) For every \(m\ge3\): \(\mathcal A_m\) is closed under real multiples, contains all basis elements \(e_x\) with \(x\ne0\),
-and therefore spans \(\mathrm{Im}\,A_m\). For \(m\ge4\) and \(u'=(0,1)\in A_m\): \(u'\in\mathcal A_m\), and
+and therefore spans \(\mathrm{Im}\,A_m\). For \(m\ge3\) and \(u'=(0,1)\in A_m\): \(u'\in\mathcal A_m\), and
 \(x\in\mathcal A_m\) implies \(x+\beta u'\in\mathcal A_m\) for all real \(\beta\).
 
 \paragraph{Proof.}
@@ -80,7 +80,8 @@ the defining equation is homogeneous of degree 2 in \(x\). So the alternative im
 \((z_0p,\beta+z_1p)=[p;z]+\beta u\). Such an element lies in \(P=\mathbb C_u^\perp\) iff \(\beta=0\).
 (c) Closure under real multiples was just noted. \(\mathcal A_3=\mathrm{Im}\,\mathbb O\) by F1. If the claim on the basis
 holds for \(m=n\ge3\), then by (b) the elements \([e_x;1]=(e_x,0)\), \([e_x;u]=(0,e_x)\) (\(x\ne0\)) and \(u\) lie in
-\(\mathcal A_{n+1}\); these are the basis elements of \(A_{n+1}\) other than \(1\). The last statement is (b) for
+\(\mathcal A_{n+1}\); these are the basis elements of \(A_{n+1}\) other than \(1\). For \(m=3\) the last statement is clear, because \(\mathcal A_3=\mathrm{Im}\,\mathbb O\) and \(u'\) is imaginary. For
+\(m\ge4\) it is (b) for
 \(n=m-1\): \(u'=[0;1]+u'\), and \([p;z]+\beta'u'+\beta u'\) has the same form.
 
 \paragraph{Lemma v5-r159.6 (\(u\) is fixed up to sign).}
@@ -127,14 +128,14 @@ Comparing the parts in \(\mathbb C_u\) and in \(P\): \(\langle g_0p,g_0q\rangle=
 \(z_0^3=1\) and \(g_0(p\wedge q)=g_0p\wedge g_0q\) for all \(p,q\). Let \(g(\xi+p)=\xi+g_0p\). Then \(g\) is a linear
 bijection of \(A_n\), and for imaginary \(p,q\):
 \(g(pq)=-\langle p,q\rangle+g_0(p\wedge q)=-\langle g_0p,g_0q\rangle+g_0p\wedge g_0q=g(p)g(q)\); with \(g(1)=1\) and
-bilinearity, \(g\) is an automorphism of \(A_n\). As \(z_0^3=1\) and \(|z_0|=1\), \(z_0\in\{1,\zeta,\bar\zeta\}\), so
+bilinearity, \(g\) is an automorphism of \(A_n\); it commutes with the conjugation (Lemma v5-r159.4), as Lemma v5-r157.4(c) requires for the lift \(g\oplus g\). As \(z_0^3=1\) and \(|z_0|=1\), \(z_0\in\{1,\zeta,\bar\zeta\}\), so
 \(z_0=\bar\zeta^{\,k}\) for one \(k\in\{0,1,2\}\). By Lemma v5-r157.4(a), \(\psi^k[p;1]=[p;\bar\zeta^{\,k}]\), so
 \(\psi^k(g\oplus g)[p;1]=\psi^k[g_0p;1]=[g_0p;z_0]=\varphi[p;1]\). Both \(\varphi\) and \(\psi^k(g\oplus g)\) are
 automorphisms that fix \(1\) and \(u\) (Lemma v5-r157.4), so both commute with right multiplication by \(\mathbb C_u\) on
 \(P\); they agree on \(\mathbb C_u\) and on \(P_0\), hence on \(P=P_0\oplus P_0u\) and on \(A_{n+1}\).
 
-\paragraph{Lemma v5-r159.8 (the phase for \(n\ge4\)).}
-Let \(n\ge4\) and let \(\varphi\) be an automorphism of \(A_{n+1}\) with \(\varphi(u)=u\). Then there is
+\paragraph{Lemma v5-r159.8 (the phase).}
+Let \(n\ge3\) and let \(\varphi\) be an automorphism of \(A_{n+1}\) with \(\varphi(u)=u\). Then there is
 \(z_0\in\mathbb C_u\) with \(|z_0|=1\) and \(\varphi(P_0)=P_0z_0\).
 
 \paragraph{Proof.}
@@ -151,7 +152,7 @@ coefficient of \(u\) in \(\bar z_1z_2\), so \(\bar z_1z_2\) and \(z_1\bar z_2\) 
 
 Let \(u'=(0,1)\in A_n\) (here \(n\ge1\)). For \(p\in\mathcal A_n\), \(p\ne0\), \([p;1]\in\mathcal C\), so
 \(\varphi[p;1]=[p^*;z_p]\) with some \(p^*\in\mathcal A_n\), \(z_p\in\mathbb C_u\), both nonzero. Let
-\(p\in\mathcal A_n\setminus\mathbb Ru'\). By Lemma v5-r159.5(c) (here \(n\ge4\)), \(u'\in\mathcal A_n\) and
+\(p\in\mathcal A_n\setminus\mathbb Ru'\). By Lemma v5-r159.5(c) (for \(n=3\) this is F1, for \(n\ge4\) it is Lemma v5-r159.5(b) one level down), \(u'\in\mathcal A_n\) and
 \(p+u'\in\mathcal A_n\), so
 \([p^*;z_p]+[u'^*;z_{u'}]=\varphi[p+u';1]\in\mathcal C\). If \(p^*\) and \(u'^*\) are linearly independent, the claim gives
 \(z_p\bar z_{u'}\in\mathbb R\). If \(p^*=\lambda u'^*\) with real \(\lambda\ne0\), then with
@@ -192,9 +193,14 @@ Lemma v5-r158.4(a) and \(\bar x=-x\): \(\langle xw,y\rangle=-\langle w,xy\rangle
 of \((xw)(yw)\) is \(-\langle xw,yw\rangle\) (Lemma v5-r158.4(c)), so \(xw\perp yw\). By the symmetry the seven elements are
 pairwise orthogonal unit vectors of the 7-dimensional space \(\mathrm{Im}\,\mathbb O\), and the other two products follow.
 
-\paragraph{Lemma v5-r159.10 (the phase for \(n=3\); uses F1).}
+\paragraph{Lemma v5-r159.10 (the phase for \(n=3\), second proof; uses F1).}
 Let \(\varphi\) be an automorphism of \(A_4\) with \(\varphi(u)=u\). Then there is \(z_0\in\mathbb C_u\) with \(|z_0|=1\) and
 \(\varphi(P_0)=P_0z_0\).
+
+\emph{Remark.} This is Lemma v5-r159.8 for \(n=3\). The pre-registered route treated \(n=3\) separately, because it was
+not seen beforehand that the proof of Lemma v5-r159.8 covers \(n=3\) as well; both independent readers pointed this out.
+The proof below is kept as a second, independent proof for the sedenions: it does not use the set \(\mathcal C\) and uses
+Theoremlet v5-r158.3 only through Lemma v5-r159.6. The theorem does not depend on it.
 
 \paragraph{Proof.}
 Here \(P_0=\{[p;1]:\ p\in\mathrm{Im}\,\mathbb O\}\) and \(P\) is a complex vector space of dimension 7.
@@ -215,7 +221,7 @@ so \(\varepsilon V_\lambda=V_\lambda\). For \(x\in V_\lambda\), \(x=\tfrac12(x+\
 first summand lies in \(V_\lambda\cap P_0\), and the second is \(x''u\) with
 \(x''=-\tfrac12(x-\varepsilon x)u\in V_\lambda\) and \(\varepsilon x''=x''\), so \(x''\in V_\lambda\cap P_0\). Let
 \(U_\lambda=\{p\in\mathrm{Im}\,\mathbb O:\ [p;1]\in V_\lambda\}\). Then \(V_\lambda=\{[p;1]+[p';u]:\ p,p'\in U_\lambda\}\),
-\(\tau[p;z]=[p;z\lambda]\) for \(p\in U_\lambda\), and \(\mathrm{Im}\,\mathbb O=\bigoplus_\lambda U_\lambda\). The sum is
+\(\tau[p;z]=[p;z\lambda]\) for \(p\in U_\lambda\), and \(\mathrm{Im}\,\mathbb O=\bigoplus_\lambda U_\lambda\) (decompose \([p;1]\) along \(P=\bigoplus V_\lambda\); as \(\varepsilon V_\lambda=V_\lambda\) and \(\varepsilon[p;1]=[p;1]\), every component is fixed by \(\varepsilon\), so it lies in \(P_0\cap V_\lambda\)). The sum is
 orthogonal: for \(p\in U_\lambda\), \(q\in U_\mu\),
 \(\langle p,q\rangle=\langle[p;1],[q;1]\rangle=\langle[p;\lambda],[q;\mu]\rangle=\langle p,q\rangle\,\mathrm{Re}(\bar\lambda\mu)\),
 and \(\mathrm{Re}(\bar\lambda\mu)<1\) for unit \(\lambda\ne\mu\).
@@ -318,7 +324,7 @@ So \(E_+=\mathrm{Im}\,\mathbb O\), \(B=0\), \(\varphi_1[p;1]=[gp;1]\), that is \
 (A) \emph{Existence.} Let \(\varphi\) be an automorphism of \(A_{n+1}\), \(n\ge3\). By Lemma v5-r159.6,
 \(\varphi(u)=\pm u\); let \(e=0\) if \(\varphi(u)=u\) and \(e=1\) otherwise, and \(\varphi_0=\varepsilon^e\varphi\). As
 \(\varepsilon(u)=-u\), \(\varphi_0\) is an automorphism with \(\varphi_0(u)=u\), and it has the properties listed in
-Lemma v5-r159.6. By Lemma v5-r159.8 (\(n\ge4\)) or Lemma v5-r159.10 (\(n=3\)), \(\varphi_0(P_0)=P_0z_0\) with \(|z_0|=1\).
+Lemma v5-r159.6. By Lemma v5-r159.8 (for \(n=3\) also by Lemma v5-r159.10), \(\varphi_0(P_0)=P_0z_0\) with \(|z_0|=1\).
 By Lemma v5-r159.7, \(\varphi_0=\psi^k(g\oplus g)\), so \(\varphi=\varepsilon^e\psi^k(g\oplus g)\).
 
 \emph{Commuting.} An automorphism \(g\) of \(A_n\) fixes \(1\) and maps imaginary elements to imaginary elements

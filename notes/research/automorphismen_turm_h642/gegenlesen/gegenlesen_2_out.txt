@@ -1,0 +1,58 @@
+Saat 1592, numpy 2.5.3
+== 0 Grundlagen ==
+PASS F1 zweiseitig (Oktonionen alternativ)
+PASS eps, psi Automorphismen von A_4
+== 1 Derivationen ==
+PASS Derivationen von A_3  [dim 14, naechster Eigenwert 8.000]
+PASS Derivationen von A_4  [dim 14, naechster Eigenwert 12.000, |D(u)| 2.1e-15, Abweichung von D+D 2.2e-15]
+PASS Derivationen von A_5  [dim 14, naechster Eigenwert 24.000, |D(u)| 4.5e-16, Abweichung von D+D 9.0e-16]
+== 2 Suche nach Automorphismen von A_4 ==
+PASS Jacobi-Matrix gegen Differenzenquotient
+PASS Start 'haar': alle Loesungen von der behaupteten Form  [355 Starts, 169 Loesungen, Verletzungen 0, groesste Abweichung 7.5e-13, Isometriefehler 3.6e-14, kleinster Rest der Nicht-Loesungen 168]
+     (e,k)-Verteilung: {(0, 0): 38, (0, 1): 23, (0, 2): 29, (1, 0): 23, (1, 1): 28, (1, 2): 28}
+PASS Start 'uperp': alle Loesungen von der behaupteten Form  [147 Starts, 73 Loesungen, Verletzungen 0, groesste Abweichung 7.1e-13, Isometriefehler 3.4e-14, kleinster Rest der Nicht-Loesungen 168]
+     (e,k)-Verteilung: {(0, 0): 11, (0, 1): 7, (0, 2): 13, (1, 0): 13, (1, 1): 11, (1, 2): 18}
+PASS Start 'stoer': alle Loesungen von der behaupteten Form  [828 Starts, 826 Loesungen, Verletzungen 0, groesste Abweichung 2.0e-13, Isometriefehler 1.3e-13, kleinster Rest der Nicht-Loesungen 15]
+     (e,k)-Verteilung: {(0, 0): 142, (0, 1): 130, (0, 2): 135, (1, 0): 126, (1, 1): 137, (1, 2): 156}
+     ohne Isometriezwang aus Haar-Start: 275 Starts, 0 Loesungen, kleinster Rest 15 (15 = Nullabbildung auf Im); als Suche unbrauchbar, keine Pruefung
+  phi(u) = cos t u + sin t e_1 fest vorgegeben, kleinster gefundener Rest:
+     t =     0 Grad: 1.335e-29  (48 Starts)
+     t =     2 Grad: 0.0319  (35 Starts)
+     t =     5 Grad: 0.1991  (50 Starts)
+     t =    10 Grad: 0.7935  (38 Starts)
+     t =    20 Grad: 3.125  (35 Starts)
+     t =    30 Grad: 6.849  (28 Starts)
+     t =    45 Grad: 14.49  (29 Starts)
+     t =    60 Grad: 23.5  (28 Starts)
+     t =    75 Grad: 28  (26 Starts)
+     t =    90 Grad: 28  (18 Starts)
+     t =   120 Grad: 28  (31 Starts)
+     t =   150 Grad: 28  (29 Starts)
+PASS Rest 0 nur bei t = 0
+== 3 Lemma .5: alternative Elemente ==
+PASS Lemma .5(a): Alternator unabhaengig von beta, n=3,4,5  [1.1e-13]
+PASS Lemma .5(b): gesuchte alternative Elemente von A_4 haben die Form [p;z]+beta u, p alternativ  [200 gefunden (davon 200 mit beta != 0), Verletzungen 0, max 4.6e-14]
+PASS Lemma .5(b): gesuchte alternative Elemente von A_5 haben die Form [p;z]+beta u, p alternativ  [200 gefunden (davon 200 mit beta != 0), Verletzungen 0, max 1.7e-07]
+== 4 Lemma .6: Menge N ==
+PASS Lemma .6: x+y nie alternativ, x+beta u immer, n=3,4,5  [kleinster Alternator 7.5e-04]
+== 5 Lemma .8 ==
+PASS Claim: Produkt der Singulaerwerte = |det(z1,z2)| * Flaeche(p1,p2); Rang 1 <=> z1/z2 reell
+PASS Lemma .8 gilt woertlich auch fuer n=3 (u'=e_4, p+u' in A_3 = Im O)  [2.4e-14]
+     Kontrolle: allgemeine komplex-lineare Abbildung verletzt die Rang-1-Bedingung in 200 von 200 Faellen
+== 6 Lemma .9 (Oktonionen) ==
+PASS (a)
+PASS (b)
+PASS (c)
+PASS (d)
+PASS (e)
+== 7 Lemma .10 ==
+PASS Schritt 3: alle Eigenwert-Muster (12. Einheitswurzeln) haben lambda^2 = kappa, kappa^3 = 1  [24 Muster = 3*8]
+PASS tau = eps phi eps phi^-1 fuer psi^k(g+g) ist psi^k (skalar)
+PASS (2) fuer echte Gradierung Im H + H l
+PASS Schritt 5: Produktformel fuer star in A_4  [3.5e-13]
+PASS Schritt 5: X*(X*Y) - X^(X^Y) = -2 X+^(X-^Y) fuer Y in E-  [2.1e-12]
+PASS (6) ist fuer Im H + H l verletzt (Widerspruch echt)  [Groesse 9.50]
+PASS kein orthogonales g mit (4) fuer Im H + H l gefunden  [kleinster Rest 24.000 aus 40 Starts]
+== 8 Lemma .7 und (A) ==
+PASS Zerlegung liefert (e,k,g) eindeutig zurueck, Hebungen vertauschen mit eps, psi  [3.8e-14]
+Gesamt: 0 FAIL, Laufzeit 227 s
