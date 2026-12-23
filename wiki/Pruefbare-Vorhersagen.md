@@ -312,3 +312,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 23.12.2026, v5-r158.** H641 (k916) als Runde v5-r158 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der eigene Beweis von Morenos Satz über alternative Elemente ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 23.12.2026, v5-r159.** H642 (k917) als Runde v5-r159 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der eigene Beweis des Satzes über die volle Automorphismengruppe ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 23.12.2026, v5-r160.** H643 (k918) als Runde v5-r160 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel). Die Klärung von Wilmots Widerspruch zu den Automorphismen der Sedenionen ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
