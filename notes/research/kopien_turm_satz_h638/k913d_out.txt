@@ -1,0 +1,70 @@
+PASS  D1a conj(xy) = conj(y) conj(x), k=1..6: 240 Fälle, 0 Abweichungen
+PASS  D1b x conj(x) = conj(x) x = |x|^2, k=1..6: 240 Fälle, 0 Abweichungen
+PASS  D1c e_x e_y = +-e_{x XOR y}, k=1..7: 21844 Fälle, 0 Abweichungen
+PASS  D2a g_c multiplikativ auf O (c=0..7): 512 Fälle, 0 Abweichungen
+PASS  D2b (1/8) Sum_c g_c ist Projektion auf e_0: 8 Fälle, 0 Abweichungen
+PASS  D2c G_c = g_c (x) 1 multiplikativ auf A_4: 2048 Fälle, 0 Abweichungen
+PASS  D2c G_c = g_c (x) 1 multiplikativ auf A_5: 8192 Fälle, 0 Abweichungen
+PASS  D2c G_c = g_c (x) 1 multiplikativ auf A_6: 32768 Fälle, 0 Abweichungen
+PASS  D3 iota: A_{n-3} -> A_n, e_a -> e_{8a} multiplikativ und unital, n=4..8: 1369 Fälle, 0 Abweichungen
+PASS  D4.1 pq = -<p,q> + pxq: 200 Fälle, 0 Abweichungen
+PASS  D4.2 pxq imaginär: 200 Fälle, 0 Abweichungen
+PASS  D4.3 <p,pxq> = 0: 200 Fälle, 0 Abweichungen
+PASS  D4.4 px(pxq) = <p,q>p - |p|^2 q: 200 Fälle, 0 Abweichungen
+PASS  D4.5 <pxq,r> = <p,qxr>: 200 Fälle, 0 Abweichungen
+PASS  D4.6 |pxq|^2 = |p|^2|q|^2 - <p,q>^2: 200 Fälle, 0 Abweichungen
+PASS  D5a (p(x)v)(q(x)w) = -<p,q> 1(x)K + (pxq)(x)M, n=4: 60 Fälle, 0 Abweichungen
+PASS  D5b M symmetrisch, n=4: 60 Fälle, 0 Abweichungen
+PASS  D5c K(v,v) = |v|^2 f_0, n=4: 60 Fälle, 0 Abweichungen
+PASS  D5a (p(x)v)(q(x)w) = -<p,q> 1(x)K + (pxq)(x)M, n=5: 60 Fälle, 0 Abweichungen
+PASS  D5b M symmetrisch, n=5: 60 Fälle, 0 Abweichungen
+PASS  D5c K(v,v) = |v|^2 f_0, n=5: 60 Fälle, 0 Abweichungen
+PASS  D5a (p(x)v)(q(x)w) = -<p,q> 1(x)K + (pxq)(x)M, n=6: 60 Fälle, 0 Abweichungen
+PASS  D5b M symmetrisch, n=6: 60 Fälle, 0 Abweichungen
+PASS  D5c K(v,v) = |v|^2 f_0, n=6: 60 Fälle, 0 Abweichungen
+PASS  D5d M_n(f_a,f_b) = (-1)^wt(a OR b) f_(a XOR b), n=4: 4 Fälle, 0 Abweichungen
+PASS  D5d M_n(f_a,f_b) = (-1)^wt(a OR b) f_(a XOR b), n=5: 16 Fälle, 0 Abweichungen
+PASS  D5d M_n(f_a,f_b) = (-1)^wt(a OR b) f_(a XOR b), n=6: 64 Fälle, 0 Abweichungen
+PASS  D5d M_n(f_a,f_b) = (-1)^wt(a OR b) f_(a XOR b), n=7: 256 Fälle, 0 Abweichungen
+PASS  D6(i) Assoziatorformel, lambda=1: 60 Fälle, 0 Abweichungen
+PASS  D6(ii) (a,p)->(a,-p) multiplikativ A_lambda->A_-lambda, lambda=1: 60 Fälle, 0 Abweichungen
+PASS  D6(iii) * = Oktonionenprodukt, lambda=1: 60 Fälle, 0 Abweichungen
+PASS  D6(iv) Alternativität, lambda=1: 60 Fälle, 0 Abweichungen
+PASS  D6(i) Assoziatorformel, lambda=-1: 60 Fälle, 0 Abweichungen
+PASS  D6(ii) (a,p)->(a,-p) multiplikativ A_lambda->A_-lambda, lambda=-1: 60 Fälle, 0 Abweichungen
+PASS  D6(iv) Alternativität, lambda=-1: 60 Fälle, 0 Abweichungen
+PASS  D6(i) Assoziatorformel, lambda=2: 60 Fälle, 0 Abweichungen
+PASS  D6(ii) (a,p)->(a,-p) multiplikativ A_lambda->A_-lambda, lambda=2: 60 Fälle, 0 Abweichungen
+PASS  D6(iv) Verletzung mit p=e1, q=e2, lambda=2: 1 Fälle, 0 Abweichungen
+PASS  D6(i) Assoziatorformel, lambda=1/2: 60 Fälle, 0 Abweichungen
+PASS  D6(ii) (a,p)->(a,-p) multiplikativ A_lambda->A_-lambda, lambda=1/2: 60 Fälle, 0 Abweichungen
+PASS  D6(iv) Verletzung mit p=e1, q=e2, lambda=1/2: 1 Fälle, 0 Abweichungen
+PASS  D6(i) Assoziatorformel, lambda=-3/2: 60 Fälle, 0 Abweichungen
+PASS  D6(ii) (a,p)->(a,-p) multiplikativ A_lambda->A_-lambda, lambda=-3/2: 60 Fälle, 0 Abweichungen
+PASS  D6(iv) Verletzung mit p=e1, q=e2, lambda=-3/2: 1 Fälle, 0 Abweichungen
+PASS  D6(i) Assoziatorformel, lambda=5/3: 60 Fälle, 0 Abweichungen
+PASS  D6(ii) (a,p)->(a,-p) multiplikativ A_lambda->A_-lambda, lambda=5/3: 60 Fälle, 0 Abweichungen
+PASS  D6(iv) Verletzung mit p=e1, q=e2, lambda=5/3: 1 Fälle, 0 Abweichungen
+PASS  D7a e1 q in span{e3,e5}: 6 Fälle, 0 Abweichungen
+PASS  D7b Q unter Produkt abgeschlossen (16 Produkte), dim 4: 96 Fälle, 0 Abweichungen
+PASS  D7c Q unter Konjugation abgeschlossen: 24 Fälle, 0 Abweichungen
+PASS  D7d QxQ: dim 8, enthält 1, 64 Produkte in A_4 liegen darin: 390 Fälle, 0 Abweichungen
+PASS  D7e in A_7: 64 Produkte im Bild: 384 Fälle, 0 Abweichungen
+PASS  D7f Bild liegt im Kern (Indizes Vielfache von 8): 432 Fälle, 0 Abweichungen
+PASS  D7g sechs Bilder paarweise verschieden (Rang der Vereinigung > 8): 15 Fälle, 0 Abweichungen
+      n=4: 4 Tupel (4^R = 4); Determinantenwerte (Wert: Häufigkeit): 1: 1, -3: 3
+PASS  D8a M(u,u) = u, n=4: 4 Fälle, 0 Abweichungen
+PASS  D8b chi_sigma(u) = z_sigma, n=4: 4 Fälle, 0 Abweichungen
+PASS  D8c |u|^2 = r/R, n=4: 4 Fälle, 0 Abweichungen
+PASS  D8d det(2 L_u - 1) = (-3)^r, n=4: 4 Fälle, 0 Abweichungen
+      n=5: 16 Tupel (4^R = 16); Determinantenwerte (Wert: Häufigkeit): 1: 1, -3: 6, 9: 9
+PASS  D8a M(u,u) = u, n=5: 16 Fälle, 0 Abweichungen
+PASS  D8b chi_sigma(u) = z_sigma, n=5: 16 Fälle, 0 Abweichungen
+PASS  D8c |u|^2 = r/R, n=5: 16 Fälle, 0 Abweichungen
+PASS  D8d det(2 L_u - 1) = (-3)^r, n=5: 16 Fälle, 0 Abweichungen
+      n=6: 256 Tupel (4^R = 256); Determinantenwerte (Wert: Häufigkeit): 1: 1, -3: 12, 9: 54, -27: 108, 81: 81
+PASS  D8a M(u,u) = u, n=6: 256 Fälle, 0 Abweichungen
+PASS  D8b chi_sigma(u) = z_sigma, n=6: 256 Fälle, 0 Abweichungen
+PASS  D8c |u|^2 = r/R, n=6: 256 Fälle, 0 Abweichungen
+PASS  D8d det(2 L_u - 1) = (-3)^r, n=6: 256 Fälle, 0 Abweichungen
+GESAMT: 66 PASS, 0 FAIL
