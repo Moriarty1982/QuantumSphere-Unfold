@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 23.12.2026 · H641 (k916), Runde v5-r158 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis, Vorab-Kriterien und Urteil; Claude Sonnet (Subagent, niedrige Rechenstufe) für Rechnung, Gegenprobe, Runde und Buchführung; Claude Opus 5.6 als Gegenleser 1 und 2 (Subagenten); Wolfram über MCP. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H641 (Wahl des Autors: Morenos Satz selbst beweisen) **trägt nach Wortlaut der Vorab-Regel** (a, b, c und d erfüllt); überwiegend nicht blind (blind nur die Zahlen der Ansage A2 und die Gegenprobe). Für n ≥ 3 und reine a, b ist (a, b) genau dann ein alternatives Element, wenn a und b alternativ und linear abhängig sind; aus (a, x, b) = 0 für alle x folgt lineare Abhängigkeit. Damit hängt der letzte Satz von Teil 5 aus H640 nicht mehr an einem zitierten Satz (F1 bleibt für den Induktionsanfang benutzt). Zwei Gegenleser ohne Fehler und ohne Lücke; 109 Teilproben ohne Abweichung; Wolfram 60 von 60. Der Satz ist bekannt (Moreno 2004); Absicherung, keine neue Physik. Kein Mensch hat den Beweis geprüft, kein Lean. Vorab f009075, Beweis 3015f47. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k916_rho.png`, Runde v5-r158 (`sec:v5-r158-alternative-elements-doubling`), Ordner `notes/research/v5_r158_moreno_satz/`, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR #1052. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H641, k916, v5-r158. **Nächste freie Nummern:** H642, k917, v5-r159 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Aus H640 weiter offen: den Satz über die volle Automorphismengruppe für n ≥ 7 an der Quelle prüfen oder selbst beweisen; Teile 1 bis 4 in Lean. Die Ergebnis-Notiz H641 nennt als offen, ob das Minimum von ρ mit wachsender Stufe weiter fällt.
+
 ## 23.12.2026 · H640 (k915), Runde v5-r157 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Satz, Beweis und Urteil; Claude Sonnet 5.6 (niedrige Rechenstufe) für Rechnung, Gegenprobe, Literatur und Buchführung; Claude Opus 5.6 als Gegenleser (drei Instanzen). Tabelle: `llm/Modell-Einsatz.md`.

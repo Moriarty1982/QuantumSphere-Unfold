@@ -1,0 +1,196 @@
+\subsection*{v5-r158.2: The theorem and its proof}
+\label{subsec:v5-r158-proof}
+
+\paragraph{What is used.}
+For (A) and (B): only the doubling formula, Lemma v5-r155.3 and elementary linear algebra. The standard facts F1 and F2 of
+Section~\ref{sec:v5-r155-copy-count-tower-theorem}, Lemma v5-r155.5 and the literature are not used there.
+Corollary v5-r158.9 still uses F1 for the octonions, as stated in it.
+
+\paragraph{Notation.}
+\(A_k\) (\(k\ge0\)) is the tower with \((a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)\) and \(\overline{(a,b)}=(\bar a,-b)\);
+\(\langle\cdot,\cdot\rangle\) is the Euclidean inner product in which the basis \(e_x\) is orthonormal, so
+\(\langle(a,b),(c,d)\rangle=\langle a,c\rangle+\langle b,d\rangle\). An element is \emph{real} if it lies in
+\(\mathbb R1\), and \emph{pure} if \(\bar x=-x\); by Lemma v5-r155.3(e) the pure elements are the span of the \(e_x\) with
+\(x\ne0\), that is \(1^\perp\), every \(x\) is \(\xi+x'\) with \(\xi\) real and \(x'\) pure, \(\bar x=\xi-x'\), and
+\(\bar x=x\) holds iff \(x\) is real. The conjugation changes signs of coordinates, so it is an isometry.
+\((x,y,z)=(xy)z-x(yz)\) is the associator, \(L_ax=ax\), \(R_ax=xa\), and \(S_{a,b}(x)=(a,x,b)\). An element \(x\) of \(A_k\)
+is an \emph{alternative element} if \((xx)y=x(xy)\) for all \(y\in A_k\). In \(A_k=A_{k-1}\times A_{k-1}\) (\(k\ge1\)) put
+\(u=(0,1)\), \(\tilde z=zu\) and \(D=\{(w_1,w_2):\ w_1,w_2\ \text{pure}\}=\{1,u\}^\perp\). Real multiples of \(1\) commute and
+associate with everything (Lemma v5-r155.3(a),(b)), so an associator vanishes if one entry is real.
+
+\paragraph{Theoremlet v5-r158.3 (alternative elements of a doubling; (A) is Moreno's Theorem 3.3).}
+Let \(n\ge3\).
+\begin{enumerate}
+\item[(A)] For pure \(a,b\in A_n\), the element \((a,b)\) is an alternative element of \(A_{n+1}\) iff \(a\) and \(b\) are
+alternative elements of \(A_n\) and are linearly dependent.
+\item[(B)] If \(a,b\in A_n\) are pure and \((a,x,b)=0\) for all \(x\in A_n\), then \(a\) and \(b\) are linearly dependent.
+\end{enumerate}
+
+\paragraph{Lemma v5-r158.4 (adjoints).}
+For all \(k\ge0\) and \(x,y,z\in A_k\):
+(a) \(\langle xy,z\rangle=\langle y,\bar xz\rangle=\langle x,z\bar y\rangle\);
+(b) for pure \(a\), \(L_a\) and \(R_a\) are skew-symmetric, and \(|ax|^2=-\langle x,a(ax)\rangle\);
+(c) for pure \(p,q\): \(p^2=-|p|^2\), \(pq+qp=-2\langle p,q\rangle\), the real part of \(pq\) is \(-\langle p,q\rangle\); so
+\(pq\) is pure iff \(p\perp q\), and then \(qp=-pq\).
+
+\paragraph{Proof.}
+(a) Induction on \(k\); for \(k=0\) both sides are \(xyz\). Let \(x=(a,b)\), \(y=(c,d)\), \(z=(e,f)\) in \(A_{k+1}\). Then
+\(\langle xy,z\rangle=\langle ac,e\rangle-\langle\bar d\,b,e\rangle+\langle da,f\rangle+\langle b\,\bar c,f\rangle\) and
+\(\bar xz=(\bar a,-b)(e,f)=(\bar ae+\bar f\,b,\;f\bar a-b\,\bar e)\), so
+\(\langle y,\bar xz\rangle=\langle c,\bar ae\rangle+\langle c,\bar f\,b\rangle+\langle d,f\bar a\rangle-\langle d,b\,\bar e\rangle\).
+By the hypothesis for \(A_k\) and because the conjugation is an isometry with \(\overline{xy}=\bar y\,\bar x\)
+(Lemma v5-r155.3(c)):
+\(\langle ac,e\rangle=\langle c,\bar ae\rangle\);
+\(\langle\bar d\,b,e\rangle=\langle\bar d,e\bar b\rangle=\langle d,b\,\bar e\rangle\);
+\(\langle da,f\rangle=\langle d,f\bar a\rangle\);
+\(\langle b\,\bar c,f\rangle=\langle\bar c,\bar bf\rangle=\langle c,\bar f\,b\rangle\). This is the first equality. The second
+follows from it: \(\langle xy,z\rangle=\langle\bar y\,\bar x,\bar z\rangle=\langle\bar x,y\bar z\rangle=\langle x,z\bar y\rangle\).
+(b) By (a), \(\langle ax,y\rangle=\langle x,\bar ay\rangle=-\langle x,ay\rangle\) and
+\(\langle xa,y\rangle=\langle x,y\bar a\rangle=-\langle x,ya\rangle\); and \(|ax|^2=\langle ax,ax\rangle=-\langle x,a(ax)\rangle\).
+(c) \(p^2=-p\bar p=-|p|^2\) by Lemma v5-r155.3(d); hence \(pq+qp=(p+q)^2-p^2-q^2=-|p+q|^2+|p|^2+|q|^2=-2\langle p,q\rangle\).
+The real part of \(pq\) is \(\langle pq,1\rangle=\langle q,\bar p\rangle=-\langle p,q\rangle\) by (a). If \(p\perp q\), then
+\(qp=-pq\) by the second statement.
+
+\paragraph{Lemma v5-r158.5 (flexibility).}
+For all \(k\ge0\) and \(x,y,z\in A_k\): (a) \((xy)x=x(yx)\); (b) \((x,y,z)=-(z,y,x)\); (c) for pure \(b\) and all \(c\):
+\(b(bc)=(cb)b\).
+
+\paragraph{Proof.}
+(b) follows from (a): \((x+z,y,x+z)=0\), \((x,y,x)=0\) and \((z,y,z)=0\), and the associator is trilinear. (c) follows from (b):
+\(0=(b,b,c)+(c,b,b)=(bb)c-b(bc)+(cb)b-c(bb)\), and \(bb=-|b|^2\) is real, so the first and the last term cancel.
+(a) Induction on \(k\); \(A_0=\mathbb R\) is associative. Assume (a), hence (b) and (c), for \(A_k\). As the associator
+vanishes if an entry is real, it suffices to take pure \(x,y\in A_{k+1}\): \(x=(a,b)\), \(y=(c,d)\) with pure \(a,c\in A_k\)
+and arbitrary \(b,d\in A_k\). Then \(xy=(ac-\bar d\,b,\;da-bc)\) and \(yx=(ca-\bar b\,d,\;bc-da)\). With
+\(\overline{bc-da}=-c\bar b+a\bar d\) and \(\overline{ca-\bar b\,d}=ac-\bar d\,b\):
+\[
+\begin{aligned}
+(xy)x&=\big((ac)a-(\bar d\,b)a-\bar b(da)+\bar b(bc),\;\;b(ac)-b(\bar d\,b)-(da)a+(bc)a\big),\\
+x(yx)&=\big(a(ca)-a(\bar b\,d)+(c\bar b)b-(a\bar d)b,\;\;(bc)a-(da)a+b(ac)-b(\bar d\,b)\big).
+\end{aligned}
+\]
+The second entries agree term by term. In the first entries \((ac)a=a(ca)\) by the hypothesis. Write \(b=\beta+b'\) with
+\(\beta\) real and \(b'\) pure. Then \(\bar b(bc)=\beta^2c-b'(b'c)\) and \((c\bar b)b=\beta^2c-(cb')b'\), and these agree by
+(c) for \(A_k\). It remains to show
+\[
+(\bar d\,b)a+\bar b(da)=a(\bar b\,d)+(a\bar d)b .\tag{\(*\)}
+\]
+Both sides are bilinear in \((b,d)\). Write \(d=\delta+d'\) likewise. For \(b=\beta\), \(d=\delta\) both sides are
+\(2\beta\delta a\). For \(b=\beta\), \(d=d'\): \(\beta(-d'a+d'a)=0=\beta(ad'-ad')\). For \(b=b'\), \(d=\delta\):
+\(\delta(b'a-b'a)=0=\delta(-ab'+ab')\). For \(b=b'\), \(d=d'\), \((*)\) reads
+\(-(d'b')a-b'(d'a)=-a(b'd')-(ad')b'\). By (b) for \(A_k\), \((b',d',a)+(a,d',b')=0\), that is
+\(b'(d'a)-(ad')b'=(b'd')a-a(d'b')\). So \((*)\) is equivalent to \((d'b')a-a(b'd')=-(b'd')a+a(d'b')\), that is to
+\((d'b'+b'd')a=a(d'b'+b'd')\), which holds because \(d'b'+b'd'\) is real (Lemma v5-r158.4(c)).
+
+\paragraph{Lemma v5-r158.6 (trace).}
+Let \(n\ge0\) and \(a\in A_n\). Then \(\sum_x|ae_x|^2=2^n|a|^2\), the sum over the basis. Hence
+\(\sum_j|av_j|^2=2^n|a|^2\) for every orthonormal basis \((v_j)\) of \(A_n\).
+
+\paragraph{Proof.}
+By Lemma v5-r155.3(e), \(e_ye_x=\pm e_{y\oplus x}\), so \(R_{e_x}\) maps the orthonormal basis to an orthonormal basis up to
+signs (\(y\mapsto y\oplus x\) is a bijection) and is orthogonal. Hence \(|ae_x|=|a|\) for each of the \(2^n\) basis elements.
+The sum \(\sum_j|L_av_j|^2\) is the trace of \(L_a^{\mathsf T}L_a\) and does not depend on the orthonormal basis.
+
+\paragraph{Lemma v5-r158.7 (rules for \(u\)).}
+Let \(k\ge1\), \(u=(0,1)\in A_k\). For all \(z\in A_k\) and all \(w,w'\in D\):
+(a) \(zu=(-z_2,z_1)\) and \(uz=(-\bar z_2,\bar z_1)\) for \(z=(z_1,z_2)\); \((zu)u=-z\); \(|zu|=|z|\);
+(b) \(zu=uz\) iff \(z\in\mathbb R1+\mathbb Ru\);
+(c) \((zu)w=-(zw)u\);
+(d) \(w(uz)=-u(wz)\);
+(e) \(wu=-uw\), \(wu\in D\), and \(w(w'u)=u(ww')\).
+
+\paragraph{Proof.}
+(a) The doubling formula gives \((z_1,z_2)(0,1)=(-z_2,z_1)\) and \((0,1)(z_1,z_2)=(-\bar z_2,\bar z_1)\). Applying the first
+twice gives \((zu)u=(-z_1,-z_2)\). (b) By (a), \(zu=uz\) iff \(\bar z_1=z_1\) and \(\bar z_2=z_2\), that is iff \(z_1,z_2\) are
+real. (c) Let \(w=(w_1,w_2)\) with pure \(w_1,w_2\). Then
+\((zu)w=(-z_2,z_1)(w_1,w_2)=(-z_2w_1+w_2z_1,\;-w_2z_2-z_1w_1)\), and \(zw=(z_1w_1+w_2z_2,\;w_2z_1-z_2w_1)\), so
+\((zw)u=(-w_2z_1+z_2w_1,\;z_1w_1+w_2z_2)=-(zu)w\).
+(d) Conjugate (c): \(\overline{(zu)w}=\bar w(\bar u\,\bar z)=w(u\bar z)\) and \(\overline{(zw)u}=\bar u(\bar w\,\bar z)=u(w\bar z)\),
+as \(u\) and \(w\) are pure. So \(w(u\bar z)=-u(w\bar z)\) for all \(z\). (e) \(w\) and \(u\) are pure and orthogonal, so
+\(wu=-uw\) (Lemma v5-r158.4(c)); \(wu=(-w_2,w_1)\in D\) by (a). By (d) with \(z=w'\):
+\(w(w'u)=-w(uw')=u(ww')\).
+
+\paragraph{Lemma v5-r158.8 (the square of a left multiplication).}
+Let \(k\ge0\), let \(a,b\in A_k\) be pure, \(X=(a,b)\in A_{k+1}\), \(N=|a|^2+|b|^2\), \(\mathcal A=L_a^2+L_b^2\) and
+\(S=S_{a,b}\). Then for all \(c,d\in A_k\)
+\[
+X\big(X(c,d)\big)=\big(\mathcal A c+S\bar d,\;\mathcal A d-S\bar c\big),\qquad (XX)(c,d)=-N\,(c,d).
+\]
+Hence \(X\) is an alternative element of \(A_{k+1}\) iff \(\mathcal A=-N\,\mathrm{id}\) and \(S=0\).
+
+\paragraph{Proof.}
+\(X\) is pure, so \(XX=-|X|^2=-N\) (Lemma v5-r158.4(c)). Further \(X(c,d)=(ac-\bar d\,b,\;da+b\bar c)\),
+\(\overline{da+b\bar c}=-a\bar d-cb\) and \(\overline{ac-\bar d\,b}=-\bar c\,a+bd\), so
+\[
+X\big(X(c,d)\big)=\big(a(ac)-a(\bar d\,b)+(a\bar d)b+(cb)b,\;\;(da)a+(b\bar c)a-b(\bar c\,a)+b(bd)\big).
+\]
+By Lemma v5-r158.5(c), \((cb)b=b(bc)\) and \((da)a=a(ad)\). The first entry is
+\(\mathcal Ac+(a,\bar d,b)\). The second is \(\mathcal Ad+(b,\bar c,a)=\mathcal Ad-(a,\bar c,b)\) by Lemma v5-r158.5(b).
+\(X\) is alternative iff \(\mathcal Ac+S\bar d=-Nc\) and \(\mathcal Ad-S\bar c=-Nd\) for all \(c,d\). With \(d=0\) this gives
+\(\mathcal A=-N\) and \(S\bar c=0\) for all \(c\), so \(S=0\); the converse is clear.
+
+\paragraph{Proof of (B).}
+Let \(n\ge3\), and let \(a_0,b_0\in A_n\) be pure and linearly independent with \(S_{a_0,b_0}=0\); a contradiction is derived.
+\emph{Reduction.} Let \(V=\mathrm{span}\{a_0,b_0\}\). By Lemma v5-r158.5(a),(b), \(S_{v,v}=0\) and \(S_{w,v}=-S_{v,w}\) for all
+\(v,w\), and \(S_{v,w}\) is bilinear in \((v,w)\); so \(S_{v,w}=0\) for all \(v,w\in V\). \(V\) consists of pure elements and
+has dimension 2, so there is \(a\in V\) with \(a\perp u\) and \(|a|=1\); then \(a\in D\). Let \(b\in V\) with \(b\perp a\) and
+\(|b|=1\), and write \(b=b'+qu\) with \(q=\langle b,u\rangle\); then \(b'\in D\), as \(b\) is pure and \(b'\perp u\). So
+\[
+(a,x,b)=0\ \text{for all }x\in A_n,\qquad a\in D,\ |a|=1,\ b\perp a,\ |b|=1 .
+\]
+\emph{The form of \(b\).} By Lemma v5-r158.7(c),(e), \((a,u,b')=(au)b'-a(ub')=-(ab')u+a(b'u)=-(ab')u+u(ab')\), and by
+Lemma v5-r158.7(a), \((a,u,u)=(au)u-a(uu)=-a+a=0\) (\(uu=-1\) as \(u\) is a pure unit vector). So
+\(0=(a,u,b)=u(ab')-(ab')u\), and by Lemma v5-r158.7(b), \(ab'=r+su\) with real \(r,s\). The real part is
+\(r=-\langle a,b'\rangle=-\langle a,b\rangle+q\langle a,u\rangle=0\) (Lemma v5-r158.4(c)). By Lemma v5-r158.7(e),
+\(a(au)=u(aa)=-u\). Hence \(ab=ab'+q\,au=su+q\tilde a\) and \(a(ab)=s\tilde a+q\,a(au)=s\tilde a-qu\). On the other hand
+\(0=(a,a,b)=(aa)b-a(ab)=-b-a(ab)\). So
+\[
+b=-s\tilde a+qu,\qquad s^2+q^2=1 ;
+\]
+for the norm note \(|\tilde a|=|a|=1\) (Lemma v5-r158.7(a)) and \(\langle\tilde a,u\rangle=\langle au,u\rangle
+=\langle a,u\bar u\rangle=\langle a,1\rangle=0\) (Lemma v5-r158.4(a)).
+\emph{The space \(H\).} Let \(H=\mathrm{span}\{1,a,\tilde a,u\}\). These four vectors are orthonormal: \(a\) is pure and
+orthogonal to \(u\); \(\langle\tilde a,1\rangle=\langle a,\bar u\rangle=0\), \(\langle\tilde a,u\rangle=0\) as shown, and
+\(\langle\tilde a,a\rangle=\langle au,a\rangle=\langle u,\bar aa\rangle=\langle u,1\rangle=0\). And
+\(a1=a\), \(aa=-1\), \(a\tilde a=-u\), \(au=\tilde a\), all of norm 1.
+\emph{Associators on \(H^\perp\).} Let \(x\in H^\perp\). Then \(x\in D\), \(x\perp a\) and \(x\perp\tilde a\). So \(ax\) is
+pure and \(xa=-ax\) (Lemma v5-r158.4(c)), and \(\langle ax,u\rangle=\langle x,\bar au\rangle=-\langle x,\tilde a\rangle=0\);
+hence \(ax\in D\) and \((ax)u=-u(ax)\) (Lemma v5-r158.7(e)). By Lemma v5-r158.7(e) with \((w,w')=(a,x)\): \(a(xu)=u(ax)\). So
+\[
+(a,x,u)=(ax)u-a(xu)=-2\,u(ax).
+\]
+By Lemma v5-r158.7(e) with \((w,w')=(ax,a)\) and flexibility, \((ax)\tilde a=u((ax)a)=u(a(xa))=-u(a(ax))\). By
+Lemma v5-r158.7(e) with \((w,w')=(x,a)\), \(x\tilde a=u(xa)=-u(ax)\), and by Lemma v5-r158.7(d) with \(w=a\), \(z=ax\):
+\(a(x\tilde a)=-a(u(ax))=u(a(ax))\). So
+\[
+(a,x,\tilde a)=(ax)\tilde a-a(x\tilde a)=-2\,u(a(ax)).
+\]
+\emph{Conclusion.} For \(x\in H^\perp\):
+\(0=(a,x,b)=-s(a,x,\tilde a)+q(a,x,u)=2u\big(s\,a(ax)-q\,ax\big)\). Left multiplication by \(u\) is injective
+(\(u(uz)=-z\): by Lemma v5-r158.7(a), \(u(uz)=u(-\bar z_2,\bar z_1)=(-z_1,-z_2)\)). So \(s\,a(ax)=q\,ax\). Taking the inner
+product with \(ax\) and using that \(L_a\) is skew (Lemma v5-r158.4(b)), so \(\langle a(ax),ax\rangle=0\), gives
+\(q\,|ax|^2=0\). If \(q\ne0\), then \(ax=0\).
+If \(q=0\), then \(s\ne0\) and \(a(ax)=0\), so \(|ax|^2=-\langle x,a(ax)\rangle=0\). In both cases
+\[
+ax=0\quad\text{for all }x\in H^\perp .
+\]
+Take an orthonormal basis of \(A_n\) consisting of \(1,a,\tilde a,u\) and an orthonormal basis of \(H^\perp\). Then
+\(\sum_j|av_j|^2=4\). By Lemma v5-r158.6 the sum is \(2^n\ge8\). This is a contradiction, and (B) is proved.
+
+\paragraph{Proof of (A).}
+Let \(a,b\in A_n\) be pure, \(n\ge3\), and use Lemma v5-r158.8 with \(k=n\). Note first that a pure \(c\) is an alternative
+element iff \(L_c^2=-|c|^2\,\mathrm{id}\), because \(cc=-|c|^2\).
+Let \((a,b)\) be alternative. Then \(S_{a,b}=0\), so \(a\) and \(b\) are linearly dependent by (B). If \(a\ne0\), then
+\(b=\lambda a\) with real \(\lambda\), and \(\mathcal A=(1+\lambda^2)L_a^2=-(1+\lambda^2)|a|^2\) gives \(L_a^2=-|a|^2\); so
+\(a\) is alternative, and so is \(b\) (\(L_b^2=\lambda^2L_a^2=-|b|^2\)). If \(a=0\), then \(L_b^2=\mathcal A=-|b|^2\), so \(b\)
+is alternative, and \(0\) is alternative.
+Conversely let \(a,b\) be alternative and linearly dependent. Then one of them is a real multiple of the other, and
+\(S_{a,b}=0\) by Lemma v5-r158.5(a) (\(S_{a,\lambda a}=\lambda S_{a,a}=0\), \(S_{\lambda b,b}=0\)). And
+\(\mathcal A=L_a^2+L_b^2=-|a|^2-|b|^2=-N\). By Lemma v5-r158.8, \((a,b)\) is alternative.
+
+\paragraph{Corollary v5-r158.9 (the last sentence of part (5) of Theoremlet v5-r157.2).}
+The proof of part (5) of Theoremlet v5-r157.2 used Moreno's Theorem 3.3 only in the form of (A): for imaginary
+\(a,b\in A_j\), \(j\ge3\). With (A) that sentence no longer depends on a cited statement: for every \(n\ge4\) the copies all of
+whose elements are alternative elements of \(A_n\) are exactly the \(3^{n-3}\) copies with full support and affine phase
+function, the kind of the standard copy. The base of the induction there (\(j=3\): every element of \(\mathbb O\) is an
+alternative element) still uses F1. The step supplied in Section~\ref{sec:v5-r157-copy-orbits-tower} for pairs of octonions
+is contained in (B) for \(n=3\) and is no longer needed.

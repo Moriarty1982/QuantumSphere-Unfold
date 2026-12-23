@@ -1,0 +1,865 @@
+{
+ "id": "htest_h641",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H641",
+  "files": [
+   {
+    "path": "notes/research/moreno_satz_h641/Ergebnis_H641_Moreno_Satz.md",
+    "role": "ergebnis",
+    "sha256": "306f8cb7133c508095460e892936ed701534286968de064c2a16f2b96050f6f0"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/Vorab_H641_Moreno_Satz.md",
+    "role": "vorab",
+    "sha256": "7f60c040fe12b2ce83d86c2a1af7ab3edd21499dbd083e2b0c9436428a6d8e75"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_bild.py",
+    "role": "script",
+    "sha256": "555abdf53dd46c56a66e39c4f76d9ec92cf18e62350f3d5905b245224f8a8910"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_moreno_satz.py",
+    "role": "script",
+    "sha256": "3aa036433232c3088e6870eda3b033140f9323500a3975dcffc13ebfa7f4bb41"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_out.txt",
+    "role": "output",
+    "sha256": "5bae6c573d15e4282fad0d58a91c9ba89703f1595416a8d885dd0b4cfac382d8"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916_vektoren.json",
+    "role": "output",
+    "sha256": "a5b691c143442df98e4e3cd8175c9c71d295c3697807b0dd329905550cadd34a"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "550cd8faa8a7a23fc613804695b2f6657137b77fe637c0f192ad8f654bc7c313"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "555d1044f238297056ad567774b07a4e496db285431babac97cc8502d4159dc6"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916d_out.txt",
+    "role": "nachtrag",
+    "sha256": "33149f1d51deb492e5c5b936e3a221318c186b29d45c289964295b81f13fb12f"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/k916d_vergleich.py",
+    "role": "nachtrag",
+    "sha256": "789a4abc1690f49ab97a46e33d6a70d94c7a7fad9547893020fd7225bcc2fcba"
+   },
+   {
+    "path": "notes/research/moreno_satz_h641/vergleich.json",
+    "role": "output",
+    "sha256": "e74ca293ccb63555deef68a53103e0a667e6685542e810a124cde5f03b9faf0f"
+   }
+  ],
+  "compare": [
+   {
+    "name": "b2_G3_summe_n3_v0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n3_v0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n3_v0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n3_v1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n3_v1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n3_v1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n3_v2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n3_v2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n3_v2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n4_v0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n4_v0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n4_v0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n4_v1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n4_v1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n4_v1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n4_v2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n4_v2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n4_v2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n5_v0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n5_v0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n5_v0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n5_v1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n5_v1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n5_v1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n5_v2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n5_v2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n5_v2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n6_v0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n6_v0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n6_v0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n6_v1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n6_v1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n6_v1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_G3_summe_n6_v2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b2_G3_summe_n6_v2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_G3_summe_n6_v2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n3_v0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n3_v0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n3_v0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n3_v1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n3_v1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n3_v1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n3_v2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n3_v2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n3_v2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n4_v0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n4_v0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n4_v0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n4_v1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n4_v1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n4_v1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n4_v2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n4_v2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n4_v2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n5_v0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n5_v0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n5_v0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n5_v1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n5_v1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n5_v1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_normquadrat_n5_v2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_normquadrat_X\\(X\\(c,d\\)\\)_n5_v2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_normquadrat_n5_v2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_abweichungen",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b4_abweichungen_summe = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_abweichungen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n3_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n3_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n3_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n3_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n3_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n3_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n3_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n3_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n3_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n3_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n3_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n3_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n3_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n3_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n3_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n3_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n3_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n3_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n4_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n4_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n4_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n4_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n4_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n4_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n4_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n4_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n4_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n4_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n4_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n4_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n4_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n4_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n4_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n4_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n4_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n4_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_iii_n4_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_iii_n4_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_iii_n4_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_iii_n4_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_iii_n4_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_iii_n4_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_iii_n4_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_iii_n4_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_iii_n4_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n5_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n5_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n5_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n5_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n5_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n5_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_i_n5_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_i_n5_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_i_n5_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n5_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n5_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n5_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n5_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n5_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n5_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_ii_n5_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_ii_n5_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_ii_n5_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_iii_n5_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_iii_n5_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_iii_n5_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_iii_n5_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_iii_n5_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_iii_n5_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_iii_n5_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^b5_iii_n5_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_iii_n5_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "A1_summe_p0",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A1_summe_p0 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A1_summe_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "A1_summe_p1",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A1_summe_p1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A1_summe_p1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "A1_summe_p2",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A1_summe_p2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A1_summe_p2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "A1_summe_p3",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A1_summe_p3 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A1_summe_p3 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "A1_summe_p4",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A1_summe_p4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A1_summe_p4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "A1_abweichungen",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^c_A1_summe=16\\*gramdet: Stichproben = 200, Abweichungen = (-?[0-9]+), PASS$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A1_abw_p0 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "A2_min_n4_an_stelle",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_min_n4 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_min_n4_an_stelle = \"(-?[0-9]+\\.[0-9]+)\"$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   },
+   {
+    "name": "A2_min_n4_eigene_suche",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_min_n4 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_min_n4_suche = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   },
+   {
+    "name": "A2_max_n4_an_stelle",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_max_n4 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_max_n4_an_stelle = \"(-?[0-9]+\\.[0-9]+)\"$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   },
+   {
+    "name": "A2_max_n4_eigene_suche",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_max_n4 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_max_n4_suche = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   },
+   {
+    "name": "A2_min_n5_an_stelle",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_min_n5 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_min_n5_an_stelle = \"(-?[0-9]+\\.[0-9]+)\"$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   },
+   {
+    "name": "A2_min_n5_eigene_suche",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_min_n5 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_min_n5_suche = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   },
+   {
+    "name": "A2_max_n5_an_stelle",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_max_n5 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_max_n5_an_stelle = \"(-?[0-9]+\\.[0-9]+)\"$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   },
+   {
+    "name": "A2_max_n5_eigene_suche",
+    "main": {
+     "path": "notes/research/moreno_satz_h641/k916_out.txt",
+     "pattern": "(?m)^A2_max_n5 = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/moreno_satz_h641/k916b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= A2_max_n5_suche = (-?[0-9]+\\.[0-9]+)$"
+    },
+    "rel": "0",
+    "abs": "5e-7"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/moreno_satz_h641/Ergebnis_H641_Moreno_Satz.md": "ce8c316",
+    "notes/research/moreno_satz_h641/Vorab_H641_Moreno_Satz.md": "f009075",
+    "notes/research/moreno_satz_h641/k916_bild.py": "ce80fc8",
+    "notes/research/moreno_satz_h641/k916_moreno_satz.py": "3015f47",
+    "notes/research/moreno_satz_h641/k916_out.txt": "3015f47",
+    "notes/research/moreno_satz_h641/k916_vektoren.json": "3015f47",
+    "notes/research/moreno_satz_h641/k916b_gegenprobe.wl": "3015f47",
+    "notes/research/moreno_satz_h641/k916b_out.txt": "3015f47",
+    "notes/research/moreno_satz_h641/k916d_out.txt": "3015f47",
+    "notes/research/moreno_satz_h641/k916d_vergleich.py": "3015f47",
+    "notes/research/moreno_satz_h641/vergleich.json": "3015f47"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
