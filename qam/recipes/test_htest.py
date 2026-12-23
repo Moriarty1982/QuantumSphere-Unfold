@@ -74,6 +74,27 @@ class Recipe(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run(**change)
 
+    def test_crlf_checkout_compares_like_lf(self):
+        # A Windows checkout turns LF into CRLF.  The hashes already read CRLF as LF; a pattern that ends with $
+        # must find its number there as well (H638: five pairs were not found on windows-latest).
+        main, cross = "wert = 3\nbruch = 4/3\n", "During evaluation of In[1]:= wert = 3\n"
+        compare = [{"name": "wert", "main": {"pattern": r"^wert = ([0-9]+)$"},
+                    "cross": {"pattern": r"^During evaluation of In\[1\]:= wert = ([0-9]+)$"}, "rel": "1e-12"}]
+        build = REPO / "build"
+        build.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=build) as tmp:
+            files = copy.deepcopy(PROBE["files"])
+            for name, role, text, side in (("k9001_out.txt", "output", main, "main"),
+                                           ("k9001b_out.txt", "gegenprobe_output", cross, "cross")):
+                path = Path(tmp) / name
+                path.write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+                declared = path.relative_to(REPO).as_posix()
+                files.append({"path": declared, "role": role, "sha256": sha(text)})
+                compare[0][side]["path"] = declared
+            out = run(files=files, compare=compare)
+        self.assertEqual(out["obligations"], [])
+        self.assertTrue(out["result"]["comparisons"][0]["agree"])
+
     def test_front_matter_and_verdict(self):
         note = "---\ntest: H9001\nblind: partial\nnot_blind: [anchor seen]\n---\n# x\n**Urteil: trägt teilweise.**\n"
         self.assertEqual(htest.front_matter(note), {"test": "H9001", "blind": "partial", "not_blind": ["anchor seen"]})

@@ -302,3 +302,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 22.12.2026, v5-r153.** H636 (k911) als Runde v5-r153 im Companion: keine neue registrierte Vorhersage (widerlegt nach Wortlaut der Vorab-Regel). Die nötigen Verhältnisse q* sind rückwärts bestimmt und werden nicht registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 22.12.2026, v5-r154.** H637 (k912) als Runde v5-r154 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel, zur Zahl drei nur umbenannt). Die Zählung der Kopien im Turm ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 23.12.2026, v5-r155.** H638 (k913) als Runde v5-r155 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der Satz zur Zahl der Kopien im Turm ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.

@@ -1,0 +1,902 @@
+{
+ "id": "htest_h638",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H638",
+  "files": [
+   {
+    "path": "notes/research/kopien_turm_satz_h638/Ergebnis_H638_Kopien_Turm_Satz.md",
+    "role": "ergebnis",
+    "sha256": "2b8b67f1c22d88b75ad41ef6c23e12825a32ae09ebb8bf6769535a8fe7be7ae1"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/Vorab_H638_Kopien_Turm_Satz.md",
+    "role": "vorab",
+    "sha256": "b530007460977ba89ff337215c358221c77211aa57bb475cce50ef8b893a4e3f"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913_bild.py",
+    "role": "script",
+    "sha256": "f3307732facadda5e2511852f088293b0d7521ae368e91ac34a019dfb3ce3523"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913_loesungen_n7.csv",
+    "role": "output",
+    "sha256": "f10aeaa3c00828b491257d3e49b78ccc7504d1e6dab13332f6d5c8e680c34ece"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+    "role": "output",
+    "sha256": "3c4829d7d6096fee5f931ff0f781d538824eee74691fc1bc399c6e595082d414"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913_test_h638.py",
+    "role": "script",
+    "sha256": "de3baa4d999b3c865fbbf1fa260c353f7b8cf22855ef01b6990fc95c675f7bc1"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "af6d453c28be0e4fc0a34759343cc356077da0eddb476f3f9cb8279df7e17f00"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "cb49066bd6888080d9a2952f9a6f07889d366aaea723f643dc6fe0886ad37290"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913c_alternative_elemente.py",
+    "role": "nachtrag",
+    "sha256": "7f425632d8dd23cb105ae9205c73003ecb1a379ae1d64b8d48ffba07843897b4"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913c_out.txt",
+    "role": "nachtrag",
+    "sha256": "e4c591a8915ed20d2c8f5e8f5c552b3e6287abe331bf8646bf063afda158055c"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913d_out.txt",
+    "role": "nachtrag",
+    "sha256": "8b5f6834f24f321f5e8a686e3bf8f960bb555c034bffd8c013ae06dcb9eabaab"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/k913d_zusatzpruefung.py",
+    "role": "nachtrag",
+    "sha256": "56578db3b2b4e3c1502414deb332c62c75a6ade981e2a9391622d11380ff0b52"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/lean_ci_out.txt",
+    "role": "output",
+    "sha256": "24955dd83fa99e3559131fbc3d3810c5140977ab1e97a88f3840f7244ef5c14c"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/lean_lokal_out.txt",
+    "role": "output",
+    "sha256": "80fdd569534b36a1dd4c71aebcd3200c884bf761369dd8dcd49a8478e1940235"
+   },
+   {
+    "path": "notes/research/kopien_turm_satz_h638/vergleich.json",
+    "role": "output",
+    "sha256": "940885e0898a859ddb98f98387ddbb770403bac9f405e3e60a679d75ba698f3b"
+   }
+  ],
+  "compare": [
+   {
+    "name": "c1_abw_struktur_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_abw_struktur_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_abw_struktur_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_abw_struktur_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_abw_struktur_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_abw_struktur_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_abw_struktur_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_abw_struktur_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_abw_struktur_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_abw_struktur_n7",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_abw_struktur_n7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_abw_struktur_n7 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_abw_struktur_n8",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_abw_struktur_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_abw_struktur_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_abw_M_formel_symmetrie_n8",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_abw_M_formel_symmetrie_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_abw_M_formel_symmetrie_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_abw_Kvv_n8",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_abw_Kvv_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_abw_Kvv_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_faelle_struktur_n8",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c1_faelle_struktur_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c1_faelle_struktur_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_abw_mult_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c2_abw_mult_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c2_abw_mult_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_abw_mult_n8",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c2_abw_mult_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c2_abw_mult_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_abw_dagger_n8",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c2_abw_dagger_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c2_abw_dagger_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_abw_gram_n8",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c2_abw_gram_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c2_abw_gram_n8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_dim_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_dim_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_dim_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_dim_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_dim_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_dim_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_loesungen_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_loesungen_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_loesungen_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_loesungen_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_loesungen_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_loesungen_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_reell_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_reell_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_reell_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_reell_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_reell_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_reell_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_komponenten_ausserhalb_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_komponenten_ausserhalb_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_komponenten_ausserhalb_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_komponenten_ausserhalb_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_komponenten_ausserhalb_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_komponenten_ausserhalb_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_verschiedene_tupel_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_verschiedene_tupel_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_verschiedene_tupel_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_verschiedene_tupel_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_verschiedene_tupel_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_verschiedene_tupel_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_vorhergesagt_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_vorhergesagt_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_vorhergesagt_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_vorhergesagt_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c3_vorhergesagt_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c3_vorhergesagt_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_verschiedene_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_verschiedene_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_verschiedene_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_verschiedene_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_verschiedene_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_verschiedene_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_verschiedene_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_verschiedene_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_verschiedene_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_abw_tafel_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_abw_tafel_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_abw_tafel_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_abw_x_xy_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_abw_x_xy_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_abw_x_xy_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_alternator_null_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_alternator_null_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_alternator_null_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_alternator_null_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_alternator_null_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_alternator_null_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_alternator_null_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_alternator_null_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_alternator_null_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_alternator_falsch_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_alternator_falsch_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_alternator_falsch_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_oktonionisch_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_oktonionisch_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_oktonionisch_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_werte_Rr_anzahl_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_werte_Rr_anzahl_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_werte_Rr_anzahl_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_Rr_n5_r1",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_Rr_n5_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_Rr_n5_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_Rr_n6_r1",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_Rr_n6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_Rr_n6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_Rr_n6_r2",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_Rr_n6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_Rr_n6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_Rr_n6_r3",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_Rr_n6_r3 = ([0-9]+)/3$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_Rr_n6_r3 = ([0-9]+)/3$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_Rr_n6_r4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_Rr_n6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_Rr_n6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_anzahl_geprueft_n6_r1",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_anzahl_geprueft_n6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_anzahl_geprueft_n6_r1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_anzahl_geprueft_n6_r2",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_anzahl_geprueft_n6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_anzahl_geprueft_n6_r2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_anzahl_geprueft_n6_r3",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_anzahl_geprueft_n6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_anzahl_geprueft_n6_r3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_anzahl_geprueft_n6_r4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_anzahl_geprueft_n6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_anzahl_geprueft_n6_r4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_summe_geraden_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_summe_geraden_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_summe_geraden_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_produktregel_verletzt_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_produktregel_verletzt_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_produktregel_verletzt_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_produkt_ausserhalb_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_produkt_ausserhalb_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_produkt_ausserhalb_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_produkt_null_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_produkt_null_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_produkt_null_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c5_produkt_null_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c5_produkt_null_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c5_produkt_null_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_dim_g2",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_dim_g2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_dim_g2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_abw_ableitung_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_abw_ableitung_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_abw_ableitung_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kommutant_dim_n3",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kommutant_dim_n3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kommutant_dim_n3 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kommutant_dim_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kommutant_dim_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kommutant_dim_n4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kommutant_dim_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kommutant_dim_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kommutant_dim_n5 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kommutant_dim_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kommutant_dim_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kommutant_dim_n6 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kern_dim",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kern_dim = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kern_dim = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kern_abw_abschluss",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kern_abw_abschluss = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kern_abw_abschluss = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kern_abw_alternativ_links",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kern_abw_alternativ_links = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kern_abw_alternativ_links = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kern_abw_alternativ_rechts",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kern_abw_alternativ_rechts = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kern_abw_alternativ_rechts = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kern_nicht_assoziative_tripel",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kern_nicht_assoziative_tripel = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kern_nicht_assoziative_tripel = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c6_kern_nicht_annulliert",
+    "main": {
+     "path": "notes/research/kopien_turm_satz_h638/k913_out.txt",
+     "pattern": "(?m)^c6_kern_nicht_annulliert = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_satz_h638/k913b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= c6_kern_nicht_annulliert = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/kopien_turm_satz_h638/Ergebnis_H638_Kopien_Turm_Satz.md": "e78f35e",
+    "notes/research/kopien_turm_satz_h638/Vorab_H638_Kopien_Turm_Satz.md": "ea2b6ee",
+    "notes/research/kopien_turm_satz_h638/k913_bild.py": "e78f35e",
+    "notes/research/kopien_turm_satz_h638/k913_loesungen_n7.csv": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/k913_out.txt": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/k913_test_h638.py": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/k913b_gegenprobe.wl": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/k913b_out.txt": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/k913c_alternative_elemente.py": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/k913c_out.txt": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/k913d_out.txt": "efd830f",
+    "notes/research/kopien_turm_satz_h638/k913d_zusatzpruefung.py": "efd830f",
+    "notes/research/kopien_turm_satz_h638/lean_ci_out.txt": "efd830f",
+    "notes/research/kopien_turm_satz_h638/lean_lokal_out.txt": "eb58bc4",
+    "notes/research/kopien_turm_satz_h638/vergleich.json": "eb58bc4"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}

@@ -1,0 +1,513 @@
+\clearpage
+\section*{v5-r155 The count of the copies in the Cayley--Dickson tower as a theorem}
+\addcontentsline{toc}{section}{v5-r155 The count of the copies in the Cayley--Dickson tower as a theorem}
+\label{sec:v5-r155-copy-count-tower-theorem}
+
+\paragraph{Purpose.}
+Test H638 follows the choice of the author of 23 December 2026 after H637
+(Section~\ref{sec:v5-r154-hc-classes-three-copies}): the count of the copies in the tower, \(3,15,255,\dots\), is to be written
+as a theorem with a proof for all levels \(n\ge4\), the lower levels are to be checked in Lean, and the literature is to be
+searched for the statement. Criterion a of the advance note asks for a complete written proof in the round; unlike the
+preceding layers this layer therefore carries the proof itself. The Lean file, the recomputation and the literature note are
+recorded as they stand; the layer contains no computation of its own. No new data enter, no row of the register moves and no
+Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r155 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r155.1: Statement and verdict (H638)}
+\label{subsec:v5-r155-h638}
+
+\paragraph{Test H638 / v5-r155.1 (k913, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak kopien\_\allowbreak turm\_\allowbreak satz\_\allowbreak h638/}; advance note commit ea2b6ee before any execution, execution commits eb58bc4 and aae6f87, proof text commit efd830f, result commit e78f35e; 23 December 2026). Holds by the wording of the advance rule (a, b and c met). Mostly not blind.}
+
+\emph{Blindness.} Mostly not blind: the statement and the idea of the proof stand since H637 (hand calculation there, recomputed
+in k912), the numbers \(3,15,255,65\,535\) and \(3,9,81,6561\) were known, and the proof had been gone through by hand before the
+advance note. Blind were: whether the Lean file builds in the planned scope (b), the exact solution of the system for \(n=6\)
+over \(\mathbb C\) (c3), the search on level \(n=7\) (c4), the dimension of the commutant (c6) and the outcome of the literature
+search (d).
+
+\emph{Question and criteria.} H637 counted \(4^R-1\) closed copies \(O_v\) on HS(\(n\)), \(R=2^{n-4}\), of which \(3^R\) are
+octonionic, as a hand calculation with a recomputation up to \(n=7\). The advance note fixed the statement below in seven parts
+and three criteria. \emph{a:} the round contains a complete proof of parts (1) to (7) for all \(n\ge4\) in which every step is
+written out or assigned to one of the standard facts F1 to F3, and neither b nor c contradicts a step; with a gap in parts (1)
+to (4) a is not met. \emph{b:} the Lean points P1, P2 and P3 for \(n=4,5,6\) are built in the CI job \texttt{lean} without
+\texttt{sorry}, \texttt{admit}, \texttt{native\_decide} and with standard axioms only. \emph{c:} the recomputations c1 to c6
+are without deviation, and Python and Wolfram agree in all value pairs. The literature (d) is reported and is not a criterion.
+Verdict rule: holds if a, b and c are met; holds partly if a is met (at most with a named gap in parts (5) to (7)) and b or c
+only partly; refuted by a counterexample, by an error in the statement or by a gap in parts (1) to (4).
+
+\emph{Conventions.} \(A_0=\mathbb R\) with trivial conjugation, and \(A_{k+1}=A_k\oplus A_k\) with
+\[
+(a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c),\qquad \overline{(a,b)}=(\bar a,-b),
+\]
+as in \texttt{formal/QSFormal/Sedenion.lean}. The basis of \(A_{k+1}\) is \(e_x=(e_x,0)\), \(e_{x+2^k}=(0,e_x)\) for
+\(0\le x<2^k\), with \(e_0=1\) in \(A_0\); \(\langle\cdot,\cdot\rangle\) and \(|\cdot|\) are the Euclidean inner product and
+norm in which this basis is orthonormal. \(A_3=\mathbb O\), \(\mathrm{Im}\,\mathbb O=\mathrm{span}\{e_1,\dots,e_7\}\),
+\(G_2\) is the group of algebra automorphisms of \(\mathbb O\), and HS(\(n\)) \(=A_n\). For \(n\ge3\) let \(m=2^{n-3}\) and, for
+\(n\ge4\), \(R=m/2=2^{n-4}\). The standard basis of \(\mathbb R^m\) is \(f_0,\dots,f_{m-1}\), and
+\(\mathbb R^{2m}=\mathbb R^m\times\mathbb R^m\) with \(f_a=(f_a,0)\), \(f_{a+m}=(0,f_a)\). For \(x\in\mathbb O\) the element
+\(x\otimes v\in A_n\) is defined by \(x\otimes t=tx\) for \(n=3\) (\(t\in\mathbb R\)) and
+\(x\otimes(v,v')=(x\otimes v,\,x\otimes v')\). The core is \(C_n=1\otimes\mathbb R^m\). For \(v\neq0\) let
+\(O_v=\mathbb R\,1\oplus\mathrm{Im}\,\mathbb O\otimes v\). A \emph{copy} (convention of H138) is an \(O_v\) that is closed under
+the product; copies are counted as lines \(\mathbb Rv\). \(G_2\) acts on \(A_n\) by \(g\otimes1\colon x\otimes v\mapsto
+g(x)\otimes v\). For integers \(a,b\ge0\), \(a\vee b\), \(a\wedge b\) and \(a\oplus b\) are the bitwise OR, AND and XOR, and
+\(\operatorname{wt}(a)\) is the number of binary digits 1 of \(a\);
+\(\operatorname{wt}(a\oplus b)\equiv\operatorname{wt}(a)+\operatorname{wt}(b)\) modulo 2.
+
+\emph{Multicomplex numbers.} For \(k\ge1\) (here \(k=n-3\) and \(m=2^k\)) let \(\mathbb C_k\) be the real vector space with basis
+\(i^a\), \(0\le a<m\), and the bilinear product \(i^a\,i^b=(-1)^{\operatorname{wt}(a\wedge b)}\,i^{a\oplus b}\). The product is
+commutative, \(i^0\) is the unit, and it is associative: in \((i^ai^b)i^c\) and in \(i^a(i^bi^c)\) the index is
+\(a\oplus b\oplus c\), and the exponents of the sign, \(\operatorname{wt}(a\wedge b)+\operatorname{wt}((a\oplus b)\wedge c)\) and
+\(\operatorname{wt}(b\wedge c)+\operatorname{wt}(a\wedge(b\oplus c))\), are both congruent to
+\(\operatorname{wt}(a\wedge b)+\operatorname{wt}(a\wedge c)+\operatorname{wt}(b\wedge c)\) modulo 2. Write \(j\in a\) if the
+binary digit of value \(2^{j-1}\) of \(a\) is 1, and \(i_j=i^{2^{j-1}}\) for \(1\le j\le k\); then \(i_j^2=-1\) and
+\(i^a=\prod_{j\in a}i_j\). \(\mathbb R^m\) is identified with \(\mathbb C_k\) by \(f_a\leftrightarrow i^a\). The linear map
+\(\dagger\) with \((i^a)^\dagger=(-1)^{\operatorname{wt}(a)}i^a\) is an automorphism of the algebra \(\mathbb C_k\) (by the
+congruence for \(\operatorname{wt}(a\oplus b)\)); it maps every \(i_j\) to \(-i_j\). For
+\(\sigma=(\sigma_2,\dots,\sigma_k)\in\{\pm1\}^{k-1}\) put \(c_1=i\) and \(c_j=\sigma_ji\) for \(j\ge2\) (here and in powers such as
+\(i^{\operatorname{wt}(a)}\) below, \(i\) is the imaginary unit of \(\mathbb C\); \(i^a\) with an index \(a\) is only the name of a
+basis element of \(\mathbb C_k\)), and let
+\(\chi_\sigma\colon\mathbb C_k\to\mathbb C\) be the linear map with \(\chi_\sigma(i^a)=\prod_{j\in a}c_j\). It is a
+homomorphism of real algebras, because
+\(\prod_{j\in a}c_j\prod_{j\in b}c_j=\prod_{j\in a\wedge b}c_j^2\,\prod_{j\in a\oplus b}c_j\) and \(c_j^2=-1\). Let
+\(\chi=(\chi_\sigma)_\sigma\colon\mathbb R^m\to\mathbb C^R\). Finally \(\omega=e^{2\pi i/3}\).
+
+\paragraph{Theoremlet v5-r155.2 (copies in the Cayley--Dickson tower, all \(n\ge4\)).}
+\emph{(1) Structure.} There are bilinear maps \(K_n,M_n\colon\mathbb R^m\times\mathbb R^m\to\mathbb R^m\) (\(n\ge3\)) with
+\[
+(p\otimes v)(q\otimes w)=-\langle p,q\rangle\,1\otimes K_n(v,w)+(p\times q)\otimes M_n(v,w)
+\qquad(p,q\in\mathrm{Im}\,\mathbb O,\ v,w\in\mathbb R^m),
+\]
+where \(p\times q=\tfrac12(pq-qp)\). \(K_3\) and \(M_3\) are the product of \(\mathbb R\), and
+\[
+\begin{aligned}
+M_{n+1}\big((v,v'),(w,w')\big)&=\big(M_n(v,w)-M_n(w',v'),\;-M_n(w',v)-M_n(v',w)\big),\\
+K_{n+1}\big((v,v'),(w,w')\big)&=\big(K_n(v,w)+K_n(w',v'),\;K_n(w',v)-K_n(v',w)\big).
+\end{aligned}
+\]
+\(M_n\) is symmetric, and \(K_n(v,v)=|v|^2f_0\).
+
+\emph{(2) Direction algebra.} \(M_n(f_a,f_b)=(-1)^{\operatorname{wt}(a\vee b)}f_{a\oplus b}\); under
+\(f_a\leftrightarrow i^a\) this is \(M_n(x,y)=(xy)^\dagger\) in \(\mathbb C_{n-3}\). The map \(\chi\) is a real-linear bijection
+\(\mathbb R^m\to\mathbb C^R\) with
+\[
+\chi_\sigma\big(M_n(x,y)\big)=\overline{\chi_\sigma(x)\,\chi_\sigma(y)}\quad\text{for all }\sigma,\qquad
+\sum_\sigma|\chi_\sigma(v)|^2=R\,|v|^2 .
+\]
+
+\emph{(3) Closure.} For \(v\neq0\): \(O_v\) is closed under the product iff \(M_n(v,v)\in\mathbb Rv\) iff there is a real
+\(\mu\neq0\) with \(\chi_\sigma(v)\in\mu\,\{0,1,\omega,\bar\omega\}\) for all \(\sigma\).
+
+\emph{(4) Count.} An \emph{idempotent} of \(M_n\) is a \(u\neq0\) with \(M_n(u,u)=u\). Every line \(\mathbb Rv\) with closed
+\(O_v\) contains exactly one idempotent, every idempotent \(u\) has a closed \(O_u\), and \(\chi\) maps the idempotents
+bijectively onto \(\{0,1,\omega,\bar\omega\}^R\setminus\{0\}\). Hence there are exactly \(4^R-1\) copies,
+\(\binom Rr3^r\) of them with exactly \(r\) nonzero components of \(\chi(u)\):
+\[
+4^R-1=3,\;15,\;255,\;65\,535\qquad(n=4,5,6,7).
+\]
+
+\emph{(5) Type.} Let \(O_v\) be a copy with \(|v|=1\) and \(r\) nonzero components. Then \(M_n(v,v)=\lambda v\) with
+\(\lambda^2=R/r\) (\(\lambda>0\) after a choice of the sign of \(v\)), and \(O_v\) is isomorphic to
+\(\mathbb A_\lambda=\mathbb R\oplus\mathrm{Im}\,\mathbb O\) with the product
+\[
+(a,p)\ast(b,q)=\big(ab-\langle p,q\rangle,\;aq+bp+\lambda\,p\times q\big).
+\]
+\(O_v\) is alternative iff \(r=R\), and then \(O_v\) is isomorphic to \(\mathbb O\); these are \(3^R=3,\,9,\,81,\,6561\) copies.
+Two copies are isomorphic as algebras iff they have the same \(r\); there are \(R\) isomorphism classes.
+
+\emph{(6) Product rule.} For idempotents \(u,u'\) of \(M_n\),
+\(\chi_\sigma(M_n(u,u'))=\overline{\chi_\sigma(u)\chi_\sigma(u')}\); the idempotents together with \(0\) are closed under
+\(M_n\). For \(n=4\) the idempotents are \(u_j=\chi^{-1}(\omega^j)\), \(j\in\mathbb Z_3\), and \(M_4(u_j,u_l)=u_{-(j+l)}\) (the
+\(\mathbb Z_3\) rule of H241).
+
+\emph{(7) Place of the definition (precision to H138).} An eight-dimensional subspace \(W\ni1\) of \(A_n\) that is stable under
+\(G_2\) is either an \(O_v\) or lies in the core \(C_n\); the second case needs \(n\ge6\). Hence for \(n=4\) and \(n=5\) the
+copies of part (4) are exactly the eight-dimensional \(G_2\)-stable subalgebras containing \(1\). For \(n=6\) there is exactly one
+more,
+the core \(C_6\) itself; it is isomorphic to \(\mathbb O\), and \(G_2\) acts trivially on it. For \(n\ge7\) the core contains
+infinitely many eight-dimensional subalgebras with \(1\), all of them \(G_2\)-stable. The sentence of H138 that
+\(G_2\)-stability and unitality force the form \(O_v\) therefore holds for
+\(n\le5\) only.
+
+\subsection*{v5-r155.2: The proof}
+\label{subsec:v5-r155-proof}
+
+\paragraph{Standard facts used.}
+F1: \(\mathbb O=A_3\) is alternative, \(x(xy)=(xx)y\) and \((yx)x=y(xx)\). F2 (for part (7) only): \(\mathrm{Im}\,\mathbb O\) is
+an irreducible real representation of \(G_2\), and every linear map \(\mathrm{Im}\,\mathbb O\to\mathrm{Im}\,\mathbb O\) commuting
+with \(G_2\) is a real multiple of the identity. Everything else is derived from the doubling formula. The fact F3 admitted by
+the advance note (\(G_2\) is connected and transitive on the unit sphere of \(\mathrm{Im}\,\mathbb O\)) is not used in the
+proof, and of F1 only the alternativity is used; the identity for \(p\times(p\times q)\) is derived below.
+Remark v5-r155.7, on which no part of the theorem depends, uses in addition that different characters of an algebra are linearly
+independent, and B\'ezout's theorem.
+
+\paragraph{Lemma v5-r155.3 (the tower).}
+For all \(k\ge0\) and \(x,y\in A_k\):
+(a) the product is bilinear, the conjugation is linear and an involution;
+(b) \(1=e_0\) is a two-sided unit, and \(\bar1=1\);
+(c) \(\overline{xy}=\bar y\,\bar x\);
+(d) \(x\bar x=\bar xx=|x|^2\,1\);
+(e) \(\bar e_0=e_0\), \(\bar e_x=-e_x\) for \(x\neq0\), and \(e_xe_y=\pm e_{x\oplus y}\).
+
+\paragraph{Proof.}
+Induction on \(k\); for \(k=0\) everything is clear. Let \(x=(a,b)\), \(y=(c,d)\) in \(A_{k+1}\). (a) is read off the doubling
+formula. (b): \(\overline{(1,0)}=(\bar1,0)=(1,0)\), \((1,0)(c,d)=(c,d)\) and \((a,b)(1,0)=(a,b\,\bar1)=(a,b)\).
+(c): by the hypothesis for \(A_k\),
+\[
+\overline{xy}=\big(\bar c\,\bar a-\bar b\,d,\;-da-b\,\bar c\big)=(\bar c,-d)(\bar a,-b)=\bar y\,\bar x .
+\]
+(d): \((a,b)(\bar a,-b)=(a\bar a+\bar b\,b,\,-ba+ba)\) and \((\bar a,-b)(a,b)=(\bar aa+\bar b\,b,\;b\bar a-b\bar a)\), and
+\(a\bar a+\bar b\,b=(|a|^2+|b|^2)\,1\) by the hypothesis. (e): \(\overline{(e_x,0)}=(\bar e_x,0)\),
+\(\overline{(0,e_x)}=-(0,e_x)\), and
+\[
+\begin{aligned}
+(e_x,0)(e_y,0)&=(e_xe_y,0), & (e_x,0)(0,e_y)&=(0,e_ye_x),\\
+(0,e_x)(e_y,0)&=(0,e_x\bar e_y), & (0,e_x)(0,e_y)&=(-\bar e_ye_x,0),
+\end{aligned}
+\]
+and by the hypothesis each entry is \(\pm\) a basis element whose index is the XOR of the two indices.
+\emph{Consequences.} The elements with \(\bar x=-x\) (the imaginary elements) are the span of the \(e_x\) with \(x\neq0\), and
+for them \(x^2=-|x|^2\) by (d).
+
+\paragraph{Lemma v5-r155.4 (tensor notation).}
+Let \(n\ge3\).
+(a) \((x,v)\mapsto x\otimes v\) is bilinear, and \(e_i\otimes f_a=e_{8a+i}\) for \(0\le i\le7\) and \(0\le a<m\). Hence
+\(\otimes\) induces a linear isomorphism \(\mathbb O\otimes\mathbb R^m\to A_n\) that maps an orthonormal basis to an orthonormal
+basis; \(1\otimes f_0=1\); \(A_n=C_n\oplus\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\) (orthogonal sum); and for
+\(p\in\mathrm{Im}\,\mathbb O\), \(p\neq0\), and \(v\neq0\): \(p\otimes u\in\mathrm{Im}\,\mathbb O\otimes v\) iff
+\(u\in\mathbb Rv\).
+(b) \(\overline{p\otimes v}=-p\otimes v\) for \(p\in\mathrm{Im}\,\mathbb O\).
+(c) Every \(g\in G_2\) fixes \(1\), maps \(\mathrm{Im}\,\mathbb O\) onto itself, commutes with the conjugation and is
+orthogonal; \(g\otimes1\) is an orthogonal automorphism of the algebra \(A_n\).
+(d) With \(\mathbb R^m=A_{n-3}\) by \(f_a=e_a\), the map \(x\mapsto1\otimes x\) is an injective homomorphism of algebras
+\(A_{n-3}\to A_n\) with image \(C_n\); it maps \(1\) to \(1\).
+
+\paragraph{Proof.}
+(a) Induction on \(n\). For \(n=3\), \(x\otimes t=tx\) is bilinear and \(e_i\otimes f_0=e_i\). In the step the definition
+on pairs is bilinear, \(e_i\otimes(f_a,0)=(e_{8a+i},0)=e_{8a+i}\) and
+\(e_i\otimes(0,f_a)=(0,e_{8a+i})=e_{8a+i+2^n}=e_{8(a+m)+i}\), since \(2^n=8m\). For the last claim let
+\(p\otimes u=s\otimes v\) with \(s\in\mathrm{Im}\,\mathbb O\) and apply \(\ell\otimes\mathrm{id}\) with a linear form \(\ell\) on
+\(\mathbb O\), \(\ell(p)=1\): \(u=\ell(s)\,v\); the other direction is clear.
+(b) follows from (a) and Lemma v5-r155.3(e), since \(8a+i\neq0\) for \(i\ge1\).
+(c) As \(g\) is onto, \(g(1)\) is a two-sided unit, so \(g(1)=1\). For \(x=\alpha+p\) with \(\alpha\in\mathbb R\) and \(p\)
+imaginary, \(x^2=\alpha^2-|p|^2+2\alpha p\); hence \(\mathrm{Im}\,\mathbb O=\{x:\ x^2\in\mathbb R_{\le0}\,1\}\), and \(g\)
+preserves this set. So \(g\) commutes with the conjugation \(\alpha+p\mapsto\alpha-p\), and
+\(|g(p)|^2=-g(p)^2=-g(p^2)=|p|^2\); together with \(g(1)=1\) and \(1\perp\mathrm{Im}\,\mathbb O\) this makes \(g\) orthogonal.
+If \(\theta\) is an automorphism of \(A_k\) that commutes with the conjugation, then \(\theta\oplus\theta\) is one of
+\(A_{k+1}\): \((\theta a,\theta b)(\theta c,\theta d)=\big(\theta(ac)-\theta(\bar d\,b),\;\theta(da)+\theta(b\,\bar c)\big)\) and
+\(\overline{(\theta a,\theta b)}=(\theta\bar a,-\theta b)\). Starting from \(g\) on \(A_3\), \(n-3\) such steps give
+\(g\otimes1\), by the definition of \(\otimes\); it is orthogonal because it acts as \(g\) in every block.
+(d) The same computation shows: if \(\iota\colon A_j\to A_k\) is an injective homomorphism that commutes with the
+conjugations, so is \(\iota\oplus\iota\colon A_{j+1}\to A_{k+1}\). Starting from \(\iota(t)=t\,1\), \(A_0\to A_3\), \(n-3\) steps
+give \(x\mapsto1\otimes x\).
+
+\paragraph{Lemma v5-r155.5 (cross product).}
+For \(p,q,s\in\mathrm{Im}\,\mathbb O\) let \(p\times q=\tfrac12(pq-qp)\). Then
+(a) \(p\times q\in\mathrm{Im}\,\mathbb O\) and \(pq=-\langle p,q\rangle+p\times q\);
+(b) \(\langle p,p\times q\rangle=0\) and \(p\times(p\times q)=\langle p,q\rangle\,p-|p|^2q\);
+(c) \(\langle p\times q,s\rangle=\langle p,q\times s\rangle\);
+(d) \(|p\times q|^2=|p|^2|q|^2-\langle p,q\rangle^2\).
+
+\paragraph{Proof.}
+(a) By Lemma v5-r155.3(d), \(p^2=-|p|^2\), so \(pq+qp=(p+q)^2-p^2-q^2=-2\langle p,q\rangle\). By Lemma v5-r155.3(c),
+\(\overline{pq}=qp\), so \(pq-qp\) is imaginary.
+(b) By F1, \(p(pq)=(pp)q=-|p|^2q\). By (a), \(p(pq)=-\langle p,q\rangle\,p-\langle p,p\times q\rangle+p\times(p\times q)\);
+compare real and imaginary parts.
+(c) Polarizing \(\langle p,p\times q\rangle=0\) in \(p\) gives
+\(\langle s,p\times q\rangle=-\langle p,s\times q\rangle=\langle p,q\times s\rangle\).
+(d) By (c) and (b), \(|p\times q|^2=\langle p,q\times(p\times q)\rangle=-\langle p,q\times(q\times p)\rangle
+=-\langle p,\langle q,p\rangle\,q-|q|^2p\rangle\).
+
+\paragraph{Proof of part (1).}
+Induction on \(n\). For \(n=3\), \((tp)(sq)=ts\,(-\langle p,q\rangle+p\times q)\) by Lemma v5-r155.5(a). For the step let
+\(x=p\otimes(v,v')=(a,b)\) and \(y=q\otimes(w,w')=(c,d)\) with \(a=p\otimes v\), \(b=p\otimes v'\), \(c=q\otimes w\),
+\(d=q\otimes w'\). All four are negated by the conjugation (Lemma v5-r155.4(b)), so the doubling formula reads
+\(xy=(ac+db,\;da-bc)\). By the hypothesis, with \(\langle q,p\rangle=\langle p,q\rangle\) and \(q\times p=-p\times q\),
+\[
+\begin{aligned}
+ac+db&=-\langle p,q\rangle\,1\otimes\big(K_n(v,w)+K_n(w',v')\big)+(p\times q)\otimes\big(M_n(v,w)-M_n(w',v')\big),\\
+da-bc&=-\langle p,q\rangle\,1\otimes\big(K_n(w',v)-K_n(v',w)\big)+(p\times q)\otimes\big(-M_n(w',v)-M_n(v',w)\big).
+\end{aligned}
+\]
+By the definition of \(\otimes\) on pairs this is the claimed formula with the stated recursions, and \(K_{n+1}\),
+\(M_{n+1}\) are bilinear. The symmetry of \(M_{n+1}\) follows from that of \(M_n\) by exchanging \((v,v')\) and \((w,w')\) in
+the recursion. Finally \(K_{n+1}((v,v'),(v,v'))=\big(K_n(v,v)+K_n(v',v'),\,K_n(v',v)-K_n(v',v)\big)=\big((|v|^2+|v'|^2)f_0,0\big)\).
+For \(n=3\) the symmetry of \(M_3\) and \(K_3(t,t)=t^2f_0\) are clear.
+
+\paragraph{Proof of part (2).}
+\emph{Sign formula.} Induction on \(n\); for \(n=3\), \(M_3(f_0,f_0)=f_0\). For \(a,b<m\) the recursion gives
+\[
+\begin{aligned}
+M_{n+1}(f_a,f_b)&=(M_n(f_a,f_b),0), & M_{n+1}(f_a,f_{b+m})&=(0,-M_n(f_b,f_a)),\\
+M_{n+1}(f_{a+m},f_b)&=(0,-M_n(f_a,f_b)), & M_{n+1}(f_{a+m},f_{b+m})&=(-M_n(f_b,f_a),0).
+\end{aligned}
+\]
+In the three cases with a high bit the sign changes once and \(\operatorname{wt}\) of the OR grows by one, while the XOR keeps
+the high bit exactly in the two mixed cases. The hypothesis is symmetric in \(a\) and \(b\), so this is the formula for
+\(n+1\).
+\emph{Multicomplex form.} In \(\mathbb C_k\),
+\((i^ai^b)^\dagger=(-1)^{\operatorname{wt}(a\wedge b)+\operatorname{wt}(a\oplus b)}\,i^{a\oplus b}\), and
+\(\operatorname{wt}(a\wedge b)+\operatorname{wt}(a\oplus b)=\operatorname{wt}(a\vee b)\). So \((i^ai^b)^\dagger\) is
+\(M_n(f_a,f_b)\) under \(f_a\leftrightarrow i^a\), and \(M_n(x,y)=(xy)^\dagger\) by bilinearity. In the basis of \(A_n\) this
+is the structure formula of H637:
+\(e_{8a+i}\,e_{8b+j}=(-1)^{\operatorname{wt}(a\vee b)}\,(e_ie_j)\otimes f_{a\oplus b}\) for \(i\neq j\) in \(1,\dots,7\).
+\emph{Characters.} \(\chi_\sigma(i^a)=\prod_{j\in a}c_j=i^{\operatorname{wt}(a)}\prod_{j\in a,\,j\ge2}\sigma_j\), and the
+complex conjugate of \(i^w\) is \((-1)^wi^w\). So
+\(\chi_\sigma((i^a)^\dagger)=(-1)^{\operatorname{wt}(a)}\chi_\sigma(i^a)=\overline{\chi_\sigma(i^a)}\), hence
+\(\chi_\sigma(x^\dagger)=\overline{\chi_\sigma(x)}\) for all \(x\) by linearity, and
+\(\chi_\sigma(M_n(x,y))=\overline{\chi_\sigma(xy)}=\overline{\chi_\sigma(x)\chi_\sigma(y)}\).
+\emph{Norm.} By the formula for \(\chi_\sigma(i^a)\),
+\[
+\sum_\sigma\chi_\sigma(i^a)\,\overline{\chi_\sigma(i^b)}
+=i^{\operatorname{wt}(a)-\operatorname{wt}(b)}\sum_\sigma\ \prod_{j\in a\oplus b,\ j\ge2}\sigma_j .
+\]
+The sum over \(\sigma\) is \(R\) if \(a\oplus b\in\{0,1\}\) and \(0\) otherwise. For \(a=b\) the value is \(R\); for
+\(a\oplus b=1\) it is \(\pm iR\), and the two terms \((a,b)\) and \((b,a)\) cancel in \(\sum_{a,b}v_av_b(\dots)\). So
+\(\sum_\sigma|\chi_\sigma(v)|^2=R\,|v|^2\) for \(v=\sum_av_ai^a\). In particular \(\chi\) is injective, and it is bijective
+because \(\dim_{\mathbb R}\mathbb C^R=2R=m\).
+
+\paragraph{Lemma v5-r155.6 (one component).}
+For \(\mu\in\mathbb R\) and \(z\in\mathbb C\): \(\overline{z^2}=\mu z\) iff \(z=0\) or (\(\mu\neq0\) and
+\(z\in\mu\,\{1,\omega,\bar\omega\}\)).
+
+\paragraph{Proof.}
+Let \(z\neq0\) with \(\overline{z^2}=\mu z\). Then \(|z|=|\mu|\), so \(\mu\neq0\), and \(t=z/\mu\) satisfies \(\bar t^{\,2}=t\) and
+\(|t|=1\), hence \(t^{-2}=t\) and \(t^3=1\). Conversely, for \(t^3=1\), \(\bar t=t^2\) and \(\bar t^{\,2}=t^4=t\), so
+\(\overline{(\mu t)^2}=\mu^2t=\mu\,(\mu t)\).
+
+\paragraph{Proof of part (3).}
+For real \(\alpha,\beta\) and \(p,q\in\mathrm{Im}\,\mathbb O\), part (1) with \(1\otimes f_0=1\) and \(K_n(v,v)=|v|^2f_0\) gives
+\[
+(\alpha+p\otimes v)(\beta+q\otimes v)=\big(\alpha\beta-\langle p,q\rangle|v|^2\big)\,1+(\alpha q+\beta p)\otimes v
++(p\times q)\otimes M_n(v,v).
+\]
+The first two terms lie in \(O_v\). The third lies in \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\), and
+\(O_v\cap(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m)=\mathrm{Im}\,\mathbb O\otimes v\) by Lemma v5-r155.4(a). So \(O_v\) is closed
+iff \((p\times q)\otimes M_n(v,v)\in\mathrm{Im}\,\mathbb O\otimes v\) for all \(p,q\). If \(M_n(v,v)\in\mathbb Rv\) this holds.
+Conversely take \(p=e_1\), \(q=e_2\): \(e_1\times e_2=e_1e_2=\pm e_3\neq0\) by Lemma v5-r155.3(e), and Lemma v5-r155.4(a) gives
+\(M_n(v,v)\in\mathbb Rv\). For the second equivalence apply \(\chi\): by part (2), \(M_n(v,v)=\mu v\) iff
+\(\overline{\chi_\sigma(v)^2}=\mu\,\chi_\sigma(v)\) for all \(\sigma\), and by Lemma v5-r155.6 this means
+\(\chi_\sigma(v)\in\mu\{0,1,\omega,\bar\omega\}\) with \(\mu\neq0\) as soon as one component is nonzero, which is the case for
+\(v\neq0\).
+
+\paragraph{Proof of part (4).}
+Let \(O_v\) be closed. By part (3) and its proof, \(M_n(v,v)=\mu v\) with \(\mu\neq0\), and \(u=v/\mu\) is an idempotent on
+the line \(\mathbb Rv\). If \(u\) and \(cu\) (\(c\neq0\)) are both idempotents, then \(c^2u=cu\), so \(c=1\). Conversely, for an
+idempotent \(u\) the space \(O_u\) is closed by part (3). \(O_v\) determines the line \(\mathbb Rv\) by
+Lemma v5-r155.4(a). So the copies, the lines \(\mathbb Rv\) with closed \(O_v\) and the idempotents correspond bijectively.
+By part (2) and Lemma v5-r155.6 with \(\mu=1\), \(M_n(u,u)=u\) holds iff every \(\chi_\sigma(u)\) lies in
+\(\{0,1,\omega,\bar\omega\}\), and \(\chi\) is bijective with \(\chi(0)=0\). So \(\chi\) maps the idempotents bijectively onto
+\(\{0,1,\omega,\bar\omega\}^R\setminus\{0\}\); there are \(4^R-1=\sum_{r\ge1}\binom Rr3^r\) of them, \(\binom Rr3^r\) with
+exactly \(r\) nonzero components.
+
+\paragraph{Proof of part (5).}
+Let \(u\) be the idempotent of the line, with \(r\) nonzero components. By part (2), \(|u|^2=r/R\). For \(v=u/|u|\),
+\(M_n(v,v)=u/|u|^2=v/|u|\), so \(\lambda=1/|u|\) and \(\lambda^2=R/r\); replacing \(v\) by \(-v\) changes the sign of \(\lambda\).
+By the product formula in the proof of part (3), \((a,p)\mapsto a+p\otimes v\) is an isomorphism
+\(\mathbb A_\lambda\to O_v\). By Lemma v5-r155.5(a), \(\mathbb A_1=\mathbb O\), and \((a,p)\mapsto(a,-p)\) is an isomorphism
+\(\mathbb A_\lambda\to\mathbb A_{-\lambda}\).
+\emph{Alternativity.} For \(x=(0,p)\), \(y=(0,q)\), Lemma v5-r155.5(b) gives
+\[
+(x\ast x)\ast y-x\ast(x\ast y)=\big(0,\;(\lambda^2-1)\,(|p|^2q-\langle p,q\rangle\,p)\big),
+\]
+which is nonzero for orthonormal \(p,q\) unless \(\lambda^2=1\). So \(\mathbb A_\lambda\) is alternative iff \(\lambda^2=1\)
+(by F1 for \(\lambda=\pm1\)), that is iff \(r=R\), and then \(O_v\) is isomorphic to \(\mathbb O\). There are \(3^R\) tuples
+without a zero component.
+\emph{Isomorphism classes.} Let \(\psi\colon\mathbb A_\lambda\to\mathbb A_{\lambda'}\) be an isomorphism. The unit of both
+algebras is \(1=(1,0)\), and \(\psi(1)=1\) as in Lemma v5-r155.4(c). For \(x=(a,p)\),
+\(x\ast x=(a^2-|p|^2,\,2ap)\), so \(\{x:\ x\ast x\in\mathbb R_{\le0}\,1\}=\{(0,p)\}\) for every \(\lambda\), and \(\psi\) maps this
+set of \(\mathbb A_\lambda\) onto that of \(\mathbb A_{\lambda'}\). Hence
+\(\psi(0,p)=(0,\psi_0p)\) with a linear bijection \(\psi_0\) of \(\mathrm{Im}\,\mathbb O\), and
+\(-|p|^2\,1=\psi\big((0,p)\ast(0,p)\big)=-|\psi_0p|^2\,1\), so \(\psi_0\) is an isometry. Comparing the second components of
+\(\psi\big((0,p)\ast(0,q)\big)\) gives \(\lambda\,\psi_0(p\times q)=\lambda'\,\psi_0p\times\psi_0q\). For orthonormal \(p,q\) both
+cross products have norm 1 by Lemma v5-r155.5(d), so \(|\lambda|=|\lambda'|\). Conversely \(\mathbb A_\lambda\) and
+\(\mathbb A_{\pm\lambda}\) are isomorphic. As \(\lambda^2=R/r\) determines \(r\), two copies are isomorphic iff they have the
+same \(r\), and \(r\) takes the \(R\) values \(1,\dots,R\).
+
+\paragraph{Proof of part (6).}
+The formula is part (2). The set \(\{0,1,\omega,\bar\omega\}\) is closed under products and conjugation, so by part (4)
+\(M_n(u,u')\) is an idempotent or zero. For \(n=4\), \(R=1\) and \(\chi(u_j)=\omega^j\), so
+\(\chi(M_4(u_j,u_l))=\overline{\omega^{j+l}}=\omega^{-(j+l)}\).
+
+\paragraph{Proof of part (7).}
+\emph{Splitting.} For \(c\in\{0,\dots,7\}\) let \(g_c(e_i)=(-1)^{\operatorname{wt}(c\wedge i)}e_i\). By Lemma v5-r155.3(e),
+\(e_ie_j=\pm e_{i\oplus j}\), and
+\(\operatorname{wt}(c\wedge(i\oplus j))\equiv\operatorname{wt}(c\wedge i)+\operatorname{wt}(c\wedge j)\) modulo 2; so
+\(g_c\in G_2\). The mean \(\tfrac18\sum_cg_c\) maps \(e_0\) to \(e_0\) and \(e_i\) to \(0\) for \(i\ge1\), so
+\(\Pi=\tfrac18\sum_c(g_c\otimes1)\) is the projection of \(A_n\) onto \(C_n\) along \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\).
+A \(G_2\)-stable subspace \(W\) is mapped into itself by \(\Pi\), hence
+\(W=(W\cap C_n)\oplus\big(W\cap\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\big)\).
+\emph{Stable subspaces of \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\).} Each such subspace \(Z\) has the form
+\(\mathrm{Im}\,\mathbb O\otimes S\) with a subspace \(S\subset\mathbb R^m\); proof by induction on \(\dim Z\). Let \(Z\neq0\) and
+let \(Z_1\subset Z\) be a nonzero stable subspace of smallest dimension. The coordinate maps
+\(\pi_a\colon\sum_bp_b\otimes f_b\mapsto p_a\) commute with \(G_2\). Kernel and image of \(\pi_a|_{Z_1}\) are stable, so by the
+minimality of \(Z_1\) and by F2 each \(\pi_a|_{Z_1}\) is zero or bijective. Choose \(a\) with \(\varphi=\pi_a|_{Z_1}\)
+bijective. By F2, \(\pi_b\circ\varphi^{-1}=c_b\,\mathrm{id}\) with real \(c_b\) and \(c_a=1\), hence
+\(Z_1=\{\sum_bc_b\,p\otimes f_b\}=\mathrm{Im}\,\mathbb O\otimes c\) with \(c=\sum_bc_bf_b\neq0\). The inner product is
+\(G_2\)-invariant (Lemma v5-r155.4(c)), so the orthogonal complement of \(Z_1\) in \(Z\) is stable, and by the hypothesis it is
+\(\mathrm{Im}\,\mathbb O\otimes S'\); then \(Z=\mathrm{Im}\,\mathbb O\otimes(\mathbb Rc+S')\).
+\emph{Two cases.} So \(W=1\otimes T\oplus\mathrm{Im}\,\mathbb O\otimes S\) with \(\dim T+7\dim S=8\) and \(f_0\in T\). Either
+\(\dim T=\dim S=1\), and \(W=O_v\) with \(S=\mathbb Rv\); or \(\dim T=8\) and \(S=0\), so \(W\subset C_n\) and \(m\ge8\), that is
+\(n\ge6\). Conversely every \(O_v\) and every subspace of \(C_n\) is \(G_2\)-stable, and \(G_2\) fixes \(C_n\) pointwise.
+\emph{The core.} By Lemma v5-r155.4(d), \(C_n\) is a subalgebra isomorphic to \(A_{n-3}\). For \(n=6\) it has dimension 8 and
+is isomorphic to \(A_3=\mathbb O\); it is the only eight-dimensional subspace of itself. For \(n\ge7\), \(A_{n-3}\) contains
+\(A_4\) as a subalgebra with the same unit, since \(x\mapsto(x,0)\) is an injective homomorphism \(A_j\to A_{j+1}\). If
+\(Q\subset\mathbb O\) is a four-dimensional subalgebra with \(1\in Q\) that is closed under conjugation, then
+\(Q\times Q\subset A_4\) is an eight-dimensional subalgebra containing \(1\), by the doubling formula. For orthonormal imaginary
+\(p,q\) let \(s=pq=p\times q\); by Lemma v5-r155.5, \(s\) is imaginary of norm 1 and orthogonal to \(p\) and \(q\). By F1,
+\(ps=p(pq)=-q\) and \(sq=(pq)q=-p\), and orthogonal imaginary elements anticommute; so \(\mathrm{span}\{1,p,q,s\}\) is such a
+\(Q\). For \(p=e_1\) and \(q_\theta=\cos\theta\,e_2+\sin\theta\,e_4\), \(0\le\theta<\pi\), the product \(e_1q_\theta\) lies in
+\(\mathrm{span}\{e_3,e_5\}\), so \(Q_\theta\cap\mathrm{span}\{e_2,e_4\}=\mathbb Rq_\theta\), and the \(Q_\theta\) are pairwise
+different. This gives infinitely many eight-dimensional subalgebras with \(1\) in the core; they are \(G_2\)-stable because
+\(G_2\) fixes the core pointwise.
+
+\paragraph{Remark v5-r155.7 (complex solutions).}
+The check c3 counts the solutions of \(M_n(u,u)=u\) over \(\mathbb C\). On the complexification of \(\mathbb C_k\) there are
+\(m=2R\) characters \(\kappa_\tau\), \(i_j\mapsto\tau_ji\) with \(\tau\in\{\pm1\}^k\), and
+\(\kappa_\tau\circ\dagger=\kappa_{-\tau}\). Different characters are linearly independent, so the \(\kappa_\tau\) are linear
+coordinates on the complexification, and \(u\) is real iff \(\kappa_{-\tau}(u)=\overline{\kappa_\tau(u)}\) for all \(\tau\).
+With \(z=\kappa_\tau(u)\) and \(\tilde z=\kappa_{-\tau}(u)\) the equation reads \(\tilde z^{\,2}=z\), \(z^2=\tilde z\). Hence
+\(z^4=z\), \(z\in\{0,1,\omega,\bar\omega\}\) and \(\tilde z=z^2=\bar z\): four solutions for each of the \(R\) pairs, \(4^R\) in
+all, every one real and simple (the Jacobian determinant of a pair is \(1-4z\tilde z\in\{1,-3\}\)). \(4^R=2^m\) is the B\'ezout
+number of \(m\) quadrics in \(m\) unknowns, so no solution is lost at infinity (directly: the leading forms
+\(\tilde z^{\,2}\) and \(z^2\) vanish together only at \(0\)).
+
+\subsection*{v5-r155.3: Checks, literature and status}
+\label{subsec:v5-r155-checks}
+
+\paragraph{Checks and verdict.}
+\emph{Lean (criterion b).} The file \texttt{formal/\allowbreak QSFormal/\allowbreak Kopienturm.lean} uses the Lean core only
+(no import); the finite statements are decided by the kernel (\texttt{decide +kernel}), the symbolic ones are proved with
+\texttt{grind}. It is built in the CI job \texttt{lean} (98 s at commit eb58bc4), without \texttt{sorry}, \texttt{admit} or
+\texttt{native\_decide}; the 35 main statements depend on the axioms \texttt{propext}, \texttt{Quot.sound} and
+\texttt{Classical.choice} only.
+\emph{P1}, over \(\mathbb Z\), for \(n=4,5,6\), all blocks \(a,b\) and all \(i\neq j\) in \(1,\dots,7\): the structure formula
+\((e_i\otimes f_a)(e_j\otimes f_b)=(-1)^{\operatorname{wt}(a\vee b)}(e_ie_j)\otimes f_{a\oplus b}\) in the actual product;
+\((e_i\otimes f_a)(e_i\otimes f_b)\) does not depend on \(i\), lies in the core, equals \(-1\) for \(a=b\) and is skew in
+\((a,b)\) for \(a\neq b\); the recursion of \(M_n\) has the closed sign formula on the basis and is tied to the actual product
+by \((e_1\otimes f_a)(e_2\otimes f_b)=e_3\otimes M_n(f_a,f_b)\).
+\emph{P2}, over \(\mathbb Z[\sqrt3]\), with the scaled directions \(U=mu\): the lists generated from the tuples have the
+lengths \(3\), \(15\), \(255\); the components of every listed direction are the tuple it was generated from; every listed
+\(U\) satisfies \(M_n(U,U)=mU\) and \((e_1\otimes U)(e_2\otimes U)=m\,e_3\otimes U\); the listed directions are pairwise not
+proportional; exactly \(3\), \(9\), \(81\) of them have \(\sum_cU_c^2=m^2\), and the split by \(\sum_cU_c^2=4Rr\) is \(6+9\)
+and \(12+54+108+81\).
+\emph{P3}: over every field (class \texttt{Lean.Grind.Field}) Lemma v5-r155.6 in real and imaginary parts, with the converse
+if \(4\neq0\); over every commutative ring the identity \(\chi_\sigma(M_n(v,w))=\overline{\chi_\sigma(v)\chi_\sigma(w)}\) in
+real and imaginary parts for \(n=4,5,6\); and from \(M_n(v,v)=\mu v\) the form of every component, \(b_\sigma=0\) and
+\(a_\sigma\in\{0,\mu\}\), or \(2a_\sigma=-\mu\) and \(4b_\sigma^2=3\mu^2\).
+\emph{Extras:} the full tables \((e_i\otimes U)(e_j\otimes U)\) of all listed directions, \(K_n(U,U)=(\sum_cU_c^2)f_0\) on the
+lists, and witnesses of non-alternativity (all six lines with \(r=1\) for \(n=5\), one line for \(n=6\)).
+\emph{Deviation, stated openly:} the advance note said that the induction over the level would not be in Lean. The file
+contains it for two formulas, on every level and for every coefficient type with the ring laws used:
+\((x\otimes v)(y\otimes w)=z\otimes M_n(v,w)\) for imaginary octonions with \(xy=-yx=z\) (\texttt{struktur}), and
+\((x\otimes v)(x\otimes w)=(-e)\otimes K_n(v,w)\) for an imaginary octonion with \(xx=-e\) (\texttt{quadrat}). The statements
+of P1 and the closure in P2 are derived from these two and from finite evaluations of \(M_n\) and \(K_n\), because the planned
+dense kernel evaluation on levels 5 and 6 was not feasible; all of level 4 and samples on levels 5 and 6 are in addition
+evaluated directly in the dense product. More is proved than planned, and no planned statement is missing.
+\emph{Not in Lean:} the sign formula of part (2) for general \(n\), the bijectivity of \(\chi\) (so that ``every solution lies
+in the list'' as a statement about \(A_n\) rests on the written proof), the symmetry of \(M_n\) and \(K_n(v,v)=|v|^2f_0\) for
+general \(v\), the bilinearity of the product, parts (5) and (7) in general, and the assembling of the parts.
+
+\emph{Recomputation (criterion c).} Python (k913; exact integers and \(\mathbb Z[\sqrt3]\), own product) and Wolfram Language
+(k913b; own product, Gr\"obner bases) agree in 61 of 61 value pairs. c1: the recursion of \(M_n\), \(K_n\) against the actual
+product for \(n=4,\dots,8\) (\(196\), \(784\), \(3136\), \(12\,544\), \(50\,176\) basis cases), the sign formula, the symmetry
+and \(K_n(v,v)=|v|^2f_0\): no deviation. c2: multiplicativity of \(\chi\), \(\chi(x^\dagger)=\overline{\chi(x)}\) and the norm
+identity for \(n=4,\dots,8\): no deviation. c3 (blind for \(n=6\)): the quotient ring of \(M_n(u,u)=u\) over \(\mathbb C\) has
+dimension \(4\), \(16\), \(256\) for \(n=4,5,6\) (\(n=4,5\) in both tools, \(n=6\) in Wolfram); all solutions are real and are
+exactly the predicted tuples (\(256=1+12+54+108+81\)), as Remark v5-r155.7 says. c4 (blind): on level 7 a Newton search from
+1000 real and 1000 complex starts converges in all cases and finds 1956 different solutions, all in the predicted set (largest
+distance \(3.8\cdot10^{-12}\)) and all real. c5: for \(x=e_1\otimes u\) and \(y=e_j\otimes u\), \(xx=-(r/R)\,1\) and
+\(x(xy)=-y\) on all lines checked, so \(\lambda^2=R/r\); the alternator \((xx)y-x(xy)\) vanishes exactly for \(r=R\) (3 of 3,
+9 of 15, 81 of 255 lines; on level 7 a sample of 1424 lines, all 24 with \(r=1\) and 200 for each \(r\ge2\)); for \(r=R\) the
+table of the seven units is the octonion table; and the product rule of part (6) holds for all ordered pairs of idempotents
+for \(n=4,5,6\). c6 (blind): the 14 generators of \(\mathfrak g_2\) have a commutant of dimension \(8\), \(32\), \(128\) on
+\(A_4\), \(A_5\), \(A_6\), that is \(2m^2\) (and \(2\) on \(\mathbb O\) itself, in Wolfram); this is F2 in this realization.
+The core of HS(6) is closed, alternative and annihilated by all 14 generators.
+
+\emph{Literature (d, not a criterion): partial results.} The number three for \(n=4\) is in K.-C.~Chan and
+D.~\v{Z}.~{\DJ}okovi\'c, Conjugacy classes of subalgebras of the real sedenions, Canad.\ Math.\ Bull.\ 49 (2006), 492--507:
+by Proposition 9.1 an eight-dimensional division subalgebra of \(A_4\) all of whose elements are alternative is
+\(\mathbb O\), \(\mu(\mathbb O)\) or \(\mu^2(\mathbb O)\), with \(\mu(x)=\zeta x\bar\zeta\), \(\zeta=(-1+\sqrt3\,e_8)/2\); these
+are the three \(O_v\) (own identification). The automorphism groups are in R.~B.~Brown, On generalized Cayley--Dickson
+algebras, Pacific J.\ Math.\ 20 (1967), 415--422, Theorem 1 (\(\mathrm{Aut}(A_t)=\mathrm{Aut}(A_{t-1})\times S_3\) for
+\(t=4,5,6\)); the statement for all \(t\) is attributed to P.~Eakin and A.~Sathaye, J.\ Algebra 129 (1990), 263--278, which
+could not be read. The counts \(4^R-1\) and \(3^R\) for general \(n\) and the direction algebra as multicomplex numbers with
+the sign \((-1)^{\operatorname{wt}(a\vee b)}\) were not found in the sources searched (19 sources). General descriptions of the
+tower as a twisted group algebra are in H.~Albuquerque and S.~Majid, J.\ Algebra 220 (1999), 188--224, and in Ren and Zhao,
+Adv.\ Appl.\ Clifford Algebras 33 (2023); counts of basis subalgebras (Cawagas 2004 and 2009; Wilmot, arXiv:2505.11747) count
+something else. No contradiction to parts (1) to (7) was found. A search never shows that a statement is new; Schafer 1954 and
+Eakin and Sathaye 1990 were not read, several sources were read in part only, and citation tracing was not possible.
+
+\emph{Verdict and status.}
+By the wording of the advance rule the test holds: a, b and c are met. a: the proof above covers parts (1) to (7) for all
+\(n\ge4\); every step is written out or assigned to F1 or F2, no gap is known, and neither the Lean file nor the recomputation
+contradicts a step. b: P1, P2 and P3 are built for \(n=4,5,6\) in the CI job. c: c1 to c6 are without deviation, and all value
+pairs agree.
+\emph{Derived:} parts (1) to (7), in particular the counts \(4^R-1\) and \(3^R\), \(\lambda^2=R/r\), the product rule and the
+list of the eight-dimensional \(G_2\)-stable subalgebras with \(1\).
+\emph{Used without proof:} F1 and F2.
+\emph{Set:} the convention ``copy'' of H138 in the form \(O_v\) (from \(n=6\) on the wording ``unital, \(G_2\)-stable,
+eight-dimensional'' admits more, part (7)); copy = generation (P3).
+\emph{Only renamed:} nothing.
+The theorem says how many copies there are under the convention. It does not say why the convention is the right one, and it
+does not derive the number of generations.
+
+\paragraph{Post hoc (k913c, not a finding of the advance rule).}
+Computed after the fact, without an advance note, and beyond the scope of the advance note, which left the orbits of the copies
+undetermined. An element \(x\) is called an alternative element of \(A_n\) if \((xx)y=x(xy)\) for all \(y\in A_n\)
+(G.~Moreno, Alternative elements in the Cayley--Dickson algebras, arXiv:math/0404395); this is stronger than the inner
+alternativity of part (5) and is preserved by automorphisms of \(A_n\). A hand derivation from
+Theorem 3.3 there (cited, not proved again; the derivation is not written out here and not checked beyond \(n=6\)) gives:
+\(e_i\otimes v\) is an alternative element iff \(v\) is a pure tensor in \(\mathbb R^m=(\mathbb R^2)^{\otimes(n-3)}\), and
+among the copies these are the \(3^{n-3}\) octonionic ones with \(\chi_\sigma(u)=\omega^{k_\sigma}\),
+\(k_\sigma\equiv a+\sum_jb_j\sigma_j\) modulo 3. k913c confirms this exactly for \(n=4,5,6\) (in \(\mathbb Q(\sqrt3)\), all seven
+units \(e_i\otimes u\) against all basis elements): 3 of 3 copies for \(n=4\), 9 of 15 for
+\(n=5\) (all with \(r=2\)), 27 of 255 for \(n=6\) (all with \(r=4\)); on level 6 the phase rule
+\(k_{++}+k_{--}\equiv k_{+-}+k_{-+}\) holds for exactly these 27 of the 81 octonionic copies. The automorphisms
+\(\varepsilon_t\) and \(\psi_t\) of Brown (\(t=4,\dots,n\)) preserve all basis products exactly and have the orders 2 and 3; the
+group they generate acts on the lines with order \(6\), \(36\), \(216\) and has \(1\), \(2\), \(7\) orbits for \(n=4,5,6\), of
+lengths \(3\); \(6,9\); and \(12,18,18,18,108,27,54\) (with \(r=1,2,2,2,3,4,4\)); no orbit mixes \(r\).
+\emph{Without Brown's theorem:} the standard copy \(O_{f_0}\) consists of alternative elements of \(A_6\). k913c shows it for
+the seven units. Every \(p\otimes f_0\) with \(p\in\mathrm{Im}\,\mathbb O\), \(|p|=1\), is the image of \(e_1\otimes f_0\) under an
+automorphism \(g\otimes1\), by F3 (the transitivity of \(G_2\) on the unit sphere of \(\mathrm{Im}\,\mathbb O\), a standard fact
+that the theorem above does not need) and Lemma v5-r155.4(c). And \((xx)y-x(xy)\) does not change when a real multiple of
+\(1\) is added to \(x\), and it is homogeneous of degree 2 in \(x\). Each of the 54 octonionic copies outside the 27 found
+above contains an element that is not alternative. So no automorphism of \(A_6\) maps the standard copy to one of these 54,
+although all 81 are isomorphic to \(\mathbb O\) as algebras.
+\emph{With Brown's Theorem 1 (cited):} the seven orbits are the orbits under the full automorphism group of \(A_6\). A preprint
+of Wilmot (arXiv:2512.07210) disagrees with Brown's theorem; this was not evaluated.
+
+\emph{Auxiliary steps (k913d, Python only).} A second post hoc script recomputes exactly those steps of the written proof that
+c1 to c6 do not cover: Lemma v5-r155.3 and Lemma v5-r155.5 on random integer vectors, the eight sign automorphisms \(g_c\) and
+their mean, the embedding of Lemma v5-r155.4(d) for \(n=4,\dots,8\), the structure formula of part (1) for general vectors, the
+algebra \(\mathbb A_\lambda\) with the alternator formula for six rational \(\lambda\), the family \(Q_\theta\times Q_\theta\) in
+the core of \(A_7\) for six rational points of the circle, and \(\det(2L_u-1)=(-3)^r\) at all \(4^R\) solutions for
+\(n=4,5,6\) (\(L_u\colon h\mapsto M_n(u,h)\)), which is the simplicity in Remark v5-r155.7. 66 checks, no deviation.
+
+\paragraph{Defects, limits and tools.}
+\emph{Defects of the advance note.} The scope of Lean was set too small (the induction over the level is in the file). The
+plan for part (7) named an orbit argument with F3 and an isotypic decomposition; the proof uses an explicit family of
+quaternion subalgebras and a mean over eight sign automorphisms instead, so F3 is not needed. The plan for the invariant of
+part (5) named the eigenvalue of \(L_x^2\); the proof uses the norm of the cross product (c5 checks the eigenvalue). The
+advance note listed the orbits under \(\mathrm{Aut}(A_n)\) as not determined; the post hoc calculation goes beyond this and is
+not part of the verdict.
+\emph{Limits.} The proof was written by the model that also set the criteria. A second model instance, without knowledge of the
+author's own checks, read the proof as a referee and recomputed the steps: no error and no gap in a proof step; one imprecise
+definition (the multicomplex numbers) and wording points, all corrected in this text. A third model instance then read the
+corrected passages as a second referee, again with its own exact scripts: no error and no gap in parts (1) to (7); one missing
+step in the post hoc remark on the standard copy and three wording points, all corrected in this text. Lean covers levels 4
+to 6 and the two induction formulas, not the theorem as a whole, and no person has refereed the written proof. The Lean file
+defines the
+tower itself, with the doubling formula of \texttt{Sedenion.lean}, and is not linked to that file by a theorem. ``Copy'' is
+the convention of H138: subalgebras that are only colour-stable (\(\mathfrak{su}(3)\)) and subalgebras of the core are not
+counted. The literature search cannot show novelty.
+\emph{Tools.} Lean 4.35.0 (core), Python (exact arithmetic; numpy for the search of c4), Wolfram Language. A QAM record with
+MMA receipt is in the subfolder \texttt{qam/} of the test folder.
+
+\paragraph{Frames and guards.}
+Pure algebra in the fixed block frame of the doubling; no frame map and no measured values are used. The register of v5.16.0 is
+unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); the premise P3 and the bit B4 are untouched. OP1 to OP5,
+C5 and C6/T2 remain open. The articles stay at the state of v5.16.0.

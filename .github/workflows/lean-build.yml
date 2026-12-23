@@ -101,6 +101,41 @@ jobs:
           #print axioms QSFormal.Zaehlung.floor_invariant
           #print axioms QSFormal.Zaehlung.floor_speed
           #print axioms QSFormal.Zaehlung.floor_energy_neg
+          #print axioms QSFormal.Kopienturm.struktur
+          #print axioms QSFormal.Kopienturm.quadrat
+          #print axioms QSFormal.Kopienturm.p1a_4
+          #print axioms QSFormal.Kopienturm.p1a_5
+          #print axioms QSFormal.Kopienturm.p1a_6
+          #print axioms QSFormal.Kopienturm.p1b_4
+          #print axioms QSFormal.Kopienturm.p1b_5
+          #print axioms QSFormal.Kopienturm.p1b_6
+          #print axioms QSFormal.Kopienturm.p1c_4
+          #print axioms QSFormal.Kopienturm.p1c_5
+          #print axioms QSFormal.Kopienturm.p1c_6
+          #print axioms QSFormal.Kopienturm.p1_dirMul_4
+          #print axioms QSFormal.Kopienturm.p1_dirMul_5
+          #print axioms QSFormal.Kopienturm.p1_dirMul_6
+          #print axioms QSFormal.Kopienturm.anzahl_4
+          #print axioms QSFormal.Kopienturm.anzahl_5
+          #print axioms QSFormal.Kopienturm.anzahl_6
+          #print axioms QSFormal.Kopienturm.abschluss_4
+          #print axioms QSFormal.Kopienturm.abschluss_5
+          #print axioms QSFormal.Kopienturm.abschluss_6
+          #print axioms QSFormal.Kopienturm.verschieden_4
+          #print axioms QSFormal.Kopienturm.verschieden_5
+          #print axioms QSFormal.Kopienturm.verschieden_6
+          #print axioms QSFormal.Kopienturm.oktonionisch_4
+          #print axioms QSFormal.Kopienturm.oktonionisch_5
+          #print axioms QSFormal.Kopienturm.oktonionisch_6
+          #print axioms QSFormal.Kopienturm.aufteilung_6
+          #print axioms QSFormal.Kopienturm.L4
+          #print axioms QSFormal.Kopienturm.L4_umkehr
+          #print axioms QSFormal.Kopienturm.p3_n4
+          #print axioms QSFormal.Kopienturm.p3_n5
+          #print axioms QSFormal.Kopienturm.p3_n6
+          #print axioms QSFormal.Kopienturm.tafel_6
+          #print axioms QSFormal.Kopienturm.nicht_alternativ_5
+          #print axioms QSFormal.Kopienturm.nicht_alternativ_6
           EOF
           lake env lean AxiomCheck.lean | tee axioms.log
           if grep -qE "sorryAx|ofReduceBool" axioms.log; then

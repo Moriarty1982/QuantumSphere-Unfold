@@ -10,9 +10,9 @@ into an MMA receipt:
 * the result note is read: blindness header (``test``/``blind``/``not_blind``, mandatory for result notes from
   21 Dec 2026 on, ``hypothese-testen.md`` section 4) and the verdict line (``Urteil: ...``);
 * each declared comparison reads one number from the main output and one from the cross-check output (a regular
-  expression with one group each) and checks that they agree within the declared tolerance; a disagreement is an
-  obligation, and so is a cross-check without any declared comparison (open point, e.g. in the records of the
-  tests before 21 Dec 2026 made with ``htest_record backfill``).
+  expression with one group each; CRLF read as LF, as for the hashes) and checks that they agree within the declared
+  tolerance; a disagreement is an obligation, and so is a cross-check without any declared comparison (open point, e.g.
+  in the records of the tests before 21 Dec 2026 made with ``htest_record backfill``).
 
 The receipt proves bookkeeping only: the files are the ones named, the declared numbers of the two tools agree and
 the note carries its blindness header and verdict.  It does not check the physics, the Vorab criterion or whether the
@@ -165,7 +165,8 @@ def read_value(side, label, texts, obligations):
     text = texts[side["path"]]
     if text is None:
         return None
-    match = rx.search(text)
+    # CRLF read as LF, as for the hashes: a pattern that ends with ``$`` also matches in a Windows checkout.
+    match = rx.search(text.replace("\r\n", "\n"))
     if match is None:
         obligations.append(f"{label}: pattern not found in {side['path']}")
         return None

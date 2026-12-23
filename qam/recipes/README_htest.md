@@ -11,7 +11,8 @@ qam/lean/.lake/build/bin/qamcheck notes/research/<thema>_hNNN/qam/HNNN.qam
 `make` hashes the files of the test folder (Vorab note, result note, Python script and output, Wolfram cross-check and its
 output, addenda `kNNNc_*`; README and images are skipped; a Vorab note elsewhere is added with `--vorab PATH`) and writes
 `qam/HNNN_mml.json` (MML request), `qam/HNNN_quittung.json` (MMA receipt) and `qam/HNNN.qam` (record). SHA-256 is taken with
-CRLF read as LF, so a Windows checkout gives the same hashes.
+CRLF read as LF, so a Windows checkout gives the same hashes. The compared numbers are read the same way, so a pattern may
+end with `$`.
 
 `vergleich.json` names the numbers in which main computation and Wolfram cross-check must agree (a path without `/` is in the
 test folder; the pattern has one group; `rel`/`abs` are tolerances, default `rel` 1e-12):
