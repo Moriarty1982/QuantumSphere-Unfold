@@ -1,0 +1,286 @@
+\clearpage
+\section*{v5-r156 The count of the copies in the Cayley--Dickson tower, checked in Lean for all levels}
+\addcontentsline{toc}{section}{v5-r156 The count of the copies in the Cayley--Dickson tower, checked in Lean for all levels}
+\label{sec:v5-r156-copy-count-tower-lean}
+
+\paragraph{Purpose.}
+Test H639 follows the choice of the author of 23 December 2026 after H638
+(Section~\ref{sec:v5-r155-copy-count-tower-theorem}): the theorem on the count of the copies is to be checked in Lean for all
+levels. In H638 Lean covered the levels 4 to 6 and two induction formulas. The test asks whether parts (1) to (6) of
+Theoremlet v5-r155.2 are proved in Lean for all \(n\ge4\), so that only the step over \(G_2\) (part (7)) remains outside. The
+layer records the result as it stands and contains no computation of its own. No new data enter, no row of the register moves
+and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r156 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+(v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r156.1: Test and verdict (H639)}
+\label{subsec:v5-r156-h639}
+
+\paragraph{Test H639 / v5-r156.1 (k914, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak kopien\_\allowbreak turm\_\allowbreak lean\_\allowbreak h639/}; advance note with the skeleton of the 84 target statements commit adfb7a1, before the proofs, the readings and the recomputation; first reading, addendum and recomputation commit 18a2177; proofs and second reading commit e1c7b0e; result commit 0b0bbe2; 23 December 2026). Holds by the wording of the advance rule (a, b, c and d met; c only with 17 statements added after the advance note). Partly blind.}
+
+\emph{Blindness.} Blind were: whether the proofs go through with the wording unchanged, what the independent readers find and
+whether the build runs in the CI. Not blind are: the theorem and its proof (since H638); the 84 target statements, which were
+formulated in Lean, type checked and evaluated on small levels before the advance note; the first half of the target
+statement \texttt{okt\_\allowbreak alternativ}, proved as a probe before the advance note; 16 finished auxiliary lemmas in
+\texttt{Grund.lean}; the numbers \(3,15,255,65\,535\) and \(3,9,81,6561\); the expected verdict ``holds''; and the 17
+additional statements, which were formulated after the proofs of the 84 and after the evaluation of the first reader.
+
+\emph{Question and criteria.} Level \(n=k+3=j+4\), \(R=2^j\). \emph{a (core):} the nine core statements
+\texttt{dirMul\_\allowbreak basis\_\allowbreak alle}, \texttt{chi\_\allowbreak dirMul}, \texttt{chiInv\_\allowbreak chi},
+\texttt{chi\_\allowbreak chiInv}, \texttt{abschluss\_\allowbreak komponenten}, \texttt{zulaessig\_\allowbreak iff},
+\texttt{mem\_\allowbreak loesungen}, \texttt{loesungen\_\allowbreak length} and \texttt{loesungen\_\allowbreak nodup} are
+proved with unchanged wording. \emph{b (duty):} all 84 target statements are proved with unchanged wording, in files that are
+part of the build, with a green CI run \texttt{lean}, without \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}, and
+with the named main statements depending only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+auxiliary lemmas may be added only as \texttt{private}. \emph{c (reading):} a model instance that did not write the
+statements and does not know the proofs reads the definitions and the 84 statements against the theorem. Met if no gap in
+substance remains that is not among the stated decisions of the formalization. A gap may be closed by an additional
+statement, which is then listed as added after the advance note and must be proved as well. \emph{d (recomputation):} own
+implementations of the definitions in Python and Wolfram, exact over \(\mathbb Q(\sqrt3)\), and the same numbers from Lean,
+without deviation. Verdict rule: holds if a, b, c and d are met; holds partly if a is met but b or c not entirely; refuted if
+a is not met or a target statement turns out to be false in substance because the theorem of H638 is false.
+
+\emph{Decisions of the formalization (fixed in advance).} (1) A commutative ring or field \(F\) instead of \(\mathbb R\),
+where needed with \(h=\tfrac12\), \(w=\sqrt3\), \(3\neq0\) and characteristic 0. (2) The count as a written list of length
+\(4^R-1\) without duplicates, not as a cardinality of a set. (3) The type without a square root: the idempotent \(u\) instead
+of the normal form with \(|v|=1\) and \(\lambda\). (4) \(\chi\) as a whole, all \(R\) components recursively, and the sign
+formula over \(\mathbb Z\) on the basis. (5) ``Alternative'' means both laws, and ``isomorphic to \(\mathbb O\)'' means a
+multiplicative, injective map with image \(O_u\). (6) Part (7), \(G_2\), \(\mathbb R\) and the convention ``copy \(=O_v\)''
+of H138 are not part of the test.
+
+\emph{Verdict.} By the wording of the advance rule the test holds: a, b, c and d are met, c only through the rule for gaps
+that were found, with 17 statements added after the advance note. The weakest point is c. The 84 statements fixed in advance
+did not give the theorem completely. The rendering became complete only with statements formulated when the proofs of the 84
+already existed. Whether the 101 statements together say what the theorem says has been judged by two model instances of the
+same type, not by a person. Lean checks the proofs, not the agreement of the statements with the theorem. None of the three
+statements expected to fail first (\texttt{iso\_\allowbreak nur\_\allowbreak gleiches\_\allowbreak r},
+\texttt{zaehlung\_\allowbreak nach\_\allowbreak r}, \texttt{dirMul\_\allowbreak basis\_\allowbreak alle}) failed; that the
+reading would find gaps was not expected. There is no correction to H638: neither the formalization nor the two readers found
+an error or a gap in the theorem or in the proof of Section~\ref{sec:v5-r155-copy-count-tower-theorem}. Lean did not check
+the written proof line by line; it proved the statements of parts (1) to (6) anew.
+
+\emph{What this means.} Before this test the count for general \(n\) rested on a written proof that no person has checked,
+and Lean covered the levels 4 to 6. Now parts (1) to (6) are machine-proved for all levels from the sedenions on. The open
+question has shifted from ``is the proof free of gaps?'' to ``do the Lean statements say the same as the theorem?''. For that
+stand two readers and the recomputation in three tools, no person. The statements hold more generally than the theorem was
+formulated in H638: over every field with \(\tfrac12\), \(\sqrt3\) and \(3\neq0\), for part (5) in characteristic 0. That
+\(\mathbb R\) meets these requirements is clear, but it is not in Lean (no Mathlib import).
+
+The theorem says how many copies there are under the convention ``copy \(=O_v\)'' of H138. It does not say why this
+convention is the right one and it does not derive the number of generations. ``Copy = generation'' remains set (P3). The
+number three on the level of the sedenions is the case \(R=1\) of \(4^R-1\); why level 4 is the right one and why a copy
+should be a generation, the checked theorem does not say either.
+
+\subsection*{v5-r156.2: What is machine-checked}
+\label{subsec:v5-r156-lean}
+
+All statements hold for every \(j\) or \(k\). The assignment to the parts is a reading aid of the result note (the advance
+note groups the statements by file); some statements serve several parts.
+
+\begin{center}
+\begin{tabular}{lccl}
+part of the theorem & fixed in advance & added later & holds over\\
+\hline
+1 structure & 10 & 5 & every commutative ring\\
+2 direction algebra & 17 & 0 & \(\mathbb Z\) (signs), else ring, \(\chi^{-1}\) with \(\tfrac12\)\\
+3 closure & 8 & 1 & ring or field with \(\tfrac12\), \(\sqrt3\)\\
+4 count & 22 & 3 & field with \(\tfrac12\), \(\sqrt3\), \(3\neq0\)\\
+5 type & 23 & 6 & field with \(\tfrac12\), \(\sqrt3\); char.\ 0 in part\\
+6 product rule & 2 & 1 & ring or field with \(\tfrac12\), \(\sqrt3\)\\
+frame (satisfiability, summary) & 2 & 1 & \(\mathbb Q(\sqrt3)\), built in the file\\
+7 place of the definition & -- & -- & not in Lean
+\end{tabular}
+\end{center}
+
+\emph{Part 1.} \texttt{struktur\_\allowbreak allgemein} with \texttt{re\_\allowbreak mul\_\allowbreak imag} and
+\texttt{kreuz\_\allowbreak im}: \((p\otimes v)(q\otimes w)=-\langle p,q\rangle\,1\otimes K(v,w)+(p\times q)\otimes M(v,w)\)
+for imaginary octonions \(p,q\) and arbitrary directions, with \(p\times q\) the imaginary part of \(pq\) and
+\(pq-qp=2\,\mathrm{Im}(pq)\). \texttt{dirMul\_\allowbreak symm} and \texttt{kern\_\allowbreak diag} give the symmetry of
+\(M\) and \(K(v,v)=|v|^2f_0\); \texttt{kern\_\allowbreak add\_\allowbreak links}, \texttt{kern\_\allowbreak add\_\allowbreak rechts},
+\texttt{kern\_\allowbreak smul\_\allowbreak links} and \texttt{kern\_\allowbreak smul\_\allowbreak rechts} (added) give the
+bilinearity of \(K\). The laws of the octonions hold over every commutative ring.
+
+\emph{Part 2.} \texttt{dirMul\_\allowbreak basis\_\allowbreak alle}: \(M(f_a,f_b)=(-1)^{\operatorname{wt}(a\vee b)}f_{a\oplus
+b}\) for every level and all \(a,b<2^k\), over \(\mathbb Z\). \texttt{chi\_\allowbreak dirMul}, \texttt{chiInv\_\allowbreak
+chi}, \texttt{chi\_\allowbreak chiInv} and \texttt{chi\_\allowbreak norm}: \(\chi(M(v,w))=\overline{\chi(v)\,\chi(w)}\)
+componentwise, \(\chi\) is invertible, and \(\sum_\sigma|\chi_\sigma(v)|^2=R\,|v|^2\).
+
+\emph{Part 3.} \texttt{abschluss\_\allowbreak wirklich}, \texttt{abschluss\_\allowbreak komponenten} and
+\texttt{zulaessig\_\allowbreak iff}: \(O_v\) is closed under the actual product iff \(M(v,v)=\mu v\) for some \(\mu\), and
+this holds iff every component of \(\chi(v)\) lies in \(\mu\{0,1,\omega,\bar\omega\}\). \texttt{teil3} (added) gives the form
+of the theorem with \(\mu\neq0\) in one piece.
+
+\emph{Part 4.} \texttt{zaehlsatz} and \texttt{kopien\_\allowbreak bijektion}: the list of idempotents has \(4^R-1\) pairwise
+different entries, and the closed subspaces \(O_v\) (\(v\neq0\)) correspond one to one to the entries.
+\texttt{kopien\_\allowbreak nach\_\allowbreak r} (added) and \texttt{zaehlung\_\allowbreak nach\_\allowbreak r}: exactly
+\(\binom Rr3^r\) idempotents have \(r\) nonzero components. The requirements are a field with \(\tfrac12\), \(\sqrt3\) and
+\(3\neq0\).
+
+\emph{Part 5.} \texttt{loesung\_\allowbreak norm}: \(R\,|u|^2=r\), in the language of the theorem \(\lambda^2=R/r\).
+\texttt{alternativ\_\allowbreak iff} and \texttt{okt\_\allowbreak kopie\_\allowbreak iso} with \texttt{einb\_\allowbreak add}
+and \texttt{einb\_\allowbreak smul}: \(O_u\) is alternative exactly for \(r=R\), and then
+\(x\mapsto\mathrm{Re}(x)+\mathrm{Im}(x)\otimes u\) is a linear, multiplicative, injective isomorphism from \(\mathbb O\) onto
+\(O_u\). \texttt{iso\_\allowbreak iff\_\allowbreak gleiches\_\allowbreak r}: two copies are isomorphic exactly if they have
+the same \(r\), with the same notion of isomorphism in both directions; \texttt{klassen\_\allowbreak existenz}: every \(r\)
+from 0 to \(R\) occurs. ``Exactly for \(r=R\)'' and ``only for equal \(r\)'' need characteristic 0.
+
+\emph{Part 6.} \texttt{produkt\_\allowbreak tupel} and \texttt{stern\_\allowbreak z3} (added): \(M(u_s,u_t)=u_{s\star t}\)
+with \(s\star t=\overline{st}\) componentwise; on level 4 this is \(u_a\star u_b=u_{-(a+b)}\), the \(\mathbb Z_3\) rule of
+H241.
+
+\emph{Frame statements.} \texttt{voraussetzungen\_\allowbreak erfuellbar} shows that the requirements on the field are
+satisfiable, with \(\mathbb Q(\sqrt3)\). \texttt{hauptsatz} and \texttt{hauptsatz\_\allowbreak voll} (added) are existence
+statements over one field. \texttt{hauptsatz} does not name \(2h=1\) and \(w^2=3\); \texttt{hauptsatz\_\allowbreak voll}
+names both. Neither replaces the single statements for every admissible field, and the criterion of part (3),
+\(\lambda^2=R/r\) and ``every \(r\) occurs'' are not in \texttt{hauptsatz\_\allowbreak voll}.
+
+\emph{Files and build.} Twelve files under \texttt{formal/\allowbreak QSFormal/\allowbreak Kopienturm/}, 3865 lines together,
+Lean core only (no Mathlib import); the file \texttt{Kopienturm.lean} of H638 (1109 lines) is unchanged. All 84 target
+statements and all 17 additional statements stand in the finished files with their wording unchanged; a generated file with
+101 lines \texttt{example} lets Lean elaborate every statement anew in the context of the skeleton and accept the proved
+theorem for it. The CI run \texttt{lean} at commit e1c7b0e (run 51265440267) is green (9078 build steps), without
+\texttt{sorry}, \texttt{admit} or \texttt{native\_decide}. Of the 101 statements 86 depend on the three axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, 9 on \texttt{propext} and \texttt{Quot.sound}, 2 on
+\texttt{propext} only and 4 on no axiom. The build gives two warnings about a hypothesis that the proof does not need
+(\texttt{ha} in \texttt{ef\_\allowbreak basis\_\allowbreak alle}, \texttt{h3} in \texttt{mem\_\allowbreak loesungen}); both
+statements stay as fixed in advance and are slightly weaker than necessary.
+
+\emph{Gaps found by the first reader and closed.} The first reader found no definition that deviates from the object of the
+theorem, no empty statement, none false in the samples and no error in the theorem, but four gaps in substance, none
+concerning a core statement: (1) bilinearity of \(K_n\) (part 1), closed by the four statements on \(K\) above; (2)
+\(\mathrm{Im}(pq)=p\times q=\tfrac12(pq-qp)\) (part 1), by \texttt{kreuz\_\allowbreak im}; (3) the split by \(r\) for the
+idempotents themselves, with \(r\) counted on \(\chi(u)\) (parts 4 and 5), by \texttt{kopien\_\allowbreak nach\_\allowbreak
+r}; (4) linearity of the isomorphisms and one notion of isomorphism in both directions (part 5), by \texttt{el\_\allowbreak
+add}, \texttt{el\_\allowbreak smul}, \texttt{einb\_\allowbreak add}, \texttt{einb\_\allowbreak smul} and
+\texttt{iso\_\allowbreak iff\_\allowbreak gleiches\_\allowbreak r}. Six further statements answer remarks that were not gaps:
+\texttt{teil3}, \texttt{eintrag\_\allowbreak kopie}, \texttt{kopien\_\allowbreak bijektion}, \texttt{okt\_\allowbreak teil},
+\texttt{stern\_\allowbreak z3} and \texttt{hauptsatz\_\allowbreak voll}. The second reader confirms that the four gaps are
+closed, that no new gap in substance exists and that none of the 17 statements is empty or satisfiable by a cheap witness.
+
+\emph{Not literally in Lean even with 101 statements:} \(\mathbb R\) and \(\omega=e^{2\pi i/3}\); ``exactly \(4^R-1\)'' as a
+cardinality instead of a list without duplicates; the normal form with \(\lambda\); ``\(R\) isomorphism classes'' in one
+statement (it follows from \texttt{klassen\_\allowbreak existenz} and \texttt{iso\_\allowbreak iff\_\allowbreak
+gleiches\_\allowbreak r}); the sign formula over \(F\) instead of \(\mathbb Z\); the basic formulas of \texttt{mcMul},
+\texttt{dagger} and \texttt{chi} (recomputed by the first reader, not Lean statements). Part (3) with the four values in one
+piece, part (5) with \(r\) counted on \(\chi(u)\) and the \(\mathbb Z_3\) rule for vectors follow by mere composition,
+carried out by the second reader in \texttt{gegenlesen/L2.lean}. Part (7), the classification over \(G_2\), is not in Lean;
+it rests on the written proof of H638 with the standard fact F2.
+
+\subsection*{v5-r156.3: Checks, deviations and status}
+\label{subsec:v5-r156-checks}
+
+\paragraph{Recomputation (criterion d).}
+Python (k914, own implementation, exact over \(\mathbb Q(\sqrt3)\)) with 69 checks, Wolfram Language (k914b, own
+implementation) with \(31+31+6\) checks in three calls, and Lean (\texttt{\#eval} of the definitions of \texttt{Grund.lean})
+with 70 lines show no deviation; 60 of 60 value pairs agree (40 Python against Wolfram, 20 Python against Lean).
+
+\begin{center}
+\begin{tabular}{lcccc}
+quantity & \(j=0\) & \(j=1\) & \(j=2\) & \(j=3\)\\
+\hline
+solutions \(u\neq0\) of \(M(u,u)=u\) & \(3\) & \(15\) & \(255\) & \(65\,535\)\\
+all components \(\neq0\) & \(3\) & \(9\) & \(81\) & \(6561\)\\
+solutions violating \(M(u,u)=u\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+deviations from \(R\,|u|^2=r\) & \(0\) & \(0\) & \(0\) & \(0\)\\
+check sum F2 & \(15/2\) & \(90\) & \(4896\) & \(4\,595\,712\)\\
+check sum F3 & \(-33/4\) & \(231/2\) & \(-7116\) & \(7\,214\,592\)\\
+product rule, pairs checked & \(16\) & \(256\) & \(2000\) & \(2000\)
+\end{tabular}
+\end{center}
+
+The split by \(r\) is \(3\); \(6,9\); \(12,54,108,81\); and \(24,252,1512,5670,13\,608,20\,412,17\,496,6561\). The product
+rule has no deviation. Per level 60 random vectors confirm the Gram identity, \(\chi(M(v,w))=\overline{\chi(v)\,\chi(w)}\)
+and the two inversions of \(\chi\). The sign formula against the actual product has no deviation for \(k\le6\) (Python,
+Wolfram) and \(k\le5\) (Lean), the structure formula on random vectors none for \(k=1\) to 4 (20, 10, 5 and 3 cases). Of the
+1956 rows of the list of k913 (\(n=7\)) one is the zero solution; the other 1955 are 1955 different solutions of the formula
+\texttt{loesung} (reproduced in Python), with no deviation in \(r\). The Lean evaluation was repeated against the finished
+build with byte-identical output.
+
+\paragraph{Deviations, one by one.}
+(1) 17 additional statements (file \texttt{Ergaenzung.lean}), added after the advance note and not blind: eleven close the
+four gaps, six belong to remarks of the first reader. The addendum fixed their wording before they were proved (four
+corollaries were already proved then).
+(2) Comments. No wording of a statement was changed. Changed were doc comments that claimed more than the statement or were
+to refer to the additional statements: before the second reading \texttt{hauptsatz}, the header of \texttt{Gesamt.lean},
+\texttt{zaehlsatz}, \texttt{iso\_\allowbreak gleiches\_\allowbreak r}, \texttt{okt\_\allowbreak kopie\_\allowbreak iso},
+\texttt{struktur\_\allowbreak allgemein}, \texttt{kreuz\_\allowbreak im}; after it, on its remarks 1 to 3, \texttt{teil3},
+the second paragraph of \texttt{hauptsatz} and \texttt{hauptsatz\_\allowbreak voll}. The addendum had announced only three
+comments. No reader has seen the last three versions. The wording comparison counts eight statements with a changed comment.
+(3) Additions outside of proofs beyond ``private lemmas'': 153 private lemmas; five private definitions (\texttt{woerter},
+\texttt{gew}, \texttt{Q3.norm}, \texttt{Q3.npow}, \texttt{Q3.zpow}); a private structure \texttt{Q3} with 14 private
+instances; \texttt{attribute [local instance] gesetzeR\_\allowbreak von\_\allowbreak ring} in four files; \texttt{attribute
+[local reducible] CD} (with \texttt{set\_\allowbreak option allowUnsafeReducibility true in}) in sections of four files; a
+local macro \texttt{cx\_\allowbreak tupel}. The order to the proof agents allowed private definitions and local macros and
+thereby went beyond the advance note. None of this is visible outside its file; the kernel checks every proof independently
+of the local attribute, and the generated check file shows that no statement is altered.
+(4) Two unused hypotheses (\texttt{ha}, \texttt{h3}); statements unchanged.
+(5) The comparison script \texttt{k914\_\allowbreak aussagen\_\allowbreak vergleich.py} was described in the advance note but
+not yet written; it came with the proofs, checks more than announced (forbidden words, imports, public declarations, check
+file, axioms) and only the twelve files of this test.
+(6) The second reading and the CI step for H639 were not foreseen in the advance note; the second reading is required by the
+addendum.
+(7) The proofs were produced with one agent per file in its own working folder, against a copy of the skeleton, after proof
+sketches of the model that wrote the statements; authoritative is the common build of the repository state in the CI.
+(8) The comparison with the list of k913 ran in Wolfram on a sample of 40 rows only (every 49th), since the tool cannot read
+the file; Python checks all 1956. The large cases run in Wolfram over exact pairs \(p+q\sqrt3\), symbolically only for
+\(j=0\) to 2. \texttt{k914b\_\allowbreak out.txt} is transcribed from the answers of the tool, and the file
+\texttt{k914b\_\allowbreak gegenprobe.wl} has not run as a whole. The check sum F1 is 0 everywhere and says nothing.
+
+\paragraph{Post hoc (not a finding of the advance rule).}
+The first reader notes that \(3\neq0\) is really needed (in characteristic 3 the values \(1,\omega,\bar\omega\) coincide) and
+that ``alternative exactly for \(r=R\)'' needs characteristic 0; over \(\mathbb R\) both hold by themselves. The second
+reader derived \(\lambda^2r=R\) without a root as a statement of its own (\texttt{H\_\allowbreak norm} in
+\texttt{gegenlesen/L2.lean}); it is not one of the 101. According to the first reader five of the 84 statements are nearly
+restatements of definitions or pure arithmetic (\texttt{mem\_\allowbreak oktonionische}, \texttt{chi\_\allowbreak stufe4},
+\texttt{zahlen}, \texttt{zahlen\_\allowbreak okt}, \texttt{aufteilung\_\allowbreak stufe6}); they do not count as findings of
+their own.
+
+\paragraph{Defects of the advance note.}
+(1) The 84 target statements did not give the theorem completely (four gaps), because they were read against the theorem only
+after they had been fixed; in a test of this kind they should be read independently before the advance note.
+(2) ``Before the first proof step in Lean'' is not quite true: the 16 lemmas in \texttt{Grund.lean} were finished, and the
+left alternative law of the octonions over every commutative ring, the first half of \texttt{okt\_\allowbreak alternativ},
+had been proved as a probe that the note does not mention.
+(3) Criterion b allows only private lemmas as additions, although the field \(\mathbb Q(\sqrt3)\) needed a structure of its
+own from the start.
+(4) Two target statements carry a hypothesis that is not needed (\texttt{ha}, \texttt{h3}).
+(5) Comments above five target statements (\texttt{hauptsatz}, \texttt{zaehlsatz}, \texttt{iso\_\allowbreak
+gleiches\_\allowbreak r}, \texttt{okt\_\allowbreak kopie\_\allowbreak iso}, \texttt{struktur\_\allowbreak allgemein}) said
+more than the statement carries; comments are not part of the checked wording, but stood in the skeleton.
+(6) Criterion c did not say who confirms that a gap is closed; only the addendum does.
+(7) The advance note names ``subagents (Sonnet)'' for the proofs; the model version of the proof agents is not documented in
+the filed records.
+
+\paragraph{Limits and tools.}
+No person has checked the statements, the proofs or the reports. Lean checks the proofs, not whether the statements say what
+the theorem says. Both readers are the same type of model, so common blind spots are possible. The first reader did not see
+the proofs, the second did not read the proofs of the 84 statements line by line, and neither checked part (7), \(G_2\) or
+the literature. The target statements and the proof sketches come from the model that also set the criteria. The files define
+the tower themselves (doubling from the file of H638) and are linked by no statement to \texttt{Sedenion.lean} (H591) or to
+structures of Mathlib. The complete build ran in the CI only. The CI step for H639 skips itself with a warning if the script
+is missing, for instance after moving the folder.
+\emph{Tools.} Lean 4.35.0 (core; \texttt{grind}, \texttt{omega}, \texttt{decide +kernel}) as the main tool, since a proof was
+to be checked; Python and Wolfram Language (through MCP) for d only; Qiskit is not suited (no circuit, no measurement). A QAM
+record with MMA receipt is in the subfolder \texttt{qam/} of the test folder. It records the advance note as fixed before all
+scripts and outputs of the folder. It does not record the addendum (of the notes the tool takes up only the advance note and
+the result note); the order of addendum and proofs is shown by the commits 18a2177 and e1c7b0e.
+\emph{Models.} Claude Fable 5.2 for target statements, advance note, addendum, proof sketches, verdict and result note; Lean
+proofs per file, comparison script and recomputation by subagents (according to the advance note Sonnet, version not
+documented); figure and bookkeeping Claude Sonnet 5.6 (subagents); independent readers Claude Opus 5.6.
+
+\paragraph{Derived, set, post hoc.}
+\emph{Derived and machine-checked:} parts (1) to (6) of the theorem in the version of the 101 Lean statements, for all levels
+\(n\ge4\) and every field with the requirements named. \emph{Derived, not in Lean:} part (7) (written proof of H638 with F2);
+the normal form with \(\lambda\); ``exactly \(4^R-1\)'' as a cardinality; that \(\mathbb R\) meets the requirements.
+\emph{Set:} ``copy'' as a closed \(O_v\) (H138); copy = generation (P3); the doubling formula of the tower; the six decisions
+of the formalization. \emph{Only renamed:} nothing. \emph{Determined backwards:} nothing; no measured values enter.
+\emph{Post hoc and not blind:} the 17 additional statements; the finding on the two unused hypotheses.
+
+\paragraph{Frames and guards.}
+Pure algebra in the fixed block frame of the doubling; no frame map and no measured values are used. The register of v5.16.0
+is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); the premise P3 stays set and the bit B4 is
+untouched. OP1 to OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0. Nothing is published.

@@ -60,7 +60,7 @@ richtige ist, und er leitet die Zahl der Generationen nicht her. „Kopie = Gene
 
 Stufe n = k + 3 = j + 4, R = 2^j, alle Aussagen für jedes j bzw. k. Statt ℝ steht ein beliebiger Körper F mit h = ½ und
 w = √3 (als Voraussetzungen 2h = 1 und w² = 3), dazu 3 ≠ 0 und für Teil 5 Charakteristik 0. Die Zuordnung zu den Teilen ist
-eine Lesehilfe; einige Aussagen dienen mehreren Teilen.
+eine Lesehilfe dieser Notiz (die Vorab-Notiz ordnet die Aussagen nach Dateien); einige Aussagen dienen mehreren Teilen.
 
 | Teil des Satzes | vorab festgeschrieben | nach der Vorab-Notiz ergänzt | gilt über |
 |---|---|---|---|
@@ -96,7 +96,9 @@ Die wichtigsten Aussagen in Worten:
   u_a ⋆ u_b = u_{−(a+b)}, die ℤ₃-Regel aus H241.
 
 Das Bild `k914_abdeckung.png` zeigt links je Teil des Satzes, was vor und nach diesem Test in Lean geprüft ist, und rechts
-die Zahl der Lean-Aussagen je Teil (vorab festgeschrieben und ergänzt).
+die Zahl der Lean-Aussagen je Teil (vorab festgeschrieben und ergänzt). Der Stand vor dem Test folgt dem Abschnitt
+„Vorwissen geprüft“ der Vorab-Notiz (Stufen 4 bis 6, dazu zwei Induktionsformeln für alle Stufen; Teil 5 nur mit Zeugen;
+Teil 6 gar nicht).
 
 ### a und b, Lean
 
@@ -295,10 +297,12 @@ drei Aufrufen, Lean (`k914_lean_eval.lean`, `#eval` der Definitionen aus `Grund.
 - **Frame:** reine Algebra im festen Blockrahmen der Verdopplung, keine Frame-Abbildung, keine Messwerte.
 - **Werkzeuge:** Lean 4.35.0 (nur Kern; `grind`, `omega`, `decide +kernel`) als Hauptwerkzeug, weil ein Beweis zu prüfen war.
   Python 3.13 (k914) und Wolfram Language über MCP (k914b) nur für d. Qiskit ist nicht geeignet (keine Schaltung, keine
-  Messung). QAM-Akte und MMA-Quittung liegen unter `qam/`.
+  Messung). QAM-Akte und MMA-Quittung liegen unter `qam/`. Die Akte führt die Vorab-Notiz als vor allen Skripten und
+  Ausgaben des Ordners festgeschrieben. Den Nachtrag erfasst sie nicht (das Werkzeug nimmt von den Notizen nur die Vorab-
+  und die Ergebnis-Notiz auf); die Reihenfolge von Nachtrag und Beweisen zeigen die Commits 18a2177 und e1c7b0e.
 - **Modelle:** Claude Fable 5.2 (Cloud-Thread) für Zielaussagen, Vorab-Notiz, Nachtrag, Beweisskizzen, Urteil und diese
-  Notiz. Lean-Beweise je Datei, Vergleichsskript, Nachrechnung und Buchführung durch Subagenten (laut Vorab-Notiz Sonnet,
-  Version nicht dokumentiert). Gegenleser Claude Opus 5.6.
+  Notiz. Lean-Beweise je Datei, Vergleichsskript und Nachrechnung durch Subagenten (laut Vorab-Notiz Sonnet, Version nicht
+  dokumentiert). Bild und Buchführung (Runde, Wiki, Übergabe) Claude Sonnet 5.6 (Subagenten). Gegenleser Claude Opus 5.6.
 
 ## Seed-Liste
 
