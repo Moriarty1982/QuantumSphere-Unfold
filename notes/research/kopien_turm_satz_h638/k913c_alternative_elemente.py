@@ -268,6 +268,7 @@ def main():
         R = 1 << (n - 4)
         basis = [{k: Q3(1)} for k in range(N)]
         je_r = {}
+        regel_stat = {}
         innen_ok = 0
         for tup in itertools.product(range(4), repeat=R):
             r = sum(1 for t in tup if t != 0)
@@ -291,6 +292,12 @@ def main():
                     break
             a, b = je_r.get(r, (0, 0))
             je_r[r] = (a + 1, b + (1 if alt else 0))
+            # Phasenregel (Handrechnung aus Moreno, Theorem 3.3), nur n = 6, r = R:
+            # Komponenten in der Reihenfolge (++, +-, -+, --), t = omega^k; Regel k(++) + k(--) = k(+-) + k(-+) mod 3
+            if n == 6 and r == R:
+                k = [t - 1 for t in tup]
+                regel = (k[0] + k[3] - k[1] - k[2]) % 3 == 0
+                regel_stat[(regel, alt)] = regel_stat.get((regel, alt), 0) + 1
         pr("")
         pr(f"k913c_geraden_n{n} = {innen_ok}")
         ges = 0
@@ -302,6 +309,11 @@ def main():
         pr(f"k913c_n{n}_aus_alternativen_elementen_gesamt = {ges}")
         pr(f"k913c_n{n}_drei_hoch_n_minus_3 = {3 ** (n - 3)}")
         pr(f"k913c_n{n}_oktonionisch_drei_hoch_R = {3 ** R}")
+        if n == 6:
+            pr(f"k913c_n6_phasenregel_erfuellt_und_alternativ = {regel_stat.get((True, True), 0)}")
+            pr(f"k913c_n6_phasenregel_erfuellt_nicht_alternativ = {regel_stat.get((True, False), 0)}")
+            pr(f"k913c_n6_phasenregel_verletzt_und_alternativ = {regel_stat.get((False, True), 0)}")
+            pr(f"k913c_n6_phasenregel_verletzt_nicht_alternativ = {regel_stat.get((False, False), 0)}")
     pr("")
     pr("Zweiter Teil: Bahnen unter eps_t, psi_t (Brown 1967)")
     for n in (4, 5, 6):
