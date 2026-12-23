@@ -1,0 +1,917 @@
+{
+ "id": "htest_h640",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H640",
+  "files": [
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/Ergebnis_H640_Kopien_Turm_Sorten.md",
+    "role": "ergebnis",
+    "sha256": "07e136d77c7f1dfad1dbc0c106f0bf33555ad93be88440851e6c7cdd476eba21"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/Vorab_H640_Kopien_Turm_Sorten.md",
+    "role": "vorab",
+    "sha256": "12ddf6be2bc105d7336861ea13465e55eae8172afb8c3814bb4896ec0a90ad11"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/k915_bild.py",
+    "role": "script",
+    "sha256": "615173dea607647d98f092955432604737b254c181ea5dce144ef939398fff07"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/k915_kopien_turm_sorten.py",
+    "role": "script",
+    "sha256": "c67f951fef2b0a4a2d5130104b2d20a1ff1b398b424ae9da5ee155b446ebc41d"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+    "role": "output",
+    "sha256": "6108838be640b5c07540fb2b3d27888854a242041ea3e347b16f11d91cd531e5"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/k915b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "defd5912c711a94401e830566fd1a6642aeb4ce6613cc40413c8e2e118f3a2b4"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b1352ae3a54b6df092ffd988b17de61035895b6dd09b5d2c623789c6feaabe6d"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/k915d_out.txt",
+    "role": "nachtrag",
+    "sha256": "eae35380605f00e3069df79075dc2d94895c32c188c85be8aba6a3f0d14f9b42"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/k915d_vergleich.py",
+    "role": "nachtrag",
+    "sha256": "7196f5769e9417851d3f76f669ef2142cbf371cbbc2281e891de8e00ed162a74"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/vergleich.json",
+    "role": "output",
+    "sha256": "620ee6dd90197c314e5f6751ef3f6d5faad6603352008927b2727d5c61e5421c"
+   },
+   {
+    "path": "notes/research/kopien_turm_sorten_h640/vergleich_rest.json",
+    "role": "output",
+    "sha256": "09265b7a6463fd75e068410a1f201519f2f180a18547f367e7bc4744406d84d4"
+   }
+  ],
+  "compare": [
+   {
+    "name": "b1_verletzungen_summe",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b1_verletzungen_summe = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b1_verletzungen_summe = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b1_ordnungen_ok",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b1_ordnungen_ok = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b1_ordnungen_ok = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b1_vertauschen_verletzt",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b1_vertauschen_verletzt = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b1_vertauschen_verletzt = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b1_bilder_keine_kopie",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b1_bilder_keine_kopie = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b1_bilder_keine_kopie = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_abweichungen_teil2",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b5_abweichungen_teil2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_abweichungen_teil2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_bahnen_n7",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b2_bahnen_n7 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b2_bahnen_n7 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r1",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r2",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r3",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r3 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r3 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r4",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r5",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r5 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r5 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r6",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r6 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r6 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r7",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r7 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r7 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b3_bahnen_n7_r8",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b3_bahnen_n7_r8 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b3_bahnen_n7_r8 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r1_len24",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r1_len24 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r1_len24 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r2_len36",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r2_len36 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r2_len36 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r3_len216",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r3_len216 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r3_len216 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r4_len54",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r4_len54 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r4_len54 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r4_len108",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r4_len108 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r4_len108 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r4_len162",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r4_len162 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r4_len162 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r4_len648",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r4_len648 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r4_len648 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r5_len648",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r5_len648 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r5_len648 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r5_len1296",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r5_len1296 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r5_len1296 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r6_len324",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r6_len324 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r6_len324 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r6_len648",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r6_len648 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r6_len648 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r6_len1296",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r6_len1296 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r6_len1296 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r7_len648",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r7_len648 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r7_len648 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r7_len1296",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r7_len1296 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r7_len1296 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r8_len81",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r8_len81 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r8_len81 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r8_len162",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r8_len162 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r8_len162 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r8_len324",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r8_len324 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r8_len324 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r8_len648",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r8_len648 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r8_len648 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_r8_len1296",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_r8_len1296 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_r8_len1296 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r1",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r2",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r3",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r3 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r3 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r4",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r5",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r5 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r5 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r6",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r6 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r6 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r7",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r7 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r7 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b4_n7_verschiedene_laengen_r8",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b4_n7_verschiedene_laengen_r8 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b4_n7_verschiedene_laengen_r8 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b6_bahn_standard",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b6_bahn_standard = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b6_bahn_standard = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b6_affin_gleich_bahn",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b6_affin_gleich_bahn = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b6_affin_gleich_bahn = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b5_gruppenordnung_n7",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b5_gruppenordnung_n7 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b5_gruppenordnung_n7 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b6_alternative_kopien",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b6_alternative_kopien = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b6_alternative_kopien = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b6_alternative_bahnen",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b6_alternative_bahnen = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= b6_alternative_bahnen = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "kopien_verschiedene_u",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^kopien_verschiedene_u = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= kopien_verschieden = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnen_n4",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^bahnen_n4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= abstrakt_bahnen_k1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnen_n5",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^bahnen_n5 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= abstrakt_bahnen_k2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnen_n6",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^bahnen_n6 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= abstrakt_bahnen_k3 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "formel_sorten_k4",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^formel_sorten_k4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= abstrakt_bahnen_k4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "fixpunktsumme_k1",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^fixpunktsumme_k1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= fixpunktsumme_k1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "fixpunktsumme_k2",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^fixpunktsumme_k2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= fixpunktsumme_k2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "fixpunktsumme_k3",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^fixpunktsumme_k3 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= fixpunktsumme_k3 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "fixpunktsumme_k4",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^fixpunktsumme_k4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= fixpunktsumme_k4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "fixpunktsumme_k5",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^fixpunktsumme_k5 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= fixpunktsumme_k5 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "formel_gegen_burnside_k1",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^formel_sorten_k1 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= burnside_sorten_k1 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "formel_gegen_burnside_k2",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^formel_sorten_k2 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= burnside_sorten_k2 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "formel_gegen_burnside_k3",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^formel_sorten_k3 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= burnside_sorten_k3 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "formel_gegen_burnside_k4",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^formel_sorten_k4 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= burnside_sorten_k4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "formel_gegen_burnside_k5",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^formel_sorten_k5 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= burnside_sorten_k5 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stufe8_sorten",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^stufe8_sorten = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= stufe8_zweiter_weg = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stufe8_oktonionisch",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^stufe8_oktonionisch = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= stufe8_zweiter_weg_r16 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_bahnen_n7_gegen_zweiter_weg_k4",
+    "main": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915_out.txt",
+     "pattern": "(?m)^b2_bahnen_n7 = (-?[0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopien_turm_sorten_h640/k915b_out.txt",
+     "pattern": "(?m)^During evaluation of In\\[1\\]:= zweiter_weg_k4 = (-?[0-9]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/kopien_turm_sorten_h640/Ergebnis_H640_Kopien_Turm_Sorten.md": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/Vorab_H640_Kopien_Turm_Sorten.md": "74c0575",
+    "notes/research/kopien_turm_sorten_h640/k915_bild.py": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/k915_kopien_turm_sorten.py": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/k915_out.txt": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/k915b_gegenprobe.wl": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/k915b_out.txt": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/k915d_out.txt": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/k915d_vergleich.py": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/vergleich.json": "2c7ac4f",
+    "notes/research/kopien_turm_sorten_h640/vergleich_rest.json": "2c7ac4f"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
