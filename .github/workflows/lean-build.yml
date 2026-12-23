@@ -176,3 +176,20 @@ jobs:
           lake env lean H639Aussagen.lean
           lake env lean H639Axiome.lean | tee h639_axiome.log
           python3 "../$S" --axiome h639_axiome.log
+
+      # H644: the 48 statements fixed in advance (files formal/QSFormal/Turmsaetze/*.lean: Moreno's
+      # theorem on alternative elements, the automorphism group of the tower, kinds of copies) must
+      # keep the wording of the committed skeleton, and each may depend only on propext,
+      # Classical.choice and Quot.sound. Same procedure as the H639 step above.
+      - name: H644, wording and axioms of the pre-registered statements
+        run: |
+          set -o pipefail
+          S=notes/research/drei_saetze_lean_h644/k919_aussagen_vergleich.py
+          if [ ! -f "$S" ]; then
+            echo "::warning::H644 statement check skipped, $S not found"; exit 0
+          fi
+          python3 "$S" --lean-pruefung formal/H644Aussagen.lean --lean-axiome formal/H644Axiome.lean
+          cd formal
+          lake env lean H644Aussagen.lean
+          lake env lean H644Axiome.lean | tee h644_axiome.log
+          python3 "../$S" --axiome h644_axiome.log

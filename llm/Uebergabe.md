@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 23.12.2026 · H644 (k919), Runde v5-r161 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Zielaussagen, Kriterien und Urteil; Beweise Claude Opus (Modell-Instanzen) für die Blöcke M, A, S und Claude Sonnet für E; Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H644 (Wahl des Autors: drei Sätze in Lean prüfen) **trägt nach Wortlaut der Vorab-Regel** (a, b, c, d und e erfüllt); teilweise blind (blind: partial). Alle 48 vorab festgeschriebenen Aussagen (Morenos Satz 7, Automorphismen-Satz 22, Sorten-Satz 18, Erfüllbarkeit 1) sind mit unverändertem Wortlaut unter `formal/QSFormal/Turmsaetze/` bewiesen (5280 Zeilen, nur Lean-Kern), über jedem formal reellen Körper der Charakteristik 0. CI-Lauf lean grün. Kein Fehler und keine Lücke in den geschriebenen Beweisen von H640 bis H642 sichtbar. Nicht in Lean unter anderem: allgemeine Zählformel und 111 für Stufe 7, Teil (5) des Sorten-Satzes, ℝ selbst. Lean prüft die Beweise, nicht ob die Aussagen die Sätze treffen; kein Mensch hat Aussagen oder Beweise geprüft. Vorab c3636f0, Beweise adc5586, Vergleichsdatei 03f08ed. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k919_abdeckung.png`, Runde v5-r161 (`sec:v5-r161-three-tower-theorems-lean`), Ordner `notes/research/v5_r161_drei_saetze_lean/`, Seed-Liste, AGENTS.md, Wiki. Zweig `claude/project-thread-2qz5lb`, PR #1055. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H644, k919, v5-r161. **Nächste freie Nummern:** H645, k920, v5-r162 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** nicht festgelegt. Aus H643 noch offen genannt: die Schranken von ρ je Stufe als Satz.
+
 ## 23.12.2026 · H643 (k918), Runde v5-r160 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Vorab-Kriterien, Rechnungsskripte und Urteil; Claude Sonnet (Subagent) für Runde, Wiki und Übergabe; Wolfram-Kern über MCP für die Gegenprobe. Tabelle: `llm/Modell-Einsatz.md`.

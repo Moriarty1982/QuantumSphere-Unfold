@@ -314,3 +314,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 23.12.2026, v5-r159.** H642 (k917) als Runde v5-r159 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Der eigene Beweis des Satzes über die volle Automorphismengruppe ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 23.12.2026, v5-r160.** H643 (k918) als Runde v5-r160 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel). Die Klärung von Wilmots Widerspruch zu den Automorphismen der Sedenionen ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 23.12.2026, v5-r161.** H644 (k919) als Runde v5-r161 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Die Prüfung von drei Sätzen über den Turm in Lean ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.

@@ -1,0 +1,141 @@
+k919: Wortlautvergleich der vorab festgeschriebenen Lean-Aussagen (H644)
+fertig: formal/QSFormal/Turmsaetze
+Gerüst: notes/research/drei_saetze_lean_h644/geruest
+
+[1] [hart] Jede Aussage des Gerüsts steht mit gleichem Wortlaut in der fertigen Datei
+  Moreno.lean: 7/7 unverändert
+  Automorphismen.lean: 22/22 unverändert
+  Sorten.lean: 18/18 unverändert
+  Erfuellbar.lean: 1/1 unverändert
+
+[2] [hart] Keine öffentlichen Sätze ohne Gerüst
+  Anzahl: 0
+
+[3] [hart] Verbotene Wörter (auch in Kommentaren): sorry, admit, native_decide, axiom, unsafe, implemented_by, ofReduceBool
+  Basis.lean: 0
+  Moreno.lean: 0
+  Automorphismen.lean: 0
+  Sorten.lean: 0
+  Erfuellbar.lean: 0
+
+[4] [hart] Gleiche import-Zeilen in gleicher Reihenfolge
+  Dateien mit geänderten Importen: 0 
+
+[5] [hart] Keine neuen öffentlichen Deklarationen außer Sätzen aus dem Gerüst
+  Anzahl: 0
+
+[6] [info] Zeilen in Spalte 0, die das Gerüst nicht hat (ohne Sätze und Kommentare)
+  Basis.lean: 0
+  Moreno.lean: 22
+    | Ersatz für die Spur (**Lemma v5-r158.6**): zwei Basiselemente genügen. -/
+    | end Koerper
+    | end Ring
+    | local macro "aus" : tactic =>
+    | local macro "dotaus" : tactic =>
+    | local macro "konj" : tactic =>
+    | local macro_rules
+    | local syntax "cd_mit" "[" term,* "]" : tactic
+    | private def InD (m : Nat) (w : CD F (m+1)) : Prop := re0 m w.1 = 0 ∧ re0 m w.2 = 0
+    | section Koerper
+    | section Ring
+    | variable {F : Type} [CommRing F]
+    | variable {F : Type} [Field F]
+  Automorphismen.lean: 21
+    | (Kern von Lemma v5-r159.7). -/
+    | alternativen Elemente gilt, gilt für alle reinen Elemente. -/
+    | end AkEindeutig
+    | end AkKoerper
+    | end AkPhase
+    | end AkRing
+    | end AkSchluss
+    | für alle reinen `p`. -/
+    | private def a1_w {β : Type} (E P : β → β) (s : S3D) (x : β) : β :=
+    | private structure A1Rel {β : Type} (E P : β → β) : Prop where
+    | section AkEindeutig
+    | section AkKoerper
+    | section AkPhase
+    | section AkRing
+    | section AkSchluss
+    | so ist `b c = a d` oder `c, d` sind Vielfache von `r`. -/
+    | variable {F : Type} [CommRing F]
+    | variable {F : Type} [Field F]
+  Sorten.lean: 27
+    | end Abstrakt
+    | end Bruecke
+    | end Heben
+    | end Kopien
+    | local macro "cdsimp" "[" ls:simpLemma,* "]" : tactic =>
+    | open Lean.Parser.Tactic in
+    | private def cE : (j : Nat) → Nat → CD (Cx F) j → CD (Cx F) j
+    | private def cP (h w : F) : (j : Nat) → Nat → CD (Cx F) j → CD (Cx F) j
+    | private def dE : (k : Nat) → Nat → CD F k → CD F k
+    | private def dP (h w : F) : (k : Nat) → Nat → CD F k → CD F k
+    | private def gAb (E P : Nat → β → β) : Nat → SigD → β → β
+    | private def kon (t : T4) : (j : Nat) → CD T4 j
+    | private def mP (h w : F) (x y : Cx F) : Cx F := -(Cx.skal h x) + Cx.skal (h * w) y
+    | private def mQ (h w : F) (x y : Cx F) : Cx F := -(Cx.skal (h * w) x) - Cx.skal h y
+    | private def s3Inv (s : S3D) : S3D := if s.1 then s else (false, 3 - s.2)
+    | private structure Gut (n : Nat) (θ : CD F n → CD F n) : Prop where
+    | private structure Rel (E P : Nat → β → β) (N : Nat) : Prop where
+    | section Abstrakt
+    | section Bruecke
+    | section Heben
+    | section Kopien
+    | set_option linter.unusedSectionVars false
+    | variable {F : Type} [Field F]
+    | variable {F : Type} [Field F] {h w : F}
+    | variable {β : Type}
+  Erfuellbar.lean: 30
+    | @[ext] private structure Q3 where
+    | @[simp] private theorem Q3.add_x (a b : Q3) : (a + b).x = a.x + b.x := rfl
+    | @[simp] private theorem Q3.add_y (a b : Q3) : (a + b).y = a.y + b.y := rfl
+    | @[simp] private theorem Q3.mul_x (a b : Q3) : (a * b).x = a.x * b.x + 3 * (a.y * b.y) := rfl
+    | @[simp] private theorem Q3.mul_y (a b : Q3) : (a * b).y = a.x * b.y + a.y * b.x := rfl
+    | @[simp] private theorem Q3.neg_x (a : Q3) : (-a).x = -a.x := rfl
+    | @[simp] private theorem Q3.neg_y (a : Q3) : (-a).y = -a.y := rfl
+    | @[simp] private theorem Q3.one_x : (1 : Q3).x = 1 := rfl
+    | @[simp] private theorem Q3.one_y : (1 : Q3).y = 0 := rfl
+    | @[simp] private theorem Q3.sub_x (a b : Q3) : (a - b).x = a.x - b.x := rfl
+    | @[simp] private theorem Q3.sub_y (a b : Q3) : (a - b).y = a.y - b.y := rfl
+    | @[simp] private theorem Q3.zero_x : (0 : Q3).x = 0 := rfl
+    | @[simp] private theorem Q3.zero_y : (0 : Q3).y = 0 := rfl
+    | private def Q3.norm (a : Q3) : Rat := a.x * a.x - 3 * (a.y * a.y)
+    | private def Q3.npow (a : Q3) : Nat → Q3
+    | private def Q3.zpow (a : Q3) : Int → Q3
+    | private instance (n : Nat) : OfNat Q3 n := ⟨⟨(n : Rat), 0⟩⟩
+    | private instance : Add Q3 := ⟨fun a b => ⟨a.x + b.x, a.y + b.y⟩⟩
+    | private instance : Div Q3 := ⟨fun a b => a * b⁻¹⟩
+    | private instance : Field Q3 where
+    | private instance : HPow Q3 Int Q3 := ⟨Q3.zpow⟩
+    | private instance : HPow Q3 Nat Q3 := ⟨Q3.npow⟩
+    | private instance : IntCast Q3 := ⟨fun i => ⟨(i : Rat), 0⟩⟩
+    | private instance : Inv Q3 := ⟨fun a => ⟨a.x / a.norm, -(a.y / a.norm)⟩⟩
+    | private instance : Mul Q3 := ⟨fun a b => ⟨a.x * b.x + 3 * (a.y * b.y), a.x * b.y + a.y * b.x⟩⟩
+    | private instance : NatCast Q3 := ⟨fun n => ⟨(n : Rat), 0⟩⟩
+    | private instance : Neg Q3 := ⟨fun a => ⟨-a.x, -a.y⟩⟩
+    | private instance : SMul Int Q3 := ⟨fun i a => ⟨(i : Rat) * a.x, (i : Rat) * a.y⟩⟩
+    | private instance : SMul Nat Q3 := ⟨fun n a => ⟨(n : Rat) * a.x, (n : Rat) * a.y⟩⟩
+    | private instance : Sub Q3 := ⟨fun a b => ⟨a.x - b.x, a.y - b.y⟩⟩
+
+[7] [hart] Basis.lean ist byte-gleich
+  sha256 Gerüst: c1f9dff2170117abff360fedfe116666e62f96aec6572a4a0a0499d9356cc21a
+  sha256 fertig: c1f9dff2170117abff360fedfe116666e62f96aec6572a4a0a0499d9356cc21a
+
+[8] [info] Zeilenzahlen
+  Basis.lean: 197 Zeilen, 0 private Hilfssätze
+  Moreno.lean: 1019 Zeilen, 85 private Hilfssätze
+  Automorphismen.lean: 2370 Zeilen, 167 private Hilfssätze
+  Sorten.lean: 1431 Zeilen, 117 private Hilfssätze
+  Erfuellbar.lean: 263 Zeilen, 13 private Hilfssätze
+
+Lean-Prüfdatei geschrieben: work/m/H644Aussagen.lean (48 example)
+Lean-Axiomdatei geschrieben: work/m/H644Axiome.lean (48 Aussagen)
+
+ZIEL_AUSSAGEN_GERUEST = 48
+ZIEL_AUSSAGEN_UNVERAENDERT = 48
+OEFFENTLICHE_AUSSAGEN_OHNE_GERUEST = 0
+VERBOTENE_WOERTER = 0
+IMPORTE_GEAENDERT = 0
+OEFFENTLICHE_ZUSATZDEKLARATIONEN = 0
+BASIS_IDENTISCH = 1
+ERGEBNIS = OK
