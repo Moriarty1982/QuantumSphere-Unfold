@@ -294,8 +294,8 @@ def list_qam_receipts(instruction: str | None = None, status: str | None = None,
             raise AuditError("Unsupported MMA status filter.")
         args.extend(["--status", status])
     if premise_hash is not None:
-        if not re.fullmatch(r"[0-9a-fA-F]{32}", premise_hash):
-            raise AuditError("Use a 32-digit QAM premise hash.")
+        if not re.fullmatch(r"[0-9a-fA-F]{32}|[0-9a-fA-F]{128}", premise_hash):
+            raise AuditError("Use a QAM premise hash (32 hex digits MD5 or 128 SHA-512).")
         args.extend(["--premise", premise_hash])
     return _qam_command(args)
 

@@ -23,8 +23,10 @@ jobs:
             .github/actions
       - uses: ./.github/actions/install-tex
         with:
-          packages: texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils
+          packages: texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-luatex poppler-utils
       - run: python3 qam/tex/tests/run_tests.py --output-dir /tmp/qam-tests
+        env:
+          QAM_REQUIRE_LUALATEX: "1"
       - name: Exported records are up to date
         run: |
           cd qam/examples

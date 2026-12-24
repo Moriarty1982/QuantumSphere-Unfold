@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile QAM fixtures, check rejection/export behavior and physics provenance.
 
-Uses only the standard library and the installed pdflatex. It does not assert
+Uses only the standard library and the installed pdflatex (and lualatex for the SHA-512 fixture). It does not assert
 that formula payloads are mathematically or physically true.
 """
 from __future__ import annotations
@@ -34,7 +34,10 @@ EXPECTED = {
     "fail_physics_target_status": "Promotion:",
     "fail_physics_duplicate_formula": "declared twice",
     "fail_physics_semicolon": "literal semicolon",
+    "fail_sha512_pdftex": "needs LuaLaTeX",
 }
+# Fixtures compiled with LuaLaTeX (option hash=sha512 needs LuaTeX's sha2 library); all others use pdflatex.
+LUALATEX = {"pass_sha512"}
 
 
 def run(output: Path) -> int:
@@ -42,11 +45,18 @@ def run(output: Path) -> int:
     env = dict(os.environ)
     env["TEXINPUTS"] = str(QAM / "tex") + os.pathsep + env.get("TEXINPUTS", "")
     good, errors, exports = 0, [], {}
+    have_lualatex = shutil.which("lualatex") is not None
+    if not have_lualatex and os.environ.get("QAM_REQUIRE_LUALATEX"):
+        errors.append("lualatex is required (QAM_REQUIRE_LUALATEX) but not installed")
     for source in sorted(TESTS.glob("pass*.tex")) + sorted(TESTS.glob("fail*.tex")):
+        engine = "lualatex" if source.stem in LUALATEX else "pdflatex"
+        if engine == "lualatex" and not have_lualatex:
+            print(f"{source.name}: skipped, lualatex not installed")
+            continue
         folder = output / source.stem
         folder.mkdir(exist_ok=True)
         result = subprocess.run(
-            ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+            [engine, "-interaction=nonstopmode", "-halt-on-error",
              "-output-directory=" + str(folder), source.name],
             cwd=TESTS, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             timeout=90, encoding="utf-8", errors="replace",
@@ -75,6 +85,15 @@ def run(output: Path) -> int:
             errors.append(message)
 
     require(len(exports.get("pass_notation", {})) == 6, "existing notation export no longer contains six records")
+    if have_lualatex:
+        # hash=sha512 gives the same claims with 128-digit hashes; the default (MD5) export is unchanged.
+        sha = exports.get("pass_sha512", {})
+        md5 = exports.get("pass_notation", {})
+        require(set(sha) == set(md5), "SHA-512 export does not contain the same claims as the MD5 export")
+        require(all(len(c["hash"]) == 128 for c in sha.values()), "SHA-512 export has a claim hash of wrong length")
+        require(all(len(c["hash"]) == 32 for c in md5.values()), "default export no longer uses MD5")
+        header = qamhash.parse(output / "pass_sha512" / "pass_sha512.qam")[0]
+        require(header.get("hash") == "sha512", "SHA-512 export lacks the header line '% hash sha512'")
     physics = exports.get("pass_physics", {})
     require(set(physics) == {"qphys-profile-gr", "qphys-profile-qm", "einstein", "schrodinger"},
             "ART/QM example lost records or inherited a wrong context")
