@@ -16,6 +16,7 @@ Details `release/v5.16.0/README.md`). Offene Probleme OP1–OP5, C5, C6/T2 bleib
 
 | Anlass | Lesen |
 | --- | --- |
+| Übersicht: welcher Ablauf, welche Methode, welches Werkzeug, welcher MCP-Server (ein Blick, nach Zweck) | [notes/MENUE.md](notes/MENUE.md) (CI-geprüft: vollständig) |
 | Sitzungsstart / „weitermachen“ | [notes/anleitungen/weitermachen.md](notes/anleitungen/weitermachen.md), dann den Kopf von `llm/Uebergabe.md` (lokal) bzw. jüngste Runde unter `notes/research/`, offene PRs |
 | Jede inhaltliche Arbeit | `wiki/Gesamtbild.md` (Mindmap, Thesen T1–T15, Dokumentkarte) |
 | Aktueller Stand, letzte Runden, freie H-/k-/v5-r-Nummern | [notes/agents/stand.md](notes/agents/stand.md) (groß: nur den Anfang oder gezielt per Suche lesen; Nummern vor Vergabe gegen `origin/main` prüfen) |
