@@ -63,7 +63,8 @@ def main() -> int:
         if tag not in (root / rel).read_text(encoding='utf-8'):
             errors.append(f'{rel} nennt {tag} nicht')
 
-    docs = [root / 'AGENTS.md', *sorted((root / 'notes/anleitungen').glob('*.md')),
+    docs = [root / 'AGENTS.md', *sorted((root / 'notes/agents').glob('*.md')),
+            *sorted((root / 'notes/anleitungen').glob('*.md')),
             *sorted(root.glob('release/v5*/README.md'))]
     for doc in docs:
         text = doc.read_text(encoding='utf-8')
