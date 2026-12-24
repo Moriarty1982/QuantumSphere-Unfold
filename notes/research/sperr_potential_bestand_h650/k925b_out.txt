@@ -1,0 +1,68 @@
+(* Ausgaben der Wolfram-Gegenprobe k925b. VON HAND aus den Antworten des Wolfram-Evaluators übertragen.
+   Die 2D-Darstellung von Brüchen und Hochzahlen (A4-Koeffizient, C1) ist linear geschrieben.
+   Jeder Aufruf gab außerdem diese Warnungen aus:
+     Symbol::undefined2: Warning: Global symbols "..." are undefined.
+     General::messages: Messages were generated which may indicate errors.
+   Ein erster Lauf von Block 1 hatte eine fehlerhafte Ersetzungsregel (i, k in Function nicht eingesetzt) und
+   lieferte bei A1, A2, A4 keine Null; die Regel wurde in der Gegenprobe berichtigt (With) und neu gerechnet.
+   Die Python-Rechnung wurde dabei nicht geändert. *)
+
+# Block 1
+A1 Rest H-(Lambda-gam rho/(2 lam a^3)) = {0}
+A2 Reste Psi-Gleichung = {0}
+A2 Rest gam H u - (gam Lambda u - gam^2/(2 lam a^3) u (u+u)) = {0}
+A3 Rest Tr rho^2 - Tr (u+u)^2 = 0
+A3 Rest d/dt Tr rho^2 = 0
+A3 Rest d/dt u+u = {0}
+A4 Zahl der Loesungen f, Grad in ff: 1
+A4 Rest g - (rv/X + 1/(kap X^3) + gam^2 Tr rho^2 X/(4 lam J^2)) auf J=a^3 X = 0
+A4 mit Tr rho^2=(tr u+u)^2/2: Koeffizient von X/J^2 = (gam^2 tru^2)/(8 lam)
+C1 h_k = (2 ar^3 lam Lk - gam pk)/(2 ar^3 lam); ausintegriert Rest = 0
+C2 {name, C-Koeffizient ohne 1/t^3, M-Koeffizient}: {{"C", -1/2*(cc*tv)/T, 1}, {"M", (cc*mm^2*tv)/(2*jj^2*TM), 1 - (cc*mm*tv)/(jj*TM)}, {"1C", cc*((2*tv)/(jj^2*nn) - tv/(2*T)), 1}, {"CM", (cc*(-T^(-1) + mm^2/(jj^2*TM))*tv)/2, 1 - (cc*mm*tv)/(jj*TM)}}
+
+# Block 2
+P0_c1_J06 = 0.01351992017177
+P0_c1_J1 = 0.01354832946587
+P0_c1_J2 = 0.01354015092523
+P0_c01_J06 = 0.0139397873988
+P0_c01_J1 = 0.01364867699328
+P0_c01_J2 = 0.01363933761691
+P0_cm1_J06 = 0.013514219623
+P0_cm1_J1 = 0.01349233978713
+P0_cm1_J2 = 0.01350529171065
+P1_c1_J06 = 0.01322386003733
+P1_c1_J1 = 0.01323253301604
+P1_c1_J2 = 0.01321635680892
+P1_c01_J06 = 0.01367179198179
+P1_c01_J1 = 0.01353207907311
+P1_c01_J2 = 0.01331919413273
+P1_cm1_J06 = 0.01316617773686
+P1_cm1_J1 = 0.01317158453032
+P1_cm1_J2 = 0.01318539202574
+P2_c1_J06 = 0.01294611054036
+P2_c1_J1 = 0.01295014622381
+P2_c1_J2 = 0.01293910918908
+P2_c01_J06 = 0.01339775466156
+P2_c01_J1 = 0.01292279015091
+P2_c01_J2 = 0.01305488113837
+P2_cm1_J06 = 0.01293778836169
+P2_cm1_J1 = 0.0129099616813
+P2_cm1_J2 = 0.01291000951713
+P3_c1_J06 = 0.01278883862106
+P3_c1_J1 = 0.01276806794431
+P3_c1_J2 = 0.01276706997609
+P3_c01_J06 = 0.01320260740336
+P3_c01_J1 = 0.01286118204096
+P3_c01_J2 = 0.01285646452413
+P3_cm1_J06 = 0.01274093900583
+P3_cm1_J1 = 0.01273238186134
+P3_cm1_J2 = 0.01274478943305
+P4_c1_J06 = 0.0125984481418
+P4_c1_J1 = 0.01261612674609
+P4_c1_J2 = 0.0126266594273
+P4_c01_J06 = 0.01305817044843
+P4_c01_J1 = 0.01289016749511
+P4_c01_J2 = 0.01271842410111
+P4_cm1_J06 = 0.01257071837395
+P4_cm1_J1 = 0.01260088680778
+P4_cm1_J2 = 0.01260057243614
