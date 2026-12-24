@@ -1,0 +1,250 @@
+H652 / k927: Kompensator mit eigener Kinetik
+################ Teil a (SymPy, exakt) ################
+-- a-i: Tensorrechnung, Metrik diag(-N^2, a^2, a^2, a^2), H nur von t, A = 0 --
+  [PASS] X X = 2 [n^2 (DH)^2 - (n.DH)^2]   Rest: 0
+  [PASS] X X = -2 a^2 |n^i|^2 Hdot^2/N^2 (beliebiges n)   Rest: 0
+  [PASS] zeitartiges n ohne Raumanteil: Term identisch null   Rest: 0
+  [PASS] Null-n mit N n^0 = 1 und a|n^i| = 1: n^2 = 0   Rest: 0
+  [PASS] Null-n: -(kappa_c^2/4) X X = kappa_c^2 Hdot^2/(2 N^2), also mu = kappa_c^2 > 0 (mal N a^3)   Rest: 0
+  Zusatz (nicht in den Kriterien): T_mu_nu bei N = a = 1, n_mu = (-1,1,0,0): [[Hdot**2*kappa_c**2/2, 0, 0, 0], [0, -Hdot**2*kappa_c**2/2, 0, 0], [0, 0, Hdot**2*kappa_c**2/2, 0], [0, 0, 0, Hdot**2*kappa_c**2/2]]
+  [PASS] Zusatz: T = diag(rho, -rho, rho, rho) mit rho = kappa_c^2 Hdot^2/2 (NICHT proportional n_mu n_nu)
+  => Abweichung von der Vorab-Notiz (Punkt 1, Nebensatz): T ist für das homogene Profil nicht ~ n_mu n_nu; Mittel der drei Drücke = rho/3, L_H der Notiz hat Druck = rho.
+
+-- a-ii: Variation der reduzierten Wirkung (n = 3 Moden, u 3x2), N, X0 frei --
+  [PASS] H-Gleichung: d/dt(mu a^3 Hdot/N) = -N [2 lambda a^3 (H - Lambda) + gamma rho], 9 Einträge   Rest: 0
+  [PASS] Sondengleichung: i u' = N (M + gamma H) u - f C u, f = (q' - 3 r b0)/a^3, 6 Komponenten   Rest: {0}
+  [PASS] a-Gleichung: g = -f/N = rho_vac/X0 + 1/(kappa X0^3) - p_H/X0, p_H = mu Tr(Hdot^2)/(2N^2) - lambda Tr(H-Lambda)^2  (a^3 = J/X0)   Rest: 0
+  [PASS] N-Gleichung: q = 3 a b0^2/kappa + a^3 rho_vac + u^+(M + gamma H)u + a^3 (mu Tr Hdot^2/(2N^2) + lambda Tr(H-Lambda)^2)   Rest: 0
+  [PASS] Konsistenz: q' - 3 r b0 = a^3 f auf der Zwangsfläche J = a^3 X0 (System geschlossen)   Rest: 0
+
+-- a-iii: Bilanz (N = 1, X0 = t, rho_vac = 0) --
+  [PASS] d(m_tot + E_H)/dt = -J'/(kappa t^3) + p_H J/t^2   Rest: 0
+
+-- a-iv: Grenzfall mu -> 0, H auf dem Minimum --
+  [PASS] p_H(mu=0, H = Lambda - gamma rho/(2 lambda a^3)) = -gamma^2 Tr rho^2/(4 lambda a^6)   Rest: 0
+  [PASS] g(mu=0) = g aus H650 (1/(kappa X0^3) + gamma^2 Tr rho^2 X0/(4 lambda J^2) + rho_vac/X0)   Rest: 0
+  Teil a gesamt: 14 PASS, 0 FAIL
+  Gleichungen des Laufs (N = 1, X0 = t, Lambda = 0, kappa = 1, rho_vac = 0; J = tr u^+Cu, a^3 = J/t):
+    H' = P t/(mu J);  P' = -2 lambda (J/t) H - gamma u u^+;  i u' = [M + gamma H + g C] u;  g = 1/t^3 - Tr P^2 t/(2 mu J^2) + lambda Tr H^2/t
+
+################ Rechenzeit vorab (drei Starts je Kern-Konfiguration: J0 am 10./50./90. Perzentil) ################
+Freier Speicher: 16.1 von 16.5 GB; 4 Kerne; Starts gleich k925: True; 137 Starts
+   [messen: 12 Läufe, 80 s Wanduhr]
+  (0.5, 1) Start 10 J0=2.841e-04, D=12: Ende 3, t=1.333, J=2.830e-04, minJ/J0=0.995, Schritte 2.61e+06, 40.00 s, Bilanz 3.0e-04, |u^+u-1| 8.8e-05
+  (0.5, 1) Start 85 J0=3.310e-03, D=12: Ende 0, t=8, J=3.129e-03, minJ/J0=0.764, Schritte 2.46e+06, 37.52 s, Bilanz 4.2e-04, |u^+u-1| 1.9e-04
+  (0.5, 1) Start 105 J0=1.025e-02, D=12: Ende 0, t=8, J=8.027e-03, minJ/J0=0.537, Schritte 3.81e+05, 5.36 s, Bilanz 4.7e-05, |u^+u-1| 2.3e-05
+  (0.5, 0.01) Start 10 J0=2.841e-04, D=12: Ende 3, t=1.006, J=2.840e-04, minJ/J0=0.995, Schritte 2.61e+06, 40.00 s, Bilanz 7.0e-04, |u^+u-1| 3.3e-04
+  (0.5, 0.01) Start 85 J0=3.310e-03, D=12: Ende 0, t=8, J=3.228e-03, minJ/J0=0.949, Schritte 1.68e+06, 26.07 s, Bilanz 1.4e-04, |u^+u-1| 5.0e-05
+  (0.5, 0.01) Start 105 J0=1.025e-02, D=12: Ende 0, t=8, J=9.511e-03, minJ/J0=0.855, Schritte 2.03e+05, 3.15 s, Bilanz 9.9e-06, |u^+u-1| 4.0e-06
+  (0.5, 100) Start 10 J0=2.841e-04, D=12: Ende 3, t=2.05, J=2.859e-04, minJ/J0=0.991, Schritte 2.66e+06, 40.00 s, Bilanz 4.8e-04, |u^+u-1| 1.3e-04
+  (0.5, 100) Start 85 J0=3.310e-03, D=12: Ende 3, t=7.715, J=1.721e-03, minJ/J0=0.448, Schritte 2.82e+06, 40.00 s, Bilanz 2.9e-06, |u^+u-1| 9.2e-07
+  (0.5, 100) Start 105 J0=1.025e-02, D=12: Ende 0, t=8, J=3.869e-02, minJ/J0=0.263, Schritte 2.01e+04, 0.32 s, Bilanz 6.7e-08, |u^+u-1| 2.9e-08
+  (5, 1) Start 10 J0=2.841e-04, D=12: Ende 3, t=2.711, J=2.837e-04, minJ/J0=0.995, Schritte 3e+06, 40.00 s, Bilanz 4.8e-04, |u^+u-1| 1.8e-04
+  (5, 1) Start 85 J0=3.310e-03, D=12: Ende 0, t=8, J=3.237e-03, minJ/J0=0.952, Schritte 1.71e+05, 2.69 s, Bilanz 3.2e-05, |u^+u-1| 1.7e-05
+  (5, 1) Start 105 J0=1.025e-02, D=12: Ende 0, t=8, J=9.600e-03, minJ/J0=0.865, Schritte 2.18e+04, 0.34 s, Bilanz 1.2e-06, |u^+u-1| 7.1e-07
+
+Hinweis: Ein erster Durchlauf mit Zeitgrenze Kern 60 s brach nach der Konfiguration (0.5, 1) an einem Fehler beim Schreiben der JSON-Datei ab (keine Gleichung betroffen). Dort: fertig 63/137 = 46,0 % (Zeitgrenze), J < 1e-8 in 0 Läufen. Danach Zeitgrenze Kern auf 150 s gesetzt (mehr Rechenzeit, gleiche Gleichungen und Schwellen); der Gesamtlauf liegt damit über den angestrebten 25 Minuten.
+
+################ Teil b, b', c (Läufe, Saat 650) ################
+Starts gleich k925_daten.json: True; N = 137; J0 min 5.093e-07, Median 3.310e-03, max 1.352e-02
+Exakte Reduktion auf den unter M0 und C invarianten Unterraum der Startspalten (u, H, P bleiben darin): Dimension 8 in 26, 12 in 111 Starts; größter Invarianz-Rest 3.5e-13
+DOP853 in C, direkt in t (keine Umparametrisierung, keine Näherung), rtol 1e-9; t = 1/2 bis 8; Zeitgrenze je Lauf: Kern 150 s, Rand 6 s; Ende auch bei J < 1e-10.
+
+################ c: Grenzfall mu -> 0 (fünf größte J0, lambda = 1/2) ################
+Starts [37, 123, 74, 134, 129], J0 = 0.0135244, 0.013204, 0.0129256, 0.0127558, 0.0126103
+   [c: 15 Läufe, 1 s Wanduhr]
+  mu = 1e-2, Start 37, t = 1: J = 1.2111388872e-02, H650 = 1.3548329466e-02, rel. 1.0606e-01
+  mu = 1e-2, Start 37, t = 2: J = 1.2299246580e-02, H650 = 1.3540150925e-02, rel. 9.1646e-02
+  mu = 1e-2, Start 123, t = 1: J = 1.2096585549e-02, H650 = 1.3232533016e-02, rel. 8.5845e-02
+  mu = 1e-2, Start 123, t = 2: J = 1.1984798821e-02, H650 = 1.3216356809e-02, rel. 9.3184e-02
+  mu = 1e-2, Start 74, t = 1: J = 1.1887684560e-02, H650 = 1.2950146224e-02, rel. 8.2042e-02
+  mu = 1e-2, Start 74, t = 2: J = 1.1588504185e-02, H650 = 1.2939109188e-02, rel. 1.0438e-01
+  mu = 1e-2, Start 134, t = 1: J = 1.1618521907e-02, H650 = 1.2768067944e-02, rel. 9.0033e-02
+  mu = 1e-2, Start 134, t = 2: J = 1.1478111056e-02, H650 = 1.2767069975e-02, rel. 1.0096e-01
+  mu = 1e-2, Start 129, t = 1: J = 1.1612038350e-02, H650 = 1.2616126746e-02, rel. 7.9588e-02
+  mu = 1e-2, Start 129, t = 2: J = 1.1358140200e-02, H650 = 1.2626659428e-02, rel. 1.0046e-01
+  mu = 1e-2: erreichtes t [2.0, 2.0, 2.0, 2.0, 2.0], Ende [0, 0, 0, 0, 0], Sekunden [0.1, 0.1, 0.2, 0.2, 0.1]
+  mu = 1e-3, Start 37, t = 1: J = 1.2755558474e-02, H650 = 1.3548329466e-02, rel. 5.8514e-02
+  mu = 1e-3, Start 37, t = 2: J = 1.2105549434e-02, H650 = 1.3540150925e-02, rel. 1.0595e-01
+  mu = 1e-3, Start 123, t = 1: J = 1.1983081798e-02, H650 = 1.3232533016e-02, rel. 9.4423e-02
+  mu = 1e-3, Start 123, t = 2: J = 1.1802470790e-02, H650 = 1.3216356809e-02, rel. 1.0698e-01
+  mu = 1e-3, Start 74, t = 1: J = 1.1480020085e-02, H650 = 1.2950146224e-02, rel. 1.1352e-01
+  mu = 1e-3, Start 74, t = 2: J = 1.1918757831e-02, H650 = 1.2939109188e-02, rel. 7.8858e-02
+  mu = 1e-3, Start 134, t = 1: J = 1.2158286354e-02, H650 = 1.2768067944e-02, rel. 4.7758e-02
+  mu = 1e-3, Start 134, t = 2: J = 1.1537020670e-02, H650 = 1.2767069975e-02, rel. 9.6345e-02
+  mu = 1e-3, Start 129, t = 1: J = 1.1511238135e-02, H650 = 1.2616126746e-02, rel. 8.7577e-02
+  mu = 1e-3, Start 129, t = 2: J = 1.1585201501e-02, H650 = 1.2626659428e-02, rel. 8.2481e-02
+  mu = 1e-3: erreichtes t [2.0, 2.0, 2.0, 2.0, 2.0], Ende [0, 0, 0, 0, 0], Sekunden [0.2, 0.2, 0.1, 0.2, 0.2]
+  H650-Referenz: Ende [0, 0, 0, 0, 0], Sekunden [0.1, 0.1, 0.1, 0.1, 0.1]
+  größte relative Abweichung: mu = 1e-2: 1.0606e-01;  mu = 1e-3: 1.1352e-01
+  Zusatz (nachträglich, nach Blick auf den ersten Durchlauf von c; ohne Kriterium): noch kleinere mu, gleiche Starts
+   [c Zusatz mu = 1e-05: 5 Läufe, 122 s Wanduhr]
+  mu = 1e-05: größte rel. Abw. 9.8067e-01 (Median 9.1821e-01), erreichtes t [2.0, 1.059, 1.302, 2.0, 0.857]
+   [c Zusatz mu = 1e-07: 5 Läufe, 240 s Wanduhr]
+  mu = 1e-07: größte rel. Abw. nan (Median nan), erreichtes t [0.979, 0.904, 0.901, 0.941, 0.91]
+   [c Zusatz mu = 1e-09: 5 Läufe, 3 s Wanduhr]
+  mu = 1e-09: größte rel. Abw. 1.1451e-03 (Median 4.3627e-04), erreichtes t [2.0, 2.0, 2.0, 2.0, 2.0]
+
+################ b: Kern-Konfigurationen (lambda_H, mu) ################
+   [(0.5, 1): 137 Läufe, 643 s Wanduhr]
+
+== (0.5, 1) ==  (137 Läufe)
+   bis t = 8: 84; t_Ende 10/50/90 % 8/8/8; J dort 10/50/90 % 0.00235/0.00501/0.00806
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 53; t_Ende 10/50/90 % 0.508/2.56/2.85; J dort 10/50/90 % 0.000116/0.000864/0.00163
+   Anteil fertig bis t = 8: 84/137 = 61.3 %
+   kleinstes J (alle Schritte aller Läufe): 5.0927e-07 (Start 108, t = 0.5); min J/J0: kleinstes 0.4353 (Start 37), 10/50/90 % 0.528/0.765/0.995
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.500000000001 / nan / nan
+   max |H|_F: größtes 1.388e+06; 10/50/90 % 1.26e+03/2.49e+03/4.7e+03
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 2.481e-28 (137 Läufe mit Minima, zusammen 8412324); nur Minima mit J < J0/2: kleinstes 2.392e-01 (9 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 2.481e-28; Minimum am Start in 0 Läufen
+   a(8)/a(t0) 10/50/90 % 0.357/0.377/0.393, min 0.3425, max 0.3971; < 1 in 84 von 84
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 6.2e-05, max 2.0e-03;  |u^+u-1| max 9.1e-04
+   Schritte 50 % 1.21e+06, max 1.02e+07; Rechenzeit Summe 2512 s
+   [(0.5, 0.01): 137 Läufe, 1011 s Wanduhr]
+
+== (0.5, 0.01) ==  (137 Läufe)
+   bis t = 8: 102; t_Ende 10/50/90 % 8/8/8; J dort 10/50/90 % 0.00151/0.00452/0.00994
+   nicht fertig (Zeitgrenze): 7; t_Ende 10/50/90 % 6/7.19/7.77; J dort 10/50/90 % 0.000809/0.00107/0.00111
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 28; t_Ende 10/50/90 % 0.503/0.533/0.851; J dort 10/50/90 % 5.09e-05/0.000287/0.000815
+   Anteil fertig bis t = 8: 102/137 = 74.5 %
+   kleinstes J (alle Schritte aller Läufe): 5.0927e-07 (Start 108, t = 0.5); min J/J0: kleinstes 0.8144 (Start 37), 10/50/90 % 0.859/0.949/0.995
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.500000000001 / nan / nan
+   max |H|_F: größtes 1.388e+06; 10/50/90 % 1.21e+03/2.68e+03/9e+03
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 2.481e-28 (137 Läufe mit Minima, zusammen 25293066); nur Minima mit J < J0/2: kleinstes nan (0 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 2.481e-28; Minimum am Start in 0 Läufen
+   a(8)/a(t0) 10/50/90 % 0.387/0.392/0.396, min 0.3842, max 0.3966; < 1 in 102 von 102
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 4.7e-05, max 1.8e-03;  |u^+u-1| max 6.7e-04
+   Schritte 50 % 5.16e+05, max 1.88e+07; Rechenzeit Summe 3763 s
+   [(0.5, 100): 137 Läufe, 1096 s Wanduhr]
+
+== (0.5, 100) ==  (137 Läufe)
+   bis t = 8: 103; t_Ende 10/50/90 % 8/8/8; J dort 10/50/90 % 0.00126/0.00624/0.0371
+   nicht fertig (Zeitgrenze): 13; t_Ende 10/50/90 % 6.44/7.14/7.58; J dort 10/50/90 % 0.000527/0.000718/0.000817
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 21; t_Ende 10/50/90 % 0.5/0.528/0.618; J dort 10/50/90 % 8.85e-06/0.000172/0.000516
+   Anteil fertig bis t = 8: 103/137 = 75.2 %
+   kleinstes J (alle Schritte aller Läufe): 5.0927e-07 (Start 108, t = 0.5); min J/J0: kleinstes 0.2171 (Start 37), 10/50/90 % 0.269/0.448/0.995
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.500000000001 / nan / nan
+   max |H|_F: größtes 1.388e+06; 10/50/90 % 148/860/2.97e+03
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 2.481e-28 (137 Läufe mit Minima, zusammen 7083922); nur Minima mit J < J0/2: kleinstes 2.381e+00 (75 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 2.481e-28; Minimum am Start in 0 Läufen
+   a(8)/a(t0) 10/50/90 % 0.289/0.606/0.653, min 0.2564, max 0.6718; < 1 in 103 von 103
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 2.9e-06, max 1.3e-04;  |u^+u-1| max 3.5e-05
+   Schritte 50 % 5.55e+05, max 2.13e+07; Rechenzeit Summe 4141 s
+   [(5, 1): 137 Läufe, 290 s Wanduhr]
+
+== (5, 1) ==  (137 Läufe)
+   bis t = 8: 120; t_Ende 10/50/90 % 8/8/8; J dort 10/50/90 % 0.00102/0.00364/0.00977
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 17; t_Ende 10/50/90 % 0.5/0.66/1.42; J dort 10/50/90 % 8.05e-06/0.000152/0.000292
+   Anteil fertig bis t = 8: 120/137 = 87.6 %
+   kleinstes J (alle Schritte aller Läufe): 5.0927e-07 (Start 108, t = 0.5); min J/J0: kleinstes 0.8151 (Start 37), 10/50/90 % 0.866/0.952/0.995
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.500000000009 / nan / nan
+   max |H|_F: größtes 1.388e+05; 10/50/90 % 133/390/1.32e+03
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 2.367e-26 (137 Läufe mit Minima, zusammen 6389628); nur Minima mit J < J0/2: kleinstes nan (0 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 2.367e-26; Minimum am Start in 0 Läufen
+   a(8)/a(t0) 10/50/90 % 0.388/0.394/0.396, min 0.3851, max 0.3972; < 1 in 120 von 120
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 2.1e-05, max 1.6e-03;  |u^+u-1| max 8.2e-04
+   Schritte 50 % 1.56e+05, max 8.31e+06; Rechenzeit Summe 994 s
+
+################ b': Rand-Konfigurationen (Bericht ohne Wertung) ################
+   [(-0.5, 1): 137 Läufe, 53 s Wanduhr]
+
+== (-0.5, 1) ==  (137 Läufe)
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 137; t_Ende 10/50/90 % 0.531/2.08/2.89; J dort 10/50/90 % 0.000288/0.0032/0.00921
+   Anteil fertig bis t = 8: 0/137 = 0.0 %
+   kleinstes J (alle Schritte aller Läufe): 5.0927e-07 (Start 108, t = 0.5); min J/J0: kleinstes 0.7185 (Start 37), 10/50/90 % 0.776/0.91/0.995
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.500000000001 / nan / nan
+   max |H|_F: größtes 1.388e+06; 10/50/90 % 323/508/2.45e+03
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 2.481e-28 (137 Läufe mit Minima, zusammen 790906); nur Minima mit J < J0/2: kleinstes nan (0 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 2.481e-28; Minimum am Start in 0 Läufen
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 2.6e-06, max 4.3e-05;  |u^+u-1| max 1.4e-05
+   Schritte 50 % 1.01e+05, max 2.52e+05; Rechenzeit Summe 206 s
+   [(-0.5, -1): 137 Läufe, 56 s Wanduhr]
+
+== (-0.5, -1) ==  (137 Läufe)
+   bis t = 8: 7; t_Ende 10/50/90 % 8/8/8; J dort 10/50/90 % 0.00783/0.00835/0.00914
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 130; t_Ende 10/50/90 % 0.55/1.89/2.98; J dort 10/50/90 % 0.000284/0.00227/0.00687
+   Anteil fertig bis t = 8: 7/137 = 5.1 %
+   kleinstes J (alle Schritte aller Läufe): 5.0927e-07 (Start 108, t = 0.5); min J/J0: kleinstes 0.4403 (Start 37), 10/50/90 % 0.512/0.754/0.995
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.500000000001 / nan / nan
+   max |H|_F: größtes 1.388e+06; 10/50/90 % 531/718/2.45e+03
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 2.481e-28 (137 Läufe mit Minima, zusammen 691069); nur Minima mit J < J0/2: kleinstes 2.416e-01 (11 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 2.481e-28; Minimum am Start in 0 Läufen
+   a(8)/a(t0) 10/50/90 % 0.346/0.351/0.358, min 0.3456, max 0.3622; < 1 in 7 von 7
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 4.1e-06, max 6.4e-05;  |u^+u-1| max 3.1e-05
+   Schritte 50 % 1.45e+05, max 4.83e+05; Rechenzeit Summe 218 s
+   [(0.5, -1): 137 Läufe, 53 s Wanduhr]
+
+== (0.5, -1) ==  (137 Läufe)
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 137; t_Ende 10/50/90 % 0.541/2.08/2.89; J dort 10/50/90 % 0.000287/0.00318/0.00916
+   Anteil fertig bis t = 8: 0/137 = 0.0 %
+   kleinstes J (alle Schritte aller Läufe): 5.0927e-07 (Start 108, t = 0.5); min J/J0: kleinstes 0.7229 (Start 37), 10/50/90 % 0.78/0.912/0.995
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.500000000001 / nan / nan
+   max |H|_F: größtes 1.388e+06; 10/50/90 % 325/541/2.45e+03
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 2.481e-28 (137 Läufe mit Minima, zusammen 790003); nur Minima mit J < J0/2: kleinstes nan (0 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 2.481e-28; Minimum am Start in 0 Läufen
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 2.5e-06, max 5.0e-05;  |u^+u-1| max 1.6e-05
+   Schritte 50 % 1.04e+05, max 2.33e+05; Rechenzeit Summe 206 s
+   [(0.5, 1), H=0,P=0: 137 Läufe, 55 s Wanduhr]
+
+== (0.5, 1), H=0,P=0 ==  (137 Läufe)
+   bis t = 8: 25; t_Ende 10/50/90 % 8/8/8; J dort 10/50/90 % 0.0111/0.0135/0.0195
+   nicht fertig (Hochrechnung > 2 x Zeitgrenze, nach 1,5 s beendet): 112; t_Ende 10/50/90 % 0.764/1.45/3; J dort 10/50/90 % 0.000224/0.00209/0.00795
+   Anteil fertig bis t = 8: 25/137 = 18.2 %
+   kleinstes J (alle Schritte aller Läufe): 4.8995e-07 (Start 108, t = 0.5003); min J/J0: kleinstes 0.6178 (Start 79), 10/50/90 % 0.938/1/1
+   Läufe mit J < 1e-6 / 1e-8 / 1e-10: 1 / 0 / 0
+      Schwellenzeiten Start 108: 0.50001 / nan / nan
+   max |H|_F: größtes 1203; 10/50/90 % 158/414/812
+   Tr P^2 an inneren lokalen Minima von J: kleinstes 1.420e-07 (137 Läufe mit Minima, zusammen 530207); nur Minima mit J < J0/2: kleinstes nan (0 Läufe)
+   Tr P^2 am globalen Minimum von J (ohne Läufe mit Minimum am Start): kleinstes 1.420e-07; Minimum am Start in 76 Läufen
+   a(8)/a(t0) 10/50/90 % 0.425/0.441/0.457, min 0.4006, max 0.4609; < 1 in 25 von 25
+   Bilanz (Integralform, max |m_tot+E_H - Start - Integral| / max(1, |m_tot|+E_H)): 50 % 7.1e-09, max 2.8e-05;  |u^+u-1| max 1.4e-05
+   Schritte 50 % 1.02e+05, max 3.47e+05; Rechenzeit Summe 215 s
+
+################ Kontrollen ################
+   [rtol 1e-9: 8 Läufe, 10 s Wanduhr]
+   [rtol 1e-11: 8 Läufe, 17 s Wanduhr]
+  (0.5, 1): rtol 1e-11 gegen 1e-9 an 8 schnellsten fertigen Läufen: max rel. Abw. J über alle Stützstellen 4.09e-02, fertig 8; Bilanz max 5.9e-07
+   [rtol 1e-9: 8 Läufe, 5 s Wanduhr]
+   [rtol 1e-11: 8 Läufe, 8 s Wanduhr]
+  (0.5, 0.01): rtol 1e-11 gegen 1e-9 an 8 schnellsten fertigen Läufen: max rel. Abw. J über alle Stützstellen 2.79e-03, fertig 8; Bilanz max 1.3e-07
+   [rtol 1e-9: 8 Läufe, 1 s Wanduhr]
+   [rtol 1e-11: 8 Läufe, 1 s Wanduhr]
+  (0.5, 100): rtol 1e-11 gegen 1e-9 an 8 schnellsten fertigen Läufen: max rel. Abw. J über alle Stützstellen 1.62e-02, fertig 8; Bilanz max 1.4e-09
+   [rtol 1e-9: 8 Läufe, 1 s Wanduhr]
+   [rtol 1e-11: 8 Läufe, 1 s Wanduhr]
+  (5, 1): rtol 1e-11 gegen 1e-9 an 8 schnellsten fertigen Läufen: max rel. Abw. J über alle Stützstellen 4.66e-05, fertig 8; Bilanz max 1.5e-08
+  C gegen scipy/numpy (volle komplexe Matrizen), (0.5, 1), Start 37, t = 0,6: J = 1.085859764635e-02 / 1.085859765469e-02, rel. 7.7e-10
+  C gegen scipy/numpy (volle komplexe Matrizen), (5, 1), Start 37, t = 0,6: J = 1.375655352017e-02 / 1.375655352004e-02, rel. 9.6e-12
+
+################ Werte für die Wolfram-Gegenprobe ################
+   [Wolfram-Werte: 6 Läufe, 1 s Wanduhr]
+P0 (Start 37), J0 = 0.0135243875842; u0 [4,1] = (1, 0); [9,2] = (-0.21987367520639259, -0.075849306445047476); [13,2] = (0.97257516401717714, 0)
+P1 (Start 123), J0 = 0.0132040177523; u0 [9,2] = (-0.21157705450318701, -0.089728596429059018); [10,1] = (1, 0); [11,2] = (0.97323374838248722, 0)
+P2 (Start 74), J0 = 0.0129255543621; u0 [6,1] = (1, 0); [9,2] = (-0.21007426248641711, -0.087011618127217569); [12,2] = (0.97380582384357883, 0)
+P0_A_J06 = 1.085859764635e-02
+P0_A_J1 = 1.244168046521e-02
+P0_A_J2 = 6.585024232160e-03
+P0_B_J06 = 1.375655352017e-02
+P0_B_J1 = 1.290211900709e-02
+P0_B_J2 = 1.234528036390e-02
+P1_A_J06 = 1.339983322818e-02
+P1_A_J1 = 1.307437868576e-02
+P1_A_J2 = 7.044828895744e-03
+P1_B_J06 = 1.332769218392e-02
+P1_B_J1 = 1.295313525621e-02
+P1_B_J2 = 1.209767088439e-02
+P2_A_J06 = 1.056681924386e-02
+P2_A_J1 = 1.363102612990e-02
+P2_A_J2 = 7.577707894619e-03
+P2_B_J06 = 1.285682250679e-02
+P2_B_J1 = 1.172248273238e-02
+P2_B_J2 = 1.187878559479e-02
+
+Laufzeit 'lauf' 3667 s Wanduhr
