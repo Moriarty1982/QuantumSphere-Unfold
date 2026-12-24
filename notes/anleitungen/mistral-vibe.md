@@ -13,8 +13,8 @@ kleiner sein können. Quellen: docs.mistral.ai/vibe (Configuration, Agents, Skil
 
 ## Sitzungsstart (Einstieg, in den Chat kopieren)
 > Lies `notes/anleitungen/mistral-vibe.md` und `notes/anleitungen/weitermachen.md`, dann `llm/Uebergabe.md` (nur den
-> obersten Eintrag). Arbeite auf Deutsch. Lies `AGENTS.md` nur gezielt: die Abschnitte „Für alle Modelle verbindlich“ und
-> „Arbeitsweise des Autors“ genügen; den langen Absatz „Forschungsschicht nach v5.16.0“ überspringen.
+> obersten Eintrag). Arbeite auf Deutsch. Lies `AGENTS.md` (kurz) und danach nur die Module aus `notes/agents/`, die zum Anlass passen; die Datei
+> `notes/agents/stand.md` nur gezielt per Suche lesen.
 
 ## Kompaktregeln (die wichtigsten aus AGENTS.md)
 - **Sprache:** mit Marc Deutsch. Keine Schlüssel, Mailadressen oder Zugangsdaten in Dateien, Commits oder Anfragen.
@@ -47,6 +47,6 @@ und `skills/chance-look-elsewhere`.
 - Pro Aufgabe nur die passende `SKILL.md` und Anleitung laden (Tabelle in `notes/anleitungen/README.md`).
 - Neue Sitzung statt endlos langer: Stand vorher mit `sitzung-uebergeben.md` in `llm/Uebergabe.md` sichern.
 
-## Bekannte Grenze
-`AGENTS.md` ist wegen des langen Stand-Absatzes sehr groß (über 200 KB) und wird von Vibe vollständig als Kontext geladen.
-Eine Auslagerung dieses Absatzes (etwa nach `notes/research/`) würde alle Modelle betreffen und braucht Marcs Entscheidung.
+## Aufbau von AGENTS.md
+Seit 24.12.2026 ist `AGENTS.md` nur noch ein kurzer Einstieg (unter 5 KB) mit einer Tabelle „Anlass → Lesen“. Die Regeln stehen
+in den Modulen unter `notes/agents/` (Stand und Forschungsschicht in `stand.md`, über 200 KB: nie ganz laden, nur gezielt suchen).
