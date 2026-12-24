@@ -1,0 +1,307 @@
+{
+ "id": "htest_h652",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H652",
+  "files": [
+   {
+    "path": "notes/research/kompensator_kinetik_h652/Ergebnis_H652_Kompensator_Kinetik.md",
+    "role": "ergebnis",
+    "sha256": "2a6a09c6c4a9782b87fc8943e5926c79ec9ae3357ae46f736838f034fa144208"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/Vorab_H652_Kompensator_Kinetik.md",
+    "role": "vorab",
+    "sha256": "4d80b2acf84878ab17a2b68d52374125b9b02b9e6af6df65f1e64a4f8adc6082"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/k927_bild.py",
+    "role": "script",
+    "sha256": "0cd55abd75c7fbf96e392b4040f65956e4bdf9269af798cfbdcc518f3c6508ca"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/k927_daten.json",
+    "role": "output",
+    "sha256": "557b5e49610ef645a348d667fc4782e8410e0ede36479ccd9c3bcb35563c837c"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/k927_kompensator_kinetik.py",
+    "role": "script",
+    "sha256": "2c602851c4f39b7c3abd79fae3f87e5f9ea18d2a925069e5fb8edbd2b5ba9942"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+    "role": "output",
+    "sha256": "dcafd4e022e1e70e0e50729273de255ba8a1ccdb2400397804890fe594c73d11"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/k927b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "5dd26387f20ec84f6a688a989f37045c41aafe390bf7aecab9838e5bb5f60111"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "f67388294ae7d9a7cac793fc417f961f611361d54dad116d919bbcde1363cfca"
+   },
+   {
+    "path": "notes/research/kompensator_kinetik_h652/vergleich.json",
+    "role": "output",
+    "sha256": "1c3d1296fe73c742621c95cc2f38870c8ca8125d6f0a6de05c6f44c00cb14d43"
+   }
+  ],
+  "compare": [
+   {
+    "name": "P0_A_J06",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P0_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P0_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P0_A_J1",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P0_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P0_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P0_A_J2",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P0_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P0_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P0_B_J06",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P0_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P0_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P0_B_J1",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P0_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P0_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P0_B_J2",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P0_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P0_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P1_A_J06",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P1_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P1_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P1_A_J1",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P1_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P1_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P1_A_J2",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P1_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P1_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P1_B_J06",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P1_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P1_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P1_B_J1",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P1_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P1_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P1_B_J2",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P1_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P1_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P2_A_J06",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P2_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P2_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P2_A_J1",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P2_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P2_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P2_A_J2",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P2_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P2_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P2_B_J06",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P2_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P2_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P2_B_J1",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P2_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P2_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   },
+   {
+    "name": "P2_B_J2",
+    "main": {
+     "path": "notes/research/kompensator_kinetik_h652/k927_out.txt",
+     "pattern": "(?m)^P2_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/kompensator_kinetik_h652/k927b_out.txt",
+     "pattern": "(?m)^P2_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-7",
+    "abs": "1e-9"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/kompensator_kinetik_h652/Ergebnis_H652_Kompensator_Kinetik.md": "7916ffd",
+    "notes/research/kompensator_kinetik_h652/Vorab_H652_Kompensator_Kinetik.md": "f5755f3",
+    "notes/research/kompensator_kinetik_h652/k927_bild.py": "7916ffd",
+    "notes/research/kompensator_kinetik_h652/k927_daten.json": "7916ffd",
+    "notes/research/kompensator_kinetik_h652/k927_kompensator_kinetik.py": "7916ffd",
+    "notes/research/kompensator_kinetik_h652/k927_out.txt": "7916ffd",
+    "notes/research/kompensator_kinetik_h652/k927b_gegenprobe.wl": "7916ffd",
+    "notes/research/kompensator_kinetik_h652/k927b_out.txt": "7916ffd",
+    "notes/research/kompensator_kinetik_h652/vergleich.json": "7916ffd"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}

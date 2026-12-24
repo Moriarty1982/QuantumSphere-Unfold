@@ -22509,3 +22509,165 @@ for hypothesis, criteria and verdict; Sonnet for computation, cross-check and bo
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
 remain open. The articles stay at the state of v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r169 Does the barrier of the OP5 probe run survive when the Heisenberg compensator has its own kinetics?}
+\addcontentsline{toc}{section}{v5-r169 Does the barrier of the OP5 probe run survive a compensator with its own kinetics}
+\label{sec:v5-r169-compensator-kinetics-barrier}
+
+\paragraph{Purpose.}
+Test H652 follows the choice of the author of 24 December 2026 on the card ``OP5: compensator with its own kinetics''.
+H650 (Section~\ref{sec:v5-r167-compensator-barrier-stock}) derived the barrier (\(J=\mathrm{tr}\,u^\dagger Cu\) never reaches zero)
+from the compensator \(H\) with penalty \(\lambda_H\mathrm{Tr}(H-\Lambda)^2\), but only for ``\(H\) without kinetic term'' (set): \(H\)
+was eliminated algebraically. The stock knows a kinetic term of the compensator from the curvature,
+\(-(\kappa_c^2/4)\mathrm{Tr}(X_{\mu\nu}X^{\mu\nu})\) with \(X_{\mu\nu}=n_\nu D_\mu H-n_\mu D_\nu H\) and a constant null vector \(n\).
+This layer asks whether the barrier hangs on the elimination. It records the computation and the verdict as they stand. No new
+data enter, no row of the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r169 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r169.1: Question, setting and criteria (H652)}
+\label{subsec:v5-r169-h652}
+
+\paragraph{Test H652 / v5-r169.1 (k927, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak kompensator\_\allowbreak kinetik\_\allowbreak h652/}; advance note commit f5755f3, before every computation; 24 December 2026). Carries partially by the wording of the pre-registered rule (a and b met, c and d not met).}
+
+\emph{Setting (set).} Reduced OP5 action as in H648 and H650 (flat, homogeneous, upper \(\gamma^0\) eigenspace,
+\(M\to M+\gamma H\)) plus \(L_H=Na^3[\mu\,\mathrm{Tr}(\dot H^2)/(2N^2)-\lambda_H\mathrm{Tr}(H-\Lambda)^2]\): only the homogeneous
+inertia in time, with a coefficient \(\mu\). In the runs \(\Lambda=0\), \(\rho_{\rm vac}=0\), \(\kappa=1\), \(\gamma=1\).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (not blind) SymPy and Wolfram derive the equations with kinetics and the balance from the reduced action, without
+inserting \(N=1\), \(X^0=t\) first, and check the tensor computation; symbolic remainder 0.
+\item[b.] (blind) seed 650, the same 137 starts as in H650, start \(H\) on the minimum, \(P=0\), configurations
+\((\lambda_H,\mu)=(\tfrac12,1)\), \((\tfrac12,0.01)\), \((\tfrac12,100)\), \((5,1)\), runs to \(t=8\) without approximation. Met if in
+every configuration at least half of the runs reach \(t=8\) and at no computed point \(J<10^{-8}\). Four boundary
+configurations are reported without a verdict.
+\item[c.] (blind) limit \(\mu\to0\): at the five starts with the largest \(J_0\) the largest relative deviation of \(J\) from the
+solution of H650 at \(\mu=10^{-3}\) is below \(10^{-2}\) and smaller than at \(\mu=10^{-2}\).
+\item[d.] (blind) a place of the stock gives the compensator a kinetics in time on a homogeneous cosmological branch or in the
+OP5 parent, fixes \(n\) with its normalisation, and fixes sign and size of the coefficient.
+\end{enumerate}
+Rule: holds if a, b, c and d are met; holds in part if a and b are met and c or d is not; refuted if a or b is not met; not
+decided if a is met and b is not decided. The advance note expected ``holds in part''. Not blind: criterion a (hand computation
+before the advance note), the statement ``no expansion'', the expectation ``the barrier stays'' from the hand sketch, the
+expectation on d from the check of prior knowledge.
+
+\subsection*{v5-r169.2: Results}
+\label{subsec:v5-r169-results}
+
+\paragraph{a: met (not blind).}
+SymPy 14 PASS, 0 FAIL, all remainders 0. For homogeneous \(H\) and \(A=0\),
+\(\mathrm{Tr}(X_{\mu\nu}X^{\mu\nu})=-2a^2|n^i|^2\mathrm{Tr}(\dot H^2)/N^2\): for a timelike \(n\) without space part the term vanishes
+identically; for a null \(n\) with \(Nn^0=1\), \(\mu=\kappa_c^2>0\). With \(P=\mu a^3\dot H/N\),
+\[
+\begin{gathered}
+\dot P=-N\bigl[2\lambda_Ha^3(H-\Lambda)+\gamma\rho\bigr],\\
+g=\frac{\rho_{\rm vac}}{X^0}+\frac{1}{\kappa (X^0)^3}-\frac{p_H}{X^0},\quad
+p_H=\frac{\mu\,\mathrm{Tr}\,\dot H^2}{2N^2}-\lambda_H\mathrm{Tr}(H-\Lambda)^2,
+\end{gathered}
+\]
+\(\rho=uu^\dagger\), and \(d(m_{\rm tot}+E_H)/dt=-\dot J/(\kappa t^3)+p_HJ/t^2\). At \(\mu=0\) on the minimum \(g\) is the coupling of
+H650. Wolfram confirms this independently (without the \(N\) equation and the consistency condition).
+
+\paragraph{b: met (blind).}
+No computed point of a run of the four configurations has \(J<10^{-8}\) (numerical evidence, not a proof).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrr}
+\((\lambda_H,\mu)\) & reach \(t=8\) & smallest \(\min J/J_0\) & median \(\min J/J_0\)\\
+\hline
+\((\tfrac12,1)\) & 61.3\,\% & 0.435 & 0.77\\
+\((\tfrac12,0.01)\) & 74.5\,\% & 0.814 & 0.95\\
+\((\tfrac12,100)\) & 75.2\,\% & 0.217 & 0.45\\
+\((5,1)\) & 87.6\,\% & 0.815 & 0.95
+\end{tabular}
+\end{center}
+\emph{Restrictions.} (i) The fractions of finished runs depend on the time limit per run and therefore on the machine. The
+evaluated run uses 150\,s per start; a first run with 60\,s broke off while writing its output, there only 46.0\,\% of
+\((\tfrac12,1)\) were finished, which by the wording would have been ``not decided''. The advance note did not fix the time limit
+(a defect). (ii) The single trajectories are not converged point by point at late times: rtol \(10^{-11}\) against \(10^{-9}\) on
+eight finished runs each gives relative deviations of \(J\) up to \(4.1\cdot10^{-2}\), \(2.8\cdot10^{-3}\), \(1.6\cdot10^{-2}\),
+\(4.7\cdot10^{-5}\) (order of the table). The numbers are statistics, not trajectory values; the distance of the smallest
+\(J/J_0\) (0.217) from the threshold is many orders of magnitude larger than these errors. (iii) Start 108 begins with
+\(J_0=5.09\cdot10^{-7}\), below \(10^{-6}\) from the beginning; that is not a fall in the run. (iv) The unfinished runs are
+evaluated up to the time they reached and show no \(J<10^{-8}\) either.
+
+\paragraph{c: not met (blind).}
+Largest relative deviation of \(J\) from H650: \(0.106\) at \(\mu=10^{-2}\), \(0.114\) at \(\mu=10^{-3}\); both parts of the threshold
+are missed. Post hoc (no criterion): \(0.98\) at \(\mu=10^{-5}\); at \(\mu=10^{-7}\) no run reaches \(t=1\); \(1.1\cdot10^{-3}\) at
+\(\mu=10^{-9}\). The start on the minimum with \(P=0\) excites the fast oscillation of the compensator (frequency
+\(\sqrt{2\lambda_H/\mu}\) against the rotation rate of the probe); an explanation of the course has not been checked. The
+elimination of H650 is therefore not supported as a limit of the dynamical equation on this start.
+
+\paragraph{d: not met.}
+d1 no, d2 no. The stock has the inertia only on flat, fixed spacetime with a constant null \(n\)
+(\texttt{analysis/\allowbreak HC\_\allowbreak Null\_\allowbreak Axis\_\allowbreak Action\_\allowbreak Check.\allowbreak md},
+\texttt{hc-dynamics-and-geometry.tex}); the normalisation of \(n\) is expressly open (``the axis normalization must therefore
+accompany any physical coefficient identification''), and \(\omega_H^2=2\lambda_H/[\kappa^2(n^0)^2]\) is ``not yet evaluated
+natively''. The OP5 parent contains no \(H\).
+
+\subsection*{v5-r169.3: Checks, corrections and further observations}
+\label{subsec:v5-r169-checks}
+
+\paragraph{Checks.}
+Wolfram: 17 of 18 value pairs of \(J(t)\) agree (starts 37, 123, 74; \((\tfrac12,1)\) and \((5,1)\); \(t=0.6,1,2\); tolerance
+relative \(10^{-7}\), absolute \(10^{-9}\)). One FAIL remains (\texttt{P2\_\allowbreak A\_\allowbreak J2}, relative \(2.2\cdot10^{-7}\)).
+NDSolve ran into the time limit of the tool; an own Runge--Kutta method of 8th order with fixed step was used. The values in
+\texttt{k927b\_\allowbreak out.\allowbreak txt} were transferred by hand; the collecting function at the end of the script did not
+run in one piece. The computation is in the exact invariant subspace (dimension 8 for 26 starts, 12 for 111) instead of 16
+dimensions, equal to the full matrices at \(t=0.6\) to \(8\cdot10^{-10}\), without reparametrising time. Balance in integral form:
+median relative deviation \(3\cdot10^{-6}\) to \(6\cdot10^{-5}\), largest \(2.0\cdot10^{-3}\). The large run took 61 minutes instead
+of the planned 25. Qiskit was not needed.
+
+\paragraph{Corrections to the advance note.}
+(1) Stress tensor: ``\(\propto n_\mu n_\nu\)'' was wrong. For the homogeneous profile
+\(T=\mathrm{diag}(\rho,-\rho,\rho,\rho)\) with \(\rho=\kappa_c^2\mathrm{Tr}\,\dot H^2/2\). The mean pressure is \(\rho/3\), the set isotropic
+\(L_H\) has pressure \(\rho\). The equations of the runs follow from \(L_H\) and do not change; the setting ``isotropic part'' is
+coarser than stated. (2) The hand sketch of the barrier: \(\gamma\,\mathrm{tr}(\rho H)\) in \(m_{\rm tot}\) can itself become of order
+\(1/J\) (\(H\) grows like \(\int P\,t/(\mu J)\)). The sketch is no proof; whether \(J\) stays away from zero for all starts and times
+is open.
+
+\paragraph{Further observations (no criterion).}
+The kinetic term acts like the quartic: \(g\) gets the part \(-\mathrm{Tr}\,P^2\,t/(2\mu J^2)\), the form \(c\,t/J^2\) of H650 with a
+quantity that changes in time. \(a(8)<a(t_0)\) in all finished runs (announced), median \(a(8)/a(t_0)\) 0.38 to 0.39, at
+\(\mu=100\) 0.61 (range 0.26 to 0.67). Boundary configurations (time limit 6\,s): \((-\tfrac12,1)\), \((\tfrac12,-1)\): 0 of 137
+finished; \((-\tfrac12,-1)\): 7 of 137; \((\tfrac12,1)\) with start \(H=P=0\): 25 of 137. No \(J<10^{-8}\) there either; at the end of
+the unfinished runs the median of \(J\) is 2 to \(3\cdot10^{-3}\). Nothing reliable follows about the barrier with the wrong sign.
+
+\subsection*{v5-r169.4: What follows, what does not, status}
+\label{subsec:v5-r169-status}
+
+\paragraph{Verdict.}
+\textbf{The test carries partially by the wording of the pre-registered rule (a and b met, c and d not met).} In substance: in no
+computed run with a kinetics of the compensator does \(J\) reach zero; in these runs the barrier of H650 does not need the
+assumption ``\(H\) without kinetics''. A theorem for this is missing. The run with small inertia \(\mu\) does not go over into the run
+of H650, and the stock does not fix the kinetics.
+
+\paragraph{Derived, numerical, set, post hoc.}
+\emph{Derived (two tools):} the tensor computation, the equations with kinetics, the balance, the formal limit \(\mu=0\).
+\emph{Numerical evidence, not proved:} no \(J<10^{-8}\) in the runs up to \(t=8\). \emph{Set:} \(M\to M+\gamma H\) in the OP5 parent,
+\(\gamma\), \(\lambda_H\), \(\mu\), \(\Lambda=0\), direction and normalisation of \(n\), the isotropic kinetic term, the start on the
+minimum with \(P=0\), the reading \(a^3=J/t\). For a timelike \(n\) the statement ``\(H\) without kinetics'' is no setting on the
+homogeneous branch, but the stock calls \(n\) a null axis. \emph{Post hoc:} the values at \(\mu=10^{-5},10^{-7},10^{-9}\), the time
+limit of 150\,s, the stress tensor.
+
+\paragraph{Consequences, frame, limits and models.}
+The barrier of H650 is robust in the runs against an inertia of the compensator. For OP5 nothing essential changes: no expansion,
+no value for \(\Lambda\), the coupling of the compensator to the OP5 parent stays set. Open and testable: a theorem for the barrier
+with kinetics; the run with the actual stress tensor (mean pressure \(\rho/3\), then \(\rho_H\propto a^{-4}\) instead of \(a^{-6}\));
+the limit \(\mu\to0\) with a start without excited oscillation. Probe space of the OP5 comparison run, \(t\) the proper time
+\(X^0\); convention F not touched, nothing translated. \(t=8\) instead of 32 as in H650; one start and one choice of \(\Lambda\); no
+run with the anisotropic stress tensor. d rests on a search; not read completely: most \texttt{analysis/\allowbreak HC\_\allowbreak\ldots}
+files, \texttt{wiki/}, the master field equation theorem. No human has checked. Models: Claude Fable 5.2 for hypothesis, criteria
+and verdict; smaller models (Sonnet, Haiku) for computation, cross-check and search of the stock
+(\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. No value
+for \(\Lambda\). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.
