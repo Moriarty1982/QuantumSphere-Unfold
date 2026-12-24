@@ -21580,3 +21580,195 @@ two Opus instances as readers; Sonnet for computation and bookkeeping (\texttt{l
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected, the
 back-reaction remains a setting of the probe run. OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing
 is published.
+
+\clearpage
+\section*{v5-r164 Does the expansion continue under the back-reaction?}
+\addcontentsline{toc}{section}{v5-r164 Does the expansion continue under the back-reaction}
+\label{sec:v5-r164-expansion-under-feedback}
+
+\paragraph{Purpose.}
+Test H647 follows the choice of the author of 24 December 2026 on the card after H646
+(Section~\ref{sec:v5-r163-energy-identity-start-value}): does the expansion continue under the back-reaction, in the stock
+reading \(a^3=\lambda J/t\) of the scale factor, and if not, which reading would change that? The layer records three
+theorems with their proofs, the computation and the verdict as they stand. No new data enter, no row of the register moves
+and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r164 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r164.1: Test and verdict (H647)}
+\label{subsec:v5-r164-h647}
+
+\paragraph{Test H647 / v5-r164.1 (k922, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak expansion\_\allowbreak rueckwirkung\_\allowbreak h647/}; advance note commit 24f9b28, before the computation; 24 December 2026). Holds by the wording of the advance rule (a, b1, b2, b3, c1 and c2 met). Partly blind.}
+
+\emph{Question.} Under \(i\,u'=[M_0+C\,g]\,u\) with \(J=\mathrm{Tr}\,u^\dagger Cu\), \(g=1/a^3\) and \(a^3=\lambda J/f(t)\): does
+\(a\) keep growing, for the stock reading \(f=t\) and for other choices of \(f\)?
+
+\emph{Blindness.} Partial. Not blind: statement a (Theoremlets v5-r164.2 to v5-r164.4), and that \(a\) eventually falls, which
+follows already from the norm (\(J\le\|C\|N^2\), hence \(a^3\le\lambda\|C\|N^2/t\); in substance in the stock, H516 and point 84
+of the flat-frames exploration). Blind: all numbers in b and c.
+
+\emph{Run.} As in H645 and H646: \(t_0=\tfrac12\), \(\|M_0\|=1\), \(N^2=2\), \(\|C\|=\tfrac14\), \(\lambda=t_0^4/J_0\) per run,
+up to \(t=64\), fresh seed 647, 141 selected starts, the same starts for every reading. The family is
+\(f_q(t)=t_0^{1+q}t^{-q}\): \(q=-1\) is the stock reading \(f=t\); \(q=0\) is fixed \(f\), \(a^3\propto J\); \(q=3\) is
+\(a^3=(J/J_0)\,t^3\), which for frozen \(J\equiv J_0\) is the original \(a=t\); \(q=1\) is an intermediate value. The cases
+\(q\ge0\) are new settings, not stock. \(H=\dot a/a=(J'/J+q/t)/3\); \(t_E\) is the first zero of \(H\) after \(t_0\).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (proof) the statements on \(a(t)\) written out, two independent readers (model instances).
+\item[b1.] (blind, \(f=t\)) in every run the first expansion ends before \(t=64\).
+\item[b2.] (blind, \(f=t\)) \(a(64)<a(t_0)\) in at least \(80\,\%\) of the runs.
+\item[b3.] (blind, \(f=t\)) the median of \(\max\ln(a/a_0)\) is below 1 e-fold.
+\item[b4.] (measurement without criterion) median of \(t_E\) with and without back-reaction.
+\item[c1.] (blind, \(q=1\) and \(q=3\)) \(a(64)>a(t_0)\) in at least \(90\,\%\) of the runs.
+\item[c2.] (blind, \(q=3\)) \(H\) changes sign at least three times on \((t_0,64]\) in at least \(90\,\%\) of the runs.
+\item[c3.] (blind, \(q=3\), checks an estimate) on \([32,64]\): median of \(\min a^3/a_0^3\) below \(10^3\), median of
+\(\max a^3/a_0^3\) above \(10^4\). The advance note expected troughs of order 1.
+\end{enumerate}
+Rule: holds if a, b1, b2, b3, c1 and c2 are met; holds in part if a is met but one of b1, b2, b3, c1, c2 is not; refuted if a
+is not met. c3 is reported separately.
+
+\subsection*{v5-r164.2: Three theorems on the scale factor}
+\label{subsec:v5-r164-proof}
+
+\paragraph{Setting.}
+\(M_0,C\) hermitian, \(f\in C^1\), \(f>0\), \(\lambda>0\); \(i\,u'=[M_0+g\,C]\,u\) with \(g=f/(\lambda J)\), \(J=\mathrm{Tr}\,u^\dagger Cu\),
+\(J_0=J(t_0)>0\), \(m=\mathrm{Tr}\,u^\dagger M_0u\), \(N^2=\mathrm{Tr}\,u^\dagger u\) (conserved), \(D=\|M_0\|N^2\),
+\(\Lambda=2\lambda D/f(t_0)\). Reading: \(a^3=\lambda J/f\). In the run \(D=2\) and, for \(f=t\), \(\Lambda=8\lambda\). From
+Theoremlet v5-r163.2 the following are used: (I) \((\ln J)'=-(\lambda/f)\,m'\); (II) for every constant \(c\),
+\(\ln J(t)=K_c-\lambda\big[(m(t)-c)/f(t)+\int_{t_0}^{t}(m-c)\,f'/f^2\,ds\big]\) with \(K_c=\ln J_0+\lambda(m_0-c)/f(t_0)\); (III) for
+\(f'\ge0\) and \(t\ge s\ge t_0\), \(|\ln J(t)-\ln J(s)|\le2\lambda D/f(s)\) (point 4 applied from the time \(s\)), in particular
+\(|\ln J(t)-\ln J_0|\le\Lambda\), and the solution exists for all \(t\ge t_0\). Also \(|m|\le D\) and \(0<J\le\|C\|N^2\).
+
+\paragraph{Theoremlet v5-r164.2 (stock reading \(f=t\)).}
+For all \(t\ge t_0\):
+\begin{enumerate}
+\item \(e^{-\Lambda}\,t_0/t\le a^3(t)/a^3(t_0)\le e^{\Lambda}\,t_0/t\).
+\item \(a(t)<a(t_0)\) for all \(t>t_0e^{\Lambda}\).
+\item \(\sup_{t\ge t_0}\ln\big(a(t)/a(t_0)\big)\le\Lambda/3\) (in the run: at most \(8\lambda/3\) e-folds in all).
+\item If \(H\ge0\) on all of \([t_1,t_2]\), then \(\ln(t_2/t_1)\le2\lambda D/t_1\le\Lambda\).
+\item \(J(t)\to J_\infty>0\) with \(|\ln J(t)-\ln J_\infty|\le2\lambda D/t\); hence \(a^3t\to\lambda J_\infty>0\), and \(a\) falls
+exactly like \(t^{-1/3}\).
+\item On average, \(\int_{t_1}^{t_2}H\,dt=-\tfrac13\ln(t_2/t_1)+R\) with \(|R|\le2\lambda D/(3t_1)\).
+\end{enumerate}
+
+\emph{Proof.} \(a^3(t)/a^3(t_0)=(J(t)/J_0)\,(t_0/t)\). 1 is (III). 2: for \(t>t_0e^{\Lambda}\) the upper bound in 1 is below 1.
+3: \(t_0/t\le1\) in 1. 4: \(H\ge0\) means that \(\lambda J/t\) does not decrease, so
+\(\ln(t_2/t_1)\le\ln J(t_2)-\ln J(t_1)\le2\lambda D/t_1\). 5: (II) with \(c=0\) gives
+\(\ln J(t)=K_0-\lambda\big[m(t)/t+\int_{t_0}^{t}m/s^2\,ds\big]\); as \(|m|\le D\), the integral converges absolutely and
+\(m/t\to0\), and \(|\ln J(t)-\ln J_\infty|=\lambda\,\big|m(t)/t-\int_t^\infty m/s^2\,ds\big|\le2\lambda D/t\). 6:
+\(\int H\,dt=\tfrac13\big[\ln J(t_2)-\ln J(t_1)-\ln(t_2/t_1)\big]\) and (III). \(\qquad\square\)
+
+\paragraph{Remark (precision to Z1 of v5-r163).}
+\(H\) itself does not converge to \(-1/(3t)\): \(J'/J\) need not go to zero. \(H\) may change its sign arbitrarily often; only
+the intervals with \(H\ge0\) become relatively shorter, \(\ln(t_2/t_1)\le2\lambda D/t_1\to0\). The statement
+``\(H\to-1/(3t)\)'' of v5-r163 holds on average only. The verdict of H646 stands.
+
+\paragraph{Theoremlet v5-r164.3 (non-decreasing \(f\)).}
+If \(f'\ge0\), then \(a^3(t)\,f(t)=\lambda J(t)\) stays in the fixed band \([\lambda J_0e^{-\Lambda},\lambda J_0e^{\Lambda}]\). If
+\(f\to\infty\), then \(a\to0\) and \(a^3f\to\lambda J_\infty>0\). If \(f\) is bounded, then \(a\) stays between two positive
+constants: neither collapse nor unbounded expansion.
+
+\emph{Proof.} (III). For \(f\to\infty\), (III) shows that \(\ln J\) is a Cauchy family. \(\qquad\square\)
+
+\paragraph{Theoremlet v5-r164.4 (non-increasing \(f\)).}
+If \(f'\le0\), then for all \(t\ge t_0\) at which the solution exists
+\(|\ln J(t)-\ln J_0|\le2\lambda D\,\big(2/f(t)-1/f(t_0)\big)\); the solution exists for all \(t\ge t_0\) with \(J>0\), and
+\(a^3(t)\le\lambda\|C\|N^2/f(t)\). No lower bound for \(a\) that forces an expansion follows.
+
+\emph{Proof.} (II) with \(c=m_0\) gives
+\(|\ln J-\ln J_0|\le2\lambda D\,\big[1/f(t)+\int_{t_0}^{t}|f'|/f^2\,ds\big]=2\lambda D\,\big[2/f(t)-1/f(t_0)\big]\). On every
+\([t_0,T]\), \(f\ge f(T)>0\), so \(J\) is bounded away from zero, the right side is smooth there and \(u\) is bounded by the norm:
+the solution can be continued. The last bound is \(J\le\|C\|N^2\). \(\qquad\square\)
+
+\paragraph{Consequence and readers.}
+In the family \(a^3=\lambda J/f\) with monotone \(f\), unbounded expansion is possible only for falling \(f\); the stock reading
+\(f=t\) belongs to the case \(a\to0\). Theoremlets v5-r164.2 to v5-r164.4 and step (III) were read by two independent readers
+(model instances); for the result see \texttt{Beweis\_\allowbreak H647.\allowbreak md}, section ``Nach dem Gegenlesen''. No human has
+checked the proofs. The statements of point 1 to point 3 of the advance note were fixed before the computation; the sharper
+form of point 4 (\(2\lambda D/t_1\), against \(\ln(t_2/t_1)\le16\lambda\) in the advance note), point 6 and the remark on \(H\)
+were added afterwards.
+
+\subsection*{v5-r164.3: Computation}
+\label{subsec:v5-r164-checks}
+
+\emph{Tools.} Python (scipy, DOP853) in \texttt{k922\_\allowbreak expansion\_\allowbreak rueckwirkung.\allowbreak py}; Wolfram
+(symbolic, NDSolve) in \texttt{k922b\_\allowbreak gegenprobe.\allowbreak wl}. Qiskit was not needed. \(q=-1\) is integrated in the
+variable \(\theta\) as in k921, \(q=0\) and the run without back-reaction in \(t\), \(q=1,3\) with \(d\sigma=(1+g)\,dt\) and
+\(s=\ln J\) as a variable of its own, because the direct integration in \(t\) failed there.
+
+\paragraph{Results (141 starts, up to \(t=64\)).}
+\begin{center}
+\begin{tabular}{lp{0.62\linewidth}l}
+criterion & result & met\\
+\hline
+a & Theoremlets v5-r164.2 to v5-r164.4 & yes (not blind)\\
+b1 & first expansion ends in 141 of 141, \(t_E\) from 0.612 to 1.416, median 1.051 & yes\\
+b2 & \(a(64)<a(t_0)\) in 141 of 141, \(a(64)/a_0\) from 0.225 to 0.873 & yes\\
+b3 & largest expansion: median 0.091 e-folds, at most 0.789 & yes\\
+b4 & median \(t_E\) 1.051 with, 0.941 without back-reaction (ratio 1.12) & no criterion\\
+c1 & \(a(64)>a(t_0)\) in 141 of 141 for \(q=1\) and for \(q=3\) & yes\\
+c2 & \(q=3\): at least three sign changes in 141 of 141 (median 74) & yes\\
+c3 & \(q=3\): median peaks \(4.5\cdot10^{6}\), median troughs \(10^{-6.5\cdot10^{5}}\) & by the wording
+\end{tabular}
+\end{center}
+With \(f=t\), \(J\) rises after the start by a factor of 1.7 to 7.7 (10 to \(90\,\%\), at \(t=64\)) and stays there; the first
+expansion brings a median of 0.09 e-folds, and the back-reaction does not prolong it noticeably. \(H\) goes on changing its
+sign (median 1213 changes up to \(t=64\), share of time with \(H>0\) about \(50\,\%\)). With \(q=0\), \(a\) oscillates in a fixed
+band (median per run from \(0.71\,a_0\) to \(1.49\,a_0\)), as Theoremlet v5-r164.3 says. The median \(a(64)/a_0\) is 5.2 for
+\(q=1\) and 136 for \(q=3\) (\(a=t\) would give 128); for \(q=3\) the median of \(\ln(a/a_0)\) follows the line of the original
+\(a=t\).
+
+\paragraph{The estimate behind c3 is wrong.}
+The advance note expected troughs of order 1. In fact, for \(q=3\), \(a\) drops almost to zero in very narrow intervals (share
+of time with \(a<a_0\) on \([32,64]\): median \(5.7\cdot10^{-7}\), measured after the fact). Reason (after the fact, from the
+identity (I)): for small \(f\), already a tiny increase of \(m\) translates into a huge drop of \(\ln J\). This is not a quiet
+growth but a sequence of near-collapses with immediate reversal. c3 tested the estimate from one side only (``below \(10^3\)'')
+and is therefore met although the estimate is wrong; this is a defect of the advance note.
+
+\paragraph{Deviations and limits of the computation.}
+For \(q=1,3\) the direct integration in \(t\) fails (\(J/J_0\) falls to about \(10^{-10}\) and below; the probe that broke off is
+not recorded in the outputs). The sampling step is up to 0.0031 for \(q=1\) and 0.0027 for \(q=3\) (intended: at most 0.002), so
+the depth of the troughs is an estimate from below of the true depth. \(J(64)\) differs between rtol \(10^{-9}\) and \(10^{-11}\)
+by up to \(3.6\cdot10^{-3}\) (\(q=1\)) and \(9.6\cdot10^{-3}\) (\(q=3\)), relative; all decisions of the criteria agree in 10 of
+10 runs per mode, and for \(q=-1\) the number of sign changes agrees in 9 of 10. Controls: norm drift at most
+\(2.3\cdot10^{-7}\); identity of point 3 of Theoremlet v5-r163.2 at 564 of 564 points per \(q\) (for \(q=1,3\) a consistency
+check within the same solver, since \(\ln J\) is integrated along); the \(\sigma\) method against direct \(t\) up to \(t=1\) to
+\(1.5\cdot10^{-9}\); seed 646 with \(f=t\): 0 of 124 runs undercut \(J_0\). Wolfram: three symbolic remainders vanish, 51 of 51
+value pairs agree (relative \(10^{-5}\) or absolute \(10^{-8}\), fixed beforehand). For \(q=3\) there is no independent check
+beyond \(t=16\) (time limit of the tool), hence none of c1, c2, c3 for \(q=3\) on \([32,64]\); Wolfram uses the same rewriting in
+\(\sigma\) and \(\ln J\). The thresholds were estimated by hand. The starts selected with \(q=-1\) serve for all \(q\); there is no
+separate start selection for \(q\ge0\).
+
+\subsection*{v5-r164.4: What follows, what does not, status}
+\label{subsec:v5-r164-status}
+
+\paragraph{Verdict.}
+\textbf{The test holds by the wording of the advance rule} (a, b1, b2, b3, c1 and c2 met). In the stock reading
+\(a^3=\lambda J/t\) the expansion does not continue (proved) and ends early (numbers). In the family tested, an \(a\) that grows
+on average occurs only with falling \(f\), and that is a new setting without a reason in the stock.
+
+\paragraph{Derived, set, post hoc.}
+\emph{Derived (proved):} Theoremlets v5-r164.2 to v5-r164.4. That \(a\) eventually falls under \(a^3=\lambda J/t\) follows
+already from the norm and stood in substance in the stock (H516, point 84); new are the exact rate, the bound on the total
+expansion and the classification by \(f\). \emph{Set:} the back-reaction, \(\lambda=t_0^4/J_0\), every reading; the cases
+\(q=0,1,3\) are new settings; the reading \(H=\dot a/a\) as for a Friedmann background. \emph{Post hoc:} the sharper form of
+point 4 and point 6 of Theoremlet v5-r164.2, the remark on \(H\), the reason for the troughs, the time shares with \(a<a_0\).
+\emph{Does not follow:} a value for \(\Lambda\), or a reason for a reading other than \(a^3=\lambda J/t\). OP5 remains open.
+
+\paragraph{Frame and offset.}
+Computation frame M (probe run), row \texttt{kern\_\allowbreak pfad\_\allowbreak e8} of the frame-tool matrix, no transport, no
+comparison with data.
+
+\paragraph{Limits and models.}
+The readers are model instances; no human has checked the proofs. Models: Claude Fable 5.2 for hypothesis, proof and verdict;
+two Opus instances as readers; Sonnet for computation and bookkeeping (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected, the
+back-reaction remains a setting of the probe run. OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing
+is published.

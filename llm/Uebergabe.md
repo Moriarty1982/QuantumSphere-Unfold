@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H647 (k922), Runde v5-r164 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H647 (Wahl des Autors: „Hält die Expansion unter Rückwirkung?“) **trägt nach Wortlaut der Vorab-Regel** (a, b1, b2, b3, c1 und c2 erfüllt); teilweise blind (blind: partial). Bewiesen: unter a³ = λJ/t ist e^{−8λ}t₀/t ≤ a³(t)/a³(t₀) ≤ e^{8λ}t₀/t, gesamte Expansion höchstens 8λ/3 e-Falten, a fällt genau wie t^{−1/3}; für wachsendes f bleibt a³f im Band, unbeschränkte Expansion höchstens mit fallendem f (neue Setzung). Saat 647, 141 Starts: f = t erste Expansion endet in 141 von 141 (Median t_E 1,05, ohne Rückwirkung 0,94), im Median 0,09 e-Falten; q = 3 (a = t bei eingefrorenem J) wächst im Mittel mit sehr schmalen Einbrüchen fast auf null (Abschätzung der Vorab-Notiz falsch, c3 nur nach Wortlaut erfüllt). Präzisierung zu H646 (H → −1/(3t) nur im Mittel), dessen Urteil bleibt. Zwei Gegenleser (Modell-Instanzen), Ergebnis siehe `Beweis_H647.md`, Abschnitt „Nach dem Gegenlesen“. Kein Mensch hat den Beweis geprüft; Rückwirkung und λ bleiben gesetzt, kein Wert für Λ. Vorab 24f9b28. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k922_expansion.png`, Runde v5-r164 (`sec:v5-r164-expansion-under-feedback`), Ordner `notes/research/v5_r164_expansion_rueckwirkung/`, Seed-Liste, AGENTS.md, Wiki, OP5-Anleitung. Zweig `claude/project-thread-2qz5lb`, lokaler Commit, noch nicht gepusht; QAM-Akte H647 macht der Hauptthread. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H647, k922, v5-r164. **Nächste freie Nummern:** H648, k923, v5-r165 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** nicht festgelegt. Offen: q = 3 jenseits t = 16 nicht unabhängig geprüft; ein Grund für eine andere Ablesung als a³ = λJ/t ist nicht bekannt.
+
 ## 24.12.2026 · H646 (k921), Runde v5-r163 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
