@@ -19,7 +19,8 @@ class HashAlgorithmTests(unittest.TestCase):
         shutil.copyfile(EXAMPLES / name, target)
         source = qamhash.parse(str(target))[0].get("source")
         if source and (EXAMPLES / source).exists():
-            shutil.copyfile(EXAMPLES / source, self.tmp / source)
+            # a Windows checkout may turn LF into CRLF; the record hashes the LF file
+            (self.tmp / source).write_bytes((EXAMPLES / source).read_bytes().replace(b"\r\n", b"\n"))
         return target
 
     def test_legacy_md5_record_still_verifies(self):
