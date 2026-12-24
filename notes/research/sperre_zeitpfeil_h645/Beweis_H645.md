@@ -49,3 +49,13 @@ Partielle Integration von t₀ bis t < T* (alle Faktoren sind C¹):
 - **Andere Exponenten.** Für g = f/(λJ^p) gibt Schritt 5 J′/J^p = Σ_d (λA_d/(idf))(e^{idθ})′. Für p > 1 ist die linke Seite die Ableitung von −J^{1−p}/(p−1), also bleibt J^{1−p} beschränkt und J von null weg (Sperre). Für p < 1 ändert sich J^{1−p}/(1−p) nur um einen beschränkten Betrag; das schließt J = 0 nicht aus. Der Beweis gibt für p < 1 keine Sperre; ob J dann wirklich null erreicht, sagt er nicht.
 - **Grobheit.** Die Schranke nutzt nur |e^{idθ}| = 1; sie ist für die Läufe um viele Größenordnungen zu pessimistisch.
 - **Was der Satz nicht sagt:** nichts über die Herkunft der Rückwirkung, nichts über die Größe von J für große t (nur eine Potenzschranke nach unten), kein Wert für Λ.
+
+## Nach dem Gegenlesen (24.12.2026)
+Zwei unabhängige Gegenleser (Modell-Instanzen) fanden in Satz und Schritten 1–8 keinen Fehler und keine Lücke; beide prüften die Kernidentität an kleinen Zufallsbeispielen (≤ 10⁻¹⁰ bzw. ≤ 3·10⁻⁷). Präzisierungen des Wortlauts, der Beweis oben bleibt unverändert stehen:
+1. **Exponenten:** „beschränkt“ heißt „auf jedem endlichen Zeitintervall, höchstens λκB(t)“; für J < 0 steht |J|^p. Für p > 1: J^{−(p−1)}(t) ≤ J₀^{−(p−1)} + (p−1)λκB(t). Für p < 1 gibt der Beweis noch J > 0, solange (1−p)λκB(t) < J₀^{1−p}; „keine Sperre“ heißt „keine für alle Zeiten“.
+2. **Grobheit:** Die Aussage „um viele Größenordnungen zu pessimistisch“ gilt für die gerechneten Läufe der Saat 645 (k920, Teil b: |ln J − ln J₀| höchstens 3,4·10⁻³ der Schranke), nicht allgemein: in einem 2×2-Beispiel eines Gegenlesers wurde die Schranke zu 23 % erreicht, und in Zufallsbeispielen fiel |J| bis 10⁻⁵⁹ und kehrte um.
+3. **Folge für Schwellen:** Der Satz schließt nur J = 0 aus. Dass J eine kleine Schwelle (10⁻⁶, 10⁻¹⁰) unterschreitet, widerspricht ihm nicht.
+4. **J₀ < 0:** folgt direkt aus dem Satz für −C (gC bleibt gleich, κ auch).
+5. **Schritt 8:** ‖M₀‖ ≤ 1 genügt. Für allgemeines f ist die untere Schranke J₀e^{−λκB(t)}; nach oben gilt trivial |J| ≤ ‖C‖N².
+6. **Kontrolle für κ:** ‖X_d‖/|d| = ‖Σ_{c_a−c_b=d} P_aM₀P_b‖ ≤ ‖M₀‖, also κ ≤ |D|·‖M₀‖·N². Im Lauf: κ/N² = 2√(2/15)(2+√7) = 3,3928 ≤ 4.
+7. **Hinweis zur Probe b:** A_d e^{idθ} = i Tr u†X_d u; θ fällt aus R und I heraus, wenn man in u rechnet.
