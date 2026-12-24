@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H648 (k923), Runde v5-r165 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H648 (Wahl des Autors: „Grund für die Rückwirkung suchen“) **trägt teilweise nach Wortlaut der Vorab-Regel** (a und c2 erfüllt, b, c1 und d nicht); in der Sache hat die Rückwirkung aus Punkt 84 keinen Grund im Bestand. Teilweise blind (blind: partial). Die deklarierte Wirkung gibt die lineare Sondengleichung i u̇ = N[M + (ρ_vac/X⁰ + 1/(κX⁰³))C]u; die Kopplung hängt nur an der Eigenzeit X⁰, nicht an a; a³ = λJ/t in der Kopplung verlangte J ∝ t⁴. Familie mit Dichtegewicht w: Sperre und a → ∞ als Satz nur für w < 0, gesetzt und nicht kovariant. Wolfram 110 von 112 Wertepaaren gleich (2 FAIL aus der Interpolation, bleiben stehen). Zwei Gegenleser (Modell-Instanzen) ohne Rechenfehler, Präzisierungen P1 bis P8 in `Beweis_H648.md`. H645 bis H647 bleiben Sätze über eine gesetzte Gleichung. Kein Mensch hat geprüft. Vorab 6053915. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k923_bild.png`, Runde v5-r165 (`sec:v5-r165-origin-of-feedback`), Ordner `notes/research/v5_r165_grund_rueckwirkung/`, Seed-Liste, AGENTS.md, Wiki, OP5-Anleitung. Zweig `claude/project-thread-2qz5lb`, noch ohne Pull Request und nicht gemergt. QAM-Akte und Quittung unter `notes/research/grund_rueckwirkung_h648/qam/`: Status `guard` (nicht `continue`), offen die beiden FAIL-Paare; das Rezept nimmt höchstens 64 Paare, deshalb Auszug `vergleich_akte.json` (beide FAIL enthalten). Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H648, k923, v5-r165. **Nächste freie Nummern:** H649, k924, v5-r166 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 und OP5-Issue nachziehen. Inhaltlich nicht festgelegt: ein Grund im Bestand für die Rückwirkung ist nicht bekannt.
+
 ## 24.12.2026 · H647 (k922), Runde v5-r164 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.

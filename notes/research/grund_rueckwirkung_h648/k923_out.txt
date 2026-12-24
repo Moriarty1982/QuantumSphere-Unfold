@@ -1,0 +1,418 @@
+H648 / k923: Folgt die Rückwirkung aus der deklarierten Wirkung?
+
+################ Teil E (SymPy, exakt) ################
+
+-- E1 (Bestand, w = 1): X0 = a^(-3w) J, Variation nach N, a, b0, q, r, Psi (N und X0 nicht vorab gesetzt) --
+  [PASS] q-Gleichung: N - dX0/dt = 0  (also dX0/dt = N)
+  [PASS] r-Gleichung: 3(a - b0 X0) = 0  (also b0 = a/X0)
+  [PASS] N-Gleichung: q = 3 a b0^2/kappa + a^3 rho + a^(3w) eps  (eps = tr Psi^+ M Psi)
+  [PASS] b0-Gleichung: -(6/kappa) N a b0 + (6/kappa) a a' - 3 r X0 = 0  (also r = 2a(a' - N b0)/(kappa X0))
+  [PASS] Psi-Gleichung: i u' = N M u - f C u mit f = (q' - 3 r b0)/a^(3w), alle 6 Komponenten
+  [PASS] a-Gleichung (b0, r, u' eingesetzt): E_a = -3 N a^2 (rho + 1/(kappa X0^2)) - 3 w f J/a
+  [PASS] mit J = a^(3w) X0: E_a = 0  <=>  f = -N a^(3-3w) (rho/X0 + 1/(kappa X0^3))/w
+  [PASS] J' = N tr u^+ i[M,C] u  (unabhängig von f)
+  [PASS] m' = -g J' mit g = -f/N (m = tr u^+ M u)
+  [PASS] Konsistenz (System geschlossen): q' - 3 r b0 - a^(3w) f = 0 mit a' aus dem Zwang J = a^(3w) X0
+  E1: g = -f/N = (kappa*rho*Z(t)**2 + 1)/(kappa*Z(t)**3)   (Z = X0); a^3 = J/X0; i u' = N [M + g C] u
+  [PASS] E1: g = rho/X0 + 1/(kappa X0^3)
+  [PASS] E1, N=1, X0=t: q = a^3 (rho + eps + 3/(kappa t^2)), r = 2 a^2 (H - 1/t)/(kappa t), f = -rho/t - 1/(kappa t^3)
+
+-- E2 (Familie W(w), w symbolisch != 0): X0 = a^(-3w) J, Variation nach N, a, b0, q, r, Psi (N und X0 nicht vorab gesetzt) --
+  [PASS] q-Gleichung: N - dX0/dt = 0  (also dX0/dt = N)
+  [PASS] r-Gleichung: 3(a - b0 X0) = 0  (also b0 = a/X0)
+  [PASS] N-Gleichung: q = 3 a b0^2/kappa + a^3 rho + a^(3w) eps  (eps = tr Psi^+ M Psi)
+  [PASS] b0-Gleichung: -(6/kappa) N a b0 + (6/kappa) a a' - 3 r X0 = 0  (also r = 2a(a' - N b0)/(kappa X0))
+  [PASS] Psi-Gleichung: i u' = N M u - f C u mit f = (q' - 3 r b0)/a^(3w), alle 6 Komponenten
+  [PASS] a-Gleichung (b0, r, u' eingesetzt): E_a = -3 N a^2 (rho + 1/(kappa X0^2)) - 3 w f J/a
+  [PASS] mit J = a^(3w) X0: E_a = 0  <=>  f = -N a^(3-3w) (rho/X0 + 1/(kappa X0^3))/w
+  [PASS] J' = N tr u^+ i[M,C] u  (unabhängig von f)
+  [PASS] m' = -g J' mit g = -f/N (m = tr u^+ M u)
+  [PASS] Konsistenz (System geschlossen): q' - 3 r b0 - a^(3w) f = 0 mit a' aus dem Zwang J = a^(3w) X0
+  E2: g_w = -f/N = (kappa*rho*Z(t)**2 + 1)*a(t)**(3 - 3*w)/(kappa*w*Z(t)**3)
+  [PASS] E2: mit a^(3w) = J/X0: g_w = (1/w) (J/X0)^((1-w)/w) (rho/X0 + 1/(kappa X0^3))  (Vorzeichen und Vorfaktor der Handrechnung)
+    w = 2, rho=0, kappa=1: g = 1/(2*sqrt(J)*X**(5/2))   [Diff zur Laufformel: 0]
+    w = 1/2, rho=0, kappa=1: g = 2*J/X**4   [Diff zur Laufformel: 0]
+    w = -1, rho=0, kappa=1: g = -1/(J**2*X)   [Diff zur Laufformel: 0]
+    w = -1/2, rho=0, kappa=1: g = -2/J**3   [Diff zur Laufformel: 0]
+
+-- E3 (Mitglied Z: nur zeitlicher Zwang, r = 0, w = 1) --
+  [PASS] b0-Gleichung: (6/kappa) a (a' - N b0) = 0  (also b0 = a'/N, torsionsfrei)
+  [PASS] q-Gleichung: dX0/dt = N
+  [PASS] N-Gleichung: q = 3 a b0^2/kappa + a^3 rho + u^+Mu
+  [PASS] Psi-Gleichung: i u' = N M u - f C u mit f = q'/a^3
+  [PASS] a-Gleichung (N=1): -(6/kappa) a a'' - (3/kappa) a'^2 - 3 a^2 rho - 3 f J/a = 0
+  [PASS] mit J = a^3 t: g = -f = (rho + (2 a''/a + H^2)/kappa)/t
+  [PASS] Konsistenz: q' = a^3 f mit m' = -g J'
+  g(J, J', J'') = (3*J**2*kappa*rho*t**2 + 3*J**2 - 2*J*J1*t + 2*J*J2*t**2 - J1**2*t**2)/(3*J**2*kappa*t**3)
+  [PASS] g für Z aufgelöst: g = (3 kappa rho J^2 t^2 + 2 A J t^2 - J'^2 t^2 - 2 J J' t + 3 J^2)/(J t^2 (3 kappa J t - 2 B))
+  SymPy-Lösung: g = (2*A*J*t**2 + 3*J**2*kappa*rho*t**2 + 3*J**2 - 2*J*J1*t - J1**2*t**2)/(J*t**2*(-2*B + 3*J*kappa*t))
+  Konvention: K = i[M,C] = i(MC - CM); J' = tr u^+ K u; A = tr u^+ i[M,K] u; B = tr u^+ i[C,K] u; J'' = A + g B (für i u' = (M + g C) u)
+
+-- E4 (Mitglied R: nur räumlicher Zwang, q = 0, w = 1) --
+  [PASS] N-Gleichung: 3 b0^2 a/kappa + a^3 rho + a^3 eps = 0 (Zwangsbedingung, q fehlt)
+  [PASS] Psi-Gleichung: i u' = N M u - f C u mit f = -3 r b0/a^3; keine Gleichung dX0/dt = N
+  [PASS] a-Gleichung (N=1): -3a^2 [rho + (3 - 2 X0')/(kappa X0^2)] - 3 f J/a = 0
+  [PASS] mit J = a^3 X0: g = -f = (rho + (3 - 2 X0')/(kappa X0^2))/X0
+  [PASS] d/dt der Zwangsbedingung = -(X0'/X0) a^3 [rho - 6H/(kappa X0) + (9 - 2 X0')/(kappa X0^2)]
+  Befund R: X0 ist nicht an t gebunden. Zwang a^3 rho + 3 a^3/(kappa X0^2) + m = 0 mit a = b0 X0, X0 = J/a^3, m = tr u^+Mu.
+  Für rho >= 0 und Sondenenergie m >= 0 ist er unerfüllbar (keine Lösung mit a > 0). Mit m < 0 und rho = 0: a^9 = -kappa m J^2/3 (algebraisch, a beschränkt: |m| <= 2, J <= 1/2),
+  g = (3 - 2 X0')/(kappa X0^3) = 6 (H - 1/X0)/(kappa X0^2). Zweig X0' = 0: H konstant > 0, J = X0 a^3 unbeschränkt, nur auf endlichem Intervall möglich.
+
+-- E5 (Mitglied K: Bestand plus -N a^3 lambda_H (tr Psi^+ Q Psi)^2) --
+  [PASS] Q = C: i u' = N (M + 2 lambda Y Q) u - f C u mit Y = u^+Qu/a^3
+  [PASS] Q = C: E_a = -3 a^2 [N (rho + 1/(kappa X0^2) - lambda Y^2) + f J/a^3]
+  [PASS] Q = 1: i u' = N (M + 2 lambda Y Q) u - f C u mit Y = u^+Qu/a^3
+  [PASS] Q = 1: E_a = -3 a^2 [N (rho + 1/(kappa X0^2) - lambda Y^2) + f J/a^3]
+  Q = C: Y = tr Psi^+ C Psi = X0 selbst. f-Anteil g = -X*lambda_H + rho/X + 1/(X**3*kappa); gesamter Koeffizient von C: g + 2 lambda Y = X*lambda_H + rho/X + 1/(X**3*kappa)  (kein J, keine a-Abhängigkeit)
+  Q = 1: Y = u^+u/a^3 = Nn X0/J (Nn = N^2 = u^+u). Koeffizient von C: g = rho/X + 1/(X**3*kappa) - Nn**2*X*lambda_H/J**2; der Term 2 lambda Y * 1 ist eine globale Phase. Bei Nn = 2: g = rho/X0 + 1/(kappa X0^3) - 4 lambda_H X0/J^2
+  Abweichung von der Handrechnung der Vorab-Notiz: dort 'Q = C: proportional +J' und 'Q = 1: Konstante'. Werkzeug: Q = C gibt +lambda X0, Q = 1 gibt -lambda N^4 X0/J^2.
+
+-- E6 (c1): g_w proportional X0/J (rho = 0)? --
+  g_w ~ J^((1 - w)/w) X0^(-3 + (w - 1)/w); Exponent J = -1: Lösungen []; Exponent X0 = +1: Lösungen [-1/3]
+  [PASS] c1: kein reelles w != 0 gibt g_w = const X0/J
+Teil E: 41 PASS, 0 FAIL
+
+################ Teil N (Läufe, Saat 648) ################
+Freier Arbeitsspeicher vor dem Lauf: verfügbar 16.00 GB; 4 Prozesse, OMP_NUM_THREADS = 1
+Integrator: DOP853 in C (Koeffizienten aus scipy), rtol 1e-9, atol 1e-12, Schritt in sigma <= 0,25; dsigma = (1+|g|) dt; bei w < 0 wird psi = Phi - Phi0 mitintegriert (gleichwertig zu ln J).
+Kontrolle Konvention (g = 0,7, Zufalls-u, finite Differenzen h = 0.001): J' = -0.1358150126 vs -0.1358148986; J'' = A + gB = -0.2139635903 vs -0.2139635242; m' = -g J' = 0.0950705088 vs 0.0950704290
+   -> PASS (K = i[M,C], A = u^+ i[M,K] u, B = u^+ i[C,K] u)
+Vorzeichen: sigma_g = -1 (g = -F J^(-p) für w < 0); Identität (I): Phi(t) - Phi(t0) = s (m/F - m0/F0 + int m F'/F^2 ds) mit s = -1.
+Saat 648, hitsC (Klasse B, e8, H > 0 und ä > 0 bei t0 in der Ablesung a^3 = J/t), 19600 Ziehungen: 146 Treffer; J0 min 4.738e-05, Median 3.113e-03, max 1.288e-02
+
+== N0: linearer Lauf W(1) ==
+  t = 0.6: (J(t)/J(t0)) / (t/t0)^4, 10/50/90 % 0.5868/0.6187/0.7405 (146 von 146 Läufen noch vor der Nullstelle); J(t)/J(t0) 1.217/1.283/1.535; (t/t0)^4 = 2.074
+  t = 1.0: (J(t)/J(t0)) / (t/t0)^4, 10/50/90 % 0.1206/0.1549/0.2626 (146 von 146 Läufen noch vor der Nullstelle); J(t)/J(t0) 1.929/2.479/4.202; (t/t0)^4 = 16
+  t = 2.0: (J(t)/J(t0)) / (t/t0)^4, 10/50/90 % 0.003379/0.006042/0.01421 (146 von 146 Läufen noch vor der Nullstelle); J(t)/J(t0) 0.8651/1.547/3.636; (t/t0)^4 = 256
+  J < 1e-8 bis t = 32: 146 von 146; Median der Zeit 2.41021
+
+== N1 (c3): W(1), W(2), W(1/2), Z bis t = 32 ==
+
+W(1): 146 Läufe
+   gefallen (J < 1e-8): 146 von 146; t_Ende 10/50/90 % 2.355/2.41/2.479, min 2.3317, max 2.54242
+   t = 1: 146 Läufe dort; a(t)/a(t0) 10/50/90 % 0.988/1.074/1.281; J(t)/J(t0) 1.929/2.479/4.202
+   Schritte Median 19, max 20; Laufzeit Median 0.00794 s, max 0.016 s; Normdrift max 2.43e-11; kleinstes J 1.000e-08
+   J < 1e-8: 146 von 146 = 100.0 %
+
+W(2): 146 Läufe
+   gefallen (J < 1e-8): 146 von 146; t_Ende 10/50/90 % 1.277/1.958/2.677, min 1.064, max 2.987
+   t = 1: 146 Läufe dort; a(t)/a(t0) 10/50/90 % 0.7739/1/1.026; J(t)/J(t0) 0.4297/2.004/2.335
+   Schritte Median 63, max 386; Laufzeit Median 0.00626 s, max 0.0238 s; Normdrift max 9.94e-11; kleinstes J 1.000e-08
+   J < 1e-8: 146 von 146 = 100.0 %
+
+W(1/2): 146 Läufe
+   gefallen (J < 1e-8): 146 von 146; t_Ende 10/50/90 % 2.324/2.326/2.327, min 2.32367, max 2.32745
+   t = 1: 146 Läufe dort; a(t)/a(t0) 10/50/90 % 0.9144/0.9843/1.272; J(t)/J(t0) 1.749/1.953/2.87
+   Schritte Median 13, max 15; Laufzeit Median 0.00627 s, max 0.0138 s; Normdrift max 9.38e-11; kleinstes J 1.000e-08
+   J < 1e-8: 146 von 146 = 100.0 %
+
+Z: 146 Läufe
+   gefallen (J < 1e-8): 3 von 146; t_Ende 10/50/90 % 2.209/2.218/2.236, min 2.20675, max 2.24058
+   Singularität (Nenner von g wechselt Vorzeichen): 143 von 146; t_Ende 10/50/90 % 0.5177/0.6834/2.143, min 0.5, max 2.20124
+   t = 1: 60 Läufe dort; a(t)/a(t0) 10/50/90 % 0.9142/0.9363/0.956; J(t)/J(t0) 1.528/1.641/1.747
+   Schritte Median 31, max 87; Laufzeit Median 0.0122 s, max 0.0603 s; Normdrift max 1.39e-10; kleinstes J 1.000e-08
+   J < 1e-8: 3 von 146 = 2.1 %
+
+== N2 (c2): W(-1/2), W(-1) bis t = 32 ==
+
+W(-1): 146 Läufe
+   bis 32: 125 von 146; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   nicht fertig (300 s): 8 von 146; t_Ende 10/50/90 % 9.818/12.91/14.4, min 9.13363, max 15.0591
+   nicht fertig (Hochrechnung > 600 s, nach 20 s beendet): 13 von 146; t_Ende 10/50/90 % 0.5015/0.5164/0.5402, min 0.501178, max 0.564077
+   a(32)/a(t0) 10/50/90 % 3.974/4/4.026, min 3.949, max 4.05; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % 0.3331/0.3333/0.3334
+   t = 1: 133 Läufe dort; a(t)/a(t0) 10/50/90 % 1.26/1.26/1.26; J(t)/J(t0) 0.9994/1/1
+   t = 4: 133 Läufe dort; a(t)/a(t0) 10/50/90 % 2/2/2; J(t)/J(t0) 0.9995/1/1
+   t = 16: 125 Läufe dort; a(t)/a(t0) 10/50/90 % 3.174/3.175/3.176; J(t)/J(t0) 0.9989/1/1
+   t = 32: 125 Läufe dort; a(t)/a(t0) 10/50/90 % 3.974/4/4.026; J(t)/J(t0) 0.9811/1/1.02
+   Schritte Median 1.72e+06, max 6.39e+07; Laufzeit Median 7.55 s, max 300 s; Normdrift max 3.92e-10; kleinstes J 4.738e-05
+   W(-1): 1394143732 geprüfte Punkte (jeder akzeptierte Schritt aller 146 Läufe)
+     (I)   Verletzungen |R| > 1e-6 max(|Phi(t)|,|Phi(t0)|): 0; max |R|/max(|Phi|,|Phi0|) 5.01e-15; max |R| absolut 4.60e-12
+           strengere Maße (nur ausgewiesen): |R| > 1e-6 absolut an 0 Punkten; |R| > 1e-6 max(|linke|,|rechte Seite|) an 3700 Punkten (max 7.51e-03)
+     (II)  Verletzungen |Phi - Phi0| > 4 max(1/F, 1/F0): 0; größtes Verhältnis zur Schranke 0.04206
+     (III) Verletzungen a^3 < (2t)^(1/k): 0; kleinstes a^3/(2t)^(1/k) 36.6935
+     |u^+Cu - J| max 3.02e-13, relativ zu J max 2.17e-09
+
+W(-1/2): 146 Läufe
+   nicht fertig (300 s): 1 von 146; t_Ende 10/50/90 % 19.32/19.32/19.32, min 19.3181, max 19.3181
+   nicht fertig (Hochrechnung > 600 s, nach 20 s beendet): 145 von 146; t_Ende 10/50/90 % 0.5/0.5151/0.9513, min 0.5, max 1.29701
+   t = 1: 15 Läufe dort; a(t)/a(t0) 10/50/90 % 1.587/1.587/1.587; J(t)/J(t0) 1/1/1
+   t = 4: 1 Läufe dort; a(t)/a(t0) 10/50/90 % 4/4/4; J(t)/J(t0) 1/1/1
+   t = 16: 1 Läufe dort; a(t)/a(t0) 10/50/90 % 10.08/10.08/10.08; J(t)/J(t0) 1/1/1
+   Schritte Median 4.51e+06, max 7.05e+07; Laufzeit Median 20 s, max 300 s; Normdrift max 4.22e-10; kleinstes J 4.738e-05
+   W(-1/2): 705736960 geprüfte Punkte (jeder akzeptierte Schritt aller 146 Läufe)
+     (I)   Verletzungen |R| > 1e-6 max(|Phi(t)|,|Phi(t0)|): 0; max |R|/max(|Phi|,|Phi0|) 3.59e-17; max |R| absolut 1.08e-13
+           strengere Maße (nur ausgewiesen): |R| > 1e-6 absolut an 0 Punkten; |R| > 1e-6 max(|linke|,|rechte Seite|) an 485 Punkten (max 2.71e-04)
+     (II)  Verletzungen |Phi - Phi0| > 4 max(1/F, 1/F0): 0; größtes Verhältnis zur Schranke 0.05157
+     (III) Verletzungen a^3 < (2t)^(1/k): 0; kleinstes a^3/(2t)^(1/k) 1507.38
+     |u^+Cu - J| max 2.73e-12, relativ zu J max 7.60e-09
+     Erhaltungsgröße E = J^(-2) + m (F konstant): max |E(t) - E(t0)| an 1545 Stützstellen 9.31e-10, relativ zu J0^(-2) 4.35e-16
+
+-- Volle 300 s ohne Hochrechnung (Kontrolle des vorzeitigen Abbruchs; je 4 vorzeitig beendete Starts, größtes J0) --
+  W(-1) Start 65 (J0 = 4.957e-04): nach 20-s-Abbruch t = 13.1837; mit 300 s: nicht fertig (300 s), t = 24.526, Punkte 63380480, Verletzungen I/II/III 0/0/0
+  W(-1) Start 64 (J0 = 4.895e-04): nach 20-s-Abbruch t = 13.5138; mit 300 s: nicht fertig (300 s), t = 23.7453, Punkte 64460544, Verletzungen I/II/III 0/0/0
+  W(-1) Start 132 (J0 = 4.882e-04): nach 20-s-Abbruch t = 14.1219; mit 300 s: nicht fertig (300 s), t = 19.8828, Punkte 61813504, Verletzungen I/II/III 0/0/0
+  W(-1) Start 57 (J0 = 4.863e-04): nach 20-s-Abbruch t = 12.0015; mit 300 s: nicht fertig (300 s), t = 16.8405, Punkte 59497216, Verletzungen I/II/III 0/0/0
+  W(-1/2) Start 32 (J0 = 1.288e-02): nach 20-s-Abbruch t = 19.3181; mit 300 s: nicht fertig (300 s), t = 16.5107, Punkte 59971328, Verletzungen I/II/III 0/0/0
+  W(-1/2) Start 30 (J0 = 1.131e-02): nach 20-s-Abbruch t = 1.18088; mit 300 s: nicht fertig (300 s), t = 12.3441, Punkte 65528832, Verletzungen I/II/III 0/0/0
+  W(-1/2) Start 20 (J0 = 1.115e-02): nach 20-s-Abbruch t = 1.29701; mit 300 s: nicht fertig (300 s), t = 11.69, Punkte 64552448, Verletzungen I/II/III 0/0/0
+  W(-1/2) Start 24 (J0 = 1.108e-02): nach 20-s-Abbruch t = 1.15751; mit 300 s: nicht fertig (300 s), t = 10.8606, Punkte 60855296, Verletzungen I/II/III 0/0/0
+
+== Zusatzkontrolle (ausgewiesen, nicht Teil des Kriteriums): 20 zufällige Starts mit orthonormalen Spalten und J0 > 0,1 (Saat 6481) ==
+  (Gauß-Matrix, Zeilen mit c = +1/4 um Faktor 4 verstärkt, dann QR) J0 min 0.344, max 0.453
+
+W(1): 20 Läufe
+   bis 32: 9 von 20; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   gefallen (J < 1e-8): 11 von 20; t_Ende 10/50/90 % 1.672/1.783/1.922, min 1.65947, max 2.0111
+   a(32)/a(t0) 10/50/90 % 0.2431/0.2462/0.2502, min 0.2424, max 0.253; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % -0.3166/-0.308/-0.3035
+   t = 1: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.7091/0.7365/0.7484; J(t)/J(t0) 0.7132/0.799/0.8383
+   t = 4: 9 Läufe dort; a(t)/a(t0) 10/50/90 % 0.4725/0.4769/0.4831; J(t)/J(t0) 0.8443/0.8675/0.9019
+   t = 16: 9 Läufe dort; a(t)/a(t0) 10/50/90 % 0.3005/0.3045/0.3125; J(t)/J(t0) 0.8686/0.9038/0.9767
+   t = 32: 9 Läufe dort; a(t)/a(t0) 10/50/90 % 0.2431/0.2462/0.2502; J(t)/J(t0) 0.9197/0.9555/1.003
+   Schritte Median 17.5, max 138; Laufzeit Median 0.00882 s, max 0.0222 s; Normdrift max 2.47e-11; kleinstes J 1.000e-08
+
+W(2): 20 Läufe
+   bis 32: 9 von 20; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   gefallen (J < 1e-8): 11 von 20; t_Ende 10/50/90 % 1.641/1.793/1.891, min 1.62446, max 2.09034
+   a(32)/a(t0) 10/50/90 % 0.4895/0.4918/0.4972, min 0.4875, max 0.5013; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % -0.1591/-0.1557/-0.1487
+   t = 1: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.844/0.8572/0.8673; J(t)/J(t0) 0.7232/0.7932/0.851
+   t = 4: 9 Läufe dort; a(t)/a(t0) 10/50/90 % 0.6766/0.6856/0.6951; J(t)/J(t0) 0.7674/0.8311/0.9021
+   t = 16: 9 Läufe dort; a(t)/a(t0) 10/50/90 % 0.5442/0.5488/0.5594; J(t)/J(t0) 0.8312/0.8741/0.9802
+   t = 32: 9 Läufe dort; a(t)/a(t0) 10/50/90 % 0.4895/0.4918/0.4972; J(t)/J(t0) 0.88/0.9059/0.9676
+   Schritte Median 29, max 178; Laufzeit Median 0.00942 s, max 0.029 s; Normdrift max 3.26e-10; kleinstes J 1.000e-08
+
+W(1/2): 20 Läufe
+   bis 32: 8 von 20; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   gefallen (J < 1e-8): 12 von 20; t_Ende 10/50/90 % 1.674/1.791/1.974, min 1.6618, max 1.98024
+   a(32)/a(t0) 10/50/90 % 0.06019/0.06166/0.06319, min 0.06013, max 0.06361; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % -0.6339/-0.6142/-0.602
+   t = 1: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.5016/0.5406/0.5644; J(t)/J(t0) 0.7105/0.795/0.848
+   t = 4: 8 Läufe dort; a(t)/a(t0) 10/50/90 % 0.2255/0.2326/0.2334; J(t)/J(t0) 0.8569/0.8973/0.9022
+   t = 16: 8 Läufe dort; a(t)/a(t0) 10/50/90 % 0.09199/0.09469/0.09886; J(t)/J(t0) 0.893/0.9325/0.9948
+   t = 32: 8 Läufe dort; a(t)/a(t0) 10/50/90 % 0.06019/0.06166/0.06319; J(t)/J(t0) 0.9451/0.9798/1.017
+   Schritte Median 23, max 140; Laufzeit Median 0.0114 s, max 0.0407 s; Normdrift max 1.51e-10; kleinstes J 1.000e-08
+
+Z: 20 Läufe
+   bis 32: 3 von 20; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   gefallen (J < 1e-8): 17 von 20; t_Ende 10/50/90 % 1.715/1.893/4.241, min 1.66953, max 8.87965
+   a(32)/a(t0) 10/50/90 % 0.141/0.1413/0.1583, min 0.141, max 0.1625; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % -0.3634/-0.3573/-0.3176
+   t = 1: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.7123/0.7339/0.7534; J(t)/J(t0) 0.7229/0.7906/0.8551
+   t = 4: 6 Läufe dort; a(t)/a(t0) 10/50/90 % 0.2496/0.343/0.4188; J(t)/J(t0) 0.1359/0.3253/0.5917
+   t = 16: 3 Läufe dort; a(t)/a(t0) 10/50/90 % 0.1745/0.1865/0.2208; J(t)/J(t0) 0.1707/0.2074/0.3506
+   t = 32: 3 Läufe dort; a(t)/a(t0) 10/50/90 % 0.141/0.1413/0.1583; J(t)/J(t0) 0.1795/0.1807/0.2558
+   Schritte Median 51.5, max 352; Laufzeit Median 0.0297 s, max 0.11 s; Normdrift max 6.75e-10; kleinstes J 1.000e-08
+
+W(-1): 20 Läufe
+   bis 32: 20 von 20; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   a(32)/a(t0) 10/50/90 % 4.959/5.607/6.504, min 4.718, max 7.401; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % 0.4157/0.4322/0.4553
+   t = 1: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 1.303/1.35/1.372; J(t)/J(t0) 0.7747/0.8135/0.9049
+   t = 4: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 2.226/2.477/2.639; J(t)/J(t0) 0.4354/0.5267/0.726
+   t = 16: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 3.816/4.1/4.864; J(t)/J(t0) 0.2781/0.465/0.576
+   t = 32: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 4.959/5.607/6.504; J(t)/J(t0) 0.2332/0.3631/0.5251
+   Schritte Median 476, max 632; Laufzeit Median 0.0182 s, max 0.0336 s; Normdrift max 1.73e-10; kleinstes J 5.318e-02
+   W(-1): 9742 geprüfte Punkte (jeder akzeptierte Schritt aller 20 Läufe)
+     (I)   Verletzungen |R| > 1e-6 max(|Phi(t)|,|Phi(t0)|): 0; max |R|/max(|Phi|,|Phi0|) 5.22e-10; max |R| absolut 2.70e-09
+           strengere Maße (nur ausgewiesen): |R| > 1e-6 absolut an 0 Punkten; |R| > 1e-6 max(|linke|,|rechte Seite|) an 0 Punkten (max 1.11e-07)
+     (II)  Verletzungen |Phi - Phi0| > 4 max(1/F, 1/F0): 0; größtes Verhältnis zur Schranke 0.233
+     (III) Verletzungen a^3 < (2t)^(1/k): 0; kleinstes a^3/(2t)^(1/k) 1.10326
+     |u^+Cu - J| max 1.66e-10, relativ zu J max 2.09e-09
+
+W(-1/2): 20 Läufe
+   bis 32: 20 von 20; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   a(32)/a(t0) 10/50/90 % 16.04/16.16/16.4, min 15.69, max 16.52; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % 0.6659/0.6666/0.6678
+   t = 1: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 1.584/1.599/1.62; J(t)/J(t0) 0.9698/0.9895/1.003
+   t = 4: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 3.995/4.033/4.082; J(t)/J(t0) 0.9701/0.9878/1.002
+   t = 16: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 10.05/10.17/10.39; J(t)/J(t0) 0.9556/0.987/1.004
+   t = 32: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 16.04/16.16/16.4; J(t)/J(t0) 0.9633/0.9848/0.9963
+   Schritte Median 3.84e+03, max 6.82e+03; Laufzeit Median 0.0312 s, max 0.061 s; Normdrift max 3.64e-14; kleinstes J 3.250e-01
+   W(-1/2): 82723 geprüfte Punkte (jeder akzeptierte Schritt aller 20 Läufe)
+     (I)   Verletzungen |R| > 1e-6 max(|Phi(t)|,|Phi(t0)|): 0; max |R|/max(|Phi|,|Phi0|) 2.02e-15; max |R| absolut 5.94e-15
+           strengere Maße (nur ausgewiesen): |R| > 1e-6 absolut an 0 Punkten; |R| > 1e-6 max(|linke|,|rechte Seite|) an 0 Punkten (max 7.73e-08)
+     (II)  Verletzungen |Phi - Phi0| > 4 max(1/F, 1/F0): 0; größtes Verhältnis zur Schranke 0.2593
+     (III) Verletzungen a^3 < (2t)^(1/k): 0; kleinstes a^3/(2t)^(1/k) 1.18696
+     |u^+Cu - J| max 6.99e-15, relativ zu J max 1.86e-14
+
+K(Q=1, lambda_H=1): 20 Läufe
+   bis 32: 20 von 20; t_Ende 10/50/90 % 32/32/32, min 32, max 32
+   a(32)/a(t0) 10/50/90 % 0.2434/0.2457/0.2503, min 0.2421, max 0.253; d ln a/d ln t auf [4, 32] (Fit) 10/50/90 % -0.3335/-0.3333/-0.3331
+   t = 1: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.7665/0.7738/0.7865; J(t)/J(t0) 0.9006/0.9266/0.9733
+   t = 4: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.4858/0.4918/0.501; J(t)/J(t0) 0.9172/0.9518/1.006
+   t = 16: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.3068/0.3094/0.3154; J(t)/J(t0) 0.9243/0.9478/1.004
+   t = 32: 20 Läufe dort; a(t)/a(t0) 10/50/90 % 0.2434/0.2457/0.2503; J(t)/J(t0) 0.9233/0.9488/1.003
+   Schritte Median 5.09e+04, max 8.4e+04; Laufzeit Median 0.235 s, max 0.371 s; Normdrift max 1.88e-12; kleinstes J 2.963e-01
+  K(Q=1) (nur Kontrolle zu E5, lambda_H = 1): g = 1/t^3 - 4 t/J^2; J bleibt laut Gleichung von null weg, a^3 = J/t <= 1/(2t).
+
+== Kontrollen ==
+rtol 1e-11 gegen 1e-9, 10 Läufe je Mitglied (W(1), W(2), W(1/2), Z: erste 10 Starts; W(-1), W(-1/2): die 10 fertigen mit größtem J0 aus S, sonst größtes J0):
+  W(1): gleiches Ende 10 von 10 (davon 1e-9 bis t = 32 fertig: 0); max rel. Abw. J an 741 gemeinsamen Stützstellen 9.80e-09; max |Delta t_Ende| bei Ereignissen 7.46e-12
+  W(2): gleiches Ende 10 von 10 (davon 1e-9 bis t = 32 fertig: 0); max rel. Abw. J an 633 gemeinsamen Stützstellen 1.55e-09; max |Delta t_Ende| bei Ereignissen 2.97e-12
+  W(1/2): gleiches Ende 10 von 10 (davon 1e-9 bis t = 32 fertig: 0); max rel. Abw. J an 720 gemeinsamen Stützstellen 3.27e-10; max |Delta t_Ende| bei Ereignissen 1.08e-11
+  Z: gleiches Ende 10 von 10 (davon 1e-9 bis t = 32 fertig: 0); max rel. Abw. J an 373 gemeinsamen Stützstellen 2.71e-09; max |Delta t_Ende| bei Ereignissen 1.30e-11
+  W(-1): gleiches Ende 10 von 10 (davon 1e-9 bis t = 32 fertig: 10); max rel. Abw. J an 1950 gemeinsamen Stützstellen 1.39e-10; max |Delta t_Ende| bei Ereignissen 0.00e+00
+     1e-11: Verletzungen I/II/III 0/0/0, |R| > 1e-6 absolut 0
+  W(-1/2): gleiches Ende 10 von 10 (davon 1e-9 bis t = 32 fertig: 0); max rel. Abw. J an 495 gemeinsamen Stützstellen 8.92e-12; max |Delta t_Ende| bei Ereignissen 0.00e+00
+     1e-11: Verletzungen I/II/III 0/0/0, |R| > 1e-6 absolut 0
+C-Integrator gegen scipy DOP853 in Python (direkt in t, rtol 1e-12), Starts S0, S1, S2 bei t = 0,6 (w<0: Zusatzstart G0 bei t = 0,6):
+  W(1) S0: Python finished t = 0.600: J = 6.7243155799e-04 (rel. Abw. 1.4e-12), m = 1.8917212431e-02 (abs. Abw. 4.0e-15)
+  W(1) S1: Python finished t = 0.600: J = 2.3773821135e-03 (rel. Abw. 7.8e-13), m = 3.8489267619e-02 (abs. Abw. 8.6e-15)
+  W(1) S2: Python finished t = 0.600: J = 4.2084496277e-03 (rel. Abw. 8.7e-13), m = 3.5925293202e-02 (abs. Abw. 1.8e-14)
+  W(2) S0: Python finished t = 0.600: J = 8.7271615424e-04 (rel. Abw. 1.1e-12), m = -1.8666201690e-02 (abs. Abw. 7.8e-14)
+  W(2) S1: Python finished t = 0.600: J = 2.7978590480e-03 (rel. Abw. 2.1e-12), m = -3.3096439532e-04 (abs. Abw. 1.9e-13)
+  W(2) S2: Python finished t = 0.600: J = 4.4774474819e-03 (rel. Abw. 1.6e-12), m = -5.7791648387e-03 (abs. Abw. 1.9e-13)
+  W(1/2) S0: Python finished t = 0.600: J = 6.2988136051e-04 (rel. Abw. 1.6e-12), m = 2.0306401661e-02 (abs. Abw. 1.6e-16)
+  W(1/2) S1: Python finished t = 0.600: J = 2.2910986673e-03 (rel. Abw. 6.3e-13), m = 4.1437216590e-02 (abs. Abw. 1.5e-15)
+  W(1/2) S2: Python finished t = 0.600: J = 4.1234020432e-03 (rel. Abw. 1.2e-12), m = 4.2235808716e-02 (abs. Abw. 3.2e-15)
+  Z S0: Python finished t = 0.600: J = 6.7661810884e-04 (rel. Abw. 2.6e-12), m = 1.8148353565e-02 (abs. Abw. 2.3e-14)
+  Z S1: Python finished t = 0.600: J = 2.3640173910e-03 (rel. Abw. 3.5e-12), m = 3.6770063903e-02 (abs. Abw. 3.5e-13)
+  Z S2: C-Lauf endet vor t = 0,6 (t = 0.5027, Singularität (Nenner von g wechselt Vorzeichen))
+  W(-1) G0: Python finished t = 0.600: J = 3.3112688615e-01 (rel. Abw. 3.2e-13), m = 6.3909695436e-01 (abs. Abw. 1.5e-12)
+  W(-1/2) G0: Python finished t = 0.600: J = 3.2985014364e-01 (rel. Abw. 1.1e-13), m = 8.5080519198e-02 (abs. Abw. 1.9e-12)
+
+== Gegenprobe-Starts ==
+S0: u0 [2,2] = (0.99911694673939155, 0); [3,1] = (1, 0); [9,2] = (-0.014694919637062875, -0.03936224174276691); J0 = 0.000441332
+S1: u0 [2,2] = (0.9962211661718603, 0); [3,1] = (1, 0); [9,2] = (-0.032397960297024693, -0.080583870841324151); J0 = 0.00188585
+S2: u0 [3,1] = (1, 0); [9,2] = (-0.076356292403161566, -0.082462564532272714); [11,2] = (0.99366475335557902, 0); J0 = 0.00315759
+G0: u0 [2,2] = (0.36235775447667362, 0); [3,1] = (1, 0); [9,2] = (0.71286281314580879, 0.60043606437693797); J0 = 0.217174
+G1: u0 [5,1] = (1, 0); [9,2] = (-0.48644859646317717, 0.83175245096331318); [13,2] = (0.26749882862458735, 0); J0 = 0.232111
+G2: u0 [7,1] = (1, 0); [9,2] = (-0.5825320057708574, -0.67446795393128556); [15,2] = (0.45359612142557731, 0); J0 = 0.198563
+S0_w1_J06 = 6.724315579924e-04
+S0_w1_m06 = 1.891721243098e-02
+S0_w1_J1 = 1.860299985342e-03
+S0_w1_m1 = 1.629377603302e-02
+S0_w2_J06 = 8.727161542392e-04
+S0_w2_m06 = -1.866620169017e-02
+S0_w2_J1 = 4.791069532122e-04
+S0_w2_m1 = 4.736650678859e-03
+S0_whalf_J06 = 6.298813605144e-04
+S0_whalf_m06 = 2.030640166116e-02
+S0_whalf_J1 = 1.244490242047e-03
+S0_whalf_m1 = 2.030301470894e-02
+S0_Z_J06 = 6.766181088462e-04
+S0_Z_m06 = 1.814835356522e-02
+# S0_Z: Singularität (Nenner von g wechselt Vorzeichen) bei t = 0.63917347
+S0_wm1_J06 = 4.413293349931e-04
+S0_wm1_m06 = -3.181137872826e-03
+S0_wm1_J1 = 4.413275103153e-04
+S0_wm1_m1 = -1.127697867833e-02
+# S0_wmhalf: nicht fertig (Hochrechnung > 600 s, nach 20 s beendet) bei t = 0.50004216
+S1_w1_J06 = 2.377382113489e-03
+S1_w1_m06 = 3.848926761853e-02
+S1_w1_J1 = 4.686542094432e-03
+S1_w1_m1 = 3.330757201774e-02
+S1_w2_J06 = 2.797859048045e-03
+S1_w2_m06 = -3.309643954381e-04
+S1_w2_J1 = 4.294253506113e-03
+S1_w2_m1 = -3.596916443645e-02
+S1_whalf_J06 = 2.291098667315e-03
+S1_whalf_m06 = 4.143721659041e-02
+S1_whalf_J1 = 3.434174215507e-03
+S1_whalf_m1 = 4.141611553192e-02
+S1_Z_J06 = 2.364017390990e-03
+S1_Z_m06 = 3.677006390314e-02
+# S1_Z: Singularität (Nenner von g wechselt Vorzeichen) bei t = 0.60637066
+S1_wm1_J06 = 1.885843948565e-03
+S1_wm1_m06 = 3.310851507935e-02
+S1_wm1_J1 = 1.885671853279e-03
+S1_wm1_m1 = -2.852782326067e-02
+# S1_wmhalf: nicht fertig (Hochrechnung > 600 s, nach 20 s beendet) bei t = 0.50340601
+S2_w1_J06 = 4.208449627738e-03
+S2_w1_m06 = 3.592529320187e-02
+S2_w1_J1 = 8.269218409256e-03
+S2_w1_m1 = 2.655746844689e-02
+S2_w2_J06 = 4.477447481909e-03
+S2_w2_m06 = -5.779164838909e-03
+S2_w2_J1 = 6.851833301692e-03
+S2_w2_m1 = -4.644227741858e-02
+S2_whalf_J06 = 4.123402043154e-03
+S2_whalf_m06 = 4.223580871607e-02
+S2_whalf_J1 = 7.104855581165e-03
+S2_whalf_m1 = 4.213342378850e-02
+# S2_Z: Singularität (Nenner von g wechselt Vorzeichen) bei t = 0.5027301
+S2_wm1_J06 = 3.157073301611e-03
+S2_wm1_m06 = -5.103753559137e-02
+S2_wm1_J1 = 3.156993669685e-03
+S2_wm1_m1 = -3.860735588974e-02
+S2_wmhalf_J06 = 3.157588289338e-03
+S2_wmhalf_m06 = -3.362483837646e-02
+# S2_wmhalf: nicht fertig (300 s) bei t = 0.75745181
+G0_w1_J06 = 2.112583854456e-01
+G0_w1_m06 = -7.760821022081e-02
+G0_w1_J1 = 1.469996291724e-01
+G0_w1_m1 = 4.974138449940e-02
+G0_w2_J06 = 2.112983190299e-01
+G0_w2_m06 = -8.465429981667e-02
+G0_w2_J1 = 1.470371844180e-01
+G0_w2_m1 = 4.594524459390e-02
+G0_whalf_J06 = 2.112911325804e-01
+G0_whalf_m06 = -8.544860814299e-02
+G0_whalf_J1 = 1.464730206995e-01
+G0_whalf_m1 = -2.205830717759e-02
+G0_Z_J06 = 2.113262607096e-01
+G0_Z_m06 = -9.083134144255e-02
+G0_Z_J1 = 1.466250617457e-01
+G0_Z_m1 = -2.756669981499e-02
+G0_wm1_J06 = 2.139609664357e-01
+G0_wm1_m06 = -2.392071486634e-01
+G0_wm1_J1 = 2.253251694911e-01
+G0_wm1_m1 = 5.982403923609e-02
+G0_wmhalf_J06 = 2.182269336342e-01
+G0_wmhalf_m06 = 9.171113213497e-02
+G0_wmhalf_J1 = 2.178360051629e-01
+G0_wmhalf_m1 = 1.627655677064e-02
+G1_w1_J06 = 2.311188026394e-01
+G1_w1_m06 = -1.103007087914e-01
+G1_w1_J1 = 1.813477201632e-01
+G1_w1_m1 = -1.808730644654e-02
+G1_w2_J06 = 2.311750091114e-01
+G1_w2_m06 = -1.114309381218e-01
+G1_w2_J1 = 1.815983331173e-01
+G1_w2_m1 = -2.229476274435e-02
+G1_whalf_J06 = 2.311460734694e-01
+G1_whalf_m06 = -1.115203622098e-01
+G1_whalf_J1 = 1.812401308898e-01
+G1_whalf_m1 = -6.122753855018e-02
+G1_Z_J06 = 2.312150727589e-01
+G1_Z_m06 = -1.127366613847e-01
+G1_Z_J1 = 1.817143878350e-01
+G1_Z_m1 = -7.581387045591e-02
+G1_wm1_J06 = 2.328323957937e-01
+G1_wm1_m06 = -8.974610962981e-02
+G1_wm1_J1 = 2.364590404322e-01
+G1_wm1_m1 = -2.288193198746e-04
+G1_wmhalf_J06 = 2.328848877486e-01
+G1_wmhalf_m06 = 8.245424077269e-03
+G1_wmhalf_J1 = 2.327180469896e-01
+G1_wmhalf_m1 = -1.820149729316e-02
+G2_w1_J06 = 2.002651237741e-01
+G2_w1_m06 = 1.466166917751e-01
+G2_w1_J1 = 1.724394333140e-01
+G2_w1_m1 = 1.934883542485e-01
+G2_w2_J06 = 2.002035253313e-01
+G2_w2_m06 = 1.490079442822e-01
+G2_w2_J1 = 1.717677060857e-01
+G2_w2_m1 = 1.994431443145e-01
+G2_whalf_J06 = 2.001819498283e-01
+G2_whalf_m06 = 1.497482974630e-01
+G2_whalf_J1 = 1.699732380312e-01
+G2_whalf_m1 = 1.736156210221e-01
+G2_Z_J06 = 2.001347120424e-01
+G2_Z_m06 = 1.514454523736e-01
+G2_Z_J1 = 1.692194691959e-01
+G2_Z_m1 = 1.701151547993e-01
+G2_wm1_J06 = 1.977327169377e-01
+G2_wm1_m06 = 1.248558210898e-01
+G2_wm1_J1 = 1.904499560304e-01
+G2_wm1_m1 = -1.669291584072e-01
+G2_wmhalf_J06 = 1.986239140986e-01
+G2_wmhalf_m06 = 1.736311435385e-01
+G2_wmhalf_J1 = 1.986238911801e-01
+G2_wmhalf_m1 = 1.736252939921e-01
+
+Gesamtlaufzeit 3884 s
+
+== Nachtrag (nachträglich, ohne Kriterium) ==
+Zum Abschnitt 'Volle 300 s': Die Angabe 'nach 20-s-Abbruch' trifft nur auf die W(-1/2)-Starts 30, 20, 24 zu; die vier W(-1)-Starts und
+W(-1/2)-Start 32 hatten schon im Hauptlauf Ende 'nicht fertig (300 s)'. Im Abschnitt 'C-Integrator gegen scipy' ist 'G0' der erste dichte
+Zusatzstart (Saat 6481), nicht der dünn besetzte Gegenprobe-Start G0.
+  W(-1) Start 17 (J0 = 3.302e-04): Hauptlauf nach 20 s beendet bei t = 0.564077; mit 300 s: nicht fertig (300 s), t = 2.29664, Punkte 55924480, Verletzungen I/II/III 0/0/0
+  W(-1) Start 142 (J0 = 2.934e-04): Hauptlauf nach 20 s beendet bei t = 0.53253; mit 300 s: nicht fertig (300 s), t = 1.70662, Punkte 57051648, Verletzungen I/II/III 0/0/0
+  W(-1) Start 67 (J0 = 2.843e-04): Hauptlauf nach 20 s beendet bei t = 0.541683; mit 300 s: nicht fertig (300 s), t = 1.67271, Punkte 59749120, Verletzungen I/II/III 0/0/0
+  W(-1) Start 145 (J0 = 2.536e-04): Hauptlauf nach 20 s beendet bei t = 0.534319; mit 300 s: nicht fertig (300 s), t = 1.32174, Punkte 60484352, Verletzungen I/II/III 0/0/0
