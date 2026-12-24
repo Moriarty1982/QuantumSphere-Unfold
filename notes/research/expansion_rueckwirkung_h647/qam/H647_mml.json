@@ -1,0 +1,736 @@
+{
+ "id": "htest_h647",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H647",
+  "files": [
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/Ergebnis_H647_Expansion_Rueckwirkung.md",
+    "role": "ergebnis",
+    "sha256": "ce4b18dd195c45fd4b8bd6184403409ddc89e3be630d8c88b828825b0ac072a2"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/Vorab_H647_Expansion_Rueckwirkung.md",
+    "role": "vorab",
+    "sha256": "58abd792735117a708bac32642db2c75080da0cb8f22a08c1855d15d3c2cb622"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/k922_bild.py",
+    "role": "script",
+    "sha256": "ef9a27860428cb00b77a490fa902e49a8def7348c849782f246b467eed1b7016"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/k922_daten.json",
+    "role": "output",
+    "sha256": "667c5c8a08296ef1d0dd673173de00d83615106ce1a03e96bd9c0c8e049f3267"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/k922_expansion_rueckwirkung.py",
+    "role": "script",
+    "sha256": "00bb8b08a1b3de7f2d3ce8885dcd113943ea9ec172da9ab9bcdc42a8e1ab0656"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+    "role": "output",
+    "sha256": "8fa6f65bca592779cc8e60135ea2fff61df9f0cb6f5deebd74d06105ae05e8e8"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/k922b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "4dfacbd7acf0e143604fb7e23e37dfc23e78b00bad0bdc0fe5d3c14623d7ab46"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "4e2dc6b3900d26b053853fbd4f1ef2ea321cbad13597cb5fb7b585c740975b18"
+   },
+   {
+    "path": "notes/research/expansion_rueckwirkung_h647/vergleich.json",
+    "role": "output",
+    "sha256": "3b7ab01fcc3526da0a957c4433d8e32f8f083165ce6a920d4caf7a337a146c62"
+   }
+  ],
+  "compare": [
+   {
+    "name": "S0_qm1_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_qm1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_qm1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_qm1_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_qm1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_qm1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_qm1_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_qm1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_qm1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_qm1_J64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_qm1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_qm1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_qm1_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_qm1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_qm1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_qm1_A64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_qm1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_qm1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q1_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q1_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q1_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q1_J64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q1_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q1_A64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q3_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q3_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q3_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q3_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q3_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q3_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q3_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q3_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q3_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_q3_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_q3_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_q3_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_qm1_tE",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S0_qm1_tE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S0_qm1_tE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_qm1_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_qm1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_qm1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_qm1_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_qm1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_qm1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_qm1_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_qm1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_qm1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_qm1_J64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_qm1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_qm1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_qm1_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_qm1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_qm1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_qm1_A64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_qm1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_qm1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q1_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q1_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q1_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q1_J64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q1_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q1_A64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q3_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q3_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q3_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q3_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q3_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q3_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q3_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q3_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q3_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_q3_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_q3_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_q3_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_qm1_tE",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S1_qm1_tE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S1_qm1_tE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_qm1_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_qm1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_qm1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_qm1_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_qm1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_qm1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_qm1_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_qm1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_qm1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_qm1_J64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_qm1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_qm1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_qm1_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_qm1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_qm1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_qm1_A64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_qm1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_qm1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q1_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q1_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q1_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q1_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q1_J64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q1_J64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q1_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q1_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q1_A64",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q1_A64 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q3_J1",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q3_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q3_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q3_J4",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q3_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q3_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q3_J16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q3_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q3_J16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_q3_A16",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_q3_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_q3_A16 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_qm1_tE",
+    "main": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922_out.txt",
+     "pattern": "(?m)^S2_qm1_tE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/expansion_rueckwirkung_h647/k922b_out.txt",
+     "pattern": "(?m)^S2_qm1_tE = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/expansion_rueckwirkung_h647/Ergebnis_H647_Expansion_Rueckwirkung.md": "eb14b58",
+    "notes/research/expansion_rueckwirkung_h647/Vorab_H647_Expansion_Rueckwirkung.md": "24f9b28",
+    "notes/research/expansion_rueckwirkung_h647/k922_bild.py": "eb14b58",
+    "notes/research/expansion_rueckwirkung_h647/k922_daten.json": "eb14b58",
+    "notes/research/expansion_rueckwirkung_h647/k922_expansion_rueckwirkung.py": "eb14b58",
+    "notes/research/expansion_rueckwirkung_h647/k922_out.txt": "eb14b58",
+    "notes/research/expansion_rueckwirkung_h647/k922b_gegenprobe.wl": "eb14b58",
+    "notes/research/expansion_rueckwirkung_h647/k922b_out.txt": "eb14b58",
+    "notes/research/expansion_rueckwirkung_h647/vergleich.json": "eb14b58"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}

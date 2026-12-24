@@ -320,3 +320,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 24.12.2026, v5-r162.** H645 (k920) als Runde v5-r162 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel, in der Sache trägt der Satz). Der Satz zur Sperre der Rückwirkung im OP5-Sonden-Lauf ist eine Aussage über das Vergleichsmodell ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 24.12.2026, v5-r163.** H646 (k921) als Runde v5-r163 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Die Energie-Identität der Rückwirkung und der Grund, warum J nicht unter den Startwert fällt, sind Aussagen über das Vergleichsmodell ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 24.12.2026, v5-r164.** H647 (k922) als Runde v5-r164 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Dass die Expansion unter der Rückwirkung nicht anhält, ist eine Aussage über das Vergleichsmodell ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.

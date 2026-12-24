@@ -69,6 +69,7 @@ Auf GitHub unter `notes/research/v4_10_0_r71/llm/`, lokal unter `llm/`.
 - Nächster Schritt war: ϑ-Eichung, dann ein Involutions- bzw. Cartan-Test (erledigt, siehe unten).
 
 ## Bereits beantwortet (vor neuen Hypothesen prüfen)
+- **Hält die Expansion unter der Rückwirkung an (H647, v5-r164):** nein. Unter a³ = λJ/t ist e^{−8λ}t₀/t ≤ a³(t)/a³(t₀) ≤ e^{8λ}t₀/t (bewiesen), a fällt genau wie t^{−1/3}; im Lauf endet die erste Expansion bei t ≈ 1,05 (141 von 141, 0,09 e-Falten im Median). Im Mittel wachsendes a gibt es in der Familie a³ = λJ/f nur mit fallendem f, einer neuen Setzung ohne Grund im Bestand; kein Wert für Λ, OP5 offen.
 - **Warum J unter der Rückwirkung nicht unter J(t₀) fällt (H646, v5-r163):** bewiesen ist d ln J/dt = −(λ/f) d⟨M₀⟩/dt und für wachsendes f |ln J − ln J₀| ≤ 2λ‖M₀‖N²/f(t₀) (im Lauf 8λ, J → J_∞ > 0, letzteres nachträglich); der Grund für J ≥ J₀ (früh wachsende Kopplung f = t und Startauswahl H > 0, ä > 0) ist numerisch belegt, nicht bewiesen; für beliebige Starts ist J ≥ J₀ falsch.
 - **Sperre der Rückwirkung a³ = λJ/t (H645, v5-r162):** im Sonden-Lauf ist bewiesen, dass J unter g = f(t)/(λJ) nie null erreicht, für jedes λ > 0 (sehr grobe Schranke); Rückwirkung und λ bleiben gesetzt, kein Wert für Λ; die „2 Läufe 0“ aus H538 bei gemeinsamem λ waren Numerik des steifen Lösers.
 - **Ebenen Π₀ (raumartig) und Π₁ (zeitartig):**

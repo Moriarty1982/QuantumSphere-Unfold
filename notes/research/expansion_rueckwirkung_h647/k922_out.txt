@@ -1,0 +1,239 @@
+H647 / k922: Expansion unter der Rückwirkung
+Freier Arbeitsspeicher vor dem Lauf: verfügbar 16.06 GB, frei 16.03 GB; 4 Prozesse, OMP_NUM_THREADS = 1
+t0 = 0.5; bis t = 64; rtol 1e-9, atol 1e-12; DOP853; q = -1 in theta, q = 0 und ohne Rückwirkung in t, q = 1, 3 in sigma mit s = ln J (t-Löser scheiterte dort, s. Kopf); Abtastung dt <= 0.002; Grenze 300 s je Lauf
+Saat 647, Gruppe S (hitsC, Klasse B, e8): 141 Starts; J0 min 4.596e-06, Median 3.626e-03, max 1.293e-02
+
+== Abschluss der Läufe ==
+q=-1 (f=t): bis t = 64 fertig 141 von 141; Abbrüche 0
+   Schritte Median 7579, max 13193; Laufzeit Median 2.8 s, max 6.8 s; größter Abtastabstand 0.001849; kleinstes ln(J/J0) 0; max |u^+Cu - e^s| 0.0e+00
+q=0: bis t = 64 fertig 141 von 141; Abbrüche 0
+   Schritte Median 629, max 940; Laufzeit Median 0.4 s, max 0.6 s; größter Abtastabstand 0.0016; kleinstes ln(J/J0) -1.752; max |u^+Cu - e^s| 0.0e+00
+q=1: bis t = 64 fertig 141 von 141; Abbrüche 0
+   Schritte Median 1643, max 2172; Laufzeit Median 1.0 s, max 1.7 s; größter Abtastabstand 0.003086; kleinstes ln(J/J0) -302.6; max |u^+Cu - e^s| 1.9e-08
+q=3: bis t = 64 fertig 141 von 141; Abbrüche 0
+   Schritte Median 3957, max 5850; Laufzeit Median 2.3 s, max 4.0 s; größter Abtastabstand 0.002716; kleinstes ln(J/J0) -3.292e+06; max |u^+Cu - e^s| 2.5e-08
+ohne Rückwirkung: erste Nullstelle von H gefunden in 141 von 141; Abbrüche 0
+   Schritte Median 8, max 11; Laufzeit Median 0.0 s, max 0.0 s; größter Abtastabstand 0.0016; kleinstes ln(J/J0) 0; max |u^+Cu - e^s| 0.0e+00
+
+== Kriterien (Wortlaut Vorab) ==
+b1: PASS  (f = t: t_E < 64 in 141 von 141 Läufen; t_E min 0.6118, max 1.4161; Schwelle: alle)
+b2: PASS  (f = t: a(64) < a(t0) in 141 von 141 = 100.00 %; a(64)/a0 min 0.2250, max 0.8727; Schwelle mindestens 80 %)
+b3: PASS  (f = t: Median max ln(a/a0) = 0.0907 e-Falten; min 0.0006, max 0.7886; Schwelle Median < 1)
+b4: ohne Kriterium: Median t_E mit Rückwirkung 1.0512 (141 Läufe), ohne Rückwirkung 0.9408 (141 Läufe); Verhältnis 1.1173 ('verlängert' ab 1,5: nein)
+    Verhältnis t_E(mit)/t_E(ohne) je Start 10/50/90 %: 1.05/1.092/1.165
+c1: PASS  (a(64) > a(t0): q = 1 141 von 141 = 100.00 %, q = 3 141 von 141 = 100.00 %; Schwelle je mindestens 90 %)
+c2: PASS  (q = 3: mindestens 3 Vorzeichenwechsel von H auf (t0, 64] in 141 von 141 = 100.00 %; Zahl min 57, Median 74, max 115; Schwelle mindestens 90 %)
+c3: PASS  (q = 3 auf [32, 64]: Median min a^3/a0^3 = 10^(-6.4945e+05) (Schwelle < 1e3: PASS), Median max a^3/a0^3 = 10^(6.6521) = 4.488e+06 (Schwelle > 1e4: PASS))
+    q = 3: log10 min a^3/a0^3 10/50/90 % -1.028e+06/-6.495e+05/-3.603e+05; max a^3/a0^3 10/50/90 % 2.576e+06/4.488e+06/8.584e+06; a(64)/a0 77.02/136/179.9; ln(a(64)/a0) 4.344/4.913/5.192
+    q = 3: Läufe mit min a^3/a0^3 < 1e3: 141, mit max > 1e4: 141 von 141
+    q = 1: a(64)/a0 10/50/90 % 3.102/5.174/7.468
+q = 0 (ohne Kriterium): min a(t)/a0 je Lauf: Median 0.7106, kleinstes 0.5577; max a(t)/a0 je Lauf: Median 1.4853, größtes 3.0846; a(64)/a0 0.8752/1.24/1.709
+
+== Zusatzgrößen (ohne Kriterium) ==
+q=-1 (f=t): t_E 10/50/90 % 0.8066/1.051/1.335 (141 von 141); Zeitanteil H > 0 auf [t0, 64] 10/50/90 % 0.4644/0.5034/0.5212; Vorzeichenwechsel von H: Median 1213, min 73, max 2092
+q=0: t_E 10/50/90 % 1.262/1.41/1.555 (141 von 141); Zeitanteil H > 0 auf [t0, 64] 10/50/90 % 0.5001/0.5044/0.5099; Vorzeichenwechsel von H: Median 59, min 53, max 66
+q=1: t_E 10/50/90 % 1.52/1.616/1.702 (141 von 141); Zeitanteil H > 0 auf [t0, 64] 10/50/90 % 0.511/0.5135/0.5169; Vorzeichenwechsel von H: Median 75, min 43, max 110
+q=3: t_E 10/50/90 % 1.787/1.827/1.871 (141 von 141); Zeitanteil H > 0 auf [t0, 64] 10/50/90 % 0.5304/0.5338/0.5369; Vorzeichenwechsel von H: Median 74, min 57, max 115
+ohne Rückwirkung: t_E 10/50/90 % 0.7582/0.9408/1.21
+q=1: |ln J - ln J0| / [4 lambda (2/f(t) - 1/f(t0))] an den Prüfpunkten, größtes 5.1415e-03
+q=3: |ln J - ln J0| / [4 lambda (2/f(t) - 1/f(t0))] an den Prüfpunkten, größtes 1.0205e-03
+f = t: a^3(64)*64/(a^3(t0)*t0) = J(64)/J0, 10/50/90 % 1.733/2.522/7.748; min 1.4587, max 85.0800
+f = t: max ln(a/a0)/(8 lambda/3) größtes 2.1528e-03; lambda 10/50/90 % 7.167/17.24/216.2
+
+== Kontrollen ==
+Normdrift q=-1 (f=t): max |N^2(t) - N^2(t0)| = 2.26e-07
+Normdrift q=0: max |N^2(t) - N^2(t0)| = 2.71e-08
+Normdrift q=1: max |N^2(t) - N^2(t0)| = 1.66e-07
+Normdrift q=3: max |N^2(t) - N^2(t0)| = 3.72e-08
+Normdrift ohne Rückwirkung: max |N^2(t) - N^2(t0)| = 5.86e-10
+rtol 1e-11 gegen 1e-9, 10 Läufe (die ersten 10 aus S) je Modus:
+  q=-1 (f=t): gleiche Entscheidungen 10 von 10; max |Delta t_E| 9.64e-11; Abbrüche 0; max rel. Abw. J(64) 1.14e-06; gleiche Zahl der H-Wechsel 9 von 10
+  q=0: gleiche Entscheidungen 10 von 10; max |Delta t_E| 9.69e-11; Abbrüche 0; max rel. Abw. J(64) 1.03e-06; gleiche Zahl der H-Wechsel 10 von 10
+  q=1: gleiche Entscheidungen 10 von 10; max |Delta t_E| 3.66e-10; Abbrüche 0; max rel. Abw. J(64) 3.57e-03; gleiche Zahl der H-Wechsel 10 von 10
+  q=3: gleiche Entscheidungen 10 von 10; max |Delta t_E| 4.57e-09; Abbrüche 0; max rel. Abw. J(64) 9.62e-03; gleiche Zahl der H-Wechsel 10 von 10
+  ohne Rückwirkung: gleiche Entscheidungen 10 von 10; max |Delta t_E| 7.19e-11; Abbrüche 0
+Identität H646 Punkt 3 an t = 1, 4, 16, 64 (alle Läufe aus S):
+  q=-1 (f=t): 564 Punkte; abs <= 1e-6 oder rel <= 1e-4 (Maß wie k921): 564; max abs 1.23e-07; max rel 3.31e-07
+  q=0: 564 Punkte; abs <= 1e-6 oder rel <= 1e-4 (Maß wie k921): 564; max abs 3.29e-07; max rel 1.81e-06
+  q=1: 564 Punkte; abs <= 1e-6 oder rel <= 1e-4 (Maß wie k921): 564; max abs 7.98e-06; max rel 1.62e-07
+  q=3: 564 Punkte; abs <= 1e-6 oder rel <= 1e-4 (Maß wie k921): 564; max abs 1.08e-03; max rel 1.03e-08
+Saat 646, f = t, bis t = 32: 124 Läufe, Unterschreitungen von J0 (J < J0(1 - 1e-6)): 0; Abbrüche 0; fertig 124; kleinstes J/J0 1.000000
+
+== Gegenprobe-Starts (Hauptlauf rtol 1e-9) ==
+S0: u0 [2,2] = (0.99270132666708166, 0); [3,1] = (1, 0); [9,2] = (-0.06007009087713127, -0.10457370709422742)
+S0_qm1_J1 = 9.059514491968e-03
+S0_qm1_A1 = 1.557251638253e-01
+S0_qm1_J4 = 9.893493348789e-03
+S0_qm1_A4 = 4.251513350719e-02
+S0_qm1_J16 = 9.409048499606e-03
+S0_qm1_A16 = 1.010833431210e-02
+S0_qm1_J64 = 9.266281741618e-03
+S0_qm1_A64 = 2.488739261953e-03
+S0_qm1_tE = 1.091799805936e+00
+S0_q1_J1 = 8.286135188821e-03
+S0_q1_A1 = 5.697257886842e-01
+S0_q1_J4 = 5.375305041996e-03
+S0_q1_A4 = 1.478348993679e+00
+S0_q1_J16 = 3.954362576136e-04
+S0_q1_A16 = 4.350211115014e-01
+S0_q1_J64 = 2.133014300140e-03
+S0_q1_A64 = 9.386152471655e+00
+S0_q3_J1 = 7.751601564074e-03
+S0_q3_A1 = 2.131892475332e+00
+S0_q3_J4 = 2.623159185104e-04
+S0_q3_A4 = 4.617197750093e+00
+S0_q3_J16 = 5.297205585102e-04
+S0_q3_A16 = 5.967337911800e+02
+S0_q3_J64 = 3.300026183245e-03
+S0_q3_A64 = 2.379201158721e+05
+S1: u0 [2,2] = (0.9908046761269983, 0); [3,1] = (1, 0); [9,2] = (-0.072898830792709174, -0.11398181536512694)
+S1_qm1_J1 = 1.076530825639e-02
+S1_qm1_A1 = 1.470180967423e-01
+S1_qm1_J4 = 1.092450264129e-02
+S1_qm1_A4 = 3.729803986859e-02
+S1_qm1_J16 = 1.060074929588e-02
+S1_qm1_A16 = 9.048173240869e-03
+S1_qm1_J64 = 1.073480508926e-02
+S1_qm1_A64 = 2.290648836312e-03
+S1_qm1_tE = 1.047710985282e+00
+S1_q1_J1 = 9.942047002718e-03
+S1_q1_A1 = 5.431004085533e-01
+S1_q1_J4 = 6.390669222768e-03
+S1_q1_A4 = 1.396402597922e+00
+S1_q1_J16 = 2.237378447641e-03
+S1_q1_A16 = 1.955526701767e+00
+S1_q1_J64 = 6.068134368949e-03
+S1_q1_A64 = 2.121482630871e+01
+S1_q3_J1 = 9.360693223121e-03
+S1_q3_A1 = 2.045372069727e+00
+S1_q3_J4 = 4.052440671321e-04
+S1_q3_A4 = 5.667100940173e+00
+S1_q3_J16 = 7.877100653521e-03
+S1_q3_A16 = 7.050024913285e+03
+S1_q3_J64 = 4.202583407817e-03
+S1_q3_A64 = 2.407246546443e+05
+S2: u0 [2,2] = (0.99164651236613122, 0); [3,1] = (1, 0); [9,2] = (-0.077810872800040495, -0.10287206902840167)
+S2_qm1_J1 = 1.031043000543e-02
+S2_qm1_A1 = 1.549304180753e-01
+S2_qm1_J4 = 1.027288823714e-02
+S2_qm1_A4 = 3.859157349844e-02
+S2_qm1_J16 = 9.969688279036e-03
+S2_qm1_A16 = 9.363139875942e-03
+S2_qm1_J64 = 9.977014938060e-03
+S2_qm1_A64 = 2.342505196623e-03
+S2_qm1_tE = 1.032279991069e+00
+S2_q1_J1 = 9.648473093123e-03
+S2_q1_A1 = 5.799338996795e-01
+S2_q1_J4 = 5.975896466698e-03
+S2_q1_A4 = 1.436755809366e+00
+S2_q1_J16 = 8.030034465082e-04
+S2_q1_A16 = 7.722488989833e-01
+S2_q1_J64 = 1.078962358907e-02
+S2_q1_A64 = 4.150555006128e+01
+S2_q3_J1 = 9.163690796958e-03
+S2_q3_A1 = 2.203181742042e+00
+S2_q3_J4 = 2.679589480925e-04
+S2_q3_A4 = 4.123140512773e+00
+S2_q3_J16 = 4.493558511955e-03
+S2_q3_A16 = 4.425172922417e+03
+S2_q3_J64 = 1.601259363245e-03
+S2_q3_A64 = 1.009209898252e+05
+
+== Nachkontrollen (nachträglich, ohne Kriterium) ==
+q=-1 (f=t): Anteil der t-Zeit auf [32, 64] mit a < a0, 10/50/90 % 1/1/1
+q=0: Anteil der t-Zeit auf [32, 64] mit a < a0, 10/50/90 % 0.04595/0.2235/0.2955
+q=1: Anteil der t-Zeit auf [32, 64] mit a < a0, 10/50/90 % 0.001461/0.004444/0.01091
+q=3: Anteil der t-Zeit auf [32, 64] mit a < a0, 10/50/90 % 2.55e-07/5.707e-07/1.167e-06
+Konvergenz an den Gegenprobe-Starts: rtol 1e-13 (Werte *_fein) gegen 1e-9:
+S0_qm1_J1_fein = 9.059514494121e-03
+S0_qm1_A1_fein = 1.557251638624e-01
+S0_qm1_J4_fein = 9.893493374918e-03
+S0_qm1_A4_fein = 4.251513361947e-02
+S0_qm1_J16_fein = 9.409048516696e-03
+S0_qm1_A16_fein = 1.010833433046e-02
+S0_qm1_J64_fein = 9.266289089846e-03
+S0_qm1_A64_fein = 2.488741235541e-03
+S0_qm1_tE_fein = 1.091799805880e+00
+S0_qm1: max rel. Abw. J (1e-9 gegen 1e-13) = 7.93e-07
+S0_q1_J1_fein = 8.286135187763e-03
+S0_q1_A1_fein = 5.697257886115e-01
+S0_q1_J4_fein = 5.375305029665e-03
+S0_q1_A4_fein = 1.478348990287e+00
+S0_q1_J16_fein = 3.954366567323e-04
+S0_q1_A16_fein = 4.350215505736e-01
+S0_q1_J64_fein = 2.133005499784e-03
+S0_q1_A64_fein = 9.386113746415e+00
+S0_q1: max rel. Abw. J (1e-9 gegen 1e-13) = 4.13e-06
+S0_q3_J1_fein = 7.751601564337e-03
+S0_q3_A1_fein = 2.131892475404e+00
+S0_q3_J4_fein = 2.623157355277e-04
+S0_q3_A4_fein = 4.617194529291e+00
+S0_q3_J16_fein = 5.297237001313e-04
+S0_q3_A16_fein = 5.967373302374e+02
+S0_q3_J64_fein = 3.300785758704e-03
+S0_q3_A64_fein = 2.379748785531e+05
+S0_q3: max rel. Abw. J (1e-9 gegen 1e-13) = 2.30e-04
+S1_qm1_J1_fein = 1.076530825685e-02
+S1_qm1_A1_fein = 1.470180967486e-01
+S1_qm1_J4_fein = 1.092450266939e-02
+S1_qm1_A4_fein = 3.729803996454e-02
+S1_qm1_J16_fein = 1.060074921567e-02
+S1_qm1_A16_fein = 9.048173172402e-03
+S1_qm1_J64_fein = 1.073481055094e-02
+S1_qm1_A64_fein = 2.290650001753e-03
+S1_qm1_tE_fein = 1.047710985249e+00
+S1_qm1: max rel. Abw. J (1e-9 gegen 1e-13) = 5.09e-07
+S1_q1_J1_fein = 9.942047000311e-03
+S1_q1_A1_fein = 5.431004084218e-01
+S1_q1_J4_fein = 6.390669178268e-03
+S1_q1_A4_fein = 1.396402588198e+00
+S1_q1_J16_fein = 2.237378839863e-03
+S1_q1_A16_fein = 1.955527044579e+00
+S1_q1_J64_fein = 6.068180875646e-03
+S1_q1_A64_fein = 2.121498890094e+01
+S1_q1: max rel. Abw. J (1e-9 gegen 1e-13) = 7.66e-06
+S1_q3_J1_fein = 9.360693223581e-03
+S1_q3_A1_fein = 2.045372069828e+00
+S1_q3_J4_fein = 4.052438855506e-04
+S1_q3_A4_fein = 5.667098400863e+00
+S1_q3_J16_fein = 7.877098827057e-03
+S1_q3_A16_fein = 7.050023278595e+03
+S1_q3_J64_fein = 4.202807969604e-03
+S1_q3_A64_fein = 2.407375175796e+05
+S1_q3: max rel. Abw. J (1e-9 gegen 1e-13) = 5.34e-05
+S2_qm1_J1_fein = 1.031043001176e-02
+S2_qm1_A1_fein = 1.549304181703e-01
+S2_qm1_J4_fein = 1.027288824963e-02
+S2_qm1_A4_fein = 3.859157354536e-02
+S2_qm1_J16_fein = 9.969688395669e-03
+S2_qm1_A16_fein = 9.363139985479e-03
+S2_qm1_J64_fein = 9.977016513178e-03
+S2_qm1_A64_fein = 2.342505566445e-03
+S2_qm1_tE_fein = 1.032279991043e+00
+S2_qm1: max rel. Abw. J (1e-9 gegen 1e-13) = 1.58e-07
+S2_q1_J1_fein = 9.648473078345e-03
+S2_q1_A1_fein = 5.799338987913e-01
+S2_q1_J4_fein = 5.975896419979e-03
+S2_q1_A4_fein = 1.436755798133e+00
+S2_q1_J16_fein = 8.030043882813e-04
+S2_q1_A16_fein = 7.722498046871e-01
+S2_q1_J64_fein = 1.078963804006e-02
+S2_q1_A64_fein = 4.150560565136e+01
+S2_q1: max rel. Abw. J (1e-9 gegen 1e-13) = 1.34e-06
+S2_q3_J1_fein = 9.163690797238e-03
+S2_q3_A1_fein = 2.203181742109e+00
+S2_q3_J4_fein = 2.679587512292e-04
+S2_q3_A4_fein = 4.123137483597e+00
+S2_q3_J16_fein = 4.493562067056e-03
+S2_q3_A16_fein = 4.425176423414e+03
+S2_q3_J64_fein = 1.601274227460e-03
+S2_q3_A64_fein = 1.009219266574e+05
+S2_q3: max rel. Abw. J (1e-9 gegen 1e-13) = 9.28e-06
+q = 1, 3: direkt in t mit J = u^+Cu (ohne sigma, ohne s = ln J) bis t = 1, rtol 1e-12, gegen den Hauptlauf:
+  S0 q = 1: Status finished, J(1) = 8.286135187763e-03, rel. Abw. zum Hauptlauf 1.28e-10
+  S0 q = 3: Status finished, J(1) = 7.751601564338e-03, rel. Abw. zum Hauptlauf 3.40e-11
+  S1 q = 1: Status finished, J(1) = 9.942047000311e-03, rel. Abw. zum Hauptlauf 2.42e-10
+  S1 q = 3: Status finished, J(1) = 9.360693223582e-03, rel. Abw. zum Hauptlauf 4.93e-11
+  S2 q = 1: Status finished, J(1) = 9.648473078345e-03, rel. Abw. zum Hauptlauf 1.53e-09
+  S2 q = 3: Status finished, J(1) = 9.163690797238e-03, rel. Abw. zum Hauptlauf 3.05e-11
+Gesamtlaufzeit 316 s
