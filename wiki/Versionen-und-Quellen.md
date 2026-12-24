@@ -306,3 +306,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (24.12.2026, v5-r163):** Die Companion-Runde v5-r163 (H646, Energie-Identität der Rückwirkung im OP5-Sonden-Lauf; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
 
 **Quellstand nach der Veröffentlichung (24.12.2026, v5-r164):** Die Companion-Runde v5-r164 (H647, hält die Expansion unter der Rückwirkung an; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
+
+**Quellstand nach der Veröffentlichung (24.12.2026, v5-r165):** Die Companion-Runde v5-r165 (H648, folgt die Rückwirkung aus der deklarierten Wirkung; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
