@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H652 (k927), Runde v5-r169 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Bestandssuche kleinere Modelle (Sonnet, Haiku); Runde und Buchführung Claude Sonnet (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H652 (Wahl des Autors: „OP5: Kompensator mit eigener Kinetik“) **trägt teilweise nach Wortlaut der Vorab-Regel** (a und b erfüllt, c und d nicht erfüllt). Teilweise blind (blind: partial). In keinem gerechneten Punkt eines Kern-Laufs J < 10⁻⁸ (numerisch belegt, nicht bewiesen; kleinstes min J/J₀ 0,217); fertig bis t = 8: 61,3 %, 74,5 %, 75,2 %, 87,6 %. Grenzfall μ → 0 nicht wie H650 (0,106 bei μ = 10⁻², 0,114 bei 10⁻³). Bestand legt die Kinetik nicht fest. Keine Expansion, kein Wert für Λ. Kein Mensch hat geprüft. Vorab f5755f3. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Einschränkungen:** Anteile „fertig“ hängen an der Zeitgrenze (150 s je Start; ein erster Lauf mit 60 s brach ab, dort 46,0 % in (½, 1)); Einzelbahnen spät nicht punktweise konvergiert (bis 4,1·10⁻²); Berichtigungen zur Vorab-Notiz (Spannungstensor, Skizze zur Sperre).
+- **Buchführung:** Bild `k927_bild.png`, Runde v5-r169 (`sec:v5-r169-compensator-kinetics-barrier`), Ordner `notes/research/v5_r169_kompensator_kinetik/`, Seed-Liste, AGENTS.md, Wiki. QAM-Akte und Quittung unter `notes/research/kompensator_kinetik_h652/qam/`: Status `guard` (1 Wertepaar `P2_A_J2` über der Toleranz, bleibt stehen). Zweig `claude/project-thread-2qz5lb`, ohne Pull Request und nicht gemergt. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H652, k927, v5-r169. **Nächste freie Nummern:** H653, k928, v5-r170 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 und OP5-Issue nachziehen.
+
 ## 24.12.2026 · H651 (k926), Runde v5-r168 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

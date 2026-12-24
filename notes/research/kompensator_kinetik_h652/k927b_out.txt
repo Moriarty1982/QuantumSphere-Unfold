@@ -1,0 +1,47 @@
+Ausgaben der Wolfram-Gegenprobe k927b. VON HAND aus den Antworten des Wolfram-Evaluators übertragen (Werte unverändert).
+Meldungen Symbol::undefined2 (neue globale Symbole) sind weggelassen.
+
+== Block 1 (symbolisch) ==
+T1 XX = -2 a^2 hd^2 (n1^2 + n2^2 + n3^2)/nn^2;  Rest gegen -2a^2|n|^2 hd^2/nn^2 = 0
+T2 zeitartig = 0
+T3 n^2 (null) = 0;  -(kc^2/4)XX = hd^2 kc^2/(2 nn^2)
+T4 T_mu nu = {{hd^2 kc^2/2, 0, 0, 0}, {0, -(hd^2 kc^2)/2, 0, 0}, {0, 0, hd^2 kc^2/2, 0}, {0, 0, 0, hd^2 kc^2/2}}
+H-Gl Rest = {0, 0, 0, 0}
+Sonde Rest = {0, 0}
+a-Gl Rest g = 0
+Bilanz Rest = 0
+Grenzfall Rest p_H = 0
+Grenzfall Rest g = 0     (zweiter Aufruf; im ersten Aufruf Power::infy, weil X schon als Matrix belegt war)
+Die N-Gleichung und die Konsistenz q' - 3 r b0 = a^3 f wurden in Wolfram nicht geprüft (nur SymPy).
+
+== Block 2 (numerisch) ==
+A = (lambda_H, mu) = (1/2, 1), B = (5, 1). Invarianz: d = 12, Rest 2.3e-16 (M), 5.6e-17 (C).
+P0_A_J06 = 0.010858597646023265
+P0_A_J1 = 0.012441680472572691
+P0_A_J2 = 0.006585024387219179
+P0_B_J06 = 0.013756553520229304
+P0_B_J1 = 0.0129021190075458
+P0_B_J2 = 0.012345280359986093
+P1_A_J06 = 0.013399833227845073
+P1_A_J1 = 0.013074378691736034
+P1_A_J2 = 0.00704482865011142
+P1_B_J06 = 0.013327692183968653
+P1_B_J1 = 0.0129531352561875
+P1_B_J2 = 0.012097670880584594
+P2_A_J06 = 0.010566819243494535
+P2_A_J1 = 0.01363102611728314
+P2_A_J2 = 0.007577709559715702
+P2_B_J06 = 0.012856822506830798
+P2_B_J1 = 0.011722482732288052
+P2_B_J2 = 0.011878785591562437
+
+== Schrittweitenkontrolle (A-Fälle, t = 2 hängt stark an h) ==
+P0_A J2: h = 1e-4: 0.00690074490784975 (nicht konvergiert, verworfen); h = 2.5e-5: 0.006584588803120949; h = 1.667e-5: 0.006585012347637505; h = 1e-5: 0.006585024387219179
+P1_A J2: h = 1.5e-5: 0.007044829032980004; h = 1e-5: 0.00704482865011142
+P2_A J2: h = 1.5e-5: 0.007577709368500433; h = 1e-5: 0.007577709559715702
+B-Fälle (P0_B): h = 1e-4 gegen 5e-5 rel. 1.0e-12.
+
+== Nicht gelaufen / verworfen ==
+NDSolve (ExplicitRungeKutta, PrecisionGoal 10) im vollen Raum: Zeitgrenze 60 s des Evaluators, kein Ergebnis.
+Ein RK4-Versuch mit h = 2e-5 gegen 4e-5: rel. Abweichung 0.19 (bei t = 2), verworfen.
+Ein Aufruf mit Namenskonflikt der With-Variable d: Fehlermeldung, keine Werte.
