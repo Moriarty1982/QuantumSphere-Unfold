@@ -1,0 +1,532 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "5d0280d8c6c79cd9e7700b0d5685618476cec45aa87fe093021cec8135f2d76e6a3060caa138d49f02d7d2a5af4de8f1eea7deb228ec99100b624956fa142224",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H650",
+  "files": [
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/Ergebnis_H650_Sperr_Potential_Bestand.md",
+    "role": "ergebnis",
+    "sha256": "d24a4d20aef0d517e9720098558dea2b57480ec6952b4a7796025d97ab49b69e",
+    "found": "d24a4d20aef0d517e9720098558dea2b57480ec6952b4a7796025d97ab49b69e"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/Vorab_H650_Sperr_Potential_Bestand.md",
+    "role": "vorab",
+    "sha256": "fc04062447fcd6541f5449234f11a26f18d76fdc01d6d583cc76542b7fee596f",
+    "found": "fc04062447fcd6541f5449234f11a26f18d76fdc01d6d583cc76542b7fee596f"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/k925_bild.py",
+    "role": "script",
+    "sha256": "4ec1ea85fe1eeac6e2a2c3ff7821b469c2e17261ba513f2c52b094a5686c002d",
+    "found": "4ec1ea85fe1eeac6e2a2c3ff7821b469c2e17261ba513f2c52b094a5686c002d"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/k925_daten.json",
+    "role": "output",
+    "sha256": "ac9cef382beceb8afae3215a55d75fd33e271839f28dc842f063a499d29bfe2f",
+    "found": "ac9cef382beceb8afae3215a55d75fd33e271839f28dc842f063a499d29bfe2f"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/k925_out.txt",
+    "role": "output",
+    "sha256": "18368dcbe88493bfc76be7333aa6c92fea47c73ac02c4b09720f187cff4377f5",
+    "found": "18368dcbe88493bfc76be7333aa6c92fea47c73ac02c4b09720f187cff4377f5"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/k925_sperr_potential.py",
+    "role": "script",
+    "sha256": "616fca3a4ea4bf62180b9695695fb67665d10755ca83e0ec03149d7777faa0fa",
+    "found": "616fca3a4ea4bf62180b9695695fb67665d10755ca83e0ec03149d7777faa0fa"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/k925b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e2172e17b06635c47dc3c9172330be769aab0e5ae1925da7a4a55e84951a3876",
+    "found": "e2172e17b06635c47dc3c9172330be769aab0e5ae1925da7a4a55e84951a3876"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/k925b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "8753c44054c61a7534f622a0db21c5a893807536f47f1ff2c2e5b874024beaf2",
+    "found": "8753c44054c61a7534f622a0db21c5a893807536f47f1ff2c2e5b874024beaf2"
+   },
+   {
+    "path": "notes/research/sperr_potential_bestand_h650/vergleich.json",
+    "role": "output",
+    "sha256": "cb65f22703cfaf39ecb29485a7a8b4f3027f59acc00f3f605224f4bad7d0ca97",
+    "found": "cb65f22703cfaf39ecb29485a7a8b4f3027f59acc00f3f605224f4bad7d0ca97"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt teilweise nach Wortlaut der Vorab-Regel (a und c erfüllt, b nicht entschieden, d nicht erfüllt). In der Sache:",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/sperr_potential_bestand_h650/Ergebnis_H650_Sperr_Potential_Bestand.md",
+   "blind": "partial",
+   "not_blind": [
+    "Kriterium a (Handrechnung vor der Vorab-Notiz)",
+    "die Sperre selbst (Bemerkung 4 aus H648)",
+    "die angesagten Kanäle „alle“",
+    "{1}",
+    "spurfrei und {C} in c",
+    "die Erwartung des Urteils"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "P0_c1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.351992017175e-02",
+    "cross": "0.01351992017177",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P0_c1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.354832946562e-02",
+    "cross": "0.01354832946587",
+    "difference": "2.500E-13",
+    "agree": true
+   },
+   {
+    "name": "P0_c1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.354015092541e-02",
+    "cross": "0.01354015092523",
+    "difference": "1.800E-13",
+    "agree": true
+   },
+   {
+    "name": "P0_c01_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.393978739878e-02",
+    "cross": "0.0139397873988",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P0_c01_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.364867699329e-02",
+    "cross": "0.01364867699328",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P0_c01_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.363933761694e-02",
+    "cross": "0.01363933761691",
+    "difference": "3.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P0_cm1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.351421962298e-02",
+    "cross": "0.013514219623",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P0_cm1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.349233978699e-02",
+    "cross": "0.01349233978713",
+    "difference": "1.400E-13",
+    "agree": true
+   },
+   {
+    "name": "P0_cm1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.350529170975e-02",
+    "cross": "0.01350529171065",
+    "difference": "9.000E-13",
+    "agree": true
+   },
+   {
+    "name": "P1_c1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.322386003710e-02",
+    "cross": "0.01322386003733",
+    "difference": "2.300E-13",
+    "agree": true
+   },
+   {
+    "name": "P1_c1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.323253301551e-02",
+    "cross": "0.01323253301604",
+    "difference": "5.300E-13",
+    "agree": true
+   },
+   {
+    "name": "P1_c1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.321635680911e-02",
+    "cross": "0.01321635680892",
+    "difference": "1.900E-13",
+    "agree": true
+   },
+   {
+    "name": "P1_c01_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.367179198179e-02",
+    "cross": "0.01367179198179",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "P1_c01_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.353207907310e-02",
+    "cross": "0.01353207907311",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P1_c01_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.331919413265e-02",
+    "cross": "0.01331919413273",
+    "difference": "8.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P1_cm1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.316617773664e-02",
+    "cross": "0.01316617773686",
+    "difference": "2.200E-13",
+    "agree": true
+   },
+   {
+    "name": "P1_cm1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.317158453012e-02",
+    "cross": "0.01317158453032",
+    "difference": "2.000E-13",
+    "agree": true
+   },
+   {
+    "name": "P1_cm1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.318539202601e-02",
+    "cross": "0.01318539202574",
+    "difference": "2.700E-13",
+    "agree": true
+   },
+   {
+    "name": "P2_c1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.294611054034e-02",
+    "cross": "0.01294611054036",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P2_c1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.295014622378e-02",
+    "cross": "0.01295014622381",
+    "difference": "3.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P2_c1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.293910918766e-02",
+    "cross": "0.01293910918908",
+    "difference": "1.420E-12",
+    "agree": true
+   },
+   {
+    "name": "P2_c01_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.339775466154e-02",
+    "cross": "0.01339775466156",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P2_c01_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.292279015087e-02",
+    "cross": "0.01292279015091",
+    "difference": "4.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P2_c01_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.305488113817e-02",
+    "cross": "0.01305488113837",
+    "difference": "2.000E-13",
+    "agree": true
+   },
+   {
+    "name": "P2_cm1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.293778836166e-02",
+    "cross": "0.01293778836169",
+    "difference": "3.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P2_cm1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.290996168103e-02",
+    "cross": "0.0129099616813",
+    "difference": "2.700E-13",
+    "agree": true
+   },
+   {
+    "name": "P2_cm1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.291000951570e-02",
+    "cross": "0.01291000951713",
+    "difference": "1.430E-12",
+    "agree": true
+   },
+   {
+    "name": "P3_c1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.278883862084e-02",
+    "cross": "0.01278883862106",
+    "difference": "2.200E-13",
+    "agree": true
+   },
+   {
+    "name": "P3_c1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.276806794363e-02",
+    "cross": "0.01276806794431",
+    "difference": "6.800E-13",
+    "agree": true
+   },
+   {
+    "name": "P3_c1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.276706997417e-02",
+    "cross": "0.01276706997609",
+    "difference": "1.920E-12",
+    "agree": true
+   },
+   {
+    "name": "P3_c01_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.320260740334e-02",
+    "cross": "0.01320260740336",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P3_c01_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.286118204097e-02",
+    "cross": "0.01286118204096",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P3_c01_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.285646452413e-02",
+    "cross": "0.01285646452413",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "P3_cm1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.274093900559e-02",
+    "cross": "0.01274093900583",
+    "difference": "2.400E-13",
+    "agree": true
+   },
+   {
+    "name": "P3_cm1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.273238186133e-02",
+    "cross": "0.01273238186134",
+    "difference": "1.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P3_cm1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.274478943111e-02",
+    "cross": "0.01274478943305",
+    "difference": "1.940E-12",
+    "agree": true
+   },
+   {
+    "name": "P4_c1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.259844814160e-02",
+    "cross": "0.0125984481418",
+    "difference": "2.000E-13",
+    "agree": true
+   },
+   {
+    "name": "P4_c1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.261612674548e-02",
+    "cross": "0.01261612674609",
+    "difference": "6.100E-13",
+    "agree": true
+   },
+   {
+    "name": "P4_c1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.262665942777e-02",
+    "cross": "0.0126266594273",
+    "difference": "4.700E-13",
+    "agree": true
+   },
+   {
+    "name": "P4_c01_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.305817044841e-02",
+    "cross": "0.01305817044843",
+    "difference": "2.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P4_c01_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.289016749511e-02",
+    "cross": "0.01289016749511",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "P4_c01_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.271842410103e-02",
+    "cross": "0.01271842410111",
+    "difference": "8.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P4_cm1_J06",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.257071837380e-02",
+    "cross": "0.01257071837395",
+    "difference": "1.500E-13",
+    "agree": true
+   },
+   {
+    "name": "P4_cm1_J1",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.260088680785e-02",
+    "cross": "0.01260088680778",
+    "difference": "7.000E-14",
+    "agree": true
+   },
+   {
+    "name": "P4_cm1_J2",
+    "rel": "1E-7",
+    "abs": "1E-9",
+    "main": "1.260057243555e-02",
+    "cross": "0.01260057243614",
+    "difference": "5.900E-13",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/sperr_potential_bestand_h650/Ergebnis_H650_Sperr_Potential_Bestand.md": "1840e92",
+    "notes/research/sperr_potential_bestand_h650/Vorab_H650_Sperr_Potential_Bestand.md": "e25ffc8",
+    "notes/research/sperr_potential_bestand_h650/k925_bild.py": "1840e92",
+    "notes/research/sperr_potential_bestand_h650/k925_daten.json": "1840e92",
+    "notes/research/sperr_potential_bestand_h650/k925_out.txt": "1840e92",
+    "notes/research/sperr_potential_bestand_h650/k925_sperr_potential.py": "1840e92",
+    "notes/research/sperr_potential_bestand_h650/k925b_gegenprobe.wl": "1840e92",
+    "notes/research/sperr_potential_bestand_h650/k925b_out.txt": "1840e92",
+    "notes/research/sperr_potential_bestand_h650/vergleich.json": "1840e92"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "4a9b1faf13f6598b8011149ee31174e944f44a615ca58cf082f1a2eba755570e31b029eeb0de56067716f36f3fde2ad33d5d094754859614edb708dff6d9cc45"
+}

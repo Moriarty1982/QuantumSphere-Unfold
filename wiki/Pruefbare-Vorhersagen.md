@@ -326,3 +326,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 24.12.2026, v5-r165.** H648 (k923) als Runde v5-r165 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel). Ob die Rückwirkung aus der deklarierten Wirkung folgt, ist eine Aussage über das Vergleichsmodell ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 24.12.2026, v5-r166.** H649 (k924) als Runde v5-r166 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel, in der Sache nur umbenannt). Ob der Turm der Kopien die Wahl hinter B4 festlegt, ist eine algebraische Aussage ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 24.12.2026, v5-r167.** H650 (k925) als Runde v5-r167 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel). Ob der Kompensator die Sperre im Vergleichsmodell trägt, ist eine Aussage ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.

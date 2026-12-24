@@ -1,0 +1,181 @@
+\clearpage
+\section*{v5-r167 Does the stock support the barrier of the OP5 probe run?}
+\addcontentsline{toc}{section}{v5-r167 Does the stock support the barrier of the OP5 probe run}
+\label{sec:v5-r167-compensator-barrier-stock}
+
+\paragraph{Purpose.}
+Test H650 follows the choice of the author of 24 December 2026 on the card ``OP5: check the barrier potential in the stock''.
+H648 (Section~\ref{sec:v5-r165-origin-of-feedback}) left two candidates that keep \(J\) of the OP5 probe run away from zero: (K)
+the compensator quartic \(-Na^3\lambda(\mathrm{tr}\,\Psi^\dagger\Psi)^2\), set there ``in the simplest form'' and noticed after the
+fact, and (L) a potential \(V=-X^0\sigma\ln\sigma/(\lambda\,\mathrm{tr}\,u^\dagger u)-1/(\kappa X^{0\,2})\) constructed
+backwards. This layer asks whether either of them is in the stock. It records the computation and the verdict as they stand. No
+new data enter, no row of the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r167 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r167.1: Question, stock form, derivation and criteria (H650)}
+\label{subsec:v5-r167-h650}
+
+\paragraph{Test H650 / v5-r167.1 (k925, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak sperr\_\allowbreak potential\_\allowbreak bestand\_\allowbreak h650/}; advance note commit e25ffc8, before every computation; 24 December 2026). Carries partially by the wording of the pre-registered rule (a and c met, b not decided, d not met).}
+
+\emph{Stock form.} The stock has the Heisenberg compensator as a Hermitian internal matrix field \(H\) with probe coupling
+\(\Omega=mI+\gamma H\) and penalty \(\lambda_H\mathrm{Tr}(H-\Lambda)^2\) (Section~\ref{v480:hc-collective-inertia}), with source
+\(S=\mathrm{Tr}_{\rm spin}[(1\otimes\eta_D)|\Psi\rangle\langle\Psi|]\). The OP5 action has a constant internal mass and exchange
+matrix \(M\) and no \(H\).
+
+\emph{Hypothesis.} In the declared OP5 action replace \(M\) by \(M+\gamma H\) and add the penalty \(-Na^3\lambda_H\mathrm{Tr}(H-\Lambda)^2\)
+(\(H\) without its own kinetic term, \(\Lambda\) constant). Then on the reduced branch (flat, homogeneous, upper \(\gamma^0\)
+eigenspace, \(u\) of size \(n\times2\) with \(u^\dagger u=s\,1_2\)):
+\[
+H=\Lambda-\frac{\gamma\,\rho}{2\lambda_Ha^3},\quad\rho=uu^\dagger;\qquad
+\mathrm{Tr}\,\rho^2=\mathrm{Tr}\,(u^\dagger u)^2=\tfrac12(\mathrm{tr}\,u^\dagger u)^2\ \text{ conserved};
+\]
+\[
+g=\frac{\rho_{\rm vac}}{X^0}+\frac{1}{\kappa (X^0)^3}+\frac{\gamma^2(\mathrm{tr}\,u^\dagger u)^2X^0}{8\lambda_HJ^2}.
+\]
+The added term in the probe equation is \(\gamma\Lambda\) (absorbed into \(M\)) plus a multiple of the identity on \(u\). With
+\(\rho_{\rm vac}=0\), \(N=1\), \(X^0=t\), \(\kappa=1\) this is \(g=1/t^3+c\,t/J^2\) with \(c=\gamma^2(\mathrm{tr}\,u^\dagger u)^2/(8\lambda_H)\).
+Remark 4 of \texttt{Beweis\_\allowbreak H648.\allowbreak md} then keeps \(1/J\) bounded for all times, for either sign of
+\(\lambda_H\).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (not blind, hand computation in the advance note) SymPy and Wolfram derive the formula for \(H\), the conservation
+of \(\mathrm{Tr}\,\rho^2\), the coupling \(g\) and the added term from the reduced action without inserting \(N=1\), \(X^0=t\)
+first; symbolic remainder 0 in both.
+\item[b.] (numbers blind) fresh seed 650, start selection as in k923, runs to \(t=32\) for \(c\in\{1,0.1,0.01,-1\}\): no run
+violates the bound of Remark 4 and, for every \(c\), at least 90\,\% of the runs reach \(t=32\). Control \(c=0\): \(J<10^{-8}\)
+in all runs.
+\item[c.] \(H\) restricted to a subspace \(\mathcal C\) of Hermitian matrices gives the quartic \(\|P_{\mathcal C}\rho\|^2\).
+Computed for all matrices, \(\{1\}\), traceless, \(\{C\}\), \(\{M\}\), \(\{1,C\}\), \(\{C,M\}\). Met if the stock form (all
+Hermitian matrices) gives the barrier, that is without a choice of channel.
+\item[d.] (blind) a passage sets the \(M\) of the OP5 probe action equal to \(\Omega=mI+\gamma H\) or puts the compensator with its
+penalty into the OP5 parent, and carries \(H\) there without kinetic term.
+\item[e.] (blind) a term of the form \(\sigma\ln\sigma\), or an entropy of the probe density, with prefactor \(X^0\) in the stock.
+\end{enumerate}
+Rule: holds if a, b, c and d are met; holds in part if a, b, c are met and d is not; only renamed if a is met but b or c is not;
+refuted if a is not met. Candidate L enters through e only. The advance note expected ``holds in part''.
+
+\subsection*{v5-r167.2: Results}
+\label{subsec:v5-r167-results}
+
+\paragraph{a: met (not blind).}
+SymPy 19 PASS, 0 FAIL; Wolfram remainder 0. Prefactor and sign as in the hand computation.
+
+\paragraph{b: not decided.}
+137 starts. No violation of the bound \(|1/J-1/J_0|\le24/|c|\) at any computed point. The exact integrator reaches \(t=32\) in only
+the fractions of the second column below; the threshold was 90\,\%. The computing run added an adiabatic approximation (``A'') for
+the unfinished runs and then reported 137 of 137. It was not in the advance note, at large \(c\) it leaves \(J\) practically
+frozen, and it is no independent check. It does not count. The closing line of \texttt{k925\_\allowbreak out.\allowbreak txt} reads
+``b: PASS'' under inclusion of A; the output file is left as it is and the note records b as not decided. Control \(c=0\):
+\(J<10^{-8}\) in 137 of 137 (median \(t=2.43\)).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrr}
+\(c\) & exact integrator reaches \(t=32\) & exact or approximation A (not counted for b)\\
+\hline
+\(1\) & 21 of 137 (15.3\,\%) & 137\\
+\(0.1\) & 71 of 137 (51.8\,\%) & 137\\
+\(0.01\) & 110 of 137 (80.3\,\%) & 137\\
+\(-1\) & 17 of 137 (12.4\,\%) & 137
+\end{tabular}
+\end{center}
+
+\paragraph{c: met.}
+For the full Hermitian form \(\|P\rho\|^2=\mathrm{Tr}\,\rho^2\) is conserved: a barrier without a choice of channel. Channels
+(at \(\gamma^2/\lambda_H\) as in the full case with \(c=1\)):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{llrr}
+channel \(\mathcal C\) & barrier & exact integrator to \(t=32\) & exact or A\\
+\hline
+all (stock form) & yes (announced) & 21 & 137\\
+\(\{1\}\) & yes (announced) & 70 & 137\\
+traceless & yes (announced) & 25 & 137\\
+\(\{C\}\) & no (announced) & \(J<10^{-8}\) in 137 & \\
+\(\{M\}\) & no (blind) & \(J<10^{-8}\) in 137 & \\
+\(\{1,C\}\) & yes (blind) & 69 & 137\\
+\(\{C,M\}\) & no (blind) & \(J<10^{-8}\) in 137 &
+\end{tabular}
+\end{center}
+All counts are out of 137. The entries ``no'' come from the exact integrator alone. The counts ``137'' for the channels with a
+barrier include approximation A for the runs the exact integrator did not finish; the barrier itself for all, \(\{1\}\) and
+traceless rests on the conservation of \(\|P\rho\|^2\) and Remark 4. Fractions of \((\mathrm{tr}\,u^\dagger u)^2\) in
+\(\|P\rho\|^2\): \(\tfrac12\), \(1/n\), \(\tfrac12-1/n\) (the factors \(\tfrac12,\tfrac13,\tfrac16\) of the advance note hold for
+\(n=3\); the run has \(n=16\): \(\tfrac12,\tfrac1{16},\tfrac7{16}\)). \(\{C\}\) gives a term linear in \(t\) without \(J\), as in
+H648. For \(\{M\}\) and \(\{C,M\}\) \(J\) reaches zero at a finite time and the equation ends (median \(t=10.6\) and \(4.7\); post
+hoc). \(\{1,C\}\) blocks because the part \(\{1\}\) carries the \(t/J^2\) term.
+
+\paragraph{Barrier without expansion (announced).}
+In the reading \(a^3=J/t\): \(a(32)<a(t_0)\) in all runs with \(c\ne0\), exponent \(-0.3333\) in the median,
+\(a(32)/a(t_0)\approx0.25\), \(\min J/J_0\ge0.992\). These figures include approximation A for the runs not finished by the exact
+integrator.
+
+\paragraph{d: not met.}
+d1 no: no passage sets the \(M\) of the OP5 probe action equal to \(\Omega=mI+\gamma H\) or puts the penalty into the OP5 parent.
+d2 yes: the stock eliminates \(H\) algebraically (\texttt{analysis/\allowbreak HC\_\allowbreak Source\_\allowbreak Backreaction.\allowbreak
+md}: \(H_\star=\Lambda-g\rho/(2\lambda_H)\), \(E_{\rm eff}=g\,\mathrm{Tr}(\rho\Lambda)-g^2\mathrm{Tr}(\rho^2)/(4\lambda_H)\); there \(g\)
+is the coupling of the energy form). The nearest places are \texttt{analysis/\allowbreak OP5\_\allowbreak Common\_\allowbreak
+Operator\_\allowbreak Representation.\allowbreak md} (it quotes \(\Omega=m_0+\alpha PMP+\beta g_YT+\gamma H_C\); there \(H_C\) is a
+fixed function of \(M\) and \(P\), no field of its own with a penalty) and \texttt{analysis/\allowbreak HC\_\allowbreak Real\_\allowbreak
+Probe\_\allowbreak Current\_\allowbreak Closure.\allowbreak md} (\(\Omega=mI+\gamma H\) with penalty, expressly as an alternative test
+action). None of them is the Einstein--Cartan parent of the OP5 probe. For \(\lambda_H\) the stock assumes ``\(>0\)''; the
+numbers found there are examples.
+
+\paragraph{e: not met.}
+No term \(\sigma\ln\sigma\) and no entropy of the probe density in an action of the stock; the only places are H648 itself.
+
+\subsection*{v5-r167.3: Checks}
+\label{subsec:v5-r167-checks}
+
+Wolfram agrees in 45 of 45 value pairs (relative \(\le1.5\cdot10^{-10}\); 5 starts with the largest \(J_0\), \(c\in\{1,0.1,-1\}\),
+\(t=0.6,1,2\)), at machine precision; the outputs were transferred by hand, and a first run of the symbolic block had a fault in
+the cross-check itself (noted in the head of \texttt{k925b\_\allowbreak out.\allowbreak txt}). Exact integrator: norm drift
+\(\le8.4\cdot10^{-6}\); rtol \(10^{-11}\) against \(10^{-9}\) on 10 runs: \(4\cdot10^{-7}\) (\(c=0.01\)) and \(8\cdot10^{-5}\)
+(\(c=1\)). Approximation A against exact where both finished: up to \(2.45\cdot10^{-2}\) relative. Deviations from the task: time
+limit 30\,s per run instead of 120\,s; own C code; approximation A. Addition without weight: \(\Lambda\) random positive
+semidefinite at \(c=1\): no violation, exact integrator finished 22 of 137. Qiskit was not needed.
+
+\subsection*{v5-r167.4: What follows, what does not, status}
+\label{subsec:v5-r167-status}
+
+\paragraph{Verdict.}
+\textbf{The test carries partially by the wording of the pre-registered rule (a and c met, b not decided, d not met).} In
+substance: the barrier follows from the stock form of the compensator (derivation and theorem), but the stock does not put the
+compensator into the OP5 probe action. The statement ``\(J\) never reaches zero'' rests on Remark 4 of H648, not on the runs.
+
+\paragraph{Derived, set, already in the stock, post hoc.}
+\emph{Derived (two tools):} the formulas of a, the channel formulas, the conservation of \(\mathrm{Tr}\,\rho^2\); with Remark 4
+of H648 (proved there, two model instances as readers): \(1/J\) bounded for all times, for either sign of \(\lambda_H\).
+\emph{Set:} that the OP5 mass matrix has the stock form \(M+\gamma H\); \(H\) without kinetic term; \(\Lambda\) constant; \(\gamma\)
+and \(\lambda_H\); the reading. \emph{Already in the stock} (overlooked in the search before the test): the algebraic elimination
+with \(\mathrm{Tr}\,\rho^2\). New is only the link to the OP5 branch (conserved purity, weight \(a^3\), coupling \(g\)).
+\emph{Post hoc (no criterion):} the bound for \(\{1,C\}\) (\(|1/J-1/J_0|\le196.6\) at \(c=1\), by hand, numerically at most
+\(2.53\)), the finite-time zero in \(\{M\}\) and \(\{C,M\}\), approximation A.
+
+\paragraph{Consequences.}
+The barrier of Remark 4 has a candidate in the stock form but no place of the stock for the coupling. The back-reaction stays a
+setting; instead of the ansatz \(a^3=\lambda J/t\) it could be set as ``compensator with penalty in the OP5 parent''. That is a
+different equation from the one of H645 to H647 (there \(g=t/(\lambda J)\), here \(1/t^3+c\,t/J^2\)). This barrier gives no
+expansion, so it contributes nothing to OP5 (arrow of time with expansion, value of \(\Lambda\)). Candidate L has no support in
+the stock.
+
+\paragraph{Frame, limits and models.}
+Probe space of the OP5 comparison run, \(t\) the proper time \(X^0\); convention F not touched, nothing translated. The
+curvature term \(\kappa^2n_\nu D_\mu X^{\mu\nu}\) of the \(H\) equation is left out here (\(H\) without kinetic term, set); with a
+kinetic term nothing has been computed. d and e rest on a search; most \texttt{analysis/\allowbreak HC\_\allowbreak Cartan\_\ldots}
+files and most \texttt{analysis/\allowbreak OP5\_\ldots} notes were not read (keyword search only). A defect of the advance note:
+criterion b asked for 90\,\% finished runs without considering the stiffness (the same lesson as in H645); in future one computes
+in a variable in which the fast phase drops out and times three starts beforehand. No human has checked. Models: Claude Fable 5.2
+for hypothesis, criteria and verdict; Sonnet for computation, cross-check and bookkeeping; Haiku for the search of the stock
+(\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. No value
+for \(\Lambda\). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.
