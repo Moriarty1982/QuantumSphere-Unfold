@@ -92,3 +92,11 @@ die Variation, Python mit C-Integrator für die Läufe, Wolfram für Wertepaare.
 ## Seed-Liste und Status
 **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen)**; kein Eintrag berührt. Register v5.16.0 unverändert. Kein Wert für Λ.
 OP1 bis OP5 offen.
+
+## Nachtrag vom 24.12.2026 (Präzisierung, Urteil unverändert)
+Die Zählungen „137 von 137“ in c (volle Form, {1}, spurfrei, {1, C}) und in „Sperre ohne Expansion“ (a(32) < a(t₀),
+min J/J₀ ≥ 0,992) enthalten für die nicht fertigen Läufe die Näherung A. Mit dem exakten Integrator allein erreichen
+t = 32 bei c = 1: volle Form 21, {1} 70, spurfrei 25, {1, C} 69 von 137; in keinem dieser Läufe und an keinem gerechneten
+Punkt der übrigen fällt J unter 10⁻⁸. Die Befunde ohne Sperre ({C}, {M}, {C, M}) ruhen allein auf dem exakten Integrator.
+Kriterium c bleibt erfüllt, weil es an der erhaltenen Größe Tr ρ² (Teil a) und am Satz hängt, nicht an den Zählungen; für
+{1, C} gibt es nur die nachträgliche Handschranke. Die QAM-Akte wird nach diesem Nachtrag neu erzeugt.
