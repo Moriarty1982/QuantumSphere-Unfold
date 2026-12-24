@@ -1,0 +1,682 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "2cd78211c4016ba7891b1635129b1e66f3cadd1eaef88a2c708a443d6147feda44727d279fd2766727269a2245e2a2affed68b181b36a9fc2947a1a5f7465ec6",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H649",
+  "files": [
+   {
+    "path": "notes/research/turm_gegen_b4_h649/Ergebnis_H649_Turm_gegen_B4.md",
+    "role": "ergebnis",
+    "sha256": "5d3f85dfa1f4db245854e7fb381683c4800bc9b543f263c98011868741a30b3d",
+    "found": "5d3f85dfa1f4db245854e7fb381683c4800bc9b543f263c98011868741a30b3d"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/Vorab_H649_Turm_gegen_B4.md",
+    "role": "vorab",
+    "sha256": "e3fbb23fc9f077694ceaa34e445309b5d6155200c13cf4244ac8c7a0be3138a5",
+    "found": "e3fbb23fc9f077694ceaa34e445309b5d6155200c13cf4244ac8c7a0be3138a5"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_bild.py",
+    "role": "script",
+    "sha256": "1b75beebde4912ce13db5e69d0d89cd1ff697f6b2d0a39833aea4d805fb34094",
+    "found": "1b75beebde4912ce13db5e69d0d89cd1ff697f6b2d0a39833aea4d805fb34094"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_daten.json",
+    "role": "output",
+    "sha256": "caddf34b741e908ccece4558f01e7125b78cae6d0e065e060fc62f63b4031a1d",
+    "found": "caddf34b741e908ccece4558f01e7125b78cae6d0e065e060fc62f63b4031a1d"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+    "role": "output",
+    "sha256": "6101604e6ae1d78b1250c1d50c0283626b7f29f804c14f967e4934f5a314ce4f",
+    "found": "6101604e6ae1d78b1250c1d50c0283626b7f29f804c14f967e4934f5a314ce4f"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_turm_gegen_b4.py",
+    "role": "script",
+    "sha256": "d533e9e8321f8ee54b7a08f0a5e1f4e8be88a51ddcd7c9520416e31bc8b9310a",
+    "found": "d533e9e8321f8ee54b7a08f0a5e1f4e8be88a51ddcd7c9520416e31bc8b9310a"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "91d0c60ce8ac36a4bf72c071e91a3eff1ffb883066c209053cb54e44b3feeb31",
+    "found": "91d0c60ce8ac36a4bf72c071e91a3eff1ffb883066c209053cb54e44b3feeb31"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "67fbf918fdc616487c808d58c934a2fa442802d14f6c916282405719562b4a1c",
+    "found": "67fbf918fdc616487c808d58c934a2fa442802d14f6c916282405719562b4a1c"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/vergleich.json",
+    "role": "output",
+    "sha256": "c4e57141e17b0470e3294f2d7eb35837355d3ea13b01ce46a10237a41aec39c6",
+    "found": "c4e57141e17b0470e3294f2d7eb35837355d3ea13b01ce46a10237a41aec39c6"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt teilweise nach Wortlaut der Vorab-Regel (a, b und c erfüllt, d nicht), in der Sache nur umbenannt.",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/turm_gegen_b4_h649/Ergebnis_H649_Turm_gegen_B4.md",
+   "blind": "partial",
+   "not_blind": [
+    "Kriterium a (Wirkung von Σ₅ als S₃ × S₃ folgt aus Teil 2 des Satzes von H640)",
+    "die Bahnstruktur in b als Handrechnung (die Zahlen 3",
+    "3",
+    "6",
+    "18",
+    "18",
+    "36 waren vorab angesagt)",
+    "die Erwartung zu C2",
+    "die Einsicht",
+    "dass eine eingebettete Sedenion-Kopie gleiche Komponenten hat (folgt aus der Tupel-Beschreibung",
+    "vorab nicht bedacht)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "a_verletzungen_psi_4",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_verletzungen_eps_4",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_verletzungen_psi_5",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_verletzungen_eps_5",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_ordnung_sigma5_matrizen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36",
+    "cross": "36",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_kopien",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "15",
+    "cross": "15",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_kopien_oktonionisch",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "9",
+    "cross": "9",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_bilder_keine_kopie",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_ordnung_auf_kopien",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36",
+    "cross": "36",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_getrennt",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_faktor_a_ordnung",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "a_faktor_b_ordnung",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_tripel",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "84",
+    "cross": "84",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_bahnen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_len_Ecke",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36",
+    "cross": "36",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_stab_Ecke",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_len_Paar_in_Spalte_plus_freier_Punkt",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_stab_Paar_in_Spalte_plus_freier_Punkt",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_len_Paar_in_Zeile_plus_freier_Punkt",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_stab_Paar_in_Zeile_plus_freier_Punkt",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_len_Spalte",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_stab_Spalte",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "12",
+    "cross": "12",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_len_Transversale",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_stab_Transversale",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_len_Zeile",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_stab_Zeile",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "12",
+    "cross": "12",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Ecke_dim_summe",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "22",
+    "cross": "22",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Ecke_rang",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Ecke_dim_algebra",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "32",
+    "cross": "32",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Ecke_assoz",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "467.25",
+    "cross": "467.25",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Ecke_assoz6",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3874.5",
+    "cross": "3874.5",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_dim_summe",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "22",
+    "cross": "22",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_rang",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_dim_algebra",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "32",
+    "cross": "32",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_assoz",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "719.25",
+    "cross": "719.25",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_assoz6",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3811.5",
+    "cross": "3811.5",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_dim_summe",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "22",
+    "cross": "22",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_rang",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_dim_algebra",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "32",
+    "cross": "32",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_assoz",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "719.25",
+    "cross": "719.25",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_assoz6",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "4378.5",
+    "cross": "4378.5",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Spalte_dim_summe",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "15",
+    "cross": "15",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Spalte_rang",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Spalte_dim_algebra",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "16",
+    "cross": "16",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Spalte_assoz",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "546",
+    "cross": "546",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Spalte_assoz6",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3276",
+    "cross": "3276",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Transversale_dim_summe",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "22",
+    "cross": "22",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Transversale_rang",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Transversale_dim_algebra",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "32",
+    "cross": "32",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Transversale_assoz",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "632.625",
+    "cross": "632.625",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Transversale_assoz6",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3795.75",
+    "cross": "3795.75",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Zeile_dim_summe",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "15",
+    "cross": "15",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Zeile_rang",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Zeile_dim_algebra",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "16",
+    "cross": "16",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Zeile_assoz",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "546",
+    "cross": "546",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_Zeile_assoz6",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3276",
+    "cross": "3276",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_konstant_je_bahn_ohne_einzelreihenfolge",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_werte_transversalen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_werte_zeilen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_werte_spalten",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_zeile_ungleich_spalte",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/turm_gegen_b4_h649/Ergebnis_H649_Turm_gegen_B4.md": null,
+    "notes/research/turm_gegen_b4_h649/Vorab_H649_Turm_gegen_B4.md": "1b6cb8a",
+    "notes/research/turm_gegen_b4_h649/k924_bild.py": null,
+    "notes/research/turm_gegen_b4_h649/k924_daten.json": null,
+    "notes/research/turm_gegen_b4_h649/k924_out.txt": null,
+    "notes/research/turm_gegen_b4_h649/k924_turm_gegen_b4.py": null,
+    "notes/research/turm_gegen_b4_h649/k924b_gegenprobe.wl": null,
+    "notes/research/turm_gegen_b4_h649/k924b_out.txt": null,
+    "notes/research/turm_gegen_b4_h649/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "a8f4b0f9dacc7d74a26ecfa8ee8c49f7bd1157ba9de0ffee70f62b6db06d56d3dbded9d45615ccb88505ae3c2a9ac3008b5cb106cf8b0879d88fe3908f513b79",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "77d4b710b8eac1713a3c19fdc664712905d5e29a51029e460630b2e1e7154b25103f3e06b5ce2f350cdd1a3a1b6aa852a6c68ba8021b4791761b4cbb90907183"
+}
