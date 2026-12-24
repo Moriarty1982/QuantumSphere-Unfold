@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H645 (k920), Runde v5-r162 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H645 (Wahl des Autors: „OP5: Sperre im Zeitpfeil beweisen“) **trägt teilweise nach Wortlaut der Vorab-Regel** (a und b erfüllt, c nicht entschieden), in der Sache trägt der Satz; teilweise blind (blind: partial). Unter der gesetzten Rückwirkung g = f(t)/(λJ) erreicht J nie null, für jedes λ > 0, mit expliziter (sehr grober) unterer Schranke. Saat 645: Identität und Schranke 112 von 112. c: beide Läufe der Saat 538 im Python-Lauf unentschieden; Nachtrag k920c (nachträglich): kein Lauf erreicht 10⁻¹⁰. d (Exponent ½) nicht erfüllt (0 von 112). Berichtigung zum Nebenbefund von H538 (Fehler des steifen Lösers; Urteil bleibt). Kein Mensch hat den Beweis geprüft; Rückwirkung und λ bleiben gesetzt, kein Wert für Λ. Vorab 0bb6d3a, Beweis c0e5c7b. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k920_sperre.png`, QAM-Akte H645 (MMA continue), Runde v5-r162 (`sec:v5-r162-feedback-barrier-theorem`), Ordner `notes/research/v5_r162_sperre_zeitpfeil/`, Seed-Liste, AGENTS.md, Wiki, OP5-Anleitung. Zweig `claude/project-thread-2qz5lb`, Draft-PR (nicht gemergt). Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H645, k920, v5-r162. **Nächste freie Nummern:** H646, k921, v5-r163 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** nicht festgelegt. Nachträglich offen: J fällt in allen Läufen nie unter J(t₀); ob die Startauswahl das erzwingt, ist nicht geprüft.
+
 ## 23.12.2026 · H644 (k919), Runde v5-r161 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Zielaussagen, Kriterien und Urteil; Beweise Claude Opus (Modell-Instanzen) für die Blöcke M, A, S und Claude Sonnet für E; Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.

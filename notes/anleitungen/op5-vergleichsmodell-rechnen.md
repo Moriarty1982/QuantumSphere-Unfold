@@ -69,6 +69,7 @@ Auf GitHub unter `notes/research/v4_10_0_r71/llm/`, lokal unter `llm/`.
 - Nächster Schritt war: ϑ-Eichung, dann ein Involutions- bzw. Cartan-Test (erledigt, siehe unten).
 
 ## Bereits beantwortet (vor neuen Hypothesen prüfen)
+- **Sperre der Rückwirkung a³ = λJ/t (H645, v5-r162):** im Sonden-Lauf ist bewiesen, dass J unter g = f(t)/(λJ) nie null erreicht, für jedes λ > 0 (sehr grobe Schranke); Rückwirkung und λ bleiben gesetzt, kein Wert für Λ; die „2 Läufe 0“ aus H538 bei gemeinsamem λ waren Numerik des steifen Lösers.
 - **Ebenen Π₀ (raumartig) und Π₁ (zeitartig):**
   - nicht q-orthogonal;
   - nicht von Strom- oder Spin-Bilinearen von Ψ aufgespannt (k122, ≥ 11,7°);
