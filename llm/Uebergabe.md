@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H649 (k924), Runde v5-r166 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H649 (Wahl des Autors: „OP4: Turm gegen Bit B4“) **trägt teilweise nach Wortlaut der Vorab-Regel** (a, b und c erfüllt, d nicht), in der Sache **nur umbenannt**. Teilweise blind (blind: partial). Auf Stufe 5 wirkt Σ₅ als S₃ × S₃ auf dem 3×3-Gitter der 9 oktonionischen Kopien; 84 Tripel in 6 Bahnen (3, 3, 6, 18, 18, 36); die sechs Alternativen von B4 sind die sechs Transversalen, eine Bahn. Lesart L1 (Sektoren = Tensorfaktoren): nichts wählt. Lesart L2 (Sektoren = Komponenten): die Sedenion-Zeile ist die Eins (ε = +), das ist die Lesart selbst; keine Bestandsregel für L1 oder L2. Python und Wolfram 72 von 72 gleich (C4 und e nur Python). Kein Mensch hat geprüft. Vorab 1b6cb8a. B4 bleibt gesetzt, Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Mangel der Vorab-Notiz:** Die Klausel zu c ließ zu, dass eine Tautologie der Lesart als „ε liegt fest“ zählt; künftig vorab prüfen, was die Einbettung der unteren Stufe in jeder Lesart ohne Rechnung festlegt.
+- **Buchführung:** Bild `k924_gitter.png` (Kopie unter `/mnt/project-files/h649-turm-gegen-b4/`), Runde v5-r166 (`sec:v5-r166-copy-tower-vs-bit-b4`), Ordner `notes/research/v5_r166_turm_gegen_b4/`, Seed-Liste, AGENTS.md, Wiki. QAM-Akte und Quittung unter `notes/research/turm_gegen_b4_h649/qam/`: Status `continue`. Zweig `claude/project-thread-2qz5lb`, noch ohne Pull Request und nicht gemergt. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H649, k924, v5-r166. **Nächste freie Nummern:** H650, k925, v5-r167 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 und OP4-Issue nachziehen. Inhaltlich offen: eine Regel Sektor ↔ Faktor oder Komponente ist im Bestand nicht bekannt.
+
 ## 24.12.2026 · H648 (k923), Runde v5-r165 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
