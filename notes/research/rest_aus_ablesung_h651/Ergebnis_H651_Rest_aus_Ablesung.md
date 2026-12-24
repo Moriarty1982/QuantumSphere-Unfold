@@ -66,3 +66,14 @@ tatsächlichen Turm-Gewichten; Bestandssuche mit kleinem Modell, die Fundstelle 
 
 ## Seed-Liste
 Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen). Kein Eintrag berührt. Register v5.16.0 unverändert, OP1–OP5 offen.
+
+## Nachtrag vom 24.12.2026 (nach dem Gegenlesen der Buchführung, Urteil unverändert)
+- **Zur Urteilsregel.** Die Vorab-Regel deckt den eingetretenen Fall nicht wörtlich: In b gibt es zwei strenge Treffer
+  nach der Abstandsdefinition, aber das Kriterium b ist nicht erfüllt (Poisson-p 0,0167 > 0,01), und a ist nicht erfüllt.
+  „Trägt teilweise“ und „nur umbenannt“ setzen a voraus. „Widerlegt“ gilt hier in der Lesung „kein erfülltes Kriterium
+  unter b, c, d und keine Bestandsstelle“. Das ist ein Mangel der Vorab-Notiz (Fall „a nicht erfüllt, Treffer nur in
+  einer bekannten Identität“ nicht vorgesehen). In der Sache ist der einzige Treffer eine Umbenennung von H589.
+- **Zu „das nächste bei 0,96“.** 0,960 ist die Amplitude Q5^(1/2) am Zählwert (|ln| = 0,0406). Das Übergangsgewicht Q5
+  selbst ist 0,922.
+- **Zur Form K.** Die Gleichheit mit cosh²(s₁ − s₂) gilt nur für |t| < 1. Für T (t = 1/β) gibt es kein reelles s; dort
+  gilt nur die rationale Form.
