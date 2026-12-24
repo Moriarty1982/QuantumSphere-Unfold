@@ -43,3 +43,16 @@ Existenz für alle Zeiten: Angenommen T < ∞. Auf [t₀, T) ist die Klammer dur
 - Vergleich mit H645: dort |ln J − ln J₀| ≤ λκ[2/t₀ + 2 ln(t/t₀)] mit κ/N² = 3,3928. Hier für den Lauf (f = t, t₀ = ½, ‖M₀‖ = 1, N² = 2): |ln J − ln J₀| ≤ 8λ, ohne ln t. Der Satz aus H645 bleibt richtig; dieser ist kürzer und schärfer und braucht die Zerlegung nach Eigenwertdifferenzen von C nicht.
 - Auch diese Schranke ist grob: mit λ = t₀⁴/J₀ ist 8λ = 1/(2J₀).
 - (5) ist eine Umformung, keine Erklärung, warum J im Lauf nie unter J₀ fällt.
+
+## Nach dem Gegenlesen (24.12.2026)
+Zwei unabhängige Gegenleser (Modell-Instanzen, Opus) fanden in (1) bis (6) und in den Schritten 0 bis 6 keinen Fehler und keine Lücke. Eigene Zahlenproben der Gegenleser (Zufallsmatrizen, f = t, nicht monotones und fallendes f, p = ½, 1, 2): Identität auf Integrationsgenauigkeit (≤ 10⁻⁷), Schranke nie verletzt. Präzisierungen und Zusätze (der Text oben bleibt unverändert):
+1. **Bemerkung „kürzer und schärfer“ gilt für den Lauf, nicht allgemein.** κ aus H645 misst nur den Teil von M₀, der nicht mit C vertauscht. Vertauschen M₀ und C fast, ist die Schranke aus H645 kleiner (Beispiel M₀ = σ_z + 0,01σ_x, C = σ_z). Keine der beiden Schranken enthält die andere; es gilt das Minimum. Im Lauf ist 8λ für alle t ≥ t₀ kleiner als λκ[2/t₀ + 2 ln(t/t₀)] ≥ 27,1λ.
+2. Schritt 0: „C¹ in u“ als reelles System (J ist nicht holomorph in u). „Monoton wachsend“ in (4) heißt f′ ≥ 0, konstantes f eingeschlossen. (5) gilt für jedes feste t ≥ t₀. ∂/∂u† in der Bemerkung ist die Wirtinger-Ableitung.
+3. J ist nach oben trivial beschränkt: |J| ≤ ‖C‖N². Im Lauf (J ≤ ½) ist die obere Schranke J₀e^{8λ} daher leer; Inhalt hat nur die untere.
+4. Zu (6): für p > 1 folgt J ≥ [J₀^{1−p} + (p−1)Λ]^{−1/(p−1)} > 0 und Existenz für alle Zeiten; für p < 1 eine Sperre für alle Zeiten genau dann aus (6), wenn J₀^{1−p} > (1−p)Λ, sonst keine Aussage (Λ = 2λ‖M₀‖N²/f(t₀)).
+5. Die Konstante in (4) ist als allgemeine Schranke optimal (Qubit M₀ = σ_x, C = σ_z, festes f: bis 99,95 % ausgeschöpft). „Grob“ gilt nur für die gerechneten Läufe.
+
+**Nachträgliche Zusätze (nach der Vorab-Notiz, von einem Gegenleser vorgeschlagen, von einer Instanz geprüft):**
+- **Z1 (Grenzwert).** (4) ab einem späteren Zeitpunkt s angewandt: |ln J(t) − ln J(s)| ≤ 2λ‖M₀‖N²/f(s) für t ≥ s. Für f → ∞ ist ln J eine Cauchy-Folge: J(t) → J_∞ > 0 mit |ln J(t) − ln J_∞| ≤ 2λ‖M₀‖N²/f(t), im Lauf 4λ/t. Folge für die Ablesung a³ = λJ/t: asymptotisch a³ ≈ λJ_∞/t, a fällt schließlich wie t^{−1/3}, H → −1/(3t).
+- **Z2 (Mittelwertform).** Für wachsendes f sind 1/f(t) und f′/f² nichtnegative Gewichte mit Summe 1/f(t₀): ln(J(t)/J₀) = −(λ/f(t₀)) · (gewichtetes Mittel von m − m₀). Mit μ_min, μ_max = kleinster und größter Eigenwert von M₀: −λ(μ_max N² − m₀)/f(t₀) ≤ ln(J/J₀) ≤ λ(m₀ − μ_min N²)/f(t₀). J(t) ≥ J₀ genau dann, wenn das gewichtete Mittel von m bis t höchstens m₀ ist.
+- **Z3.** 2‖M₀‖ darf durch die Spektralbreite μ_max − μ_min ersetzt werden; die ganze Gram-Matrix u†u ist erhalten. Im Lauf kein Gewinn.

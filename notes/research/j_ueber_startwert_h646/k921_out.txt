@@ -1,0 +1,135 @@
+H646 / k921: J unter der Rückwirkung gegen den Startwert
+Freier Arbeitsspeicher vor dem Lauf: verfügbar 15.92 GB, frei 15.74 GB; 4 Prozesse, OMP_NUM_THREADS = 1
+||M0|| = 1.0000000000000002; kappa/N^2 (H645) = 3.3927770528390342; t0 = 0.5; rtol 1e-9, atol 1e-12, bis t = 32, Grenze 300 s je Lauf
+Saat 646: Ziehungen 19600; Gruppe S (ausgewählt, identisch mit hitsC) 124; in der Ziehung U_a 1514 (gerechnet: erste 300), U_H 8197 (gerechnet: erste 300)
+   S: J0 min 3.694e-06, Median 3.085e-03, max 1.393e-02; N^2 in [2.00000000000000, 2.00000000000000]
+   U_a: J0 min 2.329e-07, Median 5.670e-03, max 3.290e-02; N^2 in [2.00000000000000, 2.00000000000000]
+   U_H: J0 min 3.603e-03, Median 1.745e-01, max 2.500e-01; N^2 in [2.00000000000000, 2.00000000000000]
+
+== (b) Identität (3) und Schranke (4), Gruppe S, f = t ==
+Prüfpunkte: 744 (Soll 744); größte absolute Abweichung |L - R| = 5.043e-08; größte relative = 9.510e-08
+Läufe mit Identität an allen 6 Zeitpunkten (abs <= 1e-6 oder rel <= 1e-4): 124 von 124
+Läufe mit |L| <= 8 lambda entlang aller Auswertestellen: 124 von 124; größtes |L|/(8 lambda) = 1.600652e-02
+größtes |L|/Schranke H645 (lambda kappa [2/t0 + 2 ln(t/t0)]) = 3.422872e-03; an den 6 Zeitpunkten 3.418841e-03
+  t = 1: |L| Median 0.9796, max 2.8562; max Abweichung 5.04e-08; L Minimum 5.6069e-01
+  t = 2: |L| Median 0.7087, max 3.4594; max Abweichung 3.53e-09; L Minimum 2.5853e-01
+  t = 4: |L| Median 1.0721, max 3.7978; max Abweichung 8.99e-09; L Minimum 3.1672e-01
+  t = 8: |L| Median 0.9887, max 4.0141; max Abweichung 5.39e-09; L Minimum 3.2972e-01
+  t = 16: |L| Median 1.0031, max 4.0001; max Abweichung 1.04e-08; L Minimum 3.5626e-01
+  t = 32: |L| Median 1.0001, max 4.2592; max Abweichung 3.25e-08; L Minimum 3.5186e-01
+
+== (c1) Gruppe S, f = t ==
+S, f = t: Unterschreitung in 0 von 124 Läufen = 0.00 %; unentschieden 0; Abbrüche 0
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 1.9774, kleinstes 1.2070e+00, größtes 6.9729; Normdrift max 6.2e-08; größtes |L|/(8 lambda) 1.6007e-02; Laufzeit je Lauf Median 1.0 s, max 2.2 s
+J(32)/J0 in S: min 1.4217, Median 2.7186, max 70.7517
+
+== (c2) Gruppe S, dieselben Starts und lambda, andere f ==
+S, f = t0 (fest): Unterschreitung in 124 von 124 Läufen = 100.00 %; unentschieden 0; Abbrüche 0; erste Unterschreitung t: Median 2.2730, min 1.7836, max 2.6466
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 0.3654, kleinstes 1.5123e-01, größtes 0.5684; Normdrift max 9.6e-09; größtes |L|/(8 lambda) 3.5730e-02; Laufzeit je Lauf Median 0.2 s, max 0.3 s
+   Identität (ohne Kriterium): max abs 3.14e-07; in den 8-lambda-Schranken 124 von 124
+S, tau = 2: Unterschreitung in 0 von 124 Läufen = 0.00 %; unentschieden 0; Abbrüche 0
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 1.5310, kleinstes 1.0790e+00, größtes 4.0277; Normdrift max 3.4e-08; größtes |L|/(8 lambda) 1.6383e-02; Laufzeit je Lauf Median 0.6 s, max 1.1 s
+   Identität (ohne Kriterium): max abs 7.35e-08; in den 8-lambda-Schranken 124 von 124
+S, tau = 4: Unterschreitung in 22 von 124 Läufen = 17.74 %; unentschieden 0; Abbrüche 0; erste Unterschreitung t: Median 1.9659, min 1.8111, max 2.1659
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 1.1224, kleinstes 9.1316e-01, größtes 2.2508; Normdrift max 2.1e-08; größtes |L|/(8 lambda) 1.6578e-02; Laufzeit je Lauf Median 0.4 s, max 0.9 s
+   Identität (ohne Kriterium): max abs 2.33e-08; in den 8-lambda-Schranken 124 von 124
+S, tau = 16: Unterschreitung in 124 von 124 Läufen = 100.00 %; unentschieden 0; Abbrüche 0; erste Unterschreitung t: Median 2.2895, min 1.7856, max 2.6957
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 0.6317, kleinstes 4.6067e-01, größtes 0.8676; Normdrift max 1.8e-08; größtes |L|/(8 lambda) 1.6699e-02; Laufzeit je Lauf Median 0.2 s, max 0.5 s
+   Identität (ohne Kriterium): max abs 1.57e-08; in den 8-lambda-Schranken 124 von 124
+f fest: Erhaltung von E = m + (t0/lambda) ln J: max Drift 8.750e-10; Läufe mit Drift <= 1e-6: 124 von 124
+Anteile: tau=1 (f=t) 0.00 %, tau=2 0.00 %, tau=4 17.74 %, tau=16 100.00 %, fest 100.00 %
+
+== (c3) nicht ausgewählte Starts, f = t ==
+U_a (J0>0, J'0>0, acc<=0): Unterschreitung in 226 von 300 Läufen = 75.33 %; unentschieden 0; Abbrüche 2 (J<=0); erste Unterschreitung t: Median 1.0399, min 0.5077, max 2.3851
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 0.6665, kleinstes 9.0246e-08, größtes 3.5111; Normdrift max 5.2e-07; größtes |L|/(8 lambda) 3.4351e-02; Laufzeit je Lauf Median 3.1 s, max 19.0 s
+U_H (J'0>0, acc>0, H<=0), ohne Kriterium: Unterschreitung in 228 von 300 Läufen = 76.00 %; unentschieden 0; Abbrüche 0; erste Unterschreitung t: Median 0.6059, min 0.5010, max 1.7153
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 0.9248, kleinstes 6.4073e-01, größtes 2.0449; Normdrift max 1.2e-07; größtes |L|/(8 lambda) 7.3449e-02; Laufzeit je Lauf Median 3.2 s, max 7.3 s
+
+== Kontrollen ==
+rtol 1e-11 gegen 1e-9, die ersten 10 Läufe je Gruppe:
+  S: gleiche Entscheidung 10 von 10 (mit Unterschreitung 0); max relative Abweichung J(32) 2.19e-07; Abbrüche 0
+  S fest: gleiche Entscheidung 10 von 10 (mit Unterschreitung 10); max relative Abweichung J(32) 1.24e-07; Abbrüche 0
+  S tau2: gleiche Entscheidung 10 von 10 (mit Unterschreitung 0); max relative Abweichung J(32) 2.58e-07; Abbrüche 0
+  S tau4: gleiche Entscheidung 10 von 10 (mit Unterschreitung 2); max relative Abweichung J(32) 1.87e-07; Abbrüche 0
+  S tau16: gleiche Entscheidung 10 von 10 (mit Unterschreitung 10); max relative Abweichung J(32) 7.04e-08; Abbrüche 0
+  U_a: gleiche Entscheidung 10 von 10 (mit Unterschreitung 10); max relative Abweichung J(32) 1.94e-03; Abbrüche 0
+  U_H: gleiche Entscheidung 10 von 10 (mit Unterschreitung 6); max relative Abweichung J(32) 5.03e-07; Abbrüche 0
+Saat 645, Gruppe S (112 Läufe), f = t: Unterschreitung in 0 von 112 Läufen = 0.00 %; unentschieden 0; Abbrüche 0
+   kleinstes lokales Minimum bzw. Endwert J/J0 je Lauf: Median 1.9700, kleinstes 1.2200e+00, größtes 4.6873; Normdrift max 6.3e-08; größtes |L|/(8 lambda) 1.6062e-02; Laufzeit je Lauf Median 1.1 s, max 3.8 s
+Normdrift über alle Hauptläufe: max |N^2(t) - N^2(t0)| = 5.23e-07
+
+== Gegenprobe-Starts (rtol 1e-13, bis t = 8, f = t) ==
+U_a-Indizes (erste zwei mit Unterschreitung bis 32): [0, 1]
+S0: u0 [2,2] = (0.99527798420279956, 0); [3,1] = (1, 0); [9,2] = (-0.049998872031917649, -0.083197637927695134)
+S0_J0 = 2.355433540302959e-03
+S0_J1 = 6.815209017652e-03
+S0_m1 = 1.398001545177e-02
+S0_J2 = 5.325632479119e-03
+S0_m2 = 3.718258218975e-02
+S0_J4 = 7.808504815027e-03
+S0_m4 = -4.314209687049e-03
+S0_J8 = 6.185426232369e-03
+S0_m8 = 4.882986870176e-02
+S0_minq8 = 2.084132070110e+00
+S0_L8 = 9.654711132813e-01
+S0_R8 = 9.654711132812e-01
+S1: u0 [3,1] = (1, 0); [9,2] = (-0.20067858349229536, -0.098377266598983298); [12,2] = (0.97470509362783075, 0)
+S1_J0 = 1.248749511399042e-02
+S1_J1 = 2.292112082882e-02
+S1_m1 = -3.486678773075e-02
+S1_J2 = 1.694294460343e-02
+S1_m2 = 5.372243098130e-02
+S1_J4 = 1.901397823969e-02
+S1_m4 = 1.356556093067e-02
+S1_J8 = 1.846933555589e-02
+S1_m8 = 6.190395353851e-02
+S1_minq8 = 1.302849996804e+00
+S1_L8 = 3.913840666273e-01
+S1_R8 = 3.913840666274e-01
+S2: u0 [3,1] = (1, 0); [9,2] = (-0.15277156738885384, -0.096070422085106369); [12,2] = (0.98358086713698456, 0)
+S2_J0 = 8.142169450514380e-03
+S2_J1 = 1.707733096021e-02
+S2_m1 = -1.881702007048e-02
+S2_J2 = 1.223270237589e-02
+S2_m2 = 5.057702704084e-02
+S2_J4 = 1.492004763699e-02
+S2_m4 = -1.107860594635e-02
+S2_J8 = 1.514443598863e-02
+S2_m8 = -4.709360964247e-02
+S2_minq8 = 1.446634297193e+00
+S2_L8 = 6.205765412544e-01
+S2_R8 = 6.205765412545e-01
+A0: u0 [2,2] = (0.97308807124454899, 0); [3,1] = (1, 0); [9,2] = (-0.17642699454180336, 0.14823333362813548)
+A0_J0 = 1.327490140039089e-02
+A0_J1 = 1.426469727193e-02
+A0_m1 = -7.263442748432e-02
+A0_J2 = 9.813535058373e-03
+A0_m2 = 2.569353990838e-02
+A0_J4 = 1.076030010157e-02
+A0_m4 = -1.765323069159e-02
+A0_J8 = 1.015668221543e-02
+A0_m8 = 7.393856302517e-02
+A0_minq8 = 6.463683540498e-01
+A0_L8 = -2.677433044135e-01
+A0_R8 = -2.677433044136e-01
+A1: u0 [2,2] = (0.99987295323367342, 0); [3,1] = (1, 0); [9,2] = (-0.0089146447874039175, 0.01321387528648183)
+A1_J0 = 6.351934794307512e-05
+A1_J1 = 3.747652497091e-04
+A1_m1 = -7.945053802932e-03
+A1_J2 = 2.171055031491e-04
+A1_m2 = -7.469537730643e-03
+A1_J4 = 1.553002770218e-04
+A1_m4 = -7.469855754729e-03
+A1_J8 = 6.827620340400e-05
+A1_m8 = -3.702123031590e-03
+A1_minq8 = 3.082204002255e-03
+A1_L8 = 7.221674153470e-02
+A1_R8 = 7.221674192428e-02
+
+== Kriterien (Wortlaut Vorab) ==
+b:  PASS (Identität 124/124, Schranke 124/124)
+c1: PASS (Unterschreitung 0/124 = 0.00 %, unentschieden 0; Schwelle höchstens 1 %)
+c2 Teil 1: PASS (f fest: 100.00 %; Schwelle mindestens 50 %)
+c2 Teil 2: PASS (tau 2, 4, 16: 0.00 %, 17.74 %, 100.00 %; nimmt nicht ab, Spielraum 5 Prozentpunkte)
+c3: PASS (U_a 226/300 = 75.33 %, unentschieden 0; Schwelle mindestens 20 %)
+Gesamtlaufzeit 664 s
