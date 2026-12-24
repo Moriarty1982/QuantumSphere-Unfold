@@ -14,6 +14,8 @@ Die deklarierte Wirkung gibt ohne Einsetzen von N = 1, X⁰ = t die lineare Sond
 - `k923_grund_rueckwirkung.py`, `k923_out.txt`, `k923_daten.json`: Rechnung.
 - `k923b_gegenprobe.wl`, `k923b_out.txt`: Wolfram-Gegenprobe.
 - `vergleich.json`: Wertevergleich Python gegen Wolfram (110 von 112 gleich, 2 FAIL bleiben stehen).
+- `vergleich_akte.json`: Auszug aus `vergleich.json` für die QAM-Akte, weil das Rezept `htest.check` höchstens 64 Paare nimmt: die beiden FAIL-Paare und die ersten 62 übrigen in Dateireihenfolge, Toleranzen unverändert. Die übrigen 48 Paare stehen nur in `vergleich.json`.
+- `qam/`: QAM-Akte und MMA-Quittung.
 - `k923_bild.py`, `k923_bild.png`: Bild und sein Skript.
 
 Der Rundentext steht in `../v5_r165_grund_rueckwirkung/rounds/v5_r165_round.tex` (Runde v5-r165, Label `sec:v5-r165-origin-of-feedback`). Modelle: `llm/Modell-Einsatz.md`.
