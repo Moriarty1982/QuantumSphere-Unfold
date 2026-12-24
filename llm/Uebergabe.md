@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H651 (k926), Runde v5-r168 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H651 (Wahl des Autors: „OP1: Rest aus der Ablesung“) **widerlegt nach Wortlaut der Vorab-Regel** (a nicht erfüllt, b, c, d ohne zählenden Treffer, e nicht erfüllt). Teilweise blind (blind: partial). Zählung mit Übergangsgewichten zwischen Frame-Zuständen (10 Relationen, 200 Kombinationen): 140 Lösungen, kein Wert streng bei β_sym, zwei exakt bei ½ ln 3 (beide tanh β = ½, bekannt aus H589), Poisson-p 0,0167. Rest als Faktor je Spin ρ₁* = 0,999743769, ρ₂* = 1,000199013, kein Übergangsgewicht näher als Faktor 157; Potenzmittel: neun Werte, nächster 0,028 entfernt. Im Turm gilt die Potenzform nur für k = 1. Wolfram 156 von 156, Teil a nur Python. Kein Mensch hat geprüft. Vorab 0f15a03. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Mängel der Vorab-Notiz:** q_K war falsch herum; r67.3 (H165 K-b) hatte den Überlapp als Zählgewicht schon widerlegt und wurde beim Vorwissen übersehen; die zwei Kombinationen mit tanh β = ½ waren nicht als nicht blind genannt.
+- **Buchführung:** Bild `k926_bild.png` (Kopie unter `/mnt/project-files/h651-rest-aus-ablesung/`), Runde v5-r168 (`sec:v5-r168-relational-readout-rest`), Ordner `notes/research/v5_r168_rest_aus_ablesung/`, Seed-Liste, AGENTS.md, Wiki. QAM-Akte und Quittung unter `notes/research/rest_aus_ablesung_h651/qam/`: Status `continue`. Zweig `claude/project-thread-2qz5lb`, noch ohne Pull Request und nicht gemergt. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H651, k926, v5-r168. **Nächste freie Nummern:** H652, k927, v5-r169 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 und OP1-Issue nachziehen.
+
 ## 24.12.2026 · H650 (k925), Runde v5-r167 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
