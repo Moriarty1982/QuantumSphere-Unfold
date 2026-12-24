@@ -177,6 +177,20 @@ expansion and the classification by \(f\). \emph{Set:} the back-reaction, \(\lam
 point 4 and point 6 of Theoremlet v5-r164.2, the remark on \(H\), the reason for the troughs, the time shares with \(a<a_0\).
 \emph{Does not follow:} a value for \(\Lambda\), or a reason for a reading other than \(a^3=\lambda J/t\). OP5 remains open.
 
+\paragraph{After proofreading.}
+Two readers (model instances) found no error in the numbered statements. Corrected wording: (i) ``\(H\) does not converge to
+\(-1/(3t)\)'' is false as a universal statement (for \([M_0,C]=0\) one has \(H=-1/(3t)\) exactly); correct is that it does not
+follow and fails in general. Example with proof (one qubit, \(M_0=\sigma_x\), \(C=\sigma_z\), \(f=t\)):
+\(\limsup H=+\tfrac23\sqrt{1-J_\infty^2}/J_\infty>0\) and \(\liminf H=-\tfrac23\sqrt{1-J_\infty^2}/J_\infty\). This corrects
+the addendum Z1 of H646 (round v5-r163), where ``\(H\to-1/(3t)\)'' was stated; the verdict of H646 does not depend on it.
+(ii) Only the bound on the relative length of intervals with \(H\ge0\) tends to zero. (iii) For non-increasing \(f\) and small
+\(\Lambda\) the bound does force a finite, temporary increase of \(a\); what does not follow is lasting or unbounded expansion.
+Sharpenings: unbounded expansion requires \(\inf f=0\) for every \(f>0\), monotone or not. In the run \(8\lambda=1/(2J_0)\), so
+the \emph{upper} bounds of Theoremlet v5-r164.2 are weaker there than the trivial bound from the norm,
+\(a^3/a^3(t_0)\le t_0/(2J_0t)\); new from the back-reaction is the \emph{lower} side: \(a^3t\) stays above a positive constant
+and tends to \(\lambda J_\infty\). Point 4 only needs \(a(t_2)\ge a(t_1)\). Details in
+\texttt{Beweis\_\allowbreak H647.\allowbreak md}, section ``Nach dem Gegenlesen''.
+
 \paragraph{Frame and offset.}
 Computation frame M (probe run), row \texttt{kern\_\allowbreak pfad\_\allowbreak e8} of the frame-tool matrix, no transport, no
 comparison with data.

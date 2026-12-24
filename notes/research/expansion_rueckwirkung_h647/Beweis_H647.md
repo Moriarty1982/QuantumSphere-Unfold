@@ -42,3 +42,27 @@ Eine untere Schranke für a, die Expansion erzwingt, folgt daraus nicht.
 **Beweis.** (1): (II) mit c = m₀: |ln J − ln J₀| ≤ λ·2D·[1/f(t) + ∫_{t₀}^{t} |f′|/f² ds] = 2λD[1/f(t) + 1/f(t) − 1/f(t₀)]. (2): Auf jedem endlichen Abschnitt [t₀, T] ist f ≥ f(T) > 0, also ist J nach (1) von null weg beschränkt; die rechte Seite der Gleichung ist dort glatt und u ist durch die Norm beschränkt, also lässt sich die Lösung fortsetzen. (3): J ≤ ‖C‖N². ∎
 
 **Folge (Einteilung).** In der Familie a³ = λJ/f mit monotonem f gibt es unbeschränkte Expansion höchstens für fallendes f. Die Ablesung des Bestands (f = t) gehört zum Fall „a → 0“.
+
+## Nach dem Gegenlesen (24.12.2026)
+Zwei unabhängige Gegenleser (Modell-Instanzen, Claude Opus) haben den Text oben geprüft; einer hat (I) bis (III) erst selbst hergeleitet. Kein Mensch hat geprüft. Der Text oben bleibt stehen, hier stehen die Befunde.
+
+**Fehler in den nummerierten Aussagen:** keiner (Sätze 1.1 bis 1.6, 2, 3.1 bis 3.3; Konstanten D = 2, Λ = 8λ im Lauf bestätigt). Stichproben: 60 und 30 Zufallssysteme, keine Schranke verletzt (höchstens 69 % ausgeschöpft).
+
+**Zu stark formuliert, hiermit berichtigt:**
+- *Bemerkung zu 5 und 6.* „H konvergiert nicht gegen −1/(3t)“ ist als Allaussage falsch: für [M₀, C] = 0 ist J konstant und H = −1/(3t) exakt. Richtig ist: aus Satz 1 folgt H ∼ −1/(3t) nicht, und im Allgemeinen gilt es nicht. Beispiel mit Beweis (Gegenleser): ein Qubit, M₀ = σ_x, C = σ_z, f = t, Bloch-Vektor (x, y, z). Dann J = z, J′ = 2y, y = r cos φ mit r² → 1 − J_∞² > 0 (falls J₀e^Λ < 1), und φ dreht mit der Rate 2g + O(1) → ∞. Also limsup H = +(2/3)√(1 − J_∞²)/J_∞ > 0 und liminf H = −(2/3)√(1 − J_∞²)/J_∞: H geht nicht einmal gegen null und wechselt unendlich oft das Vorzeichen. Numerisch (λ = 0,2): H zwischen −0,67 und +0,63 auf [10, 20], Amplitude fällt nicht.
+- *„Abschnitte werden relativ immer kürzer“.* Bewiesen ist nur, dass die Schranke für ihre relative Länge gegen null geht.
+- *Satz 1.5, „a fällt genau wie t^(−1/3)“.* Gemeint: a·t^(1/3) → (λJ_∞)^(1/3) > 0. a fällt nicht monoton.
+- *Schlusssatz von Satz 3.* 3.1 gibt a³(t)/a³(t₀) ≥ y·e^(−Λ(2y−1)) mit y = f(t₀)/f(t). Für kleines Λ (unter 0,232) erzwingt das eine endliche, zeitweise Zunahme von a. Richtig ist: eine Schranke, die anhaltende oder unbeschränkte Expansion erzwingt, folgt nicht (die Schranke geht für f → 0 gegen 0). Im Lauf ist Λ = 8λ ≥ 57, dort erzwingt 3.1 nichts.
+- *Zitate.* (II) steht in H646 nur mit c = m₀ (dort Punkt 3); die Fassung mit beliebigem c folgt wie oben in Klammern. (III) ab einem späteren s ist H646 Punkt 4 zusammen mit Zusatz Z1.
+
+**Lücken, geschlossen:**
+- *Voraussetzungen.* t₀ > 0, und f ist auf ganz [t₀, ∞) definiert, C¹ und positiv.
+- *Satz 3.2.* Vollständig: sei T < ∞ das Ende der maximalen Lösung. Auf [t₀, T) ist f ≥ f(T) > 0, nach 3.1 also J ≥ J_* > 0, damit g ≤ f(t₀)/(λJ_*) und u′ beschränkt. u(t) hat einen Grenzwert u_T mit J(u_T) ≥ J_*, die Lösung ist fortsetzbar, Widerspruch. (Dasselbe Argument steht in H646 Punkt 4 für jedes f ∈ C¹, f > 0.)
+
+**Schärfungen (nachträglich, von den Gegenlesern):**
+- **S1 (Einteilung ohne Monotonie).** Aus 3.3 (a³ ≤ λ‖C‖N²/f, gilt für jedes f > 0): unbeschränkte Expansion verlangt inf f = 0. Fällt f nur gegen f_∞ > 0, bleibt a zwischen zwei positiven Konstanten. Dass f → 0 Expansion zulässt, zeigt [M₀, C] = 0 (J konstant, a → ∞); dass sie eintritt, ist nicht bewiesen.
+- **S2 (wichtig für den Lauf).** Im Lauf ist λ = t₀⁴/J₀, also Λ = 1/(2J₀), und die triviale Schranke J ≤ ‖C‖N² = ½ gibt J/J₀ ≤ Λ < e^Λ. Die **oberen** Schranken in Satz 1.1 bis 1.3 sind im Lauf also schwächer als die triviale: a³/a³(t₀) ≤ t₀/(2J₀t), a < a(t₀) schon ab t > t₀/(2J₀), sup ln(a/a₀) ≤ ⅓ ln(1/(2J₀)). Dass a im Lauf nicht unbeschränkt wächst, folgt allein aus der Norm. Neu aus der Rückwirkung sind die **untere** Schranke (a³·t bleibt über einer positiven Konstante), der Grenzwert J_∞ > 0 mit der Rate 2λD/t und Satz 1.4.
+- **S3.** Satz 1.4 braucht nur a(t₂) ≥ a(t₁), nicht H ≥ 0 auf dem ganzen Abschnitt: nach t₁·e^(2λD/t₁) erreicht a seinen Wert von t₁ nie wieder.
+- **S4.** Absolute Länge: t₂ − t₁ ≤ t₁(e^(2λD/t₁) − 1) → 2λD.
+
+**Berichtigung zu H646, Zusatz Z1** (`../j_ueber_startwert_h646/Beweis_H646.md`): dort steht „H → −1/(3t)“. Das ist nach dem Qubit-Beispiel falsch; richtig ist nur die Aussage über a und J_∞ und das Mittel (Satz 1.6). Das Urteil von H646 hängt nicht daran.
