@@ -530,9 +530,10 @@ theorem checked_inputs_sourced {ls : List Line} {st : State} (h : run {} ls = so
 /-! ## The hash chain
 
 Every claim line carries a hash and the list of its sources, the hashes of its premises.  `qam.sty`
-computes the hash as MD5 of the claim's canonical form together with its sources, so a change
-anywhere upstream changes every hash below it.  Lean does not recompute MD5 (the script
-`qam/tools/qamhash.py` does that independently); it checks the links: a derived claim names exactly
+computes the hash as MD5 (default) or SHA-512 (records with the header line `% hash sha512`) of the
+claim's canonical form together with its sources, so a change anywhere upstream changes every hash
+below it.  Lean does not recompute the hash (the script `qam/tools/qamhash.py` does that
+independently), so the check below holds for either algorithm; it checks the links: a derived claim names exactly
 the hashes of its premises, in order, and no hash occurs twice. -/
 
 structure Meta where

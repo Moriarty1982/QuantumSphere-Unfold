@@ -14,6 +14,9 @@
 %
 % Usage:  \usepackage{qam}            errors (default)
 %         \usepackage[mode=warning]{qam}   warnings only
+%         \usepackage[hash=sha512]{qam}    SHA-512 hash chain (LuaLaTeX only, via qam-hash.lua); the default
+%                                         stays MD5 so that records of existing documents keep their hashes.
+%                                         An exported record then carries the header line "% hash sha512".
 %
 % Status order: open < reading < conditional < computed < proved
 %
@@ -24,15 +27,43 @@
 % ---------------------------------------------------------------- options
 \tl_new:N \g__qam_mode_tl
 \bool_new:N \g__qam_export_bool
+\tl_new:N \g__qam_hashalg_tl
 \tl_gset:Nn \g__qam_mode_tl { error }
+\tl_gset:Nn \g__qam_hashalg_tl { md5 }
 \keys_define:nn { qam }
   {
     mode .choices:nn = { error , warning }
       { \tl_gset:Nx \g__qam_mode_tl { \l_keys_choice_tl } } ,
     export .bool_gset:N = \g__qam_export_bool ,
     export .default:n = true ,
+    hash .choices:nn = { md5 , sha512 }
+      { \tl_gset:Nx \g__qam_hashalg_tl { \l_keys_choice_tl } } ,
   }
 \ProcessKeyOptions [ qam ]
+
+% ---------------------------------------------------------------- hash algorithm
+% md5: \str_mdfive_hash:n (every engine).  sha512: LuaTeX's sha2.digest512 through qam-hash.lua.
+\str_if_eq:VnT \g__qam_hashalg_tl { sha512 }
+  {
+    \sys_if_engine_luatex:F
+      {
+        \msg_new:nnn { qam } { sha512-engine }
+          { Option~hash=sha512~needs~LuaLaTeX~(pdfTeX~has~no~SHA-512).~Use~lualatex~or~drop~the~option. }
+        \msg_critical:nn { qam } { sha512-engine }
+      }
+    \lua_now:e { dofile(kpse.find_file("qam-hash.lua")) }
+  }
+\str_if_eq:VnTF \g__qam_hashalg_tl { sha512 }
+  {
+    \cs_new:Npn \__qam_digest:n #1 { \lua_now:e { qam_hash.sha512("\lua_escape:n {#1}") } }
+    \cs_new_protected:Npn \__qam_file_digest:nN #1#2
+      { \tl_set:Nx #2 { \lua_now:e { qam_hash.file_sha512("\lua_escape:e {#1}") } } }
+  }
+  {
+    \cs_new:Npn \__qam_digest:n #1 { \str_mdfive_hash:n {#1} }
+    \cs_new_protected:Npn \__qam_file_digest:nN #1#2 { \file_get_mdfive_hash:nN {#1} #2 }
+  }
+\cs_generate_variant:Nn \__qam_digest:n { V , e }
 
 % ---------------------------------------------------------------- storage
 \prop_new:N \g__qam_status_prop   % key -> rank
@@ -138,7 +169,7 @@
   }
 \cs_generate_variant:Nn \__qam_new:nnnn { nVnV , nnnV }
 
-% Hash of a claim: MD5 of the canonical line
+% Hash of a claim: MD5 (default) or SHA-512 (option hash=sha512) of the canonical line
 %   kind;key;frame;status;inputs;sources;statement
 % where sources are the hashes of the premises.  A change anywhere upstream changes every hash below it.
 \cs_new_protected:Npn \__qam_hash:nnnn #1#2#3#4
@@ -162,7 +193,7 @@
         ; #1 ; #2 ; \__qam_name:n {#3} ; \clist_use:nn {#4} { , } ;
         \clist_use:Nn \l__qam_srcs_clist { , } ; \tl_use:N \l__qam_stmt_tl
       }
-    \prop_gput:Nnx \g__qam_hash_prop {#1} { \exp_args:NV \str_mdfive_hash:n \l__qam_canon_tl }
+    \prop_gput:Nnx \g__qam_hash_prop {#1} { \__qam_digest:V \l__qam_canon_tl }
     \prop_gput:NnV \g__qam_srcs_prop {#1} \l__qam_srcs_clist
     \prop_gput:NnV \g__qam_stmt_prop {#1} \l__qam_stmt_tl
   }
@@ -438,7 +469,7 @@
 \NewExpandableDocumentCommand \qamhash { s m }
   { \IfBooleanTF {#1} { \prop_item:Nn \g__qam_hash_prop {#2} } { \__qam_short:n { \prop_item:Nn \g__qam_hash_prop {#2} } } }
 \cs_new:Npn \__qam_record_hash:
-  { \str_mdfive_hash:e { \seq_map_function:NN \g__qam_order_seq \__qam_item_hash:n } }
+  { \__qam_digest:e { \seq_map_function:NN \g__qam_order_seq \__qam_item_hash:n } }
 \cs_new:Npn \__qam_item_hash:n #1 { \prop_item:Nn \g__qam_hash_prop {#1} , }
 \NewExpandableDocumentCommand \qamrecordhash { } { \__qam_record_hash: }
 \NewDocumentCommand \qamledger { }
@@ -501,8 +532,11 @@
         \iow_now:Nx \g__qam_iow { \c_percent_str \c_space_tl QAM~record~exported~by~qam.sty }
         \seq_map_inline:Nn \g__qam_queue_seq { \iow_now:Nn \g__qam_iow {##1} }
         \bool_gset_true:N \g__qam_open_bool
-        \file_get_mdfive_hash:nN { \c_sys_jobname_str .tex } \l__qam_tmp_tl
-        \iow_now:Nx \g__qam_iow { \c_percent_str \c_space_tl source ~ \c_sys_jobname_str .tex ~ md5 ~ \l__qam_tmp_tl }
+        \__qam_file_digest:nN { \c_sys_jobname_str .tex } \l__qam_tmp_tl
+        \iow_now:Nx \g__qam_iow
+          { \c_percent_str \c_space_tl source ~ \c_sys_jobname_str .tex ~ \g__qam_hashalg_tl \c_space_tl \l__qam_tmp_tl }
+        \str_if_eq:VnT \g__qam_hashalg_tl { sha512 }
+          { \iow_now:Nx \g__qam_iow { \c_percent_str \c_space_tl hash ~ sha512 } }
       }
   }
 

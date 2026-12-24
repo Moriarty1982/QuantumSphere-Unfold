@@ -129,7 +129,7 @@ append-only). The frame `*` is convention-free (a number or theorem valid in eve
 `\qamcompose{K}{G}{H}` declares the composite of two maps. Spaces in premise lists are ignored (`{a, b}` = `{a,b}`).
 
 **Division of labour.** `qam.sty` applies the rules while compiling; `qamcheck` (Lean, verified checker, unverified parser) applies the
-same rules again to the exported file and checks the hash links; `qamhash.py` recomputes the hashes. Lean does not compute MD5.
+same rules again to the exported file and checks the hash links; `qamhash.py` recomputes the hashes. Lean does not compute the hash (MD5 or SHA-512).
 
 **Limits.** Only what is declared is checked. A claim declared `proved` without premises is accepted as such. A fitted value declared
 again under a new name is not recognised. Frames are names; several convention axes need frames of their own with maps between them.
@@ -197,18 +197,28 @@ not the parser that reads the text lines.
 
 ## Hash chain from the starting thesis
 
-`\qamthesis[\tau]{thesis}{M}{conditional}{statement}` declares the thesis a paper starts from. Every claim gets a hash: MD5 of
-`kind;key;frame;status;inputs;sources;statement`, where *sources* are the hashes of its premises. A derived claim therefore names the exact
+`\qamthesis[\tau]{thesis}{M}{conditional}{statement}` declares the thesis a paper starts from. Every claim gets a hash of
+`kind;key;frame;status;inputs;sources;statement` (MD5 or SHA-512, see below), where *sources* are the hashes of its premises. A derived claim therefore names the exact
 versions of what it was derived from; change one word of the thesis and every hash below it changes, while independent claims keep theirs
 (example: `qam/examples/thesis.tex`). `\qamhash{k}` prints a short hash, `\qamledger` shows a hash column and the record hash.
 
 Checked independently of TeX:
-- `python3 qam/tools/qamhash.py verify FILE.qam` recomputes every hash and the record hash (and the MD5 of the source, if present);
+- `python3 qam/tools/qamhash.py verify FILE.qam` recomputes every hash and the record hash (and the hash of the source, if present);
 - `qamcheck` (Lean) verifies the links: sources are exactly the recorded hashes of the premises, no hash twice
   (`link_derive_sound`, `link_convert_sound`, `link_leaf_sound`);
 - `qamhash.py manifest FILE.qam OUT.json FILES...` writes SHA-256 sums of source, PDF and record for a release.
 
 Equal hashes mean equal records, not true ones. MD5 guards against accidental change; the SHA-256 manifest is the check for a release.
+
+**Hash algorithm (since 24 Dec 2026).** A record with the header line `% hash sha512` uses SHA-512 (128 hex digits) for every claim
+hash and the record hash; a record without that line is MD5 (32 hex digits) and stays valid as it is. MD5 is broken for collisions,
+so a record whose integrity should also hold against deliberate change uses SHA-512. New records are written with SHA-512 by
+`htest_record` (H tests), `prediction_register` (registers after v5.16.0) and `qam.lang` (MML 2 export); `qam.sty` keeps MD5 by default
+(pdfTeX has no SHA-512) and writes SHA-512 with `\usepackage[hash=sha512]{qam}` under LuaLaTeX (`qam/tex/qam-hash.lua`).
+Published records (release folders, registers v5.6.0–v5.16.0, existing research records) keep their MD5 hashes. Transition:
+`python3 qam/tools/qamhash.py migrate OLD.qam [NEW.qam]` rewrites a verified MD5 record with SHA-512 and keeps every old hash as a line
+`% legacy md5 KEY HASH` (and `% legacy-record md5 HASH`); `verify` recomputes the MD5 chain from the same claims, so an old hash cited
+elsewhere still resolves to exactly this content. The readout database and the MCP server accept claim hashes of both lengths.
 
 The checks run in a single pass because every claim must be declared before it is used. Tests: `sh qam/tex/tests/run_tests.sh`
 (workflow `qam-tex.yml`). Requires LaTeX 2022-06 or later.

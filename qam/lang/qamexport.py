@@ -1,7 +1,7 @@
 """Export a checked MML 2 program as a QAM record (`.qam`) for the Lean checker `qamcheck`.
 
-The record has the format `qam.sty` writes and `qam/lean/QAM/QamFile.lean` reads, with the hash chain of
-`qam/tools/qamhash.py` (MD5 of ``kind;key;frame;status;inputs;sources;statement``):
+The record has the format `qam.sty` writes and `qam/lean/QAM/QamFile.lean` reads, with the SHA-512 hash chain (``% hash sha512``) of
+`qam/tools/qamhash.py` (SHA-512 of ``kind;key;frame;status;inputs;sources;statement``):
 
     map J : M -> T                                  <- map
     phi := <6,phi>; frame M; status computed; ...   <- measured
@@ -37,8 +37,8 @@ MAP_STATUS = "conditional"
 RANK = {s: i for i, s in enumerate(S.STATUSES)}
 
 
-def md5(text):
-    return hashlib.md5(text.encode("utf-8")).hexdigest().upper()
+def sha512(text):
+    return hashlib.sha512(text.encode("utf-8")).hexdigest().upper()
 
 
 def clean(text):
@@ -63,7 +63,7 @@ class Exporter:
     def emit(self, key, kind, body, frame, status, inputs, prem, statement=""):
         sources = [self.hashes[p] for p in prem if p in self.hashes]
         canon = ";".join([kind, key, frame, status, ",".join(inputs), ",".join(sources), statement])
-        digest = md5(canon)
+        digest = sha512(canon)
         if key not in self.hashes:
             self.hashes[key] = digest
             self.info[key] = (frame, status, list(inputs))
@@ -192,11 +192,12 @@ class Exporter:
         c = self.c
         self.lines = [f"% QAM record exported by qam.lang (MML 2) from module {c.p.module} "
                       f"version {c.p.version}",
-                      f"% source {c.p.module}.mml2 md5 {md5(source_text)}",
+                      f"% source {c.p.module}.mml2 sha512 {sha512(source_text)}",
+                      "% hash sha512",
                       f"% kernel {c.env.kernel_name} register {c.env.register_name or '-'}"]
         self.types = {s["name"]: s for s in c.statements if not s.get("rolled_back")}
         self.decls(c.p.decls)
-        self.lines.append(f"% record {md5(''.join(h + ',' for h in self.order))}")
+        self.lines.append(f"% record {sha512(''.join(h + ',' for h in self.order))}")
         self.zf_block()
         return "\n".join(self.lines) + "\n"
 
