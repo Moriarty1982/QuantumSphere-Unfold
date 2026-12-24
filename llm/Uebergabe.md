@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H650 (k925), Runde v5-r167 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H650 (Wahl des Autors: „OP5: Sperr-Potential im Bestand prüfen“) **trägt teilweise nach Wortlaut der Vorab-Regel** (a und c erfüllt, b nicht entschieden, d nicht erfüllt). Teilweise blind (blind: partial). In der Sache folgt die Sperre aus der Bestandsform des Heisenberg-Kompensators (g = 1/(κt³) + c·t/J², ohne Kanalwahl, weil Tr ρ² erhalten ist), der Bestand koppelt ihn aber nicht an den OP5-Lauf; die Sperre gibt keine Expansion; Kandidat L ohne Träger. b: der exakte Integrator erreicht t = 32 nur in 15,3 / 51,8 / 80,3 / 12,4 % (c = 1 / 0,1 / 0,01 / −1) statt 90 %, keine Verletzung der Schranke; die Näherung A zählt nicht (`k925_out.txt` schreibt „b: PASS“ mit A, die Datei bleibt). Wolfram 45 von 45. Kein Mensch hat geprüft. Vorab e25ffc8. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Hinweis zu den Zählungen:** Auch die „137 von 137“ bei den sperrenden Kanälen und a(32) < a(t₀) enthalten die Näherung A für nicht fertige Läufe; im Rundentext getrennt ausgewiesen.
+- **Mangel der Vorab-Notiz:** b verlangte 90 % fertige Läufe ohne Rücksicht auf die Steifheit; künftig in einer Variablen ohne schnelle Phase rechnen und die Rechenzeit vorab an drei Starts messen.
+- **Buchführung:** Bild `k925_bild.png` (Kopie unter `/mnt/project-files/h650-sperr-potential/`), Runde v5-r167 (`sec:v5-r167-compensator-barrier-stock`), Ordner `notes/research/v5_r167_sperr_potential_bestand/`, Seed-Liste, AGENTS.md, Wiki, OP5-Anleitung. QAM-Akte und Quittung unter `notes/research/sperr_potential_bestand_h650/qam/`: Status `continue`. Zweig `claude/project-thread-2qz5lb`, noch ohne Pull Request und nicht gemergt. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H650, k925, v5-r167. **Nächste freie Nummern:** H651, k926, v5-r168 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 und OP5-Issue nachziehen. Inhaltlich offen: eine Bestandsstelle, die den Kompensator in die OP5-Sonden-Wirkung stellt, ist nicht bekannt.
+
 ## 24.12.2026 · H649 (k924), Runde v5-r166 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

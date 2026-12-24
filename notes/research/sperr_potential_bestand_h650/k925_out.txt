@@ -1,0 +1,311 @@
+H650 / k925: Sperr-Potential aus der Bestandsform des Heisenberg-Kompensators
+Freier Arbeitsspeicher vor dem Lauf: verfügbar 16.09 GB von 16.47 GB; OMP_NUM_THREADS = 1
+
+################ Teil E (SymPy, exakt), n = 3 Moden, u 3x2 ################
+-- a1: H-Gleichungen (9 reelle Komponenten, ohne Kinetik) --
+  [PASS] H = Lambda - gamma rho/(2 lambda_H a^3), alle 9 Einträge   Rest: 0
+-- a2: Sondengleichung --
+  [PASS] i u' = N (M + gamma H) u - f C u mit f = (q' - 3 r b0)/a^3, alle 6 Komponenten   Rest: {0}
+  [PASS] gamma H u = gamma Lambda u - (gamma^2/(2 lambda_H a^3)) u (u^+u); mit u^+u = s*1_2: Zusatz = gamma Lambda plus Vielfaches der Eins auf u   Rest: 0
+-- a3: Erhaltung von Tr rho^2 --
+  [PASS] Tr rho^2 = Tr (u^+u)^2   Rest: 0
+  [PASS] 2 Tr G^2 - (tr G)^2 = (G11-G22)^2 + 4|G12|^2, also Tr rho^2 = (tr u^+u)^2/2 genau für u^+u = s*1_2   Rest: 0
+  [PASS] d/dt Tr rho^2 = 0 unter i u' = (M + gamma H(rho) + g C) u (g beliebig)   Rest: 0
+  [PASS] d/dt (u^+u) = 0 (also bleibt u^+u = s*1_2)   Rest: 0
+-- a4: a-Gleichung, Kopplung g --
+  [PASS] a-Gleichung: g = -f/N = rho_vac/X0 + 1/(kappa X0^3) + gamma^2 Tr(rho^2) X0/(4 lambda_H J^2)   (a^3 = J/X0)   Rest: 0
+  => mit Tr rho^2 = (tr u^+u)^2/2:  g = rho_vac/X0 + 1/(kappa X0^3) + gamma^2 (tr u^+u)^2 X0/(8 lambda_H J^2);  in X0 = t, N = 1:  g = 1/(kappa t^3) + c t/J^2 (rho_vac = 0), c = gamma^2 (tr u^+u)^2/(8 lambda_H)
+     Vergleich mit Handrechnung der Vorab-Notiz: gleiches Vorzeichen und gleicher Vorfaktor. lambda_K = -gamma^2/(8 lambda_H).
+-- a5: System geschlossen (q' - 3 r b0 = a^3 f mit a' aus J = a^3 X0) --
+  [PASS] f (als Funktion von a) löst die a-Gleichung auf der Zwangsfläche J = a^3 X0   Rest: 0
+  q aus der N-Gleichung: q = 3 a b0^2/kappa + a^3 rho_vac + u^+(M + gamma Lambda)u - gamma^2 Tr rho^2/(4 lambda_H a^3)
+  [PASS] q-Formel   Rest: 0
+  [PASS] Konsistenz mit Zwang J = a^3 X0   Rest: 0
+
+-- c: Kanäle. H = sum_k h_k X_k (X_k orthonormal bzgl. Tr, Lambda im Kanal) --
+  [PASS] je Komponente: h_k = Lambda_k - gamma p_k/(2 lambda_H a^3), p_k = Tr(X_k rho)   Rest: 0
+  [PASS] ausintegriert: -gamma Lambda_k p_k + gamma^2 p_k^2/(4 lambda_H a^3), Summe gibt ||P rho||^2   Rest: 0
+  Also g_C = rho_vac/X0 + 1/(kappa X0^3) + gamma^2 ||P rho||^2 X0/(4 lambda_H J^2); Sondengleichung: H u = [M + gamma Lambda + g C - (gamma^2 X0/(2 lambda_H J)) P(rho)] u
+  (in g geht nur der Momentanwert von ||P rho||^2 ein, auch wenn er nicht erhalten ist: die a-Variation enthält keine Zeitableitung.)
+  Mit c := gamma^2 (tr u^+u)^2/(8 lambda_H), tr u^+u = 2 (gamma^2/(2 lambda_H) = c), T = Tr C^2, T_M = Tr M^2, m = tr u^+Mu, t = X0, kappa = 1, Lambda = 0:
+    alle    : ||P rho||^2 = 2 (konstant);        g = 1/t^3 + c t/J^2;            Zusatz: Vielfaches der Eins
+    {1}     : ||P rho||^2 = 4/n;                 g = 1/t^3 + (2/n) c t/J^2;      Zusatz: Vielfaches der Eins
+    spurfrei: ||P rho||^2 = 2 - 4/n;             g = 1/t^3 + (1 - 2/n) c t/J^2;  Zusatz: rho - (2/n)1, wirkt auf u als Vielfaches der Eins
+    {C}     : ||P rho||^2 = J^2/T;               C-Koeffizient gesamt 1/t^3 - c t/(2T)  (linear, kein J)
+    {M}     : ||P rho||^2 = m^2/T_M;             g = 1/t^3 + c m^2 t/(2 T_M J^2); M-Koeffizient 1 - c t m/(T_M J)
+    {1,C}   : ||P rho||^2 = 4/n + J^2/T;         C-Koeffizient 1/t^3 + (2/n) c t/J^2 - c t/(2T)
+    {C,M}   : ||P rho||^2 = J^2/T + m^2/T_M;     C-Koeffizient 1/t^3 - c t/(2T) + c m^2 t/(2 T_M J^2); M-Koeffizient 1 - c t m/(T_M J)   (Tr CM = 0)
+  Die Faktoren 1/2, 1/3, 1/6 von (tr u^+u)^2 der Vorab-Notiz gelten für n = 3; im 16-Moden-Lauf sind es 1/2, 1/16, 7/16 (also c_eff = c, c/8, 7c/8).
+  [PASS] Kanal {C}: C- und M-Koeffizient   Rest: (0, 0)
+  [PASS] Kanal {M}: C- und M-Koeffizient   Rest: (0, 0)
+  [PASS] Kanal {1,C}: C- und M-Koeffizient   Rest: (0, 0)
+  [PASS] Kanal {C,M}: C- und M-Koeffizient   Rest: (0, 0)
+
+-- c (Zahlenprobe): ||P rho||^2 aus orthonormalen Basen --
+  [PASS] n = 3: ||P rho||^2 für 7 Kanäle = Formel (Tr C = 0e+00, Tr M = 2e-16, Tr CM = 0e+00; T = 0.125, T_M = 13.1984)   Rest: 2.2e-16
+  [PASS] n = 16: ||P rho||^2 für 7 Kanäle = Formel (Tr C = 0e+00, Tr M = 0e+00, Tr CM = 0e+00; T = 0.875, T_M = 16)   Rest: 3.5e-18
+Teil E: 19 PASS, 0 FAIL
+
+################ Teil N (Läufe, Saat 650) ################
+Saat 650, hitsC wie k923 (Klasse B, e8, H > 0 und ä > 0 bei t0 = 0,5 mit g = 1/t^3, Ablesung a^3 = J/t), 19600 Ziehungen: 137 Treffer
+J0 min 5.093e-07, 10 % 2.885e-04, Median 3.310e-03, max 1.352e-02;  ||M0|| = 1, tr u^+u = 2, t_end = 32.0
+Schranke (Bemerkung 4): |1/J - 1/J0| <= B = (2D/t0 + 2 J_max/t0^4)/|c| mit D = ||M|| tr u^+u = 2, J_max = 1/2: B = 24/|c|, gleichwertig J >= 1/(1/J0 + B)
+X: DOP853 in C, direkt in t, rtol 1e-9, atol 1e-12, Zeitgrenze 30 s je Lauf, 4 Prozesse. A: adiabatische Näherung, Schritt <= 0,05, nur bei |beta| > 100 |alpha| ||M||.
+
+################ b: volle Bestandsform (C = alle hermiteschen Matrizen), Lambda = 0 ################
+Kontrolle c = 0 (kein Kompensator-Beitrag; Lauf endet bei J < 1e-8):
+
+== c = 0 ==  (137 Läufe)
+   X J < 1e-8: 137; t_Ende 10/50/90 % 2.378/2.43/2.538
+   t = 32 erreicht: X allein 0 von 137 = 0.0 %;  X oder A 0 von 137 = 0.0 % (davon nur A: 0);  in keinem Verfahren: 137
+   J unter 1e-8 (X oder A): 137 von 137;  J > 1e-8 bis t = 32: 0 von 137 = 0.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % -; min J / J0 -
+   X: Schritte Median 77, max 80; Laufzeit Summe 0 s; Normdrift max 2.22e-15, |u^+u - 1| max 1.78e-15
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 2.665e-15; Median 1.332e-15
+
+== c = 1 ==  (137 Läufe)
+   X bis 32: 21; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Zeitgrenze 30 s): 1; t_Ende 10/50/90 % 31.15/31.15/31.15
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 115; t_Ende 10/50/90 % 0.5276/1.568/4.654
+   A: bis 32: 137; Trennungsbedingung verletzt (nicht anwendbar): 0; J < 1e-8: 0
+   t = 32 erreicht: X allein 21 von 137 = 15.3 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 116);  in keinem Verfahren: 0
+   Schranke B = 24 (je Lauf bei Lambda verschieden: max 24). Verletzungen X: 0 Punkte in 0 Läufen (geprüft 131179427 Schritte, auch in nicht fertigen Läufen);  A: 0 Punkte in 0 Läufen
+   max |1/J - 1/J0| / B:  X 0.03126;  A (nur anwendbare) 0.01294
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.00331/0.009913; min J / J0 0.999/1/1
+   a(32)/a(t0) 10/50/90 % 0.25/0.25/0.2501, min 0.25, max 0.2501; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3333/-0.3333/-0.3333, min -0.33334, max -0.33333
+   X: Schritte Median 2.3e+05, max 7.29e+06; Laufzeit Summe 576 s; Normdrift max 7.86e-06, |u^+u - 1| max 4.00e-06
+   A: |u^+u - 1| max 1.94e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 2.77e+03
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 7.864e-06; Median 2.645e-07
+   Prüfung A gegen X an 21 gemeinsamen Läufen: rel. Abw. J(32) Median 1.42e-04, max 3.17e-04; größte über alle Stützstellen Median 4.88e-04, max 9.42e-04 (mittlerer Anteil Jbar: Median 2.07e-03, max 2.95e-03)
+
+== c = 0.1 ==  (137 Läufe)
+   X bis 32: 71; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 66; t_Ende 10/50/90 % 0.5784/2.416/4.658
+   A: bis 32: 137; Trennungsbedingung verletzt (nicht anwendbar): 0; J < 1e-8: 0
+   t = 32 erreicht: X allein 71 von 137 = 51.8 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 66);  in keinem Verfahren: 0
+   Schranke B = 240 (je Lauf bei Lambda verschieden: max 240). Verletzungen X: 0 Punkte in 0 Läufen (geprüft 141106336 Schritte, auch in nicht fertigen Läufen);  A: 0 Punkte in 0 Läufen
+   max |1/J - 1/J0| / B:  X 0.01304;  A (nur anwendbare) 0.01281
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.003309/0.009846; min J / J0 0.992/0.9995/1
+   a(32)/a(t0) 10/50/90 % 0.25/0.2503/0.2509, min 0.25, max 0.2511; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3334/-0.3333/-0.3333, min -0.33343, max -0.33329
+   X: Schritte Median 3.15e+05, max 6.73e+06; Laufzeit Summe 639 s; Normdrift max 7.34e-06, |u^+u - 1| max 3.69e-06
+   A: |u^+u - 1| max 2.12e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 279
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 7.336e-06; Median 3.276e-07
+   Prüfung A gegen X an 71 gemeinsamen Läufen: rel. Abw. J(32) Median 4.81e-04, max 1.99e-03; größte über alle Stützstellen Median 2.24e-03, max 6.21e-03 (mittlerer Anteil Jbar: Median 1.10e-02, max 2.77e-02)
+
+== c = 0.01 ==  (137 Läufe)
+   X bis 32: 110; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Zeitgrenze 30 s): 1; t_Ende 10/50/90 % 27.8/27.8/27.8
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 26; t_Ende 10/50/90 % 0.6003/1.92/5.165
+   A: bis 32: 100; Trennungsbedingung verletzt (nicht anwendbar): 37; J < 1e-8: 0
+   t = 32 erreicht: X allein 110 von 137 = 80.3 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 27);  in keinem Verfahren: 0
+   Schranke B = 2400 (je Lauf bei Lambda verschieden: max 2400). Verletzungen X: 0 Punkte in 0 Läufen (geprüft 120246306 Schritte, auch in nicht fertigen Läufen);  A: 0 Punkte in 0 Läufen
+   max |1/J - 1/J0| / B:  X 0.01053;  A (nur anwendbare) 0.01014
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.003307/0.009911; min J / J0 0.995/0.9995/1
+   a(32)/a(t0) 10/50/90 % 0.2501/0.2526/0.2603, min 0.25, max 0.2626; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3335/-0.3333/-0.3331, min -0.33453, max -0.33264
+   X: Schritte Median 2.52e+05, max 6.58e+06; Laufzeit Summe 545 s; Normdrift max 7.20e-06, |u^+u - 1| max 3.61e-06
+   A: |u^+u - 1| max 2.13e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 112
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 7.204e-06; Median 2.693e-07
+   Prüfung A gegen X an 73 gemeinsamen Läufen: rel. Abw. J(32) Median 8.80e-04, max 7.78e-03; größte über alle Stützstellen Median 6.15e-03, max 2.45e-02 (mittlerer Anteil Jbar: Median 2.78e-02, max 8.91e-02)
+
+== c = -1 ==  (137 Läufe)
+   X bis 32: 17; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Zeitgrenze 30 s): 4; t_Ende 10/50/90 % 30.54/31.34/31.8
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 116; t_Ende 10/50/90 % 0.5279/1.417/4.688
+   A: bis 32: 137; Trennungsbedingung verletzt (nicht anwendbar): 0; J < 1e-8: 0
+   t = 32 erreicht: X allein 17 von 137 = 12.4 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 120);  in keinem Verfahren: 0
+   Schranke B = 24 (je Lauf bei Lambda verschieden: max 24). Verletzungen X: 0 Punkte in 0 Läufen (geprüft 122373778 Schritte, auch in nicht fertigen Läufen);  A: 0 Punkte in 0 Läufen
+   max |1/J - 1/J0| / B:  X 0.03393;  A (nur anwendbare) 0.01334
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.003309/0.009892; min J / J0 0.997/0.9994/1
+   a(32)/a(t0) 10/50/90 % 0.2499/0.25/0.25, min 0.2499, max 0.25; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3333/-0.3333/-0.3333, min -0.33334, max -0.33333
+   X: Schritte Median 2.17e+05, max 6.77e+06; Laufzeit Summe 576 s; Normdrift max 7.29e-06, |u^+u - 1| max 3.71e-06
+   A: |u^+u - 1| max 2.11e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 2.76e+03
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 7.289e-06; Median 2.468e-07
+   Prüfung A gegen X an 17 gemeinsamen Läufen: rel. Abw. J(32) Median 1.38e-04, max 3.91e-04; größte über alle Stützstellen Median 4.87e-04, max 9.58e-04 (mittlerer Anteil Jbar: Median 2.04e-03, max 3.08e-03)
+
+################ Zusatz ohne Wertung: Lambda positiv semidefinit, ||gamma Lambda|| = 1, in M aufgenommen, c = 1 ################
+Je Lauf eigene Matrix Lambda = A A^+/||A A^+|| (A komplex Gauß, Saat [650, i]).
+
+== Lambda, c = 1 ==  (137 Läufe)
+   X bis 32: 22; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Zeitgrenze 30 s): 2; t_Ende 10/50/90 % 31.92/31.94/31.95
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 113; t_Ende 10/50/90 % 0.5262/1.484/4.405
+   A: bis 32: 137; Trennungsbedingung verletzt (nicht anwendbar): 0; J < 1e-8: 0
+   t = 32 erreicht: X allein 22 von 137 = 16.1 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 115);  in keinem Verfahren: 0
+   Schranke B = 29.9377 (je Lauf bei Lambda verschieden: max 31.1925). Verletzungen X: 0 Punkte in 0 Läufen (geprüft 148845587 Schritte, auch in nicht fertigen Läufen);  A: 0 Punkte in 0 Läufen
+   max |1/J - 1/J0| / B:  X 0.03348;  A (nur anwendbare) 0.01521
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.00331/0.009913; min J / J0 0.9991/1/1
+   a(32)/a(t0) 10/50/90 % 0.25/0.25/0.2501, min 0.25, max 0.2502; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3333/-0.3333/-0.3333, min -0.33335, max -0.33333
+   X: Schritte Median 2.48e+05, max 7.82e+06; Laufzeit Summe 597 s; Normdrift max 8.36e-06, |u^+u - 1| max 4.25e-06
+   A: |u^+u - 1| max 3.74e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 1.53e+03
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 8.355e-06; Median 2.974e-07
+   Prüfung A gegen X an 22 gemeinsamen Läufen: rel. Abw. J(32) Median 8.84e-05, max 4.26e-04; größte über alle Stützstellen Median 5.11e-04, max 1.18e-03 (mittlerer Anteil Jbar: Median 2.03e-03, max 4.61e-03)
+
+################ c: die sechs anderen Kanäle, gamma^2/lambda_H wie im vollen Fall mit c = 1 ################
+
+== Kanal {1} ==  (137 Läufe)
+   X bis 32: 70; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 67; t_Ende 10/50/90 % 0.5638/2.18/4.276
+   A: bis 32: 137; Trennungsbedingung verletzt (nicht anwendbar): 0; J < 1e-8: 0
+   t = 32 erreicht: X allein 70 von 137 = 51.1 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 67);  in keinem Verfahren: 0
+   Schranke B = 192 (je Lauf bei Lambda verschieden: max 192). Verletzungen X: 0 Punkte in 0 Läufen (geprüft 166906142 Schritte, auch in nicht fertigen Läufen);  A: 0 Punkte in 0 Läufen
+   max |1/J - 1/J0| / B:  X 0.01315;  A (nur anwendbare) 0.01289
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.003309/0.009858; min J / J0 0.9933/0.9995/1
+   a(32)/a(t0) 10/50/90 % 0.25/0.2502/0.2507, min 0.25, max 0.2509; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3333/-0.3333/-0.3333, min -0.33342, max -0.33329
+   X: Schritte Median 3.78e+05, max 7.18e+06; Laufzeit Summe 698 s; Normdrift max 7.83e-06, |u^+u - 1| max 3.94e-06
+   A: |u^+u - 1| max 2.02e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 348
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 7.831e-06; Median 3.994e-07
+   Prüfung A gegen X an 70 gemeinsamen Läufen: rel. Abw. J(32) Median 3.20e-04, max 1.64e-03; größte über alle Stützstellen Median 1.98e-03, max 4.14e-03 (mittlerer Anteil Jbar: Median 8.59e-03, max 2.40e-02)
+
+== Kanal spurfrei ==  (137 Läufe)
+   X bis 32: 25; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Zeitgrenze 30 s): 3; t_Ende 10/50/90 % 30.88/30.89/31.18
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 109; t_Ende 10/50/90 % 0.5267/1.474/4.627
+   A: bis 32: 137; Trennungsbedingung verletzt (nicht anwendbar): 0; J < 1e-8: 0
+   t = 32 erreicht: X allein 25 von 137 = 18.2 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 112);  in keinem Verfahren: 0
+   Schranke B = 27.4286 (je Lauf bei Lambda verschieden: max 27.4286). Verletzungen X: 0 Punkte in 0 Läufen (geprüft 157006103 Schritte, auch in nicht fertigen Läufen);  A: 0 Punkte in 0 Läufen
+   max |1/J - 1/J0| / B:  X 0.0289;  A (nur anwendbare) 0.01333
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.00331/0.009911; min J / J0 0.9989/1/1
+   a(32)/a(t0) 10/50/90 % 0.25/0.25/0.2501, min 0.25, max 0.2501; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3333/-0.3333/-0.3333, min -0.33334, max -0.33332
+   X: Schritte Median 2.48e+05, max 7.34e+06; Laufzeit Summe 684 s; Normdrift max 7.93e-06, |u^+u - 1| max 4.03e-06
+   A: |u^+u - 1| max 1.87e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 2.42e+03
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 7.930e-06; Median 2.772e-07
+   Prüfung A gegen X an 25 gemeinsamen Läufen: rel. Abw. J(32) Median 1.88e-04, max 3.37e-04; größte über alle Stützstellen Median 5.71e-04, max 8.75e-04 (mittlerer Anteil Jbar: Median 2.30e-03, max 3.33e-03)
+
+== Kanal {C} ==  (137 Läufe)
+   X J < 1e-8: 137; t_Ende 10/50/90 % 2.327/2.327/2.378
+   t = 32 erreicht: X allein 0 von 137 = 0.0 %;  X oder A 0 von 137 = 0.0 % (davon nur A: 0);  in keinem Verfahren: 137
+   J unter 1e-8 (X oder A): 137 von 137;  J > 1e-8 bis t = 32: 0 von 137 = 0.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % -; min J / J0 -
+   X: Schritte Median 75, max 76; Laufzeit Summe 0 s; Normdrift max 1.78e-15, |u^+u - 1| max 1.33e-15
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 5.996e+03; Median 7.612e+00
+
+== Kanal {M} ==  (137 Läufe)
+   X J < 1e-8: 137; t_Ende 10/50/90 % 2.199/10.64/12.71
+   A: bis 32: 0; Trennungsbedingung verletzt (nicht anwendbar): 137; J < 1e-8: 0
+   t = 32 erreicht: X allein 0 von 137 = 0.0 %;  X oder A 0 von 137 = 0.0 % (davon nur A: 0);  in keinem Verfahren: 137
+   J unter 1e-8 (X oder A): 137 von 137;  J > 1e-8 bis t = 32: 0 von 137 = 0.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % -; min J / J0 -
+   X: Schritte Median 218, max 305; Laufzeit Summe 0 s; Normdrift max 1.34e-09, |u^+u - 1| max 6.71e-10
+   A: |u^+u - 1| max 3.00e-15; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen nan
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 4.878e+00; Median 1.015e+00
+
+== Kanal {1,C} ==  (137 Läufe)
+   X bis 32: 69; t_Ende 10/50/90 % 32/32/32
+   X nicht fertig (Hochrechnung > Zeitgrenze, nach 1 s beendet): 68; t_Ende 10/50/90 % 0.5618/2.198/4.465
+   A: bis 32: 137; Trennungsbedingung verletzt (nicht anwendbar): 0; J < 1e-8: 0
+   t = 32 erreicht: X allein 69 von 137 = 50.4 %;  X oder A 137 von 137 = 100.0 % (davon nur A: 68);  in keinem Verfahren: 0
+   J unter 1e-8 (X oder A): 0 von 137;  J > 1e-8 bis t = 32: 137 von 137 = 100.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % 0.0002885/0.003309/0.009858; min J / J0 0.9933/0.9996/1
+   a(32)/a(t0) 10/50/90 % 0.25/0.2502/0.2507, min 0.25, max 0.2509; a(32) < a(t0) in 137 von 137
+   Exponent d ln a/d ln t auf [4, 32] 10/50/90 % -0.3333/-0.3333/-0.3333, min -0.33341, max -0.33327
+   X: Schritte Median 3.61e+05, max 7.18e+06; Laufzeit Summe 684 s; Normdrift max 7.83e-06, |u^+u - 1| max 3.94e-06
+   A: |u^+u - 1| max 2.04e-13; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen 347
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 7.836e-05; Median 4.093e-06
+   Prüfung A gegen X an 69 gemeinsamen Läufen: rel. Abw. J(32) Median 3.69e-04, max 1.69e-03; größte über alle Stützstellen Median 1.93e-03, max 4.65e-03 (mittlerer Anteil Jbar: Median 8.65e-03, max 2.40e-02)
+
+== Kanal {C,M} ==  (137 Läufe)
+   X J < 1e-8: 137; t_Ende 10/50/90 % 2.24/4.658/6.254
+   A: bis 32: 0; Trennungsbedingung verletzt (nicht anwendbar): 137; J < 1e-8: 0
+   t = 32 erreicht: X allein 0 von 137 = 0.0 %;  X oder A 0 von 137 = 0.0 % (davon nur A: 0);  in keinem Verfahren: 137
+   J unter 1e-8 (X oder A): 137 von 137;  J > 1e-8 bis t = 32: 0 von 137 = 0.0 %
+   min J bis Ende (fertige Läufe) 10/50/90 % -; min J / J0 -
+   X: Schritte Median 164, max 192; Laufzeit Summe 0 s; Normdrift max 4.36e-10, |u^+u - 1| max 2.18e-10
+   A: |u^+u - 1| max 2.89e-15; kleinstes |beta|/(|alpha| ||M||) in anwendbaren Läufen nan
+   ||P rho||^2 längs X (alle Läufe): größte relative Spanne 2.415e+00; Median 1.116e+00
+
+################ Kontrollen ################
+Toleranz, c = 0.01: rtol 1e-11 gegen 1e-9 an 10 Läufen (die 10 schnellsten fertigen): fertig 10 von 10; max rel. Abw. J über alle Stützstellen 3.97e-07
+Toleranz, c = 1: rtol 1e-11 gegen 1e-9 an 10 Läufen (die 10 schnellsten fertigen): fertig 10 von 10; max rel. Abw. J über alle Stützstellen 7.96e-05
+Schrittweite A, c = 1, 10 nur mit A fertige Läufe: h 0,05 gegen 0,0125, max rel. Abw. J 4.67e-04
+C gegen scipy, Kanal alle, c = 1, größtes J0, t = 0,6: J = 1.351992017176e-02 / 1.351992017175e-02, rel. 1.1e-12
+C gegen scipy, Kanal alle, c = -1, größtes J0, t = 0,6: J = 1.351421962299e-02 / 1.351421962298e-02, rel. 1.3e-12
+C gegen scipy, Kanal M, c = 1, größtes J0, t = 0,6: J = 1.608816082313e-02 / 1.608816082313e-02, rel. 3.7e-15
+C gegen scipy, Kanal CM, c = 1, größtes J0, t = 0,6: J = 1.608308903592e-02 / 1.608308903592e-02, rel. 1.3e-14
+
+################ Werte für die Wolfram-Gegenprobe ################
+5 Starts mit größtem J0 (Auswahl wegen Rechenzeit): Indizes [37, 123, 74, 134, 129]
+P0 (Start 37): u0 [4,1] = (1, 0); [9,2] = (-0.21987367520639259, -0.075849306445047476); [13,2] = (0.97257516401717714, 0); J0 = 0.0135244
+P1 (Start 123): u0 [9,2] = (-0.21157705450318701, -0.089728596429059018); [10,1] = (1, 0); [11,2] = (0.97323374838248722, 0); J0 = 0.013204
+P2 (Start 74): u0 [6,1] = (1, 0); [9,2] = (-0.21007426248641711, -0.087011618127217569); [12,2] = (0.97380582384357883, 0); J0 = 0.0129256
+P3 (Start 134): u0 [9,2] = (-0.21097619701674589, -0.080698193649204455); [10,1] = (1, 0); [15,2] = (0.97415442607119884, 0); J0 = 0.0127558
+P4 (Start 129): u0 [9,2] = (-0.20477473598226001, -0.092242352320970875); [10,1] = (1, 0); [12,2] = (0.9744530034545994, 0); J0 = 0.0126103
+P0_c1_J06 = 1.351992017175e-02
+P0_c1_J1 = 1.354832946562e-02
+P0_c1_J2 = 1.354015092541e-02
+P0_c01_J06 = 1.393978739878e-02
+P0_c01_J1 = 1.364867699329e-02
+P0_c01_J2 = 1.363933761694e-02
+P0_cm1_J06 = 1.351421962298e-02
+P0_cm1_J1 = 1.349233978699e-02
+P0_cm1_J2 = 1.350529170975e-02
+P1_c1_J06 = 1.322386003710e-02
+P1_c1_J1 = 1.323253301551e-02
+P1_c1_J2 = 1.321635680911e-02
+P1_c01_J06 = 1.367179198179e-02
+P1_c01_J1 = 1.353207907310e-02
+P1_c01_J2 = 1.331919413265e-02
+P1_cm1_J06 = 1.316617773664e-02
+P1_cm1_J1 = 1.317158453012e-02
+P1_cm1_J2 = 1.318539202601e-02
+P2_c1_J06 = 1.294611054034e-02
+P2_c1_J1 = 1.295014622378e-02
+P2_c1_J2 = 1.293910918766e-02
+P2_c01_J06 = 1.339775466154e-02
+P2_c01_J1 = 1.292279015087e-02
+P2_c01_J2 = 1.305488113817e-02
+P2_cm1_J06 = 1.293778836166e-02
+P2_cm1_J1 = 1.290996168103e-02
+P2_cm1_J2 = 1.291000951570e-02
+P3_c1_J06 = 1.278883862084e-02
+P3_c1_J1 = 1.276806794363e-02
+P3_c1_J2 = 1.276706997417e-02
+P3_c01_J06 = 1.320260740334e-02
+P3_c01_J1 = 1.286118204097e-02
+P3_c01_J2 = 1.285646452413e-02
+P3_cm1_J06 = 1.274093900559e-02
+P3_cm1_J1 = 1.273238186133e-02
+P3_cm1_J2 = 1.274478943111e-02
+P4_c1_J06 = 1.259844814160e-02
+P4_c1_J1 = 1.261612674548e-02
+P4_c1_J2 = 1.262665942777e-02
+P4_c01_J06 = 1.305817044841e-02
+P4_c01_J1 = 1.289016749511e-02
+P4_c01_J2 = 1.271842410103e-02
+P4_cm1_J06 = 1.257071837380e-02
+P4_cm1_J1 = 1.260088680785e-02
+P4_cm1_J2 = 1.260057243555e-02
+
+################ Kriterien (nach Wortlaut der Vorab-Notiz) ################
+Kriterium a: PASS  (SymPy-Reste 0; die Wolfram-Gegenprobe k925b steht getrennt)
+Kriterium b: PASS  (Schranken-Verletzungen 0; t = 32 erreicht (X oder Näherung A): c = 1: 100.0 %, c = 0.1: 100.0 %, c = 0.01: 100.0 %, c = -1: 100.0 %; Kontrolle c = 0: J < 1e-8 in 137 von 137).  Nur mit dem exakten Integrator X: FAIL (c = 1: 15.3 %, c = 0.1: 51.8 %, c = 0.01: 80.3 %, c = -1: 12.4 %)
+Kriterium c: PASS  (volle Bestandsform, c = 1: J > 1e-8 bis t = 32 in 137 von 137; Kanäle: {1} 137/137, spurfrei 137/137, {C} 0/137, {M} 0/137, {1,C} 137/137, {C,M} 0/137)
+Angesagt in b (a(32) < a(t0) in allen Läufen, Exponent nahe -1/3): c = 1: 137/137, Median-Exponent -0.33333; c = 0.1: 137/137, Median-Exponent -0.33333; c = 0.01: 137/137, Median-Exponent -0.33334; c = -1: 137/137, Median-Exponent -0.33333
+
+Gesamtlaufzeit 1555 s
+
+################ Nachtrag (nachträglich, ohne Kriterium) ################
+Kanäle {M}, {C,M}: Erreicht J wirklich null? Ende bei J < 1e-6, 1e-8, 1e-10 (C-Code, rtol 1e-11), dazu scipy DOP853 bis J = 1e-6 (rtol 1e-11).
+  Kanal M, Start 0: t(J<1e-6/1e-8/1e-10) = 11.465027162/11.465027626/11.465027627; scipy t(J=1e-6) = 11.465027106, dort m^2/J = 0.05428
+  Kanal M, Start 37: t(J<1e-6/1e-8/1e-10) = 3.343693149/3.343693593/3.343693593; scipy t(J=1e-6) = 3.343693133, dort m^2/J = 0.1297
+  Kanal M, Start 100: t(J<1e-6/1e-8/1e-10) = 12.507928187/12.507929531/12.507929533; scipy t(J=1e-6) = 12.507927756, dort m^2/J = 0.005282
+  Kanal CM, Start 0: t(J<1e-6/1e-8/1e-10) = 4.131436451/4.131436780/4.131436781; scipy t(J=1e-6) = 4.131436436, dort m^2/J = 0.1524
+  Kanal CM, Start 37: t(J<1e-6/1e-8/1e-10) = 2.248385611/2.248385950/2.248385950; scipy t(J=1e-6) = 2.248385519, dort m^2/J = 0.2411
+  Kanal CM, Start 100: t(J<1e-6/1e-8/1e-10) = 5.370677625/5.370678019/5.370678020; scipy t(J=1e-6) = 5.370677521, dort m^2/J = 0.09908
+  Befund: die Zeiten laufen auf einen endlichen Wert zu; J erreicht null, dort divergieren die Koeffizienten (m/J, m^2/J^2) und die Gleichung endet.
+Kanal {1,C} (von Hand): g = 1/t^3 + c t/(8 J^2) - c t/(2T) und m' = -g J' geben Phi = 1/J: Phi' = (8/(c t))(m' + J'/t^3) - (4/T) J',
+  also |1/J - 1/J0| <= (8/c)(2D/t0 + 2 J_max/t0^4) + (4/T) 2 J_max = 196.571 bei c = 1. Numerisch max |1/J - 1/J0|: X 2.526, A 2.476; Verletzungen: 0.
+  Grund: der Anteil {1} trägt das c t/J^2 (Sperre), der Anteil {C} nur einen Term ohne J. Diese Schranke stand nicht in der Vorab-Notiz.
