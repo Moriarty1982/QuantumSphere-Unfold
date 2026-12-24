@@ -96,3 +96,19 @@ Variation und Tensorrechnung, Python mit C-Integrator (DOP853) für die Läufe, 
 ## Seed-Liste und Status
 **Zahl gleich (6 Zahlen, 1 Bit, 8 Setzungen)**; kein Eintrag berührt. Register v5.16.0 unverändert. Kein Wert für Λ.
 OP1 bis OP5 offen.
+
+## Nachtrag vom 24.12.2026 (Präzisierung, Urteil unverändert)
+1. **Abbruch per Hochrechnung.** Viele „nicht fertige“ Läufe wurden schon nach 1,5 s beendet, weil die hochgerechnete
+   Rechenzeit über dem Doppelten der Zeitgrenze lag (in (½, 1) alle 53, in den Rand-Konfigurationen alle). Die Anteile
+   „fertig“ hängen also auch an dieser Heuristik, und „ausgewertet bis zum erreichten t“ reicht bei diesen Läufen oft nur
+   bis t ≈ 0,5 bis 3. Die Aussage „kein J < 10⁻⁸“ gilt für die gerechneten Punkte, nicht für diese Läufe bis t = 8.
+2. **Tr P² an den Minima von J** (Bericht aus der Vorab-Notiz, oben ausgelassen): an frühen flachen Minima, wo P ≈ 0 ist,
+   bis 2,5·10⁻²⁸; an Minima mit J < J₀/2 mindestens 0,24 ((½, 1)) und 2,4 ((½, 100)), in den anderen zwei
+   Kern-Konfigurationen gibt es keine solchen Minima. Die Voraussetzung Tr P² ≠ 0 der Skizze ist an den tiefen Minima erfüllt.
+3. **Kleine μ (nachträglich, außerhalb der Kriterien, nicht gespeichert).** Eine Nachrechnung an Start 37 bei μ = 10⁻⁷
+   (Zeitgrenze 20 s): J fällt von 0,0135 auf etwa 10⁻⁵ (rtol 10⁻¹⁰, t ≈ 0,978) bzw. 7·10⁻⁵ (rtol 10⁻¹², t ≈ 0,963), mit
+   max |H| von 10⁵ bzw. 3·10⁴; die Bahn ist nicht konvergiert, der Abfall um Größenordnungen ist in beiden Läufen da.
+   Bei μ = 10⁻⁹ ist derselbe Start stabil (J = 0,013532188). **Die Aussage „Sperre robust gegen eine eigene Trägheit“
+   gilt daher nur für die gerechneten Kern-Konfigurationen (μ von 0,01 bis 100); für sehr kleine μ ist sie offen.**
+   Der Satz unter „Folgen“ ist in diesem Sinn zu lesen.
+Die QAM-Akte wird nach diesem Nachtrag neu erzeugt.
