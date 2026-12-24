@@ -1,0 +1,248 @@
+# k924, H649, Stufe n = 5
+# --- A. Erzeuger, Kopien, Gitter
+a_verletzungen_psi_4 = 0
+a_verletzungen_eps_4 = 0
+a_verletzungen_psi_5 = 0
+a_verletzungen_eps_5 = 0
+a_ordnung_psi_4 = 3
+a_ordnung_eps_4 = 2
+a_ordnung_psi_5 = 3
+a_ordnung_eps_5 = 2
+a_kopien = 15
+a_abschluss_verletzt = 0
+a_kopien_oktonionisch = 9
+a_kopien_traeger1 = 6
+a_bilder_keine_kopie = 0
+# Kontrolle g(O_v) = O_v' fuer alle 8 Basisvektoren: groesster Rest 2.8e-16
+a_unterraum_bilder_ok = 1
+# Permutation psi_4 auf den 15 Kopien: [2, 0, 1, 11, 14, 12, 13, 3, 6, 4, 5, 7, 10, 8, 9]
+# Permutation eps_4 auf den 15 Kopien: [3, 11, 7, 0, 4, 12, 8, 2, 6, 14, 10, 1, 5, 13, 9]
+# Permutation psi_5 auf den 15 Kopien: [1, 2, 0, 11, 13, 14, 12, 3, 5, 6, 4, 7, 9, 10, 8]
+# Permutation eps_5 auf den 15 Kopien: [3, 7, 11, 0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14]
+a_ordnung_sigma5_matrizen = 36
+a_ordnung_auf_kopien = 36
+# |u - v_k325| (mit Vorzeichen, ohne Umorientierung): groesste Abweichung 4.4e-16
+a_richtungen_gleich_k325 = 1
+# (a,b) = (0, 0): Kopie 4, Tupel [1, 1], u = [1.0, 0.0, 0.0, 0.0]
+# (a,b) = (0, 1): Kopie 9, Tupel [2, 2], u = [-0.5, 0.866, 0.0, 0.0]
+# (a,b) = (0, 2): Kopie 14, Tupel [3, 3], u = [-0.5, -0.866, 0.0, 0.0]
+# (a,b) = (1, 0): Kopie 10, Tupel [2, 3], u = [-0.5, 0.0, 0.866, 0.0]
+# (a,b) = (1, 1): Kopie 12, Tupel [3, 1], u = [0.25, -0.433, -0.433, 0.75]
+# (a,b) = (1, 2): Kopie 5, Tupel [1, 2], u = [0.25, 0.433, -0.433, -0.75]
+# (a,b) = (2, 0): Kopie 13, Tupel [3, 2], u = [-0.5, 0.0, -0.866, 0.0]
+# (a,b) = (2, 1): Kopie 6, Tupel [1, 3], u = [0.25, -0.433, 0.433, -0.75]
+# (a,b) = (2, 2): Kopie 8, Tupel [2, 1], u = [0.25, 0.433, 0.433, 0.75]
+# (z+, z-) = (w^(al a + be b), w^(ga a + de b)): Loesungen (al,be,ga,de) mod 3: [(1, 1, 2, 1)]
+# Handformel der Vorab-Notiz (w^(p+q), w^(p-q)) entspricht (1,1,1,2) mit p=a, q=b und (1,1,2,1) mit p=b, q=a
+a_handformel_p_gleich_a = 0
+a_handformel_p_gleich_b = 1
+# Wirkung psi_4: a -> (0, 1, 2)[a], b -> (2, 0, 1)[b]
+# Wirkung eps_4: a -> (0, 1, 2)[a], b -> (0, 2, 1)[b]
+# Wirkung psi_5: a -> (2, 0, 1)[a], b -> (0, 1, 2)[b]
+# Wirkung eps_5: a -> (0, 2, 1)[a], b -> (0, 1, 2)[b]
+a_getrennt = 1
+a_faktor_a_ordnung = 6
+a_faktor_b_ordnung = 6
+a_paare_verschieden = 36
+# --- B. Bahnen auf den 84 Tripeln (Permutationen aus der Algebra)
+b_tripel = 84
+b_bahnen = 6
+b_laengen = 3 3 6 18 18 36
+b_len_Transversale = 6
+b_stab_Transversale = 6
+b_len_Paar_in_Spalte_plus_freier_Punkt = 18
+b_stab_Paar_in_Spalte_plus_freier_Punkt = 2
+b_len_Paar_in_Zeile_plus_freier_Punkt = 18
+b_stab_Paar_in_Zeile_plus_freier_Punkt = 2
+b_len_Ecke = 36
+b_stab_Ecke = 1
+b_len_Zeile = 3
+b_stab_Zeile = 12
+b_len_Spalte = 3
+b_stab_Spalte = 12
+# Transversale eps+t0: [(0, 0), (1, 1), (2, 2)], Stabilisator 6, diagonales S3: True
+# Transversale eps-t0: [(0, 0), (1, 2), (2, 1)], Stabilisator 6, diagonales S3: True
+# Transversale eps-t1: [(0, 1), (1, 0), (2, 2)], Stabilisator 6, diagonales S3: True
+# Transversale eps+t1: [(0, 1), (1, 2), (2, 0)], Stabilisator 6, diagonales S3: True
+# Transversale eps+t2: [(0, 2), (1, 0), (2, 1)], Stabilisator 6, diagonales S3: True
+# Transversale eps-t2: [(0, 2), (1, 1), (2, 0)], Stabilisator 6, diagonales S3: True
+b_stabilisator_diagonal = 1
+b_traeger1_bahnen = 1
+b_traeger1_laengen = 6
+# --- L2: Linien {(z+, z-) = (w^c, w^(eps c + t))} in (a,b)-Koordinaten
+# eps=+1, t=0: Zeile a=0
+# eps=+1, t=1: Zeile a=1
+# eps=+1, t=2: Zeile a=2
+# eps=-1, t=0: Spalte b=0
+# eps=-1, t=1: Spalte b=2
+# eps=-1, t=2: Spalte b=1
+# --- C1. Untere Haelfte A4
+c1_ordnung_stab_A4 = 12
+# Erzeuger in der Untergruppe: ['psi_4', 'eps_4', 'eps_5']
+c1_kopien_in_A4 = 3
+# Kopie 4 in A4: Tupel [1, 1], Traeger 2, (a,b) = (0, 0)
+# Kopie 9 in A4: Tupel [2, 2], Traeger 2, (a,b) = (0, 1)
+# Kopie 14 in A4: Tupel [3, 3], Traeger 2, (a,b) = (0, 2)
+c1_sed_kopien_in_A4 = 3
+c1_in_A4_gleich_sed = 1
+c1_sed_ist_zeile = 1
+# Die drei Sedenion-Kopien als L2-Linie: eps+t0
+c1_ordnung_stab_menge_sed = 12
+c1_stab_menge_gleich_stab_A4 = 1
+c1_bahnen_transversalen = 1
+c1_laengen_transversalen = 6
+#   transversalen: eps+t0,eps+t1,eps+t2,eps-t0,eps-t1,eps-t2
+c1_bahnen_zeilen = 2
+c1_laengen_zeilen = 1 2
+#   zeilen: eps+t0 | eps+t1,eps+t2
+c1_bahnen_spalten = 1
+c1_laengen_spalten = 3
+#   spalten: eps-t0,eps-t1,eps-t2
+c1_bahnen_linien = 3
+c1_laengen_linien = 1 2 3
+#   linien: eps+t0 | eps+t1,eps+t2 | eps-t0,eps-t1,eps-t2
+# Bilder der Sedenion-Zeile unter ganz Sigma5: 3 (['eps+t0', 'eps+t1', 'eps+t2'])
+c1_konjugierte_der_sed_zeile = 3
+# --- C2. Standard-Kopie als Grundpunkt
+# Standard-Kopie 4, (a,b) = (0, 0)
+c2_ordnung_stab_standard = 4
+c2_bahnen_transversalen = 2
+c2_laengen_transversalen = 2 4
+#   transversalen: eps+t0,eps-t0 | eps+t1,eps+t2,eps-t1,eps-t2
+c2_bahnen_zeilen = 2
+c2_laengen_zeilen = 1 2
+#   zeilen: eps+t0 | eps+t1,eps+t2
+c2_bahnen_spalten = 2
+c2_laengen_spalten = 1 2
+#   spalten: eps-t0 | eps-t1,eps-t2
+c2_bahnen_linien = 4
+c2_laengen_linien = 1 1 2 2
+#   linien: eps+t0 | eps+t1,eps+t2 | eps-t0 | eps-t1,eps-t2
+c2_transversalen_durch_punkt = 2
+c2_bahnen_durch_punkt = 1
+c2_linien_durch_punkt = 2
+c2_bahnen_linien_durch_punkt = 2
+# --- C3. Groessen aus den drei Kopien (float64)
+# Ecke                               [(0, 0), (0, 1), (1, 0)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 467.25 Assoz6 3874.5 Skalarprodukte (-0.5, -0.5, 0.25)
+c3_Ecke_dim_summe = 22
+c3_Ecke_rang = 3
+c3_Ecke_dim_algebra = 32
+c3_Ecke_assoz = 467.25
+c3_Ecke_assoz6 = 3874.5
+c3_Ecke_schnitte = 1 1 1
+# Paar_in_Spalte_plus_freier_Punkt   [(0, 0), (1, 0), (2, 1)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 719.25 Assoz6 3811.5 Skalarprodukte (-0.5, 0.25, 0.25)
+c3_Paar_in_Spalte_plus_freier_Punkt_dim_summe = 22
+c3_Paar_in_Spalte_plus_freier_Punkt_rang = 3
+c3_Paar_in_Spalte_plus_freier_Punkt_dim_algebra = 32
+c3_Paar_in_Spalte_plus_freier_Punkt_assoz = 719.25
+c3_Paar_in_Spalte_plus_freier_Punkt_assoz6 = 3811.5
+c3_Paar_in_Spalte_plus_freier_Punkt_schnitte = 1 1 1
+# Paar_in_Zeile_plus_freier_Punkt    [(0, 0), (0, 1), (1, 2)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 719.25 Assoz6 4378.5 Skalarprodukte (-0.5, 0.25, 0.25)
+c3_Paar_in_Zeile_plus_freier_Punkt_dim_summe = 22
+c3_Paar_in_Zeile_plus_freier_Punkt_rang = 3
+c3_Paar_in_Zeile_plus_freier_Punkt_dim_algebra = 32
+c3_Paar_in_Zeile_plus_freier_Punkt_assoz = 719.25
+c3_Paar_in_Zeile_plus_freier_Punkt_assoz6 = 4378.5
+c3_Paar_in_Zeile_plus_freier_Punkt_schnitte = 1 1 1
+# Spalte                             [(0, 0), (1, 0), (2, 0)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+c3_Spalte_dim_summe = 15
+c3_Spalte_rang = 2
+c3_Spalte_dim_algebra = 16
+c3_Spalte_assoz = 546
+c3_Spalte_assoz6 = 3276
+c3_Spalte_schnitte = 1 1 1
+# Transversale                       [(0, 0), (1, 1), (2, 2)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 632.625 Assoz6 3795.75 Skalarprodukte (0.25, 0.25, 0.25)
+c3_Transversale_dim_summe = 22
+c3_Transversale_rang = 3
+c3_Transversale_dim_algebra = 32
+c3_Transversale_assoz = 632.625
+c3_Transversale_assoz6 = 3795.75
+c3_Transversale_schnitte = 1 1 1
+# Zeile                              [(0, 0), (0, 1), (0, 2)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+c3_Zeile_dim_summe = 15
+c3_Zeile_rang = 2
+c3_Zeile_dim_algebra = 16
+c3_Zeile_assoz = 546
+c3_Zeile_assoz6 = 3276
+c3_Zeile_schnitte = 1 1 1
+# Transversale eps+t0                [(0, 0), (1, 1), (2, 2)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 632.625 Assoz6 3795.75 Skalarprodukte (0.25, 0.25, 0.25)
+# Transversale eps-t0                [(0, 0), (1, 2), (2, 1)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 632.625 Assoz6 3795.75 Skalarprodukte (0.25, 0.25, 0.25)
+# Transversale eps-t1                [(0, 1), (1, 0), (2, 2)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 632.625 Assoz6 3795.75 Skalarprodukte (0.25, 0.25, 0.25)
+# Transversale eps+t1                [(0, 1), (1, 2), (2, 0)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 632.625 Assoz6 3795.75 Skalarprodukte (0.25, 0.25, 0.25)
+# Transversale eps+t2                [(0, 2), (1, 0), (2, 1)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 632.625 Assoz6 3795.75 Skalarprodukte (0.25, 0.25, 0.25)
+# Transversale eps-t2                [(0, 2), (1, 1), (2, 0)] dimSumme 22 Schnitte (1, 1, 1) Rang 3 Relation None dimAlg 32 Assoz 632.625 Assoz6 3795.75 Skalarprodukte (0.25, 0.25, 0.25)
+# Linie eps+t0                       [(0, 0), (0, 1), (0, 2)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+# Linie eps+t1                       [(1, 0), (1, 1), (1, 2)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+# Linie eps+t2                       [(2, 0), (2, 1), (2, 2)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+# Linie eps-t0                       [(0, 0), (1, 0), (2, 0)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+# Linie eps-t2                       [(0, 1), (1, 1), (2, 1)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+# Linie eps-t1                       [(0, 2), (1, 2), (2, 2)] dimSumme 15 Schnitte (1, 1, 1) Rang 2 Relation (1, 1, 1) dimAlg 16 Assoz 546 Assoz6 3276 Skalarprodukte (-0.5, -0.5, -0.5)
+c3_konstant_je_bahn = 0
+# Nachtrag nach dem ersten Lauf: 'assoz' (eine feste Reihenfolge, Kopien nach (a,b) sortiert) haengt von der Reihenfolge ab
+# und ist deshalb keine Groesse des ungeordneten Tripels; ohne diesen Eintrag (assoz6 = Summe ueber alle 6 bleibt):
+c3_konstant_je_bahn_ohne_einzelreihenfolge = 1
+#   Ecke: assoz (eine Reihenfolge) [467.25, 719.25], assoz6 [3874.5]
+#   Paar_in_Spalte_plus_freier_Punkt: assoz (eine Reihenfolge) [467.25, 719.25], assoz6 [3811.5]
+#   Paar_in_Zeile_plus_freier_Punkt: assoz (eine Reihenfolge) [719.25], assoz6 [4378.5]
+#   Spalte: assoz (eine Reihenfolge) [546], assoz6 [3276]
+#   Transversale: assoz (eine Reihenfolge) [632.625], assoz6 [3795.75]
+#   Zeile: assoz (eine Reihenfolge) [546], assoz6 [3276]
+c3_werte_transversalen = 1
+c3_werte_zeilen = 1
+c3_werte_spalten = 1
+c3_zeile_ungleich_spalte = 0
+# --- C4/e. Kern von (+) C_v -> C (x) A5 und Ladung (Funktionen aus k325/k326, transportierte Orientierung)
+# Ecke                               [(0, 0), (0, 1), (1, 0)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+c4_Ecke_dimK = 2
+c4_Ecke_spektrum = 1/2 1/2
+c4_Ecke_dimW = 0
+# Paar_in_Spalte_plus_freier_Punkt   [(0, 0), (1, 0), (2, 1)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+c4_Paar_in_Spalte_plus_freier_Punkt_dimK = 2
+c4_Paar_in_Spalte_plus_freier_Punkt_spektrum = 1/2 1/2
+c4_Paar_in_Spalte_plus_freier_Punkt_dimW = 0
+# Paar_in_Zeile_plus_freier_Punkt    [(0, 0), (0, 1), (1, 2)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+c4_Paar_in_Zeile_plus_freier_Punkt_dimK = 2
+c4_Paar_in_Zeile_plus_freier_Punkt_spektrum = 1/2 1/2
+c4_Paar_in_Zeile_plus_freier_Punkt_dimW = 0
+# Spalte                             [(0, 0), (1, 0), (2, 0)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+c4_Spalte_dimK = 9
+c4_Spalte_spektrum = 1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3
+c4_Spalte_dimW = 6
+# Transversale                       [(0, 0), (1, 1), (2, 2)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+c4_Transversale_dimK = 2
+c4_Transversale_spektrum = 1/2 1/2
+c4_Transversale_dimW = 0
+# Zeile                              [(0, 0), (0, 1), (0, 2)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+c4_Zeile_dimK = 9
+c4_Zeile_spektrum = 1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3
+c4_Zeile_dimW = 6
+# Transversale eps+t0                [(0, 0), (1, 1), (2, 2)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+# Transversale eps-t0                [(0, 0), (1, 2), (2, 1)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+# Transversale eps-t1                [(0, 1), (1, 0), (2, 2)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+# Transversale eps+t1                [(0, 1), (1, 2), (2, 0)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+# Transversale eps+t2                [(0, 2), (1, 0), (2, 1)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+# Transversale eps-t2                [(0, 2), (1, 1), (2, 0)] dimK 2 Spektrum [1/2 1/2] Leck 0.5 stabil dimW 0 [] Casimir(Singulett,Farbe) 2
+# Linie eps+t0                       [(0, 0), (0, 1), (0, 2)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+# Linie eps+t1                       [(1, 0), (1, 1), (1, 2)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+# Linie eps+t2                       [(2, 0), (2, 1), (2, 2)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+# Linie eps-t0                       [(0, 0), (1, 0), (2, 0)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+# Linie eps-t2                       [(0, 1), (1, 1), (2, 1)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+# Linie eps-t1                       [(0, 2), (1, 2), (2, 2)] dimK 9 Spektrum [1/3 1/3 1/3 1/2 1/2 1/2 2/3 2/3 2/3] Leck 0.5 stabil dimW 6 [1/3 1/3 1/3 2/3 2/3 2/3] Casimir(Singulett,Farbe) 3 6
+c4_konstant_je_bahn = 1
+c4_werte_transversalen = 1
+c4_werte_zeilen = 1
+c4_werte_spalten = 1
+c4_zeile_ungleich_spalte = 0
+e_kontrolle_sedenion = 1
+# --- Zusammenfassung zu c
+# L1 (6 Transversalen), Bahnen: C1 1, C2 2; verschiedene Werte C3 1, C4 1
+# L2 (6 Linien), Bahnen: C1 3 (Laengen 1 2 3), C2 4 (Laengen 1 1 2 2); Zeile ungleich Spalte: C3 0, C4 0
+# einzelne feste Alternative: L1 False; L2 ['c1', 'c2']
+# Groesse der Wahl: C1 = eine von 3 konjugierten Zeilen/Haelften; C2 = ein Punkt von 9
+# --- Urteil je Kriterium
+Kriterium a: PASS
+Kriterium b: PASS
+Kriterium c: OFFEN (L1: keine Auswahl; L2: ['c1', 'c2'] laesst eine Linie fest, ob das die Wahl-Klausel erfuellt, ist Einordnung und hier nicht entschieden)
+Kriterium d: nicht hier gerechnet
+Kriterium e (Kontrolle Sedenion-Zeile): PASS
+# Laufzeit s: 3.0

@@ -1,0 +1,867 @@
+{
+ "id": "htest_h649",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H649",
+  "files": [
+   {
+    "path": "notes/research/turm_gegen_b4_h649/Ergebnis_H649_Turm_gegen_B4.md",
+    "role": "ergebnis",
+    "sha256": "5d3f85dfa1f4db245854e7fb381683c4800bc9b543f263c98011868741a30b3d"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/Vorab_H649_Turm_gegen_B4.md",
+    "role": "vorab",
+    "sha256": "e3fbb23fc9f077694ceaa34e445309b5d6155200c13cf4244ac8c7a0be3138a5"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_bild.py",
+    "role": "script",
+    "sha256": "1b75beebde4912ce13db5e69d0d89cd1ff697f6b2d0a39833aea4d805fb34094"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_daten.json",
+    "role": "output",
+    "sha256": "caddf34b741e908ccece4558f01e7125b78cae6d0e065e060fc62f63b4031a1d"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+    "role": "output",
+    "sha256": "6101604e6ae1d78b1250c1d50c0283626b7f29f804c14f967e4934f5a314ce4f"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924_turm_gegen_b4.py",
+    "role": "script",
+    "sha256": "d533e9e8321f8ee54b7a08f0a5e1f4e8be88a51ddcd7c9520416e31bc8b9310a"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "91d0c60ce8ac36a4bf72c071e91a3eff1ffb883066c209053cb54e44b3feeb31"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "67fbf918fdc616487c808d58c934a2fa442802d14f6c916282405719562b4a1c"
+   },
+   {
+    "path": "notes/research/turm_gegen_b4_h649/vergleich.json",
+    "role": "output",
+    "sha256": "c4e57141e17b0470e3294f2d7eb35837355d3ea13b01ce46a10237a41aec39c6"
+   }
+  ],
+  "compare": [
+   {
+    "name": "a_verletzungen_psi_4",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_verletzungen_psi_4 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_verletzungen_psi_4 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_verletzungen_eps_4",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_verletzungen_eps_4 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_verletzungen_eps_4 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_verletzungen_psi_5",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_verletzungen_psi_5 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_verletzungen_psi_5 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_verletzungen_eps_5",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_verletzungen_eps_5 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_verletzungen_eps_5 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_ordnung_sigma5_matrizen",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_ordnung_sigma5_matrizen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_ordnung_sigma5_matrizen = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_kopien",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_kopien = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_kopien = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_kopien_oktonionisch",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_kopien_oktonionisch = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_kopien_oktonionisch = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_bilder_keine_kopie",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_bilder_keine_kopie = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_bilder_keine_kopie = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_ordnung_auf_kopien",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_ordnung_auf_kopien = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_ordnung_auf_kopien = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_getrennt",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_getrennt = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_getrennt = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_faktor_a_ordnung",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_faktor_a_ordnung = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_faktor_a_ordnung = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_faktor_b_ordnung",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^a_faktor_b_ordnung = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?a_faktor_b_ordnung = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_tripel",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_tripel = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_tripel = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_bahnen",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_bahnen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_bahnen = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_len_Ecke",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_len_Ecke = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_len_Ecke = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_stab_Ecke",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_stab_Ecke = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_stab_Ecke = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_len_Paar_in_Spalte_plus_freier_Punkt",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_len_Paar_in_Spalte_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_len_Paar_in_Spalte_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_stab_Paar_in_Spalte_plus_freier_Punkt",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_stab_Paar_in_Spalte_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_stab_Paar_in_Spalte_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_len_Paar_in_Zeile_plus_freier_Punkt",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_len_Paar_in_Zeile_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_len_Paar_in_Zeile_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_stab_Paar_in_Zeile_plus_freier_Punkt",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_stab_Paar_in_Zeile_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_stab_Paar_in_Zeile_plus_freier_Punkt = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_len_Spalte",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_len_Spalte = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_len_Spalte = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_stab_Spalte",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_stab_Spalte = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_stab_Spalte = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_len_Transversale",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_len_Transversale = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_len_Transversale = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_stab_Transversale",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_stab_Transversale = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_stab_Transversale = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_len_Zeile",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_len_Zeile = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_len_Zeile = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_stab_Zeile",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^b_stab_Zeile = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?b_stab_Zeile = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Ecke_dim_summe",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Ecke_dim_summe = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Ecke_dim_summe = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Ecke_rang",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Ecke_rang = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Ecke_rang = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Ecke_dim_algebra",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Ecke_dim_algebra = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Ecke_dim_algebra = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Ecke_assoz",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Ecke_assoz = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Ecke_assoz = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Ecke_assoz6",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Ecke_assoz6 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Ecke_assoz6 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_dim_summe",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Spalte_plus_freier_Punkt_dim_summe = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Spalte_plus_freier_Punkt_dim_summe = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_rang",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Spalte_plus_freier_Punkt_rang = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Spalte_plus_freier_Punkt_rang = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_dim_algebra",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Spalte_plus_freier_Punkt_dim_algebra = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Spalte_plus_freier_Punkt_dim_algebra = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_assoz",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Spalte_plus_freier_Punkt_assoz = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Spalte_plus_freier_Punkt_assoz = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Spalte_plus_freier_Punkt_assoz6",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Spalte_plus_freier_Punkt_assoz6 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Spalte_plus_freier_Punkt_assoz6 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_dim_summe",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Zeile_plus_freier_Punkt_dim_summe = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Zeile_plus_freier_Punkt_dim_summe = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_rang",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Zeile_plus_freier_Punkt_rang = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Zeile_plus_freier_Punkt_rang = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_dim_algebra",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Zeile_plus_freier_Punkt_dim_algebra = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Zeile_plus_freier_Punkt_dim_algebra = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_assoz",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Zeile_plus_freier_Punkt_assoz = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Zeile_plus_freier_Punkt_assoz = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Paar_in_Zeile_plus_freier_Punkt_assoz6",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Paar_in_Zeile_plus_freier_Punkt_assoz6 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Paar_in_Zeile_plus_freier_Punkt_assoz6 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Spalte_dim_summe",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Spalte_dim_summe = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Spalte_dim_summe = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Spalte_rang",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Spalte_rang = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Spalte_rang = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Spalte_dim_algebra",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Spalte_dim_algebra = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Spalte_dim_algebra = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Spalte_assoz",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Spalte_assoz = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Spalte_assoz = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Spalte_assoz6",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Spalte_assoz6 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Spalte_assoz6 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Transversale_dim_summe",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Transversale_dim_summe = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Transversale_dim_summe = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Transversale_rang",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Transversale_rang = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Transversale_rang = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Transversale_dim_algebra",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Transversale_dim_algebra = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Transversale_dim_algebra = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Transversale_assoz",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Transversale_assoz = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Transversale_assoz = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Transversale_assoz6",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Transversale_assoz6 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Transversale_assoz6 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Zeile_dim_summe",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Zeile_dim_summe = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Zeile_dim_summe = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Zeile_rang",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Zeile_rang = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Zeile_rang = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Zeile_dim_algebra",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Zeile_dim_algebra = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Zeile_dim_algebra = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Zeile_assoz",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Zeile_assoz = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Zeile_assoz = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_Zeile_assoz6",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_Zeile_assoz6 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_Zeile_assoz6 = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_konstant_je_bahn_ohne_einzelreihenfolge",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_konstant_je_bahn_ohne_einzelreihenfolge = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_konstant_je_bahn_ohne_einzelreihenfolge = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_werte_transversalen",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_werte_transversalen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_werte_transversalen = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_werte_zeilen",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_werte_zeilen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_werte_zeilen = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_werte_spalten",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_werte_spalten = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_werte_spalten = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_zeile_ungleich_spalte",
+    "main": {
+     "path": "notes/research/turm_gegen_b4_h649/k924_out.txt",
+     "pattern": "(?m)^c3_zeile_ungleich_spalte = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/turm_gegen_b4_h649/k924b_out.txt",
+     "pattern": "(?m)^(?:During evaluation of In\\[1\\]:= )?c3_zeile_ungleich_spalte = (-?[0-9.]+)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/turm_gegen_b4_h649/Ergebnis_H649_Turm_gegen_B4.md": null,
+    "notes/research/turm_gegen_b4_h649/Vorab_H649_Turm_gegen_B4.md": "1b6cb8a",
+    "notes/research/turm_gegen_b4_h649/k924_bild.py": null,
+    "notes/research/turm_gegen_b4_h649/k924_daten.json": null,
+    "notes/research/turm_gegen_b4_h649/k924_out.txt": null,
+    "notes/research/turm_gegen_b4_h649/k924_turm_gegen_b4.py": null,
+    "notes/research/turm_gegen_b4_h649/k924b_gegenprobe.wl": null,
+    "notes/research/turm_gegen_b4_h649/k924b_out.txt": null,
+    "notes/research/turm_gegen_b4_h649/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
