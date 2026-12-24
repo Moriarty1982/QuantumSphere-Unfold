@@ -116,6 +116,7 @@ Details: `release/v5.0.0/README.md`, Entwicklungsgeschichte in
   - `op5-vergleichsmodell-rechnen.md`: Rechnungen am OP5-Vergleichsmodell.
   - `wiki-nachziehen.md`: Ordner `wiki/` im selben PR nachziehen.
   - `qs-werkzeug.md`: `tools/qs.py` (Querverweise, Guards, Ledger, Audit, Manifest).
+  - `mistral-vibe.md`: Arbeiten mit Mistral (Vibe CLI/Desktop), Einrichtung und Kompaktregeln (Projektkonfiguration `.vibe/config.toml`).
   - `zenodo-release.md`: neue Version auf Zenodo.
   - `paper-release.md`: eigenständige Papers (QAM-Paper, Physik-Paper) als eigene Zenodo-Records.
 - **Modellunabhängig arbeiten:** Ohne Shell oder GitHub-Zugang nennt das Modell die Befehle, und der Autor führt sie aus.

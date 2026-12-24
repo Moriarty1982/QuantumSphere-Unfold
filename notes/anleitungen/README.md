@@ -13,6 +13,7 @@ Jedes Modell kann die passende `SKILL.md` direkt lesen.
 | Anlass | Anleitung |
 |---|---|
 | LLM-Kontext sparsam nutzen | [llm-cache-optimieren.md](llm-cache-optimieren.md) |
+| Arbeiten mit Mistral (Vibe CLI/Desktop): Einrichtung, Kompaktregeln | [mistral-vibe.md](mistral-vibe.md) |
 | Neue Sitzung, „weitermachen“, „wo waren wir“ | `weitermachen.md` |
 | Ende eines Arbeitsblocks, „übergeben“, vor einer Kontextverdichtung | `sitzung-uebergeben.md` |
 | Ein Test HNN mit Entscheidungskriterium (Vorab-Notiz, Rechnung, Ergebnis) | `hypothese-testen.md` |

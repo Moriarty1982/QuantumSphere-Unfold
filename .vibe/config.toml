@@ -1,0 +1,19 @@
+# Projektkonfiguration für Mistral Vibe (lädt nur, wenn der Ordner als vertrauenswürdig gilt).
+# Keine Schlüssel hier: API-Schlüssel gehören in ~/.vibe/.env, Modellwahl in ~/.vibe/config.toml.
+# Anleitung: notes/anleitungen/mistral-vibe.md
+
+# Methoden-Sammlung (skills/<name>/SKILL.md) als Skills sichtbar machen.
+skill_paths = ["skills"]
+
+# Schreibgeschützte Prüfserver des Repos (Einzelheiten: mcp/README.md).
+[[mcp_servers]]
+name = "qsc-audit"
+transport = "stdio"
+command = "python"
+args = ["-B", "mcp/qsc_mcp_server.py"]
+
+[[mcp_servers]]
+name = "qsc-qam"
+transport = "stdio"
+command = "python"
+args = ["-B", "mcp/qam_readonly_server.py"]
