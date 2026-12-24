@@ -1,0 +1,234 @@
+{
+ "id": "htest_h645",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H645",
+  "files": [
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/Ergebnis_H645_Sperre_Zeitpfeil.md",
+    "role": "ergebnis",
+    "sha256": "62233914726540dd8e14a19cc6d5c0e9ea452c81f8c90c777241f2c17ec95499"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/Vorab_H645_Sperre_Zeitpfeil.md",
+    "role": "vorab",
+    "sha256": "02b7fa7b8131c98f57eb41aa4508dbded188e952455a4fbd775f28a812a6ae6b"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920_bild.py",
+    "role": "script",
+    "sha256": "c7f648982a5a50e79cee397fb02d083374fa14ec0e9d8015501f87daed1837af"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920_daten.json",
+    "role": "output",
+    "sha256": "b0074959752344323c2107a4a8bb45beaf941d6803512b34a7b39d0d5f44d55e"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+    "role": "output",
+    "sha256": "df256e4a73ef990580481fc4be146ff90b97b0fc6314c9642285462261108dfe"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920_sperre_zeitpfeil.py",
+    "role": "script",
+    "sha256": "90e51a09ff5aed62a9838e2d6247fdb99589acd1f81102a56c657ae2235a83ab"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "89dec326bc44f617a3f720b6e01f82c3302a8aff040d44ee4f4caa517c6762e7"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "82510fd88a65845d1b5cf2a125be3a47cc4c0358569d72da3e40e8637e9dd49b"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920c_daten.json",
+    "role": "nachtrag",
+    "sha256": "f8ebf586966426dd8bd394099a04b0327f71c7b53a4e586f0f84a96eecbdc456"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920c_nachtrag.py",
+    "role": "nachtrag",
+    "sha256": "0e54ce5d0693aee140c9dbdb667f1986cd1b468a255c1f0717c65f15cc34834e"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/k920c_out.txt",
+    "role": "nachtrag",
+    "sha256": "0542d3d600afde805a3568d5090e6b6e81c95c6e16b2dbb9152d002e2611251c"
+   },
+   {
+    "path": "notes/research/sperre_zeitpfeil_h645/vergleich.json",
+    "role": "output",
+    "sha256": "0f20d73b75d334f3983663b05b708d1394f1f9c7516c92790b1294b661c3a325"
+   }
+  ],
+  "compare": [
+   {
+    "name": "X_minus_half",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^\\|\\|X_d\\|\\| \\(d = -0\\.50\\) = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^X_half = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "X_minus_quarter",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^\\|\\|X_d\\|\\| \\(d = -0\\.25\\) = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^X_quarter = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "X_plus_quarter",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^\\|\\|X_d\\|\\| \\(d = \\+0\\.25\\) = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^X_quarter = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "X_plus_half",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^\\|\\|X_d\\|\\| \\(d = \\+0\\.50\\) = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^X_half = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "kappa_durch_N2",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^kappa/N\\^2 = Summe \\|\\|X_d\\|\\|/\\|d\\| = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^kappa_N = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "J_1",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^Lauf 0: t = 1: J = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^J1 = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-8",
+    "abs": "1e-10"
+   },
+   {
+    "name": "J_2",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^Lauf 0: t = 2: J = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^J2 = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-8",
+    "abs": "1e-10"
+   },
+   {
+    "name": "J_4",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^Lauf 0: t = 4: J = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^J4 = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-8",
+    "abs": "1e-10"
+   },
+   {
+    "name": "L_4",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^Lauf 0: t = 4: J = [^,]+, L = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^L4 = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-8",
+    "abs": "1e-10"
+   },
+   {
+    "name": "R_4",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^Lauf 0: t = 4: J = [^,]+, L = [^,]+, R = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^R4 = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-8",
+    "abs": "1e-10"
+   },
+   {
+    "name": "I_4",
+    "main": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920_out.txt",
+     "pattern": "(?m)^Lauf 0: t = 4: J = [^,]+, L = [^,]+, R = [^,]+, I = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/sperre_zeitpfeil_h645/k920b_out.txt",
+     "pattern": "(?m)^I4 = (-?[0-9]+\\.[0-9]+(?:e-?[0-9]+)?)$"
+    },
+    "rel": "1e-8",
+    "abs": "1e-10"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/sperre_zeitpfeil_h645/Ergebnis_H645_Sperre_Zeitpfeil.md": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/Vorab_H645_Sperre_Zeitpfeil.md": "0bb6d3a",
+    "notes/research/sperre_zeitpfeil_h645/k920_bild.py": "dc3309e",
+    "notes/research/sperre_zeitpfeil_h645/k920_daten.json": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/k920_out.txt": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/k920_sperre_zeitpfeil.py": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/k920b_gegenprobe.wl": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/k920b_out.txt": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/k920c_daten.json": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/k920c_nachtrag.py": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/k920c_out.txt": "047c4f1",
+    "notes/research/sperre_zeitpfeil_h645/vergleich.json": "047c4f1"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
