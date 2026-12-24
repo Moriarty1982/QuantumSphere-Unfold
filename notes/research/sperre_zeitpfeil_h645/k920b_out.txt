@@ -1,0 +1,24 @@
+H645 / k920b: Ausgaben der Wolfram-Gegenprobe (WolframLanguageEvaluator)
+Warnungen bei jedem Block: Symbol::undefined2 (Linter, neue globale Symbole), General::messages. Keine Fehler.
+
+== W1, Rueckgabe ==
+Out[1]= {True, True, {{-1/2, False, {{2, 6}, {1/4, 1}, {0, 9}}, Sqrt[2/15]}, {-1/4, False, {{7/8, 2}, {0, 14}}, Sqrt[7/30]/2}, {1/4, False, {{7/8, 2}, {0, 14}}, Sqrt[7/30]/2}, {1/2, False, {{2, 6}, {1/4, 1}, {0, 9}}, Sqrt[2/15]}}, 2*Sqrt[2/15]*(2 + Sqrt[7]), {0.36514837167011074230464652186720142263`20., 0.24152294576982397622864440261949619538`20., 0.24152294576982397622864440261949619538`20., 0.36514837167011074230464652186720142263`20.}, 3.39277705283903477904774130842477525362`20., {{-1/4, 7}, {0, 2}, {1/4, 7}}, {1}}
+(Das "False" je d sagt nur: 15 X^dagger X ist nicht ganzzahlig; die Eigenwerte sind exakt.)
+
+== W2, Rueckgabe ==
+Out[1]= {0.009384377135144312, 6.660005144714262, NumberForm[{0.018777375782703914, 0.014083185626459275, 0.016958283917652146}, 16], NumberForm[0.5917101414328645, 16], NumberForm[0.8268245852147659 + 1.0711917464156784*^-16*I, 16], NumberForm[0.2351144437821191 + 1.2204992679800096*^-16*I, 16], 2.177147356409644*^-13, 2.000000000000427}
+
+Erster Versuch zu W2 (ein NDSolve von 0.5 bis 4, J(1) und J(2) aus der InterpolatingFunction abgelesen):
+J(1) = 0.018777378811962522, J(2) = 0.01408318113212709, J(4) = 0.016958283917652014; J(1), J(2) wichen um 3e-9 bzw. 4.5e-9 von Python ab
+(Interpolationsfehler zwischen den Stuetzstellen). Mit Endpunkten bei t = 1, 2, 4 (Block W2 oben) entfaellt das.
+
+== Werte aus den Rueckgaben oben, je eine Zeile (fuer den Vergleich) ==
+X_half = 0.36514837167011074230
+X_quarter = 0.24152294576982397623
+kappa_N = 3.39277705283903477905
+J1 = 0.018777375782703914
+J2 = 0.014083185626459275
+J4 = 0.016958283917652146
+L4 = 0.5917101414328645
+R4 = 0.8268245852147659
+I4 = 0.2351144437821191

@@ -1,0 +1,63 @@
+H645 / k920: Sperre der Rückwirkung g = t/(λJ)
+
+== (K) Kontrollen ==
+Saat 645: 112 Treffer (Klasse B, e8, Auswahl wie H538), Start t0 = 0.5
+Saat 645 ohne Rückwirkung: J erreicht 0 bis 32 in 1.000, Median t0 2.412
+Normen N^2 der Starts: min 2.000000000000000, max 2.000000000000000
+J(1/2) der Starts: min 3.407e-05, Median 2.913e-03, max 1.386e-02
+Saat 538: 148 Treffer
+Saat 538, 5 Läufe c = 1 bis 32, Original-Löser H538 (BDF 1e-7): 1e-6 erreicht in 0, Abbrüche 0; J(32) = 1.630200e-02, 1.528210e-02, 8.815799e-03, 3.233640e-03, 2.063999e-04
+Saat 538, dieselben 5 Läufe, DOP853 in θ (rtol 1e-10, ohne Boden): 1e-6 erreicht in 0, Abbrüche 0; J(32) = 1.630136e-02, 1.528130e-02, 8.817240e-03, 3.239292e-03, 1.947514e-04
+Gegenprobe-Daten: Saat 645, Treffer 0, J(1/2) = 0.009384377135144312; u0 nicht null: [2,2] = (0.9810517272088271, 0); [3,1] = (1, 0); [9,2] = (-0.1550810645931577, -0.1161351451767725)
+
+== (b) Konstanten ==
+M0 = i*S/sqrt(15) (S ganzzahlig, antisymmetrisch), C = diag(Eintraege -1/4, 0, 1/4); Vielfachheiten [7, 2, 7]
+||X_d|| (d = -0.50) = 0.3651483716701107
+||X_d|| (d = -0.25) = 0.2415229457698239
+||X_d|| (d = +0.25) = 0.2415229457698240
+||X_d|| (d = +0.50) = 0.3651483716701107
+||M0|| = 1.0000000000000002
+kappa/N^2 = Summe ||X_d||/|d| = 3.3927770528390342
+max |Summe_d X_d - [M0,C]| = 0.00e+00
+
+== (b) Identität, Saat 645, 112 von 112 Treffern, c = 1, bis 16; DOP853, rtol 1e-11, atol 1e-13, ohne Boden, Grenze 600 s ==
+Läufe: 112, Abbrüche (Zeit/Löser): 0; Laufzeit je Lauf Median 0.4 s, max 0.8 s
+größte absolute Abweichung |L - (R - I)| = 1.515e-10; größte relative (zu max(|R|,|I|)) = 4.425e-10; größtes |Im(R - I)| = 7.796e-13
+Läufe mit Kriterium (rel <= 1e-4 oder abs <= 1e-6) an allen 5 Zeitpunkten: 112 von 112
+Läufe mit eingehaltener Schranke an allen 5 Zeitpunkten: 112 von 112
+Normerhaltung: max |N^2(t) - N^2(1/2)| = 2.21e-10
+  t = 1: Median |L| 1.004, max |L| 2.273; Median |R| 1.774, Median |I| 0.779; Median lambda*kappa*B 7.841e+02; max |L|/(lambda*kappa*B) 3.430e-03
+  t = 2: Median |L| 0.704, max |L| 2.801; Median |R| 1.562, Median |I| 0.858; Median lambda*kappa*B 9.859e+02; max |L|/(lambda*kappa*B) 1.372e-03
+  t = 4: Median |L| 1.079, max |L| 3.094; Median |R| 2.000, Median |I| 0.944; Median lambda*kappa*B 1.188e+03; max |L|/(lambda*kappa*B) 1.701e-03
+  t = 8: Median |L| 1.018, max |L| 3.146; Median |R| 1.982, Median |I| 0.938; Median lambda*kappa*B 1.389e+03; max |L|/(lambda*kappa*B) 1.479e-03
+  t = 16: Median |L| 0.998, max |L| 3.241; Median |R| 1.936, Median |I| 0.947; Median lambda*kappa*B 1.591e+03; max |L|/(lambda*kappa*B) 1.192e-03
+min J/J0 entlang der Löserschritte (bis 16): Median 1.0000, kleinstes 1.0000; min J kleinstes 3.407e-05
+lambda = t0^4/J0: Median 21.453, min 4.509, max 1.834e+03
+Toleranzkontrolle (5 Läufe, J an den 5 Punkten): rtol 1e-7 gegen 1e-9 max relativ 3.41e-06; rtol 1e-9 gegen 1e-11 3.45e-08
+Lauf 0: t = 1: J = 1.877737578270e-02, L = 0.693606429625, R = 0.907403970328, I = 0.213797540702
+Lauf 0: t = 2: J = 1.408318562635e-02, L = 0.405935277300, R = 0.624077416138, I = 0.218142138828
+Lauf 0: t = 4: J = 1.695828391723e-02, L = 0.591710141408, R = 0.826824585218, I = 0.235114443780
+Lauf 0: t = 8: J = 1.728091945347e-02, L = 0.610556671363, R = 0.837379338221, I = 0.226822666804
+Lauf 0: t = 16: J = 1.606278018061e-02, L = 0.537458505944, R = 0.766958286677, I = 0.229499780602
+
+== (c) Die zwei Läufe der Saat 538 mit gemeinsamem λ ==
+gemeinsames λ = t0^4/Median J0 = 16.99767345; Suche mit Original-Einstellungen (BDF rtol 1e-7, Boden 1e-9, Ereignis 1e-6, 300 s), alle 148 Treffer, Pool(4)
+Suche: 2761 s; J -> 1e-6 in 2 Läufen (Indizes [4, 5]), Abbrüche 24, gehalten 0.824
+  Original: Index 4: J = 1e-6 bei t = 0.500142, J0 = 1.429695e-06
+  Original: Index 5: J = 1e-6 bei t = 0.500139, J0 = 1.411236e-06
+  Lauf 1 (Index 4), DOP853 in θ, rtol 1e-9, ohne Boden: 1e-10 erreicht: nein; min J = 1.429695e-06 bei t = 0.500000; Ende t = 22.9263, J = 1.490036e-06; Abbruch: ja; 1800.0 s, 5825709 Schritte, |Norm-Drift| 5.7e-05
+  Lauf 1 (Index 4), DOP853 in θ, rtol 1e-7, ohne Boden: 1e-10 erreicht: nein; min J = 1.429695e-06 bei t = 0.500000; Ende t = 28.4903, J = 1.458500e-06; Abbruch: ja; 1800.0 s, 5128767 Schritte, |Norm-Drift| 1.6e-02
+  Lauf 1 (Index 4), DOP853 in θ, rtol 1e-11, ohne Boden: 1e-10 erreicht: nein; min J = 1.429695e-06 bei t = 0.500000; Ende t = 17.8667, J = 1.492792e-06; Abbruch: ja; 1800.0 s, 6286032 Schritte, |Norm-Drift| 1.9e-07
+  Lauf 2 (Index 5), DOP853 in θ, rtol 1e-9, ohne Boden: 1e-10 erreicht: nein; min J = 1.411236e-06 bei t = 0.500000; Ende t = 22.5209, J = 1.471278e-06; Abbruch: ja; 1800.0 s, 5696465 Schritte, |Norm-Drift| 5.6e-05
+  Lauf 2 (Index 5), DOP853 in θ, rtol 1e-7, ohne Boden: 1e-10 erreicht: nein; min J = 1.411236e-06 bei t = 0.500000; Ende t = 27.9467, J = 1.439949e-06; Abbruch: ja; 1800.0 s, 5000480 Schritte, |Norm-Drift| 1.5e-02
+  Lauf 2 (Index 5), DOP853 in θ, rtol 1e-11, ohne Boden: 1e-10 erreicht: nein; min J = 1.411236e-06 bei t = 0.500000; Ende t = 17.5648, J = 1.470887e-06; Abbruch: ja; 1800.0 s, 6156265 Schritte, |Norm-Drift| 1.9e-07
+
+== (d) p = 1/2 gegen p = 1, Saat 645, alle Treffer, bis 32, Ereignis J = 1e-10, ohne Boden, DOP853 in θ rtol 1e-9, Grenze 300 s ==
+p = 0.5: 1e-10 erreicht in 0 von 112; Abbrüche 0; kleinstes min J der übrigen 3.407e-05; max Laufzeit 1.3 s
+p = 1: 1e-10 erreicht in 0 von 112; Abbrüche 0; kleinstes min J der übrigen 3.407e-05; max Laufzeit 1.0 s
+
+== Kriterien ==
+b: PASS (Identität 112/112, Schranke 112/112, Abbrüche 0; exakte ||X_d||, kappa: Abgleich in k920b_out.txt)
+c: Lauf 1: unentschieden / Lauf 2: unentschieden (Zahl der gefundenen Läufe: 2)
+d: FAIL (p = 1/2: 0 Läufe erreichen 1e-10)
+Gesamtlaufzeit 6486 s

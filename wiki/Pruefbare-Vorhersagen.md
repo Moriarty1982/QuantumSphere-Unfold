@@ -316,3 +316,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 23.12.2026, v5-r160.** H643 (k918) als Runde v5-r160 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel). Die Klärung von Wilmots Widerspruch zu den Automorphismen der Sedenionen ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 23.12.2026, v5-r161.** H644 (k919) als Runde v5-r161 im Companion: keine neue registrierte Vorhersage (trägt nach Wortlaut der Vorab-Regel). Die Prüfung von drei Sätzen über den Turm in Lean ist ein algebraischer Befund ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 24.12.2026, v5-r162.** H645 (k920) als Runde v5-r162 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel, in der Sache trägt der Satz). Der Satz zur Sperre der Rückwirkung im OP5-Sonden-Lauf ist eine Aussage über das Vergleichsmodell ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
