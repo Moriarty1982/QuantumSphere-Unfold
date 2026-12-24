@@ -21786,3 +21786,237 @@ two Opus instances as readers; Sonnet for computation and bookkeeping (\texttt{l
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected, the
 back-reaction remains a setting of the probe run. OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing
 is published.
+
+\clearpage
+\section*{v5-r165 Does the back-reaction follow from the declared action?}
+\addcontentsline{toc}{section}{v5-r165 Does the back-reaction follow from the declared action}
+\label{sec:v5-r165-origin-of-feedback}
+
+\paragraph{Purpose.}
+Test H648 follows the choice of the author of 24 December 2026 on the card ``find a reason for the back-reaction''. H645 to
+H647 (Sections~\ref{sec:v5-r162-feedback-barrier-theorem} to~\ref{sec:v5-r164-expansion-under-feedback}) proved statements
+on \(i\,u'=[M_0+C\,f(t)/(\lambda J)]u\), where the reading \(a^3=\lambda J/t\) inserted into the coupling (point 84 of the
+flat-frames exploration) is a setting. This layer asks whether the stock, that is the declared action of the OP5 probe run,
+gives a reason for it. It records two theorems, the computation and the verdict as they stand. No new data enter, no row of
+the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r165 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r165.1: Test and verdict (H648)}
+\label{subsec:v5-r165-h648}
+
+\paragraph{Test H648 / v5-r165.1 (k923, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak grund\_\allowbreak rueckwirkung\_\allowbreak h648/}; advance note commit 6053915, before the computation; 24 December 2026). Carries partially by the wording of the pre-registered rule; in substance the feedback ansatz does not follow from the declared action.}
+
+\emph{Question.} The declared action (Einstein--Cartan with independent \(e,\omega\), minimally symmetrised Dirac kinetic term,
+multiplier for \(e^a=DX^a\); flat homogeneous branch, probes in the upper \(\gamma^0\) eigenspace) is varied without inserting
+\(N=1\) and \(X^0=t\) beforehand. Does it give the coupling \(t/(\lambda J)\), or a falling coupling, that is, a back-reaction?
+
+\emph{Reduced action.} Per comoving volume, with \(e^0=N\,dt\), \(e^i=a\,dx^i\), \(\omega^i{}_0=b_0\,dx^i\) and multiplier
+density \((q,r,r,r)\):
+\[
+L=-\tfrac{3}{\kappa}\big(a^2\dot b_0+N a\,b_0^2\big)-N a^3\rho_{\rm vac}+q\,(N-\dot X^0)+3r\,(a-b_0X^0)
++a^3\Big[\tfrac{i}{2}\mathrm{Tr}\big(\Psi^\dagger\dot\Psi-\dot\Psi^\dagger\Psi\big)-N\,\mathrm{Tr}\,\Psi^\dagger M\Psi\Big],
+\]
+with \(X^0=\mathrm{Tr}\,\Psi^\dagger C\Psi\). With \(u=a^{3/2}\Psi\) and \(J=\mathrm{Tr}\,u^\dagger Cu\) one has \(X^0=J/a^3\).
+
+\emph{Blindness.} Partial. Not blind: criterion a (hand computation before the advance note), criterion b (analytic), c1 for
+the family W(w) (hand computation), the idea of the proof for c2 and the expected verdict.
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (exact) the Euler--Lagrange equations give, with vanishing remainder in two tools, \(i\dot u=N[M+gC]u\) with
+\(g=\rho_{\rm vac}/X^0+1/(\kappa (X^0)^3)\), \(\dot X^0=N\), \(b_0=a/X^0\), \(a^3=J/X^0\), and for \(N=1\) the stock values.
+\item[b.] (exact) there is a solution on which \(1/(\kappa t^3)=t/(\lambda J)\) on an open time interval.
+\item[c1.] (exact) a member of the fixed family of modified actions gives \(g=\mathrm{const}\cdot X^0/J\).
+\item[c2.] (theorem and computation) for a member, \(J\) never reaches zero for any start with \(J(t_0)>0\) and the reading
+\(a(t)\) is unbounded; identity and bounds without violation on seed 648.
+\item[c3.] (measurement without threshold) for W(2), W(1/2), W(1) and Z: share of runs with \(J<10^{-8}\) up to \(t=32\).
+\item[d.] (stock) a passage of the stock carries a member with c1 or c2 instead of the stock case \(w=1\).
+\end{enumerate}
+Rule: holds if a is met and (b is met, or (c1 or c2) and d are met); holds in part if a is met, b is not, c1 or c2 is met and d
+is not; refuted if a is met and b, c1, c2 are not.
+
+\emph{Family.} W(w), \(w\neq0\): the selector carries an extra density weight, \(X^0=a^{-3w}J\) at unchanged canonical \(u\)
+(\(w=1\) is the stock). Z: only the temporal constraint (\(r\equiv0\)). R: only the spatial constraint (\(q\equiv0\)). K: the
+stock plus the compensator quartic as a mean field, \(-N a^3\lambda_H(\mathrm{Tr}\,\Psi^\dagger Q\Psi)^2\) with
+\(Q\in\{C,1\}\).
+
+\subsection*{v5-r165.2: Two theorems}
+\label{subsec:v5-r165-proof}
+
+\paragraph{Setting.}
+\(u\in\mathbb C^{n\times2}\), \(M_0,C\) hermitian and constant, \(i\,u'=[M_0+g\,C]u\) with real \(g\) (which may depend on \(t\)
+and \(u\)). Then \(N_u^2=\mathrm{Tr}\,u^\dagger u\) is conserved. \(J=\mathrm{Tr}\,u^\dagger Cu\), \(m=\mathrm{Tr}\,u^\dagger M_0u\),
+\(D=\|M_0\|N_u^2\), \(J_{\max}=\|C\|N_u^2\); in the run \(D=2\), \(J_{\max}=\tfrac12\). From the equation,
+\(J'=\mathrm{Tr}\,u^\dagger i[M_0,C]u\) and \(m'=-g\,J'\).
+
+\paragraph{Theoremlet v5-r165.2 (the stock).}
+From the reduced action above, without inserting \(N=1\) and \(X^0=t\), follow
+\[
+\dot X^0=N,\quad b_0=\frac{a}{X^0},\quad r=\frac{2a(\dot a-Nb_0)}{\kappa X^0},\quad
+q=a^3\Big[\rho_{\rm vac}+\varepsilon+\frac{3}{\kappa (X^0)^2}\Big],\quad a^3=\frac{J}{X^0},
+\]
+\[
+i\dot u=N\,[M+g\,C]\,u,\qquad g=\frac{\rho_{\rm vac}}{X^0}+\frac{1}{\kappa\,(X^0)^3}.
+\]
+
+\emph{Proof.} Computation (SymPy and Wolfram with vanishing remainder, k923 E1). Variation in \(q,r\) gives the constraints;
+in \(b_0\), \((6/\kappa)a(\dot a-Nb_0)=3rX^0\); in \(N\), \(q\); in \(\Psi\), \(i\dot u=NMu-fCu\) with
+\(f=(\dot q-3rb_0)/a^3\). Variation in \(a\) at fixed \(\Psi\), after inserting \(r\) and \(b_0\), gives
+\(-3Na^2/(\kappa (X^0)^2)-3Na^2\rho_{\rm vac}+3a^2L_\Psi=0\), and on the solution \(L_\Psi=-fX^0\). Hence
+\(f=-N\big(\rho_{\rm vac}/X^0+1/(\kappa (X^0)^3)\big)\). The system is not overdetermined: the \(q\) from the \(N\) equation
+satisfies \(f=(\dot q-3rb_0)/a^3\) identically. \(\qquad\square\)
+
+\paragraph{Corollary 1.}
+In the proper time \(T=X^0\) the probe equation is \(i\,du/dT=[M+(\rho_{\rm vac}/T+1/(\kappa T^3))\,C]\,u\). It is linear and
+\(a\) does not occur in it. The equation \(a^3=J/T\) determines \(a\) from \(u\) and does not act back. This holds for every
+choice of the lapse \(N\neq0\) (with \(X^0>0\); the reading only as long as \(J>0\)).
+
+\paragraph{Corollary 2 (criterion b).}
+Let \(\rho_{\rm vac}=0\). No solution of Corollary 1 and no \(\lambda>0\) give \(1/(\kappa T^3)=T/(\lambda J)\) on an open
+interval. \emph{Proof.} The equation is linear with real-analytic coefficients on \((0,\infty)\), so \(u\) and \(J\) are
+real-analytic there. \(J=\kappa T^4/\lambda\) on an interval would hold on all of \((0,\infty)\), against
+\(|J|\le J_{\max}\). \(\qquad\square\)
+
+\paragraph{The family W(w).}
+For \(X^0=a^{-3w}J\) the same derivation (two tools, k923 E2) gives
+\[
+g_w=\frac1w\Big(\frac{J}{X^0}\Big)^{(1-w)/w}\Big(\frac{\rho_{\rm vac}}{X^0}+\frac{1}{\kappa (X^0)^3}\Big).
+\]
+The exponent of \(J\) is \(1/w-1\); it is \(-1\) for no finite \(w\). For \(w>0\), \(a^{3w}=J/t\to0\) whatever the coupling
+does, as long as the solution exists with \(J>0\).
+
+\paragraph{Theoremlet v5-r165.3 (\(w=-k<0\), \(\rho_{\rm vac}=0\), \(\kappa=1\)).}
+Here \(g=-F(t)\,J^{-p}\) with \(p=1+1/k\), \(F(t)=t^{1/k-2}/k\), and \(a^3=(t/J)^{1/k}\). Let \(J(t_0)=J_0>0\) and
+\(\Phi=k\,J^{-1/k}\). Then:
+\begin{enumerate}
+\item as long as \(J>0\), \(\Phi(t)-\Phi(t_0)=-\big[m(t)/F(t)-m(t_0)/F(t_0)+\int_{t_0}^{t}mF'/F^2\,ds\big]\);
+\item \(|\Phi(t)-\Phi(t_0)|\le2D\max\big(1/F(t),1/F(t_0)\big)\);
+\item the solution exists for all \(t\ge t_0\) with \(J(t)>0\);
+\item \(a^3(t)=t^{1/k}\Phi(t)/k\ge(t/J_{\max})^{1/k}\), hence \(a\to\infty\);
+\item for \(k\le\tfrac12\), \(a\) grows like \(t^{1/(3k)}\) up to a bounded factor; for \(k>\tfrac12\) only
+\((t/J_{\max})^{1/k}\le a^3\le t^{1/k}\Phi_0/k+2Dt^2\).
+\end{enumerate}
+
+\emph{Proof.} \(\Phi'=-J^{-p}J'\) and \(m'=-gJ'=FJ^{-p}J'=-F\Phi'\); integration by parts gives 1. \(|m|\le D\) and \(F\) is a
+power of \(t\), hence monotone, which gives 2. 3: by 2, \(\Phi\) is bounded on every finite interval of existence with \(J>0\),
+so \(J\) stays away from zero and the solution can be continued. 4: the reading and \(J\le J_{\max}\). 5: insert 2 into 4.
+\(\qquad\square\)
+
+\paragraph{What the theorem does not say.}
+The density weight \(w\) is chosen freely in the family. The growth exponent, and even \(a\to\infty\) itself, are set by the
+sign of \(w\): they follow from the reading \(a^{3|w|}=t/J\) with \(0<J\le J_{\max}\); the coupling only contributes the
+barrier. No prediction. For \(w<0\) one has \(g_w<0\), while the ansatz of point 84 has \(g>0\): this is not the same
+back-reaction in another power. For \(w\neq1\) only the reduced action is modified; it is not covariant (rescaling
+\(x\to cx\), \(a\to a/c\)), and no covariant parent is given.
+
+\subsection*{v5-r165.3: Computation}
+\label{subsec:v5-r165-checks}
+
+\emph{Tools.} SymPy and Wolfram for the variations; Python with a C integrator (DOP853) for the runs; Wolfram for value pairs.
+Qiskit was not needed. Probe space as in H645 to H647, \(t_0=\tfrac12\), \(\kappa=1\), \(\rho_{\rm vac}=0\), seed 648, 146
+selected starts, the same starts for all members. Script \texttt{k923\_\allowbreak grund\_\allowbreak rueckwirkung.\allowbreak py},
+cross-check \texttt{k923b\_\allowbreak gegenprobe.\allowbreak wl}.
+
+\begin{center}
+\begin{tabular}{lp{0.70\linewidth}l}
+criterion & result & met\\
+\hline
+a & Theoremlet v5-r165.2; SymPy 41 PASS, 0 FAIL; Wolfram remainder 0 & yes (not blind)\\
+b & Corollary 2 & no (not blind)\\
+c1 & W(w): exponent \(1/w-1\) never \(-1\); Z, R, K give no form \(\mathrm{const}\cdot X^0/J\) either & no\\
+c2 & W(\(w<0\)): Theoremlet v5-r165.3; identity and bounds: W(\(-1\)) \(1.39\cdot10^{9}\) points, W(\(-\tfrac12\))
+\(7.1\cdot10^{8}\) points, 0 violations & yes\\
+d & no passage of the stock carries \(w\neq1\); the OP5 branch has only \(u=a^{3/2}\Psi\) & no
+\end{tabular}
+\end{center}
+
+\paragraph{The stock run.}
+In the linear run, \(J(t)/J(t_0)\) divided by \((t/t_0)^4\), as the ansatz would require it to be 1, has the median 0.62,
+0.16 and 0.006 at \(t=0.6\), 1 and 2.
+
+\paragraph{The family.}
+W(2), W(\(\tfrac12\)) and W(1): \(J\) falls below \(10^{-8}\) in 146 of 146 runs each (median \(t=1.96\), 2.33, 2.41), as
+expected. W(\(-1\)): 125 of 146 runs up to \(t=32\) (21 not finished), median \(a(32)/a(t_0)=4.00\), exponent 0.333.
+W(\(-\tfrac12\)): \(E=m+J^{-2}\) is conserved (drift at most \(9.3\cdot10^{-10}\)); no run of the seed finished within the time
+limit (146 not finished, median time reached 0.515), and the 20 control starts with large \(J_0\) give the exponent 0.667; c2
+rests there on the proof and on the points reached. Z (only the temporal constraint,
+\(g=[\rho_{\rm vac}+(2\ddot a/a+H^2)/\kappa]/t\), solved for \(g\) with a denominator \(J t^2(3\kappa Jt-2B)\)): 143 of 146
+runs end at the singularity of the denominator (median \(t=0.68\)), 3 fall below \(10^{-8}\). R (only the spatial
+constraint): with \(\rho_{\rm vac}\ge0\) and non-negative probe energy there is no solution.
+
+\paragraph{An expectation of the advance note that was wrong.}
+For K the advance note expected a term \(\propto+J\) (\(Q=C\)) or a constant (\(Q=1\)) and no barrier. The tools give: \(Q=C\)
+adds \(\lambda_HX^0\) to the coupling (still linear); \(Q=1\) gives
+\(g=1/(\kappa t^3)-\lambda_H(\mathrm{Tr}\,u^\dagger u)^2\,t/J^2\). That is a back-reaction with a barrier at \(w=1\) (post hoc:
+\(1/J\) stays bounded for all times). The reading stays \(a^3=J/t\), so \(a\to0\) (20 control starts, \(\lambda_H=1\): smallest
+\(J\) 0.296, exponent \(-0.333\)). c2 is not met by it, because the expansion is missing.
+
+\paragraph{Deviations and limits of the computation.}
+Norm drift at most \(7\cdot10^{-10}\); rtol \(10^{-11}\) against \(10^{-9}\) on 10 runs per member: the same end in 10 of 10.
+Wolfram: symbolic E1 to E5 with remainder 0, E6 without solution; value pairs 110 of 112 agree, \textbf{2 FAIL}
+(\texttt{S1\_\allowbreak w2\_\allowbreak m06}, relative \(4.9\cdot10^{-4}\), and \texttt{S2\_\allowbreak w2\_\allowbreak m06},
+\(2\cdot10^{-5}\)). They stand. A later control outside the pre-set comparison, with the integration ending exactly at
+\(t=0.6\), agrees to 10 digits for both; the deviation came from the interpolation of NDSolve. Not checked in Wolfram: W(\(-1\))
+and W(\(-\tfrac12\)) on the seed starts (only on control starts), everything beyond \(t=1\), the counts, the consistency for
+Z. The reference quantity of the tolerance of the identity was not in the advance note and was fixed in the script (absolute
+above \(10^{-6}\): 0 points; in the stricter measure relative to the size of both sides, 3700 points for W(\(-1\)), at most
+\(7.5\cdot10^{-3}\), and 485 for W(\(-\tfrac12\)), at most \(2.7\cdot10^{-4}\), lie above \(10^{-6}\), not examined one by
+one). Stiff runs were stopped after 20 s when the extrapolation exceeded 600 s. Details in
+\texttt{Ergebnis\_\allowbreak H648\_\allowbreak Grund\_\allowbreak Rueckwirkung.\allowbreak md}.
+
+\subsection*{v5-r165.4: What follows, what does not, status}
+\label{subsec:v5-r165-status}
+
+\paragraph{Verdict.}
+\textbf{The test carries partially by the wording of the pre-registered rule; in substance the feedback ansatz does not follow
+from the declared action} (a and c2 met; b, c1 and d not met). The declared action already contains its back-reaction, and the
+probe equation stays linear.
+
+\paragraph{Derived, set, post hoc.}
+\emph{Derived (exact, two tools, two readers):} Theoremlet v5-r165.2 with its corollaries, the formulas for \(g\) in W(w), Z, R,
+K, and Theoremlet v5-r165.3. \emph{Set:} the family itself, the weight \(w\), ``weight on \(a^3\) only, not on the lapse'', the
+quartic with \(Q=1\) and \(\lambda_H\). \emph{Post hoc:} the barrier by the quartic with \(Q=1\), and a potential outside the
+family (point P8 below). \emph{Consequence for H645 to H647:} the three results remain correct as statements on a set
+equation, which is not that of the declared action. For the declared action the state before point 84 holds: the run is
+linear and \(J\) reaches zero (here 146 of 146, median \(t=2.41\)). No correction is needed; those notes call the back-reaction
+``set'' throughout.
+
+\paragraph{After proofreading.}
+Two readers (model instances) found no wrong formula and no wrong sign. Sharpenings:
+(P1) Theoremlet v5-r165.2 holds for the reduced action on the stock branch (flat, homogeneous, upper \(\gamma^0\) eigenspace,
+\(u^\dagger u\propto 1_2\) so that the axial spin source vanishes, \(X^i=0\)); nothing is said about the unreduced action with
+an axial source; the run with 16 instead of 3 modes transfers the three-mode comparison.
+(P2) The system is closed and not overdetermined.
+(P3) Even a common solution of both equations is excluded (\((g-g')Cu=0\) and \(Cu\neq0\)); rewriting with the constraint,
+redefining the multipliers, another gauge, shifting the time origin, shifting \(M\) by a multiple of \(C\) and
+\(\rho_{\rm vac}\neq0\) do not help; the assumption \(\rho_{\rm vac}=0\) is not needed.
+(P4) Derivation of \(g_w\): the variation gives \(f=(\dot q-3rb_0)/a^{3w}\), \(L_\Psi=-fX^0\), and the \(a\) equation gives
+\(g=(1/w)\,a^{3-3w}(\rho_{\rm vac}/X^0+1/(\kappa (X^0)^3))\).
+(P5) The growth exponent \(1/(3k)\) is proved only for \(k\le\tfrac12\); for the computed W(\(-1\)), \(a\) is only between the
+orders \(t^{1/(3k)}\) and \(t^{2/3}\); \(a\to\infty\) follows from the reading alone.
+(P6) The family W(w) is not covariant for \(w\neq1\); ``weight on \(a^3\) only'' is a setting of its own.
+(P7) In the quartic the formula reads \(g=1/(\kappa t^3)-\lambda_H(\mathrm{Tr}\,u^\dagger u)^2t/J^2\) (the notation \(N\) of
+the note stands for the lapse and for the norm); the barrier holds for both signs of \(\lambda_H\).
+(P8, post hoc, outside the family) a term \(-Na^3V(\sigma,X^0)\), \(\sigma=\mathrm{Tr}\,\Psi^\dagger\Psi\), with
+\(V=-X^0\sigma\ln\sigma/(\lambda\,\mathrm{Tr}\,u^\dagger u)-1/(\kappa (X^0)^2)\) gives exactly \(g=X^0/(\lambda J)\) at
+\(w=1\). This potential is constructed backwards and is not in the stock; the general formula behind it was derived by hand by
+one reader, only the algebra was checked in SymPy. So ``c1 not met'' holds for the family fixed beforehand, not for every
+conceivable action. Details in \texttt{Beweis\_\allowbreak H648.\allowbreak md}, section ``Nach dem Gegenlesen''.
+
+\paragraph{Frame and offset.}
+Probe space of the OP5 comparison run; convention F is not touched and nothing is translated; \(t\) is the proper time \(X^0\)
+of the declared action, no time measure of a frame. No comparison with data.
+
+\paragraph{Limits and models.}
+The readers are model instances; no human has checked derivation or proof. Models: Claude Fable 5.2 for hypothesis, proof and
+verdict; two Opus instances as readers; Sonnet for computation and bookkeeping (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected, the
+back-reaction remains a setting of the probe run, now with the addition that it does not follow from the declared action. No
+value for \(\Lambda\). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.
