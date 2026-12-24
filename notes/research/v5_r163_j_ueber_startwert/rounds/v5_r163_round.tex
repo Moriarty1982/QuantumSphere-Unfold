@@ -1,0 +1,190 @@
+
+\clearpage
+\section*{v5-r163 An energy identity for the back-reaction, and why \(J\) stays above its start value}
+\addcontentsline{toc}{section}{v5-r163 An energy identity for the back-reaction and why J stays above its start value}
+\label{sec:v5-r163-energy-identity-start-value}
+
+\paragraph{Purpose.}
+Test H646 follows the choice of the author of 24 December 2026 on the card after H645
+(Section~\ref{sec:v5-r162-feedback-barrier-theorem}): why does \(J\) never fall below its start value under the back-reaction?
+H645 had noticed this after the fact in all computed runs and had recorded that its theorem does not explain it. The layer
+records an identity with its proof, the computation and the verdict as they stand. No new data enter, no row of the register
+moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r163 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r163.1: Test and verdict (H646)}
+\label{subsec:v5-r163-h646}
+
+\paragraph{Test H646 / v5-r163.1 (k921, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak j\_\allowbreak ueber\_\allowbreak startwert\_\allowbreak h646/}; advance note commit 9e9829b, before the computation; proof commit 4cd02e3; 24 December 2026). Holds by the wording of the advance rule (a, b, c1, c2 and c3 met). Partly blind.}
+
+\emph{Question.} Under \(i\,u'=[M_0+C\,f(t)/(\lambda J)]\,u\) with \(J=\mathrm{Tr}\,u^\dagger Cu\): why is the smallest \(J\) of
+the computed runs the start value?
+
+\emph{Blindness.} Partial. Not blind: statement a (points 1 to 6, found by hand before the advance note) and the direction of
+c2 (it follows from a). Blind: all numbers in b and the shares in c1, c2, c3.
+
+\emph{Run.} As in H645: class B, partner \(e_8\), \(c=1\), \(f=t\), \(t_0=\tfrac12\), \(\lambda=t_0^4/J_0\) per run,
+\(\|M_0\|=1\), \(N^2=2\), up to \(t=32\), fresh seed 646. The start selection is \(H>0\) and \(\ddot a>0\) at \(t_0\).
+``Undercut'' means \(\min J<J_0(1-10^{-6})\) after \(t_0\).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (proof) points 1 to 6 written out, two independent readers (model instances) find no error.
+\item[b.] (blind in the numbers) on the selected starts (group S) the integrated identity holds in every run at
+\(t=1,2,4,8,16,32\) to \(10^{-6}\) absolute or \(10^{-4}\) relative, and the bound holds in every run.
+\item[c1.] (blind) group S, \(f=t\): undercut in at most \(1\,\%\) of the runs.
+\item[c2.] (blind) the same starts with fixed \(f\equiv t_0\): undercut in at least \(50\,\%\); for
+\(f_\tau=t_0+(t-t_0)/\tau\), \(\tau=2,4,16\), the share does not decrease with \(\tau\) (slack 5 points).
+\item[c3.] (blind) starts of the same draw with \(J_0>0\), \(J'_0>0\), \(\ddot a\le0\) (group \(U_a\), first 300), \(f=t\):
+undercut in at least \(20\,\%\). Group \(U_H\) (\(J'_0>0\), \(\ddot a>0\), \(H\le0\), first 300) is reported without criterion.
+\end{enumerate}
+Rule: holds if a, b, c1, c2 and c3 are met; holds in part if a and b are met but c1, c2 or c3 is not; refuted if a is not met.
+
+\subsection*{v5-r163.2: The identity, the energy and the bound}
+\label{subsec:v5-r163-proof}
+
+\paragraph{Setting.}
+\(u(t)\in\mathbb C^{n\times k}\); \(M_0,C\in\mathbb C^{n\times n}\) hermitian; \(f\in C^1([t_0,\infty))\), \(f>0\); \(\lambda>0\);
+\(J=\mathrm{Tr}\,u^\dagger Cu\), \(m=\mathrm{Tr}\,u^\dagger M_0u\), \(N^2=\mathrm{Tr}\,u^\dagger u\), operator norm
+\(\|\cdot\|\). Equation
+\[(\mathrm G)\qquad i\,u'=[M_0+g\,C]\,u,\qquad g=\frac{f(t)}{\lambda J},\qquad J_0=J(t_0)>0.\]
+
+\paragraph{Theoremlet v5-r163.2 (energy identity of the back-reaction).}
+\begin{enumerate}
+\item As long as the solution exists, \(N^2\) is conserved and \((\ln J)'=-(\lambda/f)\,m'\).
+\item \(E=m+(f/\lambda)\ln J\) satisfies \(E'=(f'/\lambda)\ln J\); for constant \(f\), \(E\) is conserved.
+\item With \(m_0=m(t_0)\):
+\(\ln J(t)-\ln J_0=-\lambda\Big[\dfrac{m(t)-m_0}{f(t)}+\displaystyle\int_{t_0}^{t}(m-m_0)\,\frac{f'}{f^2}\,ds\Big]\).
+\item For every \(f\) as above the solution exists on \([t_0,\infty)\) and
+\(|\ln J(t)-\ln J_0|\le2\lambda\|M_0\|N^2\Big[\dfrac1{f(t)}+\displaystyle\int_{t_0}^{t}\frac{|f'|}{f^2}\,ds\Big]\).
+If \(f'\ge0\), then \(|\ln J(t)-\ln J_0|\le\Lambda:=2\lambda\|M_0\|N^2/f(t_0)\) for all \(t\).
+\item \(J(t)\ge J_0\) if and only if \(\int_{t_0}^{t}m'/f\,ds\le0\). For constant \(f\): if and only if \(m(t)\le m_0\).
+\item For \(g=f/(\lambda J^{p})\), \(p\neq1\), one has \(J^{-p}J'=-(\lambda/f)m'\), and for \(f'\ge0\),
+\(|J(t)^{1-p}-J_0^{1-p}|\le|1-p|\,\Lambda\) as long as \(J>0\).
+\end{enumerate}
+
+\emph{Proof.} \textbf{0. Local solution, norm.} On \(\{J>0\}\) the right side is continuous in \(t\) and continuously
+differentiable in \(u\) (as a real system), hence there is a unique maximal solution on \([t_0,T)\). \(M_0+gC\) is hermitian, so
+\((\mathrm{Tr}\,u^\dagger u)'=0\).
+
+\textbf{1.} For hermitian \(A\) one has \((\mathrm{Tr}\,u^\dagger Au)'=i\,\mathrm{Tr}\,u^\dagger[H,A]u\) with \(H=M_0+gC\). With
+\(A=C\): \(J'=i\,\mathrm{Tr}\,u^\dagger[M_0,C]u\). With \(A=M_0\): \(m'=i\,g\,\mathrm{Tr}\,u^\dagger[C,M_0]u=-gJ'=-(f/(\lambda J))J'\).
+Dividing by \(f/\lambda>0\) gives \((\ln J)'=-(\lambda/f)m'\).
+
+\textbf{2.} \(E'=m'+(f'/\lambda)\ln J+(f/\lambda)(\ln J)'=(f'/\lambda)\ln J\).
+
+\textbf{3.} Integrate 1: \(\ln J(t)-\ln J_0=-\lambda\int_{t_0}^{t}m'/f\,ds\), and integrate by parts with the primitive
+\(m-m_0\) of \(m'\).
+
+\textbf{4.} \(|m(s)-m_0|\le2\|M_0\|N^2\) gives the estimate on \([t_0,T)\). For \(f'\ge0\), \(\int|f'|/f^2=1/f(t_0)-1/f(t)\), so
+the bracket is \(1/f(t_0)\). Assume \(T<\infty\). The bracket is bounded on \([t_0,T]\), hence \(J\ge J_*>0\) on \([t_0,T)\), so
+\(g\) and \(u'\) are bounded, \(u(t)\) has a limit \(u_T\) with \(J(u_T)\ge J_*\), and the solution can be continued beyond
+\(T\), against maximality. Hence \(T=\infty\).
+
+\textbf{5.} From \(\ln J(t)-\ln J_0=-\lambda\int m'/f\) and \(\lambda>0\); for constant \(f=f_0\) the integral is
+\((m(t)-m_0)/f_0\).
+
+\textbf{6.} As in 1, \(m'=-gJ'\), so \(J^{-p}J'=-(\lambda/f)m'\), and \(J^{-p}J'=(J^{1-p})'/(1-p)\). Integrate and estimate as
+in 3 and 4. \(\qquad\square\)
+
+\paragraph{Remarks, with the precisions from the referee reading.}
+Two independent readers (model instances) found no error and no gap in points 1 to 6 and steps 0 to 6; their own numerical
+samples (random matrices, \(f=t\), non-monotone and decreasing \(f\), \(p=\tfrac12,1,2\)) confirmed the identity to integration
+accuracy and never violated the bound. No human has checked the proof.
+\begin{enumerate}
+\item \emph{Energy.} (G) is the Hamiltonian flow \(i\,u'=\partial E/\partial u^\dagger\) (Wirtinger derivative); the proof does
+not need this reading.
+\item \emph{Comparison with v5-r162.} For the run (\(f=t\), \(t_0=\tfrac12\)) the bound is \(8\lambda\), without \(\ln t\); the
+bound of v5-r162 is at least \(27.1\,\lambda\) and grows with \(\ln t\). The eigenvalue differences of \(C\) are not needed. In
+general neither bound contains the other (if \(M_0\) and \(C\) almost commute, the one of v5-r162 is smaller); the minimum holds.
+\item \emph{Strength.} \(J\le\|C\|N^2\) trivially, so for the run only the lower bound has content. The constant in point 4 is
+optimal as a general bound (a qubit example of a reader used \(99.95\,\%\)); ``coarse'' holds for the computed runs.
+\item \emph{Exponents (precision to v5-r162, whose verdict stands).} For \(p>1\) point 6 gives a barrier for every start:
+\(J\ge[J_0^{1-p}+(p-1)\Lambda]^{-1/(p-1)}\). For \(p<1\) it gives a barrier for all times only if
+\(J_0^{1-p}>(1-p)\Lambda\); otherwise it says nothing.
+\item \emph{Point 5} is a rewriting, not an explanation of why \(J\) stays above \(J_0\) in the run.
+\end{enumerate}
+
+\paragraph{Added after the advance note (proposed by a reader, checked by one instance; not a finding of the advance rule).}
+\textbf{Z1.} Applying point 4 from a later time \(s\) gives \(|\ln J(t)-\ln J(s)|\le2\lambda\|M_0\|N^2/f(s)\). For \(f\to\infty\)
+therefore \(J(t)\to J_\infty>0\), in the run \(|\ln J(t)-\ln J_\infty|\le4\lambda/t\). In the reading \(a^3=\lambda J/t\) the
+scale factor then falls eventually like \(t^{-1/3}\) (\(H\to-1/(3t)\)). This has not been checked against the stock.
+\textbf{Z2.} For \(f'\ge0\) the weights \(1/f(t)\) and \(f'/f^2\) are non-negative with sum \(1/f(t_0)\), so
+\(\ln(J/J_0)=-(\lambda/f(t_0))\cdot(\text{weighted mean of }m-m_0)\). With the smallest and largest eigenvalue
+\(\mu_{\min},\mu_{\max}\) of \(M_0\):
+\(-\lambda(\mu_{\max}N^2-m_0)/f(t_0)\le\ln(J/J_0)\le\lambda(m_0-\mu_{\min}N^2)/f(t_0)\).
+\textbf{Z3.} \(2\|M_0\|\) may be replaced by \(\mu_{\max}-\mu_{\min}\); no gain in the run.
+
+\subsection*{v5-r163.3: Computation}
+\label{subsec:v5-r163-checks}
+
+\emph{Tools.} Python (scipy, DOP853 in the variable \(\theta\)) in \texttt{k921\_\allowbreak j\_\allowbreak ueber\_\allowbreak startwert.\allowbreak py};
+Wolfram (symbolic identity; NDSolve directly in \(t\) for five starts) in \texttt{k921b\_\allowbreak gegenprobe.\allowbreak wl}. Qiskit was
+not needed.
+
+\paragraph{a (met, not blind).} Theoremlet v5-r163.2.
+
+\paragraph{b (met, blind in the numbers).} Seed 646, 124 selected starts: the integrated identity holds in 124 of 124 runs
+(largest absolute deviation \(5.0\cdot10^{-8}\)), the bound \(8\lambda\) in 124 of 124 (largest \(|\ln J/J_0|/(8\lambda)\) is
+\(0.016\)). Wolfram: 40 of 40 value pairs agree.
+
+\paragraph{c1, c2, c3 (met).}
+\begin{center}
+\begin{tabular}{llr}
+starts & coupling & runs that undercut \(J_0\)\\
+\hline
+S (selected) & \(f=t\) & 0 of 124\\
+S & \(\tau=2\) & 0 of 124\\
+S & \(\tau=4\) & 22 of 124 (\(17.7\,\%\))\\
+S & \(\tau=16\) & 124 of 124\\
+S & \(f\equiv t_0\) & 124 of 124\\
+\(U_a\) (\(\ddot a\le0\)) & \(f=t\) & 226 of 300 (\(75.3\,\%\))\\
+\(U_H\) (\(H\le0\), reported only) & \(f=t\) & 228 of 300 (\(76.0\,\%\))
+\end{tabular}
+\end{center}
+In group S with \(f=t\) the smallest later minimum is \(J/J_0=1.207\), the median \(1.977\). On seed 645 the count ``0 of 112''
+is reproduced. With \(f\equiv t_0\) the median first time of the undercut is \(2.27\). Controls: norm drift at most \(5.2\cdot10^{-7}\); rtol \(10^{-11}\) against \(10^{-9}\) on 10 runs per group
+gives the same decision in all; for fixed \(f\), \(E\) is conserved to \(10^{-9}\).
+
+\paragraph{Deviations and limits of the computation.}
+The tolerance of the value pairs (relative \(10^{-5}\), absolute \(10^{-8}\)) was chosen after seeing the values. The five
+cross-check runs were recomputed with rtol \(10^{-13}\), because one value pair differed by \(4.8\cdot10^{-5}\) relative at
+\(10^{-11}\) (the \(\theta\) integration had not converged). Two runs of \(U_a\) (index 30 and 200) stopped with a numerical
+\(J\le0\) after they had already undercut \(J_0\); they count as undercut (without them 224 of 298, \(75.2\,\%\)). In \(U_a\)
+two runs (index 158 and 290, \(\lambda=655\) and \(7053\)) miss the identity (up to \(2.8\,\%\) relative), presumably by
+integration error, which is not shown; by the advance note b applies to group S only. The thresholds \(50\,\%\) and \(20\,\%\)
+were estimates. Defect of the advance note: c3 does not separate whether \(H>0\) or \(\ddot a>0\) matters; group \(U_H\) shows
+that both conditions count.
+
+\subsection*{v5-r163.4: What follows, what does not, status}
+\label{subsec:v5-r163-status}
+
+\paragraph{Verdict.}
+\textbf{The test holds by the wording of the advance rule} (a, b, c1, c2 and c3 met). The reason is named: the coupling
+\(f=t\) grows fast at the early start, and the starts are selected. This is shown numerically and is \textbf{not proved}.
+``\(J\) never falls below \(J_0\)'' is not a theorem for arbitrary starts. The description of the mechanism in the advance note
+(the coupling grows as fast as \(m\) oscillates, and the selection puts the start in the rising part of the first oscillation)
+is a description, not a proof; one run and one form of coupling were computed.
+
+\paragraph{Derived, set, post hoc.}
+\emph{Derived (proved):} points 1 to 6 of Theoremlet v5-r163.2. \emph{Shown numerically:} the mechanism (c1, c2, c3).
+\emph{Set:} the back-reaction \(a^3=\lambda J/t\) as an equation, \(\lambda\), the class of the starts. \emph{Post hoc:} Z1, Z2,
+Z3 and the precision to v5-r162. \emph{Does not follow:} a value for \(\Lambda\), a reason for the back-reaction, or that the
+expansion continues. OP5 remains open.
+
+\paragraph{Frame and offset.}
+Computation frame M (probe run), no transport, no comparison with data.
+
+\paragraph{Limits and models.}
+The readers are model instances; no human has checked the proof. Models: Claude Fable 5.2 for hypothesis, proof and verdict;
+two Opus instances as readers; Sonnet for computation and bookkeeping (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected, the
+back-reaction remains a setting of the probe run. OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing
+is published.

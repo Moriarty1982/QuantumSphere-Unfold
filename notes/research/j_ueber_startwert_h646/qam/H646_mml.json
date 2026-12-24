@@ -1,0 +1,593 @@
+{
+ "id": "htest_h646",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H646",
+  "files": [
+   {
+    "path": "notes/research/j_ueber_startwert_h646/Ergebnis_H646_J_ueber_Startwert.md",
+    "role": "ergebnis",
+    "sha256": "22d9b52ae74a76bee41158d1d36f51db6469d101bc645743fe4fcb30aeb3eea4"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/Vorab_H646_J_ueber_Startwert.md",
+    "role": "vorab",
+    "sha256": "07ad37cf90bca74eda678a4250cb7b147fe9c2372f3db829309087dc1dd7b631"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/k921_bild.py",
+    "role": "script",
+    "sha256": "3524092d4876dd22c70d103da6b494ae65719d4fa817c91eb73a5746a6944e64"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/k921_daten.json",
+    "role": "output",
+    "sha256": "e73423be2c9b5db63e960c233f3e23cc28dfce4caaeac08cec79b957e0ea64e3"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/k921_j_ueber_startwert.py",
+    "role": "script",
+    "sha256": "bedfbc484d97f5476598622cecb18efbdc79b136236598e972bc134e93eeb2ed"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+    "role": "output",
+    "sha256": "01122e5a59a37b97085139509a5a7f2b6cbbef9a8c9c5d8bf3fbc1093ab364ce"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/k921b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "a857b77234b827a42351f87a6e4056844934468224e92bb1a927a3f01ccee695"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7ea978ae08b805b48122f3c2285539c613b3dade6a15cb5ee05f815aba9e4a5d"
+   },
+   {
+    "path": "notes/research/j_ueber_startwert_h646/vergleich.json",
+    "role": "output",
+    "sha256": "1df80dec47822e82d1cc4ab2ecd1d19806d9f84ca5614255ddeb0a66c7004139"
+   }
+  ],
+  "compare": [
+   {
+    "name": "S0_J1",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_J2",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_J4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_J8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_m4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_m8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_minq8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S0_L8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S0_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S0_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_J1",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_J2",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_J4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_J8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_m4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_m8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_minq8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S1_L8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S1_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S1_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_J1",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_J2",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_J4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_J8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_m4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_m8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_minq8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "S2_L8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^S2_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^S2_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_J1",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_J2",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_J4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_J8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_m4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_m8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_minq8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A0_L8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A0_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A0_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_J1",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_J2",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_J4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_J4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_J8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_J8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_m4",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_m4 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_m8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_m8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_minq8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_minq8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   },
+   {
+    "name": "A1_L8",
+    "main": {
+     "path": "notes/research/j_ueber_startwert_h646/k921_out.txt",
+     "pattern": "(?m)^A1_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/j_ueber_startwert_h646/k921b_out.txt",
+     "pattern": "(?m)^A1_L8 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-8"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/j_ueber_startwert_h646/Ergebnis_H646_J_ueber_Startwert.md": "0e43947",
+    "notes/research/j_ueber_startwert_h646/Vorab_H646_J_ueber_Startwert.md": "9e9829b",
+    "notes/research/j_ueber_startwert_h646/k921_bild.py": "0e43947",
+    "notes/research/j_ueber_startwert_h646/k921_daten.json": "536e4fb",
+    "notes/research/j_ueber_startwert_h646/k921_j_ueber_startwert.py": "536e4fb",
+    "notes/research/j_ueber_startwert_h646/k921_out.txt": "536e4fb",
+    "notes/research/j_ueber_startwert_h646/k921b_gegenprobe.wl": "536e4fb",
+    "notes/research/j_ueber_startwert_h646/k921b_out.txt": "536e4fb",
+    "notes/research/j_ueber_startwert_h646/vergleich.json": "536e4fb"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}

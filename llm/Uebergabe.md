@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 24.12.2026 · H646 (k921), Runde v5-r163 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H646 (Wahl des Autors: „Warum J nie unter den Start fällt“) **trägt nach Wortlaut der Vorab-Regel** (a, b, c1, c2 und c3 erfüllt); teilweise blind (blind: partial). Bewiesen: d ln J/dt = −(λ/f) d⟨M₀⟩/dt, Energie E = ⟨M₀⟩ + (f/λ) ln J, für wachsendes f |ln J − ln J₀| ≤ 2λ‖M₀‖N²/f(t₀) (im Lauf 8λ, ohne ln t). Numerisch belegt, nicht bewiesen: J bleibt über J₀, weil die Kopplung früh schnell wächst und die Starts ausgewählt sind (Saat 646: f = t 0 von 124 unter J₀, f fest 124 von 124, nicht ausgewählte Starts mit ä ≤ 0 226 von 300). Nachträglich: J → J_∞ > 0, a fällt in der Ablesung a³ = λJ/t schließlich wie t^{−1/3} (gegen den Bestand nicht geprüft). Präzisierung zu H645 (p < 1), dessen Urteil bleibt. Kein Mensch hat den Beweis geprüft; Rückwirkung und λ bleiben gesetzt, kein Wert für Λ. Vorab 9e9829b, Beweis 4cd02e3. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Buchführung:** Bild `k921_startwert.png`, QAM-Akte H646 (MMA continue), Runde v5-r163 (`sec:v5-r163-energy-identity-start-value`), Ordner `notes/research/v5_r163_j_ueber_startwert/`, Seed-Liste, AGENTS.md, Wiki, OP5-Anleitung. Zweig `claude/project-thread-2qz5lb`, Draft-PR (nicht gemergt). Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H646, k921, v5-r163. **Nächste freie Nummern:** H647, k922, v5-r164 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** nicht festgelegt. Nachträglich offen: ob der Abfall a ∝ t^{−1/3} für späte Zeiten zum Bestand passt; ein Beweis für den Mechanismus.
+
 ## 24.12.2026 · H645 (k920), Runde v5-r162 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (Cloud-Thread) für Hypothese, Beweis und Urteil; Gegenleser zwei Claude-Opus-Instanzen; Rechnung und Buchführung Claude Sonnet (Subagent). Tabelle: `llm/Modell-Einsatz.md`.
