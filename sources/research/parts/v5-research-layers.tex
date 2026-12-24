@@ -21193,3 +21193,200 @@ bookkeeping Claude Sonnet (\texttt{llm/\allowbreak Modell-Einsatz.md}).
 Pure algebra of the tower; no frame is involved and no measured values enter. The register of v5.16.0 is unchanged. The Seed
 list is unchanged (6 numbers, 1 bit, 8 settings); no entry could fall. OP1 to OP5 remain open. The articles stay at the state
 of v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r162 The barrier of the back-reaction \texorpdfstring{\(a^3=\lambda J/t\)}{a3 = lambda J/t} is a theorem}
+\addcontentsline{toc}{section}{v5-r162 The barrier of the back-reaction a3 = lambda J/t is a theorem}
+\label{sec:v5-r162-feedback-barrier-theorem}
+
+\paragraph{Purpose.}
+Test H645 follows the choice of the author of 24 December 2026 on the card after H644
+(Section~\ref{sec:v5-r161-three-tower-theorems-lean}): to prove the barrier of the back-reaction in the OP5 probe run.
+H538 (Section~\ref{sec:v5-r47-taktzeiten-rueckwirkung}) had found numerically that with the set back-reaction
+\(i\,u'=[M_0+C\,t/(\lambda J)]\,u\) the current \(J=\mathrm{Tr}\,u^\dagger Cu\) does not reach zero, and had recorded that the
+barrier at \(J\to0\) is not proved. The layer records the theorem, its proof and the checks as they stand. No new data enter, no
+row of the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r162 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r162.1: Test and verdict (H645)}
+\label{subsec:v5-r162-h645}
+
+\paragraph{Test H645 / v5-r162.1 (k920, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak sperre\_\allowbreak zeitpfeil\_\allowbreak h645/}; advance note commit 0bb6d3a, before proof and computation; proof commit c0e5c7b; 24 December 2026). Holds in part by the wording of the advance rule (a and b met, c undecided); in substance the theorem holds. Partly blind.}
+
+\emph{Question.} Is the barrier of the back-reaction \(a^3=\lambda J/t\) (read as \(g=t/(\lambda J)\)) in the OP5 probe run a
+theorem?
+
+\emph{Blindness.} Partial. Not blind: the statement and the idea of the proof (criterion a; both sketched by hand before the
+advance note) and that the bound is coarse. Blind: all numbers in b, the behaviour of the two runs in c, the outcome of d.
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (proof) complete and written out, two independent readers (model instances) find no error.
+\item[b.] (identity, blind in the numbers) on fresh seed 645 the core identity and the bound hold in every run; the exact
+constants agree with the numerical ones.
+\item[c.] (prediction on H538, blind) the two runs of seed 538 that ``reached zero'' with one common \(\lambda\) are recomputed
+with threshold \(10^{-10}\) and without floor; prediction: \(J\) turns back in both. A run that stops at the time limit without
+having reached \(10^{-10}\) is undecided; both undecided counts as not met.
+\item[d.] (addition, does not enter the verdict) for \(g=t/(\lambda_p J^{p})\), \(p=\tfrac12\), the proof gives no barrier;
+prediction: at least one run of seed 645 reaches \(10^{-10}\) by \(t=32\).
+\end{enumerate}
+Rule: holds if a, b and c are met; holds in part if a is met but b or c is not; refuted if a is not met.
+
+\subsection*{v5-r162.2: The theorem and its proof}
+\label{subsec:v5-r162-proof}
+
+\paragraph{Setting.}
+\(u(t)\in\mathbb C^{n\times m}\); \(M_0,C\in\mathbb C^{n\times n}\) hermitian; \(C\) has the distinct eigenvalues
+\(c_1<\dots<c_r\) with spectral projectors \(P_1,\dots,P_r\); \(f\in C^1([t_0,\infty))\), \(f>0\); \(\lambda>0\);
+\(J(u)=\mathrm{Tr}\,u^\dagger Cu\) (real), \(N^2=\mathrm{Tr}\,u^\dagger u\). Equation
+\[(\mathrm G)\qquad i\,u'=[M_0+g\,C]\,u,\qquad g=\frac{f(t)}{\lambda J(u)},\qquad J_0=J(u(t_0))>0.\]
+For \(d\neq0\) let \(X_d=\sum_{c_a-c_b=d}P_a[M_0,C]P_b\), let \(D\) be the set of occurring differences \(d\neq0\), and
+\(\kappa=N^2\sum_{d\in D}\|X_d\|/|d|\) (operator norm).
+
+\paragraph{Theoremlet v5-r162.2 (barrier of the back-reaction).}
+The maximal solution of (G) exists on all of \([t_0,\infty)\), there \(J>0\), and for all \(t\ge t_0\)
+\[|\ln J(t)-\ln J_0|\le\lambda\kappa\,B(t),\qquad
+B(t)=\frac1{f(t_0)}+\frac1{f(t)}+\int_{t_0}^{t}\Big(\frac{|f'|}{f^2}+\frac{2\|M_0\|}{f}\Big)ds.\]
+For \(f(t)=t\) and \(\|M_0\|=1\) one has \(B(t)=2/t_0+2\ln(t/t_0)\), hence
+\[J(t)\ge J_0\,e^{-2\lambda\kappa/t_0}\,(t_0/t)^{2\lambda\kappa}\qquad\text{for every }\lambda>0.\]
+
+\emph{Proof.} \textbf{1. Local solution, norm.} On the open set \(\{J(u)>0\}\) the right side of (G) is continuous in \(t\) and
+continuously differentiable in \(u\) (as a real system), hence locally Lipschitz. There is a unique maximal solution on
+\([t_0,T^*)\) with \(J>0\). Since \(M_0+gC\) is hermitian for real \(g\),
+\((\mathrm{Tr}\,u^\dagger u)'=\mathrm{Tr}\,\big(i\,u^\dagger(M_0+gC)u-i\,u^\dagger(M_0+gC)u\big)=0\); \(N^2\) is conserved.
+
+\textbf{2. Interaction picture.} On \([t_0,T^*)\) let \(\theta(t)=\int_{t_0}^{t}g\,ds\) and \(v=e^{i\theta C}u\). Then
+\[i\,v'=-\theta'Cv+e^{i\theta C}(M_0+gC)u=e^{i\theta C}M_0e^{-i\theta C}v=:M(t)\,v,\]
+because \(\theta'=g\) and \(C\) commutes with \(e^{i\theta C}\). \(M(t)\) is hermitian with \(\|M(t)\|=\|M_0\|\). Further
+\(J=\mathrm{Tr}\,v^\dagger Cv\) and \(\mathrm{Tr}\,v^\dagger v=N^2\).
+
+\textbf{3. Derivative of \(J\).} \(J'=\mathrm{Tr}\,\big((v')^\dagger Cv+v^\dagger Cv'\big)=i\,\mathrm{Tr}\,v^\dagger[M(t),C]v\), and
+\([M(t),C]=e^{i\theta C}[M_0,C]e^{-i\theta C}\). Since \([M_0,C]=\sum_{a,b}P_a[M_0,C]P_b\) and
+\(P_a[M_0,C]P_b=(c_b-c_a)P_aM_0P_b\), the terms with \(a=b\) vanish. With \(e^{i\theta C}P_a=e^{i\theta c_a}P_a\) this gives
+\([M(t),C]=\sum_{d\in D}e^{id\theta}X_d\), hence
+\[J'=\sum_{d\in D}e^{id\theta}A_d,\qquad A_d(t)=i\,\mathrm{Tr}\,v^\dagger X_dv.\]
+
+\textbf{4. Bounds for \(A_d\).} For every matrix \(X\) one has \(|\mathrm{Tr}\,v^\dagger Xv|\le\|X\|\,\mathrm{Tr}\,v^\dagger v\),
+so \(|A_d|\le\|X_d\|N^2\). Moreover
+\(A_d'=i\,\mathrm{Tr}\,\big((v')^\dagger X_dv+v^\dagger X_dv'\big)=\mathrm{Tr}\,v^\dagger[X_d,M]v\), so
+\(|A_d'|\le2\|M_0\|\,\|X_d\|\,N^2\). (\(A_d\) is continuously differentiable because \(v\) is.)
+
+\textbf{5. Core identity.} \((e^{id\theta})'=i d\,\theta' e^{id\theta}=i d\,(f/(\lambda J))\,e^{id\theta}\), so
+\(e^{id\theta}=(\lambda J/(idf))\,(e^{id\theta})'\). Inserting this into step 3 and dividing by \(J>0\),
+\[(\ln J)'=\sum_{d\in D}\frac{\lambda A_d}{idf}\,(e^{id\theta})'.\]
+Integration by parts from \(t_0\) to \(t<T^*\) (all factors are \(C^1\)) gives \(\ln J(t)-\ln J_0=R(t)-I(t)\) with
+\[R(t)=\sum_d\Big[\frac{\lambda A_d\,e^{id\theta}}{idf}\Big]_{t_0}^{t},\qquad
+I(t)=\sum_d\int_{t_0}^{t}e^{id\theta}\,\frac{\lambda}{id}\Big(\frac{A_d'}{f}-\frac{A_df'}{f^2}\Big)ds.\]
+
+\textbf{6. Estimate.} By step 4, \(|R(t)|\le\lambda\sum_d(\|X_d\|N^2/|d|)\,(1/f(t_0)+1/f(t))\) and
+\(|I(t)|\le\lambda\sum_d(\|X_d\|N^2/|d|)\int(2\|M_0\|/f+|f'|/f^2)\,ds\). Together
+\(|\ln J(t)-\ln J_0|\le\lambda\kappa B(t)\) for \(t_0\le t<T^*\).
+
+\textbf{7. Existence for all times.} Assume \(T^*<\infty\). \(B\) is continuous on \([t_0,T^*]\), hence bounded. Then
+\(J\ge\delta:=J_0e^{-\lambda\kappa\max B}>0\) on \([t_0,T^*)\). Since \(\|u\|=N\) and \(g\le\max f/(\lambda\delta)\), \(u'\) is
+bounded and \(u(t)\) converges for \(t\to T^*\) to some \(u^*\) with \(J(u^*)\ge\delta>0\). The solution can be continued beyond
+\(T^*\), against maximality. Hence \(T^*=\infty\) and the bound holds for all \(t\).
+
+\textbf{8. The run.} \(f(s)=s\): \(|f'|/f^2=1/s^2\) and \(\int_{t_0}^{t}(1/s^2+2/s)\,ds=1/t_0-1/t+2\ln(t/t_0)\), so
+\(B(t)=2/t_0+2\ln(t/t_0)\) (with \(\|M_0\|=1\)). \(\qquad\square\)
+
+\paragraph{Remarks, with the precisions from the referee reading.}
+Two independent readers (model instances) found no error and no gap in the statement and in steps 1 to 8; both checked the core
+identity on small random examples (\(\le10^{-10}\) and \(\le3\cdot10^{-7}\)). The wording of the remarks was made more precise.
+\begin{enumerate}
+\item \emph{Other exponents.} For \(g=f/(\lambda J^{p})\) step 5 gives
+\(J'/J^{p}=\sum_d(\lambda A_d/(idf))(e^{id\theta})'\). For \(p>1\) one gets
+\(J^{-(p-1)}(t)\le J_0^{-(p-1)}+(p-1)\lambda\kappa B(t)\): a barrier as well. For \(p<1\) the proof still gives \(J>0\) as long
+as \((1-p)\lambda\kappa B(t)<J_0^{1-p}\); ``no barrier'' means ``none for all times'', and the proof does not say that \(J\) then
+reaches zero. ``Bounded'' here means on every finite time interval, at most \(\lambda\kappa B(t)\); for \(J<0\) read \(|J|^{p}\).
+\item \emph{Coarseness.} For the computed runs of seed 645 \(|\ln J-\ln J_0|\) uses at most \(3.4\cdot10^{-3}\) of the bound.
+This is not general: in a \(2\times2\) example of one reader the bound was reached to \(23\,\%\), and in random examples \(|J|\)
+fell to \(10^{-59}\) and turned back.
+\item \emph{Thresholds.} The theorem excludes only \(J=0\). That \(J\) falls below a small threshold (\(10^{-6}\),
+\(10^{-10}\)) does not contradict it.
+\item \emph{\(J_0<0\)} (dual-frame reading): follows from the theorem for \(-C\) (\(gC\) is unchanged, so is \(\kappa\)).
+\item \emph{Step 8 and general \(f\).} \(\|M_0\|\le1\) suffices. For general \(f\) the lower bound is
+\(J_0e^{-\lambda\kappa B(t)}\); upwards trivially \(|J|\le\|C\|N^2\).
+\item \emph{Control of \(\kappa\).} \(\|X_d\|/|d|=\|\sum_{c_a-c_b=d}P_aM_0P_b\|\le\|M_0\|\), so
+\(\kappa\le|D|\,\|M_0\|\,N^2\). In the run \(\kappa/N^2=2\sqrt{2/15}\,(2+\sqrt7)=3.3928\le4\).
+\item \emph{Note on the check b.} \(A_de^{id\theta}=i\,\mathrm{Tr}\,u^\dagger X_du\); computed in \(u\), the phase \(\theta\)
+drops out of \(R\) and \(I\). The check b therefore tests the numerics of a consequence of the equation, not \(\theta\) itself.
+\end{enumerate}
+
+\subsection*{v5-r162.3: Checks}
+\label{subsec:v5-r162-checks}
+
+\emph{Tools.} Python (scipy, DOP853 in the variable \(\theta\)) for the main run \texttt{k920\_\allowbreak sperre\_\allowbreak zeitpfeil.\allowbreak py};
+Wolfram (exact norms, NDSolve) for the cross-check \texttt{k920b\_\allowbreak gegenprobe.\allowbreak wl}; C code for the addendum. Qiskit was
+not needed.
+
+\paragraph{a (met, not blind).} The theorem is proved (v5-r162.2). No human has checked the proof.
+
+\paragraph{b (met, blind in the numbers).} Seed 645, 112 hits, \(c=1\), to \(t=16\). The core identity
+\(\ln J-\ln J_0=R-I\) holds in 112 of 112 runs at all five times \(t=1,2,4,8,16\) (largest deviation \(1.5\cdot10^{-10}\)
+absolute, \(4.4\cdot10^{-10}\) relative), the bound in 112 of 112 runs. Constants exact (Wolfram) as numerically:
+\(\|X_{\pm1/2}\|=\sqrt{2/15}\), \(\|X_{\pm1/4}\|=\sqrt{7/30}/2\), \(\kappa/N^2=3.39277705283903\). Wolfram: 11 of 11 value
+pairs agree.
+
+\paragraph{c (not met by the wording: both runs undecided).} The two runs of seed 538 (index 4 and 5, common
+\(\lambda=16.9977\)) did not reach the end \(t=32\) within 1800\,s in the prescribed Python run (to \(t=22.9\) and \(22.5\) at
+rtol \(10^{-9}\)). Neither reached \(10^{-10}\); in both the smallest \(J\) was the start value. By the rule ``both undecided''
+counts as not met.
+
+\emph{Addendum k920c (after the fact, without advance note).} The same computation as C code reaches \(t=32\) in about 100\,s
+per run: no run reaches \(10^{-10}\); the smallest \(J\) is the start value (\(1.4297\cdot10^{-6}\) and
+\(1.4112\cdot10^{-6}\)); \(J(32)=1.4914\cdot10^{-6}\) and \(1.4725\cdot10^{-6}\) (rtol \(10^{-9}\); rtol \(10^{-11}\) agrees
+to \(10^{-3}\)).
+
+\paragraph{d (addition, not met; does not change the verdict).} With \(p=\tfrac12\) no run of seed 645 (0 of 112) reaches
+\(10^{-10}\). The prediction ``at least one run'' was wrong. Exponent 1 is not shown by these data to be a limit. (One reader
+found in small random examples 4 of 4 runs with \(p=\tfrac12\) that reach \(10^{-9}\); that is not the probe run.)
+
+\paragraph{Correction to a side finding of H538 (the verdict of H538 stands).}
+The side finding of point 90 ``with a common \(\lambda=17\) two runs reach zero'' was an error of the stiff solver: both runs
+start with \(J_0\approx1.4\cdot10^{-6}\), just above the threshold \(10^{-6}\), and ``reach'' it at \(t=0.50014\); computed
+cleanly (k920c), \(J\) rises from the start. This confirms the classification of point 93 (stiffness and starts at the
+threshold). By the theorem the barrier holds for every \(\lambda>0\); the \(81\,\%\) of H538 were numerics.
+
+\paragraph{Defect of the advance note.}
+Criterion c tested ``does not reach \(10^{-10}\)''. The theorem excludes only \(J=0\); a run below \(10^{-10}\) would not have
+refuted it. Criterion c tested the prediction ``the two runs turn back'', not the theorem. In future, threshold criteria are not
+to be presented as tests of a statement ``never zero''.
+
+\paragraph{Noticed after the fact (not a finding of the advance rule).}
+In all 112 runs of seed 645 (\(c=1\)) and in the two runs of seed 538 the smallest \(J\) is the start value: \(J\) never falls
+below \(J(t_0)\) under the back-reaction. The theorem does not explain this (it allows a fall down to \(e^{-\lambda\kappa B}\)).
+Whether the start selection (\(H>0\), \(\ddot a>0\) at \(t=\tfrac12\)) forces it has not been tested.
+
+\subsection*{v5-r162.4: What follows, what does not, status}
+\label{subsec:v5-r162-status}
+
+\paragraph{Verdict.}
+\textbf{The test holds in part by the wording of the advance rule} (a and b met, c undecided); in substance the theorem holds.
+
+\paragraph{Derived, set, post hoc.}
+\emph{Derived (proved):} under the back-reaction \(g=f(t)/(\lambda J)\) the current never reaches zero, for every \(\lambda>0\),
+every hermitian \(M_0\), \(C\) and every positive \(f\in C^1\), with the explicit lower bound. \emph{Set:} the back-reaction
+itself (the reading \(a^3=J/t\) of H516 as an equation), \(\lambda\), the class of the starts. \emph{Post hoc:} k920c;
+\(J\ge J(t_0)\) in all runs; the correction to H538. \emph{Does not follow:} that \(J\) stays large or grows, that the
+expansion continues, a value for \(\Lambda\), a reason for the back-reaction. OP5 remains open.
+
+\paragraph{Frame and offset.}
+Computation frame M (probe run), no transport, no comparison with data. Dual-frame reading (\(J<0\)): the theorem holds for
+\(-C\) literally; on the seeds there are no hits there.
+
+\paragraph{Limits and models.}
+The bound is very coarse; d is not confirmed; c is decided only through the addendum (C code, at \(t=1\) equal to Python to
+\(10^{-7}\) relative); the readers are model instances; no human has checked the proof. Models: Claude Fable 5.2 for
+hypothesis, proof and verdict; two Opus instances as readers; Sonnet for computation and bookkeeping
+(\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected, the
+back-reaction remains a setting of the probe run. OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing
+is published.
