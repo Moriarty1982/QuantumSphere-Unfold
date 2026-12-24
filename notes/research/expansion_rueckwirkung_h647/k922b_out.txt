@@ -1,0 +1,96 @@
+H647 / k922b: tatsächliche Ausgaben der Wolfram-Aufrufe (Wolfram 15.0.1 for Linux x86, WolframLanguageEvaluator)
+Meldungen in den Aufrufen: Symbol::undefined2 (globale Symbole), Part::partw (Part 33 of y[x] im WhenEvent, symbolische Auswertung),
+NDSolve::precw (Genauigkeit der Gleichung unter WorkingPrecision) bei den Läufen q = 1, 3.
+
+== W1 symbolisch ==
+Rest H - (J'/J + q/t)/3 = 0
+Rest a(t) - t fuer J = J0, q = 3, lambda = t0^4/J0: 0
+Rest 1/a^3 - f/(lambda J) = 0
+
+== W2 q = 1, WorkingPrecision 20, bis t = 64 ==
+S0_q1_J1 = 0.008286135189529644
+S0_q1_A1 = 0.5697257887329296
+S0_q1_J4 = 0.0053753050311709984
+S0_q1_A4 = 1.4783489907013305
+S0_q1_J16 = 0.00039543681392833395
+S0_q1_A16 = 0.43502172350561463
+S0_q1_J64 = 0.0021330052726665277
+S0_q1_A64 = 9.386112747005116
+S1_q1_J1 = 0.009942046999886371
+S1_q1_A1 = 0.5431004083986128
+S1_q1_J4 = 0.006390669154066321
+S1_q1_A4 = 1.3964025829101407
+S1_q1_J16 = 0.002237378759644937
+S1_q1_A16 = 1.9555269744662198
+S1_q1_J64 = 0.0060681735926925206
+S1_q1_A64 = 21.214963438978884
+S2_q1_J1 = 0.009648473071898932
+S2_q1_A1 = 0.5799338984038734
+S2_q1_J4 = 0.005975896422782326
+S2_q1_A4 = 1.4367557988073818
+S2_q1_J16 = 0.0008030045067214121
+S2_q1_A16 = 0.7722499185909835
+S2_q1_J64 = 0.010789638179180692
+S2_q1_A64 = 41.50560618653761
+
+== W2 q = 3, WorkingPrecision 20, bis t = 16 ==
+S0_q3_J1 = 0.0077516015567779565
+S0_q3_A1 = 2.1318924733253906
+S0_q3_J4 = 0.00026231582362522
+S0_q3_A4 = 4.617196079955026
+S0_q3_J16 = 0.0005297213125894231
+S0_q3_A16 = 596.7346406553849
+S1_q3_J1 = 0.009360693186481509
+S1_q3_A1 = 2.0453720617214235
+S1_q3_J4 = 0.0004052440188276915
+S1_q3_A4 = 5.667100264664412
+S1_q3_J16 = 0.007877100459758249
+S1_q3_A16 = 7050.024739866583
+S2_q3_J1 = 0.009163690794412267
+S2_q3_A1 = 2.203181741429795
+S2_q3_J4 = 0.000267958835116434
+S2_q3_A4 = 4.123138774386818
+S2_q3_J16 = 0.00449355977131154
+S2_q3_A16 = 4425.174162607474
+
+== W3 q = -1, direkt in t, WorkingPrecision 20, bis t = 16 ==
+S0_qm1_J1 = 0.00905951453436834
+S0_qm1_A1 = 0.155725164554171
+S0_qm1_J4 = 0.009893493374947753
+S0_qm1_A4 = 0.042515133619595205
+S0_qm1_J16 = 0.009409048526786406
+S0_qm1_A16 = 0.010108334341298632
+S0_qm1_tE = 1.0917998048108553
+S1_qm1_J1 = 0.010765308259538212
+S1_qm1_A1 = 0.1470180967852743
+S1_qm1_J4 = 0.01092450227704693
+S1_qm1_A4 = 0.037298038625015885
+S1_qm1_J16 = 0.010600749196674829
+S1_qm1_A16 = 0.00904817315619077
+S1_qm1_tE = 1.0477109839167846
+S2_qm1_J1 = 0.010310430044655544
+S2_qm1_A1 = 0.1549304186646992
+S2_qm1_J4 = 0.010272888249621288
+S2_qm1_A4 = 0.03859157354533672
+S2_qm1_J16 = 0.009969688333833125
+S2_qm1_A16 = 0.009363139927405282
+S2_qm1_tE = 1.03227998867404
+
+== W3 q = -1, t = 64, MachinePrecision (nicht WorkingPrecision 20) ==
+S0_qm1_J64 = 0.009266289074353975
+S0_qm1_A64 = 0.002488741231380489
+S1_qm1_J64 = 0.010734810552392202
+S1_qm1_A64 = 0.0022906500020634314
+S2_qm1_J64 = 0.00997701651422428
+S2_qm1_A64 = 0.002342505566691042
+
+== W4 q = 3 bis t = 64: nicht erreicht ==
+WorkingPrecision 20, Ziele 11: MCP-Werkzeug bricht nach 60 s ab (timeConstraint 200 wirkungslos), Ergebnis unbekannt.
+MachinePrecision, ExplicitRungeKutta: NDSolve::ndstf, Abbruch bei sigma = 68.43, t = 20.632 (nur S0 gerechnet).
+MachinePrecision, Automatic: NDSolve::ndsz, Abbruch bei t = 7.60 (S0), 7.18 (S1), 6.56 (S2).
+Die dabei unter dem Namen J64 ausgegebenen Zahlen gehören zum Abbruchpunkt, nicht zu t = 64, und sind hier nicht aufgeführt.
+WorkingPrecision 17, Ziele 8.5 (nur S0): nach 48 s abgebrochen bei sigma = 151.9, t = 52.696.
+
+== Vergleich (Python, nach vergleich.json; Toleranz vorab festgelegt: rel 1e-5 oder abs 1e-8) ==
+Paare innerhalb der Toleranz: 51 von 51; größte relative Abweichung 6.46e-06
+Zusatz: größte relative Abweichung Python rtol 1e-13 gegen Wolfram über alle 51 Größen: 4.51e-06
