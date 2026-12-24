@@ -1,0 +1,137 @@
+\clearpage
+\section*{v5-r168 Does the remainder between the counting value and $\tfrac12\ln3$ follow from a relational readout?}
+\addcontentsline{toc}{section}{v5-r168 Does the remainder between the counting value and half ln 3 follow from a relational readout}
+\label{sec:v5-r168-relational-readout-rest}
+
+\paragraph{Purpose.}
+Test H651 follows the choice of the author of 24 December 2026 on the card ``OP1: remainder from the readout''. The stock has two
+numbers for \(\beta\): the counting value \(\beta_{\rm sym}=0.5494056410\) (counting postulate, Casimir area, weight 2) and the
+alternative reading \(\tfrac12\ln3=0.5493061443\) (two decaying states per spin, one-sided rate, \(\beta=\) depth). Their
+difference is \(9.95\cdot10^{-5}\) (relative \(1.81\cdot10^{-4}\)). Earlier tests looked for the reason in the algebra of one
+point or in the weak form of the readout (each frame with its own number). This layer asks about the strong form: only a
+quantity \emph{between} two readouts is observable, and the map between frames acts on states and is not unitary (H121). It
+records the computation and the verdict as they stand. No new data enter, no row of the register moves and no Seed-list entry
+falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r168 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r168.1: Question, relations and criteria (H651)}
+\label{subsec:v5-r168-h651}
+
+\paragraph{Test H651 / v5-r168.1 (k926, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak rest\_\allowbreak aus\_\allowbreak ablesung\_\allowbreak h651/}; advance note commit 0f15a03, before every computation; 24 December 2026). Refuted by the wording of the pre-registered rule.}
+
+\emph{Frame states.} \(F_k(t)=(x_e-t\,x_0)^k\) on the kern plane, \(t=\tanh s\) on the height line; R at \(t=0\), M at
+\(t=\beta\), P at \(t=1\), T at \(t=1/\beta\). Two forms on \(\mathrm{Sym}^k\): E, the rotation-invariant Fischer product, and
+K, the Fischer product with metric \(\mathrm{diag}(1,-1)\), invariant under the boost \(e^{sJ_B}\). The normalised transition
+weight per unit of \(k\) is \(q=\langle F(t_1),F(t_2)\rangle^2/(\langle F(t_1),F(t_1)\rangle\langle F(t_2),F(t_2)\rangle)\) at
+\(k=1\). For E this is \(q_E=(1+t_1t_2)^2/((1+t_1^2)(1+t_2^2))\). For K the advance note wrote
+\(q_K=(1-t_1^2)(1-t_2^2)/(1-t_1t_2)^2\), which is the reciprocal of the quantity it had defined (a defect, see below).
+
+\emph{Ten relations.} Q1 \(q_E(R,M)=1/(1+\beta^2)\), Q2 \(=1-\)Q1, Q3 \(q_E(M,T)\), Q4 \(=1-\)Q3 \(=1/\gamma_L^2\),
+Q5 \(q_E(M,P)\), Q6 \(=1-\)Q5, Q7 \(1-\beta^2\), Q8 \(\beta^2\), Q9 \(\mathrm{sech}^2\beta\), Q10 \(\tanh^2\beta\) (reading
+\(\beta=\) depth). \emph{Counting equation:} \(\sum_{k\ge1}N\,q^{p\,e(k)}=1\) with \(N\in\{1,2\}\), \(p\in\{\tfrac12,1\}\) and
+\(e(k)\in\{k,k+1,k+2,\sqrt{k(k+2)},\sqrt{k(k+2)/3}\}\): 200 combinations. A \emph{strict hit} is
+\(|\beta-\beta_{\rm sym}|\le2\cdot10^{-5}\) or \(|\beta-\tfrac12\ln3|\le2\cdot10^{-5}\).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (in the core not blind) in the tower (\(n=4\), \(k\le5\); \(n=8\), \(k\le3\)) the transition weight of the frame states
+in \(W_k\) is \(q^k\) with residue \(\le10^{-10}\).
+\item[b.] (numbers blind) at least one of the 200 combinations is a strict hit and its Poisson \(p\) is \(\le0.01\).
+\item[c.] (negative expectation) the remainder is a relational factor per spin: \(|\ln q_i^{\pm p}-\ln\rho^*|\le0.05\,|\ln\rho^*|\)
+for one of the two factors \(\rho^*\) that carry one number into the other.
+\item[d.] (numbers blind) power means \(M_r(k,k+2)\) of the two sides, \(r\in\{-\infty,-1,0,1,2,\infty\}\), in two maps; one of the
+nine non-control values is a strict hit.
+\item[e.] (blind) a place of the stock carries a transition weight between frame states as a counting weight or as a quantity
+measured at the wall, or refers ``sum \(=1\)'' to two readouts.
+\end{enumerate}
+Rule: holds if a is met, with b, c or d, and e; holds in part if a is met and exactly one of a strict hit without a place of the
+stock or a place of the stock without a hit; only renamed if a is met and hits occur only in the controls; refuted if there is no
+strict hit and no place of the stock, or a is not met and there is no hit. The advance note expected ``refuted''. Not blind: the
+three hand values of b, the expectation on c, the controls, the expectation of the verdict, the formulas on the kern plane.
+
+\subsection*{v5-r168.2: Results}
+\label{subsec:v5-r168-results}
+
+Control: \(\gamma_L=1.864699764609\), \(\beta_{\rm sym}=0.549405640975\), \(\tfrac12\ln3=0.549306144334\).
+
+\paragraph{a: not met (blind).}
+On the kern plane \(q_E^k\) holds exactly (15 of 15). In the tower the power form holds only for \(k=1\) (6 of 24 rows). From
+\(k=2\) on the weights of the frame states in \(W_k\) differ and depend on \(n\): (R,M) at \(k=2\) gives \(0.6259\) (\(n=4\)) and
+\(0.6015\) (\(n=8\)) against \(0.5900\); (M,T) at \(k=3\), \(n=4\), gives \(0.0275\) against \(0.3616\). Largest residue
+\(0.409\). For K, with metric \(\mathrm{diag}(1,-1)\) the defined quantity is
+\((1-t_1t_2)^2/((1-t_1^2)(1-t_2^2))\); M and T are K-orthogonal on the kern plane (\(q=0\)), P is K-null. In the tower (M,T) is
+not zero for even \(k\) (\(1/9\) at \(n=4\), \(1/49\) at \(n=8\), \(k=2\)).
+
+\paragraph{b: not met.}
+140 of 200 combinations have a solution in \((0,1)\). In the window of \(m_W\) lie two, both exactly at \(\tfrac12\ln3\): Q10 with
+\(N=1\), \(p=\tfrac12\), \(e=k\) and Q10 with \(N=2\), \(p=\tfrac12\), \(e=k+1\). Both read \(q^*=\tfrac14\), that is
+\(\tanh\beta=\tfrac12\), the known identity \(\mathrm{artanh}\,\tfrac12=\tfrac12\ln3\) (H589, H486). No value is strictly at
+\(\beta_{\rm sym}\). Nearest genuine values: \(0.555747\), \(0.558867\), \(0.538535\). Chance: 21 values in \([0.50,0.60]\),
+\(\mu=0.0168\) for a strict hit, Poisson \(p=0.0167>0.01\).
+
+\paragraph{c: not met.}
+\(\rho_1^*=0.999743768690\) (\(\ln=-2.5626\cdot10^{-4}\)), \(\rho_2^*=1.000199013081\) (\(\ln=+1.9899\cdot10^{-4}\)). In 80
+comparisons each there is no hit; the smallest relative distance is 157 and 203 (threshold \(0.05\)). The smallest
+\(|\ln q_i^{\pm p}|\) is \(0.0406\).
+
+\paragraph{d: not met.}
+Map Z (\(c_k=M_r(k)/M_r(1)\)): \(0.475704\) (\(r=-\infty\), control), \(0.521158\) (\(-1\)), \(0.549406\) (\(0\), control),
+\(0.577350\) (\(1\)), \(0.597528\) (\(2\)), \(0.625503\) (\(\infty\)). Map T: \(0.549306\) (\(-\infty\), control), \(0.403357\),
+\(0.373116\), \(0.346574\), \(0.327129\), \(0.264024\). Among the nine others no strict hit; nearest (Z, \(-1\)), \(0.028\) below
+both targets.
+
+\paragraph{e: not met.}
+The stock has already tested an overlap as a counting weight: Theoremlet v4.10.0-r67.3 (H165 K-b,
+Section~\ref{sec:v4100-r67-counting-postulate}), \(\sum_j2|\langle j;K_1|j;S\rangle|^2=2\beta^2/(1-\beta^2)=\gamma_L-1\), with
+``sum \(=1\)'' only at \(\beta^2=\tfrac13\) and \(0.8647\) at the counting value; refuted there. It is Q8 with \(N=2\), \(p=1\),
+\(e=k\) of this list. No place carries the form, and no place refers ``sum \(=1\)'' to two readouts.
+
+\subsection*{v5-r168.3: Checks}
+\label{subsec:v5-r168-checks}
+
+Wolfram (FindRoot, 30 digits) agrees in 156 of 156 value pairs (the 140 solutions of b, the 12 values of d, \(\beta_{\rm sym}\),
+the chain value, \(\rho_1^*\), \(\rho_2^*\)), largest relative deviation \(3\cdot10^{-22}\). Part a was computed in Python only.
+Qiskit was not needed.
+
+\subsection*{v5-r168.4: What follows, what does not, status}
+\label{subsec:v5-r168-status}
+
+\paragraph{Verdict.}
+\textbf{The test is refuted by the wording of the pre-registered rule.} a is not met, b, c and d have no hit that counts, and e is
+not met. The remainder \(\beta_{\rm sym}-\tfrac12\ln3=9.949664\cdot10^{-5}\) (relative \(1.81099\cdot10^{-4}\)) follows from none
+of the pre-registered relational readouts. OP1 stays open, the counting value stays a counting postulate, \(\tfrac12\ln3\) stays
+an alternative reading.
+
+\paragraph{What this means.}
+The remainder is not a relational factor: one would need \(0.99974\) per spin, or \(1.00020\) the other way, and no pair of readouts
+of the list gives so small a correction. It is not ``one side against both sides'' either: the two numbers are the two controls at
+different ends of different maps. The only strict hits are the equation \(\tanh\beta=\tfrac12\) in the reading \(\beta=\) depth,
+written as a counting; its content is H589. In the tower the frame states are not tensor powers, so a relational counting in the
+tower would be another computation, which was not made.
+
+\paragraph{Derived, set, renamed, post hoc.}
+\emph{Derived (two tools):} the 140 solutions, \(\rho_1^*\), \(\rho_2^*\), the twelve values of d; on the kern plane \(q_E^k\);
+M\(\perp\)T and P null in the form K (part a in Python only). \emph{Set:} the list of relations, \(N\), \(p\), \(e(k)\), the reading
+\(\beta=\) depth for Q9 and Q10, ``sum \(=1\)''. \emph{Only renamed:} \(\tanh\beta=\tfrac12\) as a counting with one state per spin.
+\emph{Post hoc (no criterion):} the deviation from the power form in the tower; in K, (M,T) in the tower is a plain fraction for
+even \(k\).
+
+\paragraph{Frame, limits and models.}
+Kern plane with the height line \(t\) (convention F; R, M, P, T at \(t=0,\beta,1,1/\beta\)). Under the boost only K is invariant; E
+is frame-dependent, intentionally (the non-unitary version). Nothing is translated into measured quantities except \(\beta\).
+Finite list of 200 combinations; no counting with the actual tower weights; search of the stock by a small model, the place r67.3
+read again by the main model. Defects of the advance note: the formula for \(q_K\) was the reciprocal of the defined quantity (Q7
+to Q10 were computed as written, so Q7 and Q9 are not covered as transition weights of K); the two combinations with
+\(\tanh\beta=\tfrac12\) should have been named as not blind; r67.3 was missed in the check of prior knowledge; the chance threshold
+counts repeated values (109 distinct among 140), the verdict does not depend on it. No human has checked. Models: Claude Fable 5.2
+for hypothesis, criteria and verdict; Sonnet for computation, cross-check and bookkeeping; Haiku for the search of the stock
+(\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
+remain open. The articles stay at the state of v5.16.0. Nothing is published.

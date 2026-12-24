@@ -1,6 +1,6 @@
 # Offene Probleme und wo die Arbeit festsitzt
 
-**Zuletzt ergänzt am 24. Dezember 2026 um H650 (v5-r167, OP5: der Heisenberg-Kompensator gäbe die Sperre, der Bestand koppelt ihn aber nicht an den Sonden-Lauf).** Diese Seite beschreibt, was offen ist, warum, und was der nächste sinnvolle Schritt wäre. [Inhaltsübersicht](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Inhalt) · [Forschungslinie](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungslinie) · [GitHub Issues](https://github.com/Moriarty1982/QuantumSphere-Unfold/issues)
+**Zuletzt ergänzt am 24. Dezember 2026 um H651 (v5-r168, OP1: eine relationale Zählung gibt den Rest zwischen Zählwert und ½ ln 3 nicht).** Diese Seite beschreibt, was offen ist, warum, und was der nächste sinnvolle Schritt wäre. [Inhaltsübersicht](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Inhalt) · [Forschungslinie](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungslinie) · [GitHub Issues](https://github.com/Moriarty1982/QuantumSphere-Unfold/issues)
 
 ## Der gemeinsame Kern: Es fehlt eine Dynamik
 
@@ -823,6 +823,12 @@ Konstruktion (Spalt ε) ist nicht die Hopf-Lücke β_sym ↔ 1/√3: 0 Treffer, 
 
 **Drehregel um den Ring, H354 (02.12.2026, widerlegt):** Der Kandidat 1/β = 2 − arctan(3/√2)/(2π) aus k581 hält nur längs der Seele des Rings; längs der
 Bogenlänge der Lichtlinie gibt dieselbe Regel β = 0,6758. OP1 offen. [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/gedankenexperiment_proben_2026_11_26/drehung_ring_h354/Ergebnis_H354_Drehung_um_den_Ring.md)
+
+**Nachtrag vom 24.12.2026, v5-r168.** Test H651 (k926, Vorab-Notiz Commit 0f15a03 vor jeder Rechnung, Wahl des Autors „OP1: Rest aus der Ablesung“, teilweise blind: drei Handwerte zu b, die Erwartung zu c, die Kontrollen, die Erwartung des Urteils und die Formeln der Kern-Ebene standen vorher fest, ebenso vorher bekannt $\tanh(\tfrac12\ln3)=\tfrac12$) fragt, ob der Rest $\beta_{\mathrm{sym}}-\tfrac12\ln3=9{,}95\cdot10^{-5}$ aus einer relationalen Ablesung folgt: beobachtbar ist nur eine Größe zwischen zwei Ablesungen. Geprüft wurde eine Zählung $\sum_{k\ge1}N\thinspace{}q^{p\thinspace{}e(k)}=1$ mit Übergangsgewichten $q$ zwischen den Frame-Zuständen zweier Frames (10 Relationen, 200 Kombinationen), der Rest als Faktor je Spin und die Potenzmittel zwischen einseitig und zweiseitig.
+
+**Ergebnis:** 140 Lösungen; kein Wert liegt streng bei $\beta_{\mathrm{sym}}$, zwei exakt bei $\tfrac12\ln3$, beide sind die Identität $\tanh\beta=\tfrac12$ (bekannt, H589), Poisson-p $0{,}0167>0{,}01$. Um die eine Zahl in die andere zu bringen, braucht es je Spin $\rho_1^*=0{,}999743769$ bzw. $\rho_2^*=1{,}000199013$; kein Übergangsgewicht liegt näher als Faktor 157 im relativen Abstand. Die neun Potenzmittel kommen nicht näher als $0{,}028$. Im Turm gilt die Potenzform der Übergangsgewichte nur für $k=1$. Der Bestand hatte den Überlapp als Zählgewicht schon in r67.3 (H165 K-b) widerlegt (bei der Vorwissen-Prüfung übersehen). Fehler der Vorab-Notiz: $q_K$ war falsch herum.
+
+**Widerlegt nach Wortlaut der Vorab-Regel** (a nicht erfüllt, b, c und d ohne zählenden Treffer, e nicht erfüllt). Wolfram 156 von 156 Wertepaaren gleich, Teil a nur Python. Kein Mensch hat geprüft. OP1 bleibt offen, der Zählwert bleibt Zählpostulat, $\tfrac12\ln3$ bleibt Alternativlesart. Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen), Register v5.16.0 unverändert, OP1–OP5 offen. Label `sec:v5-r168-relational-readout-rest`, [Ergebnis](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/notes/research/rest_aus_ablesung_h651/Ergebnis_H651_Rest_aus_Ablesung.md).
 
 ## OP2: Dirac-Operator auf dem antisymmetrischen Sektor
 

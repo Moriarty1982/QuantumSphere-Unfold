@@ -1,0 +1,905 @@
+{
+ "id": "htest_h651",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H651",
+  "files": [
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/Ergebnis_H651_Rest_aus_Ablesung.md",
+    "role": "ergebnis",
+    "sha256": "10947ba8fb4fbb59a3a7cd08d3e3875c2d05dba36bf0a9ab9e4185d704d2cd4f"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/Vorab_H651_Rest_aus_Ablesung.md",
+    "role": "vorab",
+    "sha256": "6095e7225ee1df1174a7dc63ced3d5d7e84acd58a313bbbacbc3e055459d1bb0"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/k926_bild.py",
+    "role": "script",
+    "sha256": "28e6fff10fec40d1346481c412a6167ddb489939bdcf12ef8c173be07fe55d79"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/k926_daten.json",
+    "role": "output",
+    "sha256": "6afda4ffbcd67cc9780d8a7004da6379acbe7877a66d60e44904a4502930b0ab"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+    "role": "output",
+    "sha256": "dc85fd81420798624e62a6daa103c4259d930036cb3f6e3d710bcc183fdb4aa0"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/k926_rest_ablesung.py",
+    "role": "script",
+    "sha256": "90f0e6d2be315bd6ca4f899ff97a9c3b5307b19e77e69bed122f5d08dc22ea60"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/k926b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "4a9933d4308f6339c75a64b359eb47fa28a54c815633659738085fa14fbb9f48"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "32c171f5a70612eb518f4b4d9f32cfecc011100363a99281e01c58a5c2199044"
+   },
+   {
+    "path": "notes/research/rest_aus_ablesung_h651/vergleich.json",
+    "role": "output",
+    "sha256": "a51e3ba8758dad940387aac8e1ce7c6bfe3b95e14d48cfd5993b509b0977bb40"
+   }
+  ],
+  "compare": [
+   {
+    "name": "beta_sym",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^beta_sym(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^beta_sym = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "halfln3_kette",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^halfln3_kette(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^halfln3_kette = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "RHO1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^RHO1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^RHO1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "RHO2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^RHO2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^RHO2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_Z_mi",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_Z_mi(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_Z_mi = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_T_mi",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_T_mi(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_T_mi = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_Z_m1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_Z_m1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_Z_m1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_T_m1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_T_m1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_T_m1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_Z_0",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_Z_0(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_Z_0 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_T_0",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_T_0(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_T_0 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_Z_1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_Z_1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_Z_1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_T_1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_T_1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_T_1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_Z_2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_Z_2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_Z_2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_T_2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_T_2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_T_2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_Z_pi",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_Z_pi(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_Z_pi = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "D_T_pi",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^D_T_pi(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^D_T_pi = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q10_N1_p12_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q10_N1_p12_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q10_N1_p12_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q10_N2_p12_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q10_N2_p12_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q10_N2_p12_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q6_N2_p12_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q6_N2_p12_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q6_N2_p12_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N2_p1_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N2_p1_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N2_p1_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q2_N2_p12_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q2_N2_p12_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q2_N2_p12_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q7_N1_p1_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q7_N1_p1_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q7_N1_p1_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q3_N1_p1_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q3_N1_p1_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q3_N1_p1_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N2_p1_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N2_p1_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N2_p1_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q2_N1_p12_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q2_N1_p12_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q2_N1_p12_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q2_N2_p12_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q2_N2_p12_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q2_N2_p12_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N1_p12_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N1_p12_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N1_p12_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N2_p12_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N2_p12_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N2_p12_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N2_p1_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N2_p1_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N2_p1_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N2_p1_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N2_p1_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N2_p1_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q10_N2_p1_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q10_N2_p1_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q10_N2_p1_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q10_N2_p12_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q10_N2_p12_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q10_N2_p12_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N2_p12_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N2_p12_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N2_p12_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N2_p12_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N2_p12_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N2_p12_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N2_p12_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N2_p12_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N2_p12_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N1_p12_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N1_p12_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N1_p12_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N2_p12_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N2_p12_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N2_p12_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N1_p12_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N1_p12_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N1_p12_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N1_p12_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N1_p12_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N1_p12_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q3_N1_p1_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q3_N1_p1_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q3_N1_p1_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N1_p12_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N1_p12_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N1_p12_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q2_N2_p1_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q2_N2_p1_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q2_N2_p1_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q7_N1_p1_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q7_N1_p1_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q7_N1_p1_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N1_p12_k1",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N1_p12_k1(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N1_p12_k1(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q6_N2_p12_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q6_N2_p12_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q6_N2_p12_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q3_N1_p1_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q3_N1_p1_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q3_N1_p1_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N2_p12_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N2_p12_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N2_p12_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q3_N2_p1_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q3_N2_p1_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q3_N2_p1_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q7_N1_p1_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q7_N1_p1_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q7_N1_p1_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N1_p1_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N1_p1_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N1_p1_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q9_N1_p1_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q9_N1_p1_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q9_N1_p1_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q7_N2_p1_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q7_N2_p1_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q7_N2_p1_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q2_N1_p12_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q2_N1_p12_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q2_N1_p12_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N1_p12_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N1_p12_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N1_p12_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N1_p1_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N1_p1_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N1_p1_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q10_N1_p12_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q10_N1_p12_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q10_N1_p12_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q10_N2_p1_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q10_N2_p1_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q10_N2_p1_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N1_p12_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N1_p12_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N1_p12_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q4_N2_p1_w",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q4_N2_p1_w(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q4_N2_p1_w(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q10_N2_p12_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q10_N2_p12_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q10_N2_p12_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q1_N1_p1_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q1_N1_p1_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q1_N1_p1_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N1_p12_k2",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N1_p12_k2(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N1_p12_k2(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q8_N1_p12_w3",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q8_N1_p12_w3(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q8_N1_p12_w3(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "B_Q3_N1_p1_k",
+    "main": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926_out.txt",
+     "pattern": "(?m)^B_Q3_N1_p1_k(?: \\([^\\n]*\\))? = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/rest_aus_ablesung_h651/k926b_out.txt",
+     "pattern": "(?m)^([0-9.]+) : (?:[^\\n]* )?Q3_N1_p1_k(?: [^\\n]*)?$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/rest_aus_ablesung_h651/Ergebnis_H651_Rest_aus_Ablesung.md": "b9a9e0d",
+    "notes/research/rest_aus_ablesung_h651/Vorab_H651_Rest_aus_Ablesung.md": "0f15a03",
+    "notes/research/rest_aus_ablesung_h651/k926_bild.py": "b9a9e0d",
+    "notes/research/rest_aus_ablesung_h651/k926_daten.json": "b9a9e0d",
+    "notes/research/rest_aus_ablesung_h651/k926_out.txt": "b9a9e0d",
+    "notes/research/rest_aus_ablesung_h651/k926_rest_ablesung.py": "b9a9e0d",
+    "notes/research/rest_aus_ablesung_h651/k926b_gegenprobe.wl": "b9a9e0d",
+    "notes/research/rest_aus_ablesung_h651/k926b_out.txt": "b9a9e0d",
+    "notes/research/rest_aus_ablesung_h651/vergleich.json": "b9a9e0d"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
