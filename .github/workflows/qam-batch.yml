@@ -30,7 +30,7 @@ jobs:
           sudo apt-get install -y iverilog
       - run: python -m unittest discover -s scripts/qsc_audit/tests -p test_qam_pair_batch.py
       - run: python -m unittest discover -s scripts/qsc_audit/tests -p test_framework_interface.py
-      - run: python -m unittest qam.tools.test_tape_machine qam.tools.test_quantum_tape
+      - run: python -m unittest qam.tools.test_tape_machine qam.tools.test_quantum_tape qam.tools.test_qamhash
       - name: Proof cache store (qzfs, Rattle experiment)
         run: python -m unittest qam.examples.proofcache.test_qzfs qam.examples.proofcache.test_memo
       - name: Install statement-store dependencies

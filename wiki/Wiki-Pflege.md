@@ -1,5 +1,7 @@
 # Wiki-Pflege
 
+**24.12.2026, QAM-Hashes auf SHA-512:** QAM ergänzt: neue Akten mit SHA-512 (Kopfzeile `% hash sha512`), MD5-Altbestand bleibt gültig, Übergang mit `qamhash.py migrate` und geprüften `% legacy md5`-Zeilen; keine inhaltliche Änderung an Tests oder Runden.
+
 **02.12.2026, Darstellungsfehler und Stände:** Ganzes Wiki auf GitHub-Darstellung geprüft. Vorhersagen-und-Tests: Betragsstriche in Tabellenzellen maskiert (`\|`, in Formeln `\lvert`/`\rvert`), die zerfielen sonst in zusätzliche Spalten; die 41 Zeilen mit einer vierten Ordner-Spalte in einer dreispaltigen Tabelle tragen den Ordner jetzt in der Ergebnisspalte (GitHub verwarf die vierte Zelle). Formeln: `{\rm …}` durch `\mathrm{…}` und `\thinspace` durch `\,` ersetzt, Matrix mit Zeilenumbruch und Mengenklammern `\{…\}` in die robuste Schreibweise mit Backticks gesetzt. Stände auf v5.9.0 gezogen: Home, English, Gesamtbild (Kopfzeile), Versionen-und-Quellen (Tabelle), Hinweise-fuer-LLMs, Fußzeile. Im Repository-README `\operatorname` (von GitHub abgelehnt) ersetzt, die Planck-Formel als Mathe-Block gesetzt und die Release-Angaben von v5.5.0 auf v5.9.0 gezogen. Kein Inhalt geändert.
 
 **30.11.2026, Erkundung zur Vakuumausrichtung (OP1/OP4):** Forschungsstand und Offene-Probleme fassen den kalibrierten Zweifamilienansatz, die Feldzuordnung und den Skalenlauf mit endlichem Seesaw-Matching zusammen. OP1 und OP4 bleiben offen. Das Vorhersageregister ist unverändert.

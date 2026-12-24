@@ -15,6 +15,8 @@ from math import factorial
 from qam.tools.qamhash import verify
 
 
+# A QAM claim hash: 32 hex digits for MD5 records (before 24 Dec 2026), 128 for SHA-512 records.
+CLAIM_HASH = r"[0-9A-Fa-f]{32}|[0-9A-Fa-f]{128}"
 DEFAULT_DB = Path("build/qam.sqlite3")
 GRAM_RANGE_RULE = "7C36EDC97D94E61FF80542EC521D2BC9"
 MARKED_RING_RULE = "615F0E4DF0932311F66EDCB74924463E"
@@ -344,7 +346,7 @@ def adapter_receipt(interface, request, *, inherited_guards=()):
 
 def attach_premises(db, receipt, roots, trace):
     if not isinstance(roots, list) or any(
-        not isinstance(root, str) or re.fullmatch(r"[0-9A-Fa-f]{32}", root) is None
+        not isinstance(root, str) or re.fullmatch(CLAIM_HASH, root) is None
         for root in roots
     ):
         receipt["errors"].append("Adapter premises must be a list of QAM claim hashes")
@@ -1134,7 +1136,7 @@ def execute_pair_batch(db, context, batch, workers, *, persist=True):
         for request in requests:
             roots = request.get("premises", [])
             if isinstance(roots, list) and roots and all(
-                isinstance(root, str) and re.fullmatch(r"[0-9A-Fa-f]{32}", root) for root in roots
+                isinstance(root, str) and re.fullmatch(CLAIM_HASH, root) for root in roots
             ):
                 traces.append(premise_trace(db, [root.upper() for root in roots]))
             else:
@@ -1542,8 +1544,8 @@ def main():
     for name in ("claim_hash", "old_hash", "new_hash"):
         value = getattr(args, name, None)
         if value is not None:
-            if re.fullmatch(r"[0-9a-fA-F]{32}", value) is None:
-                parser.error(f"{name} requires a 32-digit QAM claim hash")
+            if re.fullmatch(CLAIM_HASH, value) is None:
+                parser.error(f"{name} requires a QAM claim hash (32 hex digits MD5 or 128 SHA-512)")
             setattr(args, name, value.upper())
     if args.read_only and not args.db.is_file():
         parser.exit(1, "QAM database not found. Build its index first.\n")
@@ -1749,8 +1751,8 @@ def main():
             if args.limit < 1:
                 parser.error("--limit must be positive")
             premise = args.premise.upper() if args.premise else None
-            if premise is not None and re.fullmatch(r"[0-9A-F]{32}", premise) is None:
-                parser.error("--premise requires a 32-digit QAM claim hash")
+            if premise is not None and re.fullmatch(CLAIM_HASH, premise) is None:
+                parser.error("--premise requires a QAM claim hash (32 hex digits MD5 or 128 SHA-512)")
             rows = db.execute(
                 """SELECT receipt_hash, instruction, status,
                           json_extract(request, '$.id'), context_hash
