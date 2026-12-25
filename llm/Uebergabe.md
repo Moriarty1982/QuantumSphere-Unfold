@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H657 (k932), noch ohne Runde · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H657 (Wahl des Autors nach H656: „Vier Stufen R, C, H, O prüfen“) **widerlegt nach Wortlaut der Vorab-Regel** (b, c, d nicht erfüllt, Nebenbefund a auch nicht). Teilweise blind. ℝ hat unter allen fünf Regeln (Einheiten, Automorphismen, Stabilisator, Normgruppe, Linksmultiplikationen) Dimension 0; so(1, 3) entsteht erst in ℂ ⊗ ℍ (Killing (3, 3)); keine einzelne Regel gibt (1, 3, 8) auf (ℂ, ℍ, 𝕆). Wolfram 32/32, QAM-Quittung continue. Vorab 98827a8f. Ordner `notes/research/stufen_grundkraefte_h657/`.
+- **Zahlentreffer (nachträglich gesehen, keine Vorhersage, in keinem Register):** bei M_Z α_em : α₂ : α_s ≈ 1 : 4 : 16 = d² auf 7 % (c = 0,00197); nur nahe M_Z (1 TeV 24 %, 10¹⁶ GeV Faktor 3), Zufall etwa 0,2 % bis 1 %; d = 1 trifft α_G um 35 Zehnerpotenzen nicht. Weggabel beim Autor.
+- **Noch nicht auf GitHub in einer Runde:** H656 und H657 → nächster Rundeneinbau (v5-r173 oder die nächste freie).
+- **Zuletzt vergeben:** H657, k932. **Nächste freie Nummern:** H658, k933, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen; H654/v5-r171 parallel).
+
 ## 25.12.2026 · H656 (k931), noch ohne Runde · Claude-Thread
 
 - **Modell:** Hypothese und Vorab-Kriterien Claude Opus 5.5; ab der Rechnung lief die Sitzung auf Claude Fable 5.2 (Rechnung, Wolfram-Gegenprobe, Urteil nach vorab festgelegtem Wortlaut, Buchführung), ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.

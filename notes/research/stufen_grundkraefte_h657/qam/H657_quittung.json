@@ -1,0 +1,407 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "0c5b64b7e1d2a3642f04ec11633de8defec7add2d5c5e76f3637fb44bd9e7df46523f85538af3640e82da248c8889a52900dad29336cd48a3e3a78a5e748625c",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H657",
+  "files": [
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/Ergebnis_H657_Stufen_Grundkraefte.md",
+    "role": "ergebnis",
+    "sha256": "e1460424f9a672c600dd469279953375e7d89d90d2685af43d77638390eb4cd4",
+    "found": "e1460424f9a672c600dd469279953375e7d89d90d2685af43d77638390eb4cd4"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/Vorab_H657_Stufen_Grundkraefte.md",
+    "role": "vorab",
+    "sha256": "8fbd0262e51ace3072a4b049d0c7aa273f846b8c07d16e0059c9a0a0270276f3",
+    "found": "8fbd0262e51ace3072a4b049d0c7aa273f846b8c07d16e0059c9a0a0270276f3"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+    "role": "output",
+    "sha256": "c3752222f11cf9a5b72fcd8a8fb98858fb3ad705a1810030006de6c0046b3afc",
+    "found": "c3752222f11cf9a5b72fcd8a8fb98858fb3ad705a1810030006de6c0046b3afc"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932_stufen_grundkraefte.py",
+    "role": "script",
+    "sha256": "638eed68d9b543815d061e75d1dc45275edd88dde82b8eee22cecbfbc4007224",
+    "found": "638eed68d9b543815d061e75d1dc45275edd88dde82b8eee22cecbfbc4007224"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e56f81d18f7bccf429718a03bdae1324895ad61ea0d81be8c8472b51f28ca0bf",
+    "found": "e56f81d18f7bccf429718a03bdae1324895ad61ea0d81be8c8472b51f28ca0bf"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "53a5b4eacc178f9491d6a1a9653a02afb67be44fcdfa5c36a54b045ea47218cd",
+    "found": "53a5b4eacc178f9491d6a1a9653a02afb67be44fcdfa5c36a54b045ea47218cd"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932k_krypto_out.txt",
+    "role": "nachtrag",
+    "sha256": "a46ed633753bea9e67763799ad1a648c7db63c46cd84d12f938aaf89b07b4dcd",
+    "found": "a46ed633753bea9e67763799ad1a648c7db63c46cd84d12f938aaf89b07b4dcd"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/vergleich.json",
+    "role": "output",
+    "sha256": "2963e3e02b7dd689b77afc0dfc4670aa0b144d48e0abf8d8f0339292244ce0f8",
+    "found": "2963e3e02b7dd689b77afc0dfc4670aa0b144d48e0abf8d8f0339292244ce0f8"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: widerlegt nach Wortlaut der Vorab-Regel (b, c und d nicht erfüllt; Nebenbefund a ebenfalls nicht). Alle",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/stufen_grundkraefte_h657/Ergebnis_H657_Stufen_Grundkraefte.md",
+   "blind": "partial",
+   "not_blind": [
+    "Teile A bis C (Gruppen der Teilungsalgebren sind Lehrbuchwissen",
+    "Zahlen von Hand vorab angesagt und so eingetroffen)",
+    "Teil D1 (Zahlentreffer α ≈ c·d² beim Entwurf der Vorab-Notiz gesehen)",
+    "Lehrbuchwerte der Kopplungen aus Vorwissen"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "der_R",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "links_R",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "der_C",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "links_C",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "der_H",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "links_H",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "der_O",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "14",
+    "cross": "14",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "links_O",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "28",
+    "cross": "28",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_e1_C",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_e1_H",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_e1_O",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "8",
+    "cross": "8",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxR_dim",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxR_plus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxR_minus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxC_dim",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxC_plus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxC_minus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxH_dim",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxH_plus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_RxH_minus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_CxC_dim",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_CxC_plus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_CxC_minus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_CxH_dim",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_CxH_plus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_CxH_minus",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d1_k1",
+    "rel": "0.0001",
+    "abs": "0.0001",
+    "main": "0.6998",
+    "cross": "0.6998",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d1_k2",
+    "rel": "0.0001",
+    "abs": "0.0001",
+    "main": "0.0714",
+    "cross": "0.0714",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d1_k3",
+    "rel": "0.0001",
+    "abs": "0.0001",
+    "main": "0.7578",
+    "cross": "0.7578",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d2",
+    "rel": "0.00001",
+    "abs": "0.001",
+    "main": "81.795",
+    "cross": "81.795",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d3_1TeV",
+    "rel": "0.0001",
+    "abs": "0.0001",
+    "main": "0.2375",
+    "cross": "0.2375",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d3_1e16",
+    "rel": "0.0001",
+    "abs": "0.0001",
+    "main": "1.0771",
+    "cross": "1.0771",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/stufen_grundkraefte_h657/Ergebnis_H657_Stufen_Grundkraefte.md": null,
+    "notes/research/stufen_grundkraefte_h657/Vorab_H657_Stufen_Grundkraefte.md": "98827a8f",
+    "notes/research/stufen_grundkraefte_h657/k932_out.txt": null,
+    "notes/research/stufen_grundkraefte_h657/k932_stufen_grundkraefte.py": null,
+    "notes/research/stufen_grundkraefte_h657/k932b_gegenprobe.wl": null,
+    "notes/research/stufen_grundkraefte_h657/k932b_out.txt": null,
+    "notes/research/stufen_grundkraefte_h657/k932k_krypto_out.txt": null,
+    "notes/research/stufen_grundkraefte_h657/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "49619c5a96eecbebfda243c5f363a12a4e806c882ea1260c4350a61512fc393c49b3e7d89ec570e6c87184bfd9552ead47bce27c1d2bd00a72d4931586ed585f"
+}
