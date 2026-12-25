@@ -23168,6 +23168,335 @@ The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 b
 for \(\Lambda\). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.
 
 \clearpage
+\section*{v5-r173 Do four objects of the stock carry the four fundamental forces?}
+\addcontentsline{toc}{section}{v5-r173 Do four objects of the stock carry the four fundamental forces}
+\label{sec:v5-r173-four-forces}
+
+\paragraph{Purpose.}
+On 25 December 2026 the author asked whether ``our four quadrants'' might simply model the four fundamental forces. ``Four
+quadrants'' is not a term of the stock. Three tests took the question in the readings that the stock offers: H656 the four
+frames R, M, P, T and the four quadrants of the state disc; H657 (choice of the author) the four levels
+\(\mathbb R,\mathbb C,\mathbb H,\mathbb O\); H658 (choice of the author) the number coincidence
+\(\alpha_{em}:\alpha_2:\alpha_s\approx1:4:16\) seen while drafting H657. All three are refuted by the wording of their
+pre-registered rules. This layer records the computations and the verdicts as they stand. No new prediction enters, no row of
+the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r173 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r173.1: Frames and quadrants of the state disc (H656)}
+\label{subsec:v5-r173-h656}
+
+\paragraph{Test H656 / v5-r173.1 (k931, question of the author; folder \texttt{notes/\allowbreak research/\allowbreak quadranten\_\allowbreak grundkraefte\_\allowbreak h656/}; advance note commit 0a0f6e7a, before the computation; 25 December 2026). Refuted by the wording of the pre-registered rule, in both readings.}
+
+\emph{Readings.} L1: the four frames R (pure \(E\)), M (\(|B|/|E|=\beta_{\rm sym}\)), P (null field), T
+(\(|E|/|B|=\beta_{\rm sym}\)). L2: the four quadrants of the state disc of v4.10.0-r70 and r83, that is the signs of
+\(E^2-B^2\) and \(E\cdot B\) for \(z=E+iB\), \(s=z\cdot z\). The Lorentz group acts on \(z\) as \(SO(3,\mathbb C)\); the maps
+\(J_B\) (\(z\mapsto i\bar z\)), time reversal (\(z\mapsto\bar z\)) and the quarter turn \(D\) (\(z\mapsto iz\)) are symmetries
+of the stock.
+
+\emph{Criteria.} The four forces are not related by any symmetry, their gauge algebras have dimensions 1, 3, 8, their
+strengths differ by about 37 decades, and three of them have massless carriers. More than ``\(4=4\)'' therefore needs: (a) four
+orbits under the symmetries of the stock; (b) stabiliser dimensions pairwise distinct and containing 1, 3, 8; (c) some
+assignment of stock quantities to the four couplings within \(\ln2\) without a free prefactor; (d) three lightlike objects
+(massless carriers) or two (infinite range). Parts A and B were announced by hand in the advance note (not blind).
+
+\paragraph{Results.}
+\begin{center}
+\begin{tabular}{llp{0.56\textwidth}}
+\hline
+part & reading & measured \\
+\hline
+a & L1 & 3 orbits under Lorentz (R and M are one state seen by two observers), 2 with \(J_B\), time reversal and \(D\) \\
+a & L2 & 4 classes under Lorentz, 1 orbit with \(J_B\), time reversal and \(D\) (the Klein four-group acts simply transitively) \\
+b & L1 & stabiliser dimensions in \(\mathfrak{so}(3,\mathbb C)\oplus\mathfrak u(1)\): R 2, M 2, T 2, P 3 \\
+b & L2 & 2, 2, 2, 2 \\
+c & L1 & best of 192 assignments: largest deviation 85.10 in \(\ln\); 41.48 with a free prefactor \\
+d & both & lightlike objects: one in L1 (P), none in L2 \\
+\hline
+\end{tabular}
+\end{center}
+None of a to d is met. After the computation and outside the verdict (Python only): the three-dimensional stabiliser algebra
+at P is solvable, of type \(\mathfrak e(2)\) like the little group of massless particles, not \(\mathfrak{su}(2)\).
+
+\paragraph{Theoremlet v5-r173.1 (the four objects are made equal by the stock).}
+Under the Lorentz group together with \(J_B\), time reversal and \(D\), the four frames fall into two orbits (\(s\neq0\) and
+\(s=0\)) and the four quadrants of the state disc form a single orbit. Every quantity the stock assigns to one quadrant it
+assigns to all. The disc is the state space of one field of Maxwell type.
+
+\subsection*{v5-r173.2: The four levels \texorpdfstring{\(\mathbb R,\mathbb C,\mathbb H,\mathbb O\)}{R, C, H, O} (H657)}
+\label{subsec:v5-r173-h657}
+
+\paragraph{Test H657 / v5-r173.2 (k932, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak stufen\_\allowbreak grundkraefte\_\allowbreak h657/}; advance note commit 98827a8f, before the computation; 25 December 2026). Refuted by the wording of the pre-registered rule (b, c and d not met; side finding a not met).}
+
+For \(\mathbb C,\mathbb H,\mathbb O\) the assignment to the three gauge forces is the construction T7 of the stock
+(\(\mathbb C\otimes\mathbb H\otimes\mathbb O\), under named choices). The open part is whether \(\mathbb R\) can carry gravity.
+
+\emph{Criteria.} (a, side finding) one rule gives the dimensions \((1,3,8)\) on \((\mathbb C,\mathbb H,\mathbb O)\); (b) some
+rule gives a continuous symmetry on \(\mathbb R\); (c) \(\mathfrak{so}(1,3)\) arises from \(\mathbb R\) alone or only through
+\(\mathbb R\); (d) a law of the couplings in the dimension \(d\) reaches \(\alpha_G\) at \(d=1\) within \(\ln2\). Parts A to C
+are textbook algebra and were announced by hand (not blind).
+
+\paragraph{Results.}
+Dimensions on \((\mathbb C,\mathbb H,\mathbb O)\): unit elements \((1,3,7)\), automorphisms \((0,3,14)\), stabiliser of an
+imaginary unit in the automorphisms \((0,1,8)\), norm group \((1,6,28)\), left multiplications \((1,3,28)\). On \(\mathbb R\)
+all five rules give 0. Products: \(\mathbb R\otimes\mathbb R\), \(\mathbb R\otimes\mathbb C\), \(\mathbb C\otimes\mathbb C\)
+give 0; \(\mathbb R\otimes\mathbb H\) gives \(\mathfrak{so}(3)\) (Killing signature \((0,3)\)); \(\mathbb C\otimes\mathbb H\)
+gives \(\mathfrak{so}(1,3)\) (dimension 6, Killing signature \((3,3)\)).
+
+\paragraph{Theoremlet v5-r173.2 (no fourth level for the fourth force).}
+Under each of the five rules \(\mathbb R\) has no continuous symmetry. The Lorentz algebra belongs to no single level; it
+arises in the product \(\mathbb C\otimes\mathbb H\). No single rule gives \((1,3,8)\): \(U(1)\) and \(SU(2)\) are unit
+elements, \(SU(3)\) is the stabiliser of an imaginary unit in \(\mathrm{Aut}(\mathbb O)\), one of the named choices of T7.
+This agrees with H147 (the HS(0) line is a scalar, not spin 2).
+
+\paragraph{The number coincidence (not blind, no prediction).}
+At \(M_Z\) the values \(\alpha_{em},\alpha_2,\alpha_s\) lie within 7 per cent of \(0.00197\,d^2\) for \(d=2,4,8\) (rest 0.071
+in \(\ln\); 0.700 for \(d^1\), 0.758 for \(d^3\)). It was seen while the advance note was drafted. The same law at \(d=1\)
+misses \(\alpha_G=5.9\cdot10^{-39}\) by 81.8 in \(\ln\) (35.5 decades): d not met. Blind parts: the rest is 0.237 at 1 TeV,
+0.709 at \(10^8\) GeV and 1.077 at \(10^{16}\) GeV; the share of random triples with a rest this small is 0.18 per cent (fixed
+order) and 1.07 per cent (sorted). Part v5-r173.3 tests it.
+
+\subsection*{v5-r173.3: The coincidence \texorpdfstring{\(1:4:16\)}{1 : 4 : 16} of the couplings (H658)}
+\label{subsec:v5-r173-h658}
+
+\paragraph{Test H658 / v5-r173.3 (k933, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak kopplungen\_\allowbreak d\_\allowbreak quadrat\_\allowbreak h658/}; advance note commit 453d6eda, before the computation; 25 December 2026). Refuted by the wording of the pre-registered rule (a and b not met; c violated in addition).}
+
+\emph{Criteria.} (a) both ratios \(\alpha_2/\alpha_{em}\) and \(\alpha_s/\alpha_2\) equal 4 at scales \(\mu_1,\mu_2\ge M_Z\)
+that agree within the band of the inputs; (b) the stock derives such a scale for couplings (at least one passage of class
+(i)); (c) read as structure, \(1:4\) means \(\sin^2\theta_W=\tfrac14\) and \(m_W=m_Z\sqrt3/2\), which must lie within
+\(2\sigma\) of the measurement and be compatible with the \(m_W\) row of the Seed list (P7, \(\cot\theta_W=\gamma_L\)). The
+expectation ``no common scale'' was estimated while drafting (not blind).
+
+\paragraph{Results.}
+At \(M_Z\): \(\alpha_2/\alpha_{em}=4.3249\pm0.0011\) (\(290\sigma\) above 4), \(\alpha_s/\alpha_2=3.482\pm0.027\)
+(\(19.5\sigma\) below 4), \(\alpha_s/\alpha_{em}=15.06\pm0.12\) (\(8.2\sigma\) below 16). The 7 per cent of v5-r173.2 is the
+mean of one ratio too large and one too small. With two-loop running of the gauge couplings: \(\alpha_2/\alpha_{em}=4\) at
+\(\mu_1=3.84\) TeV (one loop 3.68 TeV); \(\alpha_s/\alpha_2=4\) formally at \(\mu_2=31\) GeV, below \(M_Z\) and outside the
+validity of the run; \(|\ln(\mu_1/\mu_2)|=4.81\) against a band of 0.22. The best common point above \(M_Z\) is \(M_Z\) itself
+(rest 0.139). \(m_Z\sqrt3/2=78.971\) GeV against \(M_W=80.3625\pm0.0077\) GeV (\(181\sigma\)); \(\cot\theta_W=\sqrt3=1.7321\)
+against \(\gamma_L=1.8647\). The stock relation gives \(\sin^2\theta_W=1/(1+\gamma_L^2)=0.22336\) against the on-shell value
+\(0.22342\pm0.00009\) (\(0.7\sigma\)); this is the known \(m_W\) row (set, fixed backwards), not a new finding. Search of the
+stock: 44 lines in 34 files, class (i) 0, class (ii) 9 (among them H302, with \(M_Z\) as a yardstick set beforehand and ``not
+a scale of the model''), class (iii) 35. With the hypercharge coupling \(\alpha_Y\) in place of \(\alpha_{em}\) the rest of
+\(d^2\) at \(M_Z\) is 0.170, with the GUT-normalised \(\alpha_1\) 0.510.
+
+\paragraph{Theoremlet v5-r173.3 (the coincidence is exact at no scale).}
+The two ratios cross 4 at scales a factor of about 120 apart, one of them below \(M_Z\); the stock derives no scale at which
+couplings are to be read; and \(1:4\) contradicts the \(m_W\) row of the stock. The coincidence depends on the choice of
+\(\alpha_{em}\) as the third coupling. It is not pursued further and enters no register.
+
+\subsection*{v5-r173.4: Checks}
+\label{subsec:v5-r173-checks}
+Python against Wolfram (own constructions): 23 of 23 value pairs agree for H656, 32 of 32 for H657, 13 of 13 for H658
+(\texttt{vergleich.json} in each folder). QAM receipts \texttt{continue} for all three. H656: the first Python run printed its
+complete output and stopped while writing the data file (number type); the second run gave identical numbers. H658: the
+closure \(\hat\alpha^{-1}=\alpha_Y^{-1}+\alpha_2^{-1}\) at \(M_Z\) has rest 0, the one-loop run at 1 TeV reproduces the H657
+numbers to 0.2 per cent, and half the step changes \(\mu_1\) by \(1.4\cdot10^{-15}\). Inputs of H658: PDG review 2026
+(\(\hat s^2_Z\), on-shell \(s^2_W\), \(\alpha_s\), \(M_Z\), \(M_W\)), \(\hat\alpha^{-1}(M_Z)=127.930\) from prior knowledge
+(PDG 2024). Frame: H656 and H657 A to C use invariants and group actions only; the coupling comparisons are pure numbers in
+the M frame, and the translation \(u\mapsto\gamma_Lu\) does not change a verdict.
+
+\subsection*{v5-r173.5: What follows, what does not, status}
+\label{subsec:v5-r173-status}
+
+\paragraph{Verdict.}
+\textbf{All three tests are refuted by the wording of their pre-registered rules.} The frames and the disc stay what they are
+in the stock, states and observers of one field of Maxwell type. The three gauge forces sit in the algebra factors
+\(\mathbb C\otimes\mathbb H\otimes\mathbb O\) (T7, constructed under named choices); gravity has no factor there, and
+\(\mathbb R\) does not supply one.
+
+\paragraph{Derived, set, post hoc.}
+\emph{Derived (two tools):} theoremlets v5-r173.1 to v5-r173.3. \emph{Set:} the readings L1 and L2 of ``four quadrants'', the
+five rules of H657, \(\alpha_{em}\) as third coupling, the scheme and the loop order of the run. \emph{Post hoc:} the type
+\(\mathfrak e(2)\) of the stabiliser at P; the number coincidence itself; the remark that \(\mathbb R\) is the one level
+contained in every product, which is a picture and not a finding.
+
+\paragraph{Limits and models.}
+Partly blind in all three tests (see the heads of the result notes). Other readings of ``four quadrants'' are not excluded.
+The search of the stock in H658 depends on its term list. The run of H658 uses gauge couplings only at two loops and is not
+valid below \(M_Z\). The dormant strands W and graviton stay dormant. No human has checked. Models: Claude Opus 5.5 for
+hypothesis and criteria of H656; Claude Fable 5.2 for its computation and verdict and for H657 and H658
+(\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); P7 stays as it is. OP1 to
+OP5, C5 and C6/T2 remain open. The articles stay at the state of v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r174 The barrier with compensator kinetics: the gaps of the conditional theorem and a second exception}
+\addcontentsline{toc}{section}{v5-r174 The barrier with compensator kinetics: the gaps and a second exception}
+\label{sec:v5-r174-compensator-barrier-gaps}
+
+\paragraph{Purpose.}
+Test H659 follows the choice of the author of 25 December 2026 on the card ``OP5: close the gaps of the theorem''. H654
+(Section~\ref{sec:v5-r171-compensator-kinetic-barrier-theorem}) left two gaps: the exceptional solution on which
+\(J=\mathrm{Tr}\,u^\dagger Cu\) and \(P\) vanish together was not numerically supported for \(s=+1\) under a clean advance
+rule, and it was open whether \(J\) reaches zero \emph{only} on the family of theorem~4. The number v5-r173 is assigned in a
+parallel thread; this layer therefore carries v5-r174. It records the computation and the verdict as they stand. No new data
+enter, no row of the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r174 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r174.1: Question, setting and criteria (H659)}
+\label{subsec:v5-r174-h659}
+
+\paragraph{Test H659 / v5-r174.1 (k934, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak sperre\_\allowbreak luecken\_\allowbreak h659/}; advance note commit 1b93d67, before computation and review; 25 December 2026). Refuted by the wording of the pre-registered rule (a not met; b met; c met through the counterexample branch). In substance no theorem is refuted.}
+
+\emph{Setting.} The system (S), the notation and theorems 1 to 4 are those of v5-r171; (R) is the regularised system of
+theorem~4 there. Further \(q=1+2s/3\in\{\tfrac13,1,\tfrac53\}\), \(\tau'=T^*-t\), \(\sigma_{\max}=\|C\|N^2/t_0\),
+\(A=M+\gamma H\); throughout \(\mu>0\), \(\lambda_H\ge0\), \(\kappa>0\), and \([t_0,T^*)\), \(T^*<\infty\), is the maximal
+interval of a solution in \(J>0\).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (blind in the numbers; data of k929 known) \(q=\tfrac53\), seed 654, three data in each of the readings ``\(n=3\)''
+and ``\(n=16\)'': (R) started at \(x=\pm\varepsilon\) with \(Y_0+\varepsilon Y'(0)\), \(\varepsilon=10^{-4},10^{-5}\). Met if
+all six cases reach \(|x|=0.05\) on both sides and pass a1 (sign of \(J\)), a2 (difference between the two \(\varepsilon\) below
+\(10^{-5}\)), a3 (residual of (S) below \(10^{-6}\)) and a4 (forward integration of (S), deviation below \(10^{-2}\)).
+\item[b.] two independent reviewers check theorems 5 and 6; met if neither finds an error or gap that changes a statement.
+\item[c.] met only with a proof, confirmed by both reviewers, that every solution with \(T^*<\infty\) satisfies the
+assumptions of theorem~6, or with a supported counterexample.
+\item[d.] (report only) the integral formulae of theorem~6 against the integrated solutions.
+\end{enumerate}
+Rule: holds if a, b, c are met; holds in part if a, b are met and c is not, or b is met and a is not decided; refuted if a is not
+met or a reviewer finds an error that brings down theorem~5 or~6; not decided otherwise. The advance note expected ``holds in
+part''. Not blind: theorems 5 and 6 as hand computation before every tool, the data of a, the expectation on c.
+
+\subsection*{v5-r174.2: Theorems 5 to 7}
+\label{subsec:v5-r174-results}
+
+The proofs of theorems 5 and 6 are in \texttt{Beweis\_\allowbreak H659.\allowbreak md} (commit a9262ed, then the appendix
+``after the review''). Two independent reviewers (model instances, \textbf{no human}) found no error in them.
+
+\paragraph{Theoremlet v5-r174.1 (theorem 5, bounded \(H\)).}
+Let \(q>0\) and \(h=\|H\|_F\le\bar h\) on \([t_1,T^*)\). Then \(p=\|P\|_F\le L_P\tau'\) and \(J\le L_J\tau'\) with
+\(L_P=2\lambda_H\sigma_{\max}\bar h+|\gamma|N^2\) and \(L_J=2\|C\|N^2(\|M\|+|\gamma|\bar h)\). In particular \(P\to0\) and
+\(J\to0\) for \(t\to T^*\). \emph{Sketch:} \(P\) and \(J\) are uniformly Lipschitz, hence have limits, which vanish because
+\(\liminf p=\liminf J=0\) (theorem~3).
+
+\paragraph{Theoremlet v5-r174.2 (theorem 6, transversal zeros are exactly the family of theorem 4).}
+Let \(q\in\{\tfrac13,1,\tfrac53\}\) and \(J\ge c\tau'\) on \([t_1,T^*)\) with \(c>0\); for \(q\ge1\) let in addition \(h\) be
+bounded there (for \(q=\tfrac13\) this follows). Then \(u_T=\lim u\) and \(H_T=\lim H\) exist, \(J(u_T)=0\), \(P\to0\),
+\(j_T=i\,\mathrm{Tr}\,u_T^\dagger[M+\gamma H_T,C]u_T\le-c<0\), and near \(T^*\) the solution coincides with the analytic
+solution of theorem~4 with the data \((T^*,u_T,H_T)\). \emph{Sketch:} bounds on \(h,p\) (Gr\"onwall for \(q<1\)); \(\dot H\)
+and \(g\) are integrable because \(q<2\); in the variables \(x=-\tau'^{1/3}\), \(s=\sigma/(t-T^*)\), \(R=P/(t-T^*)\) the curve
+solves (R) and extends continuously to \(x=0\) with \(s_0=j_T/T^*\), \(R_0=-\gamma\rho_{u_T}\); continuous solutions of (R)
+with the same value at \(x=0\) are unique.
+
+\paragraph{Theoremlet v5-r174.3 (theorem 7, a second, tangential family; derived by the two reviewers).}
+Let \(q\in\{\tfrac13,1,\tfrac53\}\), \(\gamma\neq0\), \(T>0\), \(H_T\) hermitian, \(u_T\neq0\) with \(J(u_T)=0\), \(j_T=0\)
+and \(D_T=\mathrm{Tr}\,u_T^\dagger[C,[A_T,C]]u_T>0\), \(A_T=M+\gamma H_T\). Then there is a solution of (S) on
+\((T-\delta,T)\) with \(J>0\), bounded \(H\to H_T\), \(P/\tau\to\gamma\rho_{u_T}\) (\(\tau=T-t\)) and
+\[
+J=a\,\tau^{\alpha}\,(1+o(1)),\qquad\alpha=\frac{4}{q+2}=\frac{12}{7},\ \frac43,\ \frac{12}{11},\qquad
+a^{q+2}=\frac{qT^q\gamma^2\,\mathrm{Tr}\,\rho_{u_T}^2\,D_T}{2\mu\,\alpha(\alpha-1)}
+\]
+for \(s=-1,0,+1\). Since \(\alpha>1\), \(J=o(\tau)\): \(J\) touches zero tangentially and the solution does not belong to the
+family of theorem~4. \textbf{Not every solution that reaches \(J=0\) belongs to the family of theorem~4.} \emph{Sketch:} with
+\(P=\tau R\), \(J=\tau^\alpha y\), \(\dot J=-\tau^{\alpha-1}z\) and \(\tau=\xi^N\) (\(N=7,3,11\)) the system is of
+Briot--Bouquet type without a positive integer eigenvalue. Example: \(n=2\), \(m=1\), \(C=\sigma_z\), \(M=-\sigma_x\),
+\(H_T=0\), \(u_T=(1,1)/\sqrt2\), \(D_T=4\).
+
+\emph{Status of theorem 7.} Both reviewers found the same family independently, each with an own proof and an own numerical
+probe (forward integration of (S) against the regularised solution: relative deviation of \(J\) at most
+\(1.7\cdot10^{-8}\) and at most \(3\cdot10^{-3}\)). In the repository the proof stands as a sketch only and their scripts are not
+there; it was not read by a third party.
+
+\paragraph{Theorem 6' (one reviewer only, not reviewed).}
+The assumption ``\(h\) bounded'' of theorem~6 is dispensable for \(0<q<2\), since \(\int\sigma^{-q/2}dt<\infty\) bounds
+\(h\). The second reviewer did not check this.
+
+\subsection*{v5-r174.3: Criteria, numbers and checks}
+\label{subsec:v5-r174-checks}
+
+\paragraph{a: not met (numerics for \(s=+1\)).}
+Six cases, Taylor start, \(\varepsilon=10^{-4}\) and \(10^{-5}\) (thresholds: a2 \(10^{-5}\), a3 \(10^{-6}\), a4 \(10^{-2}\)):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{llllll}
+case & a1 sign & a2 & a3 & a4 & \(0.05\) on both sides\\
+\hline
+\(n3/1\) & yes & \(3.8\cdot10^{-2}\) & \(2.6\cdot10^{-4}\) & not reached & no\\
+\(n3/2\) & violated & \(0.51\) & \(1.8\cdot10^{8}\) & \(0.30\) & yes\\
+\(n3/3\) & yes & \(3.7\cdot10^{-2}\) & \(2.8\cdot10^{-6}\) & \(1.2\cdot10^{-8}\) & no\\
+\(n16/1\) & yes & \(8.1\cdot10^{-2}\) & \(8.5\cdot10^{-5}\) & \(2.0\cdot10^{-11}\) & no\\
+\(n16/2\) & violated & \(3.5\) & \(2.7\cdot10^{9}\) & \(3.4\cdot10^{-11}\) & yes\\
+\(n16/3\) & yes & \(9.8\cdot10^{-3}\) & \(3.0\cdot10^{-6}\) & \(8.7\cdot10^{-7}\) & yes
+\end{tabular}
+\end{center}
+The self-test confirms the formulae for \(Y'(0)\). Post hoc, not scored: the two violations of a1 are artefacts of the fallback
+integrator Radau (there \(\mathrm{Tr}\,u^\dagger Cu\) deviates from \(t\,x^3s\) by up to a factor \(5\cdot10^5\), and
+\(t\,x^3s\) has the correct sign); a2 fails because \(|Y'(0)|\) reaches \(1.4\cdot10^3\) and \(\varepsilon=10^{-4},10^{-5}\)
+are too coarse (with \(\varepsilon\) down to \(10^{-8}\), \(J\) converges at the points reached, last step at most
+\(8\cdot10^{-6}\)). For \(s=+1\) the solution oscillates rapidly already at \(|x|\sim0.005\). \textbf{The first gap is therefore
+not closed:} the exception for \(s=+1\) is proved (theorem~4) and confirmed in small probes of the reviewers, but not supported
+in the repository under an advance rule.
+
+\paragraph{b: met.}
+Neither reviewer found an error in theorems 5 and 6.
+
+\paragraph{c: met through the counterexample branch.}
+Theorem~7 is taken as a supported counterexample (two independent derivations with numerical probes), with the restriction
+stated above. The question of the second gap is thereby answered in the negative, not closed.
+
+\paragraph{d (report).}
+The integral formulae of theorem~6 hold at smooth points to \(10^{-15}\) or better (\(q=\tfrac13,1\); \(n=16\) mostly
+\(x<0\)), for \(n3/3\) to \(2.7\cdot10^{-6}\) or better; at rapidly oscillating points the quadrature does not converge (post
+hoc one case with 2048 pieces: \(4.6\cdot10^{-14}\)).
+
+\paragraph{Cross-check and record.}
+Wolfram: 6 of 6 value pairs agree (largest deviation \(3.3\cdot10^{-7}\)), in the reading \(n=3\) only (deviation: no case
+with \(n=16\); the second case was chosen after the run). Tools: Python (DOP853 in C, scipy Radau), Wolfram; Qiskit not needed.
+
+\paragraph{Defects of the advance note and deviations.}
+In a, \(\varepsilon=10^{-4}\) and \(10^{-5}\) were fixed without measuring \(|Y'(0)|\) first, Radau was allowed as a fallback
+without checking the constraint \(J=t\,x^3s\), and output points up to \(|x|=0.1\) were asked for a solution that oscillates
+rapidly from \(0.005\) on; the verdict rule turns a numerical failure into ``refuted''. Criterion c asks for confirmation by
+both reviewers only in the proof branch; for a counterexample it says ``supported''. Deviations of the computation: own time
+limits for Radau (300~s) and d (100~s); a3 with 15 points per side and fewer where not reached; a4 scored with
+\(\varepsilon=10^{-5}\); the figure with \(\varepsilon=10^{-7}\); the computing budget was exceeded.
+
+\subsection*{v5-r174.4: What follows, what does not, status}
+\label{subsec:v5-r174-status}
+
+\paragraph{Verdict.}
+\textbf{Refuted by the wording of the pre-registered rule (a not met; b met; c met through the counterexample branch).} In
+substance no theorem is refuted: a fails on the numerics for \(s=+1\).
+
+\paragraph{State of the barrier after H654 and H659 (two reviewers, no human).}
+While the momentum \(P\) of the compensator does not vanish, \(J\) stays above an explicit bound (theorem~2). \(J\) can reach
+zero: transversally on the family of theorem~4 (\(J\sim|j_T|(T-t)\)), tangentially on the family of theorem~7
+(\(J\sim a(T-t)^\alpha\)). On both, \(P\) vanishes linearly in \(T-t\) at the same instant and \(H\) stays bounded.
+Transversal zeros with bounded \(H\) are exactly the family of theorem~4.
+
+\paragraph{Derived, post hoc, set.}
+\emph{Derived (proved, reviewed twice by model instances):} theorems 5 and 6. \emph{From the reviewers:} theorem~7 (derived
+twice independently, sketch only), theorem~6' (one reviewer only). \emph{Post hoc:} the explanations of a; the scaling
+\(\min J\sim\delta^{2/q}\) of perturbed exceptions. \emph{Set, as before:} \(M\to M+\gamma H\), \(\gamma\), \(\lambda_H\),
+\(\mu\), \(\Lambda\), \(s\), the isotropic reduction, the reading \(a^3=J/t\).
+
+\paragraph{Open.}
+Ends with \(j_T=0\) and \(D_T\le0\); ends without power behaviour; unbounded \(H\); the measure of the exceptional sets
+(conjecture, no proof: the barrier holds for almost all starts); a clean numerical support for \(s=+1\); theorem~7 written out
+and reviewed; small \(\mu\); the depth of the valleys. No expansion, no value for \(\Lambda\). Probe space of the OP5
+comparison run, \(t\) the proper time \(X^0\); nothing translated. \textbf{No human has checked the proofs.} Models: Claude
+Fable 5.2 for hypothesis, theorems 5 and 6, proof and verdict; two Claude Opus instances as reviewers; Claude Sonnet for the
+computation and the record (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. No value
+for \(\Lambda\). OP5 stays open; OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.
+
+\clearpage
 \section*{v5-r175 Do the copy numbers of the tower fix the counting rule for $\beta_{\rm sym}$?}
 \addcontentsline{toc}{section}{v5-r175 Do the copy numbers of the tower fix the counting rule for beta sym}
 \label{sec:v5-r175-counting-rule-tower-weights}

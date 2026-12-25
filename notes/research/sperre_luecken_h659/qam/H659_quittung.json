@@ -1,0 +1,178 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "b0c559df1ca81b1ec314a3941d8bce0be3835eae9cb7c9cc8ef879f9b17278422f91aedaff3fe45b2fc553400dfd29b751ba6107b84b2408ade04424264a3631",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H659",
+  "files": [
+   {
+    "path": "notes/research/sperre_luecken_h659/Ergebnis_H659_Sperre_Luecken.md",
+    "role": "ergebnis",
+    "sha256": "5d428762f0a56681929373551d20ae0f80bc455c415796cbc6fb594213dd7988",
+    "found": "5d428762f0a56681929373551d20ae0f80bc455c415796cbc6fb594213dd7988"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/Vorab_H659_Sperre_Luecken.md",
+    "role": "vorab",
+    "sha256": "14e0c901721c1bf9bf1d25d0ba0761c1206d0160b7b4f9532cab9bbdcfa4d472",
+    "found": "14e0c901721c1bf9bf1d25d0ba0761c1206d0160b7b4f9532cab9bbdcfa4d472"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_bild.py",
+    "role": "script",
+    "sha256": "87239df0db393137c635fba1a7b6592b11c687c709b8035e33b29378ac5eeed3",
+    "found": "87239df0db393137c635fba1a7b6592b11c687c709b8035e33b29378ac5eeed3"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_daten.json",
+    "role": "output",
+    "sha256": "e49e773aa78c685e67052c9dec99c45bd8de2da78782f883066fd71e64e3d10c",
+    "found": "e49e773aa78c685e67052c9dec99c45bd8de2da78782f883066fd71e64e3d10c"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+    "role": "output",
+    "sha256": "b7e218fa017ba993ecb7754691ccf51047b683261be1e9cf41151c8c9b7106c7",
+    "found": "b7e218fa017ba993ecb7754691ccf51047b683261be1e9cf41151c8c9b7106c7"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_sperre_luecken.py",
+    "role": "script",
+    "sha256": "62f589ff4a4bc098208a5338e415989ca17c72eb208f2e6b95d4ded0ce1b4f49",
+    "found": "62f589ff4a4bc098208a5338e415989ca17c72eb208f2e6b95d4ded0ce1b4f49"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "640efb2f004732cf6cc3d52f37f7b4c47a075668ac5b5403cc3a1c23542e5779",
+    "found": "640efb2f004732cf6cc3d52f37f7b4c47a075668ac5b5403cc3a1c23542e5779"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "5cc5fc11d91f8c9dedfb2199b5c8101d6b9f0094415c3922b0ace62116949d66",
+    "found": "5cc5fc11d91f8c9dedfb2199b5c8101d6b9f0094415c3922b0ace62116949d66"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/vergleich.json",
+    "role": "output",
+    "sha256": "eb6570e6c98dc64fe084d01966298ae41cc4adacf75ce89e25cb66f74029273e",
+    "found": "eb6570e6c98dc64fe084d01966298ae41cc4adacf75ce89e25cb66f74029273e"
+   }
+  ],
+  "verdict": {
+   "line": "## Urteil: widerlegt nach Wortlaut der Vorab-Regel (a nicht erfüllt; b erfüllt; c über den Zweig „Gegenbeispiel“ erfüllt)",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/sperre_luecken_h659/Ergebnis_H659_Sperre_Luecken.md",
+   "blind": "partial",
+   "not_blind": [
+    "Sätze 5 und 6 als Handrechnung vor jedem Werkzeug",
+    "Daten des Kriteriums a aus k929 bekannt",
+    "Erwartung zu c"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "n3d1_J_xm001",
+    "rel": "0.00001",
+    "abs": "1E-18",
+    "main": "6.709082761569007e-09",
+    "cross": "6.709084968137269e-9",
+    "difference": "2.207E-15",
+    "agree": true
+   },
+   {
+    "name": "n3d1_J_xp001",
+    "rel": "0.00001",
+    "abs": "1E-18",
+    "main": "-1.460486497295577e-07",
+    "cross": "-1.4604864931322403e-7",
+    "difference": "4.163E-16",
+    "agree": true
+   },
+   {
+    "name": "n3d1_J_xp002",
+    "rel": "0.00001",
+    "abs": "1E-18",
+    "main": "-1.238530431407758e-07",
+    "cross": "-1.2385304361262062e-7",
+    "difference": "4.718E-16",
+    "agree": true
+   },
+   {
+    "name": "n3d3_J_xm001",
+    "rel": "0.00001",
+    "abs": "1E-18",
+    "main": "1.093826000123088e-07",
+    "cross": "1.0938260011639223e-7",
+    "difference": "1.041E-16",
+    "agree": true
+   },
+   {
+    "name": "n3d3_J_xm002",
+    "rel": "0.00001",
+    "abs": "1E-18",
+    "main": "2.408968018813296e-06",
+    "cross": "2.4089680188132956e-6",
+    "difference": "4.000E-22",
+    "agree": true
+   },
+   {
+    "name": "n3d3_J_xm005",
+    "rel": "0.00001",
+    "abs": "1E-18",
+    "main": "8.515405501424711e-06",
+    "cross": "8.515405501757778e-6",
+    "difference": "3.331E-16",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/sperre_luecken_h659/Ergebnis_H659_Sperre_Luecken.md": "a00cc90",
+    "notes/research/sperre_luecken_h659/Vorab_H659_Sperre_Luecken.md": "1b93d67",
+    "notes/research/sperre_luecken_h659/k934_bild.py": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934_daten.json": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934_out.txt": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934_sperre_luecken.py": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934b_gegenprobe.wl": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934b_out.txt": "a00cc90",
+    "notes/research/sperre_luecken_h659/vergleich.json": "a00cc90"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "3d50ad76bcde90215293119ab92cb27be30592dd08f779a4fbbfacd5510410515a1697539829b7e4a3e3e64a657ecf80009090c828be4288537091e4f439a767"
+}
