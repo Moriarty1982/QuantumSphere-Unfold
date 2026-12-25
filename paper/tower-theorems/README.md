@@ -33,3 +33,16 @@ Bauen (TeX Live, nur Standardpakete):
 ```
 pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
 ```
+
+## Veröffentlichung (vorbereitet am 25.12.2026, noch nichts reserviert oder hochgeladen)
+
+Eigener Zenodo-Record nach `notes/anleitungen/paper-release.md`, Version 1.0.0: Konfiguration
+`release/papers/tower-theorems.json`, Metadaten `release/zenodo/metadata_tower_theorems_1_0_0.json`. Das Quellarchiv enthält
+zusätzlich die Lean-Dateien (`formal/QSFormal/Kopienturm.lean`, `Kopienturm/`, `Turmsaetze/`). Probe-Build und Prüfung:
+
+```
+python tools/paper_release.py build --paper tower-theorems
+python tools/paper_release.py check --paper tower-theorems
+```
+
+Reservierung, Upload und Veröffentlichen nur mit ausdrücklicher Freigabe des Autors.
