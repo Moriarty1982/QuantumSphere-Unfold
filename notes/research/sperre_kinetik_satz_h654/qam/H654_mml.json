@@ -1,0 +1,281 @@
+{
+ "id": "htest_h654",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H654",
+  "files": [
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/Ergebnis_H654_Sperre_Kinetik_Satz.md",
+    "role": "ergebnis",
+    "sha256": "a0a6e7cd673a777e7e1be641cedff48997e29c58321bb4c940433d950e2937cb"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/Vorab_H654_Sperre_Kinetik_Satz.md",
+    "role": "vorab",
+    "sha256": "3db4fca84b1722fb9eb3e792f75465b566330a02de5a15f51ca1908946265e21"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/k929_bild.py",
+    "role": "script",
+    "sha256": "833fea2a5be897ded1f459444e59effcc47d0c26f15bd0bf3455a8deec6f3218"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/k929_daten.json",
+    "role": "output",
+    "sha256": "9bbf7eabbb79f8cfd696cbd1bec148b759300d4cbb8ac71266fe2a09244c82ea"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+    "role": "output",
+    "sha256": "98f2db702ed57ba80edabe399ee549c1f631662ef40ecf9d7b2d61d71848d242"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/k929_sperre_kinetik_satz.py",
+    "role": "script",
+    "sha256": "af442f220de53221d3d55af19ed4c09bec284c212ba3156183e4b3fc0ec9f0df"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/k929b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "31a4b113433c328617aaa01761f1c04c3fe9cb97167b7e22ddec5221454c7ce0"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "66df519dbe8f16cad3500dc7e857cf4c8b0d18fc800ff48aeed96c2177c75460"
+   },
+   {
+    "path": "notes/research/sperre_kinetik_satz_h654/vergleich.json",
+    "role": "output",
+    "sha256": "a0810abeec627b7a04694a38fbd70d1122b6caa05ffd936d8bc680fb9ba95ded"
+   }
+  ],
+  "compare": [
+   {
+    "name": "sm1_J_xm02",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sm1_J_xm02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sm1_J_xm02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sm1_J_xm04",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sm1_J_xm04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sm1_J_xm04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sm1_J_xm06",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sm1_J_xm06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sm1_J_xm06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sm1_J_xp02",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sm1_J_xp02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sm1_J_xp02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sm1_J_xp04",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sm1_J_xp04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sm1_J_xp04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sm1_J_xp06",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sm1_J_xp06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sm1_J_xp06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "s0_J_xm02",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^s0_J_xm02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^s0_J_xm02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "s0_J_xm04",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^s0_J_xm04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^s0_J_xm04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "s0_J_xm06",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^s0_J_xm06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^s0_J_xm06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "s0_J_xp02",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^s0_J_xp02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^s0_J_xp02 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "s0_J_xp04",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^s0_J_xp04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^s0_J_xp04 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "s0_J_xp06",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^s0_J_xp06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^s0_J_xp06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sp1_nachtraeglich_J_xm0005",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xm0005 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xm0005 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-18"
+   },
+   {
+    "name": "sp1_nachtraeglich_J_xm001",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xm001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xm001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-18"
+   },
+   {
+    "name": "sp1_nachtraeglich_J_xp0005",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xp0005 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xp0005 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-18"
+   },
+   {
+    "name": "sp1_nachtraeglich_J_xp001",
+    "main": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xp001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_kinetik_satz_h654/k929b_out.txt",
+     "pattern": "(?m)^sp1_nachtraeglich_J_xp001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-18"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/sperre_kinetik_satz_h654/Ergebnis_H654_Sperre_Kinetik_Satz.md": "ed2aca4",
+    "notes/research/sperre_kinetik_satz_h654/Vorab_H654_Sperre_Kinetik_Satz.md": "b396cfe",
+    "notes/research/sperre_kinetik_satz_h654/k929_bild.py": "ed2aca4",
+    "notes/research/sperre_kinetik_satz_h654/k929_daten.json": "ed2aca4",
+    "notes/research/sperre_kinetik_satz_h654/k929_out.txt": "ed2aca4",
+    "notes/research/sperre_kinetik_satz_h654/k929_sperre_kinetik_satz.py": "ed2aca4",
+    "notes/research/sperre_kinetik_satz_h654/k929b_gegenprobe.wl": "ed2aca4",
+    "notes/research/sperre_kinetik_satz_h654/k929b_out.txt": "ed2aca4",
+    "notes/research/sperre_kinetik_satz_h654/vergleich.json": "ed2aca4"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
