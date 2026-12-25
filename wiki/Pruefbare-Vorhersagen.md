@@ -342,3 +342,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 25.12.2026, v5-r174.** H659 (k934) als Runde v5-r174 im Companion: keine neue registrierte Vorhersage (widerlegt nach Wortlaut der Vorab-Regel; in der Sache kein Satz widerlegt). Die Sätze zur Sperre im Vergleichsmodell sind Aussagen ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 25.12.2026, v5-r173.** H656, H657, H658 (k931 bis k933) als Runde v5-r173 im Companion: keine neue registrierte Vorhersage (alle drei widerlegt nach Wortlaut der jeweiligen Vorab-Regel). Der Zahlentreffer 1 : 4 : 16 der Kopplungen bei M_Z wird nicht registriert; die m_W-Zeile P7 bleibt unverändert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 25.12.2026, v5-r175.** H660 (k935) als Runde v5-r175 im Companion: keine neue registrierte Vorhersage (nur umbenannt nach Wortlaut der Vorab-Regel). Die Frage, ob die Kopienzahlen des Turms die Zählregel festlegen, ändert keinen Registerwert; nichts wird registriert. Register und Seed-Liste unverändert.

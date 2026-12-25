@@ -1,0 +1,646 @@
+{
+ "id": "htest_h660",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H660",
+  "files": [
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/Ergebnis_H660_Zaehlregel_Turm_Gewichte.md",
+    "role": "ergebnis",
+    "sha256": "eef62709b490b82b71ffcb71b52d2825698afc43d5661a1631c2ac3a6f939e47"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/Vorab_H660_Zaehlregel_Turm_Gewichte.md",
+    "role": "vorab",
+    "sha256": "249671befa685491a6d5524f0e4a78d4be6f8efd884deb9cc36ab5810f7a8352"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_bild.py",
+    "role": "script",
+    "sha256": "6d3a4b363150006de74b4651ae3a26b65fb1f59ba8da8468b51970045e57cd9b"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_daten.json",
+    "role": "output",
+    "sha256": "016430449734ea884a3886a06951b4392d2e28f858ae2debcf6f2e33b3a5af23"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+    "role": "output",
+    "sha256": "8ca3e7f53c2444ee4853d6673d2fb1b2e572d03c35b0589d8612ad9ef5a1accf"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_zaehlregel_turm.py",
+    "role": "script",
+    "sha256": "78a20ceb1cd33a6e918c57e9c75f6ebe3cfdda52df5203056b8d327bae2c88f6"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "655409bef7d01b975058a8435326e1d1a1ef3d9de72aa2441b704b21a7efc1eb"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "679ce5dff41a772b54f6a968fda5db5f19d272db541bbfdf3b493827ec40ec8a"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/vergleich.json",
+    "role": "output",
+    "sha256": "8f4bdf3d76dd161782d2a639a664ac0f893519a672ecf04d0bb49c75fa9b5ebe"
+   }
+  ],
+  "compare": [
+   {
+    "name": "gamma_L",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^gamma_L = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^gamma_L = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_sym",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_sym = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_sym = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "halfln3",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^halfln3 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^halfln3 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F1_D_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F1_D_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F1_D_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F1_D_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F1_D_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F1_D_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F1_E_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F1_E_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F1_E_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F1_E_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F1_E_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F1_E_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-11",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F1_F_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F1_F_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F1_F_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F1_F_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F1_F_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F1_F_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_A_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_A_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_A_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_A_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_A_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_A_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_B_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_B_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_B_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_B_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_B_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_B_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_C_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_C_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_C_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_C_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_C_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_C_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_D_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_D_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_D_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_D_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_D_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_D_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_E_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_E_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_E_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_E_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_E_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_E_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F2_F_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F2_F_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F2_F_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_A_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_A_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_A_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_A_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_A_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_A_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_B_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_B_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_B_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_B_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_B_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_B_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_C_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_C_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_C_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_C_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_C_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_C_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_D_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_D_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_D_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_D_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_D_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_D_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_E_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_E_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_E_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_E_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_E_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_E_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_F_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_F_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_F_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F3_F_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F3_F_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F3_F_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F4_D_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F4_D_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F4_D_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F4_D_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F4_D_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F4_D_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F4_E_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F4_E_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F4_E_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F4_E_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F4_E_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F4_E_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F4_F_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F4_F_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F4_F_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F5_A_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F5_A_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F5_A_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F5_B_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F5_B_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F5_B_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F5_C_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F5_C_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F5_C_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F5_D_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F5_D_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F5_D_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F5_D_M2",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F5_D_M2 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F5_D_M2 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F5_E_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F5_E_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F5_E_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   },
+   {
+    "name": "beta_F5_F_M1",
+    "main": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+     "pattern": "(?m)^beta_F5_F_M1 = ([0-9.]+)[ \\t]*$"
+    },
+    "cross": {
+     "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+     "pattern": "(?m)^beta_F5_F_M1 = ([0-9.]+)$"
+    },
+    "rel": "1e-15",
+    "abs": "1e-18"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/zaehlregel_turm_gewichte_h660/Ergebnis_H660_Zaehlregel_Turm_Gewichte.md": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/Vorab_H660_Zaehlregel_Turm_Gewichte.md": "9134a090",
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_bild.py": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_daten.json": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_zaehlregel_turm.py": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935b_gegenprobe.wl": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
