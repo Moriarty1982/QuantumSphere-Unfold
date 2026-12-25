@@ -24,6 +24,10 @@ Brown 1967, Eakin und Sathaye 1990), A für n = 4 bei Chan und Đoković 2006; d
 Literatur nicht gefunden, was keine Neuheit zeigt. Lean prüft die Beweise der formalen Aussagen, nicht deren Übereinstimmung
 mit dem Text.
 
+Literatur-Nachtrag vom 25.12.2026: [Literatur_Nachtrag_2026-12-25.md](Literatur_Nachtrag_2026-12-25.md) (zweite Suche;
+Eakin und Sathaye 1990 und Schafer 1954 weiterhin ohne Volltext, Aussage aus drei späteren Arbeiten bestätigt; neu gelesen:
+Moreno math/0512516 und math/0404172, Kirshtein 1102.5151, Aryapoor, Bäck und Pautrel 2606.27798).
+
 Bauen (TeX Live, nur Standardpakete):
 
 ```
