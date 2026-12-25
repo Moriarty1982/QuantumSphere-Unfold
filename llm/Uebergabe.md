@@ -1,5 +1,21 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H660 (k935), Runde v5-r175 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Cloud-Thread) für alles, ohne Subagenten (Modellweiche). Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H660 (Wahl des Autors: „OP1: Zählung mit Turm-Gewichten“) **nur umbenannt nach Wortlaut der Vorab-Regel** (a erfüllt; b, c nicht). 60 Kombinationen (6 Turmfolgen × 2 Zuordnungen × 5 Formen): Kopienzahlen als Gewicht divergent; β_sym nur über die Verdopplung (I1–I3); 37 übrige Lösungen ohne strengen Treffer (nächste 0,547979); Nullmodell p₂ = 0,0015; keine Bestandsstelle. Teilweise blind, kein Mensch hat geprüft. Vorab 9134a09. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Einschränkungen:** zwei Numerikfehler im ersten Lauf vor dem Urteil behoben (Divergenzprüfung bei F3, Rest bei F1-E-M2); F1-E-M2 in Wolfram nur auf 7·10⁻¹³ gleich (Vorab-Schranke 10⁻¹⁵ dort verfehlt, ohne Einfluss).
+- **Buchführung:** Bild `k935_bild.png`, Runde v5-r175 (`sec:v5-r175-counting-rule-tower-weights`), Ordner `notes/research/v5_r175_zaehlregel_turm_gewichte/`, Seed-Liste, `notes/agents/stand.md`, Wiki. QAM-Akte AAE2F289, Quittung fadd7e2833591e5f, Status `continue`. Zweig `claude/project-thread-5wothd`.
+- **Zuletzt vergeben:** H660, k935, v5-r175. **Nächste freie Nummern:** H661, k936, v5-r176 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 nachziehen.
+
+## 25.12.2026 · Runde v5-r173 (H656, H657, H658) · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Rundentext und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Die drei Tests zu den vier Grundkräften (alle widerlegt nach Wortlaut der jeweiligen Vorab-Regel) stehen nach Wahl des Autors (Karte „Als Runde v5-r173 einbauen“) als Runde v5-r173 im Companion, Label `sec:v5-r173-four-forces`, Ordner `notes/research/v5_r173_vier_grundkraefte/`. Keine neue Rechnung. Seed-Liste gleich, Register v5.16.0 unverändert.
+- **Zuletzt vergeben:** H658, k933, v5-r173. **Nächste freie Nummern:** H660, k935, v5-r175 (vor Vergabe gegen main und offene Zweige prüfen; H659, k934, v5-r174 sind seit PR 1080 belegt, H660 läuft in einem anderen Thread).
+- **Nächster Schritt:** keiner aus diesem Strang; der Zahlentreffer 1 : 4 : 16 wird nicht weiter verfolgt.
+
 ## 25.12.2026 · H659 (k934), Runde v5-r174 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Sätze 5 und 6, Beweis und Urteil; zwei Claude-Opus-Instanzen als Gegenleser; Rechnung und Gegenprobe kleineres Modell (Claude Sonnet, Subagent); Buchführung Claude Sonnet 5.6 (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

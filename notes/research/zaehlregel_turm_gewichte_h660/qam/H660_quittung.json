@@ -1,0 +1,521 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "58130acceccf05a3905f74f686f9ee4d55a0ee34197f5b42937e05a141d0b16e3498dfb903680c70512b2f8a5d0ceb7eb606908d045a6ee8781a921c24bb63d6",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H660",
+  "files": [
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/Ergebnis_H660_Zaehlregel_Turm_Gewichte.md",
+    "role": "ergebnis",
+    "sha256": "eef62709b490b82b71ffcb71b52d2825698afc43d5661a1631c2ac3a6f939e47",
+    "found": "eef62709b490b82b71ffcb71b52d2825698afc43d5661a1631c2ac3a6f939e47"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/Vorab_H660_Zaehlregel_Turm_Gewichte.md",
+    "role": "vorab",
+    "sha256": "249671befa685491a6d5524f0e4a78d4be6f8efd884deb9cc36ab5810f7a8352",
+    "found": "249671befa685491a6d5524f0e4a78d4be6f8efd884deb9cc36ab5810f7a8352"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_bild.py",
+    "role": "script",
+    "sha256": "6d3a4b363150006de74b4651ae3a26b65fb1f59ba8da8468b51970045e57cd9b",
+    "found": "6d3a4b363150006de74b4651ae3a26b65fb1f59ba8da8468b51970045e57cd9b"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_daten.json",
+    "role": "output",
+    "sha256": "016430449734ea884a3886a06951b4392d2e28f858ae2debcf6f2e33b3a5af23",
+    "found": "016430449734ea884a3886a06951b4392d2e28f858ae2debcf6f2e33b3a5af23"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt",
+    "role": "output",
+    "sha256": "8ca3e7f53c2444ee4853d6673d2fb1b2e572d03c35b0589d8612ad9ef5a1accf",
+    "found": "8ca3e7f53c2444ee4853d6673d2fb1b2e572d03c35b0589d8612ad9ef5a1accf"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935_zaehlregel_turm.py",
+    "role": "script",
+    "sha256": "78a20ceb1cd33a6e918c57e9c75f6ebe3cfdda52df5203056b8d327bae2c88f6",
+    "found": "78a20ceb1cd33a6e918c57e9c75f6ebe3cfdda52df5203056b8d327bae2c88f6"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "655409bef7d01b975058a8435326e1d1a1ef3d9de72aa2441b704b21a7efc1eb",
+    "found": "655409bef7d01b975058a8435326e1d1a1ef3d9de72aa2441b704b21a7efc1eb"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "679ce5dff41a772b54f6a968fda5db5f19d272db541bbfdf3b493827ec40ec8a",
+    "found": "679ce5dff41a772b54f6a968fda5db5f19d272db541bbfdf3b493827ec40ec8a"
+   },
+   {
+    "path": "notes/research/zaehlregel_turm_gewichte_h660/vergleich.json",
+    "role": "output",
+    "sha256": "8f4bdf3d76dd161782d2a639a664ac0f893519a672ecf04d0bb49c75fa9b5ebe",
+    "found": "8f4bdf3d76dd161782d2a639a664ac0f893519a672ecf04d0bb49c75fa9b5ebe"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: nur umbenannt nach Wortlaut der Vorab-Regel (a erfüllt, b und c nicht erfüllt). Teilweise blind (blind: partial). Kein Mensch",
+   "class": "nur umbenannt"
+  },
+  "blindness": {
+   "note": "notes/research/zaehlregel_turm_gewichte_h660/Ergebnis_H660_Zaehlregel_Turm_Gewichte.md",
+   "blind": "partial",
+   "not_blind": [
+    "Identitaeten I1 bis I3 (Verdopplung gibt die 2) vorab von Hand bekannt",
+    "Divergenz von F1 und F4 fuer Kopien und Sorten vorab bekannt",
+    "F4 mit E ist das konstante Gewicht 6 aus H615"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "gamma_L",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "1.864699764609372563527857",
+    "cross": "1.86469976460937256352785741676",
+    "difference": "4.168E-25",
+    "agree": true
+   },
+   {
+    "name": "beta_sym",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.5494056409745289986679325",
+    "cross": "0.549405640974528998667932508967",
+    "difference": "8.967E-27",
+    "agree": true
+   },
+   {
+    "name": "halfln3",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.5493061443340548456976226",
+    "cross": "0.549306144334054845697622618461",
+    "difference": "1.846E-26",
+    "agree": true
+   },
+   {
+    "name": "beta_F1_D_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.79730020904087017304",
+    "cross": "0.7973002090408701730410319",
+    "difference": "1.032E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F1_D_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.66720848537372698483",
+    "cross": "0.6672084853737269848254645",
+    "difference": "4.536E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F1_E_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.81260310004110916636",
+    "cross": "0.8126031000411091663615345",
+    "difference": "1.534E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F1_E_M2",
+    "rel": "1E-11",
+    "abs": "1E-18",
+    "main": "0.79685903071674156209",
+    "cross": "0.79685903071603615203",
+    "difference": "7.054E-13",
+    "agree": true
+   },
+   {
+    "name": "beta_F1_F_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.61963008413917774356",
+    "cross": "0.6196300841391777435624212",
+    "difference": "2.421E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F1_F_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.53504034204436352458",
+    "cross": "0.5350403420443635245848374",
+    "difference": "4.837E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_A_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.66201007635390098664",
+    "cross": "0.6620100763539009866389349",
+    "difference": "1.065E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_A_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.54797948589449542879",
+    "cross": "0.5479794858944954287905144",
+    "difference": "5.144E-22",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_B_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.65071311364296170414",
+    "cross": "0.6507131136429617041356833",
+    "difference": "4.317E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_B_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.54316126851891731257",
+    "cross": "0.5431612685189173125737003",
+    "difference": "3.700E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_C_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.61745870060035162017",
+    "cross": "0.6174587006003516201699762",
+    "difference": "2.380E-23",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_C_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.54437989518984186031",
+    "cross": "0.5443798951898418603106606",
+    "difference": "6.606E-22",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_D_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.6777077615878118417",
+    "cross": "0.6777077615878118416978191",
+    "difference": "2.181E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_D_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.5363870857603848572",
+    "cross": "0.5363870857603848572019092",
+    "difference": "1.909E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_E_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.66095651283442280645",
+    "cross": "0.6609565128344228064522736",
+    "difference": "2.274E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_E_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.39106441478166467954",
+    "cross": "0.3910644147816646795424267",
+    "difference": "2.427E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F2_F_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.42169130385172942721",
+    "cross": "0.4216913038517294272059791",
+    "difference": "4.021E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_A_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.38680092004861340479",
+    "cross": "0.3868009200486134047944803",
+    "difference": "4.480E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_A_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.38680092004861340479",
+    "cross": "0.3868009200486134047944803",
+    "difference": "4.480E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_B_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.44289251480555605666",
+    "cross": "0.4428925148055560566642521",
+    "difference": "4.252E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_B_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.44289251480555605666",
+    "cross": "0.4428925148055560566642521",
+    "difference": "4.252E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_C_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.34689102589186888123",
+    "cross": "0.3468910258918688812318093",
+    "difference": "1.809E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_C_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.34689102589186888123",
+    "cross": "0.3468910258918688812318093",
+    "difference": "1.809E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_D_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.65534161125172529965",
+    "cross": "0.6553416112517252996519318",
+    "difference": "1.932E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_D_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.47570409450720184679",
+    "cross": "0.4757040945072018467874002",
+    "difference": "2.600E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_E_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.47570409450720184679",
+    "cross": "0.4757040945072018467874002",
+    "difference": "2.600E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_E_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.47570409450720184679",
+    "cross": "0.4757040945072018467874002",
+    "difference": "2.600E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_F_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.47570409450720184679",
+    "cross": "0.4757040945072018467874002",
+    "difference": "2.600E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F3_F_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.47570409450720184679",
+    "cross": "0.4757040945072018467874002",
+    "difference": "2.600E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F4_D_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.54940564097452899867",
+    "cross": "0.5494056409745289986679325",
+    "difference": "2.068E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F4_D_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.54940564097452899867",
+    "cross": "0.5494056409745289986679325",
+    "difference": "2.068E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F4_E_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.71034099343959519067",
+    "cross": "0.7103409934395951906732427",
+    "difference": "3.243E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F4_E_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.48756618784544605831",
+    "cross": "0.4875661878454460583103422",
+    "difference": "3.422E-22",
+    "agree": true
+   },
+   {
+    "name": "beta_F4_F_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.54940564097452899867",
+    "cross": "0.5494056409745289986679325",
+    "difference": "2.068E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F5_A_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.57545836285790677938",
+    "cross": "0.5754583628579067793778253",
+    "difference": "2.175E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F5_B_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.54940564097452899867",
+    "cross": "0.5494056409745289986679325",
+    "difference": "2.068E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F5_C_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.45735479483533339548",
+    "cross": "0.4573547948353333954766289",
+    "difference": "3.371E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F5_D_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.41509268924256688236",
+    "cross": "0.4150926892425668823623988",
+    "difference": "2.399E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F5_D_M2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.51363406326019974003",
+    "cross": "0.5136340632601997400325429",
+    "difference": "2.543E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F5_E_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.51363406326019974003",
+    "cross": "0.5136340632601997400325429",
+    "difference": "2.543E-21",
+    "agree": true
+   },
+   {
+    "name": "beta_F5_F_M1",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.32336578387004739125",
+    "cross": "0.3233657838700473912474564",
+    "difference": "2.544E-21",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/zaehlregel_turm_gewichte_h660/Ergebnis_H660_Zaehlregel_Turm_Gewichte.md": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/Vorab_H660_Zaehlregel_Turm_Gewichte.md": "9134a090",
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_bild.py": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_daten.json": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_out.txt": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935_zaehlregel_turm.py": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935b_gegenprobe.wl": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/k935b_out.txt": null,
+    "notes/research/zaehlregel_turm_gewichte_h660/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "fadd7e2833591e5f7dbca2941a3f05e150cab19e334041d20f3ef014c1b277b262e672d0d83decdf9c294a037785669dde651e20bf118cd765a463ff7258f08d"
+}
