@@ -7,7 +7,7 @@ Autors vom 25.11.2026), nicht für den Companion und nicht für den deutschen Pr
 |---|---|---|---|---|
 | QAM-Paper „What a Conclusion Rests On“ | `paper/qam-standalone/` | `release/papers/qam-standalone.json` | `release/zenodo/metadata_qam_standalone_1_0_0.json` | `qam-paper-v1.0.0` |
 | Physik-Paper „One Object, Three Frames“ | `paper/physics-standalone/` | `release/papers/physics-standalone.json` | `release/zenodo/metadata_physics_standalone_1_0_0.json` | `physics-paper-v1.0.0` |
-| Turm-Sätze „Copies of the octonions in the Cayley–Dickson algebras“ (vorbereitet 25.12.2026, noch nicht reserviert) | `paper/tower-theorems/` | `release/papers/tower-theorems.json` | `release/zenodo/metadata_tower_theorems_1_0_0.json` | `tower-theorems-v1.0.0` |
+| Turm-Sätze „Copies of the octonions in the Cayley–Dickson algebras“ (1.0.0 veröffentlicht am 25.12.2026, 10.5281/zenodo.25621143) | `paper/tower-theorems/` | `release/papers/tower-theorems.json` | `release/zenodo/metadata_tower_theorems_1_0_0.json` | `tower-theorems-v1.0.0` |
 
 Werkzeuge: `tools/paper_release.py` (Build, Prüfung, Stempel, Zenodo-Aufrufe, Vorschau, Release-Notiz) und der Workflow
 `.github/workflows/paper-release.yml` („Paper release (standalone papers)“). Für Zenodo ruft beides die bewährten Skripte
