@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H655 (k930), Runde v5-r172 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Cloud-Thread, Modellweiche Algebra/Kombinatorik) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H655 (Wahl des Autors: „OP4: Regel Sektor zu Faktor“) **nur umbenannt nach Wortlaut der Vorab-Regel** (a und b erfüllt, c und d nicht). Teilweise blind. In jeder der 72 Lesarten der 9 Kopien als AG(2, 3) ist t eine Wahl aus 3 gleichwertigen (keine Aut-invariante Regel), ε außerhalb von L1 die Wahl der Klasse; Zeilen und Spalten beide Sedenionen, nur Zeilen Verdopplungs-Hälften; Hälften-Lesarten sehen in beiden Sektoren denselben Faktor (Tautologie); keine Bestandsregel. Wolfram 40/40, QAM-Quittung continue.
+- **Parallel:** H654 (k929, v5-r171) im Thread „Nächsten H-Test auswählen und durchziehen“, Zweig claude/project-thread-2qz5lb; Sammeldateien vor dem Merge abgleichen.
+- **Zuletzt vergeben:** H655, k930, v5-r172. **Nächste freie Nummern:** H656, k931, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 nachziehen.
+
 ## 25.12.2026 · H653 (k928), Runde v5-r170 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
