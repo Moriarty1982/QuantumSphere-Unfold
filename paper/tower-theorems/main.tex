@@ -1,0 +1,1702 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\theoremstyle{plain}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex}
+
+\title{Copies of the octonions in the Cayley--Dickson algebras:\\
+count, orbits, alternative elements and automorphisms\\[1ex]
+\large Draft for checking by mathematicians -- not peer reviewed}
+\author{Marc Brendecke\\ \small Independent researcher, Bochum\thanks{Proofs and text were written with AI language models (Anthropic Claude); see the status
+section. ORCID 0009-0009-4034-598X.}}
+\date{Draft of 25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Status of this draft.}
+(1) The proofs below were written by AI language models and read against each other by further model instances.
+\textbf{No human mathematician has checked them.} This draft is written so that a specialist can check them without any
+other material.
+(2) Parts of the results are known (Section~\ref{sec:lit}): Theorem~B is Moreno's Theorem~3.3 (2004), Theorem~D is
+attributed to Eakin and Sathaye (1990), with the levels 4 to 6 due to Brown (1967), and the number three of copies in the
+sedenions is in Chan and {\DJ}okovi\'c (2006). We did not find the counts of Theorems~A and~C in the literature; a search
+cannot show that they are new.
+(3) Large parts are machine-checked in Lean~4 for all levels (Section~\ref{sec:lean}); Lean checks the proofs of the formal
+statements, not whether those statements say exactly what the theorems below say. Which parts are and are not in Lean is
+listed there.
+(4) A 2025 preprint of Wilmot disagrees with Theorem~D for the sedenions; Section~\ref{sec:wilmot} says where the two part.
+}}
+\end{center}
+
+\begin{abstract}
+Let \(A_n\) be the real Cayley--Dickson algebra of dimension \(2^n\), so that \(A_3=\mathbb O\) and \(A_4\) are the
+sedenions. Write \(A_n=\mathbb O\otimes\mathbb R^{m}\), \(m=2^{n-3}\), and call \(O_v=\mathbb R1\oplus\mathrm{Im}\,\mathbb
+O\otimes v\) (\(v\ne0\)) a \emph{copy} if it is closed under the product. We show that for \(n\ge4\) the copies correspond
+bijectively to \(\{0,1,\omega,\bar\omega\}^{R}\setminus\{0\}\), \(R=2^{n-4}\), \(\omega=e^{2\pi i/3}\), through characters of
+a multicomplex ``direction algebra'' \(M_n(x,y)=(xy)^\dagger\); hence there are exactly \(4^R-1\) copies
+(\(3,15,255,65\,535\) for \(n=4,\dots,7\)), of which \(3^R\) are isomorphic to \(\mathbb O\); the others are not alternative, and two copies are
+isomorphic iff they have the same number of nonzero components (Theorem~A). We give a self-contained proof of
+Moreno's theorem on alternative elements of a doubling (Theorem~B), a self-contained proof that every automorphism of
+\(A_{n+1}\), \(n\ge3\), is uniquely \(\varepsilon^e\psi^k(g\oplus g)\) with Brown's maps \(\varepsilon,\psi\), so that
+\(\mathrm{Aut}(A_n)\cong G_2\times S_3^{\,n-3}\) (Theorem~D), and from these the orbits of the copies under the full
+automorphism group: their number is given by a closed formula, \(1,2,7,111,561\,431\) for \(n=4,\dots,8\), and the orbit of
+the standard copy consists exactly of the \(3^{n-3}\) copies all of whose elements are alternative (Theorem~C).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and summary}\label{sec:intro}
+
+The Cayley--Dickson algebras \(A_n\) lose associativity at \(n=3\) and alternativity at \(n=4\), but every \(A_n\) with
+\(n\ge3\) contains many subalgebras related to the octonions. This note studies a specific family: the eight-dimensional
+subspaces \(O_v=\mathbb R1\oplus\mathrm{Im}\,\mathbb O\otimes v\) that are closed under the product, where
+\(A_n=\mathbb O\otimes\mathbb R^m\) is the block decomposition given by the doubling. These are exactly the
+eight-dimensional subalgebras with \(1\) that are stable under the diagonal action of \(G_2=\mathrm{Aut}(\mathbb O)\) for
+\(n=4,5\); from \(n=6\) on the core \(1\otimes\mathbb R^m\) adds further ones (Theorem~A(7)).
+
+\paragraph{Results.}
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Theorem A (count).} The product of two elements \(p\otimes v\), \(q\otimes w\) with imaginary \(p,q\) splits into
+a part along \(1\otimes K_n(v,w)\) and a part \((p\times q)\otimes M_n(v,w)\). The ``direction algebra'' \(M_n\) is
+\((xy)^\dagger\) in the multicomplex numbers \(\mathbb C_{n-3}\), with sign \((-1)^{\mathrm{wt}(a\vee b)}\) on the basis.
+Characters turn \(M_n\) into \(R\) copies of \((z,w)\mapsto\overline{zw}\) on \(\mathbb C\). Consequently there are exactly
+\(4^R-1\) copies, \(\binom Rr3^r\) of them with \(r\) nonzero components; a copy with \(r\) components is isomorphic to the
+algebra \(\mathbb A_\lambda\) with \(\lambda^2=R/r\), is alternative iff \(r=R\), and two copies are isomorphic iff they
+have the same \(r\).
+\item \textbf{Theorem B (Moreno).} For pure \(a,b\in A_n\), \(n\ge3\), \((a,b)\) is an alternative element of \(A_{n+1}\) iff
+\(a,b\) are alternative elements and linearly dependent; and \((a,x,b)=0\) for all \(x\) forces linear dependence. The proof
+given here uses only the doubling formula and linear algebra.
+\item \textbf{Theorem C (orbits).} Brown's automorphisms generate a group \(\Sigma_n\cong S_3^{\,n-3}\) that acts on the tuples
+of Theorem~A by explicit affine maps; this gives a criterion for two copies to lie in one orbit, a closed formula for the
+number of orbits (Burnside), and the identification of the orbit of the standard copy with the copies made of alternative
+elements. By Theorem~D these orbits are the orbits under the full automorphism group.
+\item \textbf{Theorem D (automorphisms).} Every automorphism of \(A_{n+1}\), \(n\ge3\), is uniquely
+\(\varepsilon^e\psi^k(g\oplus g)\) with \(g\in\mathrm{Aut}(A_n)\); hence \(\mathrm{Aut}(A_m)\cong\mathrm{Aut}(\mathbb
+O)\times S_3^{\,m-3}\) for \(m\ge4\).
+\end{itemize}
+
+\paragraph{What is known and what may be new.}
+See Section~\ref{sec:lit} for details and for the limits of the search.
+\begin{center}\small
+\begin{tabular}{p{3.3cm}p{5.6cm}p{5.4cm}}
+\toprule
+result & in the literature & here\\
+\midrule
+Theorem A, \(n=4\) & three copies: Chan--{\DJ}okovi\'c 2006, Prop.~9.1 & recovered\\
+Theorem A, \(n\ge5\) & not found (19 sources searched) & proof for all \(n\); possibly new\\
+Theorem B & Moreno 2004, Thm.~3.3 & different, self-contained proof (route not compared in detail)\\
+Theorem C & no count of orbits found & proof and formula; possibly new\\
+Theorem D & Brown 1967 (\(n\le6\)); Eakin--Sathaye 1990 (all \(n\), not read) & self-contained proof; route not compared\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{How the draft came about.}
+The statements arose in a larger, physics-motivated project in which the copies were candidates for fermion generations.
+Nothing in this note depends on that motivation, and nothing physical is claimed. The theorems and proofs were written by an
+AI model (Anthropic Claude), each proof was read by one to three further model instances with their own scripts, the
+numbers were recomputed exactly in Python and independently in Wolfram Language, and the Lean formalisations were written by
+model instances and checked by the Lean kernel. The orbit numbers for \(n=7\) were derived from the formula and recorded
+before the direct computation on that level. All files are in the public repository named in Section~\ref{sec:lean}.
+
+\paragraph{Organisation.}
+Section~\ref{sec:conv} fixes conventions. Sections~\ref{sec:count}--\ref{sec:aut} give Theorems A--D with complete proofs.
+Section~\ref{sec:lean} lists what is machine-checked, Section~\ref{sec:checks} the computations, Section~\ref{sec:lit} the
+literature, and Section~\ref{sec:wilmot} the comparison with Wilmot's preprint.
+
+\section{Conventions}\label{sec:conv}
+\(A_0=\mathbb R\) with trivial conjugation, and \(A_{k+1}=A_k\oplus A_k\) with
+\[
+(a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c),\qquad \overline{(a,b)}=(\bar a,-b),
+\]
+as in the Lean files of Section~\ref{sec:lean}. The basis of \(A_{k+1}\) is \(e_x=(e_x,0)\), \(e_{x+2^k}=(0,e_x)\) for
+\(0\le x<2^k\), with \(e_0=1\) in \(A_0\); \(\langle\cdot,\cdot\rangle\) and \(|\cdot|\) are the Euclidean inner product and
+norm in which this basis is orthonormal. \(A_3=\mathbb O\), \(\mathrm{Im}\,\mathbb O=\mathrm{span}\{e_1,\dots,e_7\}\),
+\(G_2\) is the group of algebra automorphisms of \(\mathbb O\), and HS(\(n\)) \(=A_n\). For \(n\ge3\) let \(m=2^{n-3}\) and, for
+\(n\ge4\), \(R=m/2=2^{n-4}\). The standard basis of \(\mathbb R^m\) is \(f_0,\dots,f_{m-1}\), and
+\(\mathbb R^{2m}=\mathbb R^m\times\mathbb R^m\) with \(f_a=(f_a,0)\), \(f_{a+m}=(0,f_a)\). For \(x\in\mathbb O\) the element
+\(x\otimes v\in A_n\) is defined by \(x\otimes t=tx\) for \(n=3\) (\(t\in\mathbb R\)) and
+\(x\otimes(v,v')=(x\otimes v,\,x\otimes v')\). The core is \(C_n=1\otimes\mathbb R^m\). For \(v\neq0\) let
+\(O_v=\mathbb R\,1\oplus\mathrm{Im}\,\mathbb O\otimes v\). A \emph{copy} (of the octonions) is an \(O_v\) that is closed under
+the product; copies are counted as lines \(\mathbb Rv\). \(G_2\) acts on \(A_n\) by \(g\otimes1\colon x\otimes v\mapsto
+g(x)\otimes v\). For integers \(a,b\ge0\), \(a\vee b\), \(a\wedge b\) and \(a\oplus b\) are the bitwise OR, AND and XOR, and
+\(\operatorname{wt}(a)\) is the number of binary digits 1 of \(a\);
+\(\operatorname{wt}(a\oplus b)\equiv\operatorname{wt}(a)+\operatorname{wt}(b)\) modulo 2.
+
+\emph{Multicomplex numbers.} For \(k\ge1\) (here \(k=n-3\) and \(m=2^k\)) let \(\mathbb C_k\) be the real vector space with basis
+\(i^a\), \(0\le a<m\), and the bilinear product \(i^a\,i^b=(-1)^{\operatorname{wt}(a\wedge b)}\,i^{a\oplus b}\). The product is
+commutative, \(i^0\) is the unit, and it is associative: in \((i^ai^b)i^c\) and in \(i^a(i^bi^c)\) the index is
+\(a\oplus b\oplus c\), and the exponents of the sign, \(\operatorname{wt}(a\wedge b)+\operatorname{wt}((a\oplus b)\wedge c)\) and
+\(\operatorname{wt}(b\wedge c)+\operatorname{wt}(a\wedge(b\oplus c))\), are both congruent to
+\(\operatorname{wt}(a\wedge b)+\operatorname{wt}(a\wedge c)+\operatorname{wt}(b\wedge c)\) modulo 2. Write \(j\in a\) if the
+binary digit of value \(2^{j-1}\) of \(a\) is 1, and \(i_j=i^{2^{j-1}}\) for \(1\le j\le k\); then \(i_j^2=-1\) and
+\(i^a=\prod_{j\in a}i_j\). \(\mathbb R^m\) is identified with \(\mathbb C_k\) by \(f_a\leftrightarrow i^a\). The linear map
+\(\dagger\) with \((i^a)^\dagger=(-1)^{\operatorname{wt}(a)}i^a\) is an automorphism of the algebra \(\mathbb C_k\) (by the
+congruence for \(\operatorname{wt}(a\oplus b)\)); it maps every \(i_j\) to \(-i_j\). For
+\(\sigma=(\sigma_2,\dots,\sigma_k)\in\{\pm1\}^{k-1}\) put \(c_1=i\) and \(c_j=\sigma_ji\) for \(j\ge2\) (here and in powers such as
+\(i^{\operatorname{wt}(a)}\) below, \(i\) is the imaginary unit of \(\mathbb C\); \(i^a\) with an index \(a\) is only the name of a
+basis element of \(\mathbb C_k\)), and let
+\(\chi_\sigma\colon\mathbb C_k\to\mathbb C\) be the linear map with \(\chi_\sigma(i^a)=\prod_{j\in a}c_j\). It is a
+homomorphism of real algebras, because
+\(\prod_{j\in a}c_j\prod_{j\in b}c_j=\prod_{j\in a\wedge b}c_j^2\,\prod_{j\in a\oplus b}c_j\) and \(c_j^2=-1\). Let
+\(\chi=(\chi_\sigma)_\sigma\colon\mathbb R^m\to\mathbb C^R\). Finally \(\omega=e^{2\pi i/3}\).
+
+
+\section{Theorem A: the count of the copies}\label{sec:count}
+\begin{theoremA}[copies in the Cayley--Dickson tower, all \(n\ge4\)]\label{thm:A}
+\emph{(1) Structure.} There are bilinear maps \(K_n,M_n\colon\mathbb R^m\times\mathbb R^m\to\mathbb R^m\) (\(n\ge3\)) with
+\[
+(p\otimes v)(q\otimes w)=-\langle p,q\rangle\,1\otimes K_n(v,w)+(p\times q)\otimes M_n(v,w)
+\qquad(p,q\in\mathrm{Im}\,\mathbb O,\ v,w\in\mathbb R^m),
+\]
+where \(p\times q=\tfrac12(pq-qp)\). \(K_3\) and \(M_3\) are the product of \(\mathbb R\), and
+\[
+\begin{aligned}
+M_{n+1}\big((v,v'),(w,w')\big)&=\big(M_n(v,w)-M_n(w',v'),\;-M_n(w',v)-M_n(v',w)\big),\\
+K_{n+1}\big((v,v'),(w,w')\big)&=\big(K_n(v,w)+K_n(w',v'),\;K_n(w',v)-K_n(v',w)\big).
+\end{aligned}
+\]
+\(M_n\) is symmetric, and \(K_n(v,v)=|v|^2f_0\).
+
+\emph{(2) Direction algebra.} \(M_n(f_a,f_b)=(-1)^{\operatorname{wt}(a\vee b)}f_{a\oplus b}\); under
+\(f_a\leftrightarrow i^a\) this is \(M_n(x,y)=(xy)^\dagger\) in \(\mathbb C_{n-3}\). The map \(\chi\) is a real-linear bijection
+\(\mathbb R^m\to\mathbb C^R\) with
+\[
+\chi_\sigma\big(M_n(x,y)\big)=\overline{\chi_\sigma(x)\,\chi_\sigma(y)}\quad\text{for all }\sigma,\qquad
+\sum_\sigma|\chi_\sigma(v)|^2=R\,|v|^2 .
+\]
+
+\emph{(3) Closure.} For \(v\neq0\): \(O_v\) is closed under the product iff \(M_n(v,v)\in\mathbb Rv\) iff there is a real
+\(\mu\neq0\) with \(\chi_\sigma(v)\in\mu\,\{0,1,\omega,\bar\omega\}\) for all \(\sigma\).
+
+\emph{(4) Count.} An \emph{idempotent} of \(M_n\) is a \(u\neq0\) with \(M_n(u,u)=u\). Every line \(\mathbb Rv\) with closed
+\(O_v\) contains exactly one idempotent, every idempotent \(u\) has a closed \(O_u\), and \(\chi\) maps the idempotents
+bijectively onto \(\{0,1,\omega,\bar\omega\}^R\setminus\{0\}\). Hence there are exactly \(4^R-1\) copies,
+\(\binom Rr3^r\) of them with exactly \(r\) nonzero components of \(\chi(u)\):
+\[
+4^R-1=3,\;15,\;255,\;65\,535\qquad(n=4,5,6,7).
+\]
+
+\emph{(5) Type.} Let \(O_v\) be a copy with \(|v|=1\) and \(r\) nonzero components. Then \(M_n(v,v)=\lambda v\) with
+\(\lambda^2=R/r\) (\(\lambda>0\) after a choice of the sign of \(v\)), and \(O_v\) is isomorphic to
+\(\mathbb A_\lambda=\mathbb R\oplus\mathrm{Im}\,\mathbb O\) with the product
+\[
+(a,p)\ast(b,q)=\big(ab-\langle p,q\rangle,\;aq+bp+\lambda\,p\times q\big).
+\]
+\(O_v\) is alternative iff \(r=R\), and then \(O_v\) is isomorphic to \(\mathbb O\); these are \(3^R=3,\,9,\,81,\,6561\) copies.
+Two copies are isomorphic as algebras iff they have the same \(r\); there are \(R\) isomorphism classes.
+
+\emph{(6) Product rule.} For idempotents \(u,u'\) of \(M_n\),
+\(\chi_\sigma(M_n(u,u'))=\overline{\chi_\sigma(u)\chi_\sigma(u')}\); the idempotents together with \(0\) are closed under
+\(M_n\). For \(n=4\) the idempotents are \(u_j=\chi^{-1}(\omega^j)\), \(j\in\mathbb Z_3\), and \(M_4(u_j,u_l)=u_{-(j+l)}\).
+
+\emph{(7) Place of the definition.} An eight-dimensional subspace \(W\ni1\) of \(A_n\) that is stable under
+\(G_2\) is either an \(O_v\) or lies in the core \(C_n\); the second case needs \(n\ge6\). Hence for \(n=4\) and \(n=5\) the
+copies of part (4) are exactly the eight-dimensional \(G_2\)-stable subalgebras containing \(1\). For \(n=6\) there is exactly one
+more,
+the core \(C_6\) itself; it is isomorphic to \(\mathbb O\), and \(G_2\) acts trivially on it. For \(n\ge7\) the core contains
+infinitely many eight-dimensional subalgebras with \(1\), all of them \(G_2\)-stable. So the description of the copies as the eight-dimensional \(G_2\)-stable subalgebras with \(1\) holds for \(n\le5\) only.
+
+
+\end{theoremA}
+
+
+\subsection{Standard facts used}\label{subsec:facts}
+F1: \(\mathbb O=A_3\) is alternative, \(x(xy)=(xx)y\) and \((yx)x=y(xx)\). F2 (for part (7) only): \(\mathrm{Im}\,\mathbb O\) is
+an irreducible real representation of \(G_2\), and every linear map \(\mathrm{Im}\,\mathbb O\to\mathrm{Im}\,\mathbb O\) commuting
+with \(G_2\) is a real multiple of the identity. Everything else is derived from the doubling formula. The standard fact F3 (\(G_2\) is connected and transitive on the unit sphere of \(\mathrm{Im}\,\mathbb O\)) is not used in the
+proof, and of F1 only the alternativity is used; the identity for \(p\times(p\times q)\) is derived below.
+Remark~\ref{rem:complex}, on which no part of the theorem depends, uses in addition that different characters of an algebra are linearly
+independent, and B\'ezout's theorem.
+
+\begin{lemma}[the tower]\label{lem:tower}
+For all \(k\ge0\) and \(x,y\in A_k\):
+(a) the product is bilinear, the conjugation is linear and an involution;
+(b) \(1=e_0\) is a two-sided unit, and \(\bar1=1\);
+(c) \(\overline{xy}=\bar y\,\bar x\);
+(d) \(x\bar x=\bar xx=|x|^2\,1\);
+(e) \(\bar e_0=e_0\), \(\bar e_x=-e_x\) for \(x\neq0\), and \(e_xe_y=\pm e_{x\oplus y}\).
+
+\end{lemma}
+\begin{proof}
+Induction on \(k\); for \(k=0\) everything is clear. Let \(x=(a,b)\), \(y=(c,d)\) in \(A_{k+1}\). (a) is read off the doubling
+formula. (b): \(\overline{(1,0)}=(\bar1,0)=(1,0)\), \((1,0)(c,d)=(c,d)\) and \((a,b)(1,0)=(a,b\,\bar1)=(a,b)\).
+(c): by the hypothesis for \(A_k\),
+\[
+\overline{xy}=\big(\bar c\,\bar a-\bar b\,d,\;-da-b\,\bar c\big)=(\bar c,-d)(\bar a,-b)=\bar y\,\bar x .
+\]
+(d): \((a,b)(\bar a,-b)=(a\bar a+\bar b\,b,\,-ba+ba)\) and \((\bar a,-b)(a,b)=(\bar aa+\bar b\,b,\;b\bar a-b\bar a)\), and
+\(a\bar a+\bar b\,b=(|a|^2+|b|^2)\,1\) by the hypothesis. (e): \(\overline{(e_x,0)}=(\bar e_x,0)\),
+\(\overline{(0,e_x)}=-(0,e_x)\), and
+\[
+\begin{aligned}
+(e_x,0)(e_y,0)&=(e_xe_y,0), & (e_x,0)(0,e_y)&=(0,e_ye_x),\\
+(0,e_x)(e_y,0)&=(0,e_x\bar e_y), & (0,e_x)(0,e_y)&=(-\bar e_ye_x,0),
+\end{aligned}
+\]
+and by the hypothesis each entry is \(\pm\) a basis element whose index is the XOR of the two indices.
+\emph{Consequences.} The elements with \(\bar x=-x\) (the imaginary elements) are the span of the \(e_x\) with \(x\neq0\), and
+for them \(x^2=-|x|^2\) by (d).
+
+\end{proof}
+\begin{lemma}[tensor notation]\label{lem:tensor}
+Let \(n\ge3\).
+(a) \((x,v)\mapsto x\otimes v\) is bilinear, and \(e_i\otimes f_a=e_{8a+i}\) for \(0\le i\le7\) and \(0\le a<m\). Hence
+\(\otimes\) induces a linear isomorphism \(\mathbb O\otimes\mathbb R^m\to A_n\) that maps an orthonormal basis to an orthonormal
+basis; \(1\otimes f_0=1\); \(A_n=C_n\oplus\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\) (orthogonal sum); and for
+\(p\in\mathrm{Im}\,\mathbb O\), \(p\neq0\), and \(v\neq0\): \(p\otimes u\in\mathrm{Im}\,\mathbb O\otimes v\) iff
+\(u\in\mathbb Rv\).
+(b) \(\overline{p\otimes v}=-p\otimes v\) for \(p\in\mathrm{Im}\,\mathbb O\).
+(c) Every \(g\in G_2\) fixes \(1\), maps \(\mathrm{Im}\,\mathbb O\) onto itself, commutes with the conjugation and is
+orthogonal; \(g\otimes1\) is an orthogonal automorphism of the algebra \(A_n\).
+(d) With \(\mathbb R^m=A_{n-3}\) by \(f_a=e_a\), the map \(x\mapsto1\otimes x\) is an injective homomorphism of algebras
+\(A_{n-3}\to A_n\) with image \(C_n\); it maps \(1\) to \(1\).
+
+\end{lemma}
+\begin{proof}
+(a) Induction on \(n\). For \(n=3\), \(x\otimes t=tx\) is bilinear and \(e_i\otimes f_0=e_i\). In the step the definition
+on pairs is bilinear, \(e_i\otimes(f_a,0)=(e_{8a+i},0)=e_{8a+i}\) and
+\(e_i\otimes(0,f_a)=(0,e_{8a+i})=e_{8a+i+2^n}=e_{8(a+m)+i}\), since \(2^n=8m\). For the last claim let
+\(p\otimes u=s\otimes v\) with \(s\in\mathrm{Im}\,\mathbb O\) and apply \(\ell\otimes\mathrm{id}\) with a linear form \(\ell\) on
+\(\mathbb O\), \(\ell(p)=1\): \(u=\ell(s)\,v\); the other direction is clear.
+(b) follows from (a) and Lemma~\ref{lem:tower}(e), since \(8a+i\neq0\) for \(i\ge1\).
+(c) As \(g\) is onto, \(g(1)\) is a two-sided unit, so \(g(1)=1\). For \(x=\alpha+p\) with \(\alpha\in\mathbb R\) and \(p\)
+imaginary, \(x^2=\alpha^2-|p|^2+2\alpha p\); hence \(\mathrm{Im}\,\mathbb O=\{x:\ x^2\in\mathbb R_{\le0}\,1\}\), and \(g\)
+preserves this set. So \(g\) commutes with the conjugation \(\alpha+p\mapsto\alpha-p\), and
+\(|g(p)|^2=-g(p)^2=-g(p^2)=|p|^2\); together with \(g(1)=1\) and \(1\perp\mathrm{Im}\,\mathbb O\) this makes \(g\) orthogonal.
+If \(\theta\) is an automorphism of \(A_k\) that commutes with the conjugation, then \(\theta\oplus\theta\) is one of
+\(A_{k+1}\): \((\theta a,\theta b)(\theta c,\theta d)=\big(\theta(ac)-\theta(\bar d\,b),\;\theta(da)+\theta(b\,\bar c)\big)\) and
+\(\overline{(\theta a,\theta b)}=(\theta\bar a,-\theta b)\). Starting from \(g\) on \(A_3\), \(n-3\) such steps give
+\(g\otimes1\), by the definition of \(\otimes\); it is orthogonal because it acts as \(g\) in every block.
+(d) The same computation shows: if \(\iota\colon A_j\to A_k\) is an injective homomorphism that commutes with the
+conjugations, so is \(\iota\oplus\iota\colon A_{j+1}\to A_{k+1}\). Starting from \(\iota(t)=t\,1\), \(A_0\to A_3\), \(n-3\) steps
+give \(x\mapsto1\otimes x\).
+
+\end{proof}
+\begin{lemma}[cross product]\label{lem:cross}
+For \(p,q,s\in\mathrm{Im}\,\mathbb O\) let \(p\times q=\tfrac12(pq-qp)\). Then
+(a) \(p\times q\in\mathrm{Im}\,\mathbb O\) and \(pq=-\langle p,q\rangle+p\times q\);
+(b) \(\langle p,p\times q\rangle=0\) and \(p\times(p\times q)=\langle p,q\rangle\,p-|p|^2q\);
+(c) \(\langle p\times q,s\rangle=\langle p,q\times s\rangle\);
+(d) \(|p\times q|^2=|p|^2|q|^2-\langle p,q\rangle^2\).
+
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{lem:tower}(d), \(p^2=-|p|^2\), so \(pq+qp=(p+q)^2-p^2-q^2=-2\langle p,q\rangle\). By Lemma~\ref{lem:tower}(c),
+\(\overline{pq}=qp\), so \(pq-qp\) is imaginary.
+(b) By F1, \(p(pq)=(pp)q=-|p|^2q\). By (a), \(p(pq)=-\langle p,q\rangle\,p-\langle p,p\times q\rangle+p\times(p\times q)\);
+compare real and imaginary parts.
+(c) Polarizing \(\langle p,p\times q\rangle=0\) in \(p\) gives
+\(\langle s,p\times q\rangle=-\langle p,s\times q\rangle=\langle p,q\times s\rangle\).
+(d) By (c) and (b), \(|p\times q|^2=\langle p,q\times(p\times q)\rangle=-\langle p,q\times(q\times p)\rangle
+=-\langle p,\langle q,p\rangle\,q-|q|^2p\rangle\).
+
+\end{proof}
+\paragraph{Proof of part (1).}
+Induction on \(n\). For \(n=3\), \((tp)(sq)=ts\,(-\langle p,q\rangle+p\times q)\) by Lemma~\ref{lem:cross}(a). For the step let
+\(x=p\otimes(v,v')=(a,b)\) and \(y=q\otimes(w,w')=(c,d)\) with \(a=p\otimes v\), \(b=p\otimes v'\), \(c=q\otimes w\),
+\(d=q\otimes w'\). All four are negated by the conjugation (Lemma~\ref{lem:tensor}(b)), so the doubling formula reads
+\(xy=(ac+db,\;da-bc)\). By the hypothesis, with \(\langle q,p\rangle=\langle p,q\rangle\) and \(q\times p=-p\times q\),
+\[
+\begin{aligned}
+ac+db&=-\langle p,q\rangle\,1\otimes\big(K_n(v,w)+K_n(w',v')\big)+(p\times q)\otimes\big(M_n(v,w)-M_n(w',v')\big),\\
+da-bc&=-\langle p,q\rangle\,1\otimes\big(K_n(w',v)-K_n(v',w)\big)+(p\times q)\otimes\big(-M_n(w',v)-M_n(v',w)\big).
+\end{aligned}
+\]
+By the definition of \(\otimes\) on pairs this is the claimed formula with the stated recursions, and \(K_{n+1}\),
+\(M_{n+1}\) are bilinear. The symmetry of \(M_{n+1}\) follows from that of \(M_n\) by exchanging \((v,v')\) and \((w,w')\) in
+the recursion. Finally \(K_{n+1}((v,v'),(v,v'))=\big(K_n(v,v)+K_n(v',v'),\,K_n(v',v)-K_n(v',v)\big)=\big((|v|^2+|v'|^2)f_0,0\big)\).
+For \(n=3\) the symmetry of \(M_3\) and \(K_3(t,t)=t^2f_0\) are clear.
+
+\paragraph{Proof of part (2).}
+\emph{Sign formula.} Induction on \(n\); for \(n=3\), \(M_3(f_0,f_0)=f_0\). For \(a,b<m\) the recursion gives
+\[
+\begin{aligned}
+M_{n+1}(f_a,f_b)&=(M_n(f_a,f_b),0), & M_{n+1}(f_a,f_{b+m})&=(0,-M_n(f_b,f_a)),\\
+M_{n+1}(f_{a+m},f_b)&=(0,-M_n(f_a,f_b)), & M_{n+1}(f_{a+m},f_{b+m})&=(-M_n(f_b,f_a),0).
+\end{aligned}
+\]
+In the three cases with a high bit the sign changes once and \(\operatorname{wt}\) of the OR grows by one, while the XOR keeps
+the high bit exactly in the two mixed cases. The hypothesis is symmetric in \(a\) and \(b\), so this is the formula for
+\(n+1\).
+\emph{Multicomplex form.} In \(\mathbb C_k\),
+\((i^ai^b)^\dagger=(-1)^{\operatorname{wt}(a\wedge b)+\operatorname{wt}(a\oplus b)}\,i^{a\oplus b}\), and
+\(\operatorname{wt}(a\wedge b)+\operatorname{wt}(a\oplus b)=\operatorname{wt}(a\vee b)\). So \((i^ai^b)^\dagger\) is
+\(M_n(f_a,f_b)\) under \(f_a\leftrightarrow i^a\), and \(M_n(x,y)=(xy)^\dagger\) by bilinearity. In the basis of \(A_n\) this
+is the structure formula
+\(e_{8a+i}\,e_{8b+j}=(-1)^{\operatorname{wt}(a\vee b)}\,(e_ie_j)\otimes f_{a\oplus b}\) for \(i\neq j\) in \(1,\dots,7\).
+\emph{Characters.} \(\chi_\sigma(i^a)=\prod_{j\in a}c_j=i^{\operatorname{wt}(a)}\prod_{j\in a,\,j\ge2}\sigma_j\), and the
+complex conjugate of \(i^w\) is \((-1)^wi^w\). So
+\(\chi_\sigma((i^a)^\dagger)=(-1)^{\operatorname{wt}(a)}\chi_\sigma(i^a)=\overline{\chi_\sigma(i^a)}\), hence
+\(\chi_\sigma(x^\dagger)=\overline{\chi_\sigma(x)}\) for all \(x\) by linearity, and
+\(\chi_\sigma(M_n(x,y))=\overline{\chi_\sigma(xy)}=\overline{\chi_\sigma(x)\chi_\sigma(y)}\).
+\emph{Norm.} By the formula for \(\chi_\sigma(i^a)\),
+\[
+\sum_\sigma\chi_\sigma(i^a)\,\overline{\chi_\sigma(i^b)}
+=i^{\operatorname{wt}(a)-\operatorname{wt}(b)}\sum_\sigma\ \prod_{j\in a\oplus b,\ j\ge2}\sigma_j .
+\]
+The sum over \(\sigma\) is \(R\) if \(a\oplus b\in\{0,1\}\) and \(0\) otherwise. For \(a=b\) the value is \(R\); for
+\(a\oplus b=1\) it is \(\pm iR\), and the two terms \((a,b)\) and \((b,a)\) cancel in \(\sum_{a,b}v_av_b(\dots)\). So
+\(\sum_\sigma|\chi_\sigma(v)|^2=R\,|v|^2\) for \(v=\sum_av_ai^a\). In particular \(\chi\) is injective, and it is bijective
+because \(\dim_{\mathbb R}\mathbb C^R=2R=m\).
+
+\begin{lemma}[one component]\label{lem:one}
+For \(\mu\in\mathbb R\) and \(z\in\mathbb C\): \(\overline{z^2}=\mu z\) iff \(z=0\) or (\(\mu\neq0\) and
+\(z\in\mu\,\{1,\omega,\bar\omega\}\)).
+
+\end{lemma}
+\begin{proof}
+Let \(z\neq0\) with \(\overline{z^2}=\mu z\). Then \(|z|=|\mu|\), so \(\mu\neq0\), and \(t=z/\mu\) satisfies \(\bar t^{\,2}=t\) and
+\(|t|=1\), hence \(t^{-2}=t\) and \(t^3=1\). Conversely, for \(t^3=1\), \(\bar t=t^2\) and \(\bar t^{\,2}=t^4=t\), so
+\(\overline{(\mu t)^2}=\mu^2t=\mu\,(\mu t)\).
+
+\end{proof}
+\paragraph{Proof of part (3).}
+For real \(\alpha,\beta\) and \(p,q\in\mathrm{Im}\,\mathbb O\), part (1) with \(1\otimes f_0=1\) and \(K_n(v,v)=|v|^2f_0\) gives
+\[
+(\alpha+p\otimes v)(\beta+q\otimes v)=\big(\alpha\beta-\langle p,q\rangle|v|^2\big)\,1+(\alpha q+\beta p)\otimes v
++(p\times q)\otimes M_n(v,v).
+\]
+The first two terms lie in \(O_v\). The third lies in \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\), and
+\(O_v\cap(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m)=\mathrm{Im}\,\mathbb O\otimes v\) by Lemma~\ref{lem:tensor}(a). So \(O_v\) is closed
+iff \((p\times q)\otimes M_n(v,v)\in\mathrm{Im}\,\mathbb O\otimes v\) for all \(p,q\). If \(M_n(v,v)\in\mathbb Rv\) this holds.
+Conversely take \(p=e_1\), \(q=e_2\): \(e_1\times e_2=e_1e_2=\pm e_3\neq0\) by Lemma~\ref{lem:tower}(e), and Lemma~\ref{lem:tensor}(a) gives
+\(M_n(v,v)\in\mathbb Rv\). For the second equivalence apply \(\chi\): by part (2), \(M_n(v,v)=\mu v\) iff
+\(\overline{\chi_\sigma(v)^2}=\mu\,\chi_\sigma(v)\) for all \(\sigma\), and by Lemma~\ref{lem:one} this means
+\(\chi_\sigma(v)\in\mu\{0,1,\omega,\bar\omega\}\) with \(\mu\neq0\) as soon as one component is nonzero, which is the case for
+\(v\neq0\).
+
+\paragraph{Proof of part (4).}
+Let \(O_v\) be closed. By part (3) and its proof, \(M_n(v,v)=\mu v\) with \(\mu\neq0\), and \(u=v/\mu\) is an idempotent on
+the line \(\mathbb Rv\). If \(u\) and \(cu\) (\(c\neq0\)) are both idempotents, then \(c^2u=cu\), so \(c=1\). Conversely, for an
+idempotent \(u\) the space \(O_u\) is closed by part (3). \(O_v\) determines the line \(\mathbb Rv\) by
+Lemma~\ref{lem:tensor}(a). So the copies, the lines \(\mathbb Rv\) with closed \(O_v\) and the idempotents correspond bijectively.
+By part (2) and Lemma~\ref{lem:one} with \(\mu=1\), \(M_n(u,u)=u\) holds iff every \(\chi_\sigma(u)\) lies in
+\(\{0,1,\omega,\bar\omega\}\), and \(\chi\) is bijective with \(\chi(0)=0\). So \(\chi\) maps the idempotents bijectively onto
+\(\{0,1,\omega,\bar\omega\}^R\setminus\{0\}\); there are \(4^R-1=\sum_{r\ge1}\binom Rr3^r\) of them, \(\binom Rr3^r\) with
+exactly \(r\) nonzero components.
+
+\paragraph{Proof of part (5).}
+Let \(u\) be the idempotent of the line, with \(r\) nonzero components. By part (2), \(|u|^2=r/R\). For \(v=u/|u|\),
+\(M_n(v,v)=u/|u|^2=v/|u|\), so \(\lambda=1/|u|\) and \(\lambda^2=R/r\); replacing \(v\) by \(-v\) changes the sign of \(\lambda\).
+By the product formula in the proof of part (3), \((a,p)\mapsto a+p\otimes v\) is an isomorphism
+\(\mathbb A_\lambda\to O_v\). By Lemma~\ref{lem:cross}(a), \(\mathbb A_1=\mathbb O\), and \((a,p)\mapsto(a,-p)\) is an isomorphism
+\(\mathbb A_\lambda\to\mathbb A_{-\lambda}\).
+\emph{Alternativity.} For \(x=(0,p)\), \(y=(0,q)\), Lemma~\ref{lem:cross}(b) gives
+\[
+(x\ast x)\ast y-x\ast(x\ast y)=\big(0,\;(\lambda^2-1)\,(|p|^2q-\langle p,q\rangle\,p)\big),
+\]
+which is nonzero for orthonormal \(p,q\) unless \(\lambda^2=1\). So \(\mathbb A_\lambda\) is alternative iff \(\lambda^2=1\)
+(by F1 for \(\lambda=\pm1\)), that is iff \(r=R\), and then \(O_v\) is isomorphic to \(\mathbb O\). There are \(3^R\) tuples
+without a zero component.
+\emph{Isomorphism classes.} Let \(\psi\colon\mathbb A_\lambda\to\mathbb A_{\lambda'}\) be an isomorphism. The unit of both
+algebras is \(1=(1,0)\), and \(\psi(1)=1\) as in Lemma~\ref{lem:tensor}(c). For \(x=(a,p)\),
+\(x\ast x=(a^2-|p|^2,\,2ap)\), so \(\{x:\ x\ast x\in\mathbb R_{\le0}\,1\}=\{(0,p)\}\) for every \(\lambda\), and \(\psi\) maps this
+set of \(\mathbb A_\lambda\) onto that of \(\mathbb A_{\lambda'}\). Hence
+\(\psi(0,p)=(0,\psi_0p)\) with a linear bijection \(\psi_0\) of \(\mathrm{Im}\,\mathbb O\), and
+\(-|p|^2\,1=\psi\big((0,p)\ast(0,p)\big)=-|\psi_0p|^2\,1\), so \(\psi_0\) is an isometry. Comparing the second components of
+\(\psi\big((0,p)\ast(0,q)\big)\) gives \(\lambda\,\psi_0(p\times q)=\lambda'\,\psi_0p\times\psi_0q\). For orthonormal \(p,q\) both
+cross products have norm 1 by Lemma~\ref{lem:cross}(d), so \(|\lambda|=|\lambda'|\). Conversely \(\mathbb A_\lambda\) and
+\(\mathbb A_{\pm\lambda}\) are isomorphic. As \(\lambda^2=R/r\) determines \(r\), two copies are isomorphic iff they have the
+same \(r\), and \(r\) takes the \(R\) values \(1,\dots,R\).
+
+\paragraph{Proof of part (6).}
+The formula is part (2). The set \(\{0,1,\omega,\bar\omega\}\) is closed under products and conjugation, so by part (4)
+\(M_n(u,u')\) is an idempotent or zero. For \(n=4\), \(R=1\) and \(\chi(u_j)=\omega^j\), so
+\(\chi(M_4(u_j,u_l))=\overline{\omega^{j+l}}=\omega^{-(j+l)}\).
+
+\paragraph{Proof of part (7).}
+\emph{Splitting.} For \(c\in\{0,\dots,7\}\) let \(g_c(e_i)=(-1)^{\operatorname{wt}(c\wedge i)}e_i\). By Lemma~\ref{lem:tower}(e),
+\(e_ie_j=\pm e_{i\oplus j}\), and
+\(\operatorname{wt}(c\wedge(i\oplus j))\equiv\operatorname{wt}(c\wedge i)+\operatorname{wt}(c\wedge j)\) modulo 2; so
+\(g_c\in G_2\). The mean \(\tfrac18\sum_cg_c\) maps \(e_0\) to \(e_0\) and \(e_i\) to \(0\) for \(i\ge1\), so
+\(\Pi=\tfrac18\sum_c(g_c\otimes1)\) is the projection of \(A_n\) onto \(C_n\) along \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\).
+A \(G_2\)-stable subspace \(W\) is mapped into itself by \(\Pi\), hence
+\(W=(W\cap C_n)\oplus\big(W\cap\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\big)\).
+\emph{Stable subspaces of \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\).} Each such subspace \(Z\) has the form
+\(\mathrm{Im}\,\mathbb O\otimes S\) with a subspace \(S\subset\mathbb R^m\); proof by induction on \(\dim Z\). Let \(Z\neq0\) and
+let \(Z_1\subset Z\) be a nonzero stable subspace of smallest dimension. The coordinate maps
+\(\pi_a\colon\sum_bp_b\otimes f_b\mapsto p_a\) commute with \(G_2\). Kernel and image of \(\pi_a|_{Z_1}\) are stable, so by the
+minimality of \(Z_1\) and by F2 each \(\pi_a|_{Z_1}\) is zero or bijective. Choose \(a\) with \(\varphi=\pi_a|_{Z_1}\)
+bijective. By F2, \(\pi_b\circ\varphi^{-1}=c_b\,\mathrm{id}\) with real \(c_b\) and \(c_a=1\), hence
+\(Z_1=\{\sum_bc_b\,p\otimes f_b\}=\mathrm{Im}\,\mathbb O\otimes c\) with \(c=\sum_bc_bf_b\neq0\). The inner product is
+\(G_2\)-invariant (Lemma~\ref{lem:tensor}(c)), so the orthogonal complement of \(Z_1\) in \(Z\) is stable, and by the hypothesis it is
+\(\mathrm{Im}\,\mathbb O\otimes S'\); then \(Z=\mathrm{Im}\,\mathbb O\otimes(\mathbb Rc+S')\).
+\emph{Two cases.} So \(W=1\otimes T\oplus\mathrm{Im}\,\mathbb O\otimes S\) with \(\dim T+7\dim S=8\) and \(f_0\in T\). Either
+\(\dim T=\dim S=1\), and \(W=O_v\) with \(S=\mathbb Rv\); or \(\dim T=8\) and \(S=0\), so \(W\subset C_n\) and \(m\ge8\), that is
+\(n\ge6\). Conversely every \(O_v\) and every subspace of \(C_n\) is \(G_2\)-stable, and \(G_2\) fixes \(C_n\) pointwise.
+\emph{The core.} By Lemma~\ref{lem:tensor}(d), \(C_n\) is a subalgebra isomorphic to \(A_{n-3}\). For \(n=6\) it has dimension 8 and
+is isomorphic to \(A_3=\mathbb O\); it is the only eight-dimensional subspace of itself. For \(n\ge7\), \(A_{n-3}\) contains
+\(A_4\) as a subalgebra with the same unit, since \(x\mapsto(x,0)\) is an injective homomorphism \(A_j\to A_{j+1}\). If
+\(Q\subset\mathbb O\) is a four-dimensional subalgebra with \(1\in Q\) that is closed under conjugation, then
+\(Q\times Q\subset A_4\) is an eight-dimensional subalgebra containing \(1\), by the doubling formula. For orthonormal imaginary
+\(p,q\) let \(s=pq=p\times q\); by Lemma~\ref{lem:cross}, \(s\) is imaginary of norm 1 and orthogonal to \(p\) and \(q\). By F1,
+\(ps=p(pq)=-q\) and \(sq=(pq)q=-p\), and orthogonal imaginary elements anticommute; so \(\mathrm{span}\{1,p,q,s\}\) is such a
+\(Q\). For \(p=e_1\) and \(q_\theta=\cos\theta\,e_2+\sin\theta\,e_4\), \(0\le\theta<\pi\), the product \(e_1q_\theta\) lies in
+\(\mathrm{span}\{e_3,e_5\}\), so \(Q_\theta\cap\mathrm{span}\{e_2,e_4\}=\mathbb Rq_\theta\), and the \(Q_\theta\) are pairwise
+different. This gives infinitely many eight-dimensional subalgebras with \(1\) in the core; they are \(G_2\)-stable because
+\(G_2\) fixes the core pointwise.
+
+\begin{remark}[complex solutions]\label{rem:complex}
+Over \(\mathbb C\) one can count the solutions of \(M_n(u,u)=u\) over \(\mathbb C\). On the complexification of \(\mathbb C_k\) there are
+\(m=2R\) characters \(\kappa_\tau\), \(i_j\mapsto\tau_ji\) with \(\tau\in\{\pm1\}^k\), and
+\(\kappa_\tau\circ\dagger=\kappa_{-\tau}\). Different characters are linearly independent, so the \(\kappa_\tau\) are linear
+coordinates on the complexification, and \(u\) is real iff \(\kappa_{-\tau}(u)=\overline{\kappa_\tau(u)}\) for all \(\tau\).
+With \(z=\kappa_\tau(u)\) and \(\tilde z=\kappa_{-\tau}(u)\) the equation reads \(\tilde z^{\,2}=z\), \(z^2=\tilde z\). Hence
+\(z^4=z\), \(z\in\{0,1,\omega,\bar\omega\}\) and \(\tilde z=z^2=\bar z\): four solutions for each of the \(R\) pairs, \(4^R\) in
+all, every one real and simple (the Jacobian determinant of a pair is \(1-4z\tilde z\in\{1,-3\}\)). \(4^R=2^m\) is the B\'ezout
+number of \(m\) quadrics in \(m\) unknowns, so no solution is lost at infinity (directly: the leading forms
+\(\tilde z^{\,2}\) and \(z^2\) vanish together only at \(0\)).
+
+
+\end{remark}
+\section{Theorem B: alternative elements of a doubling}\label{sec:moreno}
+\subsection{What is used}
+For (A) and (B): only the doubling formula, Lemma~\ref{lem:tower} and elementary linear algebra. The standard facts F1 and F2 of
+Section~\ref{sec:count}, Lemma~\ref{lem:cross} and the literature are not used there.
+
+\subsection{Notation}
+\(A_k\) (\(k\ge0\)) is the tower with \((a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)\) and \(\overline{(a,b)}=(\bar a,-b)\);
+\(\langle\cdot,\cdot\rangle\) is the Euclidean inner product in which the basis \(e_x\) is orthonormal, so
+\(\langle(a,b),(c,d)\rangle=\langle a,c\rangle+\langle b,d\rangle\). An element is \emph{real} if it lies in
+\(\mathbb R1\), and \emph{pure} if \(\bar x=-x\); by Lemma~\ref{lem:tower}(e) the pure elements are the span of the \(e_x\) with
+\(x\ne0\), that is \(1^\perp\), every \(x\) is \(\xi+x'\) with \(\xi\) real and \(x'\) pure, \(\bar x=\xi-x'\), and
+\(\bar x=x\) holds iff \(x\) is real. The conjugation changes signs of coordinates, so it is an isometry.
+\((x,y,z)=(xy)z-x(yz)\) is the associator, \(L_ax=ax\), \(R_ax=xa\), and \(S_{a,b}(x)=(a,x,b)\). An element \(x\) of \(A_k\)
+is an \emph{alternative element} if \((xx)y=x(xy)\) for all \(y\in A_k\). In \(A_k=A_{k-1}\times A_{k-1}\) (\(k\ge1\)) put
+\(u=(0,1)\), \(\tilde z=zu\) and \(D=\{(w_1,w_2):\ w_1,w_2\ \text{pure}\}=\{1,u\}^\perp\). Real multiples of \(1\) commute and
+associate with everything (Lemma~\ref{lem:tower}(a),(b)), so an associator vanishes if one entry is real.
+
+\begin{theoremB}[alternative elements of a doubling; (A) is Moreno's Theorem 3.3]\label{thm:B}
+Let \(n\ge3\).
+\begin{enumerate}
+\item[(A)] For pure \(a,b\in A_n\), the element \((a,b)\) is an alternative element of \(A_{n+1}\) iff \(a\) and \(b\) are
+alternative elements of \(A_n\) and are linearly dependent.
+\item[(B)] If \(a,b\in A_n\) are pure and \((a,x,b)=0\) for all \(x\in A_n\), then \(a\) and \(b\) are linearly dependent.
+\end{enumerate}
+
+\end{theoremB}
+
+\begin{lemma}[adjoints]\label{lem:adj}
+For all \(k\ge0\) and \(x,y,z\in A_k\):
+(a) \(\langle xy,z\rangle=\langle y,\bar xz\rangle=\langle x,z\bar y\rangle\);
+(b) for pure \(a\), \(L_a\) and \(R_a\) are skew-symmetric, and \(|ax|^2=-\langle x,a(ax)\rangle\);
+(c) for pure \(p,q\): \(p^2=-|p|^2\), \(pq+qp=-2\langle p,q\rangle\), the real part of \(pq\) is \(-\langle p,q\rangle\); so
+\(pq\) is pure iff \(p\perp q\), and then \(qp=-pq\).
+
+\end{lemma}
+\begin{proof}
+(a) Induction on \(k\); for \(k=0\) both sides are \(xyz\). Let \(x=(a,b)\), \(y=(c,d)\), \(z=(e,f)\) in \(A_{k+1}\). Then
+\(\langle xy,z\rangle=\langle ac,e\rangle-\langle\bar d\,b,e\rangle+\langle da,f\rangle+\langle b\,\bar c,f\rangle\) and
+\(\bar xz=(\bar a,-b)(e,f)=(\bar ae+\bar f\,b,\;f\bar a-b\,\bar e)\), so
+\(\langle y,\bar xz\rangle=\langle c,\bar ae\rangle+\langle c,\bar f\,b\rangle+\langle d,f\bar a\rangle-\langle d,b\,\bar e\rangle\).
+By the hypothesis for \(A_k\) and because the conjugation is an isometry with \(\overline{xy}=\bar y\,\bar x\)
+(Lemma~\ref{lem:tower}(c)):
+\(\langle ac,e\rangle=\langle c,\bar ae\rangle\);
+\(\langle\bar d\,b,e\rangle=\langle\bar d,e\bar b\rangle=\langle d,b\,\bar e\rangle\);
+\(\langle da,f\rangle=\langle d,f\bar a\rangle\);
+\(\langle b\,\bar c,f\rangle=\langle\bar c,\bar bf\rangle=\langle c,\bar f\,b\rangle\). This is the first equality. The second
+follows from it: \(\langle xy,z\rangle=\langle\bar y\,\bar x,\bar z\rangle=\langle\bar x,y\bar z\rangle=\langle x,z\bar y\rangle\).
+(b) By (a), \(\langle ax,y\rangle=\langle x,\bar ay\rangle=-\langle x,ay\rangle\) and
+\(\langle xa,y\rangle=\langle x,y\bar a\rangle=-\langle x,ya\rangle\); and \(|ax|^2=\langle ax,ax\rangle=-\langle x,a(ax)\rangle\).
+(c) \(p^2=-p\bar p=-|p|^2\) by Lemma~\ref{lem:tower}(d); hence \(pq+qp=(p+q)^2-p^2-q^2=-|p+q|^2+|p|^2+|q|^2=-2\langle p,q\rangle\).
+The real part of \(pq\) is \(\langle pq,1\rangle=\langle q,\bar p\rangle=-\langle p,q\rangle\) by (a). If \(p\perp q\), then
+\(qp=-pq\) by the second statement.
+
+\end{proof}
+\begin{lemma}[flexibility]\label{lem:flex}
+For all \(k\ge0\) and \(x,y,z\in A_k\): (a) \((xy)x=x(yx)\); (b) \((x,y,z)=-(z,y,x)\); (c) for pure \(b\) and all \(c\):
+\(b(bc)=(cb)b\).
+
+\end{lemma}
+\begin{proof}
+(b) follows from (a): \((x+z,y,x+z)=0\), \((x,y,x)=0\) and \((z,y,z)=0\), and the associator is trilinear. (c) follows from (b):
+\(0=(b,b,c)+(c,b,b)=(bb)c-b(bc)+(cb)b-c(bb)\), and \(bb=-|b|^2\) is real, so the first and the last term cancel.
+(a) Induction on \(k\); \(A_0=\mathbb R\) is associative. Assume (a), hence (b) and (c), for \(A_k\). As the associator
+vanishes if an entry is real, it suffices to take pure \(x,y\in A_{k+1}\): \(x=(a,b)\), \(y=(c,d)\) with pure \(a,c\in A_k\)
+and arbitrary \(b,d\in A_k\). Then \(xy=(ac-\bar d\,b,\;da-bc)\) and \(yx=(ca-\bar b\,d,\;bc-da)\). With
+\(\overline{bc-da}=-c\bar b+a\bar d\) and \(\overline{ca-\bar b\,d}=ac-\bar d\,b\):
+\[
+\begin{aligned}
+(xy)x&=\big((ac)a-(\bar d\,b)a-\bar b(da)+\bar b(bc),\;\;b(ac)-b(\bar d\,b)-(da)a+(bc)a\big),\\
+x(yx)&=\big(a(ca)-a(\bar b\,d)+(c\bar b)b-(a\bar d)b,\;\;(bc)a-(da)a+b(ac)-b(\bar d\,b)\big).
+\end{aligned}
+\]
+The second entries agree term by term. In the first entries \((ac)a=a(ca)\) by the hypothesis. Write \(b=\beta+b'\) with
+\(\beta\) real and \(b'\) pure. Then \(\bar b(bc)=\beta^2c-b'(b'c)\) and \((c\bar b)b=\beta^2c-(cb')b'\), and these agree by
+(c) for \(A_k\). It remains to show
+\[
+(\bar d\,b)a+\bar b(da)=a(\bar b\,d)+(a\bar d)b .\tag{\(*\)}
+\]
+Both sides are bilinear in \((b,d)\). Write \(d=\delta+d'\) likewise. For \(b=\beta\), \(d=\delta\) both sides are
+\(2\beta\delta a\). For \(b=\beta\), \(d=d'\): \(\beta(-d'a+d'a)=0=\beta(ad'-ad')\). For \(b=b'\), \(d=\delta\):
+\(\delta(b'a-b'a)=0=\delta(-ab'+ab')\). For \(b=b'\), \(d=d'\), \((*)\) reads
+\(-(d'b')a-b'(d'a)=-a(b'd')-(ad')b'\). By (b) for \(A_k\), \((b',d',a)+(a,d',b')=0\), that is
+\(b'(d'a)-(ad')b'=(b'd')a-a(d'b')\). So \((*)\) is equivalent to \((d'b')a-a(b'd')=-(b'd')a+a(d'b')\), that is to
+\((d'b'+b'd')a=a(d'b'+b'd')\), which holds because \(d'b'+b'd'\) is real (Lemma~\ref{lem:adj}(c)).
+
+\end{proof}
+\begin{lemma}[trace]\label{lem:trace}
+Let \(n\ge0\) and \(a\in A_n\). Then \(\sum_x|ae_x|^2=2^n|a|^2\), the sum over the basis. Hence
+\(\sum_j|av_j|^2=2^n|a|^2\) for every orthonormal basis \((v_j)\) of \(A_n\).
+
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:tower}(e), \(e_ye_x=\pm e_{y\oplus x}\), so \(R_{e_x}\) maps the orthonormal basis to an orthonormal basis up to
+signs (\(y\mapsto y\oplus x\) is a bijection) and is orthogonal. Hence \(|ae_x|=|a|\) for each of the \(2^n\) basis elements.
+The sum \(\sum_j|L_av_j|^2\) is the trace of \(L_a^{\mathsf T}L_a\) and does not depend on the orthonormal basis.
+
+\end{proof}
+\begin{lemma}[rules for \(u\)]\label{lem:u}
+Let \(k\ge1\), \(u=(0,1)\in A_k\). For all \(z\in A_k\) and all \(w,w'\in D\):
+(a) \(zu=(-z_2,z_1)\) and \(uz=(-\bar z_2,\bar z_1)\) for \(z=(z_1,z_2)\); \((zu)u=-z\); \(|zu|=|z|\);
+(b) \(zu=uz\) iff \(z\in\mathbb R1+\mathbb Ru\);
+(c) \((zu)w=-(zw)u\);
+(d) \(w(uz)=-u(wz)\);
+(e) \(wu=-uw\), \(wu\in D\), and \(w(w'u)=u(ww')\).
+
+\end{lemma}
+\begin{proof}
+(a) The doubling formula gives \((z_1,z_2)(0,1)=(-z_2,z_1)\) and \((0,1)(z_1,z_2)=(-\bar z_2,\bar z_1)\). Applying the first
+twice gives \((zu)u=(-z_1,-z_2)\). (b) By (a), \(zu=uz\) iff \(\bar z_1=z_1\) and \(\bar z_2=z_2\), that is iff \(z_1,z_2\) are
+real. (c) Let \(w=(w_1,w_2)\) with pure \(w_1,w_2\). Then
+\((zu)w=(-z_2,z_1)(w_1,w_2)=(-z_2w_1+w_2z_1,\;-w_2z_2-z_1w_1)\), and \(zw=(z_1w_1+w_2z_2,\;w_2z_1-z_2w_1)\), so
+\((zw)u=(-w_2z_1+z_2w_1,\;z_1w_1+w_2z_2)=-(zu)w\).
+(d) Conjugate (c): \(\overline{(zu)w}=\bar w(\bar u\,\bar z)=w(u\bar z)\) and \(\overline{(zw)u}=\bar u(\bar w\,\bar z)=u(w\bar z)\),
+as \(u\) and \(w\) are pure. So \(w(u\bar z)=-u(w\bar z)\) for all \(z\). (e) \(w\) and \(u\) are pure and orthogonal, so
+\(wu=-uw\) (Lemma~\ref{lem:adj}(c)); \(wu=(-w_2,w_1)\in D\) by (a). By (d) with \(z=w'\):
+\(w(w'u)=-w(uw')=u(ww')\).
+
+\end{proof}
+\begin{lemma}[the square of a left multiplication]\label{lem:sq}
+Let \(k\ge0\), let \(a,b\in A_k\) be pure, \(X=(a,b)\in A_{k+1}\), \(N=|a|^2+|b|^2\), \(\mathcal A=L_a^2+L_b^2\) and
+\(S=S_{a,b}\). Then for all \(c,d\in A_k\)
+\[
+X\big(X(c,d)\big)=\big(\mathcal A c+S\bar d,\;\mathcal A d-S\bar c\big),\qquad (XX)(c,d)=-N\,(c,d).
+\]
+Hence \(X\) is an alternative element of \(A_{k+1}\) iff \(\mathcal A=-N\,\mathrm{id}\) and \(S=0\).
+
+\end{lemma}
+\begin{proof}
+\(X\) is pure, so \(XX=-|X|^2=-N\) (Lemma~\ref{lem:adj}(c)). Further \(X(c,d)=(ac-\bar d\,b,\;da+b\bar c)\),
+\(\overline{da+b\bar c}=-a\bar d-cb\) and \(\overline{ac-\bar d\,b}=-\bar c\,a+bd\), so
+\[
+X\big(X(c,d)\big)=\big(a(ac)-a(\bar d\,b)+(a\bar d)b+(cb)b,\;\;(da)a+(b\bar c)a-b(\bar c\,a)+b(bd)\big).
+\]
+By Lemma~\ref{lem:flex}(c), \((cb)b=b(bc)\) and \((da)a=a(ad)\). The first entry is
+\(\mathcal Ac+(a,\bar d,b)\). The second is \(\mathcal Ad+(b,\bar c,a)=\mathcal Ad-(a,\bar c,b)\) by Lemma~\ref{lem:flex}(b).
+\(X\) is alternative iff \(\mathcal Ac+S\bar d=-Nc\) and \(\mathcal Ad-S\bar c=-Nd\) for all \(c,d\). With \(d=0\) this gives
+\(\mathcal A=-N\) and \(S\bar c=0\) for all \(c\), so \(S=0\); the converse is clear.
+
+\end{proof}
+\paragraph{Proof of (B).}
+Let \(n\ge3\), and let \(a_0,b_0\in A_n\) be pure and linearly independent with \(S_{a_0,b_0}=0\); a contradiction is derived.
+\emph{Reduction.} Let \(V=\mathrm{span}\{a_0,b_0\}\). By Lemma~\ref{lem:flex}(a),(b), \(S_{v,v}=0\) and \(S_{w,v}=-S_{v,w}\) for all
+\(v,w\), and \(S_{v,w}\) is bilinear in \((v,w)\); so \(S_{v,w}=0\) for all \(v,w\in V\). \(V\) consists of pure elements and
+has dimension 2, so there is \(a\in V\) with \(a\perp u\) and \(|a|=1\); then \(a\in D\). Let \(b\in V\) with \(b\perp a\) and
+\(|b|=1\), and write \(b=b'+qu\) with \(q=\langle b,u\rangle\); then \(b'\in D\), as \(b\) is pure and \(b'\perp u\). So
+\[
+(a,x,b)=0\ \text{for all }x\in A_n,\qquad a\in D,\ |a|=1,\ b\perp a,\ |b|=1 .
+\]
+\emph{The form of \(b\).} By Lemma~\ref{lem:u}(c),(e), \((a,u,b')=(au)b'-a(ub')=-(ab')u+a(b'u)=-(ab')u+u(ab')\), and by
+Lemma~\ref{lem:u}(a), \((a,u,u)=(au)u-a(uu)=-a+a=0\) (\(uu=-1\) as \(u\) is a pure unit vector). So
+\(0=(a,u,b)=u(ab')-(ab')u\), and by Lemma~\ref{lem:u}(b), \(ab'=r+su\) with real \(r,s\). The real part is
+\(r=-\langle a,b'\rangle=-\langle a,b\rangle+q\langle a,u\rangle=0\) (Lemma~\ref{lem:adj}(c)). By Lemma~\ref{lem:u}(e),
+\(a(au)=u(aa)=-u\). Hence \(ab=ab'+q\,au=su+q\tilde a\) and \(a(ab)=s\tilde a+q\,a(au)=s\tilde a-qu\). On the other hand
+\(0=(a,a,b)=(aa)b-a(ab)=-b-a(ab)\). So
+\[
+b=-s\tilde a+qu,\qquad s^2+q^2=1 ;
+\]
+for the norm note \(|\tilde a|=|a|=1\) (Lemma~\ref{lem:u}(a)) and \(\langle\tilde a,u\rangle=\langle au,u\rangle
+=\langle a,u\bar u\rangle=\langle a,1\rangle=0\) (Lemma~\ref{lem:adj}(a)).
+\emph{The space \(H\).} Let \(H=\mathrm{span}\{1,a,\tilde a,u\}\). These four vectors are orthonormal: \(a\) is pure and
+orthogonal to \(u\); \(\langle\tilde a,1\rangle=\langle a,\bar u\rangle=0\), \(\langle\tilde a,u\rangle=0\) as shown, and
+\(\langle\tilde a,a\rangle=\langle au,a\rangle=\langle u,\bar aa\rangle=\langle u,1\rangle=0\). And
+\(a1=a\), \(aa=-1\), \(a\tilde a=-u\), \(au=\tilde a\), all of norm 1.
+\emph{Associators on \(H^\perp\).} Let \(x\in H^\perp\). Then \(x\in D\), \(x\perp a\) and \(x\perp\tilde a\). So \(ax\) is
+pure and \(xa=-ax\) (Lemma~\ref{lem:adj}(c)), and \(\langle ax,u\rangle=\langle x,\bar au\rangle=-\langle x,\tilde a\rangle=0\);
+hence \(ax\in D\) and \((ax)u=-u(ax)\) (Lemma~\ref{lem:u}(e)). By Lemma~\ref{lem:u}(e) with \((w,w')=(a,x)\): \(a(xu)=u(ax)\). So
+\[
+(a,x,u)=(ax)u-a(xu)=-2\,u(ax).
+\]
+By Lemma~\ref{lem:u}(e) with \((w,w')=(ax,a)\) and flexibility, \((ax)\tilde a=u((ax)a)=u(a(xa))=-u(a(ax))\). By
+Lemma~\ref{lem:u}(e) with \((w,w')=(x,a)\), \(x\tilde a=u(xa)=-u(ax)\), and by Lemma~\ref{lem:u}(d) with \(w=a\), \(z=ax\):
+\(a(x\tilde a)=-a(u(ax))=u(a(ax))\). So
+\[
+(a,x,\tilde a)=(ax)\tilde a-a(x\tilde a)=-2\,u(a(ax)).
+\]
+\emph{Conclusion.} For \(x\in H^\perp\):
+\(0=(a,x,b)=-s(a,x,\tilde a)+q(a,x,u)=2u\big(s\,a(ax)-q\,ax\big)\). Left multiplication by \(u\) is injective
+(\(u(uz)=-z\): by Lemma~\ref{lem:u}(a), \(u(uz)=u(-\bar z_2,\bar z_1)=(-z_1,-z_2)\)). So \(s\,a(ax)=q\,ax\). Taking the inner
+product with \(ax\) and using that \(L_a\) is skew (Lemma~\ref{lem:adj}(b)), so \(\langle a(ax),ax\rangle=0\), gives
+\(q\,|ax|^2=0\). If \(q\ne0\), then \(ax=0\).
+If \(q=0\), then \(s\ne0\) and \(a(ax)=0\), so \(|ax|^2=-\langle x,a(ax)\rangle=0\). In both cases
+\[
+ax=0\quad\text{for all }x\in H^\perp .
+\]
+Take an orthonormal basis of \(A_n\) consisting of \(1,a,\tilde a,u\) and an orthonormal basis of \(H^\perp\). Then
+\(\sum_j|av_j|^2=4\). By Lemma~\ref{lem:trace} the sum is \(2^n\ge8\). This is a contradiction, and (B) is proved.
+
+\paragraph{Proof of (A).}
+Let \(a,b\in A_n\) be pure, \(n\ge3\), and use Lemma~\ref{lem:sq} with \(k=n\). Note first that a pure \(c\) is an alternative
+element iff \(L_c^2=-|c|^2\,\mathrm{id}\), because \(cc=-|c|^2\).
+Let \((a,b)\) be alternative. Then \(S_{a,b}=0\), so \(a\) and \(b\) are linearly dependent by (B). If \(a\ne0\), then
+\(b=\lambda a\) with real \(\lambda\), and \(\mathcal A=(1+\lambda^2)L_a^2=-(1+\lambda^2)|a|^2\) gives \(L_a^2=-|a|^2\); so
+\(a\) is alternative, and so is \(b\) (\(L_b^2=\lambda^2L_a^2=-|b|^2\)). If \(a=0\), then \(L_b^2=\mathcal A=-|b|^2\), so \(b\)
+is alternative, and \(0\) is alternative.
+Conversely let \(a,b\) be alternative and linearly dependent. Then one of them is a real multiple of the other, and
+\(S_{a,b}=0\) by Lemma~\ref{lem:flex}(a) (\(S_{a,\lambda a}=\lambda S_{a,a}=0\), \(S_{\lambda b,b}=0\)). And
+\(\mathcal A=L_a^2+L_b^2=-|a|^2-|b|^2=-N\). By Lemma~\ref{lem:sq}, \((a,b)\) is alternative.
+
+
+\section{Theorem C: kinds of copies}\label{sec:kinds}
+The conventions and the notation of Sections~\ref{sec:conv} and~\ref{sec:count} are used without
+change: the tower \(A_j\) (\(j\ge0\)) with the doubling formula \((a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)\) and
+\(\overline{(a,b)}=(\bar a,-b)\), the basis \(e_x\), the notation \(x\otimes v\), the core \(C_n\), the spaces \(O_v\), the
+group \(G_2\), \(m=2^{n-3}\), \(R=2^{n-4}\), the multicomplex numbers \(\mathbb C_l\) (\(l\ge0\), with
+\(\mathbb C_0=\mathbb R\)) with the basis \(i^a\) and the units
+\(i_j\), the map \(\dagger\), the characters \(\chi_\sigma\), \(\omega=e^{2\pi i/3}\) and the direction product \(M_n\).
+The parts of Theorem~A and Lemmas~\ref{lem:tower}--\ref{lem:one} are used.
+Throughout \(n\ge4\), \(k=n-3\), \(d=k-1\), so that \(m=2^k\) and \(R=2^d\), and \(\mathbb R^m\) is identified with
+\(\mathbb C_k\) by \(f_a\leftrightarrow i^a\). \(Q=\{\pm1\}^d\) is the set of the sign lists
+\(\sigma=(\sigma_2,\dots,\sigma_k)\) that index the characters, and \(\sigma_1=1\) is put for every \(\sigma\in Q\).
+Some letters have two roles, which the context separates: \(A_j\) is an algebra of the tower and \(A\) an affine function;
+\(d=k-1\), while \(d\) is also an entry in the doubling formula, as is \(b\), which is also the index \(b=t-3\); \(T\) is the
+group of the translations and \(T_S\) a stabilizer in it, while \(T_1\), \(T_2\) are sums; \(S\) is a support and
+\(S_3\) the symmetric group, while \(S_+\), \(S_-\) are sums; \(a\) is an entry in the doubling formula, while
+\(a_1,\dots,a_k\) are the coefficients of an affine function; \(l\) is the index in \(\mathbb C_l\), while \(\ell\) is an
+octonion in the proof of part (5); \(t\) is a
+level in \(\varepsilon_t\), \(\psi_t\) and a phase function in \((S,t)\); \(u\) is an idempotent, the element \((0,1)\) in
+Lemmas~\ref{lem:double} and~\ref{lem:brown}, and the variable of the polynomial in part (4); \(\kappa_b\) is a map, while \(\kappa\) is an
+index of summation in \(S_-\).
+
+\emph{Tuples.} Let \(\mathbb T_0=\{0,1,\omega,\bar\omega\}^Q\) and \(\mathbb T=\mathbb T_0\setminus\{0\}\). By part (4) of Theorem~A the copies, the idempotents \(u\) of \(M_n\) and the tuples \(z=\chi(u)\in\mathbb T\) correspond bijectively. For
+\(z\in\mathbb T_0\) the \emph{support} is \(S=\{\sigma:\ z_\sigma\neq0\}\), \(r=|S|\), and the \emph{phase function} is the map
+\(t\colon S\to\mathbb Z_3\) with \(z_\sigma=\omega^{t(\sigma)}\); the tuple is written \((S,t)\). A function
+\(A\colon Q\to\mathbb Z_3\) is \emph{affine} if \(A(\sigma)=a_1+\sum_{j=2}^ka_j\sigma_j\) modulo 3 with
+\(a=(a_1,\dots,a_k)\in\mathbb Z_3^k\). For \(B\subset\{2,\dots,k\}\) the \emph{translation} \(\tau_B\colon Q\to Q\) changes
+the sign of the coordinates \(\sigma_j\) with \(j\in B\) and keeps the others; \(\tau_b=\tau_{\{b\}}\), \(-\sigma=\tau_{\{2,\dots,k\}}\sigma\), and
+\(T=\{\tau_B\}\) is an elementary abelian 2-group of order \(2^d\) (\(\tau_B\tau_{B'}=\tau_{B\triangle B'}\),
+\(\tau_B^2=\mathrm{id}\)) that acts simply transitively on \(Q\). For \(w\in\mathbb C\) put
+\(w^{[1]}=w\) and \(w^{[-1]}=\bar w\).
+
+\emph{Brown's maps.} For \(a\in A_j\) let \(\mathrm{Re}\,a=\langle a,1\rangle\,1\) and \(\mathrm{Im}\,a=a-\mathrm{Re}\,a\). For
+\(t\ge1\) and \((a,b)\in A_t=A_{t-1}\oplus A_{t-1}\) let
+\[
+\varepsilon_t(a,b)=(a,-b),\qquad
+\psi_t(a,b)=\Big(\mathrm{Re}\,a-\tfrac12\,\mathrm{Im}\,a+\tfrac{\sqrt3}2\,\mathrm{Im}\,b,\;
+\mathrm{Re}\,b-\tfrac{\sqrt3}2\,\mathrm{Im}\,a-\tfrac12\,\mathrm{Im}\,b\Big)
+\]
+(R.~B.~Brown, On generalized Cayley--Dickson algebras, Pacific J.\ Math.\ 20 (1967), 415--422, p.~417; the formula for
+\(\psi_t\) is \(\psi(a+bu)=\tfrac14[a+3\bar a+\sqrt3(b-\bar b)]+\tfrac14[b+3\bar b-\sqrt3(a-\bar a)]u\), the form in which
+N.~Gresnigt, L.~Gourlay and A.~Varma, arXiv:2306.13098, eq.~(44), give Brown's map, written here with real and imaginary parts.
+That the maps are automorphisms is proved below and not taken from the sources). For a linear map \(\theta\) of \(A_j\) let \(\theta\oplus\theta\) be the map \((a,b)\mapsto(\theta a,\theta b)\) of
+\(A_{j+1}\), and for \(n\ge t\) let \(\theta^{(n)}\) be the map of \(A_n\) obtained from \(\theta\) on \(A_t\) by \(n-t\) such
+steps (the \emph{lift}). \(\Sigma_n\) is the group generated by the lifts \(\varepsilon_t^{(n)}\) and \(\psi_t^{(n)}\) with
+\(4\le t\le n\). A \emph{kind} of copies is an orbit of \(\Sigma_n\) on the set of copies of \(A_n\).
+
+
+\begin{theoremC}[kinds of copies in the Cayley--Dickson tower, all \(n\ge4\)]\label{thm:C}
+\emph{(1) Symmetries.} For every \(t\ge1\), \(\varepsilon_t\) and \(\psi_t\) are automorphisms of the algebra \(A_t\) that
+commute with the conjugation, with \(\varepsilon_t^2=1\), \(\psi_t^3=1\) and
+\(\varepsilon_t\psi_t\varepsilon_t=\psi_t^{-1}\). \(\varepsilon_t\) has order 2, and for \(t\ge2\) \(\psi_t\) has order 3
+(\(\psi_1\) is the identity). Their lifts are automorphisms of \(A_n\) with the same relations and the same orders. For
+\(4\le t\le n\) and \(b=t-3\) the lifts commute with \(g\otimes1\) for every \(g\in G_2\), and for
+\(p\in\mathrm{Im}\,\mathbb O\) and \(v\in\mathbb R^m=\mathbb C_k\)
+\[
+\varepsilon_t^{(n)}(p\otimes v)=p\otimes\kappa_b(v),\qquad \psi_t^{(n)}(p\otimes v)=p\otimes\bar\zeta_b\,v ,
+\]
+where \(\kappa_b\) is the automorphism of \(\mathbb C_k\) with \(i_b\mapsto-i_b\) and \(i_j\mapsto i_j\) for \(j\neq b\), and
+\(\bar\zeta_b=-\tfrac12-\tfrac{\sqrt3}2\,i_b\).
+
+\emph{(2) Action on the tuples.} Every \(g\in\Sigma_n\) maps copies to copies. On the tuples the generators act by
+\[
+\begin{aligned}
+\psi_4^{(n)}&\colon z_\sigma\mapsto\bar\omega\,z_\sigma, &
+\psi_{b+3}^{(n)}&\colon z_\sigma\mapsto\omega^{-\sigma_b}z_\sigma\quad(b\ge2),\\
+\varepsilon_4^{(n)}&\colon z_\sigma\mapsto\overline{z_{-\sigma}}, &
+\varepsilon_{b+3}^{(n)}&\colon z_\sigma\mapsto z_{\tau_b\sigma}\quad(b\ge2),
+\end{aligned}
+\]
+where the right-hand sides are the components with index \(\sigma\) of the image tuple. For \(s\in\{\pm1\}\), \(\tau\in T\)
+and an affine \(A\) let \(\gamma(s,\tau,A)\) be the map of \(\mathbb T_0\) with
+\[
+\big(\gamma(s,\tau,A)z\big)_\sigma=\big(z_{\tau\sigma}\big)^{[s]}\,\omega^{A(\sigma)},\qquad\text{that is}\qquad
+(S,t)\mapsto\big(\tau S,\ s\cdot(t\circ\tau)+A|_{\tau S}\big).
+\]
+These maps form a group \(\Gamma_k\) of order \(2\cdot2^d\cdot3^k=6^k\), and the action of \(\Sigma_n\) on the copies is an
+isomorphism of \(\Sigma_n\) onto \(\Gamma_k\); in particular it is faithful. \(\Sigma_n\) is isomorphic to \(S_3^{\,k}\).
+
+\emph{(3) Criterion.} Two copies \((S,t)\) and \((S',t')\) are of the same kind iff there are a translation \(\tau\in T\) and
+a sign \(s\) such that \(S'=\tau S\) and \(t'-s\cdot(t\circ\tau)\) is the restriction to \(S'\) of an affine function. So a
+kind is determined by the position of the support up to translation and by the non-affine part of the phases up to the sign
+and up to the translations that keep the support. No kind mixes \(r\).
+
+\emph{(4) Number of kinds.} Let \(N_\nu(v)\) be the number of sign lists in \(\{\pm1\}^\nu\) whose sum is congruent to \(v\)
+modulo 3 (\(N_0(0)=1\), \(N_0(\pm1)=0\)), and for \(d'\ge0\) let
+\[
+U(d',x)=\sum_{\nu=0}^{d'}\binom{d'}{\nu}2^\nu\sum_{v\in\mathbb Z_3}x^{\,2^{d'-\nu}N_\nu(v)} .
+\]
+Then the number of kinds of copies of \(A_n\) is
+\[
+N(n)=6^{-k}\,\big(T_1+T_2+S_++S_-\big)-1
+\]
+with
+\[
+\begin{aligned}
+T_1&=U(d,4), \qquad T_2=3^k\,2^R,\\
+S_+&=\sum_{\beta=1}^{d}\binom d\beta\,3^\beta\,U\big(d-\beta,\;4^{\,2^{\beta-1}}\big),\\
+S_-&=\sum_{\beta=1}^{d}\binom d\beta\,3^{\,d+1-\beta}\sum_{\kappa=0}^{\beta}\binom\beta\kappa\,2^\kappa\,
+4^{\,2^{d-\kappa-1}N_\kappa(0)} .
+\end{aligned}
+\]
+If one replaces the base \(4\) of the powers by \(1+3u\) in \(T_1\) (so that \(T_1=U(d,1+3u)\)), the base \(2\) by \(1+u\) in
+\(T_2\) (so that \(T_2=3^k(1+u)^R\)) and the base \(4\) of the powers by \(1+3u^2\) in \(S_+\) and \(S_-\) (so that the second
+argument of \(U\) in \(S_+\) is \((1+3u^2)^{2^{\beta-1}}\) and the power in \(S_-\) is
+\((1+3u^2)^{2^{d-\kappa-1}N_\kappa(0)}\)), the sum becomes a polynomial in \(u\), and for \(r\ge1\) its coefficient of \(u^r\),
+divided by \(6^k\), is the number of kinds with \(r\) nonzero components.
+
+\emph{(5) Special kinds.} The copies with \(r=1\) form one kind, of \(3R\) copies. For \(d\ge1\) the copies with \(r=2\) form
+exactly \(2^d-1\) kinds, each of \(9\cdot2^{d-1}\) copies, one for each nonempty set \(D\subset\{2,\dots,k\}\) of coordinates
+in which the two points of the support differ. The kind of the standard copy \(O_{f_0}\) consists of the \(3^k\) copies with
+full support \(S=Q\) and affine phase function. By Theorem~B (Moreno's Theorem~3.3) these are exactly the copies all of whose elements are alternative elements of \(A_n\).
+
+\emph{(6) Full automorphism group.} The kinds are exactly the orbits of the copies under the full automorphism group of
+\(A_n\) (by Theorem~D(C) in Section~\ref{sec:aut}).
+\end{theoremC}
+
+\subsection{Evaluation of part (4)}
+With \(N_0=(1,0,0)\), \(N_1=(0,1,1)\), \(N_2=(2,1,1)\), \(N_3=(2,3,3)\), \(N_4=(6,5,5)\) for \(v=(0,1,2)\):
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\(n\) & \(k\) & \(T_1\) & \(T_2\) & \(S_+\) & \(S_-\) & \(N(n)\) & kinds with \(r=R\)\\\hline
+4 & 1 & 6 & 6 & 0 & 0 & 1 & 1\\
+5 & 2 & 36 & 36 & 18 & 18 & 2 & 1\\
+6 & 3 & 486 & 432 & 378 & 432 & 7 & 2\\
+7 & 4 & 73\,224 & 20\,736 & 20\,088 & 31\,104 & 111 & 16\\
+8 & 5 & 4\,297\,969\,674 & 15\,925\,248 & 17\,088\,246 & 34\,712\,064 & 561\,431 & 6194
+\end{tabular}
+\end{center}
+For \(n=7\) the kinds with \(r=1,\dots,8\) number \(1,7,7,20,14,32,14,16\). The rows \(n=7\) and \(n=8\) were derived by hand from the formula and recorded before any direct computation on
+level 7; the direct computation (Section~\ref{sec:checks}) agrees.
+
+
+\subsection{What is used}
+Theorem~A with its lemmas (Section~\ref{sec:count}), the doubling formula, and the lemma of
+Cauchy and Frobenius (Burnside's lemma): a finite group \(\Gamma\) acting on a finite set has
+\(|\Gamma|^{-1}\sum_{\gamma\in\Gamma}|\mathrm{Fix}(\gamma)|\) orbits. Brown's maps are written out, and that they are
+automorphisms is proved here (Lemma~\ref{lem:brown}), not taken from Brown. The last sentence of part (5) uses Theorem~B
+(Section~\ref{sec:moreno}) and the standard fact F1; part (6) uses Theorem~D (Section~\ref{sec:aut}). Parts (1) to (4) and the
+first three sentences of part (5) use neither.
+
+\subsection{Lemmas}
+\begin{lemma}[one doubling]\label{lem:double}
+Let \(t\ge1\), \(u=(0,1)\in A_t\), \(\mathbb C_u=\mathrm{span}\{1,u\}\) and
+\(P=\{(p',p''):\ p',p''\in\mathrm{Im}\,A_{t-1}\}\). For \(p\in\mathrm{Im}\,A_{t-1}\) and \(z=z_0+z_1u\in\mathbb C_u\)
+(\(z_0,z_1\in\mathbb R\)) put \([p;z]=(z_0p,\,z_1p)\in P\).
+(a) \(u^2=-1\); \(\mathbb C_u\) is a subalgebra, and \(z_0+z_1u\mapsto z_0+z_1i\) is an isomorphism onto \(\mathbb C\) under
+which the conjugation of \(A_t\) is the complex conjugation \(z\mapsto\bar z\). \(A_t=\mathbb C_u\oplus P\), the elements
+\([p;z]\) span \(P\), and \(\bar x=-x\) for \(x\in P\).
+(b) For \(p,q\in\mathrm{Im}\,A_{t-1}\) let \(p\wedge q=\tfrac12(pq-qp)\). Then \(p\wedge q\in\mathrm{Im}\,A_{t-1}\),
+\(pq=-\langle p,q\rangle+p\wedge q\), and for \(z,w\in\mathbb C_u\)
+\[
+[p;z]\,[q;w]=-\langle p,q\rangle\,\bar zw+[p\wedge q;\,\overline{zw}],\qquad
+z\,[q;w]=[q;\,\bar zw],\qquad [p;z]\,w=[p;\,zw].
+\]
+
+\end{lemma}
+\begin{proof}
+(a) An element \(z_0+z_1u\) is the pair \((z_01,z_11)\). By the doubling formula
+\((z_0,z_1)(w_0,w_1)=(z_0w_0-z_1w_1,\;z_0w_1+z_1w_0)\) for real entries, in particular \(u^2=-1\), and
+\(\overline{(z_0,z_1)}=(z_0,-z_1)\). As \(A_{t-1}=\mathbb R1\oplus\mathrm{Im}\,A_{t-1}\), \(A_t=\mathbb C_u\oplus P\);
+\([p;1]=(p,0)\) and \([p;u]=(0,p)\) span \(P\); and \(\overline{(p',p'')}=(\bar p',-p'')=-(p',p'')\).
+(b) An imaginary \(p\) has \(\bar p=-p\) by Lemma~\ref{lem:tower}(e), so \(p^2=-p\bar p=-|p|^2\) by Lemma~\ref{lem:tower}(d), and
+\(pq+qp=(p+q)^2-p^2-q^2=-2\langle p,q\rangle\); by
+Lemma~\ref{lem:tower}(c), \(\overline{pq}=\bar q\,\bar p=qp\), so \(pq-qp\) is imaginary. Hence
+\(pq=-\langle p,q\rangle+p\wedge q\) and \(qp=-\langle p,q\rangle-p\wedge q\). With \(\bar q=-q\) the doubling formula gives
+\[
+\begin{aligned}
+[p;z][q;w]&=(z_0p,z_1p)(w_0q,w_1q)=\big(z_0w_0\,pq+z_1w_1\,qp,\;z_0w_1\,qp-z_1w_0\,pq\big)\\
+&=-\langle p,q\rangle\big(z_0w_0+z_1w_1,\;z_0w_1-z_1w_0\big)
++\big((z_0w_0-z_1w_1)\,p\wedge q,\;-(z_0w_1+z_1w_0)\,p\wedge q\big),
+\end{aligned}
+\]
+and \(\bar zw=(z_0w_0+z_1w_1)+(z_0w_1-z_1w_0)u\), \(\overline{zw}=(z_0w_0-z_1w_1)-(z_0w_1+z_1w_0)u\). In the same way
+\[
+\begin{aligned}
+(z_0,z_1)(w_0q,w_1q)&=\big(z_0w_0q+z_1w_1q,\;z_0w_1q-z_1w_0q\big)=[q;\bar zw],\\
+(z_0p,z_1p)(w_0,w_1)&=\big((z_0w_0-z_1w_1)p,\;(z_0w_1+z_1w_0)p\big)=[p;zw].
+\end{aligned}
+\]
+
+\end{proof}
+\begin{lemma}[Brown's maps]\label{lem:brown}
+Let \(t\ge1\), and in \(\mathbb C_u\subset A_t\) let \(\zeta=-\tfrac12+\tfrac{\sqrt3}2u\), so that
+\(\bar\zeta=-\tfrac12-\tfrac{\sqrt3}2u\), \(\zeta\bar\zeta=1\), \(\zeta^2=\bar\zeta\) and \(\zeta^3=1\).
+(a) For \(z\in\mathbb C_u\) and \(p\in\mathrm{Im}\,A_{t-1}\): \(\varepsilon_t(z)=\bar z\),
+\(\varepsilon_t[p;z]=[p;\bar z]\), \(\psi_t(z)=z\) and \(\psi_t[p;z]=[p;z\bar\zeta]\).
+(b) \(\varepsilon_t\) and \(\psi_t\) are automorphisms of the algebra \(A_t\) that commute with the conjugation;
+\(\varepsilon_t^2=1\), \(\psi_t^3=1\) and \(\varepsilon_t\psi_t\varepsilon_t=\psi_t^{-1}\). \(\varepsilon_t\neq1\); \(\psi_1=1\),
+and \(\psi_t\neq1\) for \(t\ge2\). So \(\varepsilon_t\) has order 2, and \(\psi_t\) has order 3 for \(t\ge2\).
+(c) If \(\theta\) is an automorphism of \(A_j\) that commutes with the conjugation, so is \(\theta\oplus\theta\) for
+\(A_{j+1}\), and \((\theta_1\theta_2)\oplus(\theta_1\theta_2)=(\theta_1\oplus\theta_1)(\theta_2\oplus\theta_2)\); the map
+\(\theta\mapsto\theta\oplus\theta\) is injective. Hence for every level \(n\ge t\) (for this statement levels \(n<4\) are allowed) the lifts \(\varepsilon_t^{(n)}\) and
+\(\psi_t^{(n)}\) are automorphisms of \(A_n\) that commute with the conjugation, satisfy the relations of (b) and have the orders of
+\(\varepsilon_t\) and \(\psi_t\).
+
+\end{lemma}
+\begin{proof}
+(a) \(\varepsilon_t(z_0,z_1)=(z_0,-z_1)\) and \(\varepsilon_t(z_0p,z_1p)=(z_0p,-z_1p)\). For \((a,b)=(z_01,z_11)\) the
+imaginary parts vanish, so \(\psi_t\) fixes it. For \((a,b)=(z_0p,z_1p)\) the real parts vanish and
+\[
+\psi_t(z_0p,z_1p)=\Big(\big(-\tfrac12z_0+\tfrac{\sqrt3}2z_1\big)p,\;\big(-\tfrac{\sqrt3}2z_0-\tfrac12z_1\big)p\Big)
+=[p;\,z\bar\zeta],
+\]
+because \((z_0+z_1u)(-\tfrac12-\tfrac{\sqrt3}2u)=(-\tfrac12z_0+\tfrac{\sqrt3}2z_1)+(-\tfrac{\sqrt3}2z_0-\tfrac12z_1)u\).
+(b) For \(\varepsilon_t\): \((a,-b)(c,-d)=(ac-\bar d\,b,\;-(da+b\,\bar c))\) by the doubling formula,
+\(\varepsilon_t^2=1\), and \(\varepsilon_t\overline{(a,b)}=(\bar a,b)=\overline{\varepsilon_t(a,b)}\). For \(\psi_t\): by
+Lemma~\ref{lem:double}(a) and bilinearity it is enough to check \(\psi_t(xy)=\psi_t(x)\psi_t(y)\) when each of \(x,y\) lies in
+\(\mathbb C_u\) or has the form \([p;z]\). By (a) and Lemma~\ref{lem:double}(b):
+\[
+\begin{aligned}
+\psi_t[p;z]\,\psi_t[q;w]&=[p;z\bar\zeta][q;w\bar\zeta]
+=-\langle p,q\rangle\,\bar z\zeta\,w\bar\zeta+[p\wedge q;\,\overline{zw}\,\zeta^2]
+=-\langle p,q\rangle\,\bar zw+[p\wedge q;\,\overline{zw}\,\bar\zeta]=\psi_t\big([p;z][q;w]\big),\\
+\psi_t(z)\,\psi_t[q;w]&=z\,[q;w\bar\zeta]=[q;\bar zw\bar\zeta]=\psi_t\big(z[q;w]\big),\\
+\psi_t[p;z]\,\psi_t(w)&=[p;z\bar\zeta]\,w=[p;zw\bar\zeta]=\psi_t\big([p;z]w\big),
+\end{aligned}
+\]
+and on \(\mathbb C_u\) the map \(\psi_t\) is the identity. Here \(\overline{z\bar\zeta}=\bar z\zeta\),
+\(\overline{z\bar\zeta\,w\bar\zeta}=\overline{zw}\,\zeta^2\), \(\zeta\bar\zeta=1\) and \(\zeta^2=\bar\zeta\) were used, and
+that \(\mathbb C_u\) is commutative. By (a), \(\psi_t^3[p;z]=[p;z\bar\zeta^3]=[p;z]\), so \(\psi_t^3=1\) and \(\psi_t\) is
+bijective. \(\psi_t\) fixes \(\mathbb C_u\) pointwise and maps \(P\) to \(P\), and the conjugation is the complex conjugation
+on \(\mathbb C_u\) and \(-1\) on \(P\); so \(\psi_t\) commutes with it. Finally
+\(\varepsilon_t\psi_t\varepsilon_t[p;z]=\varepsilon_t[p;\bar z\bar\zeta]=[p;z\zeta]\), and \(\psi_t[p;z\zeta]=[p;z]\); on
+\(\mathbb C_u\) both \(\varepsilon_t\psi_t\varepsilon_t\) and \(\psi_t^{-1}\) are the identity. \emph{Orders.}
+\(\varepsilon_t(u)=-u\neq u\), so \(\varepsilon_t\neq1\). For \(t=1\), \(\mathrm{Im}\,A_0=0\) and \(A_1=\mathbb C_u\), so
+\(\psi_1=1\). For \(t\ge2\) there is a \(p\neq0\) in \(\mathrm{Im}\,A_{t-1}\), and
+\(\psi_t[p;1]=[p;\bar\zeta]=(-\tfrac12p,-\tfrac{\sqrt3}2p)\neq(p,0)=[p;1]\); so \(\psi_t\neq1\), and with \(\psi_t^3=1\) its
+order is 3.
+(c) The first sentence is shown in the proof of Lemma~\ref{lem:tensor}(c); the multiplicativity of \(\theta\mapsto\theta\oplus\theta\)
+is clear, \(\theta\oplus\theta\) is bijective with \(\theta\), and \(\theta\oplus\theta\) determines \(\theta\) by its action
+on the pairs \((a,0)\). An injective homomorphism preserves relations and orders.
+
+\end{proof}
+\begin{lemma}[tensor form]\label{lem:tensorform}
+Let \(1\le b\le k\). Let \(\kappa_b\) be the linear map of \(\mathbb C_k\) with \(\kappa_b(i^a)=-i^a\) if \(b\in a\) and
+\(\kappa_b(i^a)=i^a\) otherwise, let \(\zeta_b=-\tfrac12+\tfrac{\sqrt3}2i_b\) and \(\bar\zeta_b=-\tfrac12-\tfrac{\sqrt3}2i_b\)
+in \(\mathbb C_k\), and let \(\mu_b\) be the multiplication by \(\bar\zeta_b\).
+(a) \(\kappa_b\) is an automorphism of the algebra \(\mathbb C_k\) that commutes with \(\dagger\);
+\(\kappa_b(i_b)=-i_b\), \(\kappa_b(i_j)=i_j\) for \(j\neq b\). \(\zeta_b\bar\zeta_b=1\), \(\bar\zeta_b^{\,2}=\zeta_b\),
+\(\bar\zeta_b^{\,3}=1\), \(\zeta_b^\dagger=\bar\zeta_b\) and \(\kappa_b(\bar\zeta_b)=\zeta_b\). So \(\kappa_b^2=1\),
+\(\mu_b^3=1\) and \(\kappa_b\mu_b\kappa_b=\mu_b^{-1}\); and for \(b\neq b'\) each of \(\kappa_b,\mu_b\) commutes with each of
+\(\kappa_{b'},\mu_{b'}\).
+(b) \(\kappa_b\) and \(\mu_b\) are automorphisms of the direction algebra: \(\Lambda(M_n(x,y))=M_n(\Lambda x,\Lambda y)\) for
+\(\Lambda\in\{\kappa_b,\mu_b\}\). Hence they permute the idempotents of \(M_n\).
+(c) Let \(4\le t\le n\) and \(b=t-3\). For \(p\in\mathrm{Im}\,\mathbb O\) and \(v\in\mathbb R^m=\mathbb C_k\),
+\(\varepsilon_t^{(n)}(p\otimes v)=p\otimes\kappa_b(v)\) and \(\psi_t^{(n)}(p\otimes v)=p\otimes\mu_b(v)\). Both lifts map
+\(C_n\) into itself and commute with \(g\otimes1\) for every \(g\in G_2\).
+
+\end{lemma}
+\begin{proof}
+(a) \(\kappa_b\) is multiplicative because \(i^ai^c=\pm i^{a\oplus c}\) and \(b\in a\oplus c\) iff \(b\) lies in exactly one
+of \(a\), \(c\). It commutes with \(\dagger\) since both are diagonal in the basis \(i^a\). With \(i_b^2=-1\):
+\(\zeta_b\bar\zeta_b=\tfrac14+\tfrac34=1\) and \(\bar\zeta_b^{\,2}=\tfrac14-\tfrac34+\tfrac{\sqrt3}2i_b=\zeta_b\), so
+\(\bar\zeta_b^{\,3}=1\). \(\dagger\) and \(\kappa_b\) both map \(i_b\) to \(-i_b\). Then
+\(\kappa_b\mu_b\kappa_b(x)=\kappa_b(\bar\zeta_b)\,x=\zeta_bx=\mu_b^{-1}(x)\). For \(b\neq b'\): \(\kappa_b\) fixes
+\(\bar\zeta_{b'}\), so \(\kappa_b\mu_{b'}=\mu_{b'}\kappa_b\); \(\kappa_b\) and \(\kappa_{b'}\) are diagonal in the same basis;
+and multiplications commute.
+(b) \(M_n(x,y)=(xy)^\dagger\) by part (2) of Theorem~A. So \(\kappa_b(M_n(x,y))=(\kappa_b(x)\kappa_b(y))^\dagger\), and
+\(M_n(\bar\zeta_bx,\bar\zeta_by)=(\bar\zeta_b^{\,2}xy)^\dagger=\zeta_b^\dagger\,(xy)^\dagger=\bar\zeta_b\,M_n(x,y)\), as
+\(\dagger\) is an automorphism of \(\mathbb C_k\). A linear bijection that preserves \(M_n\) maps the solutions \(u\neq0\) of
+\(M_n(u,u)=u\) onto themselves.
+(c) \emph{Level \(t\).} Here \(m=2^b\), and \(\mathbb R^m=\mathbb R^{m/2}\times\mathbb R^{m/2}\) is identified with
+\(\mathbb C_b\) by \((v',v'')\leftrightarrow v'+v''i_b\), where \(v',v''\) lie in the subalgebra \(\mathbb C_{b-1}\) spanned by
+the \(i^a\) with \(a<m/2\): indeed \(f_{a+m/2}\leftrightarrow i^{a+m/2}=i^a\,i_b\) for \(a<m/2\). By the definition of
+\(\otimes\), \(p\otimes(v',v'')=(p\otimes v',\,p\otimes v'')\), and both entries are imaginary elements of \(A_{t-1}\) by
+Lemma~\ref{lem:tensor}(b) (\(t-1\ge3\)). So
+\[
+\begin{aligned}
+\varepsilon_t\big(p\otimes(v',v'')\big)&=p\otimes(v',-v''), \\
+\psi_t\big(p\otimes(v',v'')\big)&=p\otimes\big(-\tfrac12v'+\tfrac{\sqrt3}2v'',\;-\tfrac{\sqrt3}2v'-\tfrac12v''\big),
+\end{aligned}
+\]
+and \(v'-v''i_b=\kappa_b(v'+v''i_b)\),
+\(\bar\zeta_b(v'+v''i_b)=(-\tfrac12v'+\tfrac{\sqrt3}2v'')+(-\tfrac{\sqrt3}2v'-\tfrac12v'')i_b\).
+\emph{Lifting.} Let \(t\le j<n\) and assume the claim on level \(j\), with \(\Lambda\in\{\kappa_b,\mu_b\}\) on
+\(\mathbb C_{j-3}\). The directions of level \(j+1\) are \((w,w')\leftrightarrow w+w'i_{j-2}\) with
+\(w,w'\in\mathbb C_{j-3}\), and
+\[
+\theta^{(j+1)}\big(p\otimes(w,w')\big)=\big(\theta^{(j)}(p\otimes w),\,\theta^{(j)}(p\otimes w')\big)
+=p\otimes(\Lambda w,\Lambda w')\ \leftrightarrow\ \Lambda w+(\Lambda w')\,i_{j-2}.
+\]
+This is \(\Lambda(w+w'i_{j-2})\) with \(\Lambda\) taken on \(\mathbb C_{j-2}\): \(\kappa_b\) is multiplicative and fixes
+\(i_{j-2}\) because \(j-2>b\), \(\mu_b\) is a multiplication in a commutative and associative algebra, and both restrict to
+the maps of the same name on the subalgebra \(\mathbb C_{j-3}\).
+\emph{Core and \(G_2\).} \(C_t=C_{t-1}\oplus C_{t-1}\) by the definition of \(\otimes\), and \(1\in C_{t-1}\); so
+\(\mathrm{Re}\,a\) and \(\mathrm{Im}\,a\) lie in \(C_{t-1}\) for \(a\in C_{t-1}\), and \(\varepsilon_t\), \(\psi_t\) map \(C_t\)
+into itself; the lifts act componentwise and map \(C_n\) into itself. Now let \(\theta\) be one of the two lifts and
+\(g\in G_2\). \(g\otimes1\) fixes \(C_n\) pointwise and maps \(p\otimes v\) to \(g(p)\otimes v\). On \(c\in C_n\):
+\(\theta(g\otimes1)c=\theta c=(g\otimes1)\theta c\). On \(p\otimes v\):
+\(\theta(g(p)\otimes v)=g(p)\otimes\Lambda v=(g\otimes1)\theta(p\otimes v)\). As
+\(A_n=C_n\oplus\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\) (Lemma~\ref{lem:tensor}(a)), the maps commute.
+
+\end{proof}
+\begin{lemma}[characters]\label{lem:char}
+For \(\sigma\in Q\) and \(x\in\mathbb C_k\):
+\(\chi_\sigma(\kappa_bx)=\chi_{\tau_b\sigma}(x)\) for \(2\le b\le k\);
+\(\chi_\sigma(\kappa_1x)=\overline{\chi_{-\sigma}(x)}\); and
+\(\chi_\sigma(\mu_bx)=\omega^{-\sigma_b}\chi_\sigma(x)\) for \(1\le b\le k\) (with \(\sigma_1=1\)).
+
+\end{lemma}
+\begin{proof}
+Recall \(\chi_\sigma(i^a)=\prod_{j\in a}c_j\) with \(c_1=i\) and \(c_j=\sigma_ji\) for \(j\ge2\). All maps are real-linear, so
+the first two claims are checked on the basis. \(\chi_\sigma(\kappa_bi^a)\) is the product in which \(c_b\) is replaced by
+\(-c_b\); for \(b\ge2\) this is \(\chi_{\tau_b\sigma}(i^a)\). For \(b=1\) it is the product of the factors \(-i\) (for \(j=1\))
+and \(\sigma_ji\) (for \(j\ge2\)); the same factors arise in \(\overline{\chi_{-\sigma}(i^a)}\), namely \(\overline{i}=-i\) and
+\(\overline{-\sigma_ji}=\sigma_ji\). As \(\chi_\sigma\) is a homomorphism,
+\(\chi_\sigma(\bar\zeta_bx)=(-\tfrac12-\tfrac{\sqrt3}2c_b)\,\chi_\sigma(x)\), and
+\(-\tfrac12-\tfrac{\sqrt3}2\sigma_bi=\omega^{-\sigma_b}\).
+
+\end{proof}
+\paragraph{Proof of part (1).}
+Lemma~\ref{lem:brown} and Lemma~\ref{lem:tensorform}(a) and (c); \(\kappa_b\) is the automorphism named in the statement by
+Lemma~\ref{lem:tensorform}(a).
+
+\paragraph{Proof of part (2).}
+\emph{Copies to copies.} Let \(L\) be the group of linear maps of \(\mathbb R^m\) generated by the \(\kappa_b\) and \(\mu_b\),
+\(1\le b\le k\). By Lemma~\ref{lem:brown}(c) and Lemma~\ref{lem:tensorform}(c) every \(g\in\Sigma_n\) is an automorphism of \(A_n\), and there
+is a \(\Lambda_g\in L\) with \(g(p\otimes v)=p\otimes\Lambda_gv\) for all \(p\in\mathrm{Im}\,\mathbb O\) and \(v\);
+\(\Lambda_g\) is unique by Lemma~\ref{lem:tensor}(a), and \(g\mapsto\Lambda_g\) is a homomorphism of \(\Sigma_n\) onto \(L\). As
+\(g(1)=1\), \(g(O_v)=O_{\Lambda_gv}\). By Lemma~\ref{lem:tensorform}(b), \(\Lambda_g\) permutes the idempotents. So \(g\) maps the copy
+\(O_u\) with idempotent \(u\) onto the copy \(O_{\Lambda_gu}\) with idempotent \(\Lambda_gu\), and
+\(g\cdot z=\chi(\Lambda_g\chi^{-1}z)\) is an action of \(\Sigma_n\) on \(\mathbb T\) (extended by \(g\cdot0=0\) to
+\(\mathbb T_0\)). \emph{Generators.} By Lemma~\ref{lem:tensorform}(c) the four types of generators have
+\(\Lambda=\mu_1,\ \mu_b,\ \kappa_1,\ \kappa_b\) (\(b\ge2\)), and Lemma~\ref{lem:char} gives the four formulas of the statement.
+In the notation \(\gamma(s,\tau,A)\) they are
+\[
+\gamma(1,\mathrm{id},-1),\qquad\gamma(1,\mathrm{id},-\sigma_b),\qquad\gamma(-1,\tau_{\{2,\dots,k\}},0),\qquad
+\gamma(1,\tau_b,0).
+\]
+\emph{The group \(\Gamma_k\).} The set \(\{0,1,\omega,\bar\omega\}\) is closed under conjugation and under multiplication by
+powers of \(\omega\), so \(\gamma(s,\tau,A)\) maps \(\mathbb T_0\) to itself. For two such maps
+\[
+\big(\gamma(s',\tau',A')\,\gamma(s,\tau,A)\,z\big)_\sigma
+=\Big(\big(z_{\tau\tau'\sigma}\big)^{[s]}\omega^{A(\tau'\sigma)}\Big)^{[s']}\omega^{A'(\sigma)}
+=\big(z_{\tau\tau'\sigma}\big)^{[ss']}\,\omega^{s'A(\tau'\sigma)+A'(\sigma)},
+\]
+and \(s'\cdot(A\circ\tau')+A'\) is affine, because \(A\circ\tau'\) arises from \(A\) by changing the sign of some
+coefficients. So the maps \(\gamma(s,\tau,A)\) are closed under composition, and \(\gamma(1,\mathrm{id},0)\) is the identity.
+By the composition rule \(\gamma(s,\tau,-s\cdot(A\circ\tau))\,\gamma(s,\tau,A)=\gamma(1,\mathrm{id},0)\), and in the other
+order as well (\(s^2=1\), \(\tau^2=\mathrm{id}\)); as \(-s\cdot(A\circ\tau)\) is affine, every map has an inverse of the same
+form. So they form a group \(\Gamma_k\) of permutations of \(\mathbb T_0\). The triple
+\((s,\tau,A)\) is determined by the map: for the tuple \(z\) with the single nonzero entry \(w\) at \(\sigma_0\), the image has
+its single nonzero entry \(w^{[s]}\omega^{A(\tau\sigma_0)}\) at \(\tau\sigma_0\); this gives \(\tau\), then with \(w=1\) the
+function \(A\), then with \(w=\omega\) the sign \(s\). And an affine function determines its coefficients:
+\(A(\sigma)-A(\tau_j\sigma)=2a_j\sigma_j\) gives \(a_j\) for \(j\ge2\), and then \(a_1\). So
+\(|\Gamma_k|=2\cdot2^d\cdot3^k=6^k\). \emph{Generation.} The maps \(\gamma(1,\mathrm{id},A)\) multiply by adding the functions
+\(A\), and the functions \(-1\) and \(-\sigma_b\) generate all affine functions; the \(\gamma(1,\tau_b,0)\) generate all
+\(\gamma(1,\tau,0)\); and \(\gamma(-1,\tau_{\{2,\dots,k\}},0)\,\gamma(1,\tau_{\{2,\dots,k\}},0)=\gamma(-1,\mathrm{id},0)\). By
+the composition rule every \(\gamma(s,\tau,A)\) is a product of these. So the image of \(\Sigma_n\) in the permutations of
+\(\mathbb T_0\) is \(\Gamma_k\). \emph{Faithfulness.} Let \(g\in\Sigma_n\) act trivially on \(\mathbb T\). Then \(\Lambda_g\)
+fixes every idempotent. The idempotents span \(\mathbb R^m\): the tuples with a single nonzero entry \(1\) or \(\omega\) at
+one place span \(\mathbb C^R\) over \(\mathbb R\), and \(\chi\) is a real-linear bijection. So \(\Lambda_g=\mathrm{id}\), and
+\(g\) fixes \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\) pointwise. For a basis element \(e_{8a}\) of \(C_n\), both
+\(e_1=e_1\otimes f_0\) and \(e_{8a}e_1=\pm e_{8a+1}\) (Lemma~\ref{lem:tower}(e)) lie in \(\mathrm{Im}\,\mathbb O\otimes\mathbb R^m\),
+so \(g(e_{8a})\,e_1=g(e_{8a}e_1)=e_{8a}e_1\). The right multiplication by \(e_1\) maps the basis \(e_x\) to
+\(\pm e_{x\oplus1}\) and is therefore injective; hence \(g(e_{8a})=e_{8a}\), and \(g=\mathrm{id}\). So \(\Sigma_n\to\Gamma_k\)
+is an isomorphism, and so is \(g\mapsto\Lambda_g\), \(\Sigma_n\to L\). \emph{Structure.} Let \(H_t\) be the subgroup of
+\(\Sigma_n\) generated by \(\varepsilon_t^{(n)}\) and \(\psi_t^{(n)}\). By the relations of Lemma~\ref{lem:brown} it has at most 6
+elements. For \(t\neq t'\) the elements of \(H_t\) commute with those of \(H_{t'}\), because the corresponding maps in \(L\)
+commute (Lemma~\ref{lem:tensorform}(a)) and \(g\mapsto\Lambda_g\) is injective. So the product map
+\(H_4\times\dots\times H_n\to\Sigma_n\) is a surjective homomorphism from a group of at most \(6^k\) elements onto a group of
+\(6^k\) elements. Hence it is an isomorphism, every \(H_t\) has exactly 6 elements and is not abelian
+(\(\varepsilon\psi\varepsilon=\psi^{-1}\neq\psi\) for its two generators: \(\psi^{-1}=\psi\) would give \(\psi^2=1\) and, with
+\(\psi^3=1\), \(\psi=1\), against the order 3 of Lemma~\ref{lem:brown}), so \(H_t\cong S_3\) and \(\Sigma_n\cong S_3^{\,k}\).
+
+\paragraph{Proof of part (3).}
+By part (2) the kinds are the orbits of \(\Gamma_k\) on \(\mathbb T\). Let \(z=(S,t)\) and \(z'=\gamma(s,\tau,A)z\). Then
+\(z'_\sigma\neq0\) iff \(\tau\sigma\in S\) iff \(\sigma\in\tau S\) (\(\tau^2=\mathrm{id}\)), and for such \(\sigma\),
+\(z'_\sigma=\omega^{s\,t(\tau\sigma)+A(\sigma)}\), since \(\overline{\omega^{c}}=\omega^{-c}\). So \(z'=(S',t')\) with
+\(S'=\tau S\) and \(t'=s\cdot(t\circ\tau)+A|_{S'}\). This is the criterion. \(|\tau S|=|S|\), so \(r\) is constant on a kind.
+
+\begin{remark}[kinds over one support, and their sizes]\label{rem:support}
+For a nonempty \(S\subset Q\) let \(T_S=\{\tau\in T:\ \tau S=S\}\), let \(\mathrm{Aff}_S\subset\mathbb Z_3^S\) be the set of
+the restrictions \(A|_S\) of the affine functions, a subspace over the field \(\mathbb Z_3\) of some dimension \(\rho_S\), and
+let \(V_S=\mathbb Z_3^S/\mathrm{Aff}_S\). The group \(G_S=T_S\times\{\pm1\}\) acts linearly on \(V_S\) by
+\((\tau,s)\cdot[t]=[s\cdot(t\circ\tau)]\); this is well defined because \(\mathrm{Aff}_S\) is mapped to itself by
+\(t\mapsto s\cdot(t\circ\tau)\) for \(\tau\in T_S\). Then:
+(i) \((S,t)\) and \((S,t')\) are of the same kind iff \([t']\) lies in the \(G_S\)-orbit of \([t]\);
+(ii) the kinds that contain a copy with support \(S\) correspond bijectively to the orbits of \(G_S\) on \(V_S\), and every
+kind whose supports are translates of \(S\) contains a copy with support \(S\);
+(iii) the kind of \((S,t)\) has \(\big(2^d/|T_S|\big)\cdot3^{\rho_S}\cdot|G_S\cdot[t]|\) copies.
+\emph{Proof.} (i) is part (3) with \(S'=S\): then \(\tau\in T_S\) and \(t'-s\cdot(t\circ\tau)\in\mathrm{Aff}_S\). (ii) follows
+from (i), and \(\gamma(1,\tau,0)\) maps a copy with support \(\tau S\) to one with support \(S\). (iii) The supports that
+occur in the kind are the \(2^d/|T_S|\) translates of \(S\); \(\gamma(1,\tau,0)\) maps the copies of the kind with support
+\(S\) bijectively onto those with support \(\tau S\); and by (i) the copies of the kind with support \(S\) are the \((S,t')\)
+with \([t']\in G_S\cdot[t]\), which are \(|G_S\cdot[t]|\) classes of \(3^{\rho_S}\) functions each.
+The remark is not a part of the theorem. It gives a second way of counting, used as a check on levels 7 and 8.
+
+\end{remark}
+\paragraph{Proof of part (4).}
+\(\Gamma_k\) acts on \(\mathbb T_0\), and the zero tuple is one orbit. By the lemma of Cauchy and Frobenius,
+\(N(n)+1=6^{-k}\sum_\gamma|\mathrm{Fix}(\gamma)|\), the sum over all \(\gamma=\gamma(s,\tau,A)\in\Gamma_k\), where
+\(z\in\mathrm{Fix}(\gamma)\) iff \(z_\sigma=(z_{\tau\sigma})^{[s]}\omega^{A(\sigma)}\) for all \(\sigma\).
+\emph{Zeros of affine functions.} For \(d'\ge0\) call a function \(A'(\sigma)=a_1+\sum_ja_j\sigma_j\) on \(\{\pm1\}^{d'}\)
+affine (\(d'\) coordinates, coefficients in \(\mathbb Z_3\)), and let \(Z(A')\) be the number of its zeros. If exactly \(\nu\)
+of the coefficients \(a_j\) of the coordinates are nonzero, then \(A'\) does not depend on the other \(d'-\nu\) coordinates,
+and in the \(\nu\) coordinates the substitution \(\epsilon_j=a_j\sigma_j\in\{\pm1\}\) is a bijection of \(\{\pm1\}^\nu\); so
+\(Z(A')=2^{d'-\nu}N_\nu(-a_1)\). There are \(\binom{d'}\nu2^\nu\) choices of the coefficients of the coordinates with exactly
+\(\nu\) nonzero ones, and \(-a_1\) runs through \(\mathbb Z_3\). Hence
+\(\sum_{A'}x^{Z(A')}=U(d',x)\), the sum over the \(3^{d'+1}\) affine functions on \(\{\pm1\}^{d'}\).
+\emph{Case \(\tau=\mathrm{id}\), \(s=1\).} The condition is \(z_\sigma=z_\sigma\omega^{A(\sigma)}\): \(z_\sigma\) is arbitrary
+where \(A(\sigma)=0\) and zero elsewhere. So \(|\mathrm{Fix}|=4^{Z(A)}\), and the sum over \(A\) is \(U(d,4)=T_1\).
+\emph{Case \(\tau=\mathrm{id}\), \(s=-1\).} The condition \(\omega^{c}=\omega^{-c+A(\sigma)}\) for \(z_\sigma=\omega^c\) reads
+\(2c=A(\sigma)\) in \(\mathbb Z_3\) and has exactly one solution \(c\); with \(z_\sigma=0\) this gives 2 values at every place,
+\(|\mathrm{Fix}|=2^R\), and the sum over the \(3^k\) functions \(A\) is \(T_2\).
+\emph{Case \(\tau=\tau_B\neq\mathrm{id}\).} Let \(\beta=|B|\ge1\). \(\tau\) has no fixed point, and \(Q\) is the disjoint union
+of the \(R/2\) pairs \(\{\sigma,\sigma'\}\) with \(\sigma'=\tau\sigma\). The conditions for the two places of a pair involve
+only these two places, so \(|\mathrm{Fix}|\) is the product over the pairs of the numbers of admissible
+\((z_\sigma,z_{\sigma'})\).
+For \(s=1\) the conditions are \(z_\sigma=z_{\sigma'}\omega^{A(\sigma)}\) and \(z_{\sigma'}=z_\sigma\omega^{A(\sigma')}\).
+Either both entries vanish, or both are nonzero, \(z_\sigma\) is one of three values, \(z_{\sigma'}\) is determined, and the
+conditions are consistent iff \(A(\sigma)+A(\sigma')=0\). So a pair contributes \(4\) if \(A(\sigma)+A(\sigma')=0\) and \(1\)
+otherwise. Now \(A(\sigma)+A(\tau_B\sigma)=2\big(a_1+\sum_{j\notin B}a_j\sigma_j\big)\), which vanishes iff the affine function
+\(A^B=a_1+\sum_{j\notin B}a_j\sigma_j\) of the \(d-\beta\) coordinates outside \(B\) vanishes. Every zero of \(A^B\) on
+\(\{\pm1\}^{d-\beta}\) accounts for \(2^\beta\) points of \(Q\), that is for \(2^{\beta-1}\) pairs. So
+\(|\mathrm{Fix}|=4^{\,2^{\beta-1}Z(A^B)}\). The coefficients \(a_j\) with \(j\in B\) are free (\(3^\beta\) choices), and
+\(A^B\) runs through the affine functions on \(\{\pm1\}^{d-\beta}\); there are \(\binom d\beta\) sets \(B\) with \(\beta\)
+elements. The sum over these \(\gamma\) is \(S_+\).
+For \(s=-1\) the conditions are \(z_\sigma=\overline{z_{\sigma'}}\,\omega^{A(\sigma)}\) and
+\(z_{\sigma'}=\overline{z_\sigma}\,\omega^{A(\sigma')}\). Either both entries vanish, or both are nonzero, \(z_\sigma\) is one of
+three values, \(z_{\sigma'}\) is determined by the second condition, and the first then reads
+\(z_\sigma=z_\sigma\,\omega^{A(\sigma)-A(\sigma')}\). So a pair contributes \(4\) if \(A(\sigma)=A(\sigma')\) and \(1\)
+otherwise. \(A(\sigma)-A(\tau_B\sigma)=2\sum_{j\in B}a_j\sigma_j\). If exactly \(\kappa\) of the \(a_j\) with \(j\in B\) are
+nonzero, the function \(\sum_{j\in B}a_j\sigma_j\) has \(2^{d-\kappa}N_\kappa(0)\) zeros on \(Q\) (as above, with constant term
+\(0\)); its set of zeros is a union of pairs, so there are \(2^{d-\kappa-1}N_\kappa(0)\) such pairs, and
+\(|\mathrm{Fix}|=4^{\,2^{d-\kappa-1}N_\kappa(0)}\). The coefficients \(a_1\) and \(a_j\) with \(j\notin B\) are free
+(\(3^{d+1-\beta}\) choices), and there are \(\binom\beta\kappa2^\kappa\) choices of the \(a_j\), \(j\in B\), with exactly
+\(\kappa\) nonzero ones. The sum over these \(\gamma\) is \(S_-\).
+\emph{By \(r\).} \(\Gamma_k\) maps the set \(\mathbb T_0^{(r)}\) of the tuples with exactly \(r\) nonzero entries to itself, so
+the number of orbits on it is \(6^{-k}\sum_\gamma|\mathrm{Fix}(\gamma)\cap\mathbb T_0^{(r)}|\). In the four cases the generating
+polynomial \(\sum_ru^r|\mathrm{Fix}(\gamma)\cap\mathbb T_0^{(r)}|\) is a product over the places, respectively over the pairs:
+a free place gives \(1+3u\), a place with exactly one nonzero admissible value gives \(1+u\), and a pair with four admissible
+values gives \(1+3u^2\) (one of them with no nonzero entry, three with two). This is the stated substitution.
+
+\paragraph{Proof of part (5).}
+\emph{\(r=1\).} The copies with \(r=1\) are the \((\{\sigma_0\},t)\); the translations are transitive on \(Q\), and the
+constants are affine, so by part (3) they form one kind, of \(R\cdot3\) copies.
+\emph{\(r=2\).} Let \(S=\{\sigma,\sigma'\}\) with \(\sigma'=\tau_D\sigma\), \(D\neq\emptyset\). A translation maps \(S\) to
+\(\{\tau\sigma,\tau_D\tau\sigma\}\), so \(D\) is the same for all supports of a kind, and the translations are transitive on
+the \(2^{d-1}\) supports with a given \(D\). The affine functions restrict to all of \(\mathbb Z_3^S\): for \(j\in D\),
+\(A(\sigma)-A(\sigma')\) takes every value as \(a_j\) varies, and \(a_1\) shifts both values. By part (3) all
+\(2^{d-1}\cdot9\) copies with a given \(D\) are of one kind, and there are \(2^d-1\) sets \(D\).
+\emph{Standard copy.} \(f_0\) is the unit \(i^0\) of \(\mathbb C_k\); it is an idempotent of \(M_n\) with
+\(\chi_\sigma(f_0)=1\) for all \(\sigma\), that is \((Q,0)\). By part (3) its kind is \(\{(Q,A):\ A\text{ affine}\}\), and the
+\(3^k\) affine functions are different as functions.
+\emph{Alternative elements.} An element \(x\) of \(A_j\) is called an alternative element if \((xx)y=x(xy)\) for all
+\(y\in A_j\). Real multiples of an alternative element are alternative elements, because the alternator \((xx)y-x(xy)\) is
+quadratic in \(x\). By Theorem~B(A) (Moreno's Theorem~3.3):
+for imaginary \(a,b\in A_j\), \(j\ge3\), the element \((a,b)\) is an alternative element of \(A_{j+1}\) iff \(a\) and \(b\) are
+alternative elements of \(A_j\) and are linearly dependent.
+For \(l\ge0\) call \(v\in\mathbb C_l\) a \emph{product} if
+\(v=c\prod_{j=1}^l(\alpha_j+\beta_ji_j)\) with real \(c,\alpha_j,\beta_j\) (\(\mathbb C_0=\mathbb R\), and for \(l=0\) every
+\(v\) is a product). \emph{Claim:} for \(0\neq p\in\mathrm{Im}\,\mathbb O\), \(j\ge3\) and \(v\in\mathbb C_{j-3}\), the element
+\(p\otimes v\) is an alternative element of \(A_j\) iff \(v\) is a product. Proof by induction on \(j\). For \(j=3\) every
+element of \(\mathbb O\) is alternative (F1), and every \(v\) is a product. For the step let
+\(v=(w,w')\leftrightarrow w+w'i_{j-2}\) with \(w,w'\in\mathbb C_{j-3}\); then \(p\otimes v=(p\otimes w,\,p\otimes w')\), and the
+entries are imaginary (Lemma~\ref{lem:tensor}(b)). By Theorem~B(A), \(p\otimes v\) is an alternative element of \(A_{j+1}\) iff
+\(p\otimes w\) and \(p\otimes w'\) are alternative elements of \(A_j\) and linearly dependent. As \(x\mapsto p\otimes x\) is
+linear and injective, they are linearly dependent iff \(w\) and \(w'\) are, that is iff \(w=\alpha w_0\) and \(w'=\beta w_0\)
+for some \(w_0\in\mathbb C_{j-3}\) and real \(\alpha,\beta\); then \(v=w_0(\alpha+\beta i_{j-2})\). If \(v\) is a product, then
+\(v=w_0(\alpha+\beta i_{j-2})\) with a product \(w_0\); by the hypothesis \(p\otimes w_0\) is alternative, so the entries
+\(\alpha\,p\otimes w_0\) and \(\beta\,p\otimes w_0\) are alternative and linearly dependent, and \(p\otimes v\) is alternative.
+Conversely let \(p\otimes v\) be alternative. If \(v=0\), it is a product (\(c=0\)). Otherwise \(w=\alpha w_0\),
+\(w'=\beta w_0\) with \(w_0\neq0\) and \((\alpha,\beta)\neq(0,0)\); one of the entries is a nonzero multiple of
+\(p\otimes w_0\), so \(p\otimes w_0\) is alternative, \(w_0\) is a product by the hypothesis, and so is \(v\). This proves the
+claim. Now let \(u\) be an idempotent. The alternator \((xx)y-x(xy)\) does not change if a real multiple of \(1\) is added to
+\(x\) (expand both terms), so all elements of \(O_u=\mathbb R1\oplus\mathrm{Im}\,\mathbb O\otimes u\) are alternative elements
+of \(A_n\) iff all \(p\otimes u\) are, that is iff \(u\) is a product. Let \(u=c\prod_{j=1}^k(\alpha_j+\beta_ji_j)\) be an
+idempotent. As \(u\neq0\), \(c\neq0\) and no factor vanishes; write
+\(\alpha_j+\beta_ji_j=\rho_j(\cos\vartheta_j+\sin\vartheta_j\,i_j)\) with \(\rho_j>0\). Then
+\(\chi_\sigma(u)=\rho\,e^{i(\vartheta_1+\sum_{j\ge2}\sigma_j\vartheta_j)}\) with \(\rho=c\prod_j\rho_j\neq0\). This is nonzero
+for every \(\sigma\), so the support is \(Q\) and \(\chi_\sigma(u)=\omega^{t(\sigma)}\) for all \(\sigma\). For \(j\ge2\) the
+quotient of the values at \(\sigma_j=1\) and at \(\sigma_j=-1\), the other coordinates being equal, is \(e^{2i\vartheta_j}\),
+independent of the other coordinates; it is a quotient of two third roots of unity, so it equals \(\omega^{c_j}\) with a constant
+\(c_j\in\mathbb Z_3\). Hence the function \(t(\sigma)+\sum_{j\ge2}c_j\sigma_j\) does not change when one coordinate changes its
+sign (\(t\) changes by \(\pm c_j\) and \(c_j\sigma_j\) by \(\pm2c_j\), and \(3c_j=0\)); it is constant, and \(t\) is affine.
+Conversely, for an affine \(A\) with coefficients \(a_j\) the product
+\(u=\prod_{j=1}^k\big(\cos\tfrac{2\pi a_j}3+\sin\tfrac{2\pi a_j}3\,i_j\big)\) has
+\(\chi_\sigma(u)=\omega^{a_1+\sum_{j\ge2}a_j\sigma_j}\), because
+\(\chi_\sigma(\cos\vartheta+\sin\vartheta\,i_j)=e^{i\sigma_j\vartheta}\) (with \(\sigma_1=1\)); so it is the idempotent with the
+tuple \((Q,A)\). Hence the copies all of whose elements are alternative elements are exactly the \((Q,A)\) with affine \(A\).
+
+\paragraph{Proof of part (6).}
+\(g\otimes1\) maps every \(O_v\) onto itself, so it fixes every copy. By Theorem~D(B) every automorphism of \(A_n\) is a
+product of a \(g\otimes1\) and an element of \(\Sigma_n\); so the orbits of the full automorphism group on the copies are the
+orbits of \(\Sigma_n\).
+
+\section{Theorem D: the full automorphism group}\label{sec:aut}
+\subsection{What is used}
+The doubling formula, Lemma~\ref{lem:tower}, Lemmas~\ref{lem:double} and~\ref{lem:brown} (one doubling, Brown's maps), the definitions of \(\Sigma_n\) and of the kinds (only in (B) and (C)), Theorem~B with
+Lemmas~\ref{lem:adj} and~\ref{lem:u}, elementary linear algebra including the spectral theorem for unitary maps, and the standard
+fact F1 of Section~\ref{sec:count} in the two-sided form: for all \(x,y\in\mathbb O=A_3\),
+\((xx)y=x(xy)\) and \((yx)x=y(xx)\). (The second follows from the first by the conjugation, Lemma~\ref{lem:tower}(c):
+\(\overline{(\bar x\bar x)\bar y}=y(xx)\) and \(\overline{\bar x(\bar x\bar y)}=(yx)x\).) Not used: F2, Lie theory, the
+structure of \(G_2\), and the literature. \(\mathrm{Aut}(\mathbb O)\) appears only as a group. F1 is used directly in two places: as the start \(\mathcal A_3=\mathrm{Im}\,\mathbb O\) of Lemma~\ref{lem:altu}(c), and through it in Lemmas~\ref{lem:ufix} and~\ref{lem:phase} and in every case of the theorem; and in Lemma~\ref{lem:oct}, and through it in Lemma~\ref{lem:phase3}. The spectral theorem and Lemma~\ref{lem:oct} are needed only for Lemma~\ref{lem:phase3}, so not for the theorem. Part (C) also uses the definitions of \(O_v\) and of the kinds of copies from Sections~\ref{sec:count} and~\ref{sec:kinds}.
+
+\subsection{Notation}
+As in Sections~\ref{sec:kinds} and~\ref{sec:moreno}. \(A_k\) is the tower
+with \((a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)\). In \(A_{n+1}=A_n\times A_n\): \(u=(0,1)\),
+\(\mathbb C_u=\mathrm{span}\{1,u\}\), \(P=\{(p',p''):\ p',p''\in\mathrm{Im}\,A_n\}=\mathbb C_u^\perp\) (the set \(D\) of
+Section~\ref{sec:moreno}), \([p;z]=(z_0p,z_1p)\) for \(p\in\mathrm{Im}\,A_n\) and
+\(z=z_0+z_1u\in\mathbb C_u\), and \(P_0=\{[p;1]:\ p\in\mathrm{Im}\,A_n\}\). Every element of \(P\) is \([p';1]+[p'';u]\) with
+unique \(p',p''\). By Lemma~\ref{lem:double}(b), \(x\mapsto xw\) (\(w\in\mathbb C_u\)) maps \(P\) to \(P\) with \([p;z]w=[p;zw]\), so
+\((xw)w'=x(ww')\) for \(x\in P\); with it \(P\) is a complex vector space (\(\mathbb C_u\cong\mathbb C\)) of dimension
+\(2^n-1\), and \(P=P_0\oplus P_0u\). For \(z\in\mathbb C_u\), \(|z|^2=z\bar z\). The inner product is
+\(\langle[p;z],[q;w]\rangle=\langle p,q\rangle\,\mathrm{Re}(\bar zw)\). \(p\wedge q=\tfrac12(pq-qp)\) for imaginary
+\(p,q\); then \(pq=-\langle p,q\rangle+p\wedge q\), and \(p\wedge q=pq\) if \(p\perp q\). \(\varepsilon=\varepsilon_{n+1}\) and
+\(\psi=\psi_{n+1}\) are Brown's maps, \(\zeta=-\tfrac12+\tfrac{\sqrt3}2u\), and \(\theta\oplus\theta\) is the lift of a map
+\(\theta\) of \(A_n\). An \emph{automorphism} of \(A_k\) is a bijective \(\mathbb R\)-linear map \(\varphi\) with
+\(\varphi(xy)=\varphi(x)\varphi(y)\) for all \(x,y\). An element \(x\) is an \emph{alternative element} if \((xx)y=x(xy)\) for
+all \(y\). For \(m\ge3\), \(\mathcal A_m\) is the set of imaginary alternative elements of \(A_m\) (it contains \(0\)).
+
+\begin{theoremD}[the full automorphism group of a doubling]\label{thm:D}
+Let \(n\ge3\).
+\begin{enumerate}
+\item[(A)] Every automorphism \(\varphi\) of \(A_{n+1}\) can be written in exactly one way as
+\(\varphi=\varepsilon^e\,\psi^k\,(g\oplus g)\) with \(e\in\{0,1\}\), \(k\in\{0,1,2\}\) and an automorphism \(g\) of \(A_n\).
+The lifts \(g\oplus g\) commute with \(\varepsilon\) and \(\psi\), so
+\(\mathrm{Aut}(A_{n+1})=\{g\oplus g\}\times\langle\varepsilon,\psi\rangle\cong\mathrm{Aut}(A_n)\times S_3\).
+\item[(B)] For every \(m\ge4\), every automorphism of \(A_m\) is the product of the lift \(g^{(m)}\) of an automorphism \(g\)
+of \(\mathbb O=A_3\) and an element of \(\Sigma_m\), in exactly one way, and
+\(\mathrm{Aut}(A_m)\cong\mathrm{Aut}(\mathbb O)\times S_3^{\,m-3}\).
+\item[(C)] For every \(n\ge4\) the kinds of copies are exactly
+the orbits of the copies under the full automorphism group of \(A_n\).
+\end{enumerate}
+
+\end{theoremD}
+
+\begin{lemma}[automorphisms are isometries]\label{lem:iso}
+Let \(k\ge0\) and let \(\varphi\) be an automorphism of \(A_k\). Then \(\varphi(1)=1\), \(\varphi\) maps imaginary elements to
+imaginary elements, \(\varphi(\bar x)=\overline{\varphi(x)}\), \(\langle\varphi x,\varphi y\rangle=\langle x,y\rangle\), and
+\(x\) is an alternative element iff \(\varphi(x)\) is. The inverse of an automorphism is an automorphism.
+
+\end{lemma}
+\begin{proof}
+\(\varphi(1)\varphi(x)=\varphi(x)\) for all \(x\), and \(\varphi\) is onto, so \(\varphi(1)y=y\) for all \(y\); with \(y=1\),
+\(\varphi(1)=1\), and \(\varphi(\xi1)=\xi1\) for real \(\xi\) by linearity. For \(x=\xi+x'\) with \(\xi\) real and \(x'\)
+imaginary, \(x^2=\xi^2-|x'|^2+2\xi x'\) (Lemma~\ref{lem:adj}(c)). So \(x^2\) is a negative real multiple of \(1\) iff \(\xi=0\)
+and \(x'\ne0\): if \(x'=0\), \(x^2=\xi^2\ge0\); if \(x'\ne0\) and \(\xi\ne0\), \(x^2\) is not real. Hence the nonzero
+imaginary elements are exactly the \(x\) for which \(x^2\) is a negative real multiple of \(1\), a property that \(\varphi\)
+preserves; and for imaginary \(x\), \(|\varphi x|^2=-\varphi(x)^2=-\varphi(x^2)=|x|^2\). For \(x=\xi+x'\),
+\(\varphi(x)=\xi+\varphi(x')\) with \(\varphi(x')\) imaginary, so \(\varphi(\bar x)=\xi-\varphi(x')=\overline{\varphi(x)}\) and
+\(|\varphi x|^2=\xi^2+|x'|^2=|x|^2\); polarisation gives the inner product. If \(\varphi\) is an automorphism, so is
+\(\varphi^{-1}\): \(\varphi^{-1}(xy)=\varphi^{-1}\big(\varphi(\varphi^{-1}x)\,\varphi(\varphi^{-1}y)\big)=\varphi^{-1}(x)\varphi^{-1}(y)\).
+If \((xx)y=x(xy)\) for all \(y\), then \((\varphi x\,\varphi x)\varphi y=\varphi x(\varphi x\,\varphi y)\) for all \(y\), and
+\(\varphi\) is onto; the converse follows with \(\varphi^{-1}\).
+
+\end{proof}
+\begin{lemma}[alternative elements with a part along \(u\)]\label{lem:altu}
+Let \(n\ge3\).
+(a) For imaginary \(a,b'\in A_n\) and real \(\beta\), the element \((a,\beta+b')\) of \(A_{n+1}\) is an alternative element iff
+\((a,b')\) is.
+(b) \(\mathcal A_{n+1}=\{[p;z]+\beta u:\ p\in\mathcal A_n,\ z\in\mathbb C_u,\ \beta\in\mathbb R\}\), and
+\(\mathcal A_{n+1}\cap P=\{[p;z]:\ p\in\mathcal A_n,\ z\in\mathbb C_u\}\).
+(c) For every \(m\ge3\): \(\mathcal A_m\) is closed under real multiples, contains all basis elements \(e_x\) with \(x\ne0\),
+and therefore spans \(\mathrm{Im}\,A_m\). For \(m\ge3\) and \(u'=(0,1)\in A_m\): \(u'\in\mathcal A_m\), and
+\(x\in\mathcal A_m\) implies \(x+\beta u'\in\mathcal A_m\) for all real \(\beta\).
+
+\end{lemma}
+\begin{proof}
+(a) Let \(Y=(a,b')\in P\) and \(X=Y+\beta u\). By Lemma~\ref{lem:u}(d), \(Y(uz)=-u(Yz)\) for all \(z\), that is
+\(L_YL_u=-L_uL_Y\). By Lemma~\ref{lem:u}(a), \(uz=(-\bar z_2,\bar z_1)\), so \(u(uz)=(-z_1,-z_2)=-z\), that is \(L_u^2=-1\).
+Hence \(L_X^2=L_Y^2+\beta(L_YL_u+L_uL_Y)+\beta^2L_u^2=L_Y^2-\beta^2\). By Lemma~\ref{lem:u}(e), \(Yu=-uY\), and \(u^2=-1\), so
+\(XX=YY+\beta(Yu+uY)+\beta^2u^2=YY-\beta^2\). Therefore \(X(Xz)-(XX)z=Y(Yz)-(YY)z\) for all \(z\).
+(b) An imaginary element of \(A_{n+1}\) is \((a,\beta+b')\) with imaginary \(a,b'\) and real \(\beta\). By (a) and
+Theorem~B(A) it is an alternative element iff \(a\) and \(b'\) are alternative elements of \(A_n\) and linearly
+dependent. Two linearly dependent elements of \(\mathcal A_n\) are \(z_0p\) and \(z_1p\) with one \(p\in\mathcal A_n\) and
+real \(z_0,z_1\) (if both vanish take \(p=0\)), and conversely \(z_0p,z_1p\in\mathcal A_n\) for \(p\in\mathcal A_n\), because
+the defining equation is homogeneous of degree 2 in \(x\). So the alternative imaginary elements are the
+\((z_0p,\beta+z_1p)=[p;z]+\beta u\). Such an element lies in \(P=\mathbb C_u^\perp\) iff \(\beta=0\).
+(c) Closure under real multiples was just noted. \(\mathcal A_3=\mathrm{Im}\,\mathbb O\) by F1. If the claim on the basis
+holds for \(m=n\ge3\), then by (b) the elements \([e_x;1]=(e_x,0)\), \([e_x;u]=(0,e_x)\) (\(x\ne0\)) and \(u\) lie in
+\(\mathcal A_{n+1}\); these are the basis elements of \(A_{n+1}\) other than \(1\). For \(m=3\) the last statement is clear, because \(\mathcal A_3=\mathrm{Im}\,\mathbb O\) and \(u'\) is imaginary. For
+\(m\ge4\) it is (b) for
+\(n=m-1\): \(u'=[0;1]+u'\), and \([p;z]+\beta'u'+\beta u'\) has the same form.
+
+\end{proof}
+\begin{lemma}[\(u\) is fixed up to sign]\label{lem:ufix}
+Let \(n\ge3\) and let \(\varphi\) be an automorphism of \(A_{n+1}\). Then \(\varphi(u)=\pm u\). If \(\varphi(u)=u\), then
+\(\varphi\) fixes \(\mathbb C_u\) pointwise, \(\varphi(P)=P\), \(\varphi(xw)=\varphi(x)w\) for \(x\in P\) and
+\(w\in\mathbb C_u\) (so \(\varphi\) is complex linear on \(P\)), and
+\(\varphi(\mathcal A_{n+1}\cap P)=\mathcal A_{n+1}\cap P\).
+
+\end{lemma}
+\begin{proof}
+Let \(\mathcal N=\{x\in\mathcal A_{n+1}:\ x+y\in\mathcal A_{n+1}\ \text{for all}\ y\in\mathcal A_{n+1}\}\). We show
+\(\mathcal N=\mathbb Ru\). By Lemma~\ref{lem:altu}(b), \(\beta u+([q;w]+\beta'u)\in\mathcal A_{n+1}\), so
+\(\mathbb Ru\subset\mathcal N\). Conversely let \(x=[p;z]+\beta u\in\mathcal A_{n+1}\) with \([p;z]\ne0\), so
+\(p\in\mathcal A_n\), \(p\ne0\) and \(z=z_0+z_1u\ne0\). One of \(e_1,e_2\in\mathcal A_n\) (Lemma~\ref{lem:altu}(c)) is not a real
+multiple of \(p\); call it \(q\). If \(z_1\ne0\), let \(y=[q;1]=(q,0)\in\mathcal A_{n+1}\); then
+\(x+y=(z_0p+q,\;\beta+z_1p)\), and \(z_0p+q\), \(z_1p\) are linearly independent. If \(z_1=0\), then \(z_0\ne0\); let
+\(y=[q;u]=(0,q)\in\mathcal A_{n+1}\); then \(x+y=(z_0p,\;\beta+q)\), and \(z_0p\), \(q\) are linearly independent. In both
+cases \(x+y\notin\mathcal A_{n+1}\) by Lemma~\ref{lem:altu}(a) and Theorem~B(A). So \(x\notin\mathcal N\).
+
+By Lemma~\ref{lem:iso}, \(\varphi\) and \(\varphi^{-1}\) map \(\mathcal A_{n+1}\) into itself and are additive, so
+\(\varphi(\mathcal N)=\mathcal N\). Hence \(\varphi(u)\in\mathbb Ru\), and \(|\varphi(u)|=1\). If \(\varphi(u)=u\), then
+\(\varphi\) fixes \(1\) and \(u\); it is an isometry, so it maps \(P=\mathbb C_u^\perp\) onto itself; and
+\(\varphi(xw)=\varphi(x)\varphi(w)=\varphi(x)w\). The last statement follows from Lemma~\ref{lem:iso}.
+
+\end{proof}
+\begin{lemma}[from a phase to \(S_3\)]\label{lem:phaseS3}
+Let \(n\ge2\) and let \(\varphi\) be an automorphism of \(A_{n+1}\) with \(\varphi(u)=u\) that fixes \(\mathbb C_u\)
+pointwise and satisfies \(\varphi(xw)=\varphi(x)w\) on \(P\). Assume \(\varphi(P_0)=P_0z_0\) for some
+\(z_0\in\mathbb C_u\) with \(|z_0|=1\). Then \(\varphi=\psi^k\,(g\oplus g)\) with \(k\in\{0,1,2\}\) and an automorphism \(g\) of
+\(A_n\).
+
+\end{lemma}
+\begin{proof}
+Define the linear bijection \(g_0\) of \(\mathrm{Im}\,A_n\) by \(\varphi[p;1]=[g_0p;z_0]\). For \(p,q\in\mathrm{Im}\,A_n\),
+by Lemma~\ref{lem:double}(b),
+\[
+\varphi\big([p;1][q;1]\big)=\varphi\big(-\langle p,q\rangle+[p\wedge q;1]\big)=-\langle p,q\rangle+[g_0(p\wedge q);z_0],
+\]
+\[
+\varphi[p;1]\,\varphi[q;1]=[g_0p;z_0][g_0q;z_0]=-\langle g_0p,g_0q\rangle\,\bar z_0z_0+[g_0p\wedge g_0q;\,\bar z_0^{\,2}] .
+\]
+Comparing the parts in \(\mathbb C_u\) and in \(P\): \(\langle g_0p,g_0q\rangle=\langle p,q\rangle\) and
+\([g_0(p\wedge q);z_0]=[g_0p\wedge g_0q;\bar z_0^{\,2}]\); multiplying on the right by \(\bar z_0\) gives
+\([g_0(p\wedge q);1]=[g_0p\wedge g_0q;\bar z_0^{\,3}]\). For \(p=e_1\), \(q=e_2\) (here \(n\ge2\)) \(p\wedge q=\pm e_3\ne0\)
+(Lemma~\ref{lem:tower}), so \(g_0(p\wedge q)\ne0\); the left side lies in \(P_0\), so \(\bar z_0^{\,3}\) is real, that is
+\(z_0^3=\pm1\). If \(z_0^3=-1\), replace \((z_0,g_0)\) by \((-z_0,-g_0)\); this does not change \([g_0p;z_0]\). So
+\(z_0^3=1\) and \(g_0(p\wedge q)=g_0p\wedge g_0q\) for all \(p,q\). Let \(g(\xi+p)=\xi+g_0p\). Then \(g\) is a linear
+bijection of \(A_n\), and for imaginary \(p,q\):
+\(g(pq)=-\langle p,q\rangle+g_0(p\wedge q)=-\langle g_0p,g_0q\rangle+g_0p\wedge g_0q=g(p)g(q)\); with \(g(1)=1\) and
+bilinearity, \(g\) is an automorphism of \(A_n\); it commutes with the conjugation (Lemma~\ref{lem:iso}), as Lemma~\ref{lem:brown}(c) requires for the lift \(g\oplus g\). As \(z_0^3=1\) and \(|z_0|=1\), \(z_0\in\{1,\zeta,\bar\zeta\}\), so
+\(z_0=\bar\zeta^{\,k}\) for one \(k\in\{0,1,2\}\). By Lemma~\ref{lem:brown}(a), \(\psi^k[p;1]=[p;\bar\zeta^{\,k}]\), so
+\(\psi^k(g\oplus g)[p;1]=\psi^k[g_0p;1]=[g_0p;z_0]=\varphi[p;1]\). Both \(\varphi\) and \(\psi^k(g\oplus g)\) are
+automorphisms that fix \(1\) and \(u\) (Lemma~\ref{lem:brown}), so both commute with right multiplication by \(\mathbb C_u\) on
+\(P\); they agree on \(\mathbb C_u\) and on \(P_0\), hence on \(P=P_0\oplus P_0u\) and on \(A_{n+1}\).
+
+\end{proof}
+\begin{lemma}[the phase]\label{lem:phase}
+Let \(n\ge3\) and let \(\varphi\) be an automorphism of \(A_{n+1}\) with \(\varphi(u)=u\). Then there is
+\(z_0\in\mathbb C_u\) with \(|z_0|=1\) and \(\varphi(P_0)=P_0z_0\).
+
+\end{lemma}
+\begin{proof}
+Let \(\mathcal C=\mathcal A_{n+1}\cap P=\{[p;z]:\ p\in\mathcal A_n,\ z\in\mathbb C_u\}\) (Lemma~\ref{lem:altu}(b)); by
+Lemma~\ref{lem:ufix}, \(\varphi(\mathcal C)=\mathcal C\).
+
+\emph{Claim.} If \(p_1,p_2\in\mathrm{Im}\,A_n\) are linearly independent, \(z_1,z_2\in\mathbb C_u\) are nonzero and
+\([p_1;z_1]+[p_2;z_2]=[p_3;z_3]\) for some \(p_3\in\mathrm{Im}\,A_n\), \(z_3\in\mathbb C_u\), then \(z_1\bar z_2\) is real.
+Write \(z_i=z_i^0+z_i^1u\). The two components read \(z_1^0p_1+z_2^0p_2=z_3^0p_3\) and \(z_1^1p_1+z_2^1p_2=z_3^1p_3\). The
+left sides are not both zero, so \(p_3\ne0\) and \(p_3=\alpha p_1+\gamma p_2\) with real \(\alpha,\gamma\) (if
+\(z_3^0\ne0\) from the first equation, otherwise from the second). Comparing coefficients of the independent \(p_1,p_2\):
+\((z_1^0,z_2^0)=z_3^0(\alpha,\gamma)\) and \((z_1^1,z_2^1)=z_3^1(\alpha,\gamma)\), so \(z_1^0z_2^1-z_1^1z_2^0=0\). This is the
+coefficient of \(u\) in \(\bar z_1z_2\), so \(\bar z_1z_2\) and \(z_1\bar z_2\) are real.
+
+Let \(u'=(0,1)\in A_n\) (here \(n\ge1\)). For \(p\in\mathcal A_n\), \(p\ne0\), \([p;1]\in\mathcal C\), so
+\(\varphi[p;1]=[p^*;z_p]\) with some \(p^*\in\mathcal A_n\), \(z_p\in\mathbb C_u\), both nonzero. Let
+\(p\in\mathcal A_n\setminus\mathbb Ru'\). By Lemma~\ref{lem:altu}(c) (for \(n=3\) this is F1, for \(n\ge4\) it is Lemma~\ref{lem:altu}(b) one level down), \(u'\in\mathcal A_n\) and
+\(p+u'\in\mathcal A_n\), so
+\([p^*;z_p]+[u'^*;z_{u'}]=\varphi[p+u';1]\in\mathcal C\). If \(p^*\) and \(u'^*\) are linearly independent, the claim gives
+\(z_p\bar z_{u'}\in\mathbb R\). If \(p^*=\lambda u'^*\) with real \(\lambda\ne0\), then with
+\(c=\lambda z_pz_{u'}^{-1}\in\mathbb C_u\):
+\(\varphi[p;1]=[u'^*;\lambda z_p]=[u'^*;z_{u'}]\,c=\varphi[u';1]\,c=\varphi\big([u';1]c\big)=\varphi[u';c]\), so
+\([p;1]=[u';c]=(c_0u',c_1u')\), hence \(c_1=0\) and \(p=c_0u'\), against the choice of \(p\). So in every case
+\(z_p\in\mathbb Rz_{u'}\), also for \(p\in\mathbb Ru'\), \(p\ne0\) (then \(\varphi[p;1]\) is a real multiple of
+\(\varphi[u';1]\)). With \(z_0=z_{u'}/|z_{u'}|\): \(\varphi[p;1]\in P_0z_0\) for all \(p\in\mathcal A_n\). \(\mathcal A_n\)
+spans \(\mathrm{Im}\,A_n\) (Lemma~\ref{lem:altu}(c)) and \(P_0z_0\) is a real subspace, so \(\varphi(P_0)\subset P_0z_0\); both
+have real dimension \(2^n-1\) and \(\varphi\) is injective, so \(\varphi(P_0)=P_0z_0\).
+
+\end{proof}
+\begin{lemma}[facts on the octonions; uses F1]\label{lem:oct}
+Let \(p,q,r\in\mathrm{Im}\,\mathbb O\).
+(a) \(p(pq)=-|p|^2q=(qp)p\); \(|pq|=|p|\,|q|\) if \(p\perp q\); and \(pq=0\) implies \(p=0\) or \(q=0\).
+(b) If \(p\perp q\), then \(pq=p\wedge q\) is imaginary and orthogonal to \(p\) and to \(q\).
+(c) \(p(qr)+q(pr)=(pq+qp)r=-2\langle p,q\rangle r\).
+(d) \(p\wedge(p\wedge q)=-|p|^2q+\langle p,q\rangle p\).
+(e) Let \(x,y,w\) be orthonormal and imaginary, \(z=xy\), and \(w\perp z\). Then \(x,y,z,w,xw,yw,zw\) is an orthonormal
+basis of \(\mathrm{Im}\,\mathbb O\); \(yz=x\), \(zx=y\); and \((xw)(yw)=-z\), \((yw)(zw)=-x\), \((zw)(xw)=-y\).
+
+\end{lemma}
+\begin{proof}
+(a) By F1 and \(pp=-|p|^2\): \(p(pq)=(pp)q=-|p|^2q\) and \((qp)p=q(pp)=-|p|^2q\). If \(pq=0\), then \(|p|^2q=0\). If
+\(p\perp q\): \(|pq|^2=-\langle q,p(pq)\rangle=|p|^2|q|^2\) by Lemma~\ref{lem:adj}(b).
+(b) By Lemma~\ref{lem:adj}(c), \(pq\) is imaginary and \(qp=-pq\), so \(p\wedge q=pq\). By Lemma~\ref{lem:adj}(a),
+\(\langle pq,p\rangle=\langle q,\bar pp\rangle=|p|^2\langle q,1\rangle=0\) and
+\(\langle pq,q\rangle=\langle p,q\bar q\rangle=|q|^2\langle p,1\rangle=0\).
+(c) By F1, \((p+q)\big((p+q)r\big)=\big((p+q)(p+q)\big)r\); subtracting the same equations for \(p\) and for \(q\) leaves
+\(p(qr)+q(pr)=(pq+qp)r\), and \(pq+qp=-2\langle p,q\rangle\) by Lemma~\ref{lem:adj}(c).
+(d) \(pq=-\langle p,q\rangle+p\wedge q\), so by (a) \(-|p|^2q=p(pq)=-\langle p,q\rangle p+p(p\wedge q)\). The real part of
+\(p(p\wedge q)\) is \(-\langle p,p\wedge q\rangle=-\langle p,pq\rangle-\langle p,q\rangle\langle p,1\rangle=0\), because
+\(\langle pq,p\rangle=|p|^2\langle q,1\rangle=0\) as in (b). So \(p(p\wedge q)=p\wedge(p\wedge q)\), and (d) follows.
+(e) By (a), (b): \(z\) is imaginary, \(|z|=1\), \(z\perp x,y\). \(yz=y(xy)=-y(yx)=x\) and \(zx=(xy)x=-(yx)x=y\) by (a) and
+\(yx=-xy\). So the three pairs \((x,y)\), \((y,z)\), \((z,x)\) play the same role, with third elements \(z,x,y\); every
+statement below holds for all three by this symmetry. By (a), (b): \(xw\) is imaginary, \(|xw|=1\), \(xw\perp x,w\). By
+Lemma~\ref{lem:adj}(a) and \(\bar x=-x\): \(\langle xw,y\rangle=-\langle w,xy\rangle=-\langle w,z\rangle=0\) and
+\(\langle xw,z\rangle=-\langle w,xz\rangle=\langle w,zx\rangle=\langle w,y\rangle=0\). Apply (c) to \(p=xw\), \(q=y\),
+\(r=w\): \((xw)(yw)+y\big((xw)w\big)=-2\langle xw,y\rangle w=0\). By (a), \((xw)w=-x\). So \((xw)(yw)=yx=-z\). The real part
+of \((xw)(yw)\) is \(-\langle xw,yw\rangle\) (Lemma~\ref{lem:adj}(c)), so \(xw\perp yw\). By the symmetry the seven elements are
+pairwise orthogonal unit vectors of the 7-dimensional space \(\mathrm{Im}\,\mathbb O\), and the other two products follow.
+
+\end{proof}
+\begin{lemma}[the phase for \(n=3\), second proof; uses F1]\label{lem:phase3}
+Let \(\varphi\) be an automorphism of \(A_4\) with \(\varphi(u)=u\). Then there is \(z_0\in\mathbb C_u\) with \(|z_0|=1\) and
+\(\varphi(P_0)=P_0z_0\).
+
+\emph{Remark.} This is Lemma~\ref{lem:phase} for \(n=3\). It is kept as a second, independent proof for the sedenions.
+The proof below does not use the set \(\mathcal C\) or Theorem~B (of Lemma~\ref{lem:ufix} it needs only \(\varphi(P)=P\) and \(\varphi(xw)=\varphi(x)w\), which follow from Lemma~\ref{lem:iso}). The theorem does not depend on it.
+
+\end{lemma}
+\begin{proof}
+Here \(P_0=\{[p;1]:\ p\in\mathrm{Im}\,\mathbb O\}\) and \(P\) is a complex vector space of dimension 7.
+
+\emph{Step 1: the map \(\tau\).} \(\varepsilon\) is an automorphism with \(\varepsilon(u)=-u\), \(\varepsilon^2=1\),
+\(\varepsilon[p;z]=[p;\bar z]\) (Lemma~\ref{lem:brown}), so \(\varepsilon(xw)=\varepsilon(x)\bar w\) on \(P\), and the fixed points
+of \(\varepsilon\) in \(P\) are \(P_0\). Let \(\tau=\varepsilon\varphi\varepsilon\varphi^{-1}\). Then \(\tau\) is an
+automorphism of \(A_4\), \(\tau(u)=u\), and
+\(\varepsilon\tau\varepsilon=\varphi\varepsilon\varphi^{-1}\varepsilon=\tau^{-1}\). By Lemmas~\ref{lem:iso} and~\ref{lem:ufix},
+\(\tau\) is a complex linear isometry of \(P\). The map \(J:x\mapsto xu\) of \(P\) is orthogonal with \(J^2=-1\)
+(Lemma~\ref{lem:u}(a)), so it is skew-symmetric, and \(h(x,y)=\langle x,y\rangle+\langle xu,y\rangle\,i\) is a positive definite
+Hermitian form on the complex vector space \(P\) (\(h(x,yu)=i\,h(x,y)\), \(h(y,x)=\overline{h(x,y)}\),
+\(h(x,x)=|x|^2\)). \(\tau\) preserves \(\langle\cdot,\cdot\rangle\) and commutes with \(J\), so it preserves \(h\): it is
+unitary. By the spectral theorem \(P\) is
+the direct sum of the eigenspaces \(V_\lambda=\{x\in P:\ \tau x=x\lambda\}\), \(\lambda\in\mathbb C_u\), \(|\lambda|=1\). For
+\(x\in V_\lambda\): \(\tau(\varepsilon x)=\varepsilon(\tau^{-1}x)=\varepsilon(x\lambda^{-1})=\varepsilon(x)\,\overline{\lambda^{-1}}=\varepsilon(x)\lambda\),
+so \(\varepsilon V_\lambda=V_\lambda\). For \(x\in V_\lambda\), \(x=\tfrac12(x+\varepsilon x)+\tfrac12(x-\varepsilon x)\); the
+first summand lies in \(V_\lambda\cap P_0\), and the second is \(x''u\) with
+\(x''=-\tfrac12(x-\varepsilon x)u\in V_\lambda\) and \(\varepsilon x''=x''\), so \(x''\in V_\lambda\cap P_0\). Let
+\(U_\lambda=\{p\in\mathrm{Im}\,\mathbb O:\ [p;1]\in V_\lambda\}\). Then \(V_\lambda=\{[p;1]+[p';u]:\ p,p'\in U_\lambda\}\),
+\(\tau[p;z]=[p;z\lambda]\) for \(p\in U_\lambda\), and \(\mathrm{Im}\,\mathbb O=\bigoplus_\lambda U_\lambda\) (decompose \([p;1]\) along \(P=\bigoplus V_\lambda\); as \(\varepsilon V_\lambda=V_\lambda\) and \(\varepsilon[p;1]=[p;1]\), every component is fixed by \(\varepsilon\), so it lies in \(P_0\cap V_\lambda\)). The sum is
+orthogonal: for \(p\in U_\lambda\), \(q\in U_\mu\),
+\(\langle p,q\rangle=\langle[p;1],[q;1]\rangle=\langle[p;\lambda],[q;\mu]\rangle=\langle p,q\rangle\,\mathrm{Re}(\bar\lambda\mu)\),
+and \(\mathrm{Re}(\bar\lambda\mu)<1\) for unit \(\lambda\ne\mu\).
+
+\emph{Step 2: the product rule.} For \(p\in U_\lambda\), \(q\in U_\mu\), by Lemma~\ref{lem:double}(b),
+\(\tau\big([p;1][q;1]\big)=-\langle p,q\rangle+\tau[p\wedge q;1]\) and
+\(\tau[p;1]\,\tau[q;1]=[p;\lambda][q;\mu]=-\langle p,q\rangle\bar\lambda\mu+[p\wedge q;\overline{\lambda\mu}]\). So
+\(\tau[p\wedge q;1]=[p\wedge q;1]\,\overline{\lambda\mu}\), that is
+\[
+U_\lambda\wedge U_\mu\subset U_{\overline{\lambda\mu}} .\tag{1}
+\]
+
+\emph{Step 3: the eigenvalues.} Choose a unit vector \(x\) in some \(U_{\lambda_1}\) and a unit vector \(y\perp x\) in some
+\(U_{\lambda_2}\) (the orthogonal complement of \(x\) is the orthogonal sum of its intersections with the \(U_\lambda\)). Let
+\(z=xy=x\wedge y\); by (1) and Lemma~\ref{lem:oct}, \(z\) is a unit vector in \(U_{\lambda_3}\) with
+\(\lambda_3=\overline{\lambda_1\lambda_2}\), so \(\lambda_1\lambda_2\lambda_3=1\). The complement of
+\(\mathrm{span}\{x,y,z\}\) is again an orthogonal sum of subspaces of the \(U_\lambda\); choose a unit vector \(w\) in it,
+\(w\in U_{\lambda_4}\). By Lemma~\ref{lem:oct}(e) and (1), \(xw=x\wedge w\in U_{\overline{\lambda_1\lambda_4}}\),
+\(yw\in U_{\overline{\lambda_2\lambda_4}}\), and \(-z=(xw)(yw)=(xw)\wedge(yw)\in U_{\lambda_1\lambda_2\lambda_4^2}\). As
+\(z\ne0\) lies in \(U_{\lambda_3}\) too and the sum of the \(U_\lambda\) is direct,
+\(\lambda_1\lambda_2\lambda_4^2=\lambda_3=\overline{\lambda_1\lambda_2}\), so
+\(\lambda_4^2=\overline{\lambda_1\lambda_2}^{\,2}=\lambda_3^2\). The same argument for the pairs \((y,z)\) and \((z,x)\) with
+third elements \(x\) and \(y\) (Lemma~\ref{lem:oct}(e); \(\lambda_1=\overline{\lambda_2\lambda_3}\) and
+\(\lambda_2=\overline{\lambda_3\lambda_1}\) because \(\lambda_1\lambda_2\lambda_3=1\)) gives
+\(\lambda_4^2=\lambda_1^2\) and \(\lambda_4^2=\lambda_2^2\). Put \(\kappa=\lambda_4^2\). Then
+\(\kappa^3=(\lambda_1\lambda_2\lambda_3)^2=1\), and the eigenvalues of \(xw,yw,zw\) are
+\(\overline{\lambda_i\lambda_4}\) with square \(\bar\kappa^{\,2}=\kappa\). The seven vectors form an orthonormal basis of
+\(\mathrm{Im}\,\mathbb O\), and each lies in a \(U_\lambda\) with \(\lambda^2=\kappa\); a \(U_\mu\) with \(\mu^2\ne\kappa\)
+is orthogonal to all seven (Step 1), so it is zero. Hence every eigenvalue \(\lambda\) of \(\tau\) on \(P\) satisfies
+\(\lambda^2=\kappa\). Let
+\(s=\kappa^2\); then \(s^3=1\), \(s^2=\kappa\), and every eigenvalue is \(s\) or \(-s\). Let \(E_+=U_s\) and \(E_-=U_{-s}\).
+Then \(\mathrm{Im}\,\mathbb O=E_+\oplus E_-\) orthogonally, \(\tau[p;z]=\pm[p;zs]\) for \(p\in E_\pm\), and by (1), with
+\(\overline{s^2}=s\),
+\[
+E_+\wedge E_+\subset E_+,\qquad E_-\wedge E_-\subset E_+,\qquad E_+\wedge E_-\subset E_- .\tag{2}
+\]
+
+\emph{Step 4: normalisation.} Let \(m\in\{0,1,2\}\) with \(\bar\zeta^{\,m}=s^2\) and \(\varphi_1=\psi^m\varphi\); it is an
+automorphism with \(\varphi_1(u)=u\). On \(P\), \(\psi^m\) is right multiplication by \(s^2\) (Lemma~\ref{lem:brown}(a)); it
+commutes with every complex linear map of \(P\), and \(\varepsilon\psi^m\varepsilon=\psi^{-m}\) is right multiplication by
+\(s^{-2}\). Hence on \(P\):
+\(\varepsilon\varphi_1\varepsilon=\psi^{-m}\,\varepsilon\varphi\varepsilon=\psi^{-m}\tau\varphi=\psi^{-m}\tau\psi^{-m}\varphi_1\),
+and \(\psi^{-m}\tau\psi^{-m}[p;z]=\pm[p;z\,s\,s^{-4}]=\pm[p;z]\) for \(p\in E_\pm\). Let \(t\) be the orthogonal map of
+\(\mathrm{Im}\,\mathbb O\) that is \(\pm1\) on \(E_\pm\), and \(\pi_\pm\) the orthogonal projections onto \(E_\pm\). So
+\[
+\varepsilon\varphi_1\varepsilon\,x=[tp';1]+[tp'';u]\quad\text{where}\quad \varphi_1x=[p';1]+[p'';u] .\tag{3}
+\]
+For \(p\in\mathrm{Im}\,\mathbb O\) write \(\varphi_1[p;1]=[Ap;1]+[Bp;u]\) with linear maps \(A,B\) of
+\(\mathrm{Im}\,\mathbb O\). Then \(\varepsilon\varphi_1\varepsilon[p;1]=\varepsilon\varphi_1[p;1]=[Ap;1]-[Bp;u]\), and by (3)
+this is \([tAp;1]+[tBp;u]\). So \(tA=A\) and \(tB=-B\): \(Ap\in E_+\) and \(Bp\in E_-\). Let \(g=A+B\). Then
+\(\varphi_1[p;1]=[\pi_+gp;1]+[\pi_-gp;u]\) and \(|gp|^2=|Ap|^2+|Bp|^2=|\varphi_1[p;1]|^2=|p|^2\), so \(g\) is an orthogonal
+map of \(\mathrm{Im}\,\mathbb O\).
+
+\emph{Step 5: the twisted product.} For \(X,Y\in\mathrm{Im}\,\mathbb O\) write \(X_\pm=\pi_\pm X\) and let
+\[
+X\star Y=X_+\wedge Y_+-X_-\wedge Y_--X_+\wedge Y_--X_-\wedge Y_+ .
+\]
+Let \(p,q\in\mathrm{Im}\,\mathbb O\), \(X=gp\), \(Y=gq\). By Lemma~\ref{lem:double}(b), with \(\bar uu=1\), \(\overline{u}=-u\),
+\(\overline{u^2}=-1\):
+\[
+\big([X_+;1]+[X_-;u]\big)\big([Y_+;1]+[Y_-;u]\big)
+=-\langle X,Y\rangle+[X_+\wedge Y_+-X_-\wedge Y_-;1]-[X_+\wedge Y_-+X_-\wedge Y_+;u],
+\]
+where the terms \(-\langle X_+,Y_-\rangle u\) and \(+\langle X_-,Y_+\rangle u\) vanish because \(E_+\perp E_-\). By (2) the
+first bracket has its entry in \(E_+\) and the second in \(E_-\). The left side is
+\(\varphi_1[p;1]\varphi_1[q;1]=\varphi_1\big(-\langle p,q\rangle+[p\wedge q;1]\big)
+=-\langle p,q\rangle+[\pi_+g(p\wedge q);1]+[\pi_-g(p\wedge q);u]\). Hence
+\[
+g(p\wedge q)=gp\star gq\qquad\text{for all }p,q\in\mathrm{Im}\,\mathbb O .\tag{4}
+\]
+By Lemma~\ref{lem:oct}(d), (4) and the orthogonality of \(g\), for all \(X=gp\), \(Y=gq\), that is for all
+\(X,Y\in\mathrm{Im}\,\mathbb O\):
+\[
+X\star(X\star Y)=g\big(p\wedge(p\wedge q)\big)=-|X|^2Y+\langle X,Y\rangle X=X\wedge(X\wedge Y) .\tag{5}
+\]
+Now let \(Y\in E_-\) and \(X=X_++X_-\) arbitrary. By (2), \(X_+\wedge Y\in E_-\) and \(X_-\wedge Y\in E_+\), so
+\(X\star Y=-X_+\wedge Y-X_-\wedge Y\) and
+\[
+X\star(X\star Y)=X_+\wedge(X_+\wedge Y)+X_-\wedge(X_+\wedge Y)-X_+\wedge(X_-\wedge Y)+X_-\wedge(X_-\wedge Y),
+\]
+while \(X\wedge(X\wedge Y)\) is the same sum with all four signs positive. By (5),
+\[
+X_+\wedge(X_-\wedge Y)=0\qquad\text{for all }X_+\in E_+,\ X_-,Y\in E_- .\tag{6}
+\]
+
+\emph{Step 6: \(E_-=0\).} Assume \(E_-\ne0\). (i) \(E_+\ne0\): otherwise \(E_-=\mathrm{Im}\,\mathbb O\) and by (2)
+\(e_1\wedge e_2\in E_+=0\), but \(e_1\wedge e_2=e_1e_2\ne0\). (ii) \(\dim E_-\ge2\): if \(E_-=\mathbb Re\) with \(|e|=1\),
+take a unit vector \(X\in E_+=e^\perp\); by (2) \(e\wedge X=eX\in\mathbb Re\), but \(eX\perp e\) and \(|eX|=1\)
+(Lemma~\ref{lem:oct}(a),(b)). (iii) Choose orthonormal \(X_-,Y\in E_-\) and let \(v=X_-\wedge Y=X_-Y\); \(v\in E_+\) and
+\(|v|=1\). If there were a nonzero \(X_+\in E_+\) with \(X_+\perp v\), then \(X_+\wedge v=X_+v\ne0\) by
+Lemma~\ref{lem:oct}(a),(b), against (6). So \(E_+=\mathbb Rv\) and \(\dim E_-=6\). (iv) For every unit vector
+\(Y'\in E_-\) with \(Y'\perp X_-\), \(X_-Y'=X_-\wedge Y'\) is a unit vector in \(E_+=\mathbb Rv\), so
+\(X_-Y'=\pm v=\pm X_-Y\), hence \(X_-(Y'\mp Y)=0\) and \(Y'=\pm Y\) by Lemma~\ref{lem:oct}(a). But the unit vectors of
+\(E_-\cap X_-^\perp\), a space of dimension 5, are not only \(\pm Y\). This contradiction shows \(E_-=0\).
+
+So \(E_+=\mathrm{Im}\,\mathbb O\), \(B=0\), \(\varphi_1[p;1]=[gp;1]\), that is \(\varphi_1(P_0)=P_0\), and
+\(\varphi(P_0)=\psi^{-m}(P_0)=P_0\,s^{-2}\); take \(z_0=s^{-2}\).
+
+\end{proof}
+\subsection{Proof of Theorem~D}
+(A) \emph{Existence.} Let \(\varphi\) be an automorphism of \(A_{n+1}\), \(n\ge3\). By Lemma~\ref{lem:ufix},
+\(\varphi(u)=\pm u\); let \(e=0\) if \(\varphi(u)=u\) and \(e=1\) otherwise, and \(\varphi_0=\varepsilon^e\varphi\). As
+\(\varepsilon(u)=-u\), \(\varphi_0\) is an automorphism with \(\varphi_0(u)=u\), and it has the properties listed in
+Lemma~\ref{lem:ufix}. By Lemma~\ref{lem:phase} (for \(n=3\) also by Lemma~\ref{lem:phase3}), \(\varphi_0(P_0)=P_0z_0\) with \(|z_0|=1\).
+By Lemma~\ref{lem:phaseS3}, \(\varphi_0=\psi^k(g\oplus g)\), so \(\varphi=\varepsilon^e\psi^k(g\oplus g)\).
+
+\emph{Commuting.} An automorphism \(g\) of \(A_n\) fixes \(1\) and maps imaginary elements to imaginary elements
+(Lemma~\ref{lem:iso}), so \(g\) commutes with \(\mathrm{Re}\) and \(\mathrm{Im}\), and with the conjugation; by
+Lemma~\ref{lem:brown}(c), \(g\oplus g\) is an automorphism of \(A_{n+1}\). From the formulas for \(\varepsilon\) and \(\psi\),
+\((g\oplus g)\varepsilon=\varepsilon(g\oplus g)\) and \((g\oplus g)\psi=\psi(g\oplus g)\).
+
+\emph{Uniqueness.} Let \(\varepsilon^e\psi^k(g\oplus g)=\varepsilon^{e'}\psi^{k'}(g'\oplus g')\). Apply both to \(u\):
+\(\psi\) and the lifts fix \(u\) and \(\varepsilon(u)=-u\), so \(e=e'\). Then \(\psi^k(g\oplus g)=\psi^{k'}(g'\oplus g')\);
+applied to \([p;1]\) this is \([gp;\bar\zeta^{\,k}]=[g'p;\bar\zeta^{\,k'}]\) for all imaginary \(p\). Fix \(p\ne0\) and write \(c=\bar\zeta^{\,k}=c_0+c_1u\), \(c'=\bar\zeta^{\,k'}=c_0'+c_1'u\). The components give
+\(c_0\,gp=c_0'\,g'p\) and \(c_1\,gp=c_1'\,g'p\) with \(gp,g'p\ne0\) and \(c,c'\ne0\); so \(g'p=r\,gp\) with a real
+\(r\ne0\) and \(c=rc'\). As \(|c|=|c'|=1\), \(r=\pm1\); and \(r=-1\) is impossible because \(c^3=c'^3=1\). So
+\(c=c'\), \(k=k'\) and \(gp=g'p\) for every \(p\); with \(g(1)=g'(1)=1\), \(g=g'\).
+
+\emph{The group.} By Lemma~\ref{lem:brown}(b), \(\langle\varepsilon,\psi\rangle=\{\varepsilon^e\psi^k\}\) has order 6 with
+\(\varepsilon\psi\varepsilon=\psi^{-1}\), so it is isomorphic to \(S_3\). The lifts form a subgroup isomorphic to
+\(\mathrm{Aut}(A_n)\) (Lemma~\ref{lem:brown}(c)) that commutes elementwise with \(\langle\varepsilon,\psi\rangle\); by existence and
+uniqueness \(\mathrm{Aut}(A_{n+1})\) is the direct product of the two.
+
+(B) We show by induction on \(m\ge4\): \(\mathrm{Aut}(A_m)\) is the internal direct product of the subgroup
+\(\Lambda_m=\{g^{(m)}:\ g\in\mathrm{Aut}(\mathbb O)\}\) and the subgroup \(\Sigma_m\); that is, the two commute elementwise
+and every automorphism is \(g^{(m)}\sigma\) with unique \(g\in\mathrm{Aut}(\mathbb O)\), \(\sigma\in\Sigma_m\). For \(m=4\)
+this is (A) with \(n=3\), because \(\Sigma_4=\langle\varepsilon_4,\psi_4\rangle\). Assume it for \(m\). The map
+\(\theta\mapsto\theta\oplus\theta\) is an injective homomorphism from \(\mathrm{Aut}(A_m)\) into \(\mathrm{Aut}(A_{m+1})\)
+(Lemma~\ref{lem:brown}(c) with Lemma~\ref{lem:iso}). So its image is the internal direct product of \(\Lambda_{m+1}\) (the image of
+\(\Lambda_m\)) and \(\Sigma_m\oplus\Sigma_m\) (the image of \(\Sigma_m\)). By (A) with \(n=m\), \(\mathrm{Aut}(A_{m+1})\) is
+the internal direct product of this image and \(\langle\varepsilon_{m+1},\psi_{m+1}\rangle\). Hence
+\(\mathrm{Aut}(A_{m+1})\) is the internal direct product of the three pairwise commuting subgroups \(\Lambda_{m+1}\),
+\(\Sigma_m\oplus\Sigma_m\) and \(\langle\varepsilon_{m+1},\psi_{m+1}\rangle\). The group \(\Sigma_{m+1}\) is generated by the
+lifts \(\varepsilon_t^{(m+1)},\psi_t^{(m+1)}\) with \(4\le t\le m\), which generate \(\Sigma_m\oplus\Sigma_m\), together with
+\(\varepsilon_{m+1},\psi_{m+1}\); as the two subgroups commute, \(\Sigma_{m+1}\) is their product
+\((\Sigma_m\oplus\Sigma_m)\cdot\langle\varepsilon_{m+1},\psi_{m+1}\rangle\). This proves the claim for \(m+1\). The
+isomorphism \(\mathrm{Aut}(A_m)\cong\mathrm{Aut}(\mathbb O)\times S_3^{\,m-3}\) follows from (A) by the same induction
+(\(\Lambda_m\cong\mathrm{Aut}(\mathbb O)\) because lifting is injective).
+
+(C) The lift \(g^{(n)}\) of \(g\in\mathrm{Aut}(\mathbb O)\) is the map \(g\otimes1\) of
+Section~\ref{sec:kinds} (it acts on each of the \(2^{n-3}\) octonion blocks by \(g\)); the proof of part
+(6) of Theorem~C uses of \(g\) only that it is an automorphism of \(\mathbb O\), which maps every \(O_v\) onto
+itself. By (B) the hypothesis of part (6) holds for every \(n\ge4\).
+
+
+\section{What is checked in Lean}\label{sec:lean}
+
+\paragraph{Files.} Repository \url{https://github.com/Moriarty1982/QuantumSphere-Unfold}, folder \texttt{formal/QSFormal/}:
+\texttt{Kopienturm.lean} (levels 4 to 6), \texttt{Kopienturm/} (twelve files, 3865 lines, Theorem~A for all levels) and
+\texttt{Turmsaetze/} (five files, 5280 lines, Theorems B, C, D). Lean~4.35.0, core library only (no Mathlib import in these
+files); the tower is defined in the files by the doubling formula of Section~\ref{sec:conv}. The proofs are built in the
+continuous integration job \texttt{lean}; there is no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}, and
+\texttt{\#print axioms} shows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (or a subset). The
+target statements were fixed in a skeleton before the proofs were written; a separate file elaborates each statement anew
+from the skeleton's wording and fills it with the finished theorem, so a changed statement would fail the build.
+
+\paragraph{Generality.} The formal statements are over a field \(F\) rather than \(\mathbb R\). Theorem~A: over a field with
+\(\tfrac12\), \(\sqrt3\) and \(3\ne0\) (parts (1), (2) partly over every commutative ring or over \(\mathbb Z\); ``alternative
+exactly for \(r=R\)'' and ``isomorphic only for equal \(r\)'' need characteristic 0). Theorems B, C, D: over a formally real
+field of characteristic 0 (a sum of squares of coordinates vanishes only for the zero vector), with \(\tfrac12\) and, where
+\(\psi\) occurs, \(\sqrt3\). A witness \(\mathbb Q(\sqrt3)\) is built in the files, so the hypotheses are satisfiable. As a
+by-product the theorems hold over every such field, not only over \(\mathbb R\).
+
+\begin{center}\small
+\begin{tabular}{p{2.4cm}p{6.2cm}p{6.0cm}}
+\toprule
+theorem & in Lean (main statement names) & not in Lean\\
+\midrule
+A, parts (1)--(6) & structure formula, sign formula \texttt{dirMul\_basis\_alle}, \(\chi\) multiplicative and invertible
+(\texttt{chi\_dirMul}), closure criterion, count \(4^R-1\) as a list without repetitions with a bijection to the closed
+\(O_v\) (\texttt{zaehlsatz}), split by \(r\), \(R|u|^2=r\), alternative iff \(r=R\) (\texttt{alternativ\_iff}),
+isomorphic iff equal \(r\) (\texttt{iso\_iff\_gleiches\_r}), product rule; 101 statements &
+part (7) (needs the representation theory of \(G_2\), fact F2); \(\mathbb R\) and \(\omega\) themselves; ``exactly
+\(4^R-1\)'' as a cardinality; the normal form \(\mathbb A_\lambda\); ``\(R\) classes'' as one statement\\
+B & (A) and (B) for \(n\ge3\): \texttt{moreno\_A}, \texttt{moreno\_B}; 7 statements & --\\
+C & parts (1), (2) and the orbit criterion in the form ``same kind iff the tuples lie in one orbit'' (\texttt{sorte\_iff});
+\(\Sigma_n\) acts faithfully as \(S_3^{\,k}\); numbers of kinds \(1,2,7\) for \(n=4,5,6\) (\texttt{sorten\_zahlen});
+18 statements & the group \(\Gamma_k\) and the affine normal form of part (3); the counting formula of part (4) and the
+numbers for \(n\ge7\); part (5)\\
+D & (A) uniqueness and existence (\texttt{aut\_zerlegung}, \texttt{aut\_eindeutig}), the tower version
+(\texttt{aut\_turm}), orbits under all automorphisms equal orbits under \(\Sigma\) (\texttt{aut\_bahnen},
+\texttt{aut\_sorten}); 22 statements & the second proof for \(n=3\) (Lemma~\ref{lem:phase3}, not needed)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Where the formal proofs differ from the written ones.} Over a general field some steps of the written proofs are
+not available and were replaced; none of these points is an error of the written text over \(\mathbb R\). The trace argument
+of Lemma~\ref{lem:trace} uses an orthonormal basis of \(H^\perp\); in Lean two pure orthogonal units with
+\(|ye|^2=|yf|^2=|y|^2\) are used, and formal reality gives \(a=0\). In Theorem~B(A) one needs \(1+\lambda^2\ne0\), which comes
+from formal reality. In Lemma~\ref{lem:iso} the characterisation of pure elements by ``\(x^2\) is a negative multiple of
+\(1\)'' is replaced by an argument without an order. The normalisation \(|z_0|=1\) in Lemmas~\ref{lem:phaseS3}
+and~\ref{lem:phase} is replaced by scalars \((a,b)\ne0\) with \(t=b/a\) and \(t(3-t^2)=0\). In Theorem~C the faithfulness of
+the action is proved by induction instead of through the normal form \(\gamma(s,\tau,A)\).
+
+\paragraph{The limit of the formal check.} Lean checks that the formal statements follow from the definitions. Whether the
+formal definitions and statements say what the theorems in this note say was judged by two model instances per block, not by
+a person. This is the first thing a human reader of the Lean files should check.
+
+\section{Computations}\label{sec:checks}
+
+All numbers in this note were recomputed exactly (integers, \(\mathbb Q(\sqrt3)\)) with a self-written Cayley--Dickson
+product in Python and independently in Wolfram Language; the two tools agree in all compared value pairs
+(61, 78, 60 and 128 pairs for Theorems A, C, B and D). Among the checks:
+\begin{itemize}[leftmargin=1.5em]
+\item Theorem A: the recursion of \(M_n,K_n\) against the actual product for \(n=4,\dots,8\); the solutions of
+\(M_n(u,u)=u\) over \(\mathbb C\) by Gr\"obner bases for \(n=4,5,6\) (quotient ring of dimension \(4,16,256\), all solutions
+real and as predicted); a Newton search on level 7 from 2000 starts (1956 distinct solutions, all in the predicted set);
+\(\lambda^2=R/r\) and the alternator on all copies for \(n\le6\) and on 1424 copies for \(n=7\); the commutant of the 14
+generators of \(\mathfrak g_2\) on \(A_4,A_5,A_6\) has dimension \(2m^2\).
+\item Theorem C: on level 7, directly in the algebra, all eight generators preserve all \(128\times128\) basis products, the
+group has order 1296, and there are \(111\) orbits with \(1,7,7,20,14,32,14,16\) for \(r=1,\dots,8\), as derived beforehand
+from the formula; the orbit of the standard copy has 81 elements, exactly the copies made of alternative elements. Level 8
+was checked only through the formula and a second way of counting (Remark~\ref{rem:support}).
+\item Theorem B: random exact probes of all lemmas for \(n\le6\) and of (A) on the levels 4 to 6; for
+\(\rho(a,b)=\sum_k|(a,e_k,b)|^2/(|a|^2|b|^2-\langle a,b\rangle^2)\) the value 16 on \(\mathbb O\) exactly, and numerically the
+ranges \([16,80]\) on \(A_4\) and \([8,336]\) on \(A_5\); (B) says only that \(\rho\) never vanishes.
+\item Theorem D: the derivation algebra has dimension 14 on the levels 3 to 6 (exactly over \(\mathbb Q\)); the automorphisms
+that permute the basis up to sign number \(1344, 2688, 5376, 10\,752\) on the levels 3 to 6, and from level 4 on none of them
+moves \(u\) off \(\pm u\).
+\end{itemize}
+Scripts and outputs are in the repository under \texttt{notes/research/} (folders \texttt{kopien\_turm\_satz\_h638},
+\texttt{kopien\_turm\_lean\_h639}, \texttt{kopien\_turm\_sorten\_h640}, \texttt{moreno\_satz\_h641},
+\texttt{automorphismen\_turm\_h642}, \texttt{wilmot\_widerspruch\_h643}, \texttt{drei\_saetze\_lean\_h644}).
+
+\section{Relation to the literature}\label{sec:lit}
+
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Automorphisms.} Brown~\cite{Brown} defines \(\varepsilon_t,\psi_t\) and proves
+\(\mathrm{Aut}(A_t)=\mathrm{Aut}(A_{t-1})\times S_3\) for \(t=4,5,6\); the statement for all \(t\) is attributed to Eakin and
+Sathaye~\cite{EakinSathaye}. We could not access the text of~\cite{EakinSathaye} (nor of Schafer~\cite{Schafer}), so we cannot
+compare our proof of Theorem~D with theirs. Theorem~D is therefore a known result with a proof given here in full; we claim
+no novelty for it.
+\item \emph{Alternative elements.} Theorem~B(A) is Moreno's Theorem~3.3~\cite{Moreno}. In~\cite{Moreno} the step from
+\((a,x,b)=0\) for all \(x\) to linear dependence refers to his Theorem~2.3, which is stated from dimension 16 on; our (B)
+covers \(n\ge3\), so also the octonion case \(n=3\). Whether our route is new has not been checked and is not claimed.
+\item \emph{Copies in the sedenions.} Chan and {\DJ}okovi\'c~\cite{ChanDjokovic}, Proposition~9.1, show that an
+eight-dimensional division subalgebra of \(A_4\) all of whose elements are alternative is \(\mathbb O\), \(\mu(\mathbb O)\) or
+\(\mu^2(\mathbb O)\) with \(\mu(x)=\zeta x\bar\zeta\), \(\zeta=(-1+\sqrt3e_8)/2\); by our own identification these are the
+three copies of Theorem~A for \(n=4\).
+\item \emph{Structure of the tower.} The tower as a twisted group algebra is described by Albuquerque and
+Majid~\cite{AlbuquerqueMajid} and Ren and Zhao~\cite{RenZhao}. Counts of basis subalgebras (Cawagas~\cite{Cawagas2004,
+Cawagas2009}; Wilmot~\cite{Wilmot2025a}) count a different family and do not contradict Theorem~A. Brown's maps in the form
+used here are also in Gresnigt, Gourlay and Varma~\cite{GGV}.
+\item \emph{Not found.} The count \(4^R-1\) and \(3^R\) for general \(n\), the description of \(M_n\) as \((xy)^\dagger\) in the
+multicomplex numbers with the sign \((-1)^{\mathrm{wt}(a\vee b)}\), and any count of orbits of eight-dimensional subalgebras
+for \(n\ge5\) were not found in about twenty sources searched (alphaXiv, SciSpace, web search, full texts where accessible).
+Citation tracing from~\cite{Brown,EakinSathaye} was not possible. Several sources were read in part only. \textbf{Absence in
+this search does not show novelty}; in particular~\cite{EakinSathaye} and~\cite{Schafer} should be read before any claim.
+\end{itemize}
+
+\section{The disagreement with Wilmot's preprint}\label{sec:wilmot}
+
+Wilmot~\cite{Wilmot2025b} (arXiv:2512.07210v4) states that the automorphisms of the sedenions form a ``rank 49 algebra'',
+rejects Brown's map \(\psi\) and disputes \(\mathrm{Aut}(A_N)\cong\mathrm{Aut}(A_{N-1})\times S_3\). This contradicts
+Theorem~D, which gives \(\mathrm{Aut}(A_4)\cong G_2\times S_3\) and a derivation algebra of dimension 14. We read a text
+extract of the preprint (sections 1 to 5 and the appendix), not the typeset PDF, and checked its statement on automorphisms in
+the usual sense (linear bijections \(\varphi\) with \(\varphi(xy)=\varphi(x)\varphi(y)\)). Exact computations (Python and
+Wolfram Language, agreeing in 31 value pairs) give:
+\begin{enumerate}[leftmargin=1.5em]
+\item The 3-form \(\Theta\) of~\cite[eq.~(9)]{Wilmot2025b} defines exactly the algebra \(A_4\) used here: the identity map of
+the basis preserves all 256 basis products.
+\item The space \(\{X\in\mathfrak{so}(15):X\cdot\Theta=0\}\) of infinitesimal automorphisms has dimension 14.
+\item Of the generators of the form \(\tfrac12(\pm e_{ij}\pm e_{kl}\pm e_{mn}\pm e_{op})\) in Tables 12 and 13
+of~\cite{Wilmot2025b}, in all four sign variants (168 elements), exactly 21 are derivations; they span \(\mathfrak g_2\). All
+168 lie in \(\mathfrak{so}(7)\oplus\mathfrak{so}(8)\) (index pairs inside \(\{1,\dots,7\}\) or inside \(\{8,\dots,15\}\)) and
+span it, of dimension \(49=21+28\).
+\item Brown's \(\psi\) (rotation by \(\pm120^\circ\) in the seven planes \((e_i,e_ie_8)\), with the real number \(\sqrt3\))
+fixes \(\Theta\) exactly; it is an automorphism in Wilmot's presentation too.
+\item The fourfold \(90^\circ\) rotations of the non-derivations change the signs of 8 or 16 of the 35 quaternionic triples of
+\(\Theta\); they give other multiplication tables on the same triples, i.e.\ isomorphisms onto a different algebra, not
+automorphisms of \(A_4\).
+\end{enumerate}
+Our reading of the difference, which Wilmot has not been asked about: (i) the condition \(\varphi(xy)=\varphi(x)\varphi(y)\) is
+checked for conjugation by \(\mathrm{Pin}(15)\) in the Clifford product, where it always holds, rather than in the sedenion
+product; (ii) maps that take the calibration \(\Theta\) to another calibration (``weak isomorphisms'') are counted together
+with automorphisms; (iii) Brown's constant \(\beta=\sqrt3\) is read as the pseudoscalar \(\sqrt3\,e_{1\cdots15}\), which makes
+\(\psi\) fail. That the number 49 means \(\dim(\mathfrak{so}(7)\oplus\mathfrak{so}(8))\) in~\cite{Wilmot2025b} is our
+interpretation of the tables. The preprint's results on calibrations, ideals and representations in \(\mathrm{Cl}(15)\) were
+not checked and are not disputed.
+
+\section*{Acknowledgements and responsibility}
+The mathematical text, the proofs and the Lean files were produced with AI language models (Anthropic Claude: Fable for the
+theorems, proofs and verdicts; Opus and Sonnet for formalisation, cross-checks and readings). The author takes responsibility
+for publishing the draft. Errors should be expected until a human has checked the proofs; reports are welcome.
+
+\begin{thebibliography}{99}
+\bibitem{AlbuquerqueMajid} H.~Albuquerque, S.~Majid, Quasialgebra structure of the octonions, J.\ Algebra 220 (1999),
+188--224; arXiv:math/9802116.
+\bibitem{Brown} R.~B.~Brown, On generalized Cayley--Dickson algebras, Pacific J.\ Math.\ 20 (1967), 415--422.
+\bibitem{Cawagas2004} R.~E.~Cawagas, On the structure and zero divisors of the Cayley--Dickson sedenion algebra, Discuss.\
+Math.\ Gen.\ Algebra Appl.\ 24 (2004), 251--265.
+\bibitem{Cawagas2009} R.~E.~Cawagas et al., The basic subalgebra structure of the Cayley--Dickson algebra of dimension 32
+(trigintaduonions), arXiv:0907.2047.
+\bibitem{ChanDjokovic} K.-C.~Chan, D.~\v{Z}.~{\DJ}okovi\'c, Conjugacy classes of subalgebras of the real sedenions, Canad.\
+Math.\ Bull.\ 49 (2006), 492--507.
+\bibitem{EakinSathaye} P.~Eakin, A.~Sathaye, On automorphisms and derivations of Cayley--Dickson algebras, J.\ Algebra 129
+(1990), 263--278. (Not read.)
+\bibitem{GGV} N.~Gresnigt, Gourlay, Varma, Three generations of colored fermions with \(S_3\) family symmetry from
+Cayley--Dickson sedenions, arXiv:2306.13098.
+\bibitem{Moreno} G.~Moreno, Alternative elements in the Cayley--Dickson algebras, arXiv:math/0404395.
+\bibitem{RenZhao} Ren and Zhao, The explicit twisted group algebra structure of the Cayley--Dickson algebra, Adv.\ Appl.\
+Clifford Algebras 33 (2023); arXiv:2205.07986.
+\bibitem{Schafer} R.~D.~Schafer, On the algebras formed by the Cayley--Dickson process, Amer.\ J.\ Math.\ 76 (1954), 435ff.
+(Not read.)
+\bibitem{Wilmot2025a} G.~P.~Wilmot, Structure of the Cayley--Dickson algebras, arXiv:2505.11747.
+\bibitem{Wilmot2025b} G.~P.~Wilmot, Automorphisms of sedenions, arXiv:2512.07210 (v4).
+\end{thebibliography}
+
+\end{document}
