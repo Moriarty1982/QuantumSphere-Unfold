@@ -1,0 +1,522 @@
+[
+ {
+  "name": "kontrolle_ordnung_sigma5",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^kontrolle_ordnung_sigma5 = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b_ordnung_gruppe = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "b_lesarten",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^b_lesarten = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b_lesarten = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "b2_bahnen",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^b2_bahnen = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_bahnen = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_RS",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(R,S\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_RS: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_RS",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(R,S\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_RS: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_RD",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(R,D\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_RD: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_RD",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(R,D\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_RD: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_RA",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(R,A\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_RA: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_RA",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(R,A\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_RA: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_SR",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(S,R\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_SR: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_SR",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(S,R\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_SR: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_SD",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(S,D\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_SD: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_SD",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(S,D\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_SD: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_SA",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(S,A\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_SA: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_SA",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(S,A\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_SA: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_DR",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(D,R\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_DR: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_DR",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(D,R\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_DR: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_DS",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(D,S\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_DS: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_DS",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(D,S\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_DS: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_DA",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(D,A\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_DA: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_DA",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(D,A\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_DA: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_AR",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(A,R\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_AR: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_AR",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(A,R\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_AR: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_AS",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(A,S\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_AS: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_AS",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(A,S\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_AS: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_AD",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(A,D\\): Stab ([0-9]+),"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_AD: stab ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "bahnzahl_erste_AD",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^# \\(A,D\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^b2_paar_AD: stab [0-9]+, bahnen \\{([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c1_spalte0_abgeschlossen",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c1_spalte0_abgeschlossen = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^c1_spalte0_abgeschlossen = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c1_isomorphismus_A4_spalte0_verletzungen",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c1_isomorphismus_A4_spalte0_verletzungen = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^c1_isomorphismus_verletzungen = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c2_der_zeile0",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c2_der_zeile0 = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^c2_der_zeile0 = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c2_der_spalte0",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c2_der_spalte0 = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^c2_der_spalte0 = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c2_kontrolle_der_oktonionen",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c2_kontrolle_der_oktonionen = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^c2_der_oktonionen = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c3_kontrolle_zeile0_ell_e16",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c3_kontrolle_zeile0_ell_e16 = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^c3_kontrolle_zeile0_ell_e16 = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c3_kandidaten",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c3_kandidaten = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^c3_kandidaten = ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c3_kandidaten_ohne_verletzung",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c3_kandidaten_ohne_verletzung = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "ohne_verletzung = ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c3_kleinste_verletzungszahl",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c3_kleinste_verletzungszahl = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "min = ([0-9]+),"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c3_groesste_verletzungszahl",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^c3_groesste_verletzungszahl = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "max = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "d2_R8_quadrat_plus_eins_max",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^d2_R8_quadrat_plus_eins_max = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^d2_R8_quadrat_plus_eins_max = (-?[0-9.]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "d1_L3_beide_haelften_gleicher_faktor",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^d1_L3_beide_haelften_gleicher_faktor = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "(?m)^d1_L3 = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "d1_L3s_beide_haelften_gleicher_faktor",
+  "main": {
+   "path": "k930_out.txt",
+   "pattern": "(?m)^d1_L3s_beide_haelften_gleicher_faktor = (-?[0-9.]+)$"
+  },
+  "cross": {
+   "path": "k930b_out.txt",
+   "pattern": "d1_L3s = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ }
+]

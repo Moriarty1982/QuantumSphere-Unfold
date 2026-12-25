@@ -1,0 +1,494 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "53679865465d265df5ca0a37e610d8b5fdc6021e3a1287b712b1d55dddcc50e52399a6b46d8d8bd963430fd6051c121d72632086272ad9fbd24b8a7066897774",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H655",
+  "files": [
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/Ergebnis_H655_Regel_Sektor_Faktor.md",
+    "role": "ergebnis",
+    "sha256": "7e0ac914f0d31ff7d8c1df62aeaf2e09895ee41a6248ac5a86e3f7ae275fbb82",
+    "found": "7e0ac914f0d31ff7d8c1df62aeaf2e09895ee41a6248ac5a86e3f7ae275fbb82"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/Vorab_H655_Regel_Sektor_Faktor.md",
+    "role": "vorab",
+    "sha256": "cc756118fa7ce9777bad31cf3aafef01b7feb2efd1df353a918ebc0621811ae4",
+    "found": "cc756118fa7ce9777bad31cf3aafef01b7feb2efd1df353a918ebc0621811ae4"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930_daten.json",
+    "role": "output",
+    "sha256": "20535ed170f8fa69de097295cf17f0c98741f2c29c02f3b93466dade1287c227",
+    "found": "20535ed170f8fa69de097295cf17f0c98741f2c29c02f3b93466dade1287c227"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+    "role": "output",
+    "sha256": "71d9cd757ae03d4c7c56d33b9f497b873d3f4686d11a607727c4f0a7f6d1f7dc",
+    "found": "71d9cd757ae03d4c7c56d33b9f497b873d3f4686d11a607727c4f0a7f6d1f7dc"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930_regel_sektor_faktor.py",
+    "role": "script",
+    "sha256": "f2e83b4920c3b17aecaf4e037868940db9b39a42687f9a5db9c087f4f5ef5176",
+    "found": "f2e83b4920c3b17aecaf4e037868940db9b39a42687f9a5db9c087f4f5ef5176"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930a_bestandssuche.py",
+    "role": "script",
+    "sha256": "d2581b58aeb04f9112fa7f66a4a7f3f64678d8c0690679dc0b231e9a326f29d6",
+    "found": "d2581b58aeb04f9112fa7f66a4a7f3f64678d8c0690679dc0b231e9a326f29d6"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930a_out.txt",
+    "role": "output",
+    "sha256": "591e5cd769a9ebacf582c720bd562c516454513e1799a4a92cd9db600cee27a1",
+    "found": "591e5cd769a9ebacf582c720bd562c516454513e1799a4a92cd9db600cee27a1"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "5be4768d6c94a1597e8dda8240f9cb671be7c99270a24ac8fb5c2391b91cf4b8",
+    "found": "5be4768d6c94a1597e8dda8240f9cb671be7c99270a24ac8fb5c2391b91cf4b8"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "801b1c884bf122c230cbb86990d3adbc9097318270c990c25a47058f80377397",
+    "found": "801b1c884bf122c230cbb86990d3adbc9097318270c990c25a47058f80377397"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/vergleich.json",
+    "role": "output",
+    "sha256": "d7a5d7462cfdfd7dec03eedb14eac80ce4dc127fe94227a9a4580104d72f5800",
+    "found": "d7a5d7462cfdfd7dec03eedb14eac80ce4dc127fe94227a9a4580104d72f5800"
+   }
+  ],
+  "verdict": {
+   "line": "Nur umbenannt nach Wortlaut der Vorab-Regel (a und b erfüllt, c und d nicht erfüllt). Die Erwartung der Vorab-Notiz traf zu.",
+   "class": "nur umbenannt"
+  },
+  "blindness": {
+   "note": "notes/research/regel_sektor_faktor_h655/Ergebnis_H655_Regel_Sektor_Faktor.md",
+   "blind": "partial",
+   "not_blind": [
+    "Kriterium a (Satz B und die Bahnen folgen von Hand aus der Wirkung von Σ₅ aus H649",
+    "Zahlen vorab angesagt)",
+    "C1 und C3 (Isomorphismus der Spalte von Hand aus der Verdopplungsformel",
+    "Unmöglichkeit der Verdopplung über einer Spalte aus H642)",
+    "D1 (Tautologie der Tensorform vorab benannt)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "kontrolle_ordnung_sigma5",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36",
+    "cross": "36",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b_lesarten",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "72",
+    "cross": "72",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "b2_bahnen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "12",
+    "cross": "12",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_RS",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36",
+    "cross": "36",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_RS",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_RD",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_RD",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_RA",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_RA",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_SR",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "36",
+    "cross": "36",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_SR",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "6",
+    "cross": "6",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_SD",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_SD",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_SA",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_SA",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_DR",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_DR",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_DS",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_DS",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_DA",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_DA",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_AR",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_AR",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_AS",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_AS",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "stab_AD",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "18",
+    "cross": "18",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bahnzahl_erste_AD",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "3",
+    "cross": "3",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c1_spalte0_abgeschlossen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c1_isomorphismus_A4_spalte0_verletzungen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c2_der_zeile0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "14",
+    "cross": "14",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c2_der_spalte0",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "14",
+    "cross": "14",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c2_kontrolle_der_oktonionen",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "14",
+    "cross": "14",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_kontrolle_zeile0_ell_e16",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_kandidaten",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "32",
+    "cross": "32",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_kandidaten_ohne_verletzung",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_kleinste_verletzungszahl",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "252",
+    "cross": "252",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c3_groesste_verletzungszahl",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "252",
+    "cross": "252",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d2_R8_quadrat_plus_eins_max",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d1_L3_beide_haelften_gleicher_faktor",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "d1_L3s_beide_haelften_gleicher_faktor",
+    "rel": "1E-12",
+    "abs": "1E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/regel_sektor_faktor_h655/Ergebnis_H655_Regel_Sektor_Faktor.md": null,
+    "notes/research/regel_sektor_faktor_h655/Vorab_H655_Regel_Sektor_Faktor.md": "319e0838",
+    "notes/research/regel_sektor_faktor_h655/k930_daten.json": null,
+    "notes/research/regel_sektor_faktor_h655/k930_out.txt": null,
+    "notes/research/regel_sektor_faktor_h655/k930_regel_sektor_faktor.py": null,
+    "notes/research/regel_sektor_faktor_h655/k930a_bestandssuche.py": null,
+    "notes/research/regel_sektor_faktor_h655/k930a_out.txt": null,
+    "notes/research/regel_sektor_faktor_h655/k930b_gegenprobe.wl": null,
+    "notes/research/regel_sektor_faktor_h655/k930b_out.txt": null,
+    "notes/research/regel_sektor_faktor_h655/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "246a98f3db281269e7a0fcbaf389f6fb25b8f6534e8aebb15515bb1deb80ecb43cfca7246b5a454b4669989dd62724873912bdfe1ae7680c284c05a786f4f220"
+}
