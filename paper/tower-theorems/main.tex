@@ -102,10 +102,10 @@ See Section~\ref{sec:lit} for details and for the limits of the search.
 result & in the literature & here\\
 \midrule
 Theorem A, \(n=4\) & three copies: Chan--{\DJ}okovi\'c 2006, Prop.~9.1 & recovered\\
-Theorem A, \(n\ge5\) & not found (19 sources searched) & proof for all \(n\); possibly new\\
+Theorem A, \(n\ge5\) & count not found (about 25 sources); other families of octonion subalgebras: Moreno 2005 & proof for all \(n\); possibly new\\
 Theorem B & Moreno 2004, Thm.~3.3 & different, self-contained proof (route not compared in detail)\\
 Theorem C & no count of orbits found & proof and formula; possibly new\\
-Theorem D & Brown 1967 (\(n\le6\)); Eakin--Sathaye 1990 (all \(n\), not read) & self-contained proof; route not compared\\
+Theorem D & Brown 1967 (\(n\le6\)); Eakin--Sathaye 1990 (all \(n\); text not obtained, statement confirmed in three later papers) & self-contained proof; route not compared\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1620,9 +1620,19 @@ Scripts and outputs are in the repository under \texttt{notes/research/} (folder
 \begin{itemize}[leftmargin=1.5em]
 \item \emph{Automorphisms.} Brown~\cite{Brown} defines \(\varepsilon_t,\psi_t\) and proves
 \(\mathrm{Aut}(A_t)=\mathrm{Aut}(A_{t-1})\times S_3\) for \(t=4,5,6\); the statement for all \(t\) is attributed to Eakin and
-Sathaye~\cite{EakinSathaye}. We could not access the text of~\cite{EakinSathaye} (nor of Schafer~\cite{Schafer}), so we cannot
-compare our proof of Theorem~D with theirs. Theorem~D is therefore a known result with a proof given here in full; we claim
-no novelty for it.
+Sathaye~\cite{EakinSathaye}. A second search (25 December 2026) again did not give us the text of~\cite{EakinSathaye} or of
+Schafer~\cite{Schafer}: the publishers' pages could not be read from our side and we found no open copy. We therefore still
+cannot compare our proof of Theorem~D with theirs. What we could do is confirm the \emph{statement} in later papers that
+quote it: Moreno~\cite{MorenoMono} (introduction: for \(n\ge4\), \(\mathrm{Aut}(A_n)=\mathrm{Aut}(A_{n-1})\times\Sigma_3\)),
+Chan and {\DJ}okovi\'c~\cite{ChanDjokovic}, and Aryapoor, B\"ack and Pautrel~\cite{ABP}, Section~4, who describe the
+setting of~\cite{EakinSathaye} as a field of characteristic other than 2 and 3 with arbitrary nonzero doubling parameters,
+the extra factor being \(\mathbb Z/2\) or \(S_3\). These are second-hand statements. Theorem~D is a known result with a
+proof given here in full; we claim no novelty for it.
+For the basis elements alone, Kirshtein~\cite{Kirshtein} proves
+\(\mathrm{Aut}(C_n)\cong\mathrm{Aut}(C_{n-1})\times\mathbb Z_2\) for the Cayley--Dickson loops \(C_n=\{\pm e_k\}\), \(n\ge4\),
+with orders \(1344, 2688, 5376\) on the levels 3, 4, 5; the numbers of automorphisms that permute the basis up to sign in
+Section~\ref{sec:checks} are these orders (a loop automorphism extends linearly), so that part of our check reproduces a
+published result.
 \item \emph{Alternative elements.} Theorem~B(A) is Moreno's Theorem~3.3~\cite{Moreno}. In~\cite{Moreno} the step from
 \((a,x,b)=0\) for all \(x\) to linear dependence refers to his Theorem~2.3, which is stated from dimension 16 on; our (B)
 covers \(n\ge3\), so also the octonion case \(n=3\). Whether our route is new has not been checked and is not claimed.
@@ -1630,15 +1640,27 @@ covers \(n\ge3\), so also the octonion case \(n=3\). Whether our route is new ha
 eight-dimensional division subalgebra of \(A_4\) all of whose elements are alternative is \(\mathbb O\), \(\mu(\mathbb O)\) or
 \(\mu^2(\mathbb O)\) with \(\mu(x)=\zeta x\bar\zeta\), \(\zeta=(-1+\sqrt3e_8)/2\); by our own identification these are the
 three copies of Theorem~A for \(n=4\).
+\item \emph{Other families of octonion subalgebras.} Moreno~\cite{MorenoMono} describes all algebra monomorphisms
+\(\mathbb O\to A_n\) by ``special triples'' (his Proposition~2.4) and, for \(n\ge3\), those whose image contains the
+quaternion algebra \(\mathbb H_\varepsilon=\mathrm{span}\{e_0,\tilde\varepsilon,\varepsilon,\tilde e_0\}\) of \(A_{n+1}\)
+(his Theorem~2.5: a complex projective space together with the set of zero-divisor pairs of \(A_n\)); the same subalgebras
+\(\mathbb O_\alpha\) appear in~\cite{MorenoHopf}. This is a continuous family and it is a different one from ours: by our own
+reading, the copies of Theorem~A are the subalgebras \(\mathbb R1\oplus\operatorname{Im}\mathbb O\otimes v\) (a finite set,
+each stable under \(\mathrm{Aut}(\mathbb O)\)), and they are not required to contain \(\mathbb H_\varepsilon\). Neither paper
+counts our family or the orbits of Theorem~C, and neither contradicts Theorems~A to~D. These two papers were found only in
+the second search; they show that octonion subalgebras of \(A_n\) for general \(n\) have been studied, which narrows what
+could be new in Theorem~A to the specific finite family and its count.
 \item \emph{Structure of the tower.} The tower as a twisted group algebra is described by Albuquerque and
 Majid~\cite{AlbuquerqueMajid} and Ren and Zhao~\cite{RenZhao}. Counts of basis subalgebras (Cawagas~\cite{Cawagas2004,
 Cawagas2009}; Wilmot~\cite{Wilmot2025a}) count a different family and do not contradict Theorem~A. Brown's maps in the form
 used here are also in Gresnigt, Gourlay and Varma~\cite{GGV}.
 \item \emph{Not found.} The count \(4^R-1\) and \(3^R\) for general \(n\), the description of \(M_n\) as \((xy)^\dagger\) in the
 multicomplex numbers with the sign \((-1)^{\mathrm{wt}(a\vee b)}\), and any count of orbits of eight-dimensional subalgebras
-for \(n\ge5\) were not found in about twenty sources searched (alphaXiv, SciSpace, web search, full texts where accessible).
+for \(n\ge5\) were not found in about twenty-five sources searched (alphaXiv, SciSpace, web search, full texts where
+accessible; two rounds, the second on 25 December 2026).
 Citation tracing from~\cite{Brown,EakinSathaye} was not possible. Several sources were read in part only. \textbf{Absence in
-this search does not show novelty}; in particular~\cite{EakinSathaye} and~\cite{Schafer} should be read before any claim.
+this search does not show novelty}; in particular~\cite{EakinSathaye} and~\cite{Schafer} are still unread and should be read
+(a library copy is needed) before any claim.
 \end{itemize}
 
 \section{The disagreement with Wilmot's preprint}\label{sec:wilmot}
@@ -1677,6 +1699,7 @@ theorems, proofs and verdicts; Opus and Sonnet for formalisation, cross-checks a
 for publishing the draft. Errors should be expected until a human has checked the proofs; reports are welcome.
 
 \begin{thebibliography}{99}
+\bibitem{ABP} M.~Aryapoor, P.~B\"ack, S.~Pautrel, Involutions in the Cayley--Dickson construction, arXiv:2606.27798 (v3).
 \bibitem{AlbuquerqueMajid} H.~Albuquerque, S.~Majid, Quasialgebra structure of the octonions, J.\ Algebra 220 (1999),
 188--224; arXiv:math/9802116.
 \bibitem{Brown} R.~B.~Brown, On generalized Cayley--Dickson algebras, Pacific J.\ Math.\ 20 (1967), 415--422.
@@ -1687,14 +1710,17 @@ Math.\ Gen.\ Algebra Appl.\ 24 (2004), 251--265.
 \bibitem{ChanDjokovic} K.-C.~Chan, D.~\v{Z}.~{\DJ}okovi\'c, Conjugacy classes of subalgebras of the real sedenions, Canad.\
 Math.\ Bull.\ 49 (2006), 492--507.
 \bibitem{EakinSathaye} P.~Eakin, A.~Sathaye, On automorphisms and derivations of Cayley--Dickson algebras, J.\ Algebra 129
-(1990), 263--278. (Not read.)
+(1990), 263--278. (Text not obtained; statement taken from~\cite{MorenoMono,ChanDjokovic,ABP}.)
 \bibitem{GGV} N.~Gresnigt, Gourlay, Varma, Three generations of colored fermions with \(S_3\) family symmetry from
 Cayley--Dickson sedenions, arXiv:2306.13098.
+\bibitem{Kirshtein} J.~Kirshtein, Automorphism groups of real Cayley--Dickson loops, arXiv:1102.5151.
 \bibitem{Moreno} G.~Moreno, Alternative elements in the Cayley--Dickson algebras, arXiv:math/0404395.
+\bibitem{MorenoHopf} G.~Moreno, Hopf construction map in higher dimensions, arXiv:math/0404172.
+\bibitem{MorenoMono} G.~Moreno, Monomorphisms between Cayley--Dickson algebras, arXiv:math/0512516.
 \bibitem{RenZhao} Ren and Zhao, The explicit twisted group algebra structure of the Cayley--Dickson algebra, Adv.\ Appl.\
 Clifford Algebras 33 (2023); arXiv:2205.07986.
-\bibitem{Schafer} R.~D.~Schafer, On the algebras formed by the Cayley--Dickson process, Amer.\ J.\ Math.\ 76 (1954), 435ff.
-(Not read.)
+\bibitem{Schafer} R.~D.~Schafer, On the algebras formed by the Cayley--Dickson process, Amer.\ J.\ Math.\ 76 (1954), 435--446.
+(Text not obtained.)
 \bibitem{Wilmot2025a} G.~P.~Wilmot, Structure of the Cayley--Dickson algebras, arXiv:2505.11747.
 \bibitem{Wilmot2025b} G.~P.~Wilmot, Automorphisms of sedenions, arXiv:2512.07210 (v4).
 \end{thebibliography}
