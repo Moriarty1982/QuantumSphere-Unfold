@@ -89,3 +89,7 @@ Vorzeichen; das kleinste p ab t₁ ist 3,5·10⁻³ / 3,5·10⁻³ / 7,5·10⁻�
 
 ## Seed-Liste
 Unverändert (kein Eintrag betroffen).
+
+## Nachtrag vom 25.12.2026 (Berichtigung einer Angabe zu d)
+„Für s = +1 erreicht kein Fall |x| = 0,6“ ist ungenau. Nach `k929_out.txt` erreichen zwei Fälle der Lesart n = 16 den
+Punkt x = −0,6, keiner x = +0,6; kein Fall erreicht |x| = 0,6 auf beiden Seiten. Das Urteil ändert sich nicht.
