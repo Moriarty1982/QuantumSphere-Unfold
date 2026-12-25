@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · Runde v5-r173 (H656, H657, H658) · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Rundentext und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Die drei Tests zu den vier Grundkräften (alle widerlegt nach Wortlaut der jeweiligen Vorab-Regel) stehen nach Wahl des Autors (Karte „Als Runde v5-r173 einbauen“) als Runde v5-r173 im Companion, Label `sec:v5-r173-four-forces`, Ordner `notes/research/v5_r173_vier_grundkraefte/`. Keine neue Rechnung. Seed-Liste gleich, Register v5.16.0 unverändert.
+- **Zuletzt vergeben:** H658, k933, v5-r173. **Nächste freie Nummern:** H660, k935, v5-r175 (vor Vergabe gegen main und offene Zweige prüfen; H659, k934, v5-r174 sind seit PR 1080 belegt, H660 läuft in einem anderen Thread).
+- **Nächster Schritt:** keiner aus diesem Strang; der Zahlentreffer 1 : 4 : 16 wird nicht weiter verfolgt.
+
 ## 25.12.2026 · H659 (k934), Runde v5-r174 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Sätze 5 und 6, Beweis und Urteil; zwei Claude-Opus-Instanzen als Gegenleser; Rechnung und Gegenprobe kleineres Modell (Claude Sonnet, Subagent); Buchführung Claude Sonnet 5.6 (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
