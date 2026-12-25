@@ -1,5 +1,12 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H658 (k933), noch ohne Runde · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H658 (Wahl des Autors nach H657: „Zahlentreffer 1 : 4 : 16 testen“) **widerlegt nach Wortlaut der Vorab-Regel** (a, b nicht erfüllt; c zusätzlich verletzt). Teilweise blind. Bei M_Z α₂/α_em = 4,3249 (290σ über 4), α_s/α₂ = 3,48 (19,5σ unter 4); die 4 wird bei 3,84 TeV bzw. formal bei 31 GeV gekreuzt, nie gemeinsam (Abstand 4,81 in ln, Band 0,22). Bestandssuche: keine hergeleitete Skala für Kopplungen (wie H302). 1 : 4 hieße sin²θ_W = ¼, m_W = 78,97 GeV (181σ), gegen P7 (cot θ_W = γ_L, trifft on-shell auf 0,7σ). Mit α_Y statt α_em Rest 0,17. Wolfram 13/13, QAM-Quittung continue. Vorab 453d6eda. Ordner `notes/research/kopplungen_d_quadrat_h658/`.
+- **Noch nicht auf GitHub in einer Runde:** H656, H657, H658 → nächster Rundeneinbau (v5-r173 oder die nächste freie).
+- **Zuletzt vergeben:** H658, k933. **Nächste freie Nummern:** H659, k934, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen; H654/v5-r171 parallel).
+
 ## 25.12.2026 · H657 (k932), noch ohne Runde · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
