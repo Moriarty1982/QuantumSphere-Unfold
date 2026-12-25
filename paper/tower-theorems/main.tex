@@ -21,32 +21,14 @@
 \setlength{\parskip}{0.5ex}
 
 \title{Copies of the octonions in the Cayley--Dickson algebras:\\
-count, orbits, alternative elements and automorphisms\\[1ex]
-\large For checking by mathematicians -- not peer reviewed}
-\author{Marc Brendecke\\ \small Independent researcher, Bochum\thanks{Proofs and text were written with AI language models (Anthropic Claude); see the status
-section. ORCID 0009-0009-4034-598X.}}
+count, orbits, alternative elements and automorphisms}
+\author{Marc Brendecke\\ \small Independent researcher, Bochum\thanks{ORCID 0009-0009-4034-598X. The proofs and the text were produced with AI language models; see
+Section~\ref{sec:intro} and the declaration at the end.}}
 \InputIfFileExists{release-info}{}{\def\releaseline{Draft of 25 December 2026}}
 \date{\releaseline}
 
 \begin{document}
 \maketitle
-
-\begin{center}
-\fbox{\parbox{0.92\textwidth}{\small
-\textbf{Status of this text.}
-(1) The proofs below were written by AI language models and read against each other by further model instances.
-\textbf{No human mathematician has checked them.} This text is written so that a specialist can check them without any
-other material.
-(2) Parts of the results are known (Section~\ref{sec:lit}): Theorem~B is Moreno's Theorem~3.3 (2004), Theorem~D is
-attributed to Eakin and Sathaye (1990), with the levels 4 to 6 due to Brown (1967), and the number three of copies in the
-sedenions is in Chan and {\DJ}okovi\'c (2006). We did not find the counts of Theorems~A and~C in the literature; a search
-cannot show that they are new.
-(3) Large parts are machine-checked in Lean~4 for all levels (Section~\ref{sec:lean}); Lean checks the proofs of the formal
-statements, not whether those statements say exactly what the theorems below say. Which parts are and are not in Lean is
-listed there.
-(4) A 2025 preprint of Wilmot disagrees with Theorem~D for the sedenions; Section~\ref{sec:wilmot} says where the two part.
-}}
-\end{center}
 
 \begin{abstract}
 Let \(A_n\) be the real Cayley--Dickson algebra of dimension \(2^n\), so that \(A_3=\mathbb O\) and \(A_4\) are the
@@ -61,14 +43,17 @@ Moreno's theorem on alternative elements of a doubling (Theorem~B), a self-conta
 \(\mathrm{Aut}(A_n)\cong G_2\times S_3^{\,n-3}\) (Theorem~D), and from these the orbits of the copies under the full
 automorphism group: their number is given by a closed formula, \(1,2,7,111,561\,431\) for \(n=4,\dots,8\), and the orbit of
 the standard copy consists exactly of the \(3^{n-3}\) copies all of whose elements are alternative (Theorem~C).
+Theorems~B and~D are known; we did not find the counts of Theorems~A and~C in the literature. Large parts of the proofs are
+formalised in Lean~4. The proofs were produced with AI language models and have not yet been checked by a human
+mathematician.
 \end{abstract}
 
 \tableofcontents
 
-\section{Introduction and summary}\label{sec:intro}
+\section{Introduction}\label{sec:intro}
 
 The Cayley--Dickson algebras \(A_n\) lose associativity at \(n=3\) and alternativity at \(n=4\), but every \(A_n\) with
-\(n\ge3\) contains many subalgebras related to the octonions. This note studies a specific family: the eight-dimensional
+\(n\ge3\) contains many subalgebras related to the octonions. This paper studies a specific family: the eight-dimensional
 subspaces \(O_v=\mathbb R1\oplus\mathrm{Im}\,\mathbb O\otimes v\) that are closed under the product, where
 \(A_n=\mathbb O\otimes\mathbb R^m\) is the block decomposition given by the doubling. These are exactly the
 eight-dimensional subalgebras with \(1\) that are stable under the diagonal action of \(G_2=\mathrm{Aut}(\mathbb O)\) for
@@ -95,34 +80,36 @@ elements. By Theorem~D these orbits are the orbits under the full automorphism g
 O)\times S_3^{\,m-3}\) for \(m\ge4\).
 \end{itemize}
 
-\paragraph{What is known and what may be new.}
-See Section~\ref{sec:lit} for details and for the limits of the search.
+\paragraph{Relation to known results.}
+The following table summarises the relation to the literature; details are in Section~\ref{sec:lit}.
 \begin{center}\small
 \begin{tabular}{p{3.3cm}p{5.6cm}p{5.4cm}}
 \toprule
 result & in the literature & here\\
 \midrule
 Theorem A, \(n=4\) & three copies: Chan--{\DJ}okovi\'c 2006, Prop.~9.1 & recovered\\
-Theorem A, \(n\ge5\) & count not found (about 25 sources); other families of octonion subalgebras: Moreno 2005 & proof for all \(n\); possibly new\\
+Theorem A, \(n\ge5\) & count not found (about 25 sources); other families of octonion subalgebras: Moreno 2005 & proof for all \(n\); not found in the literature\\
 Theorem B & Moreno 2004, Thm.~3.3 & different, self-contained proof (route not compared in detail)\\
-Theorem C & no count of orbits found & proof and formula; possibly new\\
+Theorem C & no count of orbits found & proof and formula; not found in the literature\\
 Theorem D & Brown 1967 (\(n\le6\)); Eakin--Sathaye 1990 (all \(n\); text not obtained, statement confirmed in three later papers) & self-contained proof; route not compared\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{How the text came about.}
-The statements arose in a larger, physics-motivated project in which the copies were candidates for fermion generations.
-Nothing in this note depends on that motivation, and nothing physical is claimed. The theorems and proofs were written by an
-AI model (Anthropic Claude), each proof was read by one to three further model instances with their own scripts, the
-numbers were recomputed exactly in Python and independently in Wolfram Language, and the Lean formalisations were written by
-model instances and checked by the Lean kernel. The orbit numbers for \(n=7\) were derived from the formula and recorded
-before the direct computation on that level. All files are in the public repository named in Section~\ref{sec:lean}.
+\paragraph{Method and status of verification.}
+The theorems and proofs were written by an AI language model (Anthropic Claude). Each proof was read by one to three
+further model instances, all numbers were recomputed exactly in Python and independently in Wolfram Language
+(Section~\ref{sec:checks}), and large parts of the proofs were formalised in Lean~4 and checked by its kernel
+(Section~\ref{sec:lean}). The orbit numbers for \(n=7\) were derived from the formula and recorded before the direct
+computation on that level. No human mathematician has checked the proofs so far, and the paper has not been refereed; the
+proofs are written out in full so that they can be checked from this paper alone. The statements arose in a
+physics-motivated project in which the copies were candidates for fermion generations; nothing here depends on that
+motivation, and nothing physical is claimed.
 
 \paragraph{Organisation.}
 Section~\ref{sec:conv} fixes conventions. Sections~\ref{sec:count}--\ref{sec:aut} give Theorems A--D with complete proofs.
-Section~\ref{sec:lean} lists what is machine-checked, Section~\ref{sec:checks} the computations, Section~\ref{sec:lit} the
-literature, and Section~\ref{sec:wilmot} the comparison with Wilmot's preprint.
+Section~\ref{sec:lean} describes the formalisation in Lean, Section~\ref{sec:checks} the computational checks,
+Section~\ref{sec:lit} related work, and Section~\ref{sec:wilmot} the comparison with a preprint of Wilmot.
 
 \section{Conventions}\label{sec:conv}
 \(A_0=\mathbb R\) with trivial conjugation, and \(A_{k+1}=A_k\oplus A_k\) with
@@ -162,7 +149,7 @@ homomorphism of real algebras, because
 \(\chi=(\chi_\sigma)_\sigma\colon\mathbb R^m\to\mathbb C^R\). Finally \(\omega=e^{2\pi i/3}\).
 
 
-\section{Theorem A: the count of the copies}\label{sec:count}
+\section{The count of the copies (Theorem A)}\label{sec:count}
 \begin{theoremA}[copies in the Cayley--Dickson tower, all \(n\ge4\)]\label{thm:A}
 \emph{(1) Structure.} There are bilinear maps \(K_n,M_n\colon\mathbb R^m\times\mathbb R^m\to\mathbb R^m\) (\(n\ge3\)) with
 \[
@@ -470,7 +457,7 @@ number of \(m\) quadrics in \(m\) unknowns, so no solution is lost at infinity (
 
 
 \end{remark}
-\section{Theorem B: alternative elements of a doubling}\label{sec:moreno}
+\section{Alternative elements of a doubling (Theorem B)}\label{sec:moreno}
 \subsection{What is used}
 For (A) and (B): only the doubling formula, Lemma~\ref{lem:tower} and elementary linear algebra. The standard facts F1 and F2 of
 Section~\ref{sec:count}, Lemma~\ref{lem:cross} and the literature are not used there.
@@ -669,7 +656,7 @@ Conversely let \(a,b\) be alternative and linearly dependent. Then one of them i
 \(\mathcal A=L_a^2+L_b^2=-|a|^2-|b|^2=-N\). By Lemma~\ref{lem:sq}, \((a,b)\) is alternative.
 
 
-\section{Theorem C: kinds of copies}\label{sec:kinds}
+\section{Orbits of the copies (Theorem C)}\label{sec:kinds}
 The conventions and the notation of Sections~\ref{sec:conv} and~\ref{sec:count} are used without
 change: the tower \(A_j\) (\(j\ge0\)) with the doubling formula \((a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)\) and
 \(\overline{(a,b)}=(\bar a,-b)\), the basis \(e_x\), the notation \(x\otimes v\), the core \(C_n\), the spaces \(O_v\), the
@@ -1156,7 +1143,7 @@ tuple \((Q,A)\). Hence the copies all of whose elements are alternative elements
 product of a \(g\otimes1\) and an element of \(\Sigma_n\); so the orbits of the full automorphism group on the copies are the
 orbits of \(\Sigma_n\).
 
-\section{Theorem D: the full automorphism group}\label{sec:aut}
+\section{The full automorphism group (Theorem D)}\label{sec:aut}
 \subsection{What is used}
 The doubling formula, Lemma~\ref{lem:tower}, Lemmas~\ref{lem:double} and~\ref{lem:brown} (one doubling, Brown's maps), the definitions of \(\Sigma_n\) and of the kinds (only in (B) and (C)), Theorem~B with
 Lemmas~\ref{lem:adj} and~\ref{lem:u}, elementary linear algebra including the spectral theorem for unitary maps, and the standard
@@ -1536,7 +1523,7 @@ Section~\ref{sec:kinds} (it acts on each of the \(2^{n-3}\) octonion blocks by \
 itself. By (B) the hypothesis of part (6) holds for every \(n\ge4\).
 
 
-\section{What is checked in Lean}\label{sec:lean}
+\section{Formalisation in Lean}\label{sec:lean}
 
 \paragraph{Files.} Repository \url{https://github.com/Moriarty1982/QuantumSphere-Unfold}, folder \texttt{formal/QSFormal/}:
 \texttt{Kopienturm.lean} (levels 4 to 6), \texttt{Kopienturm/} (twelve files, 3865 lines, Theorem~A for all levels) and
@@ -1587,12 +1574,12 @@ and~\ref{lem:phase} is replaced by scalars \((a,b)\ne0\) with \(t=b/a\) and \(t(
 the action is proved by induction instead of through the normal form \(\gamma(s,\tau,A)\).
 
 \paragraph{The limit of the formal check.} Lean checks that the formal statements follow from the definitions. Whether the
-formal definitions and statements say what the theorems in this note say was judged by two model instances per block, not by
+formal definitions and statements say what the theorems in this paper say was judged by two model instances per block, not by
 a person. This is the first thing a human reader of the Lean files should check.
 
-\section{Computations}\label{sec:checks}
+\section{Computational checks}\label{sec:checks}
 
-All numbers in this note were recomputed exactly (integers, \(\mathbb Q(\sqrt3)\)) with a self-written Cayley--Dickson
+All numbers in this paper were recomputed exactly (integers, \(\mathbb Q(\sqrt3)\)) with a self-written Cayley--Dickson
 product in Python and independently in Wolfram Language; the two tools agree in all compared value pairs
 (61, 78, 60 and 128 pairs for Theorems A, C, B and D). Among the checks:
 \begin{itemize}[leftmargin=1.5em]
@@ -1616,24 +1603,21 @@ Scripts and outputs are in the repository under \texttt{notes/research/} (folder
 \texttt{kopien\_turm\_lean\_h639}, \texttt{kopien\_turm\_sorten\_h640}, \texttt{moreno\_satz\_h641},
 \texttt{automorphismen\_turm\_h642}, \texttt{wilmot\_widerspruch\_h643}, \texttt{drei\_saetze\_lean\_h644}).
 
-\section{Relation to the literature}\label{sec:lit}
+\section{Related work}\label{sec:lit}
 
 \begin{itemize}[leftmargin=1.5em]
 \item \emph{Automorphisms.} Brown~\cite{Brown} defines \(\varepsilon_t,\psi_t\) and proves
 \(\mathrm{Aut}(A_t)=\mathrm{Aut}(A_{t-1})\times S_3\) for \(t=4,5,6\); the statement for all \(t\) is attributed to Eakin and
-Sathaye~\cite{EakinSathaye}. A second search (25 December 2026) again did not give us the text of~\cite{EakinSathaye} or of
-Schafer~\cite{Schafer}: the publishers' pages could not be read from our side and we found no open copy. We therefore still
-cannot compare our proof of Theorem~D with theirs. What we could do is confirm the \emph{statement} in later papers that
-quote it: Moreno~\cite{MorenoMono} (introduction: for \(n\ge4\), \(\mathrm{Aut}(A_n)=\mathrm{Aut}(A_{n-1})\times\Sigma_3\)),
+Sathaye~\cite{EakinSathaye}. We were not able to obtain the text of~\cite{EakinSathaye} or of Schafer~\cite{Schafer} and therefore cannot compare our
+proof of Theorem~D with theirs. The \emph{statement} is quoted in later papers: Moreno~\cite{MorenoMono} (introduction: for \(n\ge4\), \(\mathrm{Aut}(A_n)=\mathrm{Aut}(A_{n-1})\times\Sigma_3\)),
 Chan and {\DJ}okovi\'c~\cite{ChanDjokovic}, and Aryapoor, B\"ack and Pautrel~\cite{ABP}, Section~4, who describe the
 setting of~\cite{EakinSathaye} as a field of characteristic other than 2 and 3 with arbitrary nonzero doubling parameters,
-the extra factor being \(\mathbb Z/2\) or \(S_3\). These are second-hand statements. Theorem~D is a known result with a
-proof given here in full; we claim no novelty for it.
+the extra factor being \(\mathbb Z/2\) or \(S_3\). Theorem~D is thus a known result, for which we give a
+self-contained proof; we claim no novelty for it.
 For the basis elements alone, Kirshtein~\cite{Kirshtein} proves
 \(\mathrm{Aut}(C_n)\cong\mathrm{Aut}(C_{n-1})\times\mathbb Z_2\) for the Cayley--Dickson loops \(C_n=\{\pm e_k\}\), \(n\ge4\),
 with orders \(1344, 2688, 5376\) on the levels 3, 4, 5; the numbers of automorphisms that permute the basis up to sign in
-Section~\ref{sec:checks} are these orders (a loop automorphism extends linearly), so that part of our check reproduces a
-published result.
+Section~\ref{sec:checks} are these orders (a loop automorphism extends linearly), so that part of our check reproduces a published result.
 \item \emph{Alternative elements.} Theorem~B(A) is Moreno's Theorem~3.3~\cite{Moreno}. In~\cite{Moreno} the step from
 \((a,x,b)=0\) for all \(x\) to linear dependence refers to his Theorem~2.3, which is stated from dimension 16 on; our (B)
 covers \(n\ge3\), so also the octonion case \(n=3\). Whether our route is new has not been checked and is not claimed.
@@ -1648,23 +1632,20 @@ quaternion algebra \(\mathbb H_\varepsilon=\mathrm{span}\{e_0,\tilde\varepsilon,
 \(\mathbb O_\alpha\) appear in~\cite{MorenoHopf}. This is a continuous family and it is a different one from ours: by our own
 reading, the copies of Theorem~A are the subalgebras \(\mathbb R1\oplus\operatorname{Im}\mathbb O\otimes v\) (a finite set,
 each stable under \(\mathrm{Aut}(\mathbb O)\)), and they are not required to contain \(\mathbb H_\varepsilon\). Neither paper
-counts our family or the orbits of Theorem~C, and neither contradicts Theorems~A to~D. These two papers were found only in
-the second search; they show that octonion subalgebras of \(A_n\) for general \(n\) have been studied, which narrows what
-could be new in Theorem~A to the specific finite family and its count.
+counts our family or the orbits of Theorem~C, and neither contradicts Theorems~A to~D. Octonion subalgebras of \(A_n\) for general \(n\) have thus been studied before; what we did not find is the specific
+finite family of Theorem~A and its count.
 \item \emph{Structure of the tower.} The tower as a twisted group algebra is described by Albuquerque and
 Majid~\cite{AlbuquerqueMajid} and Ren and Zhao~\cite{RenZhao}. Counts of basis subalgebras (Cawagas~\cite{Cawagas2004,
 Cawagas2009}; Wilmot~\cite{Wilmot2025a}) count a different family and do not contradict Theorem~A. Brown's maps in the form
 used here are also in Gresnigt, Gourlay and Varma~\cite{GGV}.
-\item \emph{Not found.} The count \(4^R-1\) and \(3^R\) for general \(n\), the description of \(M_n\) as \((xy)^\dagger\) in the
+\item \emph{Limits of the search.} The count \(4^R-1\) and \(3^R\) for general \(n\), the description of \(M_n\) as \((xy)^\dagger\) in the
 multicomplex numbers with the sign \((-1)^{\mathrm{wt}(a\vee b)}\), and any count of orbits of eight-dimensional subalgebras
-for \(n\ge5\) were not found in about twenty-five sources searched (alphaXiv, SciSpace, web search, full texts where
-accessible; two rounds, the second on 25 December 2026).
-Citation tracing from~\cite{Brown,EakinSathaye} was not possible. Several sources were read in part only. \textbf{Absence in
-this search does not show novelty}; in particular~\cite{EakinSathaye} and~\cite{Schafer} are still unread and should be read
-(a library copy is needed) before any claim.
+for \(n\ge5\) were not found in about twenty-five sources (searches up to 25 December 2026). Citation tracing
+from~\cite{Brown,EakinSathaye} was not possible, and several sources were read in part only. Absence in this search does
+not show novelty; in particular~\cite{EakinSathaye} and~\cite{Schafer} were not read.
 \end{itemize}
 
-\section{The disagreement with Wilmot's preprint}\label{sec:wilmot}
+\section{Comparison with a preprint of Wilmot}\label{sec:wilmot}
 
 Wilmot~\cite{Wilmot2025b} (arXiv:2512.07210v4) states that the automorphisms of the sedenions form a ``rank 49 algebra'',
 rejects Brown's map \(\psi\) and disputes \(\mathrm{Aut}(A_N)\cong\mathrm{Aut}(A_{N-1})\times S_3\). This contradicts
@@ -1694,10 +1675,10 @@ with automorphisms; (iii) Brown's constant \(\beta=\sqrt3\) is read as the pseud
 interpretation of the tables. The preprint's results on calibrations, ideals and representations in \(\mathrm{Cl}(15)\) were
 not checked and are not disputed.
 
-\section*{Acknowledgements and responsibility}
+\section*{Declaration on the use of AI}
 The mathematical text, the proofs and the Lean files were produced with AI language models (Anthropic Claude: Fable for the
 theorems, proofs and verdicts; Opus and Sonnet for formalisation, cross-checks and readings). The author takes responsibility
-for publishing this text. Errors should be expected until a human has checked the proofs; reports are welcome.
+for the publication. The proofs have not been checked by a human mathematician; reports of errors are welcome.
 
 \begin{thebibliography}{99}
 \bibitem{ABP} M.~Aryapoor, P.~B\"ack, S.~Pautrel, Involutions in the Cayley--Dickson construction, arXiv:2606.27798 (v3).

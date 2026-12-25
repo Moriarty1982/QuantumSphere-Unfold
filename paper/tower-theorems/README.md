@@ -34,7 +34,11 @@ Bauen (TeX Live, nur Standardpakete):
 pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
 ```
 
-## Veröffentlichung (vorbereitet am 25.12.2026, noch nichts reserviert oder hochgeladen)
+## Veröffentlichung
+
+**Veröffentlicht am 25.12.2026 (Freigabe des Autors):** Version 1.0.0, [Zenodo](https://zenodo.org/records/25621143),
+DOI [10.5281/zenodo.25621143](https://doi.org/10.5281/zenodo.25621143), Concept-Record 25621142, Tag `tower-theorems-v1.0.0`.
+Vorschau des Records geprüft (PDF). Für eine spätere Fassung: `new_version_of` = 25621143.
 
 Eigener Zenodo-Record nach `notes/anleitungen/paper-release.md`, Version 1.0.0: Konfiguration
 `release/papers/tower-theorems.json`, Metadaten `release/zenodo/metadata_tower_theorems_1_0_0.json`. Das Quellarchiv enthält
@@ -45,4 +49,4 @@ python tools/paper_release.py build --paper tower-theorems
 python tools/paper_release.py check --paper tower-theorems
 ```
 
-Reservierung, Upload und Veröffentlichen nur mit ausdrücklicher Freigabe des Autors.
+Reserviert mit Freigabe des Autors vom 25.12.2026: Entwurf 25621143, Version-DOI 10.5281/zenodo.25621143 (seit der Veröffentlichung öffentlich). Payload: `release/tower-theorems-v1.0.0/`. Upload und Veröffentlichen mit Freigabe des Autors vom 25.12.2026 („hochladen und danach veröffentlichen“).

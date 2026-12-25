@@ -4,8 +4,17 @@
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Rundentext und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
 - **Ergebnis:** Die drei Tests zu den vier Grundkräften (alle widerlegt nach Wortlaut der jeweiligen Vorab-Regel) stehen nach Wahl des Autors (Karte „Als Runde v5-r173 einbauen“) als Runde v5-r173 im Companion, Label `sec:v5-r173-four-forces`, Ordner `notes/research/v5_r173_vier_grundkraefte/`. Keine neue Rechnung. Seed-Liste gleich, Register v5.16.0 unverändert.
-- **Zuletzt vergeben:** H658, k933, v5-r173. **Nächste freie Nummern:** H659, k934, v5-r174 (vor Vergabe gegen main und offene Zweige prüfen; H654/v5-r171 läuft im parallelen Zweig claude/project-thread-2qz5lb).
+- **Zuletzt vergeben:** H658, k933, v5-r173. **Nächste freie Nummern:** H660, k935, v5-r175 (vor Vergabe gegen main und offene Zweige prüfen; H659, k934, v5-r174 sind im PR 1080 des H659-Threads belegt).
 - **Nächster Schritt:** keiner aus diesem Strang; der Zahlentreffer 1 : 4 : 16 wird nicht weiter verfolgt.
+
+## 25.12.2026 · H654 (k929), Runde v5-r171 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Sätze, Beweis und Urteil; zwei Claude-Opus-Instanzen als Gegenleser; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H654 (Wahl des Autors: „OP5: Sperre mit Kinetik als Satz“) **nicht entschieden nach Wortlaut der Vorab-Regel** (a erfüllt; b, c, d nicht nach Wortlaut). In der Sache: Sätze 1 bis 4 nach zwei Gegenlesungen (Modell-Instanzen, **kein Mensch**) ohne Fehler; die Sperre ist ein **bedingter Satz** (q > 0, p = ‖P‖ > 0) und gilt **nicht für alle Starts** (Ausnahme: J und P verschwinden gleichzeitig). Teilweise blind. Vorab b396cfe, Beweis fdb3260. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, **OP5 bleibt offen**, OP1–OP5 offen.
+- **Einschränkungen:** Schlusssatz zu Satz 3 in der Vorab-Notiz zu stark; Bilanzschwelle in c (10⁻⁶) passte nicht zu rtol 10⁻⁹; d: „n = 3“ und „M, C des Laufs“ passten nicht zusammen, für s = +1 kein Beleg bei |x| = 0,6; ein Wolfram-FAIL (`s0_J_xm04`) bleibt stehen; Proben der Gegenleser nicht im Repo.
+- **Buchführung:** Bild `k929_bild.png`, Runde v5-r171 (`sec:v5-r171-compensator-kinetic-barrier-theorem`, in der Quelle nach v5-r172), Ordner `notes/research/v5_r171_sperre_kinetik_satz/`, Seed-Liste, `notes/agents/stand.md`, Wiki. QAM-Akte und Quittung unter `notes/research/sperre_kinetik_satz_h654/qam/` (Akte 18560913, Quittung e8199b167fabe550): Status **`guard`** (FAIL `s0_J_xm04`; Urteilsklasse „nicht entschieden“ im Werkzeug unbekannt), `verify` ok. Zweig `claude/project-thread-2qz5lb`, noch ohne Pull Request und nicht gemergt. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** wie im H658-Eintrag darunter (H658, k933); H654, k929, v5-r171 sind damit belegt. **Nächste freie Nummern:** H659, k934, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 und OP5-Issue nachziehen.
 
 ## 25.12.2026 · H658 (k933), noch ohne Runde · Claude-Thread
 

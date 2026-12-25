@@ -22953,6 +22953,221 @@ The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 b
 remain open. The articles stay at the state of v5.16.0. Nothing is published.
 
 \clearpage
+\section*{v5-r171 The barrier of the OP5 probe run with compensator kinetics: a conditional theorem and its exception}
+\addcontentsline{toc}{section}{v5-r171 The barrier with compensator kinetics: a conditional theorem and its exception}
+\label{sec:v5-r171-compensator-kinetic-barrier-theorem}
+
+\paragraph{Purpose.}
+The number v5-r171 was reserved for test H654 while later numbers were assigned in parallel threads; this layer is therefore
+inserted after v5-r172. Test H654 follows the choice of the author of 25 December 2026 on the card ``OP5: barrier with kinetics
+as a theorem''. H652 (Section~\ref{sec:v5-r169-compensator-kinetics-barrier}) and H653
+(Section~\ref{sec:v5-r170-compensator-stress-tensor-run}) found in all computed runs that \(J=\mathrm{tr}\,u^\dagger Cu\) never
+reaches zero when the Heisenberg compensator \(H\) has a kinetics of its own. That was numerical evidence, not a theorem. This
+layer asks whether the barrier holds as a theorem, and for which starts. It records the computation and the verdict as they
+stand. No new data enter, no row of the register moves and no Seed-list entry falls. Earlier layers and notes are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r171 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r171.1: Question, setting and criteria (H654)}
+\label{subsec:v5-r171-h654}
+
+\paragraph{Test H654 / v5-r171.1 (k929, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak sperre\_\allowbreak kinetik\_\allowbreak satz\_\allowbreak h654/}; advance note commit b396cfe, before computation and review; 25 December 2026). Not decided by the wording of the pre-registered rule (a met; b, c, d not met by the wording).}
+
+\emph{Setting (set).} The equations of H653 at \(N=1\), \(X^0=t\), \(\Lambda=0\), \(\rho_{\rm vac}=0\):
+\(u(t)\in\mathbb C^{n\times m}\); \(M,C\) hermitian \(n\times n\); \(H,P\) hermitian \(n\times n\); \(\mu>0\), \(\lambda_H\ge0\),
+\(\kappa>0\), \(\gamma\) real, \(t\ge t_0>0\). With \(J=\mathrm{Tr}\,u^\dagger Cu\), \(\sigma=a^3=J/t\),
+\(\rho_u=uu^\dagger\) and \(q=1+2s/3\) (\(q=\tfrac13,1,\tfrac53\) for \(s=-1,0,+1\)),
+\[
+\begin{gathered}
+i\dot u=[M+\gamma H+gC]u,\qquad \dot H=\frac{P}{\mu\sigma^q},\qquad \dot P=-2\lambda_H\sigma H-\gamma\rho_u,\\
+g=\frac{1}{\kappa t^3}-\frac{qK}{t\sigma}+\frac{\lambda_H\mathrm{Tr}\,H^2}{t},\qquad
+K=\frac{\mathrm{Tr}\,P^2}{2\mu\sigma^q},\qquad V=\lambda_H\sigma\,\mathrm{Tr}\,H^2 .
+\end{gathered}
+\tag{S}
+\]
+Further \(N^2=\mathrm{Tr}\,u^\dagger u\), \(E_u=\mathrm{Tr}\,u^\dagger(M+\gamma H)u\), \(h=\|H\|_F\), \(p=\|P\|_F\),
+\(m_0=N^2\|M\|\) (operator norm).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (not blind) SymPy and Wolfram check the Hamiltonian form and the balance on an example with symbolic \(q\);
+symbolic remainder 0.
+\item[b.] two independent reviewers check the proofs of theorems 2 and 3 step by step; met if neither finds an error or gap
+that changes a statement; not met if a statement falls or has to be weakened.
+\item[c.] (blind in the numbers) seed 650, the 137 starts, \((\lambda_H,\mu)=(\tfrac12,1)\), \(s=-1,0,+1\), to \(t=8\): the two
+inequalities of theorem~2 at all grid points (relative margin \(10^{-6}\)) and the balance in integral form with median below
+\(10^{-6}\).
+\item[d.] (blind in the numbers) seed 654, three data each for \(s=-1,0,+1\): the exceptional solutions of theorem~4 (d1 regularised
+system, d2 original system, d3 residual) within the stated thresholds in all nine cases.
+\item[e.] (blind, report only) search of the stock.
+\end{enumerate}
+Rule: holds if a to d are met; holds in part if a, b, c are met and d is not, or a, c, d are met and b only after weakening a
+statement; refuted if a or c is not met or a reviewer finds an error that brings down theorem~2; not decided otherwise. The advance
+note expected ``holds''. Not blind: theorems 1 to 4 as hand computation before every tool, criterion a, the direction of the
+expectation on c and d.
+
+\subsection*{v5-r171.2: Four theorems (proved; reviewed by two model instances, no human)}
+\label{subsec:v5-r171-results}
+
+The proofs are in \texttt{Beweis\_\allowbreak H654.\allowbreak md} (commit fdb3260, then the appendix ``after the review''). Two
+independent reviewers (model instances, no human) found no error in theorems 1 to 4 that changes a statement of the theorems.
+
+\paragraph{Theoremlet v5-r171.1 (Hamiltonian form and balance).}
+(S) is Hamilton's equation \(i\dot u=\partial\mathcal H/\partial u^\dagger\), \(\dot H=\partial\mathcal H/\partial P\),
+\(\dot P=-\partial\mathcal H/\partial H\) of
+\[
+\mathcal H=E_u+\frac{J}{\kappa t^3}+K+V,\qquad \sigma=\frac{J(u)}{t}.
+\]
+\(N^2\) is conserved, \(\dot J=j=i\,\mathrm{Tr}\,u^\dagger[M+\gamma H,C]u\), and
+\[
+\frac{d\mathcal H}{dt}=\frac{\partial\mathcal H}{\partial t}=-\frac{3J}{\kappa t^4}+\frac{qK-V}{t}.
+\]
+
+\paragraph{Theoremlet v5-r171.2 (conditional barrier).}
+Let \(q>0\), and let the solution exist on \([t_1,T)\) with \(J>0\) and \(p>0\). With \(\Phi=\mathcal H+m_0+|\gamma|N^2h\) and
+\(\beta(t)=q/t+2|\gamma|N^2/p(t)\), for \(t_1\le t<T\),
+\[
+\begin{gathered}
+0<K+V\le\Phi(t)\le\Phi(t_1)\exp\int_{t_1}^{t}\beta\,ds,\\
+J(t)\ge t\Bigl[\frac{p(t)^2}{2\mu\,\Phi(t_1)}\Bigr]^{1/q}\exp\Bigl(-\frac1q\int_{t_1}^{t}\beta\,ds\Bigr).
+\end{gathered}
+\]
+Hence \(p\ge\pi>0\) on \([t_1,T)\) bounds \(J\) from below by an explicit positive number. For \(\gamma=0\) one has
+\(\Phi(t)\le\Phi(t_1)(t/t_1)^q\); for \(\gamma=0=\lambda_H\), \(P\) is constant and for \(P\neq0\) the barrier holds for all
+\(t\ge t_1\) without condition. \emph{Sketch:} \(K+V=\mathcal H-E_u-J/(\kappa t^3)\le\Phi\); \(\|\dot H\|_F=2K/p\), so
+\(\Psi=\mathcal H+m_0+|\gamma|N^2[h(t_1)+\int 2K/p]\) is differentiable, \(\Psi\ge\Phi\), and
+\(\Psi'\le(q/t+2|\gamma|N^2/p)K\le\beta\Psi\); then \(\sigma^q=p^2/(2\mu K)\).
+
+\paragraph{Theoremlet v5-r171.3 (where alone the barrier can fall).}
+Let \(q>0\) and \([t_0,T^*)\), \(T^*<\infty\), the maximal interval of a solution in \(J>0\). Then
+\[
+\liminf_{t\to T^*}J=0,\qquad \liminf_{t\to T^*}p=0,\qquad \int^{T^*}\frac{dt}{p}=\infty .
+\]
+\emph{Sketch:} if \(J\ge\delta>0\), then \(h,p\) obey a linear differential inequality and the solution stays in a compact set;
+if \(p\ge\pi>0\), theorem~2 contradicts the first statement; if \(\int dt/p<\infty\), then \(\Psi\), \(h\) and \(\dot P\) are
+bounded, \(P(T^*)=0\), and \(p\le L(T^*-t)\) contradicts integrability.
+
+\emph{Correction to the advance note.} Its closing sentence, that \(J\) can reach zero only at an instant at which \(P\)
+vanishes as well, is stronger than what is proved: the two lower limits may be taken along different sequences of times. It
+follows if \(h\) stays bounded or \(\lambda_H=0\) (then \(p\to0\)); for \(\lambda_H>0\) and unbounded \(h\) the step is missing.
+
+\paragraph{Theoremlet v5-r171.4 (the exception exists).}
+Let \(q\in\{\tfrac13,1,\tfrac53\}\), \(\gamma\neq0\), \(T>0\), \(H_T\) hermitian and \(u_T\) with \(J(u_T)=0\) and
+\(j_T=i\,\mathrm{Tr}\,u_T^\dagger[M+\gamma H_T,C]u_T\neq0\). There is exactly one solution analytic in \(x=(t-T)^{1/3}\) with
+\(u(T)=u_T\), \(H(T)=H_T\), \(P(T)=0\). On it \(J=j_T(t-T)+o(t-T)\): \(J\) changes sign at \(T\), and for \(j_T<0\) it is,
+before \(T\), a solution with \(J>0\) that reaches \(J=0\) in finite time, \(J\) and \(P\) vanishing at the same instant.
+\textbf{The barrier is therefore not a theorem for all starts.} \emph{Sketch:} with \(t=T+x^3\), \(\sigma=x^3s\), \(P=x^3R\),
+\[
+\begin{gathered}
+\frac{du}{dx}=-3i\bigl[x^2(M+\gamma H)+GC\bigr]u,\qquad
+G=\frac{x^2}{\kappa t^3}-\frac{qx^{5-3q}\mathrm{Tr}\,R^2}{2\mu t\,|s|^{q+1}}+\frac{x^2\lambda_H\mathrm{Tr}\,H^2}{t},\\
+\frac{dH}{dx}=\frac{3x^{5-3q}R}{\mu\,\mathrm{sgn}(s)|s|^q},\qquad
+x\frac{ds}{dx}=\frac{3j}{t}-3s-\frac{3x^3s}{t},\\
+x\frac{dR}{dx}=-3R-3\gamma\rho_u-6\lambda_Hx^3sH,
+\end{gathered}
+\]
+with integer exponents \(5-3q\in\{4,2,0\}\). This is a system \(xY'=F(x,Y)\) of Briot--Bouquet type, analytic at \((0,Y_0)\) with
+\(s_0=j_T/T\), \(R_0=-\gamma\rho_u(T)\); the linearisation has the eigenvalues \(0\) and \(-3\), no positive integer. The
+theorem of Briot--Bouquet gives exactly one holomorphic solution, real for real \(x\). (Source: Iwasaki, Kimura, Shimomura,
+Yoshida, \emph{From Gauss to Painlev\'e}, 1991, Prop.~1.1.1, as cited in arXiv:1307.3823; the book itself was not seen.)
+
+For \(q\le0\) (\(s\le-\tfrac32\)) the estimate of theorem~2 gives nothing; the threshold of the hand sketch of H653 is the
+threshold of this proof, no more.
+
+\subsection*{v5-r171.3: Criteria, numbers and checks}
+\label{subsec:v5-r171-checks}
+
+\paragraph{a: met (not blind).}
+Hamiltonian form, conservation of \(N^2\), \(\dot J=j\) and \(d\mathcal H/dt\): SymPy 6 of 6 PASS (\(n=3\), \(m=2\), symbolic
+\(q\)); Wolfram all remainders 0 (\(n=2\), \(m=1\)).
+
+\paragraph{b: not met by the wording.}
+Neither reviewer found an error in theorems 2 and 3 or their proofs. The closing sentence on theorem~3 in the advance note is
+stronger than what is proved (correction above); that is a weakening of a statement of the advance note.
+
+\paragraph{c: not decided.}
+For each \(s\), 134 of 137 starts are evaluated (108, 115, 124 do not reach \(t_1\)); finished to \(t=8\): 123, 95, 101 for
+\(s=-1,0,+1\). No violation of \(K+V\le\Phi\) nor of \(\Phi(t)\le\Phi(t_1)\exp\int\beta\) in any evaluated run. The balance has
+median \(5.3\cdot10^{-6}\), \(8.4\cdot10^{-4}\), \(1.6\cdot10^{-3}\) (maximum \(4.6\cdot10^{-3}\), \(1.3\cdot10^{-2}\),
+\(2.0\cdot10^{-2}\)) and misses the threshold \(10^{-6}\). Post hoc, at 12 starts with rtol \(10^{-12}\): \(2.1\cdot10^{-10}\),
+\(2.3\cdot10^{-7}\), \(2.0\cdot10^{-7}\). The threshold did not fit the prescribed tolerance \(10^{-9}\).
+
+\paragraph{d: not met.}
+Cases passed out of 3 each (\(s=-1\,/\,0\,/\,+1\)), in two readings of the data:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{llll}
+ & d1 & d2 & d3\\
+\hline
+\(n=3\) (\(M,C\) of the run compressed to 3 modes) & 3/0/0 & 3/1/0 & 2/0/0\\
+\(n=16\) (\(M,C\) of the run) & 3/2/0 & 3/2/0 & 3/2/0
+\end{tabular}
+\end{center}
+For \(s=-1\) the exceptional solution is supported in both readings (one case of d3 narrowly missed, post hoc
+\(1.06\cdot10^{-6}\) against \(10^{-6}\)); for \(s=0\) partly. For \(s=+1\) no case is computed to \(|x|=0.6\) on both sides (very
+stiff, \(J\) becomes very small); only the change of sign near \(T\) is supported there. Two cases with \(s=+1\) show a wrong
+sign of \(J\) for \(x>0\) (presumably the offset of the start, not checked).
+
+\paragraph{e (report).}
+No place of the stock has a Hamiltonian form or a bound for the compensator with kinetics; only the sketches of H652 and H653.
+
+\paragraph{Cross-check and record.}
+Wolfram: 11 of 12 value pairs computed for \(s=-1,0\) agree; \texttt{s0\_\allowbreak J\_\allowbreak xm04} is a FAIL
+(\(1.2\cdot10^{-6}\), it stays; post hoc with \(x\) as end point \(1.9\cdot10^{-10}\)). The six pairs for \(s=+1\) do not exist;
+four substitute pairs at small \(|x|\) agree (post hoc). QAM receipt: status \texttt{guard} (the remaining FAIL, and the
+record tool knows no verdict class ``not decided''). Tools: SymPy, Python (DOP853 in C, scipy as counter-run), Wolfram; Qiskit
+not needed.
+
+\paragraph{What this means for H652 and H653.}
+The barrier found there in all runs fits the theorem: the runs do not hit the exception. The theorem does not explain the size
+of the minima. The bound of theorem~2 is coarser by many orders of magnitude: \(\log_{10}(\mathrm{bound}/J)\) at the minima has
+median \(-86\), \(-28\), \(-300\), at best \(-15.6\), \(-4.1\), \(-1.7\). Single components of \(P\) change sign in all runs; the
+smallest \(p\) from \(t_1\) on is \(3.5\cdot10^{-3}\), \(3.5\cdot10^{-3}\), \(7.5\cdot10^{-4}\), and \(\int\beta\) has median
+\(51\), \(143\), \(1849\).
+
+\paragraph{Defects of the advance note and deviations.}
+(i) In d, ``\(n=3\)'' and ``\(M\) and \(C\) of the run'' (\(16\times16\)) do not fit together; both readings were computed.
+(ii) For \(q=\tfrac53\), \(Y'(0)\neq0\); the prescribed start with \(Y_0\) at \(x=\pm\varepsilon\) has error \(O(\varepsilon)\).
+Both reviewers reported this before the end of the computation; their own small probes with \(Y_0+\varepsilon Y'(0)\) are not in
+the repository and do not count for d. (iii) \(|x|=0.6\) was too far for \(s=+1\). (iv) The balance threshold of c did not fit
+the tolerance. (v) The closing sentence of theorem~3 was too strong. Deviations of the computation: d with an own C version of
+DOP853 instead of scipy (counter-run with scipy, where reached, at most \(1.3\cdot10^{-11}\)); d3 without dense output
+(analytically and by difference quotient); the balance integral of c as an additional variable; c took 95 instead of 30
+minutes.
+
+\subsection*{v5-r171.4: What follows, what does not, status}
+\label{subsec:v5-r171-status}
+
+\paragraph{Verdict.}
+\textbf{Not decided by the wording of the pre-registered rule (a met; b, c, d not met by the wording).} In substance: theorems 1
+to 4 stand after two reviews without error; the barrier is a conditional theorem and does not hold for all starts. Criteria c
+and d fail on thresholds and prescriptions of the advance note that were badly chosen, not on a violation found in the theorems.
+
+\paragraph{Proved, numerical, set, post hoc.}
+\emph{Proved (two reviews by model instances, no human):} theorems 1 to 4. \emph{Numerically supported:} the inequalities of
+theorem~2 in all evaluated runs; the exceptional solution for \(s=-1\), partly for \(s=0\). \emph{Post hoc:} the balance at rtol
+\(10^{-12}\); probes of the reviewers (perturbed exceptions give \(\min J\sim p_{\min}^{2/q}\); for \(q\le0\) no barrier in the
+probes). \emph{Set, as before:} \(M\to M+\gamma H\), \(\gamma\), \(\lambda_H\), \(\mu\), \(\Lambda\), \(s\), the isotropic
+reduction, the reading \(a^3=J/t\).
+
+\paragraph{Open.}
+Whether every solution that reaches \(J=0\) belongs to the family of theorem~4; whether \(p\to0\) follows for \(\lambda_H>0\);
+whether the set of exceptions has measure zero; a bound that explains the actual minima; small \(\mu\); the support of the
+exception for \(s=+1\) under a clean advance rule. No expansion, no value for \(\Lambda\). Probe space of the OP5 comparison run,
+\(t\) the proper time \(X^0\); convention F not touched, nothing translated. No human has checked the proof. Models: Claude
+Fable 5.2 for hypothesis, theorems, proof and verdict; two Claude Opus instances as reviewers; Claude Sonnet for the
+computation; Claude Haiku for the search of the stock (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. No value
+for \(\Lambda\). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.
+
+\clearpage
 \section*{v5-r173 Do four objects of the stock carry the four fundamental forces?}
 \addcontentsline{toc}{section}{v5-r173 Do four objects of the stock carry the four fundamental forces}
 \label{sec:v5-r173-four-forces}
