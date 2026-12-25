@@ -1,10 +1,7 @@
 ---
 test: H653
 blind: partial
-not_blind:
-  - "a: Lagrange-Funktionen, Drücke und Gleichungen standen als Handrechnung in der Vorab-Notiz"
-  - "keine Expansion: a³ = J/t mit beschränktem J gilt für jedes s"
-  - "d: die Fundstelle Z. 353–357 war aus der Vorwissen-Prüfung bekannt"
+not_blind: [Kriterium a (Lagrange-Funktionen, Drücke und Gleichungen standen als Handrechnung in der Vorab-Notiz), die Aussage „keine Expansion“ (a³ = J/t mit beschränktem J gilt für jedes s), die Fundstelle Z. 353–357 zu Kriterium d (aus der Vorwissen-Prüfung bekannt)]
 ---
 # Ergebnis H653 (k928): OP5-Sonden-Lauf mit dem tatsächlichen Spannungstensor der Kompensator-Kinetik
 
@@ -91,3 +88,14 @@ Unverändert: 6 Zahlen, 1 Bit, 8 Setzungen. Register v5.16.0 unverändert. OP1�
 - Ein Satz zur Sperre mit Kinetik (für alle s ≥ −1 oder mit der Schwelle s = −3/2 aus der Skizze).
 - Die Starts mit kleinem J₀ mit einem Verfahren, das die steife Phase aushält.
 - Ein Lauf mit Scherung (anisotrope Reduktion), wozu der Bestand erst eine anisotrope OP5-Wirkung bräuchte.
+
+## Nachtrag vom 25.12.2026 (Lücken der Notiz, beim Einbau der Runde gemeldet; Urteil unverändert)
+- **Zu c:** J(t = 2) an den fünf Starts mit größtem J₀, (½, 1), für s = −1 / 0 / +1: Start 37: 1,3614·10⁻² / 6,585·10⁻³ /
+  1,2931·10⁻²; Start 123: 1,1658·10⁻² / 7,045·10⁻³ / 1,1409·10⁻²; Start 74: 9,324·10⁻³ / 7,578·10⁻³ / 1,1875·10⁻²;
+  Start 134: 1,1157·10⁻² / 6,632·10⁻³ / 1,1064·10⁻²; Start 129: 1,2787·10⁻² / 7,087·10⁻³ / 1,1171·10⁻².
+- **Zu b′:** Bei s = +1 hat nur (½, 100) tiefe Minima; dort ist min Tr P² = 5,1·10⁻⁴ (47 Läufe). Konvergenz bei s = +1:
+  J(t) weicht bei (½, 100) bis 0,49 ab, min J bis 3,8·10⁻²; bei (½, 1) 2,5·10⁻² bzw. 1,6·10⁻⁴.
+- **Herkunft zweier Angaben unter „Grenzen“:** Die Aufschlüsselung der Abbrüche nach J₀ (Median J₀, „von den 25 kleinsten
+  0 bis 14 fertig“) und „ab t ≈ 3,2 über 1 %“ stammen aus Zusatzprüfungen des Rechners im Terminal; sie stehen nicht in
+  `k928_out.txt` und sind nicht unabhängig nachgerechnet. In `k928_out.txt` steht dazu nur J am Ende der abgebrochenen
+  Läufe (10/50/90 %).

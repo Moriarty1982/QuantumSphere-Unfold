@@ -6,12 +6,10 @@
   "regime": "local"
  },
  "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
- "request_hash": "34cdb90ca37b1c2b33f4d6cc2d5cd2974dc1081c74745eb1f35d367defc9471550871d40ccbfb52430ed45e875c13567cdf1934f8b62a785ece6bcd0c376bccd",
- "mma_status": "guard",
+ "request_hash": "e51843a97780d5f27da486f8bf53c0c60a5ffcd7bad2dd6288889844a2dcc210c7502efe73075dcf07296a8177d5ad32afb657a25f181e9e7d8874c09c0c7b1f",
+ "mma_status": "continue",
  "errors": [],
- "obligations": [
-  "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md: blind: partial without not_blind reasons"
- ],
+ "obligations": [],
  "declared_guards": {},
  "result": {
   "recipe": "htest.check",
@@ -20,8 +18,8 @@
    {
     "path": "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md",
     "role": "ergebnis",
-    "sha256": "7038a121cb522fb6536f5562d2028a252099dff1246e2e004126f4d75e114e06",
-    "found": "7038a121cb522fb6536f5562d2028a252099dff1246e2e004126f4d75e114e06"
+    "sha256": "d1ab52b025a6b8d0aa24e2ca3b366aa61c2e51aa6bb99ba691aa6be9ca048129",
+    "found": "d1ab52b025a6b8d0aa24e2ca3b366aa61c2e51aa6bb99ba691aa6be9ca048129"
    },
    {
     "path": "notes/research/spannungstensor_lauf_h653/Vorab_H653_Spannungstensor_Lauf.md",
@@ -79,7 +77,12 @@
   "blindness": {
    "note": "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md",
    "blind": "partial",
-   "not_blind": []
+   "not_blind": [
+    "Kriterium a (Lagrange-Funktionen",
+    "Drücke und Gleichungen standen als Handrechnung in der Vorab-Notiz)",
+    "die Aussage „keine Expansion“ (a³ = J/t mit beschränktem J gilt für jedes s)",
+    "die Fundstelle Z. 353–357 zu Kriterium d (aus der Vorwissen-Prüfung bekannt)"
+   ]
   },
   "cross_check": "values compared",
   "comparisons": [
@@ -280,5 +283,5 @@
  "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
  "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
  "set_premises": [],
- "receipt_hash": "a839af99e5996c1deec8c0408f83e6c5dd708a643be1087d265e2116ad846942319dca41daa0fc0967ac04c3d1783d6adfa86be82ecad7b609959ad6045e7ce1"
+ "receipt_hash": "bda1158773bd46f00ca5e02d7060636494cd7a388cab9397ba0f664a579044cea0bb8b547b48fb3754db561261689036dd2e439f4d62d210ae2bff36563300d6"
 }
