@@ -64,3 +64,31 @@ dann, wenn sie nahe T* ein Mitglied der Familie mit j_T < 0 ist. Für s = −1 (
 - Ob h für q ≥ 1 von selbst beschränkt bleibt. Für q > 1 wächst die Eigenfrequenz des Kompensators
   √(2λ_Hσ^{1−q}/μ) für σ → 0 unbeschränkt; ein Ende mit unendlich vielen Schwingungen von P ist nicht ausgeschlossen.
 - Nichts über das Maß der Ausnahmemenge, nichts über die Tiefe der Täler gewöhnlicher Läufe.
+
+## Nach dem Gegenlesen (25.12.2026)
+Zwei unabhängige Gegenleser (Modell-Instanzen, kein Mensch) fanden in den Sätzen 5 und 6 keinen Fehler; der Beweis oben
+bleibt unverändert stehen. Präzisierungen und zwei neue Aussagen der Gegenleser:
+1. **Satz 6, Schritt 6:** Satz 4 ist mit γ ≠ 0 formuliert, Satz 6 nicht; die Existenz in Satz 4 braucht γ ≠ 0 nicht
+   (H654, „Nach dem Gegenlesen“, Punkt 5). In Schritt 5 U als abgeschlossene Kugel (konvex) wählen und T* − ε³ ≥ t₁.
+2. **Satz 6′ (Gegenleser 1, nicht gegengelesen): „h beschränkt“ ist für 0 < q < 2 überflüssig.** Mit Ψ wie in H654 und
+   ‖Ḣ‖_F = (2K/(μσ^q))^{1/2} ist Ψ′ ≤ (q/t₁)Ψ + |γ|N²(2/μ)^{1/2}σ^{−q/2}Ψ^{1/2}. Bei J ≥ cτ′ ist σ^{−q/2} ≤ Cτ′^{−q/2}
+   integrierbar; √(Ψ + 1) erfüllt eine lineare Ungleichung, Ψ und K bleiben beschränkt, ‖Ḣ‖_F ≤ Cτ′^{−q/2} ist
+   integrierbar, h beschränkt. Allgemein genügt ∫σ^{−q/2} dt < ∞. Der zweite Gegenleser hat das nicht geprüft.
+3. **Satz 7 (beide Gegenleser unabhängig, je mit eigenem Beweis und eigener Zahlenprobe): es gibt eine zweite,
+   nicht transversale Familie.** Sei q ∈ {1/3, 1, 5/3}, γ ≠ 0, T > 0, H_T hermitesch, u_T ≠ 0 mit J(u_T) = 0, j_T = 0 und
+   D_T := Tr u_T†[C, [A_T, C]]u_T > 0 (A_T = M + γH_T). Dann gibt es eine Lösung von (S) auf (T − δ, T) mit J > 0,
+   beschränktem H → H_T, P/τ → γρ_{u_T} (τ = T − t) und
+   J = a τ^α (1 + o(1)), α = 4/(q + 2) = 12/7, 4/3, 12/11, a^{q+2} = q T^q γ² Tr ρ_{u_T}² D_T/(2μ α(α − 1)).
+   Wegen α > 1 ist J = o(τ): die Lösung gehört nicht zur Familie aus Satz 4.
+   Beweis (Skizze, Einzelheiten in den Berichten der Gegenleser, hier nicht ausgeschrieben): mit P = τR, J = τ^α y,
+   J̇ = −τ^{α−1}z und τ = ξ^N (N = 7, 3, 11) wird (S) zu einem Briot–Bouquet-System; der Term q K D/(tσ) in J̈ hat wegen
+   α(q + 2) = 4 dieselbe Ordnung wie J̈; die Linearisierung hat die Eigenwerte 0 (u, H), −N (R) und im (y, z)-Block Spur
+   < 0 und Determinante > 0, also keinen positiven ganzzahligen Eigenwert. Die Zwangsbedingungen J = τ^α y und
+   j = −τ^{α−1}z bleiben erhalten. Beispiel: n = 2, m = 1, C = σ_z, M = −σ_x, H_T = 0, u_T = (1, 1)/√2, D_T = 4.
+   Die beiden Gegenleser geben dieselbe Formel für a (in zwei Schreibweisen: a = T s₀, D_T = −B).
+   Zahlen: (S) vorwärts gegen die regularisierte Lösung, J relativ ≤ 1,7·10⁻⁸ (Gegenleser 1, τ von 0,02 bis 10⁻⁴) und
+   ≤ 3·10⁻³ (Gegenleser 2, τ von 10⁻³ bis 10⁻⁶); Rest von (S) 5·10⁻¹¹ bis 4·10⁻⁸. Diese Skripte liegen nicht im Repo.
+4. **Weiter offen:** Enden mit j_T = 0 und D_T ≤ 0; Enden ohne Potenzverhalten; ob h ohne ∫σ^{−q/2} dt < ∞ unbeschränkt
+   werden kann; Maß der Ausnahmemengen. Vermutung der Gegenleser (kein Beweis): generisch bleibt nur die Familie aus Satz 4.
+5. **Proben zu Satz 6 (Gegenleser 2):** gestörte Ausnahmelösungen behalten J > 0; min J skaliert mit der Störung wie
+   δ^{2,00} (q = 1) und δ^{1,20} (q = 5/3), erwartet 2/q; q = 1/3 nicht aufgelöst (J < 10⁻¹⁸).
