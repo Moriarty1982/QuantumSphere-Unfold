@@ -22671,3 +22671,164 @@ and verdict; smaller models (Sonnet, Haiku) for computation, cross-check and sea
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. No value
 for \(\Lambda\). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r170 Does the barrier of the OP5 probe run survive the actual stress tensor of the compensator kinetics?}
+\addcontentsline{toc}{section}{v5-r170 Does the barrier of the OP5 probe run survive the actual stress tensor}
+\label{sec:v5-r170-compensator-stress-tensor-run}
+
+\paragraph{Purpose.}
+Test H653 follows the choice of the author of 24 December 2026 on the card ``OP5: run with the actual stress tensor''. H652
+(Section~\ref{sec:v5-r169-compensator-kinetics-barrier}) gave the Heisenberg compensator \(H\) the inertia
+\(L_H=Na^3[\mu\,\mathrm{Tr}(\dot H^2)/(2N^2)-\lambda_H\mathrm{Tr}(H-\Lambda)^2]\), whose kinetic part has the pressure \(p=\rho\).
+That assumes the null vector \(n\) fixed in the orthonormal frame. The variation with respect to the metric at fixed \(n_\mu\)
+gives \(T=\mathrm{diag}(\rho,-\rho,\rho,\rho)\), mean pressure \(\rho/3\). This layer asks whether the barrier
+(\(J=\mathrm{tr}\,u^\dagger Cu\) never reaches zero) hangs on the set pressure \(p=\rho\). It records the computation and the
+verdict as they stand. No new data enter, no row of the register moves and no Seed-list entry falls. Earlier layers and notes
+are not rewritten.
+
+\noindent\textbf{Source-only status.}
+This v5-r170 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public release.
+The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept DOI
+\href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it.
+The register of v5.16.0 (v5-r137, Section~\ref{sec:v5-r137-register}) is not touched.
+
+\subsection*{v5-r170.1: Question, setting and criteria (H653)}
+\label{subsec:v5-r170-h653}
+
+\paragraph{Test H653 / v5-r170.1 (k928, choice of the author; folder \texttt{notes/\allowbreak research/\allowbreak spannungstensor\_\allowbreak lauf\_\allowbreak h653/}; advance note commit 1a0ff7b, before every computation; verdict of 25 December 2026). Carries partially by the wording of the pre-registered rule (a and b met, d not met).}
+
+\emph{Setting (set).} Reduced OP5 action as in H652, with a general weight in \(a\) on the kinetic part only:
+\[
+L_H^{(s)}=Na^3\Bigl[\mu\,a^{2s}\,\frac{\mathrm{Tr}\,\dot H^2}{2N^2}-\lambda_H\mathrm{Tr}(H-\Lambda)^2\Bigr],\qquad s\in\{-1,0,+1\}.
+\]
+\(s=-1\) belongs to \(n_\mu\) fixed, \(s=+1\) to \(n^\mu\) fixed, \(s=0\) to \(n\) fixed in the frame (H652). Only for \(s=0\) is
+\(n\) null for every \(a\). The isotropic reduction with one \(a\) keeps only the mean pressure (set). In the runs
+\(\Lambda=0\), \(\rho_{\rm vac}=0\), \(\kappa=1\), \(\gamma=1\).
+
+\emph{Criteria.}
+\begin{enumerate}
+\item[a.] (not blind) SymPy and Wolfram check the Lagrangians, the three pressures, the energy density and the isotropic
+weight for the three choices of \(n\), and derive the equations and the balance for symbolic \(s\) from the reduced action;
+symbolic remainder 0.
+\item[b.] (blind) \(s=-1\), seed 650, the same 137 starts, configurations \((\lambda_H,\mu)=(\tfrac12,1)\),
+\((\tfrac12,0.01)\), \((\tfrac12,100)\), \((5,1)\), runs to \(t=8\) without approximation, time limit 150\,s per run and the
+extrapolation abort of the final run of H652. Met if in every configuration at least half of the runs reach \(t=8\) and at
+no computed point \(J<10^{-8}\).
+\item[b$'$.] (blind, report without verdict) \(s=+1\), the same configurations.
+\item[c.] (blind, report without verdict) \((\tfrac12,1)\): \(\min J/J_0\) for \(s=-1,0,+1\) at the same starts.
+\item[d.] (blind) a place of the stock fixes how \(n\) is held in the variation with respect to the metric \emph{and} applies
+this to a time-dependent homogeneous compensator or a cosmological branch, or states its stress tensor.
+\end{enumerate}
+Rule: holds if a, b and d are met; holds in part if a and b are met and d is not; refuted if a or b is not met; not decided if
+a is met and b is not decided. The advance note expected ``holds in part''. Not blind: a (Lagrangians, pressures and equations
+stood in the advance note as a hand computation), the statement ``no expansion'', and the place of d (known from the check of
+prior knowledge).
+
+\subsection*{v5-r170.2: Results}
+\label{subsec:v5-r170-results}
+
+\paragraph{a: met (not blind).}
+SymPy 30 PASS, 0 FAIL; no deviation from the hand computation. For \(n_\mu=(-1,1,0,0)\) fixed,
+\(L=\kappa_c^2a_2a_3\mathrm{Tr}\,\dot H^2/(2Na_1)\), pressures \((-\rho,\rho,\rho)\), mean \(\rho/3\); for \(n^\mu=(1,1,0,0)\)
+fixed, \(L=\kappa_c^2a_1^3a_2a_3\mathrm{Tr}\,\dot H^2/(2N)\), pressures \((3\rho,\rho,\rho)\), mean \(5\rho/3\); in the frame the
+pressure is \(\rho\). With \(P=\mu a^{3+2s}\dot H/N\),
+\[
+\begin{gathered}
+\dot P=-N\bigl[2\lambda_Ha^3(H-\Lambda)+\gamma\rho_u\bigr],\\
+g=\frac{\rho_{\rm vac}}{X^0}+\frac{1}{\kappa (X^0)^3}-\frac{p_H^{(s)}}{X^0},\quad
+p_H^{(s)}=\Bigl(1+\frac{2s}{3}\Bigr)\mu a^{2s}\frac{\mathrm{Tr}\,\dot H^2}{2N^2}-\lambda_H\mathrm{Tr}(H-\Lambda)^2,
+\end{gathered}
+\]
+\(\rho_u=uu^\dagger\), and the balance of the advance note holds. Wolfram confirms with symbolic remainder 0, without the
+consistency condition \(q'-3rb_0=a^3f\).
+
+\paragraph{b: met by the wording (blind).}
+No accepted integrator step of a run of the four configurations has \(J<10^{-8}\) or \(J<10^{-10}\) (numerical evidence, not a
+theorem).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrr}
+\((\lambda_H,\mu)\) & reach \(t=8\) & smallest \(\min J/J_0\) & median \(\min J/J_0\) & \(a(8)/a(t_0)\)\\
+\hline
+\((\tfrac12,1)\) & 85.4\,\% & 0.217 & 0.377 & 0.25--0.54\\
+\((\tfrac12,0.01)\) & 69.3\,\% & 0.803 & 0.942 & 0.38--0.40\\
+\((\tfrac12,100)\) & 84.7\,\% & 0.045 & 0.716 & 0.20--0.49\\
+\((5,1)\) & 92.0\,\% & 0.520 & 0.824 & 0.32--0.41
+\end{tabular}
+\end{center}
+The smallest \(J\) of all is the start value of start 108 (\(5.09\cdot10^{-7}\)); without it \(6.84\cdot10^{-6}\). Smallest
+\(\mathrm{Tr}\,P^2\) at all inner minima of \(J\): \(2.5\cdot10^{-28}\) (at \((5,1)\): \(2.4\cdot10^{-26}\)); at deep minima
+(\(J<J_0/2\)) \(3.99\) at \((\tfrac12,1)\) and \(7.37\) at \((\tfrac12,100)\), the other two have none. \(a(8)<a(t_0)\) in all
+finished runs. Largest deviation of the balance \(4.4\cdot10^{-3}\) (at \((\tfrac12,0.01)\)).
+
+\paragraph{b$'$: \(s=+1\) (report).}
+Finished 72.3\,\%, 73.7\,\%, 50.4\,\%, 88.3\,\% (order of the table); no \(J<10^{-8}\); smallest \(\min J/J_0\) 0.789,
+0.815, 0.066, 0.813; \(a(8)<a(t_0)\) in all finished runs.
+
+\paragraph{c: comparison (report), \((\tfrac12,1)\).}
+\(\min J/J_0\) over all 137 starts, median / minimum: \(s=-1\) 0.377 / 0.217; \(s=0\) 0.765 / 0.435 (from the data of H652,
+not recomputed); \(s=+1\) 0.948 / 0.789. Only the 84 starts finished for all three \(s\), median: 0.301 / 0.649 / 0.910. The
+minima become deeper with smaller \(s\), as expected; the barrier stays. Exception to the trend: \((\tfrac12,100)\) has deep
+minima (0.066) also for \(s=+1\).
+
+\paragraph{d: not met (blind).}
+The only place of the stock on the variation with respect to the metric (\texttt{hc-dynamics-and-geometry.tex} lines
+353--356) varies ``at fixed \(n\), \(F\)'' before the null restriction and gives \(T^{\rm HC}\propto n_\mu n_\nu\) for a
+transverse profile \(h(x,y)\); the index position of \(n\) is not named, and lines 372--374 leave open whether a metrically
+enforced null condition applies. No stress tensor, no pressure and no equation of state for \(H(t)\) or a cosmological branch
+is in the stock; the only statements come from H652. Not searched one by one: most \texttt{analysis/\allowbreak HC\_\allowbreak
+Cartan\_\allowbreak\ldots} files.
+
+\subsection*{v5-r170.3: Checks and limits}
+\label{subsec:v5-r170-checks}
+
+\paragraph{Checks.}
+Wolfram: 18 of 18 value pairs of \(J(t)\) agree for \(s=-1\) (tolerance relative \(10^{-6}\), largest deviation
+\(1.1\cdot10^{-7}\)). The value pairs were computed in the invariant subspace in single calls and transferred by hand; the
+\texttt{.wl} file was not executed in one piece. Qiskit was not needed.
+
+\paragraph{Limits.}
+(i) The aborts hit the starts with small \(J_0\): median \(J_0\) of the aborted runs \(10^{-4}\) to \(10^{-3}\), of the
+finished runs \(4\cdot10^{-3}\) to \(7\cdot10^{-3}\); of the 25 smallest \(J_0\) only 0 to 14 finish, depending on the
+configuration. Start 108 is ended at \(t\approx0.5000\) in all eight configurations, so it is not computed. ``No
+\(J<10^{-8}\)'' says nothing about the later course of exactly these starts. (ii) A defect of the advance note: the prescribed
+extrapolation abort of H652 extrapolates with \(g\propto t\), which need not fit \(s=\pm1\); it was used unchanged as fixed.
+(iii) The fractions of finished runs depend on the time limit and on the machine. (iv) Single trajectories are not converged
+point by point at late times (rtol \(10^{-9}\) against \(10^{-11}\), two sets of five starts): largest relative deviation of
+\(J(t)\) 2.45 at \((\tfrac12,1)\) and 0.75 at \((\tfrac12,100)\) for \(s=-1\), above 1\,\% from \(t\approx3.2\). The minimum of
+\(J\) is more stable (at most \(1.7\cdot10^{-2}\) for \(s=-1\)). The statements hold for distributions and minima, not for
+\(J(t)\) of single trajectories at late times. (v) \(\mathrm{Tr}\,P^2\approx2.5\cdot10^{-28}\) at an inner minimum, the same for
+\(\mu=0.01,1,100\): presumably a minimum shortly after \(t_0\), where \(P\) is still close to zero (time not stored, not
+checked); the hand sketch of point 3 of the advance note (\(\mathrm{Tr}\,P^2\neq0\)) gives nothing there. (vi) Only accepted
+integrator steps are checked. Small \(\mu\) (below 0.01) is open as in H652.
+
+\subsection*{v5-r170.4: What follows, what does not, status}
+\label{subsec:v5-r170-status}
+
+\paragraph{Verdict.}
+\textbf{The test carries partially by the wording of the pre-registered rule (a and b met, d not met).} In substance: in the
+computed runs the barrier does not hang on the set pressure \(p=\rho\) of H652; also with the mean pressure \(\rho/3\) (\(s=-1\))
+\(J\) reaches \(10^{-8}\) at no computed point. This is numerical evidence, not a theorem, and the runs with small \(J_0\) are
+mostly not computed up to \(t=8\). The stock does not fix the stress tensor of a time-dependent homogeneous compensator.
+
+\paragraph{Derived, numerical, set, post hoc.}
+\emph{Derived (two tools):} the three Lagrangians with their pressures and the running equations for symbolic \(s\).
+\emph{Numerical evidence, not proved:} no zero of \(J\) in the computed runs for \(s=-1\) and \(s=+1\). \emph{Set:}
+\(M\to M+\gamma H\) in the OP5 parent, \(\gamma\), \(\lambda_H\), \(\mu\), \(\Lambda=0\), direction, normalisation and index
+position of \(n\), the isotropic reduction of an anisotropic stress tensor (no shear), the reading \(a^3=J/t\). \emph{Post
+hoc:} the breakdown of the aborts by \(J_0\), the convergence check at two sets of five starts.
+
+\paragraph{Consequences, frame and models.}
+For OP5 nothing essential changes: no expansion for any \(s\), no value for \(\Lambda\), the coupling of the compensator to the
+OP5 parent stays set. Open and testable: a theorem for the barrier with kinetics (for all \(s\ge-1\), or with the threshold
+\(s=-3/2\) of the sketch); the starts with small \(J_0\) with a method that survives the stiff phase; a run with shear, for
+which the stock would first need an anisotropic OP5 action. Probe space of the OP5 comparison run, \(t\) the proper time
+\(X^0\); convention F not touched, nothing translated. No human has checked. Models: Claude Fable 5.2 for hypothesis, criteria
+and verdict; Claude Sonnet for computation, cross-check and bookkeeping; Claude Haiku for the search of the stock
+(\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. No value
+for \(\Lambda\). OP1 to OP5 remain open. The articles stay at the state of v5.16.0. Nothing is published.

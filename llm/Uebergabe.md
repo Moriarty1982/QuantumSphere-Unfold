@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H653 (k928), Runde v5-r170 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H653 (Wahl des Autors: „OP5: Lauf mit echtem Spannungstensor“) **trägt teilweise nach Wortlaut der Vorab-Regel** (a und b erfüllt, d nicht erfüllt). Teilweise blind (blind: partial). In keinem gerechneten Punkt eines Kern-Laufs mit s = −1 (mittlerer Druck ρ/3) J < 10⁻⁸ (numerisch belegt, kein Satz); fertig bis t = 8: 85,4 %, 69,3 %, 84,7 %, 92,0 %. Bestand legt den Spannungstensor nicht fest. Keine Expansion, kein Wert für Λ. Kein Mensch hat geprüft. Vorab 1a0ff7b. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen.
+- **Einschränkungen:** Läufe mit kleinem J₀ überwiegend nicht bis t = 8 gerechnet (Start 108 in keiner der acht Konfigurationen); der Extrapolations-Abbruch aus k927 passt für s = ±1 nicht sicher (Mangel der Vorab-Notiz, unverändert benutzt); Anteile „fertig“ hängen an Zeitgrenze und Maschine; Einzelbahnen spät nicht punktweise konvergiert (bei s = −1 bis 2,45); isotrope Reduktion ohne Scherung.
+- **Buchführung:** Bild `k928_bild.png` (Kopie unter `/mnt/project-files/h653-spannungstensor-lauf/`), Runde v5-r170 (`sec:v5-r170-compensator-stress-tensor-run`), Ordner `notes/research/v5_r170_spannungstensor_lauf/`, Seed-Liste, `notes/agents/stand.md`, Wiki. QAM-Akte und Quittung unter `notes/research/spannungstensor_lauf_h653/qam/` (Akte 3C47BA87, Quittung a839af99e5996c1d): Status `guard`, einzige Verpflichtung „blind: partial without not_blind reasons“ (der Kopf der Ergebnis-Notiz führt die Gründe als Blockliste, die das Werkzeug nicht liest). Zweig `claude/project-thread-2qz5lb`, noch ohne Pull Request und nicht gemergt. Artikel (Preprint, „One Object, Three Frames“) nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung. OP-Issues/#17 nicht kommentiert.
+- **Zuletzt vergeben:** H653, k928, v5-r170. **Nächste freie Nummern:** H654, k929, v5-r171 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 und OP5-Issue nachziehen.
+
 ## 24.12.2026 · H652 (k927), Runde v5-r169 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Bestandssuche kleinere Modelle (Sonnet, Haiku); Runde und Buchführung Claude Sonnet (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
