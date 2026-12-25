@@ -334,3 +334,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 24.12.2026, v5-r169.** H652 (k927) als Runde v5-r169 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel). Ob die Sperre im Vergleichsmodell bei eigener Kinetik des Kompensators bleibt, ist eine Aussage ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 25.12.2026, v5-r170.** H653 (k928) als Runde v5-r170 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel). Ob die Sperre im Vergleichsmodell mit dem Spannungstensor der Kompensator-Kinetik bleibt, ist eine Aussage ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
+
+**Nachtrag vom 25.12.2026, v5-r172.** H655 (k930) als Runde v5-r172 im Companion: keine neue registrierte Vorhersage (nur umbenannt nach Wortlaut der Vorab-Regel). Die Suche nach einer Regel Sektor ↔ Faktor auf Stufe 5 ist eine Aussage ohne Messgröße; nichts wird registriert. Register und Seed-Liste unverändert.
