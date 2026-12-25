@@ -1,0 +1,243 @@
+{
+ "id": "htest_h658",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H658",
+  "files": [
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/Ergebnis_H658_Kopplungen_d_Quadrat.md",
+    "role": "ergebnis",
+    "sha256": "cbb5ec0f91f95427f65083a67c8ed2b4d89e594cb848902d6f5ef59f7e9924ac"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/Vorab_H658_Kopplungen_d_Quadrat.md",
+    "role": "vorab",
+    "sha256": "6a4ce7366edb53eb3ddf2a0b34a4e8c2e62bc8eb295fde9623e30c9eb3d74e0e"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/k933_kopplungen_d_quadrat.py",
+    "role": "script",
+    "sha256": "e0e451ff229ae4e165e01a70d5ab1a29a6a2639b915036609a4df3443e80104b"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+    "role": "output",
+    "sha256": "a3fb991c931796e50c2bc47824527efaa71bd329cb0b3eb6721fe0366179b92b"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/k933a_bestandssuche.py",
+    "role": "script",
+    "sha256": "ffcc5cf297f19f5ec3f4b1517a6a17a8a58b9d4ae1ebea18bc49f02cd1b11cfa"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/k933a_out.txt",
+    "role": "output",
+    "sha256": "fb8a4a8563c601656ef4d36e3558acf732b13f34851930dde0c44698eec47204"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/k933b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "d1fe399a0f6bf49c5cd68d8b405bbeffe469ed4f7b5ba526c790b2ca5513ba5f"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "12450490a17b49325bd1f36ea7937addbbc7ecd84c7c06ba2cbb918f27d57d0b"
+   },
+   {
+    "path": "notes/research/kopplungen_d_quadrat_h658/vergleich.json",
+    "role": "output",
+    "sha256": "8a9e507b35e965dc19575617658194bec4ae88f10536280ab15bc6dca70ffbb2"
+   }
+  ],
+  "compare": [
+   {
+    "name": "r1",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^a_r1 = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_r1 = ([0-9.]+)"
+    },
+    "rel": "1e-6",
+    "abs": "1e-5"
+   },
+   {
+    "name": "r2",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^a_r2 = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_r2 = ([0-9.]+)"
+    },
+    "rel": "1e-6",
+    "abs": "1e-5"
+   },
+   {
+    "name": "r3",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^a_r3 = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_r3 = ([0-9.]+)"
+    },
+    "rel": "1e-6",
+    "abs": "1e-5"
+   },
+   {
+    "name": "mu1_1",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^b_mu1_1schleife_ln = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mu1_1schleife_ln = (-?[0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "2e-4"
+   },
+   {
+    "name": "mu1_2",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^b_mu1_2schleife_ln = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mu1_2schleife_ln = (-?[0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "2e-4"
+   },
+   {
+    "name": "mu2_1",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^b_mu2_1schleife_ln = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mu2_1schleife_ln = (-?[0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "2e-4"
+   },
+   {
+    "name": "mu2_2",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^b_mu2_2schleife_ln = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mu2_2schleife_ln = (-?[0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "2e-4"
+   },
+   {
+    "name": "mu3_1",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^b_mu3_1schleife_ln = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mu3_1schleife_ln = (-?[0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "2e-4"
+   },
+   {
+    "name": "mu3_2",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^b_mu3_2schleife_ln = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mu3_2schleife_ln = (-?[0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "2e-4"
+   },
+   {
+    "name": "mW",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^c_mW_aus_einviertel = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mW = ([0-9.]+)"
+    },
+    "rel": "1e-6",
+    "abs": "1e-4"
+   },
+   {
+    "name": "mW_sigma",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^c_mW_abstand_sigma = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_mW_sigma = (-?[0-9.]+)"
+    },
+    "rel": "1e-3",
+    "abs": "0.1"
+   },
+   {
+    "name": "sin2_gammaL",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^c_sin2_aus_gamma_L = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_sin2_gammaL = ([0-9.]+)"
+    },
+    "rel": "1e-6",
+    "abs": "1e-6"
+   },
+   {
+    "name": "rest_d2",
+    "main": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933_out.txt",
+     "pattern": "(?m)^a_rest_d2_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt",
+     "pattern": "(?m)^b_rest_d2 = ([0-9.]+)"
+    },
+    "rel": "1e-4",
+    "abs": "1e-4"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/kopplungen_d_quadrat_h658/Ergebnis_H658_Kopplungen_d_Quadrat.md": null,
+    "notes/research/kopplungen_d_quadrat_h658/Vorab_H658_Kopplungen_d_Quadrat.md": "453d6eda",
+    "notes/research/kopplungen_d_quadrat_h658/k933_kopplungen_d_quadrat.py": null,
+    "notes/research/kopplungen_d_quadrat_h658/k933_out.txt": null,
+    "notes/research/kopplungen_d_quadrat_h658/k933a_bestandssuche.py": null,
+    "notes/research/kopplungen_d_quadrat_h658/k933a_out.txt": null,
+    "notes/research/kopplungen_d_quadrat_h658/k933b_gegenprobe.wl": null,
+    "notes/research/kopplungen_d_quadrat_h658/k933b_out.txt": null,
+    "notes/research/kopplungen_d_quadrat_h658/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
