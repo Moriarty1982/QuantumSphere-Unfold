@@ -1,0 +1,379 @@
+{
+ "id": "htest_h656",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H656",
+  "files": [
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/Ergebnis_H656_Quadranten_Grundkraefte.md",
+    "role": "ergebnis",
+    "sha256": "4f45dfa3aebd7ec38df466ba0fa51d69f60f919e860c1615b4d04cc24b87570c"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/Vorab_H656_Quadranten_Grundkraefte.md",
+    "role": "vorab",
+    "sha256": "b6276590caea988c980664f43697c0154bcfae64beacbdc4d87d8a1ce7097fb3"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/k931_daten.json",
+    "role": "output",
+    "sha256": "a96efa6a69fa2c5751330f5a57035e3859212b711ddca020e233bd9b8c6c1871"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+    "role": "output",
+    "sha256": "dd99d0feae142b18ac0ca748adcfa9f4e522e440ed974b4d497d3ab3d14cb875"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/k931_quadranten_grundkraefte.py",
+    "role": "script",
+    "sha256": "885a07d17d321b957b07f5ab7d7805b0b29367c805a5a260167f5ed25057befa"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/k931b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "625a985dee9da789666521ba63ab2204b01e20e75a35943a678b41a3d2ab15c8"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "84616060668ec78c49ffaccee06c6d77fd2e2ce82145ef957f77ade2660e8aa9"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/k931c_nachtrag_stabilisator_P.py",
+    "role": "nachtrag",
+    "sha256": "6db19b998b7e1b2f7eed547c046e8778f8863d150b5088c46710dc906f95c72b"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/k931c_out.txt",
+    "role": "nachtrag",
+    "sha256": "b7f20652ac641c7e0b2bbd961c8f8f49fe37e393ea23659b0fe39d39551b8434"
+   },
+   {
+    "path": "notes/research/quadranten_grundkraefte_h656/vergleich.json",
+    "role": "output",
+    "sha256": "5738d44a7c5babd53ff53817488179121558e7dde3e988822f700743b162b38a"
+   }
+  ],
+  "compare": [
+   {
+    "name": "gamma_L",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^gamma_L = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_gammaL = ([0-9.]+)"
+    },
+    "rel": "1e-7",
+    "abs": "1e-7"
+   },
+   {
+    "name": "bS_M",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^scheibe_M: b_S = ([0-9.]+),"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_bS_M = ([0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "1e-6"
+   },
+   {
+    "name": "b3_M",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^scheibe_M: .*b_3 = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_b3_M = ([0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "1e-6"
+   },
+   {
+    "name": "a_L1_bahnen_G0",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^a_L1_bahnen_G0 = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_L1_bahnen_G0 = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_L1_bahnen_G1",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^a_L1_bahnen_G1 = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_L1_bahnen_G1 = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_L1_bahnen_G2",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^a_L1_bahnen_G2 = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_L1_bahnen_G2 = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_L2_bahnen_G0",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^a_L2_bahnen_G0 = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_L2_quadranten_verschieden = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "a_L2_bahnen_G1",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^a_L2_bahnen_G1 = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_L2_bahnen_G1 = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_R",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_R = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_R = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_ohne_dual_R",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_R = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_R = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_M",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_M = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_M = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_ohne_dual_M",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_M = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_M = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_P",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_P = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_P = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_ohne_dual_P",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_P = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_P = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_T",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_T = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_T = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_ohne_dual_T",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_T = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_ohne_dual_T = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_quadrant_++",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_\\+\\+ = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_\\+\\+ = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_quadrant_+-",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_\\+- = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_\\+- = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_quadrant_-+",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_-\\+ = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_-\\+ = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_quadrant_--",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_-- = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_stab_quadrant_-- = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_beste",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^c_beste_abweichung_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_c_beste_q3 = ([0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "1e-4"
+   },
+   {
+    "name": "c_beste_vorfaktor",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^c_beste_abweichung_ln_mit_vorfaktor = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_c_beste_q3_vorfaktor = ([0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "1e-4"
+   },
+   {
+    "name": "c_spanne",
+    "main": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931_out.txt",
+     "pattern": "(?m)^c_spanne_kopplungen_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/quadranten_grundkraefte_h656/k931b_out.txt",
+     "pattern": "(?m)^b_c_spanne_kopplungen_ln = ([0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "1e-3"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/quadranten_grundkraefte_h656/Ergebnis_H656_Quadranten_Grundkraefte.md": null,
+    "notes/research/quadranten_grundkraefte_h656/Vorab_H656_Quadranten_Grundkraefte.md": "0a0f6e7a",
+    "notes/research/quadranten_grundkraefte_h656/k931_daten.json": null,
+    "notes/research/quadranten_grundkraefte_h656/k931_out.txt": null,
+    "notes/research/quadranten_grundkraefte_h656/k931_quadranten_grundkraefte.py": null,
+    "notes/research/quadranten_grundkraefte_h656/k931b_gegenprobe.wl": null,
+    "notes/research/quadranten_grundkraefte_h656/k931b_out.txt": null,
+    "notes/research/quadranten_grundkraefte_h656/k931c_nachtrag_stabilisator_P.py": null,
+    "notes/research/quadranten_grundkraefte_h656/k931c_out.txt": null,
+    "notes/research/quadranten_grundkraefte_h656/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

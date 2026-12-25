@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H656 (k931), noch ohne Runde · Claude-Thread
+
+- **Modell:** Hypothese und Vorab-Kriterien Claude Opus 5.5; ab der Rechnung lief die Sitzung auf Claude Fable 5.2 (Rechnung, Wolfram-Gegenprobe, Urteil nach vorab festgelegtem Wortlaut, Buchführung), ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H656 (Frage des Autors: „ob unsere vier Quadranten einfach nur die vier Grundkräfte modellieren könnten“) **widerlegt nach Wortlaut der Vorab-Regel** in beiden Lesarten (L1 vier Frames R, M, P, T; L2 vier Quadranten der Zustandsscheibe). Teilweise blind. R und M ein Zustand für zwei Beobachter, M und T durch J_B getauscht: 2 Bahnen statt 4; die Quadranten sind eine Bahn von {1, T, J_B, D}. Stabilisatoren 2, 2, 2 und 3 am Lichtpunkt (Typ e(2), nicht su(2); Nachtrag k931c) statt 1, 3, 8. Kopplungen: beste Zuordnung 85 in ln daneben. Wolfram 23/23, QAM-Quittung continue. Vorab 0a0f6e7a. Ordner `notes/research/quadranten_grundkraefte_h656/`.
+- **Nicht geprüft:** Lesart „vier Stufen ℝ, ℂ, ℍ, 𝕆 = vier Kräfte“ (ℂ, ℍ, 𝕆 bekannt aus T7; offen nur ℝ ↔ Gravitation, berührt den ruhenden Strang Graviton).
+- **Noch nicht auf GitHub in einer Runde:** H656 → Runde v5-r173 (oder die nächste freie) beim nächsten Rundeneinbau.
+- **Zuletzt vergeben:** H656, k931. **Nächste freie Nummern:** H657, k932, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen; H654/v5-r171 parallel).
+
 ## 25.12.2026 · H655 (k930), Runde v5-r172 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Cloud-Thread, Modellweiche Algebra/Kombinatorik) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
