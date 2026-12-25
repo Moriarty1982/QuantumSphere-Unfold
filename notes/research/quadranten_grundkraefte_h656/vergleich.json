@@ -1,0 +1,301 @@
+[
+ {
+  "name": "gamma_L",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^gamma_L = ([0-9.]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_gammaL = ([0-9.]+)"
+  },
+  "rel": "1e-7",
+  "abs": "1e-7"
+ },
+ {
+  "name": "bS_M",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^scheibe_M: b_S = ([0-9.]+),"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_bS_M = ([0-9.]+)"
+  },
+  "rel": "1e-5",
+  "abs": "1e-6"
+ },
+ {
+  "name": "b3_M",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^scheibe_M: .*b_3 = ([0-9.]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_b3_M = ([0-9.]+)"
+  },
+  "rel": "1e-5",
+  "abs": "1e-6"
+ },
+ {
+  "name": "a_L1_bahnen_G0",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^a_L1_bahnen_G0 = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_L1_bahnen_G0 = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "a_L1_bahnen_G1",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^a_L1_bahnen_G1 = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_L1_bahnen_G1 = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "a_L1_bahnen_G2",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^a_L1_bahnen_G2 = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_L1_bahnen_G2 = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "a_L2_bahnen_G0",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^a_L2_bahnen_G0 = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_L2_quadranten_verschieden = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "a_L2_bahnen_G1",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^a_L2_bahnen_G1 = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_L2_bahnen_G1 = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_R",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_R = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_R = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_ohne_dual_R",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_R = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_R = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_M",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_M = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_M = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_ohne_dual_M",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_M = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_M = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_P",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_P = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_P = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_ohne_dual_P",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_P = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_P = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_T",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_T = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_T = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_ohne_dual_T",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_T = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_ohne_dual_T = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_quadrant_++",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_\\+\\+ = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_\\+\\+ = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_quadrant_+-",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_\\+- = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_\\+- = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_quadrant_-+",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_-\\+ = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_-\\+ = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "stab_quadrant_--",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_-- = ([0-9]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_stab_quadrant_-- = ([0-9]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "c_beste",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^c_beste_abweichung_ln = ([0-9.]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_c_beste_q3 = ([0-9.]+)"
+  },
+  "rel": "1e-5",
+  "abs": "1e-4"
+ },
+ {
+  "name": "c_beste_vorfaktor",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^c_beste_abweichung_ln_mit_vorfaktor = ([0-9.]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_c_beste_q3_vorfaktor = ([0-9.]+)"
+  },
+  "rel": "1e-5",
+  "abs": "1e-4"
+ },
+ {
+  "name": "c_spanne",
+  "main": {
+   "path": "k931_out.txt",
+   "pattern": "(?m)^c_spanne_kopplungen_ln = ([0-9.]+)$"
+  },
+  "cross": {
+   "path": "k931b_out.txt",
+   "pattern": "(?m)^b_c_spanne_kopplungen_ln = ([0-9.]+)"
+  },
+  "rel": "1e-5",
+  "abs": "1e-3"
+ }
+]
