@@ -1,5 +1,36 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H658 (k933), noch ohne Runde · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H658 (Wahl des Autors nach H657: „Zahlentreffer 1 : 4 : 16 testen“) **widerlegt nach Wortlaut der Vorab-Regel** (a, b nicht erfüllt; c zusätzlich verletzt). Teilweise blind. Bei M_Z α₂/α_em = 4,3249 (290σ über 4), α_s/α₂ = 3,48 (19,5σ unter 4); die 4 wird bei 3,84 TeV bzw. formal bei 31 GeV gekreuzt, nie gemeinsam (Abstand 4,81 in ln, Band 0,22). Bestandssuche: keine hergeleitete Skala für Kopplungen (wie H302). 1 : 4 hieße sin²θ_W = ¼, m_W = 78,97 GeV (181σ), gegen P7 (cot θ_W = γ_L, trifft on-shell auf 0,7σ). Mit α_Y statt α_em Rest 0,17. Wolfram 13/13, QAM-Quittung continue. Vorab 453d6eda. Ordner `notes/research/kopplungen_d_quadrat_h658/`.
+- **Noch nicht auf GitHub in einer Runde:** H656, H657, H658 → nächster Rundeneinbau (v5-r173 oder die nächste freie).
+- **Zuletzt vergeben:** H658, k933. **Nächste freie Nummern:** H659, k934, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen; H654/v5-r171 parallel).
+
+## 25.12.2026 · H657 (k932), noch ohne Runde · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H657 (Wahl des Autors nach H656: „Vier Stufen R, C, H, O prüfen“) **widerlegt nach Wortlaut der Vorab-Regel** (b, c, d nicht erfüllt, Nebenbefund a auch nicht). Teilweise blind. ℝ hat unter allen fünf Regeln (Einheiten, Automorphismen, Stabilisator, Normgruppe, Linksmultiplikationen) Dimension 0; so(1, 3) entsteht erst in ℂ ⊗ ℍ (Killing (3, 3)); keine einzelne Regel gibt (1, 3, 8) auf (ℂ, ℍ, 𝕆). Wolfram 32/32, QAM-Quittung continue. Vorab 98827a8f. Ordner `notes/research/stufen_grundkraefte_h657/`.
+- **Zahlentreffer (nachträglich gesehen, keine Vorhersage, in keinem Register):** bei M_Z α_em : α₂ : α_s ≈ 1 : 4 : 16 = d² auf 7 % (c = 0,00197); nur nahe M_Z (1 TeV 24 %, 10¹⁶ GeV Faktor 3), Zufall etwa 0,2 % bis 1 %; d = 1 trifft α_G um 35 Zehnerpotenzen nicht. Weggabel beim Autor.
+- **Noch nicht auf GitHub in einer Runde:** H656 und H657 → nächster Rundeneinbau (v5-r173 oder die nächste freie).
+- **Zuletzt vergeben:** H657, k932. **Nächste freie Nummern:** H658, k933, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen; H654/v5-r171 parallel).
+
+## 25.12.2026 · H656 (k931), noch ohne Runde · Claude-Thread
+
+- **Modell:** Hypothese und Vorab-Kriterien Claude Opus 5.5; ab der Rechnung lief die Sitzung auf Claude Fable 5.2 (Rechnung, Wolfram-Gegenprobe, Urteil nach vorab festgelegtem Wortlaut, Buchführung), ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H656 (Frage des Autors: „ob unsere vier Quadranten einfach nur die vier Grundkräfte modellieren könnten“) **widerlegt nach Wortlaut der Vorab-Regel** in beiden Lesarten (L1 vier Frames R, M, P, T; L2 vier Quadranten der Zustandsscheibe). Teilweise blind. R und M ein Zustand für zwei Beobachter, M und T durch J_B getauscht: 2 Bahnen statt 4; die Quadranten sind eine Bahn von {1, T, J_B, D}. Stabilisatoren 2, 2, 2 und 3 am Lichtpunkt (Typ e(2), nicht su(2); Nachtrag k931c) statt 1, 3, 8. Kopplungen: beste Zuordnung 85 in ln daneben. Wolfram 23/23, QAM-Quittung continue. Vorab 0a0f6e7a. Ordner `notes/research/quadranten_grundkraefte_h656/`.
+- **Nicht geprüft:** Lesart „vier Stufen ℝ, ℂ, ℍ, 𝕆 = vier Kräfte“ (ℂ, ℍ, 𝕆 bekannt aus T7; offen nur ℝ ↔ Gravitation, berührt den ruhenden Strang Graviton).
+- **Noch nicht auf GitHub in einer Runde:** H656 → Runde v5-r173 (oder die nächste freie) beim nächsten Rundeneinbau.
+- **Zuletzt vergeben:** H656, k931. **Nächste freie Nummern:** H657, k932, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen; H654/v5-r171 parallel).
+
+## 25.12.2026 · H655 (k930), Runde v5-r172 · Claude-Thread
+
+- **Modell:** Claude Opus 5.5 (claude.ai Cloud-Thread, Modellweiche Algebra/Kombinatorik) für Hypothese, Kriterien, Rechnung, Urteil und Buchführung, ohne Subagenten. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H655 (Wahl des Autors: „OP4: Regel Sektor zu Faktor“) **nur umbenannt nach Wortlaut der Vorab-Regel** (a und b erfüllt, c und d nicht). Teilweise blind. In jeder der 72 Lesarten der 9 Kopien als AG(2, 3) ist t eine Wahl aus 3 gleichwertigen (keine Aut-invariante Regel), ε außerhalb von L1 die Wahl der Klasse; Zeilen und Spalten beide Sedenionen, nur Zeilen Verdopplungs-Hälften; Hälften-Lesarten sehen in beiden Sektoren denselben Faktor (Tautologie); keine Bestandsregel. Wolfram 40/40, QAM-Quittung continue.
+- **Parallel:** H654 (k929, v5-r171) im Thread „Nächsten H-Test auswählen und durchziehen“, Zweig claude/project-thread-2qz5lb; Sammeldateien vor dem Merge abgleichen.
+- **Zuletzt vergeben:** H655, k930, v5-r172. **Nächste freie Nummern:** H656, k931, v5-r173 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge; OP-Register #17 nachziehen.
+
 ## 25.12.2026 · H653 (k928), Runde v5-r170 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Kriterien und Urteil; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

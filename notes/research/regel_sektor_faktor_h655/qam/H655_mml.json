@@ -1,0 +1,600 @@
+{
+ "id": "htest_h655",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H655",
+  "files": [
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/Ergebnis_H655_Regel_Sektor_Faktor.md",
+    "role": "ergebnis",
+    "sha256": "7e0ac914f0d31ff7d8c1df62aeaf2e09895ee41a6248ac5a86e3f7ae275fbb82"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/Vorab_H655_Regel_Sektor_Faktor.md",
+    "role": "vorab",
+    "sha256": "cc756118fa7ce9777bad31cf3aafef01b7feb2efd1df353a918ebc0621811ae4"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930_daten.json",
+    "role": "output",
+    "sha256": "20535ed170f8fa69de097295cf17f0c98741f2c29c02f3b93466dade1287c227"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+    "role": "output",
+    "sha256": "71d9cd757ae03d4c7c56d33b9f497b873d3f4686d11a607727c4f0a7f6d1f7dc"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930_regel_sektor_faktor.py",
+    "role": "script",
+    "sha256": "f2e83b4920c3b17aecaf4e037868940db9b39a42687f9a5db9c087f4f5ef5176"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930a_bestandssuche.py",
+    "role": "script",
+    "sha256": "d2581b58aeb04f9112fa7f66a4a7f3f64678d8c0690679dc0b231e9a326f29d6"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930a_out.txt",
+    "role": "output",
+    "sha256": "591e5cd769a9ebacf582c720bd562c516454513e1799a4a92cd9db600cee27a1"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "5be4768d6c94a1597e8dda8240f9cb671be7c99270a24ac8fb5c2391b91cf4b8"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "801b1c884bf122c230cbb86990d3adbc9097318270c990c25a47058f80377397"
+   },
+   {
+    "path": "notes/research/regel_sektor_faktor_h655/vergleich.json",
+    "role": "output",
+    "sha256": "d7a5d7462cfdfd7dec03eedb14eac80ce4dc127fe94227a9a4580104d72f5800"
+   }
+  ],
+  "compare": [
+   {
+    "name": "kontrolle_ordnung_sigma5",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^kontrolle_ordnung_sigma5 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b_ordnung_gruppe = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b_lesarten",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^b_lesarten = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b_lesarten = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "b2_bahnen",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^b2_bahnen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_bahnen = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_RS",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(R,S\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_RS: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_RS",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(R,S\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_RS: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_RD",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(R,D\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_RD: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_RD",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(R,D\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_RD: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_RA",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(R,A\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_RA: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_RA",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(R,A\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_RA: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_SR",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(S,R\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_SR: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_SR",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(S,R\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_SR: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_SD",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(S,D\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_SD: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_SD",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(S,D\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_SD: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_SA",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(S,A\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_SA: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_SA",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(S,A\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_SA: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_DR",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(D,R\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_DR: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_DR",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(D,R\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_DR: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_DS",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(D,S\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_DS: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_DS",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(D,S\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_DS: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_DA",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(D,A\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_DA: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_DA",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(D,A\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_DA: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_AR",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(A,R\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_AR: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_AR",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(A,R\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_AR: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_AS",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(A,S\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_AS: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_AS",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(A,S\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_AS: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_AD",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(A,D\\): Stab ([0-9]+),"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_AD: stab ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "bahnzahl_erste_AD",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^# \\(A,D\\): Stab [0-9]+, Bahnen \\[([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^b2_paar_AD: stab [0-9]+, bahnen \\{([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_spalte0_abgeschlossen",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c1_spalte0_abgeschlossen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^c1_spalte0_abgeschlossen = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c1_isomorphismus_A4_spalte0_verletzungen",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c1_isomorphismus_A4_spalte0_verletzungen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^c1_isomorphismus_verletzungen = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_der_zeile0",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c2_der_zeile0 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^c2_der_zeile0 = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_der_spalte0",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c2_der_spalte0 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^c2_der_spalte0 = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c2_kontrolle_der_oktonionen",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c2_kontrolle_der_oktonionen = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^c2_der_oktonionen = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_kontrolle_zeile0_ell_e16",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c3_kontrolle_zeile0_ell_e16 = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^c3_kontrolle_zeile0_ell_e16 = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_kandidaten",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c3_kandidaten = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^c3_kandidaten = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_kandidaten_ohne_verletzung",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c3_kandidaten_ohne_verletzung = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "ohne_verletzung = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_kleinste_verletzungszahl",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c3_kleinste_verletzungszahl = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "min = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c3_groesste_verletzungszahl",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^c3_groesste_verletzungszahl = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "max = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "d2_R8_quadrat_plus_eins_max",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^d2_R8_quadrat_plus_eins_max = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^d2_R8_quadrat_plus_eins_max = (-?[0-9.]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "d1_L3_beide_haelften_gleicher_faktor",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^d1_L3_beide_haelften_gleicher_faktor = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "(?m)^d1_L3 = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "d1_L3s_beide_haelften_gleicher_faktor",
+    "main": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930_out.txt",
+     "pattern": "(?m)^d1_L3s_beide_haelften_gleicher_faktor = (-?[0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/regel_sektor_faktor_h655/k930b_out.txt",
+     "pattern": "d1_L3s = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/regel_sektor_faktor_h655/Ergebnis_H655_Regel_Sektor_Faktor.md": null,
+    "notes/research/regel_sektor_faktor_h655/Vorab_H655_Regel_Sektor_Faktor.md": "319e0838",
+    "notes/research/regel_sektor_faktor_h655/k930_daten.json": null,
+    "notes/research/regel_sektor_faktor_h655/k930_out.txt": null,
+    "notes/research/regel_sektor_faktor_h655/k930_regel_sektor_faktor.py": null,
+    "notes/research/regel_sektor_faktor_h655/k930a_bestandssuche.py": null,
+    "notes/research/regel_sektor_faktor_h655/k930a_out.txt": null,
+    "notes/research/regel_sektor_faktor_h655/k930b_gegenprobe.wl": null,
+    "notes/research/regel_sektor_faktor_h655/k930b_out.txt": null,
+    "notes/research/regel_sektor_faktor_h655/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
