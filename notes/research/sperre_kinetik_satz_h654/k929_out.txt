@@ -1,0 +1,486 @@
+H654 / k929: Sperre des OP5-Sonden-Laufs mit Kompensator-Kinetik als Satz oder Gegenbeispiel
+Freier Speicher: 15.9 von 16.5 GB; 4 Kerne; Last 2.94
+
+################ Teil a (SymPy 1.14.0, exakt): n = 3, m = 2, q symbolisch ################
+  [PASS] dcalH/du^+ = (M + gamma H + g C) u, also i u' = dcalH/du^+ (6 Komponenten)   Rest: ['0']
+  [PASS] dcalH/dP = P/(mu sigma^q) = H' (9 Einträge)   Rest: ['0']
+  [PASS] -dcalH/dH = -2 lambda sigma H - gamma u u^+ = P' (9 Einträge)   Rest: ['0']
+  [PASS] d(u^+u)/dt = 0   Rest: 0
+  [PASS] J' = j = i Tr u^+[M + gamma H, C]u   Rest: 0
+  [PASS] d calH/dt entlang (S) = -3J/(kappa t^4) + (qK - V)/t   Rest: 0
+  Teil a gesamt: 6 PASS, 0 FAIL
+
+################ Teil c: Schranke aus Satz 2 gegen die Läufe (Saat 650, (lambda_H, mu) = (1/2, 1), gamma = 1, kappa = 1) ################
+Freier Speicher: 16.0 von 16.5 GB; 4 Kerne; Last 2.27
+Starts gleich k925_daten.json: True; N = 137; N^2 = u^+u = 2; ||M|| = 1; Gitter: 4002 Zeitpunkte (geometrisch 0,5 bis 8, dazu t1 = 0.55).
+Integrator: Kopie des C-Integrators aus k928 (rechte Seite, DOP853, Fehlernorm unverändert), rtol = 1e-9, Start H(t0) = -gamma rho_u/(2 lambda a^3), P(t0) = 0; Zeitgrenze 150 s je Lauf, KEIN Extrapolations-Abbruch; Ende bei J < 1e-10 wie k928.
+Änderungen an der Kopie: Bilanzintegral Int[-3J/t^4 + (qK - V)/t] als zusätzliche Quadratur-Variable mit eigener Fehlerkontrolle (dadurch Schrittfolge nicht bitgleich zu k928);
+  Schritte enden auf allen Gitterpunkten; an jedem inneren Minimum von J unter den angenommenen Schritten (t >= t1) wird log10(Schranke (2b)/J) mit Int beta als Trapez über die Schritte gebildet.
+Kriterien (ii), (iii) und die Bilanz werden auf dem Gitter ab t1 ausgewertet, Int beta dort als Trapez auf dem Gitter.
+
+-- Laufzeit vorab an drei Starts (J0 am 10./50./90. Perzentil; Zeitgrenze hier 40 s) --
+  s = -1, Start 10: Ende 3, t = 3.78, 40.00 s, Schritte 4.1e+06
+  s = -1, Start 85: Ende 0, t = 8, 2.02 s, Schritte 2.05e+05
+  s = -1, Start 105: Ende 0, t = 8, 0.86 s, Schritte 8.64e+04
+  s = +0, Start 10: Ende 3, t = 1.535, 40.00 s, Schritte 4.31e+06
+  s = +0, Start 85: Ende 0, t = 8, 22.84 s, Schritte 2.46e+06
+  s = +0, Start 105: Ende 0, t = 8, 3.64 s, Schritte 3.84e+05
+  s = +1, Start 10: Ende 3, t = 1.207, 40.00 s, Schritte 4.08e+06
+  s = +1, Start 85: Ende 0, t = 8, 15.96 s, Schritte 1.62e+06
+  s = +1, Start 105: Ende 0, t = 8, 2.09 s, Schritte 2.1e+05
+
+== s = -1 (q = 0.3333) ==  137 Läufe, 1050 s Wanduhr
+   bis t = 8: 123
+   nicht fertig (Zeitgrenze 150 s): 14; erreichtes t: min 0.5, Median 1.93, max 7.37; Starts [7, 9, 10, 33, 39, 49, 51, 60, 62, 91, 104, 108, 115, 124]
+   ausgewertet (t > t1 erreicht): 134 von 137; ohne Auswertung: [108, 115, 124]; Gitterpunkte ab t1 zusammen: 502818
+   (ii)  K + V <= Phi:            Läufe mit Verletzung 0 (Punkte 0); größtes (K+V-Phi)/|Phi| = -3.083e-01
+   (iii) Phi <= Phi(t1) e^Int(beta): Läufe mit Verletzung 0 (Punkte 0); größtes ln Phi - ln Phi(t1) - Int beta = 0.000e+00 (am Punkt t1 selbst ist der Wert 0)
+   kleinstes Phi 49.46, kleinstes K+V 10.04
+   (i)   Bilanz max|calH - calH(t1) - Int| / max|calH|: Median 5.297e-06, Maximum 4.552e-03 (Start 9); über 1e-6: 90 Läufe
+   kleinstes p ab t1 (alle angenommenen Schritte): 3.5064e-03 (Start 7); Median der Lauf-Minima 0.008994; kleinstes auf dem Gitter 3.5064e-03
+   Int beta von t1 bis Laufende (Trapez Gitter): Median 50.9, Spannweite 37.85 bis 70.28; nur fertige Läufe: Median 50.07, 37.85 bis 70.28
+   Läufe mit Int beta > 100 (Faktor e^Int > 1e43, Ungleichung (iii) dort praktisch leer): 0; davon unendlich: 0
+   Int beta über die Schritte statt über das Gitter: Median 50.9
+   innere Minima von J ab t1 (angenommene Schritte): 11033880; log10[Schranke (2b)/J] dort: Median -85.61 (aus Histogramm, relative Auflösung 1,2 %), Maximum -15.56; Minima mit Schranke > J: 0
+   Vorzeichenwechsel einzelner Komponenten von P (Modellbasis 16x16, Re/Im, auf dem Gitter, also untere Zahl; Schwelle 1e-8 p): in 134 von 134 Läufen; Wechsel zusammen 777026, Median je Lauf 5655
+   min J/J0 (alle Schritte, ganzer Lauf): kleinstes 0.2169 (Start 37), Median 0.377;  |u^+u - 1| max 6.3e-04
+   Keine Verletzung: keine Wiederholung mit rtol 1e-11 nötig.
+
+== s = +0 (q = 1) ==  137 Läufe, 2436 s Wanduhr
+   bis t = 8: 95
+   nicht fertig (Zeitgrenze 150 s): 42; erreichtes t: min 0.5, Median 3.091, max 7.93; Starts [4, 7, 8, 9, 10, 15, 17, 22, 23, 26, 33, 35, 39, 40, 49, 51, 58, 59, 60, 61, 62, 63, 68, 69, 75, 76, 82, 91, 92, 93, 95, 101, 104, 108, 109, 112, 114, 115, 124, 130, 131, 135]
+   ausgewertet (t > t1 erreicht): 134 von 137; ohne Auswertung: [108, 115, 124]; Gitterpunkte ab t1 zusammen: 463750
+   (ii)  K + V <= Phi:            Läufe mit Verletzung 0 (Punkte 0); größtes (K+V-Phi)/|Phi| = -3.004e-01
+   (iii) Phi <= Phi(t1) e^Int(beta): Läufe mit Verletzung 0 (Punkte 0); größtes ln Phi - ln Phi(t1) - Int beta = 0.000e+00 (am Punkt t1 selbst ist der Wert 0)
+   kleinstes Phi 57.93, kleinstes K+V 18.38
+   (i)   Bilanz max|calH - calH(t1) - Int| / max|calH|: Median 8.356e-04, Maximum 1.335e-02 (Start 95); über 1e-6: 134 Läufe
+   kleinstes p ab t1 (alle angenommenen Schritte): 3.5056e-03 (Start 7); Median der Lauf-Minima 0.008991; kleinstes auf dem Gitter 3.5056e-03
+   Int beta von t1 bis Laufende (Trapez Gitter): Median 142.9, Spannweite 58.14 bis 191.7; nur fertige Läufe: Median 155.7, 126.8 bis 191.5
+   Läufe mit Int beta > 100 (Faktor e^Int > 1e43, Ungleichung (iii) dort praktisch leer): 101; davon unendlich: 0
+   Int beta über die Schritte statt über das Gitter: Median 142.9
+   innere Minima von J ab t1 (angenommene Schritte): 28029692; log10[Schranke (2b)/J] dort: Median -28.02 (aus Histogramm, relative Auflösung 1,2 %), Maximum -4.053; Minima mit Schranke > J: 0
+   Vorzeichenwechsel einzelner Komponenten von P (Modellbasis 16x16, Re/Im, auf dem Gitter, also untere Zahl; Schwelle 1e-8 p): in 134 von 134 Läufen; Wechsel zusammen 392943, Median je Lauf 3482
+   min J/J0 (alle Schritte, ganzer Lauf): kleinstes 0.4353 (Start 37), Median 0.765;  |u^+u - 1| max 1.5e-03
+   Keine Verletzung: keine Wiederholung mit rtol 1e-11 nötig.
+
+== s = +1 (q = 1.667) ==  137 Läufe, 2194 s Wanduhr
+   bis t = 8: 101
+   nicht fertig (Zeitgrenze 150 s): 36; erreichtes t: min 0.5, Median 3.074, max 7.397; Starts [4, 7, 8, 9, 10, 15, 17, 22, 23, 26, 33, 35, 39, 40, 49, 51, 58, 59, 60, 61, 62, 63, 69, 75, 76, 82, 91, 92, 104, 108, 109, 115, 124, 130, 131, 135]
+   ausgewertet (t > t1 erreicht): 134 von 137; ohne Auswertung: [108, 115, 124]; Gitterpunkte ab t1 zusammen: 470759
+   (ii)  K + V <= Phi:            Läufe mit Verletzung 0 (Punkte 0); größtes (K+V-Phi)/|Phi| = -3.703e-01
+   (iii) Phi <= Phi(t1) e^Int(beta): Läufe mit Verletzung 0 (Punkte 0); größtes ln Phi - ln Phi(t1) - Int beta = 0.000e+00 (am Punkt t1 selbst ist der Wert 0)
+   kleinstes Phi 64.57, kleinstes K+V 25.37
+   (i)   Bilanz max|calH - calH(t1) - Int| / max|calH|: Median 1.556e-03, Maximum 2.025e-02 (Start 7); über 1e-6: 134 Läufe
+   kleinstes p ab t1 (alle angenommenen Schritte): 7.4509e-04 (Start 9); Median der Lauf-Minima 0.003848; kleinstes auf dem Gitter 7.4991e-04
+   Int beta von t1 bis Laufende (Trapez Gitter): Median 1849, Spannweite 214.5 bis 4837; nur fertige Läufe: Median 1843, 983.5 bis 4837
+   Läufe mit Int beta > 100 (Faktor e^Int > 1e43, Ungleichung (iii) dort praktisch leer): 134; davon unendlich: 0
+   Int beta über die Schritte statt über das Gitter: Median 1849
+   innere Minima von J ab t1 (angenommene Schritte): 45638582; log10[Schranke (2b)/J] dort: Median -300.3 (aus Histogramm, relative Auflösung 1,2 %), Maximum -1.74; Minima mit Schranke > J: 0
+   Vorzeichenwechsel einzelner Komponenten von P (Modellbasis 16x16, Re/Im, auf dem Gitter, also untere Zahl; Schwelle 1e-8 p): in 134 von 134 Läufen; Wechsel zusammen 921313, Median je Lauf 7883
+   min J/J0 (alle Schritte, ganzer Lauf): kleinstes 0.7885 (Start 37), Median 0.9483;  |u^+u - 1| max 2.7e-03
+   Keine Verletzung: keine Wiederholung mit rtol 1e-11 nötig.
+
+Teil c Laufzeit 5727 s Wanduhr
+
+-- [NACHTRÄGLICH, nicht Teil des Urteils] Bilanz (i) bei engerer Toleranz --
+   Stichprobe: jeder 4-te der 54 Starts, die bei allen drei s in unter 20 s fertig sind: [0, 11, 21, 30, 36, 48, 66, 74, 86, 96, 105, 116]; rtol 1e-9, 1e-11, 1e-12, Zeitgrenze 600 s; dieselben Gleichungen und derselbe Integrator.
+   s = -1, rtol 1e-09: fertig 12/12; Bilanz Median 1.923e-07, Maximum 2.767e-06; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 5.7e-07
+   s = -1, rtol 1e-11: fertig 12/12; Bilanz Median 2.122e-09, Maximum 1.895e-08; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 4.0e-09
+   s = -1, rtol 1e-12: fertig 12/12; Bilanz Median 2.138e-10, Maximum 1.757e-09; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 3.8e-10
+   s = +0, rtol 1e-09: fertig 12/12; Bilanz Median 2.644e-04, Maximum 9.329e-04; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 1.2e-04
+   s = +0, rtol 1e-11: fertig 12/12; Bilanz Median 2.383e-06, Maximum 8.350e-06; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 1.2e-06
+   s = +0, rtol 1e-12: fertig 12/12; Bilanz Median 2.340e-07, Maximum 8.136e-07; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 1.2e-07
+   s = +1, rtol 1e-09: fertig 12/12; Bilanz Median 1.865e-04, Maximum 9.619e-04; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 1.6e-04
+   s = +1, rtol 1e-11: fertig 12/12; Bilanz Median 1.942e-06, Maximum 9.210e-06; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 1.6e-06
+   s = +1, rtol 1e-12: fertig 12/12; Bilanz Median 1.951e-07, Maximum 8.860e-07; Verletzungen (ii)/(iii): 0/0; |u^+u - 1| max 1.6e-07
+   Laufzeit 236 s Wanduhr
+
+################ Teil d: Ausnahmelösungen aus Satz 4 (Saat 654; T = 1, lambda_H = 1/2, mu = 1, gamma = 1, kappa = 1) ################
+Freier Speicher: 16.0 von 16.5 GB; 4 Kerne; Last 0.89
+Abweichung/Klarstellung zur Vorab-Notiz: 'n = 3' und 'M und C des Laufs' passen nicht zusammen (M, C des Laufs sind 16 x 16; die exakte Reduktion gibt 8 oder 12).
+  Deshalb beide Lesarten, beide vollständig nach d1 bis d3: Variante n3 = Kompression von M, C des Laufs auf je einen C-Eigenvektor zu -1/4, 0, +1/4 (Zufall Saat 654);
+  Variante n16 = M, C des Laufs in voller Größe. Das Urteil 'erfüllt' verlangt hier beide Varianten.
+Daten: H_T Diagonale 0,3 N(0,1), Nebendiagonale 0,3 (N + i N)/sqrt 2; u_T komplex normalverteilt, Zeilen mit c > 0 so umskaliert, dass J = 0, dann Spur u^+u = 2 (wie die Lauf-Starts); j_T > 0 wird verworfen und neu gezogen.
+ABWEICHUNG von der Vorab-Notiz: nicht scipy DOP853, sondern eine C-Fassung von DOP853 (Koeffizienten, Fehlernorm, Schrittweitensteuerung wie scipy), weil die Lösungen zum Teil
+  sehr steif werden und scipy in Minuten nicht bis |x| = 0,6 kommt. Gleiche Toleranzen: rtol 1e-12, atol 1e-14, für (S) in d2 atol 1e-16. Statt eines dichten Ausgangs enden die Schritte auf den Ausgabepunkten;
+  d3-Differenzenquotient mit angepasster Schrittweite aus kurzen Integrationen um den Punkt. Gegenlauf scipy DOP853 (Zeitgrenze 30 s je Richtung) an x = +-0,2/0,4/0,6, soweit er sie erreicht.
+Start Y0 bei x = -+eps, eps = 1e-3 und 1e-4; d2 startet aus der Lösung mit eps = 1e-4; d3 für beide eps (Urteil mit eps = 1e-4). Zeitgrenze 150 s je Integration.
+  Variante n3: ||[M, C]||_F = 0.09187, ||M|| = 0.2793
+  Variante n16: ||[M, C]||_F = 1.366, ||M|| = 1
+  M (Variante n3) = [1,1] = (0.080335559594173989, 0); [1,2] = (0.072794824883643583, 0.0061127136957421285); [1,3] = (-0.0083869990240857187, 0.10655837947262609); [2,2] = (-0.082290334181481267, 0); [2,3] = (0.11221109106703572, -0.062447257113704274); [3,3] = (-0.13959488169552906, 0)
+  Datensatz für Wolfram, s = -1: j_T = -0.069798108705102141
+    u_T = [1,1] = (0.31332720229714389, -0.037587319113383519); [1,2] = (-0.16027610937689063, -0.68374228059026465); [2,1] = (-0.3197852492296494, -0.81322192617863176); [2,2] = (-0.16435343627967203, -0.15439586010641462); [3,1] = (-0.53339452939245247, 0.30273566610310759); [3,2] = (-0.40206597389630416, -0.23444194351562633)
+    H_T = [1,1] = (-0.36689670509782796, 0); [1,2] = (-0.23782095647336163, 0.18606040289551434); [1,3] = (-0.13609851290951328, 0.28295562181359085); [2,2] = (-0.17579477187625672, 0); [2,3] = (-0.11027477815268266, -0.41680755768344463); [3,3] = (0.054866087650176136, 0)
+  Datensatz für Wolfram, s = +0: j_T = -0.01636190566539978
+    u_T = [1,1] = (-0.55480694521869056, -0.21831262591171233); [1,2] = (0.32014599936042765, -0.45716759338350088); [2,1] = (-0.097741084314917903, -0.21314062985906426); [2,2] = (0.50238575925143414, 0.59890956275364537); [3,1] = (0.24227520430502983, -0.76679613289887039); [3,2] = (0.13099936975319443, 0.055967843593186212)
+    H_T = [1,1] = (0.23035788686510297, 0); [1,2] = (-0.16703246493060628, -0.022740051390961441); [1,3] = (0.10639516894887525, -0.02717437233416534); [2,2] = (0.13394501694912295, 0); [2,3] = (0.15240779381122393, -0.17032091344326994); [3,3] = (-0.24755189983753742, 0)
+  Datensatz für Wolfram, s = +1: j_T = -0.16965880044177176
+    u_T = [1,1] = (0.27431274459774929, 0.59392802653338728); [1,2] = (-0.13787921115976501, 0.54369979304366534); [2,1] = (0.43285195756520711, -0.38954736993316047); [2,2] = (0.3956402457511945, -0.13829163604262118); [3,1] = (-0.62892299418452691, -0.27494725023612632); [3,2] = (-0.51615899522937247, -0.071118865244918186)
+    H_T = [1,1] = (-0.64879062697339895, 0); [1,2] = (0.052372194161536795, 0.079706429920139626); [1,3] = (0.20602521214449401, -0.35086956278783754); [2,2] = (0.16151713545540439, 0); [2,3] = (-0.11054692632270856, -0.076992529535481913); [3,3] = (-0.10027573076476283, 0)
+
+-- n3, s = -1, Datensatz 1: j_T = -0.0697981, J(u_T) = -2.8e-17, u^+u-Spur 2, verworfene Züge 1 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 64 Schritte, min |s| = 0.0698, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 65 Schritte, min |s| = 0.0597, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 67 Schritte, min |s| = 0.0698, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 68 Schritte, min |s| = 0.0597, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.0145567938455115 [eps 1e-4] / 0.0145567937820489 [eps 1e-3];  t x^3 s = 0.0145567938455806 / 0.0145567938518466
+   x = -0.4: J (Tr u^+Cu) = 0.00442253136166934 [eps 1e-4] / 0.00442253129338779 [eps 1e-3];  t x^3 s = 0.00442253136173888 / 0.00442253136318583
+   x = -0.2: J (Tr u^+Cu) = 0.000557821416824783 [eps 1e-4] / 0.00055782134723549 [eps 1e-3];  t x^3 s = 0.000557821416894411 / 0.000557821417033543
+   x = +0.2: J (Tr u^+Cu) = -0.000558911016104086 [eps 1e-4] / -0.000558910946251739 [eps 1e-3];  t x^3 s = -0.000558911016173815 / -0.000558911016049867
+   x = +0.4: J (Tr u^+Cu) = -0.00450000354323046 [eps 1e-4] / -0.00450000347283463 [eps 1e-3];  t x^3 s = -0.00450000354330011 / -0.00450000354263266
+   x = +0.6: J (Tr u^+Cu) = -0.0156806216400668 [eps 1e-4] / -0.015680621569219 [eps 1e-3];  t x^3 s = -0.0156806216401363 / -0.0156806216390169
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.250e-07, t x^3 s 4.304e-10; Tr gegen t x^3 s bei eps 1e-4: 1.248e-10 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -1.19e-04 / 1.18e-04, |x| = 0.05: -1.48e-05 / 1.48e-05, |x| = 0.02: -1.07e-06 / 8.18e-07, |x| = 0.01: -1.12e-06 / -8.83e-07, |x| = 0.005: -8.01e-06 / -7.99e-06
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 4.98e-13
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 35 Schritte): t - T = -0.01: rel. 1.911e-12 (J = 6.9708951303e-04 / 6.9708951303e-04), t - T = -0.0001: rel. 1.491e-10 (J = 6.9797283230e-06 / 6.9797283219e-06), t - T = -1e-06: rel. 1.511e-08 (J = 6.9798031785e-08 / 6.9798030730e-08) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.13e-10, 2.67e-09, 6.07e-14; Differenzenquotient 1.65e-10, 6.27e-09, 1.10e-12 -> PASS
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 1.13e-07, 2.67e-06, 6.14e-11; Differenzenquotient 1.13e-07, 2.67e-06, 6.15e-11
+
+-- n3, s = -1, Datensatz 2: j_T = -0.0121541, J(u_T) = -1.2e-17, u^+u-Spur 2, verworfene Züge 0 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 62 Schritte, min |s| = 0.0122, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 238 Schritte, min |s| = 9.97e-06, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 63 Schritte, min |s| = 0.0122, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 240 Schritte, min |s| = 9.97e-06, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.00835810993513816 [eps 1e-4] / 0.00835810991731337 [eps 1e-3];  t x^3 s = 0.00835810993514978 / 0.00835810992946696
+   x = -0.4: J (Tr u^+Cu) = 0.00133634286649495 [eps 1e-4] / 0.0013363428534586 [eps 1e-3];  t x^3 s = 0.00133634286650701 / 0.00133634286561265
+   x = -0.2: J (Tr u^+Cu) = 0.000100851573114387 [eps 1e-4] / 0.00010085156079628 [eps 1e-3];  t x^3 s = 0.000100851573126558 / 0.000100851572950402
+   x = +0.2: J (Tr u^+Cu) = -9.34825357869051e-05 [eps 1e-4] / -9.34825238324763e-05 [eps 1e-3];  t x^3 s = -9.34825357990116e-05 / -9.34825359863365e-05
+   x = +0.4: J (Tr u^+Cu) = -0.00166861082773975 [eps 1e-4] / -0.00166861081026896 [eps 1e-3];  t x^3 s = -0.00166861082775179 / -0.00166861082242276
+   x = +0.6: J (Tr u^+Cu) = -0.0112999280737118 [eps 1e-4] / -0.0112999280806172 [eps 1e-3];  t x^3 s = -0.0112999280737251 / -0.0112999280927722
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.279e-07, t x^3 s 3.194e-09; Tr gegen t x^3 s bei eps 1e-4: 1.295e-10 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: 1.88e-03 / -1.89e-03, |x| = 0.05: 1.46e-04 / -1.46e-04, |x| = 0.02: 7.65e-06 / -7.90e-06, |x| = 0.01: -5.73e-08 / -1.95e-06, |x| = 0.005: -7.89e-06 / -8.14e-06
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 1.24e-11
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 47 Schritte): t - T = -0.01: rel. 1.159e-10 (J = 1.2787743622e-04 / 1.2787743621e-04), t - T = -0.0001: rel. 1.358e-08 (J = 1.2155446198e-06 / 1.2155446033e-06), t - T = -1e-06: rel. 1.358e-06 (J = 1.2154078424e-08 / 1.2154061920e-08) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 2.55e-09, 2.67e-09, 6.84e-15; Differenzenquotient 4.45e-05, 4.41e-06, 9.90e-07 -> FAIL
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 2.54e-06, 2.67e-06, 7.11e-12; Differenzenquotient 4.47e-05, 4.46e-06, 9.90e-07
+
+-- n3, s = -1, Datensatz 3: j_T = -0.0588498, J(u_T) = -4.2e-17, u^+u-Spur 2, verworfene Züge 1 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 58 Schritte, min |s| = 0.0588, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 61 Schritte, min |s| = 0.0356, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 61 Schritte, min |s| = 0.0588, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 64 Schritte, min |s| = 0.0356, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.0151809394073029 [eps 1e-4] / 0.0151809393475594 [eps 1e-3];  t x^3 s = 0.0151809394073611 / 0.0151809394064085
+   x = -0.4: J (Tr u^+Cu) = 0.00388153257366426 [eps 1e-4] / 0.00388153251451617 [eps 1e-3];  t x^3 s = 0.00388153257372329 / 0.00388153257336609
+   x = -0.2: J (Tr u^+Cu) = 0.000471430989938442 [eps 1e-4] / 0.000471430931095498 [eps 1e-3];  t x^3 s = 0.000471430989997361 / 0.000471430989945386
+   x = +0.2: J (Tr u^+Cu) = -0.00047013281334423 [eps 1e-4] / -0.000470132754608402 [eps 1e-3];  t x^3 s = -0.00047013281340338 / -0.00047013281345822
+   x = +0.4: J (Tr u^+Cu) = -0.00363247781459573 [eps 1e-4] / -0.00363247775629041 [eps 1e-3];  t x^3 s = -0.00363247781465477 / -0.00363247781514034
+   x = +0.6: J (Tr u^+Cu) = -0.00934063193286007 [eps 1e-4] / -0.00934063187555931 [eps 1e-3];  t x^3 s = -0.00934063193292058 / -0.00934063193441066
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.249e-07, t x^3 s 1.595e-10; Tr gegen t x^3 s bei eps 1e-4: 1.258e-10 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: 8.51e-05 / -8.62e-05, |x| = 0.05: 7.98e-06 / -8.02e-06, |x| = 0.02: 3.38e-07 / -5.89e-07, |x| = 0.01: -9.43e-07 / -1.06e-06, |x| = 0.005: -8.00e-06 / -8.01e-06
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 9.25e-13
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 36 Schritte): t - T = -0.01: rel. 5.377e-11 (J = 5.8958859009e-04 / 5.8958859006e-04), t - T = -0.0001: rel. 5.821e-09 (J = 5.8850215383e-06 / 5.8850215040e-06), t - T = -1e-06: rel. 5.816e-07 (J = 5.8849823834e-08 / 5.8849789607e-08) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.72e-10, 2.68e-09, 4.06e-14; Differenzenquotient 2.57e-10, 7.20e-09, 1.16e-11 -> PASS
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 1.71e-07, 2.67e-06, 4.10e-11; Differenzenquotient 1.71e-07, 2.67e-06, 4.10e-11
+
+-- n3, s = +0, Datensatz 1: j_T = -0.0163619, J(u_T) = 6.9e-17, u^+u-Spur 2, verworfene Züge 1 --  (16 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 2.68e+04 Schritte, min |s| = 0.00202, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 203 Schritte, min |s| = 0.00191, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 2.68e+04 Schritte, min |s| = 0.00202, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 214 Schritte, min |s| = 0.00191, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.00035541095745123 [eps 1e-4] / 0.000355420110793619 [eps 1e-3];  t x^3 s = 0.000355410957658708 / 0.000355420127337854
+   x = -0.4: J (Tr u^+Cu) = 0.00030901150628463 [eps 1e-4] / 0.000308988618415065 [eps 1e-3];  t x^3 s = 0.000309011506305812 / 0.000308988634782656
+   x = -0.2: J (Tr u^+Cu) = 0.000436163313910803 [eps 1e-4] / 0.000436162822832556 [eps 1e-3];  t x^3 s = 0.000436163313927102 / 0.000436162839194719
+   x = +0.2: J (Tr u^+Cu) = -0.000884630559187263 [eps 1e-4] / -0.000884630236634112 [eps 1e-3];  t x^3 s = -0.000884630559203343 / -0.000884630252995799
+   x = +0.4: J (Tr u^+Cu) = -0.0109046098229575 [eps 1e-4] / -0.0109046044480254 [eps 1e-3];  t x^3 s = -0.0109046098229736 / -0.0109046044643872
+   x = +0.6: J (Tr u^+Cu) = -0.0335498242706806 [eps 1e-4] / -0.0335497538303772 [eps 1e-3];  t x^3 s = -0.0335498242706979 / -0.0335497538467403
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 7.407e-05, t x^3 s 7.402e-05; Tr gegen t x^3 s bei eps 1e-4: 5.838e-10 -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -8.48e-01 / 3.62e+00, |x| = 0.05: 1.15e-01 / -2.17e-01, |x| = 0.02: 9.74e-03 / -1.01e-02, |x| = 0.01: 1.24e-03 / -1.25e-03, |x| = 0.005: 1.47e-04 / -1.63e-04
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 5.20e-11
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 4.85e+04 Schritte): t - T = -0.01: rel. 2.589e-06 (J = 4.7785480843e-04 / 4.7785604557e-04), t - T = -0.0001: rel. 6.500e-04 (J = 1.7972188514e-06 / 1.7960514929e-06), t - T = -1e-06: rel. 6.895e-02 (J = 1.7511749550e-08 / 1.6382152607e-08) -> FAIL
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 2.04e-08, 1.02e-08, 1.07e-11; Differenzenquotient 1.90e-05, 3.82e-06, 2.38e-07 -> FAIL
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 2.04e-05, 1.02e-05, 8.57e-10; Differenzenquotient 2.19e-05, 1.04e-05, 2.38e-07
+
+-- n3, s = +0, Datensatz 2: j_T = -0.0439961, J(u_T) = -3.5e-18, u^+u-Spur 2, verworfene Züge 3 --  (490 s)
+   (R): eps_0.001_-1: Zeitgrenze, bis x = -0.58952, 5.93e+07 Schritte, min |s| = 5.79e-05, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 395 Schritte, min |s| = 0.0218, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: Zeitgrenze, bis x = -0.59085, 6.04e+07 Schritte, min |s| = 5.76e-05, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 403 Schritte, min |s| = 0.0218, Schritte mit falschem Vorzeichen 0
+   x = -0.4: J (Tr u^+Cu) = 9.41868445552359e-06 [eps 1e-4] / 9.45333481477267e-06 [eps 1e-3];  t x^3 s = 9.4186846063556e-06 / 9.45337891270665e-06
+   x = -0.2: J (Tr u^+Cu) = 9.37989871467853e-06 [eps 1e-4] / 9.37955430481592e-06 [eps 1e-3];  t x^3 s = 9.37989875887637e-06 / 9.37959830127014e-06
+   x = +0.2: J (Tr u^+Cu) = -0.000760321368473703 [eps 1e-4] / -0.00076032131502598 [eps 1e-3];  t x^3 s = -0.000760321368517699 / -0.000760321359022083
+   x = +0.4: J (Tr u^+Cu) = -0.00746949911414917 [eps 1e-4] / -0.00746949883191767 [eps 1e-3];  t x^3 s = -0.00746949911419537 / -0.00746949887591598
+   x = +0.6: J (Tr u^+Cu) = -0.00575153522485309 [eps 1e-4] / -0.00575153537121949 [eps 1e-3];  t x^3 s = -0.00575153522492012 / -0.00575153541523861
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: [-0.6]; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 3.679e-03, t x^3 s 3.684e-03; Tr gegen t x^3 s bei eps 1e-4: 1.601e-08 -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       [nachträglich] (S) ab x = -0.4 vorwärts: t - T = -0.008: rel. 9.100e-05 (J = 9.379045e-06 / 9.379899e-06), t - T = -0.001: rel. 3.841e-03 (J = 2.689896e-05 / 2.700268e-05)
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -3.86e-01 / 2.57e-01, |x| = 0.05: -3.87e-02 / 3.69e-02, |x| = 0.02: -2.42e-03 / 2.41e-03, |x| = 0.01: -3.03e-04 / 3.01e-04, |x| = 0.005: -4.58e-05 / 2.97e-05
+       Gegenlauf scipy: 4 Werte erreicht, größter rel. Unterschied zur C-Fassung 3.42e-12
+   d2: (S) von t = 0,784 vorwärts (nicht gerechnet: x = -0,6 nicht erreicht): t - T = -0.01: nicht erreicht, t - T = -0.0001: nicht erreicht, t - T = -1e-06: nicht erreicht -> FAIL
+   d3: 49 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 5.97e-07, 2.95e-07, 5.74e-09; Differenzenquotient 4.68e-06, 7.29e-07, 3.66e-07 -> FAIL
+       eps 1e-3 (Bericht, 49 Punkte): analytisch 1.66e-05, 8.32e-06, 9.62e-08; Differenzenquotient 1.66e-05, 8.32e-06, 3.66e-07
+
+-- n3, s = +0, Datensatz 3: j_T = -0.0647984, J(u_T) = -5.6e-17, u^+u-Spur 2, verworfene Züge 0 --  (45 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 113 Schritte, min |s| = 0.0648, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 2.73e+06 Schritte, min |s| = 0.000143, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 118 Schritte, min |s| = 0.0648, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 2.73e+06 Schritte, min |s| = 0.000143, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.0472078913448131 [eps 1e-4] / 0.0472078915801048 [eps 1e-3];  t x^3 s = 0.0472078913448783 / 0.0472078916449036
+   x = -0.4: J (Tr u^+Cu) = 0.00703428612701104 [eps 1e-4] / 0.00703428587712324 [eps 1e-3];  t x^3 s = 0.00703428612707419 / 0.00703428594192008
+   x = -0.2: J (Tr u^+Cu) = 0.000822951463206961 [eps 1e-4] / 0.000822951371845612 [eps 1e-3];  t x^3 s = 0.000822951463271741 / 0.000822951436644082
+   x = +0.2: J (Tr u^+Cu) = -5.04969581247711e-05 [eps 1e-4] / -5.04963122594515e-05 [eps 1e-3];  t x^3 s = -5.04969581894598e-05 / -5.04963770576075e-05
+   x = +0.4: J (Tr u^+Cu) = -3.76594383881684e-05 [eps 1e-4] / -3.76807689040359e-05 [eps 1e-3];  t x^3 s = -3.76594384841169e-05 / -3.76808337366545e-05
+   x = +0.6: J (Tr u^+Cu) = -3.78219402269869e-05 [eps 1e-4] / -3.7706823620233e-05 [eps 1e-3];  t x^3 s = -3.78219443355067e-05 / -3.77068925501395e-05
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 3.044e-03, t x^3 s 3.042e-03; Tr gegen t x^3 s bei eps 1e-4: 1.086e-07 -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: 1.22e-01 / -1.56e-01, |x| = 0.05: 1.67e-02 / -1.73e-02, |x| = 0.02: 1.09e-03 / -1.09e-03, |x| = 0.01: 1.35e-04 / -1.37e-04, |x| = 0.005: 9.01e-06 / -2.50e-05
+       Gegenlauf scipy: 4 Werte erreicht, größter rel. Unterschied zur C-Fassung 2.47e-12
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 74 Schritte): t - T = -0.01: rel. 1.195e-10 (J = 1.0770533996e-03 / 1.0770533997e-03), t - T = -0.0001: rel. 1.923e-10 (J = 6.5669235919e-06 / 6.5669235906e-06), t - T = -1e-06: rel. 3.833e-08 (J = 6.4807140807e-08 / 6.4807138322e-08) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 2.20e-07, 1.09e-07, 1.77e-09; Differenzenquotient 8.56e-06, 2.07e-06, 5.15e-07 -> FAIL
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 1.63e-05, 8.14e-06, 2.96e-08; Differenzenquotient 1.63e-05, 8.14e-06, 5.15e-07
+
+-- n3, s = +1, Datensatz 1: j_T = -0.169659, J(u_T) = 2.8e-17, u^+u-Spur 2, verworfene Züge 1 --  (810 s)
+   (R): eps_0.001_-1: Zeitgrenze, bis x = -0.039772, 5.94e+07 Schritte, min |s| = 0.000274, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: Zeitgrenze, bis x = 0.078851, 5.77e+07 Schritte, min |s| = 0.000357, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: Zeitgrenze, bis x = -0.030964, 5.46e+07 Schritte, min |s| = 0.000257, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: Zeitgrenze, bis x = 0.071515, 6e+07 Schritte, min |s| = 0.000339, Schritte mit falschem Vorzeichen 0
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: [-0.2, 0.2, -0.4, 0.4, -0.6, 0.6]; rel. Unterschied der beiden eps an den erreichten x: keine erreichten x -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (7 erreichte Werte): 1.31e+00
+       [nachträglich] (S) ab x = -0.02 vorwärts: keine Vergleichspunkte erreicht
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: - / -, |x| = 0.05: - / -9.94e-01, |x| = 0.02: -9.94e-01 / -9.05e-01, |x| = 0.01: -9.54e-01 / -1.36e-01, |x| = 0.005: -4.62e-01 / -1.36e-01
+       Gegenlauf scipy: 0 Werte erreicht, größter rel. Unterschied zur C-Fassung -
+   d2: (S) von t = 0,784 vorwärts (nicht gerechnet: x = -0,6 nicht erreicht): t - T = -0.01: nicht erreicht, t - T = -0.0001: nicht erreicht, t - T = -1e-06: nicht erreicht -> FAIL
+   d3: 1 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 4.19e-06, 2.62e-06, 3.01e-10; Differenzenquotient 4.16e-06, 2.58e-06, 3.03e-08 -> FAIL
+       eps 1e-3 (Bericht, 2 Punkte): analytisch 2.59e-03, 1.62e-03, 1.42e-06; Differenzenquotient 2.59e-03, 1.62e-03, 1.71e-06
+
+-- n3, s = +1, Datensatz 2: j_T = -0.110678, J(u_T) = 2.8e-17, u^+u-Spur 2, verworfene Züge 0 --  (660 s)
+   (R): eps_0.001_-1: Zeitgrenze, bis x = -0.010644, 6.04e+07 Schritte, min |s| = 0.000166, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: Zeitgrenze, bis x = 0.095316, 5.83e+07 Schritte, min |s| = 0.000383, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: Zeitgrenze, bis x = -0.0038074, 5.9e+07 Schritte, min |s| = 0.000114, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: Zeitgrenze, bis x = 0.097363, 6.03e+07 Schritte, min |s| = 0.000381, Schritte mit falschem Vorzeichen 0
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: [-0.2, 0.2, -0.4, 0.4, -0.6, 0.6]; rel. Unterschied der beiden eps an den erreichten x: keine erreichten x -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (4 erreichte Werte): 2.41e-01
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: - / -, |x| = 0.05: - / -9.75e-01, |x| = 0.02: - / -5.98e-01, |x| = 0.01: - / 7.58e-01, |x| = 0.005: - / 7.03e-02
+       Gegenlauf scipy: 0 Werte erreicht, größter rel. Unterschied zur C-Fassung -
+   d2: (S) von t = 0,784 vorwärts (nicht gerechnet: x = -0,6 nicht erreicht): t - T = -0.01: nicht erreicht, t - T = -0.0001: nicht erreicht, t - T = -1e-06: nicht erreicht -> FAIL
+   d3: 3 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.19e-06, 7.44e-07, 2.61e-09; Differenzenquotient 1.79e-06, 1.39e-06, 7.18e-07 -> FAIL
+       eps 1e-3 (Bericht, 2 Punkte): analytisch 8.91e-04, 5.57e-04, 3.92e-07; Differenzenquotient 8.91e-04, 5.57e-04, 4.39e-07
+
+-- n3, s = +1, Datensatz 3: j_T = -0.0859697, J(u_T) = -2.8e-17, u^+u-Spur 2, verworfene Züge 2 --  (870 s)
+   (R): eps_0.001_-1: Zeitgrenze, bis x = -0.22618, 5.9e+07 Schritte, min |s| = 0.000504, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: Zeitgrenze, bis x = 0.0075894, 5.74e+07 Schritte, min |s| = 0.000149, Schritte mit falschem Vorzeichen 57401628; eps_0.0001_-1: Zeitgrenze, bis x = -0.25287, 5.85e+07 Schritte, min |s| = 0.000515, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: Zeitgrenze, bis x = 0.0013225, 5.63e+07 Schritte, min |s| = 7.89e-05, Schritte mit falschem Vorzeichen 202201
+   x = -0.2: J (Tr u^+Cu) = 8.20783685848148e-06 [eps 1e-4] / 5.76614372573697e-06 [eps 1e-3];  t x^3 s = 8.20783922456764e-06 / 5.7662337794891e-06
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): False; nicht erreichte x: [0.2, -0.4, 0.4, -0.6, 0.6]; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 2.975e-01, t x^3 s 2.975e-01; Tr gegen t x^3 s bei eps 1e-4: 2.883e-07 -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (5 erreichte Werte): 3.51e-01
+       [nachträglich] (S) ab x = -0.2 vorwärts: keine Vergleichspunkte erreicht
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -9.04e-01 / -, |x| = 0.05: -2.33e-01 / -, |x| = 0.02: 2.50e+00 / -, |x| = 0.01: 2.61e-01 / -, |x| = 0.005: 1.40e+00 / -
+       Gegenlauf scipy: 0 Werte erreicht, größter rel. Unterschied zur C-Fassung -
+   d2: (S) von t = 0,784 vorwärts (nicht gerechnet: x = -0,6 nicht erreicht): t - T = -0.01: nicht erreicht, t - T = -0.0001: nicht erreicht, t - T = -1e-06: nicht erreicht -> FAIL
+   d3: 9 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 3.00e-06, 1.75e-06, 1.58e-07; Differenzenquotient 3.05e-06, 1.83e-06, 1.88e-07 -> FAIL
+       eps 1e-3 (Bericht, 8 Punkte): analytisch 4.45e-05, 2.68e-05, 1.61e-06; Differenzenquotient 4.41e-05, 2.68e-05, 1.33e-06
+
+-- n16, s = -1, Datensatz 1: j_T = -0.266428, J(u_T) = 3.3e-17, u^+u-Spur 2, verworfene Züge 0 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 80 Schritte, min |s| = 0.23, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 78 Schritte, min |s| = 0.145, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 84 Schritte, min |s| = 0.23, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 82 Schritte, min |s| = 0.145, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.0388733729528648 [eps 1e-4] / 0.0388733729438167 [eps 1e-3];  t x^3 s = 0.0388733729531327 / 0.0388733732102466
+   x = -0.4: J (Tr u^+Cu) = 0.0169800149293649 [eps 1e-4] / 0.0169800146752798 [eps 1e-3];  t x^3 s = 0.0169800149296312 / 0.0169800149417082
+   x = -0.2: J (Tr u^+Cu) = 0.00213843069457949 [eps 1e-4] / 0.00213843042680823 [eps 1e-3];  t x^3 s = 0.00213843069484582 / 0.00213843069323664
+   x = +0.2: J (Tr u^+Cu) = -0.00212238417017761 [eps 1e-4] / -0.00212238390646869 [eps 1e-3];  t x^3 s = -0.00212238417044403 / -0.00212238417289707
+   x = +0.4: J (Tr u^+Cu) = -0.0160807783216583 [eps 1e-4] / -0.0160807780963117 [eps 1e-3];  t x^3 s = -0.0160807783219246 / -0.01608077836274
+   x = +0.6: J (Tr u^+Cu) = -0.0380435334007254 [eps 1e-4] / -0.0380435333887528 [eps 1e-3];  t x^3 s = -0.0380435334009923 / -0.0380435336551816
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.252e-07, t x^3 s 6.682e-09; Tr gegen t x^3 s bei eps 1e-4: 1.255e-10 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: 4.69e-04 / -4.84e-04, |x| = 0.05: 5.96e-05 / -5.98e-05, |x| = 0.02: 3.70e-06 / -3.95e-06, |x| = 0.01: -5.22e-07 / -1.48e-06, |x| = 0.005: -7.94e-06 / -8.06e-06
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 4.12e-14
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 40 Schritte): t - T = -0.01: rel. 5.823e-12 (J = 2.6747904012e-03 / 2.6747904012e-03), t - T = -0.0001: rel. 6.173e-10 (J = 2.6644112577e-05 / 2.6644112594e-05), t - T = -1e-06: rel. 6.152e-08 (J = 2.6642827156e-07 / 2.6642828795e-07) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 3.92e-12, 2.67e-09, 1.10e-12; Differenzenquotient 2.17e-11, 2.49e-08, 1.56e-11 -> PASS
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 3.92e-09, 2.67e-06, 1.09e-09; Differenzenquotient 3.92e-09, 2.67e-06, 1.10e-09
+
+-- n16, s = -1, Datensatz 2: j_T = -0.0213707, J(u_T) = 1.4e-17, u^+u-Spur 2, verworfene Züge 0 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 84 Schritte, min |s| = 0.0127, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 69 Schritte, min |s| = 0.0214, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 87 Schritte, min |s| = 0.0127, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 72 Schritte, min |s| = 0.0214, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.00686129753970472 [eps 1e-4] / 0.00686129755607462 [eps 1e-3];  t x^3 s = 0.00686129753972584 / 0.00686129757744517
+   x = -0.4: J (Tr u^+Cu) = 0.0010691404238001 [eps 1e-4] / 0.00106914038261683 [eps 1e-3];  t x^3 s = 0.00106914042382135 / 0.00106914040398751
+   x = -0.2: J (Tr u^+Cu) = 0.000141489619211694 [eps 1e-4] / 0.000141489605996081 [eps 1e-3];  t x^3 s = 0.00014148961923303 / 0.000141489627366908
+   x = +0.2: J (Tr u^+Cu) = -0.000201432641251359 [eps 1e-4] / -0.000201432611039061 [eps 1e-3];  t x^3 s = -0.000201432641272771 / -0.000201432632409793
+   x = +0.4: J (Tr u^+Cu) = -0.00290350708121055 [eps 1e-4] / -0.00290350695395066 [eps 1e-3];  t x^3 s = -0.00290350708123192 / -0.00290350697532134
+   x = +0.6: J (Tr u^+Cu) = -0.0182275554331413 [eps 1e-4] / -0.0182275547409933 [eps 1e-3];  t x^3 s = -0.018227555433163 / -0.0182275547623643
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.500e-07, t x^3 s 5.749e-08; Tr gegen t x^3 s bei eps 1e-4: 1.508e-10 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -2.42e-02 / 2.43e-02, |x| = 0.05: -3.10e-03 / 3.10e-03, |x| = 0.02: -2.00e-04 / 2.00e-04, |x| = 0.01: -2.60e-05 / 2.40e-05, |x| = 0.005: -1.11e-05 / -4.89e-06
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 7.07e-13
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 57 Schritte): t - T = -0.01: rel. 1.366e-10 (J = 1.6908239040e-04 / 1.6908239037e-04), t - T = -0.0001: rel. 1.373e-08 (J = 2.1317598998e-06 / 2.1317598705e-06), t - T = -1e-06: rel. 1.370e-06 (J = 2.1370202594e-08 / 2.1370173311e-08) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.42e-10, 2.68e-09, 8.68e-14; Differenzenquotient 5.65e-10, 1.37e-08, 9.35e-12 -> PASS
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 1.42e-07, 2.67e-06, 8.78e-11; Differenzenquotient 1.42e-07, 2.68e-06, 8.79e-11
+
+-- n16, s = -1, Datensatz 3: j_T = -0.0923566, J(u_T) = -2.1e-17, u^+u-Spur 2, verworfene Züge 0 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 100 Schritte, min |s| = 0.0102, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 80 Schritte, min |s| = 0.0399, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 103 Schritte, min |s| = 0.0102, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 83 Schritte, min |s| = 0.0399, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.00184401850217706 [eps 1e-4] / 0.00184401835743517 [eps 1e-3];  t x^3 s = 0.00184401850227214 / 0.00184401844979473
+   x = -0.4: J (Tr u^+Cu) = 0.00501202650711886 [eps 1e-4] / 0.00501202645029001 [eps 1e-3];  t x^3 s = 0.0050120265072115 / 0.00501202654264705
+   x = -0.2: J (Tr u^+Cu) = 0.000731439499399749 [eps 1e-4] / 0.000731439409145268 [eps 1e-3];  t x^3 s = 0.000731439499492067 / 0.000731439501501954
+   x = +0.2: J (Tr u^+Cu) = -0.000744282856711368 [eps 1e-4] / -0.000744282763120684 [eps 1e-3];  t x^3 s = -0.000744282856803716 / -0.000744282855477239
+   x = +0.4: J (Tr u^+Cu) = -0.00581463669927364 [eps 1e-4] / -0.00581463661266123 [eps 1e-3];  t x^3 s = -0.00581463669936594 / -0.00581463670501777
+   x = +0.6: J (Tr u^+Cu) = -0.0104703606343959 [eps 1e-4] / -0.0104703606264549 [eps 1e-3];  t x^3 s = -0.0104703606344893 / -0.0104703607188126
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.257e-07, t x^3 s 2.846e-08; Tr gegen t x^3 s bei eps 1e-4: 1.262e-10 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -1.14e-03 / 1.10e-03, |x| = 0.05: -1.41e-04 / 1.40e-04, |x| = 0.02: -9.14e-06 / 8.89e-06, |x| = 0.01: -2.13e-06 / 1.28e-07, |x| = 0.005: -8.14e-06 / -7.85e-06
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 1.16e-12
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 57 Schritte): t - T = -0.01: rel. 4.434e-10 (J = 9.1165009358e-04 / 9.1165009317e-04), t - T = -0.0001: rel. 4.230e-08 (J = 9.2346229218e-06 / 9.2346225311e-06), t - T = -1e-06: rel. 4.229e-06 (J = 9.2356831593e-08 / 9.2356441040e-08) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.06e-10, 2.67e-09, 4.30e-13; Differenzenquotient 9.01e-08, 2.15e-08, 1.17e-08 -> PASS
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 1.03e-07, 2.67e-06, 4.18e-10; Differenzenquotient 1.61e-07, 2.67e-06, 1.17e-08
+
+-- n16, s = +0, Datensatz 1: j_T = -0.302946, J(u_T) = 1.0e-17, u^+u-Spur 2, verworfene Züge 0 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 72 Schritte, min |s| = 0.299, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 72 Schritte, min |s| = 0.26, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 76 Schritte, min |s| = 0.299, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 76 Schritte, min |s| = 0.26, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.0506609813883793 [eps 1e-4] / 0.0506609811310389 [eps 1e-3];  t x^3 s = 0.0506609813886867 / 0.0506609814339896
+   x = -0.4: J (Tr u^+Cu) = 0.0184883116234799 [eps 1e-4] / 0.0184883113430629 [eps 1e-3];  t x^3 s = 0.0184883116237828 / 0.0184883116460089
+   x = -0.2: J (Tr u^+Cu) = 0.00241182786404259 [eps 1e-4] / 0.00241182756425982 [eps 1e-3];  t x^3 s = 0.00241182786434553 / 0.00241182786720593
+   x = +0.2: J (Tr u^+Cu) = -0.00243466443495035 [eps 1e-4] / -0.00243466412947034 [eps 1e-3];  t x^3 s = -0.00243466443525333 / -0.00243466443241639
+   x = +0.4: J (Tr u^+Cu) = -0.0199603417376185 [eps 1e-4] / -0.0199603414143158 [eps 1e-3];  t x^3 s = -0.0199603417379211 / -0.0199603417172615
+   x = +0.6: J (Tr u^+Cu) = -0.0684009351464718 [eps 1e-4] / -0.0684009348229862 [eps 1e-3];  t x^3 s = -0.068400935146773 / -0.0684009351259305
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.255e-07, t x^3 s 1.202e-09; Tr gegen t x^3 s bei eps 1e-4: 1.256e-10 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -5.91e-04 / 5.87e-04, |x| = 0.05: -7.36e-05 / 7.36e-05, |x| = 0.02: -4.84e-06 / 4.59e-06, |x| = 0.01: -1.59e-06 / -4.11e-07, |x| = 0.005: -8.07e-06 / -7.93e-06
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 1.76e-13
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 26 Schritte): t - T = -0.01: rel. 1.035e-10 (J = 3.0109886020e-03 / 3.0109886017e-03), t - T = -0.0001: rel. 8.933e-09 (J = 3.0292825765e-05 / 3.0292825495e-05), t - T = -1e-06: rel. 8.892e-07 (J = 3.0294589135e-07 / 3.0294562196e-07) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 2.78e-08, 8.00e-09, 1.28e-12; Differenzenquotient 2.78e-08, 8.00e-09, 4.52e-12 -> PASS
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 2.78e-05, 8.00e-06, 1.26e-09; Differenzenquotient 2.78e-05, 8.00e-06, 1.26e-09
+
+-- n16, s = +0, Datensatz 2: j_T = -0.0630909, J(u_T) = 1.4e-17, u^+u-Spur 2, verworfene Züge 1 --  (0 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 209 Schritte, min |s| = 0.00275, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 77 Schritte, min |s| = 0.0631, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 214 Schritte, min |s| = 0.00275, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 82 Schritte, min |s| = 0.0631, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.01783081721228 [eps 1e-4] / 0.017830816382284 [eps 1e-3];  t x^3 s = 0.0178308172123541 / 0.0178308164453858
+   x = -0.4: J (Tr u^+Cu) = 0.00933626171767061 [eps 1e-4] / 0.00933625811325827 [eps 1e-3];  t x^3 s = 0.00933626171773387 / 0.00933625817634917
+   x = -0.2: J (Tr u^+Cu) = 0.00113189733599543 [eps 1e-4] / 0.00113189665370402 [eps 1e-3];  t x^3 s = 0.00113189733605872 / 0.00113189671679493
+   x = +0.2: J (Tr u^+Cu) = -0.000957186327505508 [eps 1e-4] / -0.000957186248214149 [eps 1e-3];  t x^3 s = -0.000957186327568631 / -0.000957186311305233
+   x = +0.4: J (Tr u^+Cu) = -0.0138417218695252 [eps 1e-4] / -0.0138417218539443 [eps 1e-3];  t x^3 s = -0.013841721869588 / -0.0138417219170351
+   x = +0.6: J (Tr u^+Cu) = -0.0623497592098193 [eps 1e-4] / -0.0623497589732285 [eps 1e-3];  t x^3 s = -0.0623497592098835 / -0.0623497590363207
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 6.028e-07, t x^3 s 5.471e-07; Tr gegen t x^3 s bei eps 1e-4: 6.595e-11 -> PASS
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -2.52e-01 / 1.85e-01, |x| = 0.05: -2.68e-02 / 2.58e-02, |x| = 0.02: -1.69e-03 / 1.68e-03, |x| = 0.01: -2.11e-04 / 2.09e-04, |x| = 0.005: -3.43e-05 / 1.83e-05
+       Gegenlauf scipy: 6 Werte erreicht, größter rel. Unterschied zur C-Fassung 6.05e-12
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 200 Schritte): t - T = -0.01: rel. 1.366e-09 (J = 1.5021154563e-03 / 1.5021154583e-03), t - T = -0.0001: rel. 2.874e-07 (J = 6.1743096299e-06 / 6.1743078556e-06), t - T = -1e-06: rel. 3.926e-05 (J = 6.3080049996e-08 / 6.3077573657e-08) -> PASS
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.72e-08, 8.23e-09, 3.10e-13; Differenzenquotient 5.57e-06, 1.10e-06, 7.27e-08 -> FAIL
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 1.72e-05, 8.22e-06, 2.64e-10; Differenzenquotient 1.72e-05, 8.22e-06, 7.27e-08
+
+-- n16, s = +0, Datensatz 3: j_T = -0.0726898, J(u_T) = -5.9e-17, u^+u-Spur 2, verworfene Züge 0 --  (46 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 3.82e+04 Schritte, min |s| = 0.00153, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: fertig, bis x = 0.6, 99 Schritte, min |s| = 0.0727, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: fertig, bis x = -0.6, 3.82e+04 Schritte, min |s| = 0.00153, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: fertig, bis x = 0.6, 104 Schritte, min |s| = 0.0727, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.000262616873605289 [eps 1e-4] / 0.000262631031364736 [eps 1e-3];  t x^3 s = 0.000262616874397866 / 0.000262631104754814
+   x = -0.4: J (Tr u^+Cu) = 0.000255170083989086 [eps 1e-4] / 0.000255177230123534 [eps 1e-3];  t x^3 s = 0.000255170084077406 / 0.000255177302828599
+   x = -0.2: J (Tr u^+Cu) = 0.0004221326650427 [eps 1e-4] / 0.000422132672577784 [eps 1e-3];  t x^3 s = 0.000422132665115563 / 0.000422132745267781
+   x = +0.2: J (Tr u^+Cu) = -0.000697165615963918 [eps 1e-4] / -0.000697165526940456 [eps 1e-3];  t x^3 s = -0.000697165616036476 / -0.000697165599630272
+   x = +0.4: J (Tr u^+Cu) = -0.0103019220683722 [eps 1e-4] / -0.0103019218803789 [eps 1e-3];  t x^3 s = -0.0103019220684462 / -0.0103019219530702
+   x = +0.6: J (Tr u^+Cu) = -0.0566168844467542 [eps 1e-4] / -0.0566168835244842 [eps 1e-3];  t x^3 s = -0.0566168844468351 / -0.0566168835971824
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: []; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 5.391e-05, t x^3 s 5.419e-05; Tr gegen t x^3 s bei eps 1e-4: 3.018e-09 -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 7.99e-03
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -2.80e-02 / 2.70e-02, |x| = 0.05: -3.44e-03 / 3.43e-03, |x| = 0.02: -2.20e-04 / 2.20e-04, |x| = 0.01: -2.85e-05 / 2.65e-05, |x| = 0.005: -1.14e-05 / -4.55e-06
+       Gegenlauf scipy: 5 Werte erreicht, größter rel. Unterschied zur C-Fassung 2.84e-11
+   d2: (S) von t = 0,784 vorwärts (Schrittweite zu klein, bis t - T = -1.598e-06, 2.08e+05 Schritte): t - T = -0.01: rel. 1.566e-05 (J = 4.5173002691e-04 / 4.5173709930e-04), t - T = -0.0001: rel. 1.485e-02 (J = 7.1413195927e-06 / 7.2489746884e-06), t - T = -1e-06: nicht erreicht -> FAIL
+   d3: 50 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.70e-08, 8.03e-09, 5.80e-11; Differenzenquotient 1.50e-07, 3.39e-08, 3.90e-08 -> PASS
+       eps 1e-3 (Bericht, 50 Punkte): analytisch 1.70e-05, 8.03e-06, 5.38e-09; Differenzenquotient 1.70e-05, 8.03e-06, 3.90e-08
+
+-- n16, s = +1, Datensatz 1: j_T = -0.229111, J(u_T) = 2.1e-17, u^+u-Spur 2, verworfene Züge 0 --  (844 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 2.93e+06 Schritte, min |s| = 0.00139, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: Zeitgrenze, bis x = 0.032062, 2.91e+06 Schritte, min |s| = 0.000642, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: Zeitgrenze, bis x = -0.59409, 3.01e+06 Schritte, min |s| = 0.00133, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: Zeitgrenze, bis x = 0.024706, 3.06e+06 Schritte, min |s| = 0.000571, Schritte mit falschem Vorzeichen 0
+   x = -0.4: J (Tr u^+Cu) = 0.000223177750738632 [eps 1e-4] / 0.000226655966378362 [eps 1e-3];  t x^3 s = 0.000223177758521878 / 0.000226656202810979
+   x = -0.2: J (Tr u^+Cu) = 0.000228615598730705 [eps 1e-4] / 0.000229546662504038 [eps 1e-3];  t x^3 s = 0.000228615598967799 / 0.000229546891623096
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: [0.2, 0.4, -0.6, 0.6]; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 1.558e-02, t x^3 s 1.559e-02; Tr gegen t x^3 s bei eps 1e-4: 3.487e-08 -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (8 erreichte Werte): 1.42e+00
+       [nachträglich] (S) ab x = -0.4 vorwärts: t - T = -0.008: rel. 2.648e-04 (J = 2.285551e-04 / 2.286156e-04), t - T = -0.001: rel. 2.554e-03 (J = 2.452544e-04 / 2.458823e-04)
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: 7.32e-02 / -, |x| = 0.05: 6.56e-01 / -, |x| = 0.02: 5.59e-01 / -9.95e-01, |x| = 0.01: 3.92e-01 / -9.62e-01, |x| = 0.005: 2.45e-01 / -6.51e-01
+       Gegenlauf scipy: 1 Werte erreicht, größter rel. Unterschied zur C-Fassung 1.43e-12
+   d2: (S) von t = 0,784 vorwärts (nicht gerechnet: x = -0,6 nicht erreicht): t - T = -0.01: nicht erreicht, t - T = -0.0001: nicht erreicht, t - T = -1e-06: nicht erreicht -> FAIL
+   d3: 24 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.59e-06, 2.24e-07, 1.75e-07; Differenzenquotient 1.59e-06, 1.96e-07, 2.13e-07 -> FAIL
+       eps 1e-3 (Bericht, 25 Punkte): analytisch 1.29e-05, 8.04e-06, 1.22e-06; Differenzenquotient 1.29e-05, 8.04e-06, 1.22e-06
+
+-- n16, s = +1, Datensatz 2: j_T = -0.094024, J(u_T) = 0.0e+00, u^+u-Spur 2, verworfene Züge 3 --  (555 s)
+   (R): eps_0.001_-1: fertig, bis x = -0.6, 2.01e+06 Schritte, min |s| = 0.000598, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: Zeitgrenze, bis x = 0.0058097, 2.99e+06 Schritte, min |s| = 0.000344, Schritte mit falschem Vorzeichen 2986985; eps_0.0001_-1: fertig, bis x = -0.6, 3.35e+05 Schritte, min |s| = 0.00333, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: Zeitgrenze, bis x = 0.0012355, 2.94e+06 Schritte, min |s| = 0.000195, Schritte mit falschem Vorzeichen 0
+   x = -0.6: J (Tr u^+Cu) = 0.000564901386364794 [eps 1e-4] / 0.000112918080104774 [eps 1e-3];  t x^3 s = 0.000564901380562338 / 0.000112918189947702
+   x = -0.4: J (Tr u^+Cu) = 0.000531322375586287 [eps 1e-4] / 0.000374033777486044 [eps 1e-3];  t x^3 s = 0.000531322377780272 / 0.000374033875174877
+   x = -0.2: J (Tr u^+Cu) = 0.000551999631089478 [eps 1e-4] / 0.000366586762053971 [eps 1e-3];  t x^3 s = 0.000551999631185242 / 0.000366586856081858
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): False; nicht erreichte x: [0.2, 0.4, 0.6]; rel. Unterschied der beiden eps an den erreichten x: Tr u^+Cu 8.001e-01, t x^3 s 8.001e-01; Tr gegen t x^3 s bei eps 1e-4: 1.027e-08 -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (5 erreichte Werte): 9.63e-02
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: 2.68e+00 / -, |x| = 0.05: 3.09e+00 / -, |x| = 0.02: 2.67e+00 / -, |x| = 0.01: 2.20e+00 / -, |x| = 0.005: 1.73e+00 / -
+       Gegenlauf scipy: 1 Werte erreicht, größter rel. Unterschied zur C-Fassung 1.98e-12
+   d2: (S) von t = 0,784 vorwärts (fertig, bis t - T = -1.000e-06, 1.14e+06 Schritte): t - T = -0.01: rel. 4.895e-02 (J = 5.2667471233e-04 / 5.5378118790e-04), t - T = -0.0001: rel. 2.365e+01 (J = 9.4425945894e-04 / 3.8302354668e-05), t - T = -1e-06: rel. 3.184e+03 (J = 9.5785428690e-04 / 3.0077448314e-07) -> FAIL
+   d3: 25 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 2.26e-07, 4.18e-08, 2.67e-08; Differenzenquotient 2.29e-07, 4.27e-08, 2.71e-08 -> FAIL
+       eps 1e-3 (Bericht, 25 Punkte): analytisch 2.04e-05, 3.39e-06, 1.03e-06; Differenzenquotient 2.07e-05, 3.39e-06, 1.01e-06
+
+-- n16, s = +1, Datensatz 3: j_T = -0.264776, J(u_T) = -4.9e-17, u^+u-Spur 2, verworfene Züge 1 --  (870 s)
+   (R): eps_0.001_-1: Zeitgrenze, bis x = -0.12631, 3.09e+06 Schritte, min |s| = 0.00113, Schritte mit falschem Vorzeichen 0; eps_0.001_+1: Zeitgrenze, bis x = 0.13749, 3.03e+06 Schritte, min |s| = 0.00116, Schritte mit falschem Vorzeichen 0; eps_0.0001_-1: Zeitgrenze, bis x = -0.11895, 3.01e+06 Schritte, min |s| = 0.00111, Schritte mit falschem Vorzeichen 0; eps_0.0001_+1: Zeitgrenze, bis x = 0.12981, 3.1e+06 Schritte, min |s| = 0.00113, Schritte mit falschem Vorzeichen 0
+   d1: Vorzeichen (J > 0 für x < 0, J < 0 für x > 0, alle Schritte ab |x| = 2 eps, soweit erreicht): True; nicht erreichte x: [-0.2, 0.2, -0.4, 0.4, -0.6, 0.6]; rel. Unterschied der beiden eps an den erreichten x: keine erreichten x -> FAIL
+       [nachträglich] rel. eps-Unterschied an |x| = (0.1, 0.05, 0.02, 0.01, 0.005) (10 erreichte Werte): 2.19e-01
+       [nachträglich] (S) ab x = -0.1 vorwärts: keine Vergleichspunkte erreicht
+       J/((t - T) j_T) - 1 (eps 1e-4; x<0 / x>0): |x| = 0.1: -9.93e-01 / -9.91e-01, |x| = 0.05: -9.41e-01 / -9.24e-01, |x| = 0.02: -1.79e-01 / -3.05e-01, |x| = 0.01: -9.73e-03 / -1.02e-01, |x| = 0.005: 1.03e-02 / -3.67e-02
+       Gegenlauf scipy: 0 Werte erreicht, größter rel. Unterschied zur C-Fassung -
+   d2: (S) von t = 0,784 vorwärts (nicht gerechnet: x = -0,6 nicht erreicht): t - T = -0.01: nicht erreicht, t - T = -0.0001: nicht erreicht, t - T = -1e-06: nicht erreicht -> FAIL
+   d3: 8 von 50 Punkten erreicht; größter rel. Rest (du/dt, dH/dt, dP/dt), eps 1e-4: analytisch 1.09e-06, 6.80e-07, 2.66e-09; Differenzenquotient 1.09e-06, 6.83e-07, 1.87e-08 -> FAIL
+       eps 1e-3 (Bericht, 8 Punkte): analytisch 3.24e-04, 2.03e-04, 6.72e-07; Differenzenquotient 3.24e-04, 2.03e-04, 6.58e-07
+
+-- Teil d Zusammenfassung (Schwellen der Vorab-Notiz: d1 1e-6, d2 1e-3, d3 1e-6) --
+  n3, s = -1: d1 3/3, d2 3/3, d3 2/3
+  n3, s = +0: d1 0/3, d2 1/3, d3 0/3
+  n3, s = +1: d1 0/3, d2 0/3, d3 0/3
+  n16, s = -1: d1 3/3, d2 3/3, d3 3/3
+  n16, s = +0: d1 2/3, d2 2/3, d3 2/3
+  n16, s = +1: d1 0/3, d2 0/3, d3 0/3
+
+-- Werte für die Wolfram-Gegenprobe (Variante n3, Datensatz 1, J = Tr u^+Cu, eps = 1e-4) --
+sm1_J_xm06 = 1.455679384551153e-02
+sm1_J_xm04 = 4.422531361669341e-03
+sm1_J_xm02 = 5.578214168247830e-04
+sm1_J_xp02 = -5.589110161040856e-04
+sm1_J_xp04 = -4.500003543230463e-03
+sm1_J_xp06 = -1.568062164006682e-02
+s0_J_xm06 = 3.554109574512299e-04
+s0_J_xm04 = 3.090115062846302e-04
+s0_J_xm02 = 4.361633139108034e-04
+s0_J_xp02 = -8.846305591872633e-04
+s0_J_xp04 = -1.090460982295747e-02
+s0_J_xp06 = -3.354982427068057e-02
+   [nachträglich] s = +1: die vorgeschriebenen x = +-0,2/0,4/0,6 werden nicht erreicht; Ersatzpaare an kleinem |x| (nicht Teil des Urteils):
+sp1_nachtraeglich_J_xm001 = 7.869028401108480e-09
+sp1_nachtraeglich_J_xm0005 = 1.141256350534192e-08
+sp1_nachtraeglich_J_xp0005 = -1.831833548737727e-08
+sp1_nachtraeglich_J_xp001 = -1.466075330858185e-07
+
+-- NACHTRÄGLICH (nicht Teil des Urteils): 3 Fälle, die alle x erreichen und eps-Unterschied >= 1e-6 haben; dieselbe Startvorschrift mit kleineren eps (rtol 1e-12), größter rel. Unterschied von J an x = +-0,2/0,4/0,6 --
+  n3, s = +0, Datensatz 1: eps 0.0001/1e-05: 7.42e-08, eps 1e-05/1e-06: 5.57e-11, eps 1e-06/1e-07: 4.55e-11, eps 1e-07/1e-08: 3.90e-13
+  n3, s = +0, Datensatz 3: eps 0.0001/1e-05: 7.76e-06, eps 1e-05/1e-06: 2.62e-08, eps 1e-06/1e-07: 1.91e-08, eps 1e-07/1e-08: 1.28e-08
+  n16, s = +0, Datensatz 3: eps 0.0001/1e-05: 5.40e-08, eps 1e-05/1e-06: 8.85e-11, eps 1e-06/1e-07: 2.17e-11, eps 1e-07/1e-08: 2.36e-11
+
+-- [NACHTRÄGLICH, nicht Teil des Urteils] J/((t - T) j_T) - 1 = t s/j_T - 1 bei sehr kleinem |x| (eps = 1e-7, aus der Variablen s, ohne Auslöschung in Tr u^+Cu) --
+  n3, s = -1, Datensatz 1: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -1.18e-10 / -3.18e-12 / -1.20e-13 / 4.44e-16;  x > 0: 1.18e-10 / 3.18e-12 / 1.18e-13 / 2.00e-15
+  n3, s = -1, Datensatz 2: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 9.34e-10 / 2.52e-11 / 9.33e-13 / 2.18e-14;  x > 0: -9.34e-10 / -2.52e-11 / -9.38e-13 / -3.01e-14
+  n3, s = -1, Datensatz 3: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 5.68e-11 / 1.53e-12 / 5.84e-14 / 4.44e-16;  x > 0: -5.68e-11 / -1.53e-12 / -5.63e-14 / -4.33e-15
+  n3, s = +0, Datensatz 1: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 1.24e-06 / 3.35e-08 / 1.24e-09 / 3.35e-11;  x > 0: -1.24e-06 / -3.35e-08 / -1.24e-09 / -3.35e-11
+  n3, s = +0, Datensatz 2: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -3.02e-07 / -8.15e-09 / -3.02e-10 / -8.15e-12;  x > 0: 3.02e-07 / 8.15e-09 / 3.02e-10 / 8.15e-12
+  n3, s = +0, Datensatz 3: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 1.36e-07 / 3.67e-09 / 1.36e-10 / 3.67e-12;  x > 0: -1.36e-07 / -3.67e-09 / -1.36e-10 / -3.67e-12
+  n3, s = +1, Datensatz 1: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -2.92e-01 / -5.75e-02 / -1.74e-02 / -5.02e-03;  x > 0: 1.07e-01 / 4.34e-02 / 1.58e-02 / 4.88e-03
+  n3, s = +1, Datensatz 2: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -9.76e-01 / -2.10e-01 / -5.22e-02 / -1.44e-02;  x > 0: 1.89e-01 / 1.03e-01 / 4.17e-02 / 1.34e-02
+  n3, s = +1, Datensatz 3: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 1.03e+00 / 5.76e-01 / 2.80e-01 / 1.04e-01;  x > 0: - / -9.98e-01 / -9.13e-01 / -1.39e-01
+  n16, s = -1, Datensatz 1: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 4.78e-10 / 1.29e-11 / 4.76e-13 / 1.62e-14;  x > 0: -4.78e-10 / -1.29e-11 / -4.78e-13 / -1.67e-14
+  n16, s = -1, Datensatz 2: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -2.50e-08 / -6.76e-10 / -2.50e-11 / -6.83e-13;  x > 0: 2.50e-08 / 6.76e-10 / 2.50e-11 / 7.07e-13
+  n16, s = -1, Datensatz 3: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -1.13e-09 / -3.04e-11 / -1.13e-12 / -3.54e-14;  x > 0: 1.13e-09 / 3.04e-11 / 1.13e-12 / 3.55e-14
+  n16, s = +0, Datensatz 1: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -5.89e-10 / -1.59e-11 / -5.90e-13 / -1.47e-14;  x > 0: 5.89e-10 / 1.59e-11 / 5.89e-13 / 1.58e-14
+  n16, s = +0, Datensatz 2: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -2.10e-07 / -5.68e-09 / -2.10e-10 / -5.68e-12;  x > 0: 2.10e-07 / 5.68e-09 / 2.10e-10 / 5.69e-12
+  n16, s = +0, Datensatz 3: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: -2.75e-08 / -7.42e-10 / -2.75e-11 / -7.43e-13;  x > 0: 2.75e-08 / 7.42e-10 / 2.75e-11 / 7.37e-13
+  n16, s = +1, Datensatz 1: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 6.39e-02 / 2.02e-02 / 6.85e-03 / 2.06e-03;  x > 0: -7.58e-02 / -2.13e-02 / -6.97e-03 / -2.07e-03
+  n16, s = +1, Datensatz 2: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 8.46e-01 / 4.06e-01 / 1.74e-01 / 5.90e-02;  x > 0: - / -9.85e-01 / -2.86e-01 / -6.77e-02
+  n16, s = +1, Datensatz 3: |x| = 1e-3 / 3e-4 / 1e-4 / 3e-5;  x < 0: 4.30e-03 / 1.41e-03 / 4.80e-04 / 1.45e-04;  x > 0: -5.43e-03 / -1.51e-03 / -4.92e-04 / -1.46e-04
+
+Teil d Laufzeit 2130 s Wanduhr
+
+-- [NACHTRÄGLICH, nicht Teil des Urteils] d3-Differenzenquotient mit verkleinerter Schrittweite (eps 1e-4), in den Fällen: analytischer Rest < 1e-6, Differenzenquotient >= 1e-6 --
+  n3, s = -1, Datensatz 2: h x 1: 4.45e-05, 4.41e-06, 9.90e-07 (50 Punkte);  h x 0.25: 1.70e-07, 1.70e-08, 3.81e-09 (50 Punkte);  h x 0.0625: 2.88e-09, 1.19e-08, 1.46e-11 (50 Punkte)
+  n3, s = +0, Datensatz 1: h x 1: 1.90e-05, 3.82e-06, 2.38e-07 (50 Punkte);  h x 0.25: 7.64e-08, 1.61e-08, 9.27e-10 (50 Punkte);  h x 0.0625: 2.05e-08, 1.03e-08, 5.41e-09 (50 Punkte)
+  n3, s = +0, Datensatz 2: h x 1: 4.68e-06, 7.29e-07, 3.66e-07 (49 Punkte);  h x 0.25: 1.06e-06, 8.75e-07, 8.87e-07 (49 Punkte);  h x 0.0625: 6.52e-07, 5.27e-07, 1.06e-06 (49 Punkte)
+  n3, s = +0, Datensatz 3: h x 1: 8.56e-06, 2.07e-06, 5.15e-07 (50 Punkte);  h x 0.25: 3.31e-07, 2.30e-07, 1.11e-07 (50 Punkte);  h x 0.0625: 2.66e-07, 3.26e-07, 4.23e-07 (50 Punkte)
+  n16, s = +0, Datensatz 2: h x 1: 5.57e-06, 1.10e-06, 7.27e-08 (50 Punkte);  h x 0.25: 2.26e-08, 8.22e-09, 2.83e-10 (50 Punkte);  h x 0.0625: 1.72e-08, 8.22e-09, 3.54e-12 (50 Punkte)
+
+################ Zusatzprüfungen ################
+-- C-Fassung von (R) und (S) gegen die Python-Formeln: rel. Abweichung eines Schritts der Länge 1e-10 (Differenzenquotient) an Zufallszuständen --
+   Variante n3, s = -1: (R) 1.8e-05, (S) 6.8e-07
+   Variante n3, s = 0: (R) 4.3e-07, (S) 2.6e-07
+   Variante n3, s = 1: (R) 2.2e-07, (S) 1.7e-07
+   Variante n16, s = -1: (R) 1.4e-05, (S) 1.2e-06
+   Variante n16, s = 0: (R) 3.7e-07, (S) 1.4e-06
+   Variante n16, s = 1: (R) 1.5e-06, (S) 1.9e-06
+-- C-Integrator aus Teil c gegen die gespeicherten Werte von k928 (s = -1 und +1, (0.5, 1), Start 37, t = 1 und 2) --
+   s = -1, t = 1: J = 1.0208699699e-02 (k929) / 1.0208700000e-02 (k928), rel. 2.9e-08
+   s = -1, t = 2: J = 1.3614328395e-02 (k929) / 1.3614340000e-02 (k928), rel. 8.5e-07
+   s = +1, t = 1: J = 1.1591274413e-02 (k929) / 1.1591270000e-02 (k928), rel. 3.8e-07
+   s = +1, t = 2: J = 1.2931225068e-02 (k929) / 1.2931239000e-02 (k928), rel. 1.1e-06
+-- Werte-Vergleich Python gegen Wolfram (vergleich.json, Schwelle relativ 1e-6) --
+   sm1_J_xm02: Python 0.000557821416824783 Wolfram 0.000557821418572163 rel. 3.13e-09 PASS
+   sm1_J_xm04: Python 0.004422531361669341 Wolfram 0.004422533553589958 rel. 4.96e-07 PASS
+   sm1_J_xm06: Python 0.01455679384551153 Wolfram 0.014556793845510785 rel. 5.12e-14 PASS
+   sm1_J_xp02: Python -0.0005589110161040856 Wolfram -0.0005589110139762321 rel. 3.81e-09 PASS
+   sm1_J_xp04: Python -0.004500003543230463 Wolfram -0.004500001770337297 rel. 3.94e-07 PASS
+   sm1_J_xp06: Python -0.01568062164006682 Wolfram -0.01568062164006659 rel. 1.48e-14 PASS
+   s0_J_xm02: Python 0.0004361633139108034 Wolfram 0.0004361633286954214 rel. 3.39e-08 PASS
+   s0_J_xm04: Python 0.0003090115062846302 Wolfram 0.0003090111276713159 rel. 1.23e-06 FAIL
+   s0_J_xm06: Python 0.0003554109574512299 Wolfram 0.000355410957680935 rel. 6.46e-10 PASS
+   s0_J_xp02: Python -0.0008846305591872633 Wolfram -0.0008846306699447359 rel. 1.25e-07 PASS
+   s0_J_xp04: Python -0.01090460982295747 Wolfram -0.010904614540402202 rel. 4.33e-07 PASS
+   s0_J_xp06: Python -0.03354982427068057 Wolfram -0.033549824270710044 rel. 8.79e-13 PASS
+   sp1_nachtraeglich_J_xm0005: Python 1.141256350534192e-08 Wolfram 1.141256851522332e-08 rel. 4.39e-07 PASS
+   sp1_nachtraeglich_J_xm001: Python 7.86902840110848e-09 Wolfram 7.869032106477825e-09 rel. 4.71e-07 PASS
+   sp1_nachtraeglich_J_xp0005: Python -1.831833548737727e-08 Wolfram -1.8318337347000835e-08 rel. 1.02e-07 PASS
+   sp1_nachtraeglich_J_xp001: Python -1.466075330858185e-07 Wolfram -1.4660753308581853e-07 rel. 1.81e-16 PASS
+-- [NACHTRÄGLICH] zum FAIL s0_J_xm04: NDSolve lieferte den Wert aus der Interpolation zwischen seinen Schritten. Mit x = -0,4 als Endpunkt
+   (k929b_gegenprobe.wl, Block 5) gibt Wolfram 0.00030901150634279895; rel. Abstand zum Python-Wert 1.9e-10. Der FAIL bleibt stehen. --
+-- Lesehilfe zu den eps-Unterschieden in Teil d: Beim Start mit Y0 bei x = vz*eps ist J(u) = t x^3 s - T vz eps^3 s0, also J ~ j_T (x^3 - vz eps^3).
+   Daraus folgt der immer gleiche rel. Unterschied 7,99e-3 an |x| = 0,005 und etwa 1,25e-7 an |x| = 0,2 (eps = 1e-3 gegen 1e-4), ebenso J/((t-T) j_T) - 1 = -8e-6 an |x| = 0,005.
+   Bei q = 5/3 ist außerdem H' bei x = 0 nicht null: Der Start H(vz*eps) = H_T verschiebt H um O(eps), eine andere Lösung derselben Familie. --
+
+-- [NACHTRÄGLICH, nicht Teil des Urteils] d2 mit engeren Toleranzen (eps = 1e-7) in den zwei Fällen, in denen (S) von x = -0,6 gerechnet wurde, die Schwelle 1e-3 aber verfehlt (s = 0) --
+   n3, s = 0, Datensatz 1, rtol 1e-12: t-T=-0.01: rel. 2.40e-06, t-T=-0.0001: rel. 6.03e-04, t-T=-1e-06: rel. 6.39e-02 (4.85e+04 Schritte)
+   n3, s = 0, Datensatz 1, rtol 1e-13: t-T=-0.01: rel. 2.12e-07, t-T=-0.0001: rel. 5.32e-05, t-T=-1e-06: rel. 5.59e-03 (6.43e+04 Schritte)
+   n3, s = 0, Datensatz 1, rtol 1e-14: t-T=-0.01: rel. 1.93e-07, t-T=-0.0001: rel. 4.85e-05, t-T=-1e-06: rel. 5.09e-03 (9.32e+04 Schritte)
+   n16, s = 0, Datensatz 3, rtol 1e-12: t-T=-0.01: rel. 1.41e-05, t-T=-0.0001: rel. 1.34e-02, t-T=-1e-06: nicht erreicht (2.09e+05 Schritte)
+   n16, s = 0, Datensatz 3, rtol 1e-13: t-T=-0.01: rel. 1.08e-06, t-T=-0.0001: rel. 1.03e-03, t-T=-1e-06: rel. 1.10e-01 (1.13e+05 Schritte)
+   n16, s = 0, Datensatz 3, rtol 1e-14: t-T=-0.01: rel. 7.50e-08, t-T=-0.0001: rel. 7.11e-05, t-T=-1e-06: rel. 7.63e-03 (1.49e+05 Schritte)

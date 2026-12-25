@@ -124,3 +124,27 @@ keine Sperre; ob J dann null erreicht, sagt er nicht.
 Nichts über die Herkunft von γ, λ_H, μ, s; nichts über große Zeiten bei γ ≠ 0 (die Schranke hängt am Verlauf von p);
 keine Expansion; kein Wert für Λ. Die Schranke (2b) nutzt nur grobe Normen und kann um viele Größenordnungen unter dem
 tatsächlichen J liegen (wird in Kriterium c gemessen).
+
+## Nach dem Gegenlesen (25.12.2026)
+Zwei unabhängige Gegenleser (Modell-Instanzen, kein Mensch) fanden in den Sätzen 1 bis 4 und ihren Beweisen keinen Fehler,
+der eine Aussage ändert; der zweite versuchte gezielt, die Sätze 2 bis 4 zu widerlegen (228 Zufallsläufe, auch entartete
+Fälle, keine Verletzung über Rundung 10⁻¹³). Der Beweis oben bleibt unverändert stehen. Berichtigung und Präzisierungen:
+1. **Lesart zu Satz 3 ist zu stark (Berichtigung).** Bewiesen sind lim inf J = 0, lim inf p = 0 und ∫ dt/p = ∞,
+   womöglich entlang verschiedener Zeitfolgen. „J erreicht null höchstens in einem Augenblick, in dem auch P verschwindet“
+   und „mindestens so schnell“ folgen daraus nur, wenn h beschränkt bleibt oder λ_H = 0 ist (dann ist Ṗ beschränkt und
+   p → 0). Für λ_H > 0 und unbeschränktes h fehlt dieser Schritt. Derselbe zu starke Satz steht in der Vorab-Notiz.
+2. **Briot–Bouquet, Quelle:** Iwasaki, Kimura, Shimomura, Yoshida, *From Gauss to Painlevé* (Vieweg 1991), Prop. 1.1.1,
+   zitiert als Prop. 2.1 in arXiv:1307.3823: für x y′ = f(x, y), f holomorph, f(0, 0) = 0, gibt es genau eine bei x = 0
+   holomorphe Lösung, wenn kein Eigenwert von A = ∂_y f(0, 0) eine positive ganze Zahl ist. Eigenwert 0 und mehrfache
+   Eigenwerte sind erlaubt. Das Buch selbst wurde nicht eingesehen, nur das Zitat.
+3. **(3c):** Vereinbarung 1/0 = ∞. Für γ = λ_H = 0 ist L = 0 und P fest; der Widerspruch folgt dann direkt.
+4. **Zusatz γ = 0:** Φ kann null sein; statt ln Φ nimmt man (Φ t^{−q})′ ≤ 0. „Für alle Zeiten“ heißt t ≥ t₁.
+5. **Satz 4:** ε so klein, dass T − ε³ > 0 und s ≠ 0 bleibt. Die Eindeutigkeit gilt für (R); s(0) und R(0) sind durch
+   J̇ = j und die Gleichung für Ṗ erzwungen. γ ≠ 0 braucht nur R(0) ≠ 0, nicht die Existenz.
+6. **Bemerkung q < 0:** „Ψ bleibt beschränkt“ gilt nur bei ∫ dt/p < ∞.
+7. **n = 1:** J = cN² ist fest; P kann null durchlaufen, während J > 0 bleibt. p = 0 ist also nicht hinreichend.
+8. **Hinweis zur Probe:** Für q = 5/3 ist Y′(0) ≠ 0; der Start mit Y₀ bei x = ±ε hat den Fehler O(ε), mit Y₀ + εY′(0)
+   den Fehler O(ε²). Das betrifft Kriterium d der Vorab-Notiz, nicht den Satz.
+9. **Proben der Gegenleser (nachträglich, nicht Teil der Vorab-Regel):** gestörte Ausnahmelösungen (P + δQ) behalten
+   J > 0 mit min J ~ p_min^k, k = 5,98, 2,01, 1,13 gegen 2/q = 6, 2, 1,2; für q = 0, −1/3, −1 fiel J in 6 von 9, 6 von 10
+   und 6 von 10 Läufen auf 10⁻⁹ bei p ≥ 0,5 (keine Sperre für q ≤ 0, numerisch).
