@@ -1,0 +1,151 @@
+{
+ "id": "htest_h659",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H659",
+  "files": [
+   {
+    "path": "notes/research/sperre_luecken_h659/Ergebnis_H659_Sperre_Luecken.md",
+    "role": "ergebnis",
+    "sha256": "5d428762f0a56681929373551d20ae0f80bc455c415796cbc6fb594213dd7988"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/Vorab_H659_Sperre_Luecken.md",
+    "role": "vorab",
+    "sha256": "14e0c901721c1bf9bf1d25d0ba0761c1206d0160b7b4f9532cab9bbdcfa4d472"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_bild.py",
+    "role": "script",
+    "sha256": "87239df0db393137c635fba1a7b6592b11c687c709b8035e33b29378ac5eeed3"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_daten.json",
+    "role": "output",
+    "sha256": "e49e773aa78c685e67052c9dec99c45bd8de2da78782f883066fd71e64e3d10c"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+    "role": "output",
+    "sha256": "b7e218fa017ba993ecb7754691ccf51047b683261be1e9cf41151c8c9b7106c7"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934_sperre_luecken.py",
+    "role": "script",
+    "sha256": "62f589ff4a4bc098208a5338e415989ca17c72eb208f2e6b95d4ded0ce1b4f49"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "640efb2f004732cf6cc3d52f37f7b4c47a075668ac5b5403cc3a1c23542e5779"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "5cc5fc11d91f8c9dedfb2199b5c8101d6b9f0094415c3922b0ace62116949d66"
+   },
+   {
+    "path": "notes/research/sperre_luecken_h659/vergleich.json",
+    "role": "output",
+    "sha256": "eb6570e6c98dc64fe084d01966298ae41cc4adacf75ce89e25cb66f74029273e"
+   }
+  ],
+  "compare": [
+   {
+    "name": "n3d1_J_xm001",
+    "main": {
+     "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+     "pattern": "(?m)^n3d1_J_xm001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+     "pattern": "(?m)^n3d1_J_xm001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-18"
+   },
+   {
+    "name": "n3d1_J_xp001",
+    "main": {
+     "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+     "pattern": "(?m)^n3d1_J_xp001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+     "pattern": "(?m)^n3d1_J_xp001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-18"
+   },
+   {
+    "name": "n3d1_J_xp002",
+    "main": {
+     "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+     "pattern": "(?m)^n3d1_J_xp002 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+     "pattern": "(?m)^n3d1_J_xp002 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-18"
+   },
+   {
+    "name": "n3d3_J_xm001",
+    "main": {
+     "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+     "pattern": "(?m)^n3d3_J_xm001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+     "pattern": "(?m)^n3d3_J_xm001 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-18"
+   },
+   {
+    "name": "n3d3_J_xm002",
+    "main": {
+     "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+     "pattern": "(?m)^n3d3_J_xm002 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+     "pattern": "(?m)^n3d3_J_xm002 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-18"
+   },
+   {
+    "name": "n3d3_J_xm005",
+    "main": {
+     "path": "notes/research/sperre_luecken_h659/k934_out.txt",
+     "pattern": "(?m)^n3d3_J_xm005 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/sperre_luecken_h659/k934b_out.txt",
+     "pattern": "(?m)^n3d3_J_xm005 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-5",
+    "abs": "1e-18"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/sperre_luecken_h659/Ergebnis_H659_Sperre_Luecken.md": "a00cc90",
+    "notes/research/sperre_luecken_h659/Vorab_H659_Sperre_Luecken.md": "1b93d67",
+    "notes/research/sperre_luecken_h659/k934_bild.py": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934_daten.json": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934_out.txt": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934_sperre_luecken.py": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934b_gegenprobe.wl": "a00cc90",
+    "notes/research/sperre_luecken_h659/k934b_out.txt": "a00cc90",
+    "notes/research/sperre_luecken_h659/vergleich.json": "a00cc90"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
