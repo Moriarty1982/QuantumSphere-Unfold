@@ -1744,3 +1744,5 @@ Die Pflege erfolgt im Rahmen beauftragter Projektarbeiten. Eine zeitgesteuerte H
 **25.12.2026, Test H658 (noch ohne Runde):** Nachtrag in Vorhersagen-und-Tests (Zahlentreffer 1 : 4 : 16 der Kopplungen, widerlegt); übrige Seiten folgen mit dem Rundeneinbau; Register v5.16.0 und Seed-Liste unverändert; Baseline v5.16.0, keine Veröffentlichung.
 
 **25.12.2026, Companion-Runde v5-r171 (H654):** Absätze in Content-overview, Forschungslinie, Forschungsstand, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen und Offene-Probleme (Abschnitt OP5) ergänzt; Register v5.16.0 und Seed-Liste unverändert; Baseline v5.16.0, keine Veröffentlichung.
+
+**25.12.2026, Companion-Runde v5-r174 (H659):** Absätze in Content-overview, Forschungslinie, Forschungsstand, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen und Offene-Probleme (Abschnitt OP5) ergänzt; Register v5.16.0 und Seed-Liste unverändert; Baseline v5.16.0, keine Veröffentlichung.

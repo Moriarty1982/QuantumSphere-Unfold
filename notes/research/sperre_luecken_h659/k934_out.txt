@@ -1,0 +1,298 @@
+H659 / k934: Lücken des Satzes zur Sperre mit Kompensator-Kinetik (Vorab_H659_Sperre_Luecken.md)
+Freier Speicher: 16.1 von 16.5 GB; 4 Kerne; Last 2.02
+
+-- Vorab-Selbsttest der Formeln für Y'(0) aus der Vorab-Notiz (q = 5/3) --
+   (A) rechte Seite von (R) am Punkt Y0 + x Y'(0) gegen Y'(0), x = +-1e-4, +-1e-5;  (B) (R) mit Start Y0 bei eps = 1e-7, Differenzenquotient (Y(+-1e-5) - Y(+-5e-6))/(+-5e-6) gegen Y'(0).
+   Relative Abweichung je Block (u, H, s, R), bezogen auf die Norm des Blocks von Y'(0).
+   n3, Datensatz 1: |Y'(0)| (u, H, s, R) = 318, 111, 28.1, 434
+       (A) x = +0.0001: 4.9e-02 3.5e-02 6.0e-02 6.6e-02; x = -0.0001: 5.4e-02 3.7e-02 6.0e-02 6.6e-02; x = +1e-05: 5.1e-03 3.6e-03 6.0e-03 6.6e-03; x = -1e-05: 5.2e-03 3.6e-03 6.0e-03 6.6e-03
+       (B) x < 0: 3.8e-03 2.6e-03 6.9e-03 3.8e-03; x > 0: 3.8e-03 2.6e-03 6.8e-03 3.7e-03
+   n3, Datensatz 2: |Y'(0)| (u, H, s, R) = 587, 184, 51.4, 580
+       (A) x = +0.0001: 1.2e-01 8.1e-02 3.5e-02 1.5e-01; x = -0.0001: 1.5e-01 9.2e-02 3.5e-02 1.5e-01; x = +1e-05: 1.3e-02 8.5e-03 3.5e-03 1.5e-02; x = -1e-05: 1.4e-02 8.6e-03 3.5e-03 1.5e-02
+       (B) x < 0: 1.0e-02 6.4e-03 1.7e-02 9.2e-03; x > 0: 9.8e-03 6.2e-03 1.6e-02 9.0e-03
+   n3, Datensatz 3: |Y'(0)| (u, H, s, R) = 1.39e+03, 292, 339, 1.23e+03
+       (A) x = +0.0001: 2.9e+00 1.3e+00 8.5e-02 3.7e-01; x = -0.0001: 5.9e-01 4.3e-01 8.5e-02 3.7e-01; x = +1e-05: 1.1e-01 7.0e-02 8.5e-03 3.7e-02; x = -1e-05: 9.8e-02 6.3e-02 8.5e-03 3.7e-02
+       (B) x < 0: 7.1e-02 4.5e-02 6.4e-02 5.8e-02; x > 0: 8.6e-02 5.3e-02 7.5e-02 6.8e-02
+   n16, Datensatz 1: |Y'(0)| (u, H, s, R) = 86.1, 50.6, 15.9, 93.3
+       (A) x = +0.0001: 2.0e-02 1.3e-02 2.5e-02 1.8e-02; x = -0.0001: 1.9e-02 1.3e-02 2.5e-02 1.8e-02; x = +1e-05: 2.0e-03 1.3e-03 2.5e-03 1.8e-03; x = -1e-05: 2.0e-03 1.3e-03 2.5e-03 1.8e-03
+       (B) x < 0: 1.4e-03 9.7e-04 1.2e-03 1.3e-03; x > 0: 1.4e-03 9.7e-04 1.2e-03 1.3e-03
+   n16, Datensatz 2: |Y'(0)| (u, H, s, R) = 955, 222, 198, 1.02e+03
+       (A) x = +0.0001: 9.0e-01 4.9e-01 9.7e-02 1.9e-01; x = -0.0001: 4.0e-01 2.8e-01 9.7e-02 1.9e-01; x = +1e-05: 5.9e-02 3.7e-02 9.7e-03 1.9e-02; x = -1e-05: 5.4e-02 3.5e-02 9.7e-03 1.9e-02
+       (B) x < 0: 4.0e-02 2.5e-02 3.2e-02 3.3e-02; x > 0: 4.4e-02 2.7e-02 3.5e-02 3.5e-02
+   n16, Datensatz 3: |Y'(0)| (u, H, s, R) = 61.2, 40, 1.29, 60.4
+       (A) x = +0.0001: 4.8e-03 4.2e-03 1.4e-01 1.4e-02; x = -0.0001: 4.8e-03 4.2e-03 1.4e-01 1.4e-02; x = +1e-05: 4.8e-04 4.2e-04 1.4e-02 1.4e-03; x = -1e-05: 4.8e-04 4.2e-04 1.4e-02 1.4e-03
+       (B) x < 0: 3.5e-04 3.1e-04 1.7e-03 5.2e-04; x > 0: 3.5e-04 3.1e-04 1.7e-03 5.2e-04
+   Größte Abweichung bei |x| <= 1e-5 (A und B): 1.14e-01; sie ist von der Ordnung |x| (A: Abnahme um Faktor 10 von |x| = 1e-4 auf 1e-5).
+
+################ Teil a: Ausnahme für s = +1 (q = 5/3; T = 1, lambda_H = 1/2, mu = 1, gamma = 1, kappa = 1; Saat 654) ################
+(R) ab x = +-eps mit Y0 + eps Y'(0), eps = 1e-4 und 1e-5; DOP853 (C-Fassung aus k929) rtol 1e-12, atol 1e-14, Zeitgrenze 300 s je Integration;
+wird ein Ausgabepunkt so nicht erreicht: scipy Radau rtol 1e-10, atol 1e-14, ebenfalls ab dem Taylor-Start (Zeitgrenze 300 s, in der Vorab-Notiz nicht genannt).
+Festlegungen, die die Vorab-Notiz offen lässt: a3 je Seite 15 gleichabständige Punkte in 0,01 <= |x| <= 0,05, Urteil mit dem größeren Rest beider eps; a4 Urteil mit eps = 1e-5 (eps = 1e-4 nur Bericht), atol 1e-16.
+
+-- n3, Datensatz 1: j_T = -0.169659, J(u_T) = 2.8e-17 --
+   Lauf eps_0.0001_-1: DOP853 Zeitgrenze, bis x = -0.0318082, 91080960 Schritte, 300.0 s, min |s| = 0.000214428; Radau Zeitgrenze, bis x = -0.00050157, 337963 Schritte, 300 s, min |s| = 0.00107616
+   Lauf eps_0.0001_+1: DOP853 Zeitgrenze, bis x = 0.0740088, 91987456 Schritte, 300.0 s, min |s| = 0.000292928; Radau Zeitgrenze, bis x = 0.000493944, 300654 Schritte, 300 s, min |s| = 0.00119851
+   Lauf eps_1e-05_-1: DOP853 Zeitgrenze, bis x = -0.0310685, 74620928 Schritte, 300.0 s, min |s| = 0.000228962; Radau Zeitgrenze, bis x = -0.000218059, 318976 Schritte, 300 s, min |s| = 0.000874657
+   Lauf eps_1e-05_+1: DOP853 Zeitgrenze, bis x = 0.0749457, 103127296 Schritte, 300.0 s, min |s| = 0.00028182; Radau Zeitgrenze, bis x = 0.000291085, 318186 Schritte, 300 s, min |s| = 0.000998159
+   eps 1e-05, x = -0.02: J = 6.873786533024e-09, s = -0.000859239345587, ||R||_F = 1.1695975316, t x^3 s = 6.873859773378e-09 [DOP853]
+   eps 1e-05, x = -0.01: J = 6.709082761569e-09, s = -0.00670909200591, ||R||_F = 1.17001611194, t x^3 s = 6.709085296818e-09 [DOP853]
+   eps 1e-05, x = +0.01: J = -1.460486497296e-07, s = -0.146048503439, ||R||_F = 1.46626399733, t x^3 s = -1.460486494871e-07 [DOP853]
+   eps 1e-05, x = +0.02: J = -1.238530431408e-07, s = -0.0154815066158, ||R||_F = 1.17556184955, t x^3 s = -1.238530437431e-07 [DOP853]
+   eps 1e-05, x = +0.05: J = -1.186319216889e-07, s = -0.000948936378919, ||R||_F = 1.16947374002, t x^3 s = -1.186318744958e-07 [DOP853]
+   eps 0.0001, x = -0.02: J = 6.908087740731e-09, s = -0.000863542099946, ||R||_F = 1.17023147211, t x^3 s = 6.908281532871e-09 [DOP853]
+   eps 0.0001, x = -0.01: J = 6.452103726295e-09, s = -0.00645227673568, ||R||_F = 1.17065483992, t x^3 s = 6.452270283400e-09 [DOP853]
+   eps 0.0001, x = +0.01: J = -1.460637725770e-07, s = -0.146063799549, ||R||_F = 1.46620029693, t x^3 s = -1.460639456130e-07 [DOP853]
+   eps 0.0001, x = +0.02: J = -1.249284985790e-07, s = -0.0156159589857, ||R||_F = 1.17624269683, t x^3 s = -1.249286713074e-07 [DOP853]
+   eps 0.0001, x = +0.05: J = -1.186462030844e-07, s = -0.00094905285777, ||R||_F = 1.17010762963, t x^3 s = -1.186464361722e-07 [DOP853]
+   nicht erreichte Ausgabepunkte: ['0.0001|-0.05', '0.0001|-0.1', '0.0001|+0.1', '1e-05|-0.05', '1e-05|-0.1', '1e-05|+0.1']; |x| = 0,05 auf beiden Seiten: False
+   a1 (Vorzeichen): PASS
+   a2 (eps 1e-4 gegen 1e-5, Schwelle 1e-5): größter rel. Unterschied 3.830e-02; je x: -0.01: 3.83e-02, +0.01: 1.04e-04, -0.02: 4.99e-03, +0.02: 8.68e-03, +0.05: 1.20e-04 -> FAIL
+   a3 (Rest von (S), Schwelle 1e-6): eps 0.0001: 23 Punkte, (du/dt, dH/dt, dP/dt) = 2.64e-04, 1.65e-04, 6.08e-09; eps 1e-05: 23 Punkte, (du/dt, dH/dt, dP/dt) = 8.34e-05, 5.21e-05, 1.52e-09 -> FAIL
+   a4 eps 0.0001: x = -0,05 nicht erreicht
+   a4 eps 1e-05: x = -0,05 nicht erreicht
+   Urteil Fall n3/1: nicht erfüllt
+
+-- n3, Datensatz 2: j_T = -0.110678, J(u_T) = 2.8e-17 --
+   Lauf eps_0.0001_-1: DOP853 Zeitgrenze, bis x = -0.00317204, 97110784 Schritte, 300.0 s, min |s| = 8.85875e-05; Radau fertig, bis x = -0.1, 259968 Schritte, 260 s, min |s| = 0.00961624
+   Lauf eps_0.0001_+1: DOP853 fertig, bis x = 0.1, 74377684 Schritte, 232.7 s, min |s| = 0.000355614
+   Lauf eps_1e-05_-1: DOP853 Zeitgrenze, bis x = -0.00306393, 89747712 Schritte, 300.0 s, min |s| = 8.99889e-05; Radau Zeitgrenze, bis x = -0.0998419, 366244 Schritte, 300 s, min |s| = 0.00838172
+   Lauf eps_1e-05_+1: DOP853 fertig, bis x = 0.1, 75187907 Schritte, 206.1 s, min |s| = 0.000353783
+   eps 1e-05, x = -0.05: J = -1.077863522305e-01, s = -0.0631625427202, ||R||_F = 1.20917144311, t x^3 s = 7.894330925298e-06 [Radau]
+   eps 1e-05, x = -0.02: J = -7.488920790072e-02, s = -0.322974435513, ||R||_F = 1.6298207165, t x^3 s = 2.583774813736e-06 [Radau]
+   eps 1e-05, x = -0.01: J = -3.093697583497e-02, s = -0.343536084131, ||R||_F = 1.64217512803, t x^3 s = 3.435357405953e-07 [Radau]
+   eps 1e-05, x = +0.01: J = -1.957567627997e-07, s = -0.195756567036, ||R||_F = 1.48417203128, t x^3 s = -1.957567627924e-07 [DOP853]
+   eps 1e-05, x = +0.02: J = -3.602924458779e-07, s = -0.0450361954755, ||R||_F = 1.27738879523, t x^3 s = -3.602924461205e-07 [DOP853]
+   eps 1e-05, x = +0.05: J = -3.553596253925e-07, s = -0.00284252173211, ||R||_F = 1.17345549071, t x^3 s = -3.553596309153e-07 [DOP853]
+   eps 1e-05, x = +0.1: J = -3.542350290511e-07, s = -0.000353881393217, ||R||_F = 1.16959893908, t x^3 s = -3.542352746102e-07 [DOP853]
+   eps 0.0001, x = -0.1: J = -1.171898737350e-02, s = -0.00991833149623, ||R||_F = 1.15878622734, t x^3 s = 9.908413164729e-06 [Radau]
+   eps 0.0001, x = -0.05: J = -5.325432037153e-02, s = -0.0882468289004, ||R||_F = 1.22852219454, t x^3 s = 1.102947475585e-05 [Radau]
+   eps 0.0001, x = -0.02: J = -7.070716288664e-02, s = -0.330063298381, ||R||_F = 1.62914067734, t x^3 s = 2.640485262995e-06 [Radau]
+   eps 0.0001, x = -0.01: J = -2.930040380679e-02, s = -0.34699935527, ||R||_F = 1.64053136518, t x^3 s = 3.469990082703e-07 [Radau]
+   eps 0.0001, x = +0.01: J = -1.960499104170e-07, s = -0.196049830129, ||R||_F = 1.48620264122, t x^3 s = -1.960500261790e-07 [DOP853]
+   eps 0.0001, x = +0.02: J = -3.637793819511e-07, s = -0.0454720734405, ||R||_F = 1.28050518769, t x^3 s = -3.637794977369e-07 [DOP853]
+   eps 0.0001, x = +0.05: J = -3.574442530574e-07, s = -0.002859197457, ||R||_F = 1.17514419535, t x^3 s = -3.574443570849e-07 [DOP853]
+   eps 0.0001, x = +0.1: J = -3.561046242918e-07, s = -0.000355749171006, ||R||_F = 1.17129523635, t x^3 s = -3.561049201771e-07 [DOP853]
+   nicht erreichte Ausgabepunkte: ['1e-05|-0.1']; |x| = 0,05 auf beiden Seiten: True
+   a1 (Vorzeichen): FAIL ['0.0001|-0.01', '0.0001|-0.02', '0.0001|-0.05', '0.0001|-0.1', '1e-05|-0.01', '1e-05|-0.02', '1e-05|-0.05']
+   a2 (eps 1e-4 gegen 1e-5, Schwelle 1e-5): größter rel. Unterschied 5.059e-01; je x: -0.01: 5.29e-02, +0.01: 1.50e-03, -0.02: 5.58e-02, +0.02: 9.68e-03, -0.05: 5.06e-01, +0.05: 5.87e-03, +0.1: 5.28e-03 -> FAIL
+   a3 (Rest von (S), Schwelle 1e-6): eps 0.0001: 30 Punkte, (du/dt, dH/dt, dP/dt) = 1.02e+05, 1.63e+08, 1.69e-01; eps 1e-05: 30 Punkte, (du/dt, dH/dt, dP/dt) = 1.05e+05, 1.81e+08, 1.83e-01 -> FAIL
+   a4 eps 0.0001: (S) fertig bis t - T = -1.000e-06, 6 Schritte; t - T = -1e-05: rel. 3.174e-01 (J aus (S) -5.3238685694e-02, regularisiert -7.7994850105e-02), t - T = -1e-06: rel. 8.170e-01 (J aus (S) -5.3237461743e-02, regularisiert -2.9300403807e-02) [Bericht]
+   a4 eps 1e-05: (S) fertig bis t - T = -1.000e-06, 6 Schritte; t - T = -1e-05: rel. 3.044e-01 (J aus (S) -1.0781207356e-01, regularisiert -8.2650312754e-02), t - T = -1e-06: rel. 2.485e+00 (J aus (S) -1.0781408796e-01, regularisiert -3.0936975835e-02) -> FAIL (Schwelle 1e-2 bei -1e-5)
+   Urteil Fall n3/2: nicht erfüllt
+
+-- n3, Datensatz 3: j_T = -0.0859697, J(u_T) = -2.8e-17 --
+   Lauf eps_0.0001_-1: DOP853 fertig, bis x = -0.1, 23617 Schritte, 0.1 s, min |s| = 0.00806636
+   Lauf eps_0.0001_+1: DOP853 Zeitgrenze, bis x = 0.000782919, 100808448 Schritte, 300.0 s, min |s| = 5.23379e-05; Radau Zeitgrenze, bis x = 0.00601978, 329105 Schritte, 300 s, min |s| = 0.00298539
+   Lauf eps_1e-05_-1: DOP853 fertig, bis x = -0.1, 21494 Schritte, 0.1 s, min |s| = 0.00829451
+   Lauf eps_1e-05_+1: DOP853 Zeitgrenze, bis x = 0.000500202, 88232192 Schritte, 300.0 s, min |s| = 4.63342e-05; Radau Zeitgrenze, bis x = 0.00669068, 485931 Schritte, 300 s, min |s| = 0.00267424
+   eps 1e-05, x = -0.1: J = 8.564800762247e-06, s = -0.00857337413966, ||R||_F = 1.16343102452, t x^3 s = 8.564800765522e-06 [DOP853]
+   eps 1e-05, x = -0.05: J = 8.515405501425e-06, s = -0.0681317604851, ||R||_F = 1.30223233776, t x^3 s = 8.515405501881e-06 [DOP853]
+   eps 1e-05, x = -0.02: J = 2.408968018813e-06, s = -0.301123411357, ||R||_F = 1.44967385252, t x^3 s = 2.408968018958e-06 [DOP853]
+   eps 1e-05, x = -0.01: J = 1.093826000123e-07, s = -0.109382709614, ||R||_F = 1.5698625145, t x^3 s = 1.093826002313e-07 [DOP853]
+   eps 0.0001, x = -0.1: J = 8.325206122707e-06, s = -0.00833353977993, ||R||_F = 1.17538436943, t x^3 s = 8.325206240152e-06 [DOP853]
+   eps 0.0001, x = -0.05: J = 8.291878725600e-06, s = -0.0663433236769, ||R||_F = 1.31236201308, t x^3 s = 8.291878845185e-06 [DOP853]
+   eps 0.0001, x = -0.02: J = 2.412361125151e-06, s = -0.301547568029, ||R||_F = 1.45928268014, t x^3 s = 2.412361245185e-06 [DOP853]
+   eps 0.0001, x = -0.01: J = 1.133780144630e-07, s = -0.113378247775, ||R||_F = 1.5878414326, t x^3 s = 1.133781343964e-07 [DOP853]
+   nicht erreichte Ausgabepunkte: ['0.0001|+0.01', '0.0001|+0.02', '0.0001|+0.05', '0.0001|+0.1', '1e-05|+0.01', '1e-05|+0.02', '1e-05|+0.05', '1e-05|+0.1']; |x| = 0,05 auf beiden Seiten: False
+   a1 (Vorzeichen): PASS
+   a2 (eps 1e-4 gegen 1e-5, Schwelle 1e-5): größter rel. Unterschied 3.653e-02; je x: -0.01: 3.65e-02, -0.02: 1.41e-03, -0.05: 2.62e-02, -0.1: 2.80e-02 -> FAIL
+   a3 (Rest von (S), Schwelle 1e-6): eps 0.0001: 15 Punkte, (du/dt, dH/dt, dP/dt) = 2.82e-06, 1.76e-06, 2.70e-13; eps 1e-05: 15 Punkte, (du/dt, dH/dt, dP/dt) = 5.34e-09, 3.34e-09, 1.01e-15 -> FAIL
+   a4 eps 0.0001: (S) fertig bis t - T = -1.000e-06, 200 Schritte; t - T = -1e-05: rel. 3.578e-06 (J aus (S) 3.0817861875e-06, regularisiert 3.0817972157e-06), t - T = -1e-06: rel. 1.066e-05 (J aus (S) 1.1337922282e-07, regularisiert 1.1337801446e-07) [Bericht]
+   a4 eps 1e-05: (S) fertig bis t - T = -1.000e-06, 182 Schritte; t - T = -1e-05: rel. 1.211e-08 (J aus (S) 3.0767908873e-06, regularisiert 3.0767909245e-06), t - T = -1e-06: rel. 3.813e-08 (J aus (S) 1.0938260418e-07, regularisiert 1.0938260001e-07) -> PASS (Schwelle 1e-2 bei -1e-5)
+   Urteil Fall n3/3: nicht erfüllt
+
+-- n16, Datensatz 1: j_T = -0.229111, J(u_T) = 2.1e-17 --
+   Lauf eps_0.0001_-1: DOP853 fertig, bis x = -0.1, 94 Schritte, 0.0 s, min |s| = 0.230713
+   Lauf eps_0.0001_+1: DOP853 Zeitgrenze, bis x = 0.0246229, 4110592 Schritte, 300.0 s, min |s| = 0.000510493; Radau Zeitgrenze, bis x = 0.0140338, 8736 Schritte, 300 s, min |s| = 0.018215
+   Lauf eps_1e-05_-1: DOP853 fertig, bis x = -0.1, 110 Schritte, 0.0 s, min |s| = 0.229286
+   Lauf eps_1e-05_+1: DOP853 Zeitgrenze, bis x = 0.0258243, 6325248 Schritte, 300.0 s, min |s| = 0.000441848; Radau Zeitgrenze, bis x = 0.0142562, 11987 Schritte, 300 s, min |s| = 0.0156489
+   eps 1e-05, x = -0.1: J = 2.454879305894e-04, s = -0.245733664254, ||R||_F = 1.28134526523, t x^3 s = 2.454879305895e-04 [DOP853]
+   eps 1e-05, x = -0.05: J = 4.740767475991e-05, s = -0.379308811681, ||R||_F = 1.41436427956, t x^3 s = 4.740767475995e-05 [DOP853]
+   eps 1e-05, x = -0.02: J = 2.857897540412e-06, s = -0.357240050483, ||R||_F = 1.43705802308, t x^3 s = 2.857897540501e-06 [DOP853]
+   eps 1e-05, x = -0.01: J = 3.194484794241e-07, s = -0.319448798995, ||R||_F = 1.4429584123, t x^3 s = 3.194484795461e-07 [DOP853]
+   eps 1e-05, x = +0.01: J = -7.784217638529e-09, s = -0.00778421019726, ||R||_F = 0.933859191691, t x^3 s = -7.784217981467e-09 [DOP853]
+   eps 1e-05, x = +0.02: J = -7.612876497601e-09, s = -0.00095159986087, ||R||_F = 0.932464713195, t x^3 s = -7.612859789354e-09 [DOP853]
+   eps 0.0001, x = -0.1: J = 2.455038627118e-04, s = -0.245749612555, ||R||_F = 1.28140288852, t x^3 s = 2.455038629425e-04 [DOP853]
+   eps 0.0001, x = -0.05: J = 4.740938573106e-05, s = -0.379322503006, ||R||_F = 1.41441819537, t x^3 s = 4.740938596169e-05 [DOP853]
+   eps 0.0001, x = -0.02: J = 2.858007653431e-06, s = -0.357253843542, ||R||_F = 1.43711271785, t x^3 s = 2.858007884089e-06 [DOP853]
+   eps 0.0001, x = -0.01: J = 3.194646554447e-07, s = -0.319465205547, ||R||_F = 1.44301326272, t x^3 s = 3.194648860817e-07 [DOP853]
+   eps 0.0001, x = +0.01: J = -7.150815359985e-09, s = -0.00715103554552, ||R||_F = 0.933874747747, t x^3 s = -7.151042696558e-09 [DOP853]
+   eps 0.0001, x = +0.02: J = -7.629001937126e-09, s = -0.000953642684954, ||R||_F = 0.932501943515, t x^3 s = -7.629202512762e-09 [DOP853]
+   nicht erreichte Ausgabepunkte: ['0.0001|+0.05', '0.0001|+0.1', '1e-05|+0.05', '1e-05|+0.1']; |x| = 0,05 auf beiden Seiten: False
+   a1 (Vorzeichen): PASS
+   a2 (eps 1e-4 gegen 1e-5, Schwelle 1e-5): größter rel. Unterschied 8.137e-02; je x: -0.01: 5.06e-05, +0.01: 8.14e-02, -0.02: 3.85e-05, +0.02: 2.12e-03, -0.05: 3.61e-05, -0.1: 6.49e-05 -> FAIL
+   a3 (Rest von (S), Schwelle 1e-6): eps 0.0001: 21 Punkte, (du/dt, dH/dt, dP/dt) = 8.48e-05, 5.30e-05, 4.63e-10; eps 1e-05: 21 Punkte, (du/dt, dH/dt, dP/dt) = 1.64e-05, 1.03e-05, 4.95e-11 -> FAIL
+   a4 eps 0.0001: (S) fertig bis t - T = -1.000e-06, 47 Schritte; t - T = -1e-05: rel. 1.929e-08 (J aus (S) 3.6103215816e-06, regularisiert 3.6103216513e-06), t - T = -1e-06: rel. 3.900e-07 (J aus (S) 3.1946453084e-07, regularisiert 3.1946465544e-07) [Bericht]
+   a4 eps 1e-05: (S) fertig bis t - T = -1.000e-06, 48 Schritte; t - T = -1e-05: rel. 2.018e-11 (J aus (S) 3.6101853727e-06, regularisiert 3.6101853726e-06), t - T = -1e-06: rel. 1.738e-10 (J aus (S) 3.1944847948e-07, regularisiert 3.1944847942e-07) -> PASS (Schwelle 1e-2 bei -1e-5)
+   Urteil Fall n16/1: nicht erfüllt
+
+-- n16, Datensatz 2: j_T = -0.094024, J(u_T) = 0.0e+00 --
+   Lauf eps_0.0001_-1: DOP853 fertig, bis x = -0.1, 103 Schritte, 0.0 s, min |s| = 0.114032
+   Lauf eps_0.0001_+1: DOP853 Zeitgrenze, bis x = 0.00077207, 3854592 Schritte, 300.0 s, min |s| = 0.00014795; Radau fertig, bis x = 0.1, 2785 Schritte, 92 s, min |s| = 0.00465492
+   Lauf eps_1e-05_-1: DOP853 fertig, bis x = -0.1, 114 Schritte, 0.0 s, min |s| = 0.0962008
+   Lauf eps_1e-05_+1: DOP853 Zeitgrenze, bis x = 0.000666088, 5176064 Schritte, 300.0 s, min |s| = 0.000124734; Radau fertig, bis x = 0.1, 3007 Schritte, 80 s, min |s| = 0.00150315
+   eps 1e-05, x = -0.1: J = 3.490157835060e-04, s = -0.349365148655, ||R||_F = 1.32912354611, t x^3 s = 3.490157835062e-04 [DOP853]
+   eps 1e-05, x = -0.05: J = 4.821220589259e-05, s = -0.385745865375, ||R||_F = 1.39953945871, t x^3 s = 4.821220589278e-05 [DOP853]
+   eps 1e-05, x = -0.02: J = 2.766883681596e-06, s = -0.345863227123, ||R||_F = 1.42192863881, t x^3 s = 2.766883681739e-06 [DOP853]
+   eps 1e-05, x = -0.01: J = 3.013878737759e-07, s = -0.301388175292, ||R||_F = 1.42822477921, t x^3 s = 3.013878739040e-07 [DOP853]
+   eps 1e-05, x = +0.01: J = 1.614417924069e-01, s = -0.363910610527, ||R||_F = 1.44167788926, t x^3 s = -3.639109744374e-07 [Radau]
+   eps 1e-05, x = +0.02: J = 1.793988556141e-01, s = -0.396096192631, ||R||_F = 1.43822501047, t x^3 s = -3.168794891205e-06 [Radau]
+   eps 1e-05, x = +0.05: J = 1.507859668390e-01, s = -0.437886438837, ||R||_F = 1.42559625497, t x^3 s = -5.474264683029e-05 [Radau]
+   eps 1e-05, x = +0.1: J = -2.408021849997e-02, s = -0.396990945668, ||R||_F = 1.38756113114, t x^3 s = -3.973879366136e-04 [Radau]
+   eps 0.0001, x = -0.1: J = 3.488591884068e-04, s = -0.349208396917, ||R||_F = 1.33413134018, t x^3 s = 3.488591885205e-04 [DOP853]
+   eps 0.0001, x = -0.05: J = 4.830489745378e-05, s = -0.386487491476, ||R||_F = 1.40565744549, t x^3 s = 4.830489756743e-05 [DOP853]
+   eps 0.0001, x = -0.02: J = 2.773965359654e-06, s = -0.346748458157, ||R||_F = 1.4283034866, t x^3 s = 2.773965473357e-06 [DOP853]
+   eps 0.0001, x = -0.01: J = 3.022462382995e-07, s = -0.302246654252, ||R||_F = 1.43467558898, t x^3 s = 3.022463520057e-07 [DOP853]
+   eps 0.0001, x = +0.01: J = 1.672767222778e-01, s = -0.367930735766, ||R||_F = 1.44295969011, t x^3 s = -3.679311036972e-07 [Radau]
+   eps 0.0001, x = +0.02: J = 1.774986983628e-01, s = -0.390974568437, ||R||_F = 1.43932531746, t x^3 s = -3.127821569868e-06 [Radau]
+   eps 0.0001, x = +0.05: J = 1.246757632253e-01, s = -0.413840861248, ||R||_F = 1.42325080121, t x^3 s = -5.173657391942e-05 [Radau]
+   eps 0.0001, x = +0.1: J = -1.093195208888e-01, s = -0.319434622461, ||R||_F = 1.35539558428, t x^3 s = -3.197540570837e-04 [Radau]
+   nicht erreichte Ausgabepunkte: keine; |x| = 0,05 auf beiden Seiten: True
+   a1 (Vorzeichen): FAIL ['0.0001|+0.01', '0.0001|+0.02', '0.0001|+0.05', '1e-05|+0.01', '1e-05|+0.02', '1e-05|+0.05']
+   a2 (eps 1e-4 gegen 1e-5, Schwelle 1e-5): größter rel. Unterschied 3.540e+00; je x: -0.01: 2.85e-03, +0.01: 3.61e-02, -0.02: 2.56e-03, +0.02: 1.06e-02, -0.05: 1.92e-03, +0.05: 1.73e-01, -0.1: 4.49e-04, +0.1: 3.54e+00 -> FAIL
+   a3 (Rest von (S), Schwelle 1e-6): eps 0.0001: 30 Punkte, (du/dt, dH/dt, dP/dt) = 1.81e+04, 2.69e+09, 5.03e-01; eps 1e-05: 30 Punkte, (du/dt, dH/dt, dP/dt) = 1.87e+04, 2.58e+09, 5.13e-01 -> FAIL
+   a4 eps 0.0001: (S) fertig bis t - T = -1.000e-06, 47 Schritte; t - T = -1e-05: rel. 7.029e-09 (J aus (S) 3.5122527670e-06, regularisiert 3.5122527917e-06), t - T = -1e-06: rel. 1.816e-07 (J aus (S) 3.0224618340e-07, regularisiert 3.0224623830e-07) [Bericht]
+   a4 eps 1e-05: (S) fertig bis t - T = -1.000e-06, 48 Schritte; t - T = -1e-05: rel. 3.367e-11 (J aus (S) 3.5033940064e-06, regularisiert 3.5033940065e-06), t - T = -1e-06: rel. 1.842e-10 (J aus (S) 3.0138787372e-07, regularisiert 3.0138787378e-07) -> PASS (Schwelle 1e-2 bei -1e-5)
+   Urteil Fall n16/2: nicht erfüllt
+
+-- n16, Datensatz 3: j_T = -0.264776, J(u_T) = -4.9e-17 --
+   Lauf eps_0.0001_-1: DOP853 fertig, bis x = -0.1, 697102 Schritte, 46.6 s, min |s| = 0.00182427
+   Lauf eps_0.0001_+1: DOP853 fertig, bis x = 0.1, 323689 Schritte, 18.4 s, min |s| = 0.00240617
+   Lauf eps_1e-05_-1: DOP853 fertig, bis x = -0.1, 697341 Schritte, 57.8 s, min |s| = 0.001824
+   Lauf eps_1e-05_+1: DOP853 fertig, bis x = 0.1, 323795 Schritte, 21.8 s, min |s| = 0.00240581
+   eps 1e-05, x = -0.1: J = 1.828527178789e-06, s = -0.00183035766452, ||R||_F = 1.02269553189, t x^3 s = 1.828527306856e-06 [DOP853]
+   eps 1e-05, x = -0.05: J = 1.742100229601e-06, s = -0.0139385441649, ||R||_F = 1.02564592789, t x^3 s = 1.742100230865e-06 [DOP853]
+   eps 1e-05, x = -0.02: J = 1.727283293926e-06, s = -0.215912139076, ||R||_F = 1.41339467195, t x^3 s = 1.727283294232e-06 [DOP853]
+   eps 1e-05, x = -0.01: J = 2.617908372027e-07, s = -0.261791099343, ||R||_F = 1.44782116975, t x^3 s = 2.617908375515e-07 [DOP853]
+   eps 1e-05, x = +0.01: J = -2.369674573510e-07, s = -0.236967220546, ||R||_F = 1.44449362506, t x^3 s = -2.369674575134e-07 [DOP853]
+   eps 1e-05, x = +0.02: J = -1.461859101999e-06, s = -0.182730925917, ||R||_F = 1.37538432732, t x^3 s = -1.461859102115e-06 [DOP853]
+   eps 1e-05, x = +0.05: J = -2.492510110072e-06, s = -0.019937588688, ||R||_F = 1.02704668307, t x^3 s = -2.492510110818e-06 [DOP853]
+   eps 1e-05, x = +0.1: J = -2.408489668360e-06, s = -0.00240608362698, ||R||_F = 1.02289045119, t x^3 s = -2.408489710608e-06 [DOP853]
+   eps 0.0001, x = -0.1: J = 1.826421376045e-06, s = -0.00182825002628, ||R||_F = 1.02271627513, t x^3 s = 1.826421776251e-06 [DOP853]
+   eps 0.0001, x = -0.05: J = 1.759172129863e-06, s = -0.0140751385489, ||R||_F = 1.0256644261, t x^3 s = 1.759172394570e-06 [DOP853]
+   eps 0.0001, x = -0.02: J = 1.727381044536e-06, s = -0.215924391097, ||R||_F = 1.41342598204, t x^3 s = 1.727381309611e-06 [DOP853]
+   eps 0.0001, x = -0.01: J = 2.617991454804e-07, s = -0.261799672319, ||R||_F = 1.44784870623, t x^3 s = 2.617994105191e-07 [DOP853]
+   eps 0.0001, x = +0.01: J = -2.369768171938e-07, s = -0.23697684479, ||R||_F = 1.44452170303, t x^3 s = -2.369770817664e-07 [DOP853]
+   eps 0.0001, x = +0.02: J = -1.461942597904e-06, s = -0.182741395882, ||R||_F = 1.37542196977, t x^3 s = -1.461942862507e-06 [DOP853]
+   eps 0.0001, x = +0.05: J = -2.494791634486e-06, s = -0.0199558407164, ||R||_F = 1.02707274675, t x^3 s = -2.494791899557e-06 [DOP853]
+   eps 0.0001, x = +0.1: J = -2.419427333620e-06, s = -0.00241701062562, ||R||_F = 1.02291116901, t x^3 s = -2.419427636250e-06 [DOP853]
+   nicht erreichte Ausgabepunkte: keine; |x| = 0,05 auf beiden Seiten: True
+   a1 (Vorzeichen): PASS
+   a2 (eps 1e-4 gegen 1e-5, Schwelle 1e-5): größter rel. Unterschied 9.800e-03; je x: -0.01: 3.17e-05, +0.01: 3.95e-05, -0.02: 5.66e-05, +0.02: 5.71e-05, -0.05: 9.80e-03, +0.05: 9.15e-04, -0.1: 1.15e-03, +0.1: 4.54e-03 -> FAIL
+   a3 (Rest von (S), Schwelle 1e-6): eps 0.0001: 30 Punkte, (du/dt, dH/dt, dP/dt) = 2.98e-06, 1.86e-06, 5.36e-12; eps 1e-05: 30 Punkte, (du/dt, dH/dt, dP/dt) = 3.55e-09, 2.22e-09, 2.56e-14 -> FAIL
+   a4 eps 0.0001: (S) fertig bis t - T = -1.000e-06, 3653 Schritte; t - T = -1e-05: rel. 1.643e-04 (J aus (S) 2.0212381896e-06, regularisiert 2.0215704103e-06), t - T = -1e-06: rel. 5.234e-03 (J aus (S) 2.6042879713e-07, regularisiert 2.6179914548e-07) [Bericht]
+   a4 eps 1e-05: (S) fertig bis t - T = -1.000e-06, 3654 Schritte; t - T = -1e-05: rel. 8.732e-07 (J aus (S) 2.0214318586e-06, regularisiert 2.0214336237e-06), t - T = -1e-06: rel. 2.779e-05 (J aus (S) 2.6178356223e-07, regularisiert 2.6179083720e-07) -> PASS (Schwelle 1e-2 bei -1e-5)
+   Urteil Fall n16/3: nicht erfüllt
+
+-- Teil a Urteil: n3/1: nicht erfüllt, n3/2: nicht erfüllt, n3/3: nicht erfüllt, n16/1: nicht erfüllt, n16/2: nicht erfüllt, n16/3: nicht erfüllt
+-- Kriterium a gesamt: nicht erfüllt
+
+-- Werte für die Wolfram-Gegenprobe (n3, Datensätze 1 und 2; J = Tr u^+Cu, eps = 1e-5) --
+  M (n3) = [1,1] = (0.080335559594173989, 0); [1,2] = (0.072794824883643583, 0.0061127136957421285); [1,3] = (-0.0083869990240857187, 0.10655837947262609); [2,2] = (-0.082290334181481267, 0); [2,3] = (0.11221109106703572, -0.062447257113704274); [3,3] = (-0.13959488169552906, 0)
+  Datensatz 1: j_T = -0.16965880044177176
+    u_T = [1,1] = (0.27431274459774929, 0.59392802653338728); [1,2] = (-0.13787921115976501, 0.54369979304366534); [2,1] = (0.43285195756520711, -0.38954736993316047); [2,2] = (0.3956402457511945, -0.13829163604262118); [3,1] = (-0.62892299418452691, -0.27494725023612632); [3,2] = (-0.51615899522937247, -0.071118865244918186)
+    H_T = [1,1] = (-0.64879062697339895, 0); [1,2] = (0.052372194161536795, 0.079706429920139626); [1,3] = (0.20602521214449401, -0.35086956278783754); [2,2] = (0.16151713545540439, 0); [2,3] = (-0.11054692632270856, -0.076992529535481913); [3,3] = (-0.10027573076476283, 0)
+n3d1_J_xm001 = 6.709082761569007e-09
+n3d1_J_xp001 = -1.460486497295577e-07
+n3d1_J_xm002 = 6.873786533023729e-09
+n3d1_J_xp002 = -1.238530431407758e-07
+n3d1_J_xp005 = -1.186319216889276e-07
+  Datensatz 2: j_T = -0.11067794726307627
+    u_T = [1,1] = (0.30616785725011419, -0.12536308565380974); [1,2] = (-0.23642620051082139, -0.6449338032077756); [2,1] = (0.55175552603944988, 0.085863476849005041); [2,2] = (0.72463444627587748, 0.022693267001086675); [3,1] = (-0.35486113161454153, -0.19291516646954354); [3,2] = (0.64657540002260738, 0.0094438745586942988)
+    H_T = [1,1] = (-0.382501237547892, 0); [1,2] = (-0.24167234614045838, -0.20367354706005425); [1,3] = (0.24780016408592812, -0.3316510219878947); [2,2] = (0.20315196117406711, 0); [2,3] = (0.14665134238657546, 0.34754413092523279); [3,3] = (-0.085875290580344738, 0)
+n3d2_J_xm001 = -3.093697583497072e-02
+n3d2_J_xp001 = -1.957567627997037e-07
+n3d2_J_xm002 = -7.488920790072301e-02
+n3d2_J_xp002 = -3.602924458778745e-07
+n3d2_J_xm005 = -1.077863522305083e-01
+n3d2_J_xp005 = -3.553596253924596e-07
+
+Teil a Laufzeit 1990 s Wanduhr
+
+################ Teil d: s = x^-3 int_0^x xi^2 phi dxi, R = x^-3 int_0^x xi^2 psi dxi gegen die integrierte Lösung (Bericht ohne Wertung) ################
+Freier Speicher: 16.1 von 16.5 GB; 4 Kerne; Last 2.92
+Lösung mit eps = 1e-5 (Taylor-Start; für q = 1/3 und q = 1 ist Y'(0) = 0). Integral: zusammengesetzte Gauss-Legendre-Quadratur (8 Knoten je Stück, 4 Stücke je Teilintervall; zum Vergleich 2)
+ab |x| = eps über die Zustände an den Knoten; je Richtung eine DOP853-Integration (Zeitgrenze 100 s); Anteil von 0 bis eps aus dem Taylor-Start, x^3 (s0 + s1 x) bzw. x^3 (R0 + x R1) bei |x| = eps.
+  n3, q = 1.667, Datensatz 1:
+     x = -0.02: s = -0.000859239347152; rel. Abweichung s 1.40e+02, R 1.97e-01 (halbe Stückzahl: 1.45e+02, 5.77e-01); Anteil 0..eps relativ zu s: 2.5e-08
+     x = +0.02: s = -0.0154815066157; rel. Abweichung s 6.96e+00, R 1.99e-01 (halbe Stückzahl: 7.49e+00, 3.90e-01); Anteil 0..eps relativ zu s: 1.4e-09
+     x = +0.05: s = -0.00094893638102; rel. Abweichung s 9.75e+00, R 6.76e-02 (halbe Stückzahl: 1.56e+02, 3.08e-01); Anteil 0..eps relativ zu s: 1.4e-09
+     nicht erreicht: [-0.05]
+  n3, q = 1.667, Datensatz 2:
+     x = +0.02: s = -0.0450361954755; rel. Abweichung s 4.36e-03, R 2.15e-03 (halbe Stückzahl: 6.75e-02, 2.21e-02); Anteil 0..eps relativ zu s: 3.1e-10
+     x = +0.05: s = -0.00284252173206; rel. Abweichung s 3.93e+01, R 7.27e-02 (halbe Stückzahl: 4.96e+01, 1.09e-01); Anteil 0..eps relativ zu s: 3.1e-10
+     nicht erreicht: [-0.02, -0.05]
+  n3, q = 1.667, Datensatz 3:
+     x = -0.05: s = -0.0681317604851; rel. Abweichung s 2.70e-06, R 2.11e-06 (halbe Stückzahl: 1.66e-03, 3.54e-04); Anteil 0..eps relativ zu s: 1.0e-11
+     x = -0.02: s = -0.301123411357; rel. Abweichung s 1.15e-06, R 1.11e-06 (halbe Stückzahl: 1.05e-04, 7.20e-05); Anteil 0..eps relativ zu s: 3.7e-11
+     nicht erreicht: [0.02, 0.05]
+  n16, q = 1.667, Datensatz 1:
+     x = -0.05: s = -0.379308811681; rel. Abweichung s 1.46e-16, R 3.95e-16 (halbe Stückzahl: 0.00e+00, 3.77e-16); Anteil 0..eps relativ zu s: 4.8e-12
+     x = -0.02: s = -0.357240050483; rel. Abweichung s 1.55e-16, R 3.36e-16 (halbe Stückzahl: 1.55e-16, 2.83e-16); Anteil 0..eps relativ zu s: 8.0e-11
+     x = +0.02: s = -0.000951599862418; rel. Abweichung s 6.52e+01, R 2.73e-01 (halbe Stückzahl: 1.02e+02, 2.35e-01); Anteil 0..eps relativ zu s: 3.0e-08
+     nicht erreicht: [0.05]
+  n16, q = 1.667, Datensatz 2:
+     x = -0.05: s = -0.385745865375; rel. Abweichung s 5.76e-16, R 3.82e-16 (halbe Stückzahl: 1.44e-16, 3.27e-16); Anteil 0..eps relativ zu s: 2.0e-12
+     x = -0.02: s = -0.345863227123; rel. Abweichung s 8.03e-16, R 3.00e-16 (halbe Stückzahl: 1.93e-15, 1.63e-15); Anteil 0..eps relativ zu s: 3.5e-11
+     nicht erreicht: [0.02, 0.05]
+  n16, q = 1.667, Datensatz 3:
+     x = -0.05: s = -0.0139385441646; rel. Abweichung s 2.41e+00, R 5.89e-02 (halbe Stückzahl: 7.99e-01, 1.18e-01); Anteil 0..eps relativ zu s: 1.5e-10
+     x = -0.02: s = -0.215912139076; rel. Abweichung s 1.29e-16, R 3.46e-16 (halbe Stückzahl: 2.57e-16, 3.63e-16); Anteil 0..eps relativ zu s: 1.5e-10
+     x = +0.02: s = -0.182730925917; rel. Abweichung s 1.52e-16, R 3.76e-16 (halbe Stückzahl: 1.52e-16, 4.20e-16); Anteil 0..eps relativ zu s: 1.8e-10
+     x = +0.05: s = -0.0199375886879; rel. Abweichung s 5.62e-01, R 6.30e-02 (halbe Stückzahl: 1.25e+00, 1.67e-01); Anteil 0..eps relativ zu s: 1.1e-10
+  n3, q = 0.3333, Datensatz 1:
+     x = -0.05: s = -0.0698058030133; rel. Abweichung s 1.99e-16, R 4.43e-16 (halbe Stückzahl: 3.98e-16, 3.52e-16); Anteil 0..eps relativ zu s: 8.0e-12
+     x = -0.02: s = -0.0697986012397; rel. Abweichung s 1.99e-16, R 4.11e-16 (halbe Stückzahl: 1.99e-16, 2.75e-16); Anteil 0..eps relativ zu s: 1.2e-10
+     x = +0.02: s = -0.0697976161731; rel. Abweichung s 1.99e-16, R 2.64e-16 (halbe Stückzahl: 3.98e-16, 2.89e-16); Anteil 0..eps relativ zu s: 1.3e-10
+     x = +0.05: s = -0.0697904150528; rel. Abweichung s 3.98e-16, R 4.36e-16 (halbe Stückzahl: 0.00e+00, 3.07e-16); Anteil 0..eps relativ zu s: 8.0e-12
+  n3, q = 1, Datensatz 1:
+     x = -0.05: s = -0.0182471549053; rel. Abweichung s 1.90e-16, R 1.77e-16 (halbe Stückzahl: 0.00e+00, 4.75e-16); Anteil 0..eps relativ zu s: 7.2e-12
+     x = -0.02: s = -0.0165213899465; rel. Abweichung s 0.00e+00, R 2.49e-16 (halbe Stückzahl: 0.00e+00, 3.44e-16); Anteil 0..eps relativ zu s: 1.2e-10
+     x = +0.02: s = -0.0161960368569; rel. Abweichung s 1.07e-15, R 4.06e-16 (halbe Stückzahl: 1.50e-15, 3.36e-16); Anteil 0..eps relativ zu s: 1.3e-10
+     x = +0.05: s = -0.012810907132; rel. Abweichung s 0.00e+00, R 2.50e-16 (halbe Stückzahl: 1.35e-16, 2.82e-16); Anteil 0..eps relativ zu s: 1.0e-11
+-- Teil d: größte rel. Abweichung an den erreichten Punkten: s 1.40e+02, R 2.73e-01
+Teil d Laufzeit 220 s Wanduhr
+
+################ [NACHTRÄGLICH, nicht Teil des Urteils] ################
+Freier Speicher: 16.1 von 16.5 GB; 4 Kerne; Last 1.19
+-- (N1) Zwangsbedingung J(u) = t x^3 s an den Ausgabepunkten aus Teil a: größter relativer Unterschied |J/(t x^3 s) - 1| je Integrator --
+   n3/1: DOP853: 2.81e-05
+   n3/2: Radau: 9.01e+04, DOP853: 8.31e-07
+   n3/3: DOP853: 1.06e-06
+   n16/1: DOP853: 3.18e-05
+   n16/2: DOP853: 3.76e-07, Radau: 4.55e+05
+   n16/3: DOP853: 1.12e-06
+-- (N2) J-Verletzungen (a1) nach Integrator --
+   n3/2: 0.0001|-0.01 [Radau, t x^3 s hat das richtige Vorzeichen], 0.0001|-0.02 [Radau, t x^3 s hat das richtige Vorzeichen], 0.0001|-0.05 [Radau, t x^3 s hat das richtige Vorzeichen], 0.0001|-0.1 [Radau, t x^3 s hat das richtige Vorzeichen], 1e-05|-0.01 [Radau, t x^3 s hat das richtige Vorzeichen], 1e-05|-0.02 [Radau, t x^3 s hat das richtige Vorzeichen], 1e-05|-0.05 [Radau, t x^3 s hat das richtige Vorzeichen]
+   n16/2: 0.0001|+0.01 [Radau, t x^3 s hat das richtige Vorzeichen], 0.0001|+0.02 [Radau, t x^3 s hat das richtige Vorzeichen], 0.0001|+0.05 [Radau, t x^3 s hat das richtige Vorzeichen], 1e-05|+0.01 [Radau, t x^3 s hat das richtige Vorzeichen], 1e-05|+0.02 [Radau, t x^3 s hat das richtige Vorzeichen], 1e-05|+0.05 [Radau, t x^3 s hat das richtige Vorzeichen]
+-- (N3) a1 bis a4 nur mit DOP853-Punkten: größter a2-Unterschied, an dem beide eps mit DOP853 gerechnet sind --
+   n3/1: 5 Punkte, größter rel. Unterschied 3.830e-02
+   n3/2: 4 Punkte, größter rel. Unterschied 9.678e-03
+   n3/3: 4 Punkte, größter rel. Unterschied 3.653e-02
+   n16/1: 6 Punkte, größter rel. Unterschied 8.137e-02
+   n16/2: 4 Punkte, größter rel. Unterschied 2.848e-03
+   n16/3: 8 Punkte, größter rel. Unterschied 9.800e-03
+-- (N4) dieselbe Startvorschrift mit eps = 1e-6, 1e-7, 1e-8 (DOP853 wie oben, Zeitgrenze 60 s): rel. Unterschied von J zwischen aufeinanderfolgenden eps an |x| = 0,01 / 0,02 --
+   n3/1, x < 0: 1e-05/1e-06: 7.68e-03 / 5.77e-04; 1e-06/1e-07: 7.74e-05 / 4.97e-04; 1e-07/1e-08: 7.72e-07 / 8.15e-06; Vorzeichen richtig an 8 erreichten Werten: True
+   n3/1, x > 0: 1e-05/1e-06: 1.27e-06 / 9.93e-05; 1e-06/1e-07: 1.29e-08 / 1.01e-06; 1e-07/1e-08: 3.61e-09 / 9.41e-09; Vorzeichen richtig an 8 erreichten Werten: True
+   n3/2, x < 0: 1e-05/1e-06: - / -; 1e-06/1e-07: - / -; 1e-07/1e-08: - / -; Vorzeichen richtig an 0 erreichten Werten: -
+   n3/2, x > 0: 1e-05/1e-06: 1.48e-05 / 9.80e-05; 1e-06/1e-07: 1.50e-07 / 9.85e-07; 1e-07/1e-08: 7.09e-11 / 9.17e-09; Vorzeichen richtig an 8 erreichten Werten: True
+   n3/3, x < 0: 1e-05/1e-06: 4.98e-04 / 7.07e-06; 1e-06/1e-07: 5.15e-06 / 6.25e-08; 1e-07/1e-08: 5.07e-08 / 4.84e-10; Vorzeichen richtig an 8 erreichten Werten: True
+   n3/3, x > 0: 1e-05/1e-06: - / -; 1e-06/1e-07: - / -; 1e-07/1e-08: - / -; Vorzeichen richtig an 0 erreichten Werten: -
+   n16/1, x < 0: 1e-05/1e-06: 5.08e-07 / 3.85e-07; 1e-06/1e-07: 4.97e-09 / 3.84e-09; 1e-07/1e-08: 8.09e-10 / 1.19e-10; Vorzeichen richtig an 8 erreichten Werten: True
+   n16/1, x > 0: 1e-05/1e-06: 1.89e-05 / 1.59e-04; 1e-06/1e-07: 1.21e-07 / 1.98e-04; 1e-07/1e-08: 1.69e-07 / 4.27e-06; Vorzeichen richtig an 8 erreichten Werten: True
+   n16/2, x < 0: 1e-05/1e-06: 2.97e-05 / 2.78e-05; 1e-06/1e-07: 2.98e-07 / 2.80e-07; 1e-07/1e-08: 3.43e-09 / 2.86e-09; Vorzeichen richtig an 8 erreichten Werten: True
+   n16/2, x > 0: 1e-05/1e-06: - / -; 1e-06/1e-07: - / -; 1e-07/1e-08: - / -; Vorzeichen richtig an 0 erreichten Werten: -
+   n16/3, x < 0: 1e-05/1e-06: 3.27e-07 / 5.71e-07; 1e-06/1e-07: 3.07e-09 / 5.73e-09; 1e-07/1e-08: 1.59e-10 / 8.64e-11; Vorzeichen richtig an 8 erreichten Werten: True
+   n16/3, x > 0: 1e-05/1e-06: 4.07e-07 / 5.77e-07; 1e-06/1e-07: 3.60e-09 / 5.73e-09; 1e-07/1e-08: 8.64e-10 / 2.56e-10; Vorzeichen richtig an 8 erreichten Werten: True
+-- (N5) Teil d, wo die Quadratur nicht konvergiert: n3/1 bei x = +0,02 mit mehr Quadraturstücken je Teilintervall (rel. Abweichung s / R) --
+   4 Stücke: 6.96e+00 / 1.99e-01
+   64 Stücke: 1.30e-01 / 3.09e-03
+   512 Stücke: 1.88e-10 / 2.94e-11
+   2048 Stücke: 4.55e-14 / 5.18e-15
+Nachträglicher Teil Laufzeit 272 s Wanduhr
+
+-- Nach dem Lauf ergänzt (dieselben Zahlen aus k934_daten.json): Werte für die Wolfram-Gegenprobe, n3, Datensatz 3 (J = Tr u^+Cu, eps = 1e-5) --
+n3d3_J_xm001 = 1.093826000123088e-07
+n3d3_J_xm002 = 2.408968018813296e-06
+n3d3_J_xm005 = 8.515405501424711e-06

@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 25.12.2026 · H659 (k934), Runde v5-r174 · Claude-Thread
+
+- **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Sätze 5 und 6, Beweis und Urteil; zwei Claude-Opus-Instanzen als Gegenleser; Rechnung und Gegenprobe kleineres Modell (Claude Sonnet, Subagent); Buchführung Claude Sonnet 5.6 (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** H659 (Wahl des Autors: „OP5: Lücken des Satzes schließen“) **widerlegt nach Wortlaut der Vorab-Regel** (a nicht erfüllt; b erfüllt; c über den Zweig Gegenbeispiel erfüllt). In der Sache ist **kein Satz widerlegt**: a scheitert an der Numerik für s = +1. Sätze 5 und 6 zweifach gegengelesen (Modell-Instanzen, **kein Mensch**); Satz 7 (zweite, tangentiale Ausnahmefamilie) von beiden Gegenlesern unabhängig hergeleitet, im Repo nur als Skizze. Teilweise blind. Vorab 1b93d67, Beweis a9262ed. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, **OP5 bleibt offen**, OP1–OP5 offen.
+- **Einschränkungen:** Satz 6′ nur von einem Gegenleser; Skripte der Gegenleser nicht im Repo; Wolfram 6 von 6 Wertepaaren, nur Lesart n3; Rechenbudget überschritten.
+- **Buchführung:** Bild `k934_bild.png`, Runde v5-r174 (`sec:v5-r174-compensator-barrier-gaps`), Ordner `notes/research/v5_r174_sperre_luecken/`, Seed-Liste, `notes/agents/stand.md`, Wiki. QAM-Akte und Quittung unter `notes/research/sperre_luecken_h659/qam/` (Akte 9F3319DE, Quittung 3d50ad76bcde9021): Status `continue` (betrifft den Wertevergleich und die Akte, nicht das Urteil), `verify` ok. Zweig `claude/project-thread-2qz5lb`, ohne Pull Request. Artikel nicht nachgezogen (Stand v5.16.0), keine Veröffentlichung.
+- **Zuletzt vergeben:** H659, k934, v5-r174; v5-r173 im parallelen Thread (`claude/project-thread-eqz6be`). **Nächste freie Nummern:** H660, k935, v5-r175 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** Pull Request und Merge (Konflikte mit dem v5-r173-Zweig in den angehängten Dateien möglich); OP-Register #17 und OP5-Issue nachziehen.
+
 ## 25.12.2026 · H654 (k929), Runde v5-r171 · Claude-Thread
 
 - **Modell:** Claude Fable 5.2 (claude.ai Cloud-Thread) für Hypothese, Sätze, Beweis und Urteil; zwei Claude-Opus-Instanzen als Gegenleser; Rechnung, Gegenprobe und Buchführung Claude Sonnet (Subagent); Bestandssuche Claude Haiku (Subagent). Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
