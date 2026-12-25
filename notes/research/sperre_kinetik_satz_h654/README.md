@@ -11,7 +11,7 @@ H652 und H653 fanden in allen gerechneten Läufen, dass J = tr u†Cu nie null e
 
 Die Kriterien c (Bilanzschwelle) und d (Ausnahmelösungen) scheitern an Schwellen und Vorgaben der Vorab-Notiz; eine Verletzung der Sätze wurde nicht gefunden. In c keine Verletzung der Ungleichungen in den ausgewerteten Läufen. Ein Wolfram-Wertepaar ist FAIL (bleibt stehen). Keine Expansion, kein Wert für Λ.
 
-QAM-Akte A7E24541, Quittung 844f9141d7ac4531: Status `guard` (FAIL `s0_J_xm04`; das Werkzeug kennt die Urteilsklasse „nicht entschieden“ nicht).
+QAM-Akte und Quittung (Kennungen in `qam/`, nach dem Nachtrag neu erzeugt): Status `guard` (FAIL `s0_J_xm04`; das Werkzeug kennt die Urteilsklasse „nicht entschieden“ nicht).
 
 ## Dateien
 
