@@ -1,0 +1,44 @@
+Ausgaben der Wolfram-Gegenprobe k928b. VON HAND aus den Antworten des Wolfram-Evaluators übertragen (Werte unverändert).
+Meldungen Symbol::undefined2 (neue globale Symbole) und General::messages sind weggelassen; die übrigen Meldungen stehen unten.
+
+== Block 1a (Teil a-i symbolisch) ==
+{L, rho, p, n^2, a-Exponent, p_mittel/rho}
+n_mu fest: {(a2*a3*hd^2*kc^2)/(2*a1*nn), (hd^2*kc^2)/(2*a1^2*nn^2), {-1/2*(hd^2*kc^2)/(a1^2*nn^2), (hd^2*kc^2)/(2*a1^2*nn^2), (hd^2*kc^2)/(2*a1^2*nn^2)}, a1^(-2) - nn^(-2), 1, 1/3}
+n^mu fest: {(a1^3*a2*a3*hd^2*kc^2)/(2*nn), (a1^2*hd^2*kc^2)/(2*nn^2), {(3*a1^2*hd^2*kc^2)/(2*nn^2), (a1^2*hd^2*kc^2)/(2*nn^2), (a1^2*hd^2*kc^2)/(2*nn^2)}, a1^2 - nn^2, 5, 5/3}
+Rahmen fest: {(a1*a2*a3*hd^2*kc^2)/(2*nn), (hd^2*kc^2)/(2*nn^2), {(hd^2*kc^2)/(2*nn^2), (hd^2*kc^2)/(2*nn^2), (hd^2*kc^2)/(2*nn^2)}, 0, 3, 1}
+Reste (L, rho, p, Exponent-(3+2s), Mittel-(1+2s/3)): {{0, 0, {0, 0, 0}, 0, 0}, {0, 0, {0, 0, 0}, 0, 0}, {0, 0, {0, 0, 0}, 0, 0}}
+
+== Block 1b (Teil a-ii, a-iii symbolisch, s symbolisch) ==
+H-Gl Rest = {0, 0, 0, 0}
+Sonde Rest = {0, 0}
+a-Gl Rest g (auf J = a^3 X0) = 0
+N-Gl Rest = 0
+Bilanz Rest (auf J = a^3 t) = 0
+g(s=-1, N=1) = (kap^(-1) + lam*t^2*((l1 - h1[t])^2 + (l2 - h2[t])^2 + 2*(lx^2 + ly^2 - 2*lx*x[t] + x[t]^2 - 2*ly*y[t] + y[t]^2)) - (mu*t^2*(Derivative[1][h1][t]^2 + Derivative[1][h2][t]^2 + 2*(Derivative[1][x][t]^2 + Derivative[1][y][t]^2)))/(6*a[t]^2))/t^3
+Die Konsistenzgleichung q' - 3 r b0 = a^3 f wurde in Wolfram nicht geprüft (nur SymPy).
+
+== Block 2 (NDSolve, s = -1; A = (lambda_H, mu) = (1/2, 1), B = (5, 1); ExplicitRungeKutta 8, PrecisionGoal 11, AccuracyGoal 13) ==
+Meldung in mehreren A/B-Läufen: CompiledFunction::cfne: Numerical error encountered; proceeding with uncompiled evaluation.
+P0_A_J06 = 0.01085284670399751
+P0_A_J1 = 0.010208699764448137
+P0_A_J2 = 0.013614329188540391
+P0_B_J06 = 0.013801529088986396
+P0_B_J1 = 0.013981983632535316
+P0_B_J2 = 0.013313305949829749
+P1_A_J06 = 0.013406292099050166
+P1_A_J1 = 0.010665676807546407
+P1_A_J2 = 0.011658355758432406
+P1_B_J06 = 0.013349841577539101
+P1_B_J1 = 0.011910440920251475
+P1_B_J2 = 0.011459564565130994
+P2_A_J06 = 0.010562817563482128
+P2_A_J1 = 0.013133657033450206
+P2_A_J2 = 0.009324482330254489
+P2_B_J06 = 0.01285950658752508
+P2_B_J1 = 0.01031787290353567
+P2_B_J2 = 0.01142282087977123
+
+== Toleranzkontrolle (P0_A, PrecisionGoal 12) ==
+KONV_P0_A_J06 = 0.010852846690480674
+KONV_P0_A_J1 = 0.010208699696258287
+KONV_P0_A_J2 = 0.013614327943747498

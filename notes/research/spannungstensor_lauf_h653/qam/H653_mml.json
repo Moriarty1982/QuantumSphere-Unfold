@@ -1,0 +1,307 @@
+{
+ "id": "htest_h653",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H653",
+  "files": [
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md",
+    "role": "ergebnis",
+    "sha256": "d1ab52b025a6b8d0aa24e2ca3b366aa61c2e51aa6bb99ba691aa6be9ca048129"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/Vorab_H653_Spannungstensor_Lauf.md",
+    "role": "vorab",
+    "sha256": "46e42a8690385c1bc17297af02539ea1849bf3766973e9b698e65521e700b28f"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_bild.py",
+    "role": "script",
+    "sha256": "09d9716223ece43a6a295544ae8a4cf0bb02f203b17d8a7c65937ac8ca7840ae"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_daten.json",
+    "role": "output",
+    "sha256": "91ca65129fdca7721c6db7ba85160b23d690ee01f90e48f982332ed37a7a0346"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+    "role": "output",
+    "sha256": "b3d089f0b3baf74026cb2900debfaaddcd1cbadf4207b12b158fb652df864bf0"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_spannungstensor_lauf.py",
+    "role": "script",
+    "sha256": "535cd7e91e36434bf3fa30b383b36825b8840f0fbbd654c2c9c6adf05c1b8242"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e737c665fac2e557a1ad0ad711681f7ca670925938fca38bb75dfeeb1ce36d6e"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b1496aaf1e8de7f7e08be02b897d572d7a9a990f9d32f1ca5195084689d4c759"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/vergleich.json",
+    "role": "output",
+    "sha256": "ceefcef382fc93f4243006e64aaefefbcd4b1c8ee64506611f9997c19723c39b"
+   }
+  ],
+  "compare": [
+   {
+    "name": "P0_A_J06",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P0_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P0_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P0_A_J1",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P0_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P0_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P0_A_J2",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P0_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P0_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P0_B_J06",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P0_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P0_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P0_B_J1",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P0_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P0_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P0_B_J2",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P0_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P0_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P1_A_J06",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P1_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P1_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P1_A_J1",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P1_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P1_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P1_A_J2",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P1_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P1_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P1_B_J06",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P1_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P1_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P1_B_J1",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P1_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P1_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P1_B_J2",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P1_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P1_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P2_A_J06",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P2_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P2_A_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P2_A_J1",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P2_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P2_A_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P2_A_J2",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P2_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P2_A_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P2_B_J06",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P2_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P2_B_J06 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P2_B_J1",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P2_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P2_B_J1 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "P2_B_J2",
+    "main": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+     "pattern": "(?m)^P2_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+     "pattern": "(?m)^P2_B_J2 = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md": "1b97f8b",
+    "notes/research/spannungstensor_lauf_h653/Vorab_H653_Spannungstensor_Lauf.md": "1a0ff7b",
+    "notes/research/spannungstensor_lauf_h653/k928_bild.py": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928_daten.json": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928_out.txt": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928_spannungstensor_lauf.py": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928b_gegenprobe.wl": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928b_out.txt": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/vergleich.json": "dcf8da7"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}

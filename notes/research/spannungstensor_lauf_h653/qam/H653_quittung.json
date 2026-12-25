@@ -1,0 +1,287 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "e51843a97780d5f27da486f8bf53c0c60a5ffcd7bad2dd6288889844a2dcc210c7502efe73075dcf07296a8177d5ad32afb657a25f181e9e7d8874c09c0c7b1f",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H653",
+  "files": [
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md",
+    "role": "ergebnis",
+    "sha256": "d1ab52b025a6b8d0aa24e2ca3b366aa61c2e51aa6bb99ba691aa6be9ca048129",
+    "found": "d1ab52b025a6b8d0aa24e2ca3b366aa61c2e51aa6bb99ba691aa6be9ca048129"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/Vorab_H653_Spannungstensor_Lauf.md",
+    "role": "vorab",
+    "sha256": "46e42a8690385c1bc17297af02539ea1849bf3766973e9b698e65521e700b28f",
+    "found": "46e42a8690385c1bc17297af02539ea1849bf3766973e9b698e65521e700b28f"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_bild.py",
+    "role": "script",
+    "sha256": "09d9716223ece43a6a295544ae8a4cf0bb02f203b17d8a7c65937ac8ca7840ae",
+    "found": "09d9716223ece43a6a295544ae8a4cf0bb02f203b17d8a7c65937ac8ca7840ae"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_daten.json",
+    "role": "output",
+    "sha256": "91ca65129fdca7721c6db7ba85160b23d690ee01f90e48f982332ed37a7a0346",
+    "found": "91ca65129fdca7721c6db7ba85160b23d690ee01f90e48f982332ed37a7a0346"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_out.txt",
+    "role": "output",
+    "sha256": "b3d089f0b3baf74026cb2900debfaaddcd1cbadf4207b12b158fb652df864bf0",
+    "found": "b3d089f0b3baf74026cb2900debfaaddcd1cbadf4207b12b158fb652df864bf0"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928_spannungstensor_lauf.py",
+    "role": "script",
+    "sha256": "535cd7e91e36434bf3fa30b383b36825b8840f0fbbd654c2c9c6adf05c1b8242",
+    "found": "535cd7e91e36434bf3fa30b383b36825b8840f0fbbd654c2c9c6adf05c1b8242"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e737c665fac2e557a1ad0ad711681f7ca670925938fca38bb75dfeeb1ce36d6e",
+    "found": "e737c665fac2e557a1ad0ad711681f7ca670925938fca38bb75dfeeb1ce36d6e"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/k928b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b1496aaf1e8de7f7e08be02b897d572d7a9a990f9d32f1ca5195084689d4c759",
+    "found": "b1496aaf1e8de7f7e08be02b897d572d7a9a990f9d32f1ca5195084689d4c759"
+   },
+   {
+    "path": "notes/research/spannungstensor_lauf_h653/vergleich.json",
+    "role": "output",
+    "sha256": "ceefcef382fc93f4243006e64aaefefbcd4b1c8ee64506611f9997c19723c39b",
+    "found": "ceefcef382fc93f4243006e64aaefefbcd4b1c8ee64506611f9997c19723c39b"
+   }
+  ],
+  "verdict": {
+   "line": "Trägt teilweise nach Wortlaut der Vorab-Regel (a und b erfüllt, d nicht erfüllt). In den gerechneten Läufen hängt die",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md",
+   "blind": "partial",
+   "not_blind": [
+    "Kriterium a (Lagrange-Funktionen",
+    "Drücke und Gleichungen standen als Handrechnung in der Vorab-Notiz)",
+    "die Aussage „keine Expansion“ (a³ = J/t mit beschränktem J gilt für jedes s)",
+    "die Fundstelle Z. 353–357 zu Kriterium d (aus der Vorwissen-Prüfung bekannt)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "P0_A_J06",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.085284668960e-02",
+    "cross": "0.01085284670399751",
+    "difference": "1.440E-11",
+    "agree": true
+   },
+   {
+    "name": "P0_A_J1",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.020869969513e-02",
+    "cross": "0.010208699764448137",
+    "difference": "6.932E-11",
+    "agree": true
+   },
+   {
+    "name": "P0_A_J2",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.361432796433e-02",
+    "cross": "0.013614329188540391",
+    "difference": "1.224E-9",
+    "agree": true
+   },
+   {
+    "name": "P0_B_J06",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.380152908858e-02",
+    "cross": "0.013801529088986396",
+    "difference": "4.064E-13",
+    "agree": true
+   },
+   {
+    "name": "P0_B_J1",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.398198362844e-02",
+    "cross": "0.013981983632535316",
+    "difference": "4.095E-12",
+    "agree": true
+   },
+   {
+    "name": "P0_B_J2",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.331330593423e-02",
+    "cross": "0.013313305949829749",
+    "difference": "1.560E-11",
+    "agree": true
+   },
+   {
+    "name": "P1_A_J06",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.340629208415e-02",
+    "cross": "0.013406292099050166",
+    "difference": "1.490E-11",
+    "agree": true
+   },
+   {
+    "name": "P1_A_J1",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.066567673383e-02",
+    "cross": "0.010665676807546407",
+    "difference": "7.372E-11",
+    "agree": true
+   },
+   {
+    "name": "P1_A_J2",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.165835445347e-02",
+    "cross": "0.011658355758432406",
+    "difference": "1.305E-9",
+    "agree": true
+   },
+   {
+    "name": "P1_B_J06",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.334984157712e-02",
+    "cross": "0.013349841577539101",
+    "difference": "4.191E-13",
+    "agree": true
+   },
+   {
+    "name": "P1_B_J1",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.191044091600e-02",
+    "cross": "0.011910440920251475",
+    "difference": "4.251E-12",
+    "agree": true
+   },
+   {
+    "name": "P1_B_J2",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.145956456336e-02",
+    "cross": "0.011459564565130994",
+    "difference": "1.771E-12",
+    "agree": true
+   },
+   {
+    "name": "P2_A_J06",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.056281754789e-02",
+    "cross": "0.010562817563482128",
+    "difference": "1.559E-11",
+    "agree": true
+   },
+   {
+    "name": "P2_A_J1",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.313365695822e-02",
+    "cross": "0.013133657033450206",
+    "difference": "7.523E-11",
+    "agree": true
+   },
+   {
+    "name": "P2_A_J2",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "9.324482698629e-03",
+    "cross": "0.009324482330254489",
+    "difference": "3.684E-10",
+    "agree": true
+   },
+   {
+    "name": "P2_B_J06",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.285950658709e-02",
+    "cross": "0.01285950658752508",
+    "difference": "4.351E-13",
+    "agree": true
+   },
+   {
+    "name": "P2_B_J1",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.031787289891e-02",
+    "cross": "0.01031787290353567",
+    "difference": "4.626E-12",
+    "agree": true
+   },
+   {
+    "name": "P2_B_J2",
+    "rel": "0.000001",
+    "abs": "1E-12",
+    "main": "1.142282086086e-02",
+    "cross": "0.01142282087977123",
+    "difference": "1.891E-11",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/spannungstensor_lauf_h653/Ergebnis_H653_Spannungstensor_Lauf.md": "1b97f8b",
+    "notes/research/spannungstensor_lauf_h653/Vorab_H653_Spannungstensor_Lauf.md": "1a0ff7b",
+    "notes/research/spannungstensor_lauf_h653/k928_bild.py": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928_daten.json": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928_out.txt": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928_spannungstensor_lauf.py": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928b_gegenprobe.wl": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/k928b_out.txt": "dcf8da7",
+    "notes/research/spannungstensor_lauf_h653/vergleich.json": "dcf8da7"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "bda1158773bd46f00ca5e02d7060636494cd7a388cab9397ba0f664a579044cea0bb8b547b48fb3754db561261689036dd2e439f4d62d210ae2bff36563300d6"
+}
