@@ -1,0 +1,484 @@
+{
+ "id": "htest_h657",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H657",
+  "files": [
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/Ergebnis_H657_Stufen_Grundkraefte.md",
+    "role": "ergebnis",
+    "sha256": "e1460424f9a672c600dd469279953375e7d89d90d2685af43d77638390eb4cd4"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/Vorab_H657_Stufen_Grundkraefte.md",
+    "role": "vorab",
+    "sha256": "8fbd0262e51ace3072a4b049d0c7aa273f846b8c07d16e0059c9a0a0270276f3"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+    "role": "output",
+    "sha256": "c3752222f11cf9a5b72fcd8a8fb98858fb3ad705a1810030006de6c0046b3afc"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932_stufen_grundkraefte.py",
+    "role": "script",
+    "sha256": "638eed68d9b543815d061e75d1dc45275edd88dde82b8eee22cecbfbc4007224"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e56f81d18f7bccf429718a03bdae1324895ad61ea0d81be8c8472b51f28ca0bf"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "53a5b4eacc178f9491d6a1a9653a02afb67be44fcdfa5c36a54b045ea47218cd"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/k932k_krypto_out.txt",
+    "role": "nachtrag",
+    "sha256": "a46ed633753bea9e67763799ad1a648c7db63c46cd84d12f938aaf89b07b4dcd"
+   },
+   {
+    "path": "notes/research/stufen_grundkraefte_h657/vergleich.json",
+    "role": "output",
+    "sha256": "2963e3e02b7dd689b77afc0dfc4670aa0b144d48e0abf8d8f0339292244ce0f8"
+   }
+  ],
+  "compare": [
+   {
+    "name": "der_R",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R2_der_R = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_der_R = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "links_R",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R5_linksmult_R = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_links_R = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "der_C",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R2_der_C = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_der_C = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "links_C",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R5_linksmult_C = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_links_C = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "der_H",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R2_der_H = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_der_H = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "links_H",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R5_linksmult_H = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_links_H = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "der_O",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R2_der_O = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_der_O = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "links_O",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R5_linksmult_O = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_links_O = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_e1_C",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R3_stab_e1_C = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_stab_e1_C = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_e1_H",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R3_stab_e1_H = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_stab_e1_H = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "stab_e1_O",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^a_R3_stab_e1_O = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_stab_e1_O = ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxR_dim",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxR_dim = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxR = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxR_plus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxR_killing_plus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxR = [0-9]+, plus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxR_minus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxR_killing_minus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxR = .*minus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxC_dim",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxC_dim = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxC = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxC_plus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxC_killing_plus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxC = [0-9]+, plus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxC_minus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxC_killing_minus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxC = .*minus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxH_dim",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxH_dim = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxH = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxH_plus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxH_killing_plus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxH = [0-9]+, plus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_RxH_minus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_RxH_killing_minus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_RxH = .*minus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_CxC_dim",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_CxC_dim = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_CxC = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_CxC_plus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_CxC_killing_plus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_CxC = [0-9]+, plus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_CxC_minus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_CxC_killing_minus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_CxC = .*minus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_CxH_dim",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_CxH_dim = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_CxH = ([0-9]+),"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_CxH_plus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_CxH_killing_plus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_CxH = [0-9]+, plus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "c_CxH_minus",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^c_CxH_killing_minus = ([0-9]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_c_CxH = .*minus ([0-9]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "d1_k1",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^d1_k1_rest_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_d1_k1_rest = ([0-9.]+)"
+    },
+    "rel": "1e-4",
+    "abs": "1e-4"
+   },
+   {
+    "name": "d1_k2",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^d1_k2_rest_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_d1_k2_rest = ([0-9.]+)"
+    },
+    "rel": "1e-4",
+    "abs": "1e-4"
+   },
+   {
+    "name": "d1_k3",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^d1_k3_rest_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_d1_k3_rest = ([0-9.]+)"
+    },
+    "rel": "1e-4",
+    "abs": "1e-4"
+   },
+   {
+    "name": "d2",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^d2_abstand_zu_alpha_G_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_d2_abstand_ln = ([0-9.]+)"
+    },
+    "rel": "1e-5",
+    "abs": "1e-3"
+   },
+   {
+    "name": "d3_1TeV",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^d3_1TeV: .*rest_k2_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_d3_1TeV_rest = ([0-9.]+)"
+    },
+    "rel": "1e-4",
+    "abs": "1e-4"
+   },
+   {
+    "name": "d3_1e16",
+    "main": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932_out.txt",
+     "pattern": "(?m)^d3_1e16GeV: .*rest_k2_ln = ([0-9.]+)$"
+    },
+    "cross": {
+     "path": "notes/research/stufen_grundkraefte_h657/k932b_out.txt",
+     "pattern": "(?m)^b_d3_1e16GeV_rest = ([0-9.]+)"
+    },
+    "rel": "1e-4",
+    "abs": "1e-4"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/stufen_grundkraefte_h657/Ergebnis_H657_Stufen_Grundkraefte.md": null,
+    "notes/research/stufen_grundkraefte_h657/Vorab_H657_Stufen_Grundkraefte.md": "98827a8f",
+    "notes/research/stufen_grundkraefte_h657/k932_out.txt": null,
+    "notes/research/stufen_grundkraefte_h657/k932_stufen_grundkraefte.py": null,
+    "notes/research/stufen_grundkraefte_h657/k932b_gegenprobe.wl": null,
+    "notes/research/stufen_grundkraefte_h657/k932b_out.txt": null,
+    "notes/research/stufen_grundkraefte_h657/k932k_krypto_out.txt": null,
+    "notes/research/stufen_grundkraefte_h657/vergleich.json": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
