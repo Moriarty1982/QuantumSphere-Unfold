@@ -322,3 +322,5 @@ Der [v4.9.0-Kandidatenbericht](https://github.com/Moriarty1982/QuantumSphere-Unf
 **Quellstand nach der Veröffentlichung (25.12.2026, v5-r170):** Die Companion-Runde v5-r170 (H653, Lauf mit dem Spannungstensor der Kompensator-Kinetik; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
 
 **Quellstand nach der Veröffentlichung (25.12.2026, v5-r172):** Die Companion-Runde v5-r172 (H655, Regel Sektor zu Faktor auf Stufe 5; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
+
+**Quellstand nach der Veröffentlichung (25.12.2026, v5-r171):** Die Companion-Runde v5-r171 (H654, Sperre mit Kompensator-Kinetik als bedingter Satz; keine neue Vorhersage, Register v5.16.0 unverändert) steht im Quelltext, ist nicht veröffentlicht und hat keine DOI; die Baseline bleibt v5.16.0 (10.5281/zenodo.25453434).
