@@ -1,0 +1,168 @@
+====================================================================================================
+H660 (k935): Zaehlregel aus Turm-Gewichten (OP1)
+====================================================================================================
+Freier Arbeitsspeicher vor dem Lauf (free -m):
+total        used        free      shared  buff/cache   available
+Mem:           16087         405       15559          16         357       15681
+Swap:              0           0           0
+Sorten T_n (H640) n = 4..8: [1, 2, 7, 111, 561431]
+Sorten T_n exakt bis n = 16; log2 T_16 = 8158.395487490624969641101
+  Naeherung log2 T_n, n = 12: Abweichung 0.0
+  Naeherung log2 T_n, n = 13: Abweichung 0.0
+  Naeherung log2 T_n, n = 14: Abweichung 0.0
+  Naeherung log2 T_n, n = 15: Abweichung 0.0
+  Naeherung log2 T_n, n = 16: Abweichung 0.0
+
+Kontrollen (zaehlen nicht):
+gamma_L = 1.864699764609372563527857
+beta_sym = 0.5494056409745289986679325
+K1 eta (Sum 2 e^(-2 eta k) = 1) = 0.5493061443340548456976226  1/2 ln 3 = 0.5493061443340548456976226  Abweichung 4.54e-43
+halfln3 = 0.5493061443340548456976226
+
+Katalog: 6 Folgen x 2 Zuordnungen x 5 Formen = 60 Kombinationen
+Kombination   Folge                                        gamma                    beta   d(beta_sym)     d(ln3/2)  Notiz
+F1-A-M1    Kopien 4^R-1                                     -                       -                             divergent (Glied k=30: ln = 7.44249e+8 bei gamma = 1000, steigt)
+F1-A-M2    Kopien 4^R-1                                     -                       -                             divergent (Glied k=30: ln = 9.30202e+7 bei gamma = 1000, steigt)
+F1-B-M1    okt. Kopien 3^R                                  -                       -                             divergent (Glied k=30: ln = 5.89801e+8 bei gamma = 1000, steigt)
+F1-B-M2    okt. Kopien 3^R                                  -                       -                             divergent (Glied k=30: ln = 7.37142e+7 bei gamma = 1000, steigt)
+F1-C-M1    Sorten (H640)                                    -                       -                             divergent (Glied k=30: ln = 7.44249e+8 bei gamma = 1000, steigt)
+F1-C-M2    Sorten (H640)                                    -                       -                             divergent (Glied k=30: ln = 9.30202e+7 bei gamma = 1000, steigt)
+F1-D-M1    Dimension 2^n                  4.48979427577325657    0.797300209040870173         0.248        0.248   (K=67)
+F1-D-M2    Dimension 2^n                  2.60468931624664794    0.667208485373726985         0.118        0.118   (K=210)
+F1-E-M1    |Sigma_n| = 6^(n-3)            4.88796032627719472    0.812603100041109166         0.263        0.263   (K=446)
+F1-E-M2    |Sigma_n| = 6^(n-3)            4.47921659611687563    0.796859030716741562         0.247        0.248   (K=3998)
+F1-F-M1    Komponenten R = 2^(n-4)         2.2464446298731628    0.619630084139177744        0.0702       0.0703   (K=357)
+F1-F-M2    Komponenten R = 2^(n-4)        1.80217290199412314    0.535040342044363525       -0.0144      -0.0143   (K=2625)
+F2-A-M1    Kopien 4^R-1                   2.56034915391935009    0.662010076353900987         0.113        0.113   (K=222)
+F2-A-M2    Kopien 4^R-1                   1.85829236825960111    0.547979485894495429      -0.00143     -0.00133   (K=1458)
+F2-B-M1    okt. Kopien 3^R                2.46877486383285849    0.650713113642961704         0.101        0.101   (K=249)
+F2-B-M2    okt. Kopien 3^R                1.83697666896959732    0.543161268518917313      -0.00624     -0.00614   (K=1754)
+F2-C-M1    Sorten (H640)                  2.23235064238019769     0.61745870060035162        0.0681       0.0682   (K=370)
+F2-C-M2    Sorten (H640)                  1.84232003749854454     0.54437989518984186      -0.00503     -0.00493   (K=1672)
+F2-D-M1    Dimension 2^n                  2.69882543323168701    0.677707761587811842         0.128        0.128   (K=71)
+F2-D-M2    Dimension 2^n                  1.80784947821417299    0.536387085760384857        -0.013      -0.0129   (K=107)
+F2-E-M1    |Sigma_n| = 6^(n-3)            2.55153686915157943    0.660956512834422806         0.112        0.112   (K=76)
+F2-E-M2    |Sigma_n| = 6^(n-3)            1.36108379478906564     0.39106441478166468        -0.158       -0.158   (K=142)
+F2-F-M1    Komponenten R = 2^(n-4)        1.43256786785012785    0.421691303851729427        -0.128       -0.128   (K=135)
+F2-F-M2    Komponenten R = 2^(n-4)       0.960232891407916427                       -                             gamma <= 1
+F3-A-M1    Kopien 4^R-1                   1.35187578158488316    0.386800920048613405        -0.163       -0.163   (K=6)
+F3-A-M2    Kopien 4^R-1                   1.35187578158488316    0.386800920048613405        -0.163       -0.163   (K=6)
+F3-B-M1    okt. Kopien 3^R                1.48803807173580068    0.442892514805556057        -0.107       -0.106   (K=7)
+F3-B-M2    okt. Kopien 3^R                1.48803807173580068    0.442892514805556057        -0.107       -0.106   (K=7)
+F3-C-M1    Sorten (H640)                  1.27358861103583402    0.346891025891868881        -0.203       -0.202   (K=6)
+F3-C-M2    Sorten (H640)                  1.27358861103583402    0.346891025891868881        -0.203       -0.202   (K=6)
+F3-D-M1    Dimension 2^n                  2.50552856214218423      0.6553416112517253         0.106        0.106   (K=169)
+F3-D-M2    Dimension 2^n                  1.58496250072115618    0.475704094507201847       -0.0737      -0.0736   (K=67)
+F3-E-M1    |Sigma_n| = 6^(n-3)            1.58496250072115618    0.475704094507201847       -0.0737      -0.0736   (K=67)
+F3-E-M2    |Sigma_n| = 6^(n-3)            1.58496250072115618    0.475704094507201847       -0.0737      -0.0736   (K=67)
+F3-F-M1    Komponenten R = 2^(n-4)        1.58496250072115618    0.475704094507201847       -0.0737      -0.0736   (K=67)
+F3-F-M2    Komponenten R = 2^(n-4)        1.58496250072115618    0.475704094507201847       -0.0737      -0.0736   (K=67)
+F4-A-M1    Kopien 4^R-1                                     -                       -                             divergent (Glied k=30: ln = 7.44249e+8 bei gamma = 1000, steigt)
+F4-A-M2    Kopien 4^R-1                                     -                       -                             divergent (Glied k=30: ln = 9.30202e+7 bei gamma = 1000, steigt)
+F4-B-M1    okt. Kopien 3^R                                  -                       -                             divergent (Glied k=30: ln = 5.89801e+8 bei gamma = 1000, steigt)
+F4-B-M2    okt. Kopien 3^R                                  -                       -                             divergent (Glied k=30: ln = 7.37142e+7 bei gamma = 1000, steigt)
+F4-C-M1    Sorten (H640)                                    -                       -                             divergent (Glied k=30: ln = 7.44249e+8 bei gamma = 1000, steigt)
+F4-C-M2    Sorten (H640)                                    -                       -                             divergent (Glied k=30: ln = 9.30202e+7 bei gamma = 1000, steigt)
+F4-D-M1    Dimension 2^n                  1.86469976460937256    0.549405640974528999     -3.14e-33      9.95e-5  I1 STRENG (K=98)
+F4-D-M2    Dimension 2^n                  1.86469976460937256    0.549405640974528999     -3.14e-33      9.95e-5  I1 STRENG (K=98)
+F4-E-M1    |Sigma_n| = 6^(n-3)            3.03701398409644442    0.710340993439595191         0.161        0.161   (K=61)
+F4-E-M2    |Sigma_n| = 6^(n-3)            1.62371053451635442    0.487566187845446058       -0.0618      -0.0617   (K=113)
+F4-F-M1    Komponenten R = 2^(n-4)        1.86469976460937256    0.549405640974528999     -3.14e-33      9.95e-5  I2 STRENG (K=98)
+F4-F-M2    Komponenten R = 2^(n-4)        0.94041612110907898                       -                             gamma <= 1
+F5-A-M1    Kopien 4^R-1                   1.99021747683580445    0.575458362857906779        0.0261       0.0262   (K=92)
+F5-A-M2    Kopien 4^R-1                  0.967837835790538535                       -                             gamma <= 1
+F5-B-M1    okt. Kopien 3^R                1.86469976460937256    0.549405640974528999     -3.14e-33      9.95e-5  I3 STRENG (K=98)
+F5-B-M2    okt. Kopien 3^R                0.94041612110907898                       -                             gamma <= 1
+F5-C-M1    Sorten (H640)                   1.5289994306458296    0.457354794835333395       -0.0921       -0.092   (K=119)
+F5-C-M2    Sorten (H640)                 0.896978686707109611                       -                             gamma <= 1
+F5-D-M1    Dimension 2^n                  1.41634008614340627    0.415092689242566882        -0.134       -0.134   (K=129)
+F5-D-M2    Dimension 2^n                  1.71672670640414208     0.51363406326019974       -0.0358      -0.0357   (K=106)
+F5-E-M1    |Sigma_n| = 6^(n-3)            1.71672670640414208     0.51363406326019974       -0.0358      -0.0357   (K=106)
+F5-E-M2    |Sigma_n| = 6^(n-3)           0.842006942614532733                       -                             gamma <= 1
+F5-F-M1    Komponenten R = 2^(n-4)        1.23355236373923678    0.323365783870047391        -0.226       -0.226   (K=148)
+F5-F-M2    Komponenten R = 2^(n-4)       0.736617599845179236                       -                             gamma <= 1
+
+Teil a (nicht blind): Identitaeten I1 bis I3
+  I1 F4-D-M1: |beta - beta_sym| = 3.14e-33  PASS
+  I1 F4-D-M2: |beta - beta_sym| = 3.14e-33  PASS
+  I2 F4-F-M1: |beta - beta_sym| = 3.14e-33  PASS
+  I3 F5-B-M1: |beta - beta_sym| = 3.14e-33  PASS
+  Zusatzfrage: N_n bzw. N_{n+1}/N_n fuer A, B, C, n = 4..8:
+    A: N = ['3.0', '15.0', '255.0', '65535.0', '4.2949673e+9'], Verhaeltnis = ['5.0', '17.0', '257.0', '65537.0']
+    B: N = ['3.0', '9.0', '81.0', '6561.0', '43046721.0'], Verhaeltnis = ['3.0', '9.0', '81.0', '6561.0']
+    C: N = ['1.0', '2.0', '7.0', '111.0', '561431.0'], Verhaeltnis = ['2.0', '3.5', '15.857143', '5057.9369']
+a_identitaeten = PASS
+Rest per Euler-Maclaurin (kein Abschnitt < 1e-32 bis k = 4000): ['F1-E-M2']
+
+Teil b:
+kombinationen_endlich (ohne I1-I3) = 37
+verschiedene_werte = 29
+n_loc = 12
+lambda = 0.0048
+strenge_treffer = 0 []
+fenster_A_treffer = 0 []
+p1 = 1.0
+naechste Werte (ohne I1-I3):
+  F2-A-M2: beta = 0.547979485894495, min Abstand = 0.001327
+  F2-C-M2: beta = 0.544379895189842, min Abstand = 0.004926
+  F2-B-M2: beta = 0.543161268518917, min Abstand = 0.006145
+  F2-D-M2: beta = 0.536387085760385, min Abstand = 0.01292
+  F1-F-M2: beta = 0.535040342044364, min Abstand = 0.01427
+
+Z2 Nullmodell: 2000 Ziehungen, Saat 660, Stoerung e^u, u ~ U(-ln 2, ln 2) je Folge und Stufe
+  float64 gegen mp ohne Stoerung: max |Delta beta| = 4.327e-06
+  ... 250 Ziehungen, mit Treffer 0, 39 s
+  ... 500 Ziehungen, mit Treffer 0, 62 s
+  ... 750 Ziehungen, mit Treffer 2, 85 s
+  ... 1000 Ziehungen, mit Treffer 2, 108 s
+  ... 1250 Ziehungen, mit Treffer 3, 131 s
+  ... 1500 Ziehungen, mit Treffer 3, 156 s
+  ... 1750 Ziehungen, mit Treffer 3, 180 s
+  ... 2000 Ziehungen, mit Treffer 3, 202 s
+p2 = 0.0015 (Ziehungen mit >= 1 strengem Treffer: 3 von 2000; Treffer gesamt 4, je Ziehung 0.0020)
+
+Werte fuer den Vergleich mit Wolfram (30 Stellen):
+beta_F1_D_M1 = 0.79730020904087017304
+beta_F1_D_M2 = 0.66720848537372698483
+beta_F1_E_M1 = 0.81260310004110916636
+beta_F1_E_M2 = 0.79685903071674156209
+beta_F1_F_M1 = 0.61963008413917774356
+beta_F1_F_M2 = 0.53504034204436352458
+beta_F2_A_M1 = 0.66201007635390098664
+beta_F2_A_M2 = 0.54797948589449542879
+beta_F2_B_M1 = 0.65071311364296170414
+beta_F2_B_M2 = 0.54316126851891731257
+beta_F2_C_M1 = 0.61745870060035162017
+beta_F2_C_M2 = 0.54437989518984186031
+beta_F2_D_M1 = 0.6777077615878118417
+beta_F2_D_M2 = 0.5363870857603848572
+beta_F2_E_M1 = 0.66095651283442280645
+beta_F2_E_M2 = 0.39106441478166467954
+beta_F2_F_M1 = 0.42169130385172942721
+beta_F3_A_M1 = 0.38680092004861340479
+beta_F3_A_M2 = 0.38680092004861340479
+beta_F3_B_M1 = 0.44289251480555605666
+beta_F3_B_M2 = 0.44289251480555605666
+beta_F3_C_M1 = 0.34689102589186888123
+beta_F3_C_M2 = 0.34689102589186888123
+beta_F3_D_M1 = 0.65534161125172529965
+beta_F3_D_M2 = 0.47570409450720184679
+beta_F3_E_M1 = 0.47570409450720184679
+beta_F3_E_M2 = 0.47570409450720184679
+beta_F3_F_M1 = 0.47570409450720184679
+beta_F3_F_M2 = 0.47570409450720184679
+beta_F4_D_M1 = 0.54940564097452899867
+beta_F4_D_M2 = 0.54940564097452899867
+beta_F4_E_M1 = 0.71034099343959519067
+beta_F4_E_M2 = 0.48756618784544605831
+beta_F4_F_M1 = 0.54940564097452899867
+beta_F5_A_M1 = 0.57545836285790677938
+beta_F5_B_M1 = 0.54940564097452899867
+beta_F5_C_M1 = 0.45735479483533339548
+beta_F5_D_M1 = 0.41509268924256688236
+beta_F5_D_M2 = 0.51363406326019974003
+beta_F5_E_M1 = 0.51363406326019974003
+beta_F5_F_M1 = 0.32336578387004739125
+
+Laufzeit 202.4 s
+EXIT 0
