@@ -332,12 +332,12 @@ def mpmath_ref(M, C, d, xziel, dps=30):
         v = [x for row in u for x in row]; vh = [x for row in H for x in row]; vr = [x for row in R for x in row]
         return [z.real for z in v] + [z.imag for z in v] + [z.real for z in vh] + [z.imag for z in vh] + [s] + [z.real for z in vr] + [z.imag for z in vr]
     def unflat(y):
-        u = [[mp.mpc(y[2*(i*2+k)], y[4*n + 2*(i*2+k)]) for k in range(2)] for i in range(n)]
-        b = 8*n
-        H = [[mp.mpc(y[b + 2*(i*n+j)], y[b + 2*n*n + 2*(i*n+j)]) for j in range(n)] for i in range(n)]
-        s = y[b + 4*n*n]
-        o = b + 4*n*n + 1
-        R = [[mp.mpc(y[o + 2*(i*n+j)], y[o + 2*n*n + 2*(i*n+j)]) for j in range(n)] for i in range(n)]
+        u = [[mp.mpc(y[2*(i*2+k)], y[2*n + 2*(i*2+k)]) for k in range(2)] for i in range(n)]
+        b = 4*n
+        H = [[mp.mpc(y[b + (i*n+j)], y[b + n*n + (i*n+j)]) for j in range(n)] for i in range(n)]
+        s = y[b + 2*n*n]
+        o = b + 2*n*n + 1
+        R = [[mp.mpc(y[o + (i*n+j)], y[o + n*n + (i*n+j)]) for j in range(n)] for i in range(n)]
         return u, H, s, R
     def f(x, y):
         u, H, s, R = unflat(y)
@@ -354,8 +354,15 @@ def mpmath_ref(M, C, d, xziel, dps=30):
         return flat(du, dH, xds/x, [[v/x for v in row] for row in xdR])
     y0 = flat(u0, H0, s0, R0)
     x0 = mp.mpf('-1e-6') if xziel < 0 else mp.mpf('1e-6')
-    F = mp.odefun(f, x0, y0, tol=mp.mpf('1e-20'), degree=4)
-    y = F(mp.mpf(xziel))
+    x = x0; y = y0
+    # Taylor-Reihe (odefun) stückeln: jeweils neues odefun ab dem letzten Punkt
+    while (xziel - x)*mp.sign(xziel - x0) > 0:
+        xn = x*mp.mpf('1.4') if abs(x) < mp.mpf('0.05') else x + (xziel - x)*mp.mpf('0.2')
+        if (xziel - xn)*mp.sign(xziel - x0) > 0: xn = xziel
+        F = mp.odefun(f, x, y, tol=mp.mpf('1e-18'), degree=6)
+        y = F(xn)
+        x = xn
+    y = F(x) if False else y
     u, H, s, R = unflat(y)
     J = sum((mp.conj(u[i][k])*sum(Cm[i][j]*u[j][k] for j in range(n))).real for i in range(n) for j in range(n) for k in range(2))
     return J
