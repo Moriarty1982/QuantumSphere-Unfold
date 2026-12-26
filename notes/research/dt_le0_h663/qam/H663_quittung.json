@@ -1,0 +1,133 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "90d107863d5fb104e5175ad5225296b5b48f74d3515f78e37b901c7f4660f12f22ef1e3fd38c759a56c337fa1da1f64fa9d6c5955eb7c2b0cebbd8271a60a645",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "no cross-check (role gegenprobe) and no reason given in no_cross_check"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H663",
+  "files": [
+   {
+    "path": "notes/research/dt_le0_h663/Ergebnis_H663_DT_le0.md",
+    "role": "ergebnis",
+    "sha256": "afbae8c327ec8370cc111f64917dbf856dd5353f96d14f64f0f3f3574a54fe5c",
+    "found": "afbae8c327ec8370cc111f64917dbf856dd5353f96d14f64f0f3f3574a54fe5c"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938_daten.json",
+    "role": "output",
+    "sha256": "f2694428f7dbef1a26eca6fc1932814ee48981d48c5f76ca0619cd965cf2d91c",
+    "found": "f2694428f7dbef1a26eca6fc1932814ee48981d48c5f76ca0619cd965cf2d91c"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938_dt_le0.py",
+    "role": "script",
+    "sha256": "e1c9cf61895244a76a9af4fcd86b7e9505c56c018e95b9e849fe9d105f8677aa",
+    "found": "e1c9cf61895244a76a9af4fcd86b7e9505c56c018e95b9e849fe9d105f8677aa"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938_out.txt",
+    "role": "output",
+    "sha256": "08866dcede1988605917361718ae2d89bfe44d78a92305754e6be1922aa2f676",
+    "found": "08866dcede1988605917361718ae2d89bfe44d78a92305754e6be1922aa2f676"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2bf225edfad9e453f8a4cfc10e294359768b8f8f2971c269e8f6bd80f0b613a3",
+    "found": "2bf225edfad9e453f8a4cfc10e294359768b8f8f2971c269e8f6bd80f0b613a3"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/vergleich.json",
+    "role": "output",
+    "sha256": "4cb4a2c1a1e89f7dd10d3c79afcb712ce65f50220ed937babd40db90dcd9ce6a",
+    "found": "4cb4a2c1a1e89f7dd10d3c79afcb712ce65f50220ed937babd40db90dcd9ce6a"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/Vorab_H663_DT_le0.md",
+    "role": "vorab",
+    "sha256": "1b3f4eb8efff46f1cb7c884d5045da788b1e8efd3ce0cfe1421e4dff726b47b5",
+    "found": "1b3f4eb8efff46f1cb7c884d5045da788b1e8efd3ce0cfe1421e4dff726b47b5"
+   }
+  ],
+  "verdict": {
+   "line": "## Urteil: trägt (DT ≤ 0 liefert keine positive tangentiale Familie; Kontrolle DT > 0 reproduziert Satz 7)",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/dt_le0_h663/Ergebnis_H663_DT_le0.md",
+   "blind": "partial",
+   "not_blind": [
+    "Kontrollwerte D_T=+4 aus H662/k937 auf Hand",
+    "mpmath-Referenz fuer D_T=-4 nicht durchfuehrbar (zu steif",
+    "protokolliert)",
+    "xi-Bereich s=+-1 bei D_T=-4 nicht aufloesbar (TimeUp",
+    "dokumentiert)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "S_s0_DTpos4_J_tau0001",
+    "rel": "0.000001",
+    "abs": "1E-20",
+    "main": "7.576415e-06",
+    "cross": "7.576415e-06",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "S_s1_DTneg4_J_tau002",
+    "rel": "0.000001",
+    "abs": "1E-20",
+    "main": "-2.237114e-17",
+    "cross": "-2.237114e-17",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/dt_le0_h663/Ergebnis_H663_DT_le0.md": null,
+    "notes/research/dt_le0_h663/k938_daten.json": null,
+    "notes/research/dt_le0_h663/k938_dt_le0.py": null,
+    "notes/research/dt_le0_h663/k938_out.txt": null,
+    "notes/research/dt_le0_h663/k938b_out.txt": null,
+    "notes/research/dt_le0_h663/vergleich.json": null,
+    "notes/research/dt_le0_h663/Vorab_H663_DT_le0.md": "85bf1784"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "321930da74eac1d68da3dcb2ff650c4de6d14ede53a0fbb1e5734a29d14a20dcc00fad2371cea8fd49c125d49a989edd6a43dffd5a615ec39034d42fcfbac668"
+}

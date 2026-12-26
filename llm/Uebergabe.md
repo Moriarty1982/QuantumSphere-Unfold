@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · H663 (k938), Runde v5-r178 · Vibe-Desktop-Sitzung
+
+- **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Komplement zu Satz 7 (H659 Punkt 4), Wahl des Autors („weiter“ nach v5-r177). **Trägt** (teilweise blind): bei j_T = 0, D_T = −4 (M=+σ_x) keine positive tangentiale Familie — J bleibt ≤ 0 (Maschinennull −2,2e-17; tieferes τ wegen σ→0-Singularität nicht integrierbar, TimeUp dokumentiert), y kollabiert im ξ-System (s=0: y(ξ_max) ≈ 0,01–0,02 für a0 = 0,5/1/2); Kontrolle D_T = +4 reproduziert Satz 7 (J > 0, α_fit = 1,644/1,323/1,083, y → a_pred). D_T > 0 ist die Existenzschwelle. Vorab 85bf1784. mpmath für D_T=−4 nicht durchführbar (protokolliert). Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen (OP5 offen — Sperre unentschieden). H662-Urteil bleibt (append-only).
+- **Einschränkungen:** ξ-Bereich für s=±1 bei D_T=−4 nicht auflösbar (TimeUp, dokumentiert); (S)-Lauf bei D_T=−4 nur Startpunkt erreichbar wegen σ→0; eigener DOP853 mit wall-Check (scipy hängt, gcc fehlt). Wolfram-MCP: Engine nicht aktiviert, WA-API ohne NDSolve. Teilweise blind, kein Mensch hat geprüft.
+- **Buchführung:** Ordner `notes/research/dt_le0_h663/` (Vorab, k938_dt_le0.py, k938_out.txt + k938b_out.txt zweiter Lauf, k938_daten.json, vergleich.json, Ergebnis, README, QAM-Akte guard — receipt 321930da74eac1d6, Record FB1AB55E), Runde v5-r178 (`sec:v5-r178-dt-le0`, `notes/research/v5_r178_dt_le0_h663/`, JSON-Eintrag 257, stand.md, Wiki 9 Seiten). Zweig `research/v5-r178-h663-dt-le0`.
+- **Zuletzt vergeben:** H663, k938, v5-r178. **Nächste freie Nummern:** H664, k939, v5-r179 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** PR öffnen, CI grün, squash-mergen; OP-Register #17 und OP5-Issue #12 kommentieren; lokal auf main pullen.
+
+
 ## 26.12.2026 · H662 (k937), Runde v5-r177 · Vibe-Desktop-Sitzung
 
 - **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

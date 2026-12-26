@@ -23752,3 +23752,76 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
 remain open. The articles stay at the state of v5.16.0. Nothing is published.
+\clearpage
+\section*{v5-r178 The complement of Satz 7: at $j_T = 0$ and $D_T \leq 0$ there is no positive tangential family — $D_T > 0$ is the existence threshold}
+\addcontentsline{toc}{section}{v5-r178 The complement of Satz 7: at $j_T = 0$ and $D_T \leq 0$ there is no positive tangential family}
+\label{sec:v5-r178-dt-le0}
+
+\paragraph{Purpose.}
+Test H663 follows the choice of the author of 26 December 2026 (``continue'' after v5-r177). Open point 4 of H659
+(v5-r174, ``Was die Sätze nicht sagen'' / point 4 after counter-reading): endings with \(j_T=0\) and \(D_T\leq0\).
+Satz 7 (H662, v5-r177) numerically belegt the tangential family \(J=a\tau^{\alpha}\) only for \(D_T>0\); its formula
+\(a^{q+2}=qT^{q}\gamma^{2}\mathrm{Tr}\rho^{2}D_T/(2\mu\alpha(\alpha-1))\) has no positive real amplitude for \(D_T\leq0\).
+Blind prediction: no solution with \(J=a\tau^{\alpha}>0\) exists there. No new data enter, no row of the register moves
+and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r178 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r178.1: Question and criteria (H663)}
+\label{subsec:v5-r178-h663}
+
+\paragraph{Test H663 / v5-r178.1 (k938; folder \texttt{notes/\allowbreak research/\allowbreak dt\_le0\_h663/}; advance note commit 85bf1784 before every computation; 26 December 2026). Partly blind: the control values for \(D_T=+4\) of H662/k937 are on hand; the predicted collapse for \(D_T=-4\) is not entered into the script.}
+System (S): \(T=1\), \(\lambda=1/2\), \(\mu=1\), \(\gamma=1\), \(\kappa=1\); \(n=2\), \(C=\sigma_z\), \(u_T=(1,1)/\sqrt2\) (so
+\(J=0\), \(j_T=0\)), \(H_T=0\); \(M=-\sigma_x\) gives \(D_T=+4\) (control), \(M=+\sigma_x\) gives \(D_T=-4\) (test).
+\emph{a (\(\xi\)-system, \(D_T=-4\), blind).} Start \(u_T,H_T,R=\gamma\rho,y=a_0,z=\alpha a_0\), \(a_0\in\{0.5,1,2\}\); criterion: \(y\)
+deviates from \(a_0\) by rel.\ \(>10^{-2}\) at the smallest genuine point (collapse or growth — no stable positive fixed
+point). Control \(D_T=+4\): \(y\to a_{\mathrm{pred}}\).
+\emph{b ((S) forward from \(\tau_0=0.02\), \(D_T=-4\), blind).} Direct start \(u_T,H_T,P=\tau_0\gamma\rho\); criterion: \(J(t)\)
+is not positive with \(\alpha_{\mathrm{fit}}=4/(q+2)\): either \(J\leq0\) for all reached \(\tau\), or
+\(|\alpha_{\mathrm{fit}}-4/(q+2)|>10^{-2}\). Control \(D_T=+4\): \(J>0\), \(\alpha_{\mathrm{fit}}\approx4/(q+2)\).
+\emph{c (residual).} As in H662c (covered there, \(0\dots5.7\cdot10^{-14}\)).
+\emph{Control.} Second independent run of the (S)-mode; mpmath (30 digits) attempted for \(D_T=-4\); Wolfram MCP status recorded.
+
+\subsection*{v5-r178.2: Results}
+\label{subsec:v5-r178-results}
+
+\emph{a: fulfilled for \(s=0\); \(s=\pm1\) not resolvable in the reached \(\xi\)-range (documented).} \(D_T=-4\), \(s=0\): \(y\) collapses —
+\(y(0.2\xi_{\max})=1.393/2.323/3.434\) for \(a_0=0.5/1/2\), \(y(\xi_{\max})=0.0183/0.0105/0.0123\), i.e. rel.\ deviation \(\gg10^{-2}\),
+no stable positive fixed point. \(s=\pm1\): \(y\) frozen or TimeUp (N=7/11, stiff). Control \(D_T=+4\): \(y(0.2\xi_{\max})\to a_{\mathrm{pred}}\)
+(0.7521\(\to\)0.7706; 1.6435\(\to\)1.6510; 2.6045\(\to\)2.6080), consistent with H662.
+
+\emph{b: fulfilled.} \(D_T=-4\): \(J\) stays at machine zero with negative sign (\(J=-2.24\cdot10^{-17}\), all\_nonpos) at every
+reached \(\tau\); deeper \(\tau\) not integrable because of the \(\sigma\to0\) singularity (TimeUp, documented). No positive
+branch with \(\alpha_{\mathrm{fit}}=4/(q+2)\). Control \(D_T=+4\): \(J>0\) with \(\alpha_{\mathrm{fit}}=1.6437/1.3231/1.0829\) for
+\(s=-1/0/+1\) (\(\alpha_{\mathrm{pred}}=12/7, 4/3, 12/11\); leading-order start error as in H662).
+
+\emph{c: covered in H662c.}
+
+\subsection*{v5-r178.3: Controls}
+\label{subsec:v5-r178-controls}
+
+Second independent (S)-run (\texttt{k938b\_out.txt}): all six cases identical to the printed precision; the two pairs in
+\texttt{vergleich.json} PASS. mpmath (30 digits) not feasible for \(D_T=-4\) (collapse makes the system too stiff, even to
+\(\xi=0.01\) beyond 115 s) — recorded as not feasible, as the mpmath gap of H661. Wolfram MCP on 26 December 2026: local
+engine installed but not activated, WA-API cannot run NDSolve — no Wolfram comparison, status recorded. QAM receipt of
+H663: cross-check executed, receipt \texttt{321930da74eac1d6}, status \texttt{guard} (standard obligation line, as in H654/H662).
+
+\subsection*{v5-r178.4: What follows and what does not}
+\label{subsec:v5-r178-follows}
+
+The sign of \(D_T\) is the existence threshold of the tangential family: for \(j_T=0\), \(D_T\leq0\) no solution with
+\(J=a\tau^{4/(q+2)}>0\) was found (\(J\leq0\) at machine zero, \(y\) collapses); for \(D_T>0\) the family of Satz 7
+reproduces (H662). OP5 remains open — the barrier itself is undecided. H659/H662 verdicts unchanged (append-only).
+Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged, OP1 through OP5 remain open. Partly blind;
+no person has checked.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
+remain open. The articles stay at the state of v5.16.0. Nothing is published.
