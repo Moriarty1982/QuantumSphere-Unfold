@@ -1,6 +1,6 @@
 # Quantum Sphaera Companion v5.17.0 — in preparation (not yet published)
 
-Prepared on 26 December 2026. Status: **preparation PR only** — no Zenodo reservation, no upload, no publish, no tag yet.
+Prepared on 26 December 2026. Status: **preparation PR only** — Zenodo reservation done on 26 December 2026 after the author's go ("veröffentlichen"): unpublished draft 25666594, reserved Version DOI 10.5281/zenodo.25666594 (reservation run 51997891642, dry run 51997673667, branched from v5.16.0 record 25453434); upload, publish and tag still pending.
 Those steps require the author's explicit go (see `notes/anleitungen/zenodo-release.md`). Last published release: v5.16.0
 (Companion DOI 10.5281/zenodo.25453434, Concept DOI 10.5281/zenodo.19210728).
 

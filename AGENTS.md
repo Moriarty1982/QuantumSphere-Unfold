@@ -9,6 +9,8 @@ unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. **Diese Datei ist nu
 und wann es zu lesen ist.** Die Regeln selbst stehen in den Modulen unter `notes/agents/` und in `notes/anleitungen/`; Regeln werden
 **dort** geändert (der Wortlaut ist beim Auslagern am 24.12.2026 unverändert übernommen worden).
 
+**Zenodo v5.17.0, reserviert und unveroeffentlicht.** Companion 10.5281/zenodo.25666594 (Entwurf 25666594, reserviert 2026-12-26, Lauf 51997891642; abgezweigt von v5.16.0, Record 25453434). Nur die bestehende Entwurfs-ID 25666594 verwenden, nie new_version_of.
+
 ## Was dieses Repository ist
 
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum Sphaera“.
