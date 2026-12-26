@@ -67,7 +67,7 @@ class SysS7:
     def __init__(self, M, C, q):
         self.M, self.C, self.q, self.n = M, C, q, M.shape[0]
         self.alpha = 4.0/(q + 2.0)
-        self.N = {1/3: 7, 1: 3, 5/3: 11}[round(q, 6)]
+        self.N = 7 if abs(q - 1/3) < 1e-9 else (3 if abs(q - 1) < 1e-9 else 11)
     def J(self, u): return float(np.real(np.vdot(u, self.C @ u)))
     def pack(self, u, H, R, y, z):
         return np.concatenate([u.real.ravel(), u.imag.ravel(), H.real.ravel(), H.imag.ravel(),
@@ -155,19 +155,22 @@ def daten_n3():
     out = []
     rng2 = np.random.default_rng(662)
     for k in range(3):
-        u0 = rng2.standard_normal((3, 2)) + 1j*rng2.standard_normal((3, 2))
+        w0 = rng2.standard_normal(2)  # u = (1, w, 1)/norm -> J = 0 automatisch
         def pen(x):
-            u = (x[:6] + 1j*x[6:12]).reshape(3, 2)
-            J = np.real(np.vdot(u, C @ u)); j = np.real(1j*np.vdot(u, (M @ C - C @ M) @ u))
+            w = x[0] + 1j*x[1]
+            v = np.array([1.0, w, 1.0], complex)
+            v = v/np.linalg.norm(v)
+            u = v.reshape(3, 1)
+            j = np.real(1j*np.vdot(u, (M @ C - C @ M) @ u))
             D = DT_of(M, C, H, u)
-            return -D + 1e6*(J*J + j*j) + 0.1*abs(np.real(np.vdot(u, u)) - 2)
-        r = minimize(pen, np.concatenate([u0.real.ravel(), u0.imag.ravel()]), method='L-BFGS-B',
-                     options={'maxiter': 2000})
-        u = (r.x[:6] + 1j*r.x[6:12]).reshape(3, 2)
-        u = u*np.sqrt(2/np.real(np.vdot(u, u)))
-        J = np.real(np.vdot(u, C @ u)); j = np.real(1j*np.vdot(u, (M @ C - C @ M) @ u))
-        D = DT_of(M, C, H, u)
-        out.append(dict(u=u, H=H, J=float(J), j=float(j), D=float(D)))
+            return -max(D, 0.0) + 1e10*j*j
+        r = minimize(pen, w0, method='L-BFGS-B', options={'maxiter': 500})
+        w = r.x[0] + 1j*r.x[1]
+        v = np.array([1.0, w, 1.0], complex); v = v/np.linalg.norm(v)
+        u = v.reshape(3, 1)
+        J = float(np.real(np.vdot(u, C @ u))); j = float(np.real(1j*np.vdot(u, (M @ C - C @ M) @ u)))
+        D = float(DT_of(M, C, H, u))
+        out.append(dict(u=u, H=H, J=J, j=j, D=D))
     return M, C, out
 
 def daten_n2():
