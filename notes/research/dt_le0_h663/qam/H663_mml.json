@@ -1,0 +1,88 @@
+{
+ "id": "htest_h663",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H663",
+  "files": [
+   {
+    "path": "notes/research/dt_le0_h663/Ergebnis_H663_DT_le0.md",
+    "role": "ergebnis",
+    "sha256": "afbae8c327ec8370cc111f64917dbf856dd5353f96d14f64f0f3f3574a54fe5c"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938_daten.json",
+    "role": "output",
+    "sha256": "f2694428f7dbef1a26eca6fc1932814ee48981d48c5f76ca0619cd965cf2d91c"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938_dt_le0.py",
+    "role": "script",
+    "sha256": "e1c9cf61895244a76a9af4fcd86b7e9505c56c018e95b9e849fe9d105f8677aa"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938_out.txt",
+    "role": "output",
+    "sha256": "08866dcede1988605917361718ae2d89bfe44d78a92305754e6be1922aa2f676"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/k938b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2bf225edfad9e453f8a4cfc10e294359768b8f8f2971c269e8f6bd80f0b613a3"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/vergleich.json",
+    "role": "output",
+    "sha256": "4cb4a2c1a1e89f7dd10d3c79afcb712ce65f50220ed937babd40db90dcd9ce6a"
+   },
+   {
+    "path": "notes/research/dt_le0_h663/Vorab_H663_DT_le0.md",
+    "role": "vorab",
+    "sha256": "1b3f4eb8efff46f1cb7c884d5045da788b1e8efd3ce0cfe1421e4dff726b47b5"
+   }
+  ],
+  "compare": [
+   {
+    "name": "S_s0_DTpos4_J_tau0001",
+    "main": {
+     "path": "notes/research/dt_le0_h663/k938_out.txt",
+     "pattern": "(?m)^s\\+0_DT\\+4: J = tau=0\\.02: [0-9.e+-]+, tau=0\\.01: [0-9.e+-]+, tau=0\\.001: [0-9.e+-]+, tau=0\\.0001: (-?[0-9.]+(?:e[+-]?[0-9]+)?) \\|"
+    },
+    "cross": {
+     "path": "notes/research/dt_le0_h663/k938b_out.txt",
+     "pattern": "(?m)^s\\+0_DT\\+4: J = tau=0\\.02: [0-9.e+-]+, tau=0\\.01: [0-9.e+-]+, tau=0\\.001: [0-9.e+-]+, tau=0\\.0001: (-?[0-9.]+(?:e[+-]?[0-9]+)?) \\|"
+    },
+    "rel": "1e-6",
+    "abs": "1e-20"
+   },
+   {
+    "name": "S_s1_DTneg4_J_tau002",
+    "main": {
+     "path": "notes/research/dt_le0_h663/k938_out.txt",
+     "pattern": "(?m)^s\\+1_DT-4: J = tau=0\\.02: (-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/dt_le0_h663/k938b_out.txt",
+     "pattern": "(?m)^s\\+1_DT-4: J = tau=0\\.02: (-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-6",
+    "abs": "1e-20"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/dt_le0_h663/Ergebnis_H663_DT_le0.md": null,
+    "notes/research/dt_le0_h663/k938_daten.json": null,
+    "notes/research/dt_le0_h663/k938_dt_le0.py": null,
+    "notes/research/dt_le0_h663/k938_out.txt": null,
+    "notes/research/dt_le0_h663/k938b_out.txt": null,
+    "notes/research/dt_le0_h663/vergleich.json": null,
+    "notes/research/dt_le0_h663/Vorab_H663_DT_le0.md": "85bf1784"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

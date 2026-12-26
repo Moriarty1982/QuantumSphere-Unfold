@@ -1,0 +1,35 @@
+H663 / k938: j_T = 0, D_T <= 0 vs D_T > 0. Vorab 85bf1784.
+
+########## H663a: xi-System, y(ξ) für D_T = ±4, a0 ∈ {0.5,1,2} ##########
+s-1_DT+4_a00.5: D_T=+4, y(0.2*ximax)=0.75209067, y(ximax)=0.4016411, rel_dev(a0)=5.042e-01, a_pred=0.77061462
+s-1_DT+4_a01: D_T=+4, y(0.2*ximax)=0.75209067, y(ximax)=0.4016411, rel_dev(a0)=2.479e-01, a_pred=0.77061462
+s-1_DT+4_a02: D_T=+4, y(0.2*ximax)=0.75209067, y(ximax)=0.4016411, rel_dev(a0)=6.240e-01, a_pred=0.77061462
+s-1_DT-4_a00.5: D_T=-4, y(0.2*ximax)=0.5, y(ximax)=0.5, rel_dev(a0)=0.000e+00 (a_pred nicht reell)
+s-1_DT-4_a01: D_T=-4, y(0.2*ximax)=1, y(ximax)=1, rel_dev(a0)=0.000e+00 (a_pred nicht reell)
+s-1_DT-4_a02: D_T=-4, y(0.2*ximax)=2, y(ximax)=2, rel_dev(a0)=0.000e+00 (a_pred nicht reell)
+s+0_DT+4_a00.5: D_T=+4, y(0.2*ximax)=1.6434811, y(ximax)=1.4487247, rel_dev(a0)=2.287e+00, a_pred=1.6509636
+s+0_DT+4_a01: D_T=+4, y(0.2*ximax)=1.6434915, y(ximax)=1.448756, rel_dev(a0)=6.435e-01, a_pred=1.6509636
+s+0_DT+4_a02: D_T=+4, y(0.2*ximax)=1.6434855, y(ximax)=1.4488191, rel_dev(a0)=1.783e-01, a_pred=1.6509636
+s+0_DT-4_a00.5: D_T=-4, y(0.2*ximax)=1.3932639, y(ximax)=0.018261499, rel_dev(a0)=1.787e+00 (a_pred nicht reell)
+s+0_DT-4_a01: D_T=-4, y(0.2*ximax)=2.3230053, y(ximax)=0.0086708708, rel_dev(a0)=1.323e+00 (a_pred nicht reell)
+s+0_DT-4_a02: D_T=-4, y(0.2*ximax)=3.4336404, y(ximax)=0.012331289, rel_dev(a0)=7.168e-01 (a_pred nicht reell)
+s+1_DT+4_a00.5: D_T=+4, y(0.2*ximax)=2.604443, y(ximax)=2.3877608, rel_dev(a0)=4.209e+00, a_pred=2.6080356
+s+1_DT+4_a01: D_T=+4, y(0.2*ximax)=2.6044753, y(ximax)=2.3879039, rel_dev(a0)=1.604e+00, a_pred=2.6080356
+s+1_DT+4_a02: D_T=+4, y(0.2*ximax)=2.6045391, y(ximax)=2.3881892, rel_dev(a0)=3.023e-01, a_pred=2.6080356
+s+1_DT-4_a00.5: D_T=-4, y(0.2*ximax)=0.5, y(ximax)=0.5, rel_dev(a0)=0.000e+00 (a_pred nicht reell)
+s+1_DT-4_a01: D_T=-4, y(0.2*ximax)=1, y(ximax)=1, rel_dev(a0)=0.000e+00 (a_pred nicht reell)
+s+1_DT-4_a02: D_T=-4, y(0.2*ximax)=2, y(ximax)=2, rel_dev(a0)=0.000e+00 (a_pred nicht reell)
+
+########## H663b: (S) vorwaerts ab tau0=0.02, J(t) fuer D_T = ±4 ##########
+s-1_DT+4: J = tau=0.02: 5.821122e-04, tau=0.01: 1.942721e-04, tau=0.001: 4.537633e-06, tau=0.0001: 9.654504e-08 | alpha_fit=1.64366, minJ=9.655e-08, all_nonpos=False
+s-1_DT-4: J = tau=0.02: -2.237114e-17 | alpha_fit=None, minJ=-2.237e-17, all_nonpos=True
+s+0_DT+4: J = tau=0.02: 8.387677e-03, tau=0.01: 3.414640e-03, tau=0.001: 1.648874e-04, tau=0.0001: 7.576415e-06 | alpha_fit=1.323136, minJ=7.576e-06, all_nonpos=False
+s+0_DT-4: J = tau=0.02: -2.237114e-17 | alpha_fit=None, minJ=-2.237e-17, all_nonpos=True
+s+1_DT+4: J = tau=0.02: 3.472251e-02, tau=0.01: 1.652361e-02, tau=0.001: 1.366396e-03, tau=0.0001: 1.121272e-04 | alpha_fit=1.082876, minJ=1.121e-04, all_nonpos=False
+s+1_DT-4: J = tau=0.02: -2.237114e-17 | alpha_fit=None, minJ=-2.237e-17, all_nonpos=True
+
+########## Kontrolle: mpmath 30 Stellen, s=0, D_T=-4, a0=1 ##########
+
+########## Kontrolle: mpmath 30 Stellen, s=0, D_T=-4, a0=1 ##########
+
+########## Kontrolle: mpmath 30 Stellen, s=0, D_T=-4, a0=1 ##########
