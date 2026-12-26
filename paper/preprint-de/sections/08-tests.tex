@@ -1346,7 +1346,12 @@ setzt die Mittelung voraus. Für die Restkohärenz müsste man zusätzlich die
 Überlappung der bedingten Messzustände bestimmen. Damit bleiben auch
 \(22{,}5^\circ\) je Sonde und die Rapidität \(\tfrac12\ln3\) bedingte Lesarten.
 
-\subsection{Vorhersagen dieser Fassung (Stand 20.~Dezember 2026)}
+\subsection{Vorhersagen dieser Fassung (Stand 26.~Dezember 2026)}
+\label{sec:predictions-0-16}
+
+Für die Fassung 0.16.0 gilt der Stand vom 26.~Dezember 2026. Maßgeblich ist das Register des Companion v5.17.0; es übernimmt alle 27 Vorhersagezeilen des Registers v5.16.0 (Runde v5-r137) unverändert — keine Zeile kommt hinzu, keine entfällt, kein Wert bewegt sich (Runden v5-r138 bis v5-r181; Anhang~\ref{app:changes}). Die Setzung Z4 bleibt der Anteil \(\lambda=\tfrac23\). Das Register der Fassung 0.15.0 steht unverändert in Abschnitt~\ref{sec:predictions-0-15}.
+
+\subsection{Vorhersagen der Fassung 0.15.0 (Stand 20.~Dezember 2026)}
 \label{sec:predictions-0-15}
 
 Der Autor hat am 28.~November 2026 eine Regel für die Fassungen festgelegt. Jede öffentliche Fassung hält den Modellstand mit
@@ -1468,8 +1473,8 @@ OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M u
 OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; Erkundungen H270 und H274 in diesem Abschnitt\\
 OP3 & Welche Übergänge der Hülle sind zulässig, woher kommen drei Generationen, und was legt Phase und Vorzeichen der Leptonphase fest? & Abschnitte~\ref{sec:charged-multiplicity}, \ref{sec:octant-sign}, \ref{sec:handedness-tower}, \ref{sec:family-copies-koide}, \ref{sec:lepton-phase} und \ref{sec:theta12}\\
 OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; Vorzeichen relativ zur Zeitrichtung und die zwei Wörterbücher in Abschnitt~\ref{sec:handedness-tower}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-15}, frühere Register in den Anhängen~\ref{sec:predictions-0-12}, \ref{sec:predictions-0-11}, \ref{sec:predictions-0-7}, \ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}\\
-OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}; Zwei-Sonden-Bild in Abschnitt~\ref{sec:two-probes}\\
-C5 & Kann die verbleibende Obstruktion in endlich vielen Schritten exakt null werden, statt nur unter eine Detektorschwelle zu fallen? & nicht behandelt\\
+OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}; Zwei-Sonden-Bild in Abschnitt~\ref{sec:two-probes}; Sperre im Sondenlauf: gilt für fast alle Starts, Ausnahmen (Satz-4/7-Familien) haben Maß null (v5-r180)\\
+C5 & Kann die verbleibende Obstruktion in endlich vielen Schritten exakt null werden, statt nur unter eine Detektorschwelle zu fallen? & nicht behandelt; im Sondenmodell ist die Schwellenfrage numerisch beantwortet (v5-r181: exaktes Nullwerden nur auf Maß-null-Familien, die Schwelle entscheidet)\\
 C6/T2 & Schließen alle Auslesungen zugleich, global und nicht nur lokal? & nicht behandelt; durch Guards gesperrt\\
 \hline
 \end{tabular}
@@ -1513,6 +1518,9 @@ enthält und dass die Auslesung \(\Omega_M=\beta^2\) für jeden Wert von \(\Lamb
 \(\Lambda=3(1-\beta^2)H^2\) an dieser Epoche \cite{lambdainput}. Der Wert von \(\Lambda\) ist dort also eine Eingabe, gleichwertig die Wahl
 der Epoche \glqq heute\grqq{}. Das ist ein Ausschluss für den vorhandenen Bestand, nicht für jede Erweiterung; OP5 bleibt offen, und die
 Vorhersage \(\Omega_M=\beta^2\) wartet auf die Messung (Abschnitt~\ref{sec:one-number}).
+
+\paragraph{Die Sperre im OP5-Sondenlauf (Runden v5-r162 bis v5-r181).}
+Unter der Rückwirkungs-Ablesung \(a^3=\lambda J/t\) gilt im Sondenlauf die Sperre \(|\ln J(t)-\ln J(t_0)|\le\lambda\kappa B(t)\) als bedingter Satz (v5-r162, H645); sie bleibt mit eigener Kinetik des Kompensators und mit dessen tatsächlichem Spannungstensor bestehen (v5-r169 bis v5-r171, H652 bis H654), und die Lücken des Satzes sind die Ausnahmefamilien der Sätze 1 bis 7 (v5-r174, H659). Satz 7 ist numerisch belegt (v5-r177, H662: tangentiale Familie \(J=a\,\tau^{4/(q+2)}\) für alle \(s\)), das Komplement bei \(j_T=0\), \(D_T\le0\) liefert keine positive Familie und \(D_T>0\) ist die Existenzschwelle (v5-r178, H663), die Ausnahmen sind lokal isoliert (v5-r179, H664: 36 von 36 gestörte Fälle mit \(\min J>0\)), und global ist die Niveaumenge \(\{J=0\}\) lokal von Kodimension 1, sodass die Ausnahmedaten Maß null haben und die Sperre für fast alle Starts gilt (v5-r180, H665; Monte-Carlo 0 von 48). Die Schwellenfrage von C5 ist im Sondenmodell numerisch beantwortet (v5-r181, H666): Exaktes Nullwerden von \(J\) tritt nur auf den Maß-null-Familien auf, die Detektorschwelle entscheidet. Restlücken bleiben benannt (\(D_T\le0\) analytisch, Enden ohne Potenzverhalten, Satz 6'); kein Mensch hat irgendeinen Beweis geprüft, und das Kodimension-Argument wurde nicht von einer zweiten Modell-Instanz gegengelesen. OP5 und C5 bleiben offen.
 Auch die Ganghöhe der gekräuselten Wand aus Abschnitt~\ref{sec:one-number}, \(2\pi/\ln3=5{,}72\) Wandtiefen, gibt keine Skala: Sie ist \(\pi\) mal
 die Einheit der Wand, die im Bestand keinen Wert hat, alle Auslesen der Wand sind unter gemeinsamer Umskalierung exakt invariant, und keiner von 36
 vorab festgelegten Vergleichen mit Massenverhältnissen, \(\ln(M_{\rm Pl}/v)\) oder \(\ln(\Lambda\ell_P^2)\) trifft (H283, Nachtrag r82.16,
