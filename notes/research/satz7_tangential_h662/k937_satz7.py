@@ -364,6 +364,9 @@ def main():
         pl('\nmpmath-Referenz (s = 0, n2 a=-1, xi = 1e-3 bis 0.05):')
         try:
             D['mp'] = mpmath_xi()
+            pl('  mp_y_xi005 = ' + str(D['mp'].get('y_xi005')))
+            pl('  mp_y_ximax = ' + str(D['mp'].get('y')) + '  (xi=' + str(D['mp'].get('xi')) + ')')
+            pl('  mp_a_pred = ' + str(D['mp'].get('a_pred')))
         except Exception as e:
             pl(f'  mpmath fehlgeschlagen: {e}')
             D['mp'] = None
@@ -422,12 +425,17 @@ def mpmath_xi():
         return [v*N*xi**(N-1) for v in f(xi, Y)]
     Y0 = flat(uT, H, [[rho[i][j] for j in range(2)] for i in range(2)], a, alpha*a)
     x = mp.mpf('1e-3'); Y = Y0
-    while x < mp.mpf('0.05'):
-        xn = min(x*mp.mpf('1.3'), mp.mpf('0.05'))
+    ximax = mp.mpf('0.05')**(mp.mpf(1)/3)
+    y005 = None
+    while x < ximax:
+        xn = min(x*mp.mpf('1.3'), ximax)
         F = mp.odefun(f2, x, Y, tol=mp.mpf('1e-18'), degree=6)
         Y = F(xn); x = xn
+        if y005 is None and x >= mp.mpf('0.05'):
+            y005 = mp.nstr(unflat(Y)[3], 20)
     u, H, R, y, z = unflat(Y)
-    return {'xi': mp.nstr(x, 10), 'tau': mp.nstr(x**3, 10), 'y': mp.nstr(y, 20), 'a_pred': mp.nstr(a, 20)}
+    return {'xi': mp.nstr(x, 10), 'tau': mp.nstr(x**3, 10), 'y': mp.nstr(y, 20),
+            'y_xi005': y005, 'a_pred': mp.nstr(a, 20)}
 
 if __name__ == '__main__':
     main()
