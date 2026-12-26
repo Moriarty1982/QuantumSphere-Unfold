@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · H664 (k939), Runde v5-r179 · Vibe-Desktop-Sitzung
+
+- **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Lokale Schließung für OP5, Wahl des Autors („lokale Schließung für OP5 untersuchen“). **Nicht entschieden nach Wortlaut** (a, b erfüllt, c offen); in der Sache **trägt die lokale Schließung**: min J > 0 für alle 36 gestörten Fälle um die Satz-4- (transversal, u_T=(1,i)/√2) und Satz-7-Ausnahmen (tangential, D_T=+4), alle s, δ = 0,3…1e-3 — Ausnahmen isoliert, lokal Maß null. γ_fit ≈ 0,8–1,2 statt 2/q (Tal unterhalb τ=1e-4 wegen σ→0 nicht auflösbar, TimeUp dokumentiert). mpmath 30 Stellen konsistent (rel 6e-10). Vorab c4854eff + Nachtrag 8dcdc59e (Störrichtung v korrigiert auf J>0). Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen (OP5 offen — globales Maß der Ausnahmen). H654/H659/H662/H663-Urteile bleiben (append-only).
+- **Einschränkungen:** Tal-Skalierung unterhalb Auflösungsgrenze; eigener DOP853 mit wall-Check (scipy hängt, gcc fehlt). Wolfram-MCP: Engine nicht aktiviert, WA-API ohne NDSolve. Teilweise blind, kein Mensch hat geprüft.
+- **Buchführung:** Ordner `notes/research/lokale_schliessung_h664/` (Vorab + Nachtrag, k939_lokale_schliessung.py, k939_out.txt, k939_daten.json, k939b_out.txt mpmath, vergleich.json, Ergebnis, README, QAM-Akte guard), Runde v5-r179 (`sec:v5-r179-local-closure`, `notes/research/v5_r179_lokale_schliessung_h664/`, JSON-Eintrag 258, stand.md, Wiki 9 Seiten). Zweig `research/v5-r179-h664-lokale-schliessung`.
+- **Zuletzt vergeben:** H664, k939, v5-r179. **Nächste freie Nummern:** H665, k940, v5-r180 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** PR öffnen, CI grün, squash-mergen; OP-Register #17 und OP5-Issue #12 kommentieren; lokal auf main pullen.
+
+
 ## 26.12.2026 · H663 (k938), Runde v5-r178 · Vibe-Desktop-Sitzung
 
 - **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

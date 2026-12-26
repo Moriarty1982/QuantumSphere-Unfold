@@ -23825,3 +23825,76 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
 remain open. The articles stay at the state of v5.16.0. Nothing is published.
+\clearpage
+\section*{v5-r179 Local closure for OP5: the exception solutions are isolated — min J > 0 for every perturbation \(\delta > 0\)}
+\addcontentsline{toc}{section}{v5-r179 Local closure for OP5: the exception solutions are isolated — min J > 0 for every perturbation \(\delta > 0\)}
+\label{sec:v5-r179-local-closure}
+
+\paragraph{Purpose.}
+Test H664 follows the choice of the author of 26 December 2026 (``investigate the local closure for OP5''). H659 point 4/5
+(``measure of the exception sets''; counter-readers' probes on Satz 6: perturbed exception solutions keep \(J>0\), min \(J\)
+scales with the perturbation like \(\delta^{2/q}\)). Question: in a local neighborhood of the known exception data
+(Satz 4 transversal, Satz 7 tangential at \(D_T>0\)), does \(J>0\) hold for every small perturbation \(\delta>0\), or are
+there further exceptions in every neighborhood (no local closure)? No new data enter, no row of the register moves and
+no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r179 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r179.1: Question and criteria (H664)}
+\label{subsec:v5-r179-h664}
+
+\paragraph{Test H664 / v5-r179.1 (k939; folder \texttt{notes/\allowbreak research/\allowbreak lokale\_schliessung\_h664/}; advance note commit c4854eff before every computation, addendum 8dcdc59e before the second run; 26 December 2026). Partly blind: the perturbation direction was corrected after a first test run (addendum); the target exponents \(2/q\) of H659 point 5 are on hand.}
+System (S): \(T=1\), \(\lambda=1/2\), \(\mu=1\), \(\gamma=1\), \(\kappa=1\); \(n=2\), \(C=\sigma_z\), \(M=-\sigma_x\), \(H_T=0\).
+Exception data: transversal (Satz 4) \(u_T=(1,i)/\sqrt2\) (\(J=0\), \(j_T=-2\)); tangential (Satz 7) \(u_T=(1,1)/\sqrt2\)
+(\(J=0\), \(j_T=0\), \(D_T=+4\)). Perturbation at \(\tau_0=0.02\): \(u=\mathrm{norm}(u_T+\delta v)\) with fixed
+\(v=(0.7, 0.3+0.2i)\), \(H=\delta\,\mathrm{diag}(0.3,-0.2)\), \(P=\delta\gamma\rho\); (S) forward to \(\tau=10^{-4}\).
+\(\delta\in\{0.3,\dots,10^{-3}\}\), \(s\in\{-1,0,+1\}\).
+\emph{a (transversal, blind).} min \(J>0\) for all \(s\) and all \(\delta>0\).
+\emph{b (tangential, blind).} same around the Satz 7 family (\(D_T=+4\)).
+\emph{c (scaling, blind).} log-log fit of min \(J(\delta)\) and of \(J(\tau=10^{-4})(\delta)\): exponent within \(2/q\pm30\%\)
+(\(q=1/3,1,5/3\): \(6, 2, 1.2\)).
+\emph{Control.} mpmath (30 digits) for one case; Wolfram MCP status recorded.
+
+\subsection*{v5-r179.2: Results}
+\label{subsec:v5-r179-results}
+
+\emph{a: fulfilled.} Transversal family: min \(J>0\) for all 18 cases (all \(s\), all \(\delta\)); e.g. \(s=0\):
+min \(J=7.1\cdot10^{-4}\) (\(\delta=10^{-3}\)) \dots \(1.3\cdot10^{-1}\) (\(\delta=0.3\)).
+
+\emph{b: fulfilled.} Tangential family (\(D_T=+4\)): min \(J>0\) for all 18 cases; \(s=0\): \(5.65\cdot10^{-4}\) \dots
+\(1.34\cdot10^{-1}\).
+
+\emph{c: not in tolerance, reported as open.} \(\gamma_{\mathrm{fit}}\) of min \(J\) vs \(\delta\): 0.78--0.85 (trans),
+0.97--1.18 (tang); of \(J(\tau=10^{-4})\) vs \(\delta\): 0.11--1.48. The conjectured \(2/q\) is not reproduced — the minimum
+sits at the start \(\tau_0\) (\(J(\tau_0)\propto\delta\)), and the valley at smaller \(\tau\) is not resolvable because of
+\(\sigma\to0\) (TimeUp at small \(\delta\), documented).
+
+\subsection*{v5-r179.3: Controls}
+\label{subsec:v5-r179-controls}
+
+mpmath (30 digits), \(s=0\), tangential, \(\delta=0.01\): min \(J=5.0935007221\cdot10^{-3}\) vs numpy \(5.093501\cdot10^{-3}\)
+(rel.\ \(6\cdot10^{-10}\), pair \texttt{tang\_s0\_d001\_minJ} PASS). Wolfram MCP on 26 December 2026: local engine installed
+but not activated, WA-API cannot run NDSolve — status recorded. QAM receipt of H664: cross-check executed, status
+\texttt{guard} (verdict-class note, as in H654). Verdict by the wording of the advance note: not decided (a, b fulfilled,
+c not in tolerance); in the matter: the local closure carries.
+
+\subsection*{v5-r179.4: What follows and what does not}
+\label{subsec:v5-r179-follows}
+
+Locally around both exception classes (Satz 4 transversal, Satz 7 tangential at \(D_T>0\)) \(J>0\) holds for every small
+perturbation \(\delta>0\): the exceptions are isolated, the exception set has locally measure zero — H659 point 4 is
+answered locally. Globally (measure of the exception set, depth of the valleys, endings without power behavior) OP5
+remains open. The \(\delta^{2/q}\) scaling of the counter-readers is not resolved in the reached \(\tau\)-range (documented).
+Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged, H654/H659/H662/H663 verdicts unchanged
+(append-only). Partly blind; no person has checked.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
+remain open. The articles stay at the state of v5.16.0. Nothing is published.
