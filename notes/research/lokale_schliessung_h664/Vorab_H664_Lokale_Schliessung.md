@@ -43,3 +43,10 @@ Sonden-Raum des OP5-Vergleichslaufs, t = Eigenzeit X⁰. Python 3.12, numpy, eig
 
 ## Seed-Liste
 Kein Eintrag kann fallen.
+
+## Nachtrag 2026-12-26 (vor dem zweiten Lauf, nach dem ersten Testlauf)
+
+Die Störung v = (0.3, 0.7+0.2i) lieferte für die tangentiale Familie J(u_T + δv) ≈ −0.4δ < 0 — das kippt das Vorzeichen
+sofort, das ist keine Störung innerhalb von J > 0. Korrigiert auf v = (0.7, 0.3+0.2i): dann J(u_T+δv) ≈ +0.7δ (transversal,
+u_T=(1,i)/√2) bzw. ≈ +0.4δ (tangential, u_T=(1,1)/√2) > 0. Kriterium c wird zusätzlich ausgewertet als Fit von
+J(τ=1e-4) gegen δ (neben min J), da das Minimum bei der transversalen Familie am Start τ₀ liegt.
