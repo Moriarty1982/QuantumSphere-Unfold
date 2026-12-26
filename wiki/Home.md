@@ -2,7 +2,7 @@
 
 Dieses Wiki erschließt den **Quantum Sphaera Companion**: ein strukturorientiertes mathematisches Forschungsprojekt mit lokalen, bedingten und readout-abhängigen Aussagen. Es bietet Menschen und LLMs einen Einstieg, eine Quellenkarte und benannte Aussagegrenzen.
 
-**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
 
 Die Runden v5-r177 bis v5-r181 schließen OP5 global (Satz 7 numerisch belegt, D_T≤0-Komplement, lokale Schließung, Ausnahmemengen vom Maß null) und beantworten C5 (die Detektorschwelle entscheidet). Seed-Liste und Register bleiben unverändert (27 Vorhersagen aus v5-r137). OP1 bis OP4 und C6/T2 bleiben offen; OP5 ist in der Forschungsschicht global geschlossen, C5 beantwortet (siehe `release/v5.17.0/README.md` mit Caveats).
 

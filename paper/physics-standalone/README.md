@@ -1,8 +1,8 @@
 # One Object, Three Frames
 
-Published on 20 December 2026 · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/physics-paper-v1.12.0)
+Published on 26 December 2026 · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/physics-paper-v1.13.0)
 
-[Zenodo](https://zenodo.org/records/25453436) · [10.5281/zenodo.25453436](https://doi.org/10.5281/zenodo.25453436) · [All versions](https://doi.org/10.5281/zenodo.24539643) · [Previous version](https://doi.org/10.5281/zenodo.25303954)
+[Zenodo](https://zenodo.org/records/25668577) · [10.5281/zenodo.25668577](https://doi.org/10.5281/zenodo.25668577) · [All versions](https://doi.org/10.5281/zenodo.24539643) · [Previous version](https://doi.org/10.5281/zenodo.25453436)
 
 Section 9.4 studies how the wall orientation selects a mode in the two-probe example. The internal spin-half representation, the instantaneous wall response and the probabilities after tracing out two modes answer different questions. Identifying a horizon spin or a Lorentz boost still requires additional physical input. The 27 predictions are unchanged.
 

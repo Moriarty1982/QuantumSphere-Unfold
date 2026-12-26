@@ -14,9 +14,9 @@ The [seven release files](release/v5.17.0/README.md) include the full English Co
 
 | Related publication | Release | Zenodo |
 |---|---|---|
-| German preprint 0.15.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.15.0) | [10.5281/zenodo.25453435](https://doi.org/10.5281/zenodo.25453435) |
-| One Object, Three Frames 1.12.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/physics-paper-v1.12.0) | [10.5281/zenodo.25453436](https://doi.org/10.5281/zenodo.25453436) |
-| What a Conclusion Rests On 1.9.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/qam-paper-v1.9.0) | [10.5281/zenodo.25453437](https://doi.org/10.5281/zenodo.25453437) |
+| German preprint 0.16.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.16.0) | [10.5281/zenodo.25668576](https://doi.org/10.5281/zenodo.25668576) |
+| One Object, Three Frames 1.13.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/physics-paper-v1.13.0) | [10.5281/zenodo.25668577](https://doi.org/10.5281/zenodo.25668577) |
+| What a Conclusion Rests On 1.10.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/qam-paper-v1.10.0) | [10.5281/zenodo.25668582](https://doi.org/10.5281/zenodo.25668582) |
 | Copies of the octonions in the Cayley–Dickson algebras 1.0.0 (25 December 2026; pure algebra, proofs written with AI models and not yet checked by a human mathematician) | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/tower-theorems-v1.0.0) | [10.5281/zenodo.25621143](https://doi.org/10.5281/zenodo.25621143) |
 
 ## Development history

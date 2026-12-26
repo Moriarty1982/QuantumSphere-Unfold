@@ -1,6 +1,6 @@
 # Versionen und Quellen
 
-**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
 
 [Paketquellstand 63c6b2ba](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/63c6b2ba81db55abb7e5511a6ee11ef30f23e539) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0)
 

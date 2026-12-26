@@ -1,8 +1,8 @@
 # QAM-Artikel, eigenständige Fassung (Englisch)
 
-**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
 
-[Release-Notiz zu 1.9.0](../../release/qam-standalone-v1.9.0/RELEASE_NOTES.md) · 70 Seiten. Das Beispiel I9 trennt die berechnete Kontaktstärke von der zusätzlichen Annahme über die Kohärenz.
+[Release-Notiz zu 1.10.0](../../release/qam-standalone-v1.10.0/RELEASE_NOTES.md) · 78 Seiten. Das Beispiel I9 trennt die berechnete Kontaktstärke von der zusätzlichen Annahme über die Kohärenz.
 
 ## Entwicklung
 
