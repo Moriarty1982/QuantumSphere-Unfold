@@ -104,8 +104,8 @@ def main():
             out = []
             for i in range(2):
                 rng = np.random.default_rng(665)
-                for j in range(i+1):
-                    u, H, P = rand_start(rng)
+                starts = [rand_start(rng) for _ in range(N_STARTS)]
+                u, H, P = starts[i]
                 out.append(mpmath_run(u, H, P))
                 pl(f'  mp start {i}: minJ = ' + str(out[-1]))
             D['mp'] = out
