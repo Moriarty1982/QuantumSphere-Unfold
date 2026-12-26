@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · H665 (k940), Runde v5-r180 · Vibe-Desktop-Sitzung
+
+- **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Autor-Frage „Kann die lokale Schließung bereits die globale Schließung sein?“ — **Ja, mit Satz 6/7**: lokal allein formal nicht (Rangfrage, überabzählbare T*-Vereinigung), aber die Niveaumenge {J=0} ist lokal codim 1 (t-Richtung via j_T≠0, u-Richtung via D_T≠0) ⇒ Ausnahmedaten Maß null (Fubini + abzählbare Vereinigung; H664 sichert die Umgebungen). Monte-Carlo: 0 von 48 Ausnahmen (Saat 665, J(u)>0.05, bis τ=1e-3; kleinste min J = 2,8e-2). mpmath 30 Stellen konsistent (rel ≤ 6,7e-3). **Urteil: trägt** — Sperre gilt fast überall, Ausnahmen = Satz-4/7-Familien. Restlücken benannt: D_T≤0 analytisch, Enden ohne Potenzverhalten, Satz 6′. Codim-Argument nicht von zweiter Modell-Instanz gegengelesen (dokumentiert). Vorab 0d884b60 + Nachtrag e743456a. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert. H654–H664-Urteile bleiben (append-only).
+- **Einschränkungen:** analytischer Teil nur in dieser Sitzung gegengelesen, kein Mensch; eigener DOP853 mit wall-Check. Wolfram-MCP: Engine nicht aktiviert, WA-API ohne NDSolve. Teilweise blind.
+- **Buchführung:** Ordner `notes/research/global_h665/` (Vorab + Nachtrag, k940_global.py, k940_out.txt, k940_daten.json, k940b_out.txt mpmath, vergleich.json, Ergebnis, README, QAM-Akte guard — receipt c2ad7102082c931b, Record AEC32F98), Runde v5-r180 (`sec:v5-r180-global-closure`, `notes/research/v5_r180_global_h665/`, JSON-Eintrag 259, stand.md, Wiki 9 Seiten). Zweig `research/v5-r180-h665-global`.
+- **Zuletzt vergeben:** H665, k940, v5-r180. **Nächste freie Nummern:** H666, k941, v5-r181 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** PR öffnen, CI grün, squash-mergen; OP-Register #17 und OP5-Issue #12 kommentieren; lokal auf main pullen.
+
+
 ## 26.12.2026 · H664 (k939), Runde v5-r179 · Vibe-Desktop-Sitzung
 
 - **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
