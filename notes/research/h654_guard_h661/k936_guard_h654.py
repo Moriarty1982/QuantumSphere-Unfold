@@ -311,7 +311,7 @@ def teil_c(M, C, ds):
         ystart = y0
         pts = sorted([b for b in XAS])
         W, ok, sec = lauf_R_pts(sys, ystart, 1e-4, pts, rtol=1e-10, wall=WALL)
-        erg = {f'+{p:.4g}': (v[1] if p in W else None) for p in pts}
+        erg = {f'+{p:.4g}': (W[p][1] if p in W else None) for p in pts}
         pl(f'  Datensatz {d["k"]}: ' + ', '.join(f'x={k}: J={v:.6e}' if v is not None else f'x={k}: -' for k, v in erg.items()))
         c_out.append({'k': d['k'], 'pos': erg})
     return c_out
