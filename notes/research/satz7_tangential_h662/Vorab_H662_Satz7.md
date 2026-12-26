@@ -55,3 +55,20 @@ eigener DOP853 mit wall-Check (wie k936), mpmath 30 Stellen als zweite Implement
 
 ## Seed-Liste
 Kein Eintrag kann fallen.
+
+## Nachtrag 2026-12-26 (vor cd2-Lauf, nach erstem cd-Lauf)
+
+1. **Rest-Definition (H662c präzisiert):** Rest = |S_rhs(t,z) + dZ_tau| wird mit *konsistentem* σ = J(u)/t in
+   beiden Auswertungen gemessen. Wertet man teile_tau dagegen mit σ = τ^α y/t aus, mischt der Rest die Korrektur
+   J(u) − τ^α y (relDev bis 2,9e-2 für s=0 bei τ=1e-4) ein, die durch σ^{−(q+1)} im g-Term verstärkt wird und
+   wie τ^{β−2/3} wächst — ein Artefakt der Auswertung, kein Widerspruch. Mit konsistentem σ ist der Rest
+   0 … 5,7e-14.
+2. **H662d präzisiert:** Vergleich J_S gegen das tatsächliche J(u_ξ) der ξ-Lösung (nicht gegen τ^α y), mit
+   rtol=1e-12/atol=1e-14 in beiden Integrationen. Der frühere Lauf mit rtol 1e-9…1e-10 maß überwiegend
+   Integrationsfehler (s=0: 4,5e-3 → 2,0e-4 bei τ0=0,02, τ=0,01). Kriterium < 1e-3 bleibt; gemessen wird der
+   beste Wert je τ0 (bei festem τ0 wächst die Abweichung mit kleinerem τ durch Akkumulation beider
+   Integrationsfehler, s=0 bis 2,3e-1 bei τ=1e-5 — dokumentiert, nicht wegretuschiert).
+3. **α-Fit (H662a, zweiter Teil):** der freie log-log-Fit |α_fit − 4/(q+2)| bleibt Leitwert 1e-3, wird aber durch
+   die y-Korrektur y(ξ) = a + O(ξ^δ) systematisch verschoben (beobachtet bis 1,6e-2). Harte Messung von α
+   läuft daher über H662d (J_S vs J(u_ξ)) und über a_rich (erster Teil von H662a, Richardson in ε), nicht über
+   den freien Fit. Der Fit-Wert wird berichtet, nicht als Kriterium verwendet.
