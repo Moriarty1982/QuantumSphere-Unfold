@@ -209,6 +209,7 @@ explizit notiert ist.
 - H661 (k936, v5-r176): Guard von H654 klären — Vorab (fe60e1aa) + Nachträge 1–4, Rechnung k936 (eigener DOP853, wall-Check), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert | `notes/research/h654_guard_h661/`, `notes/research/v5_r176_guard_h654/` |
 - H662 (k937, v5-r177): Satz 7 aus H659 numerisch belegen — Vorab (784daa6f) + Nachtrag (803f6899), Rechnung k937 (eigener DOP853, wall-Check; mpmath 30 Stellen als Referenz), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
 - H663 (k938, v5-r178): Komplement zu Satz 7 (D_T ≤ 0) — Vorab (85bf1784), Rechnung k938 (eigener DOP853, wall-Check; zweiter Lauf als Kontrolle), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
+- H664 (k939, v5-r179): lokale Schließung für OP5 — Vorab (c4854eff) + Nachtrag (8dcdc59e), Rechnung k939 (eigener DOP853, wall-Check; mpmath 30 Stellen als Kontrolle), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
 
 ## Offene Nachträge
 

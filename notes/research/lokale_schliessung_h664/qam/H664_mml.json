@@ -1,0 +1,75 @@
+{
+ "id": "htest_h664",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H664",
+  "files": [
+   {
+    "path": "notes/research/lokale_schliessung_h664/Ergebnis_H664_Lokale_Schliessung.md",
+    "role": "ergebnis",
+    "sha256": "0bdfdd1209b0b5be8bb887abfb6fefcc84ec41326698440db4e39ee129fb4af7"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939_daten.json",
+    "role": "output",
+    "sha256": "84598ce42e07cc305508dc8f55baa3e3dfecb6e589bac20b117a9b7d57d1a5e4"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939_lokale_schliessung.py",
+    "role": "script",
+    "sha256": "6d55da41815cd3507a70572cf17e0d73d4a433e6ced14cd7ec9b0b048d689da9"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939_out.txt",
+    "role": "output",
+    "sha256": "3c5ac1adcbc8e84306491dba4a8c738d477b47016f9eab46ad943da5018bbc7d"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "304ba4329ecdf78d6a111f33092c71826654f0c4ba362eed37d6e47701bb3102"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/vergleich.json",
+    "role": "output",
+    "sha256": "6fb56a78727aeb646f868993638fca110a5f36fb827fc384076c735837da3728"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/Vorab_H664_Lokale_Schliessung.md",
+    "role": "vorab",
+    "sha256": "50730847c17784799576c161b7e352d23f7b4df8f2951fc3e5c63be74702fb1f"
+   }
+  ],
+  "compare": [
+   {
+    "name": "tang_s0_d001_minJ",
+    "main": {
+     "path": "notes/research/lokale_schliessung_h664/k939_out.txt",
+     "pattern": "(?m)^tang s=\\+0 delta=0\\.01: minJ=(-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/lokale_schliessung_h664/k939b_out.txt",
+     "pattern": "(?m)^  mp_minJ_s0_tang_d001 = (-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-2",
+    "abs": "1e-8"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/lokale_schliessung_h664/Ergebnis_H664_Lokale_Schliessung.md": null,
+    "notes/research/lokale_schliessung_h664/k939_daten.json": null,
+    "notes/research/lokale_schliessung_h664/k939_lokale_schliessung.py": null,
+    "notes/research/lokale_schliessung_h664/k939_out.txt": null,
+    "notes/research/lokale_schliessung_h664/k939b_out.txt": null,
+    "notes/research/lokale_schliessung_h664/vergleich.json": null,
+    "notes/research/lokale_schliessung_h664/Vorab_H664_Lokale_Schliessung.md": "c4854eff"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

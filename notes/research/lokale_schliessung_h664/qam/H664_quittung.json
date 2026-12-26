@@ -1,0 +1,123 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "f56da4c773c5840d386ad711c1af72ba1fa75932a4ec9141bb6d4fa269b8ea0eb8ae125b5a3bb52da728a7b4d27a1664593475ce1e5d9a8bbb01e9e36d09bd0e",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "no cross-check (role gegenprobe) and no reason given in no_cross_check",
+  "verdict line has no known verdict class: ## Urteil: nicht entschieden nach Wortlaut der Vorab-Regel (a und b erfüllt, c nicht in Toleranz); in der Sache trägt die lokale Schließung"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H664",
+  "files": [
+   {
+    "path": "notes/research/lokale_schliessung_h664/Ergebnis_H664_Lokale_Schliessung.md",
+    "role": "ergebnis",
+    "sha256": "0bdfdd1209b0b5be8bb887abfb6fefcc84ec41326698440db4e39ee129fb4af7",
+    "found": "0bdfdd1209b0b5be8bb887abfb6fefcc84ec41326698440db4e39ee129fb4af7"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939_daten.json",
+    "role": "output",
+    "sha256": "84598ce42e07cc305508dc8f55baa3e3dfecb6e589bac20b117a9b7d57d1a5e4",
+    "found": "84598ce42e07cc305508dc8f55baa3e3dfecb6e589bac20b117a9b7d57d1a5e4"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939_lokale_schliessung.py",
+    "role": "script",
+    "sha256": "6d55da41815cd3507a70572cf17e0d73d4a433e6ced14cd7ec9b0b048d689da9",
+    "found": "6d55da41815cd3507a70572cf17e0d73d4a433e6ced14cd7ec9b0b048d689da9"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939_out.txt",
+    "role": "output",
+    "sha256": "3c5ac1adcbc8e84306491dba4a8c738d477b47016f9eab46ad943da5018bbc7d",
+    "found": "3c5ac1adcbc8e84306491dba4a8c738d477b47016f9eab46ad943da5018bbc7d"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/k939b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "304ba4329ecdf78d6a111f33092c71826654f0c4ba362eed37d6e47701bb3102",
+    "found": "304ba4329ecdf78d6a111f33092c71826654f0c4ba362eed37d6e47701bb3102"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/vergleich.json",
+    "role": "output",
+    "sha256": "6fb56a78727aeb646f868993638fca110a5f36fb827fc384076c735837da3728",
+    "found": "6fb56a78727aeb646f868993638fca110a5f36fb827fc384076c735837da3728"
+   },
+   {
+    "path": "notes/research/lokale_schliessung_h664/Vorab_H664_Lokale_Schliessung.md",
+    "role": "vorab",
+    "sha256": "50730847c17784799576c161b7e352d23f7b4df8f2951fc3e5c63be74702fb1f",
+    "found": "50730847c17784799576c161b7e352d23f7b4df8f2951fc3e5c63be74702fb1f"
+   }
+  ],
+  "verdict": {
+   "line": "## Urteil: nicht entschieden nach Wortlaut der Vorab-Regel (a und b erfüllt, c nicht in Toleranz); in der Sache trägt die lokale Schließung",
+   "class": null
+  },
+  "blindness": {
+   "note": "notes/research/lokale_schliessung_h664/Ergebnis_H664_Lokale_Schliessung.md",
+   "blind": "partial",
+   "not_blind": [
+    "Stoerrichtung v korrigiert nach erstem Testlauf (Nachtrag 8dcdc59e)",
+    "mpmath-Kontrolle fuer einen Fall auf Hand",
+    "gamma-Sollwerte 2/q aus H659 Punkt 5 auf Hand"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "tang_s0_d001_minJ",
+    "rel": "0.01",
+    "abs": "1E-8",
+    "main": "5.093501e-03",
+    "cross": "0.0050935007221148759745",
+    "difference": "2.779E-10",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/lokale_schliessung_h664/Ergebnis_H664_Lokale_Schliessung.md": null,
+    "notes/research/lokale_schliessung_h664/k939_daten.json": null,
+    "notes/research/lokale_schliessung_h664/k939_lokale_schliessung.py": null,
+    "notes/research/lokale_schliessung_h664/k939_out.txt": null,
+    "notes/research/lokale_schliessung_h664/k939b_out.txt": null,
+    "notes/research/lokale_schliessung_h664/vergleich.json": null,
+    "notes/research/lokale_schliessung_h664/Vorab_H664_Lokale_Schliessung.md": "c4854eff"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "ddec7b0ac58fc35b927e6e88343bf32ac7d1ecfd20271192974fd7b0341cee54a9253d3dd2f3099c77adf4a413c88e16e60c1b00477def44e47b96c22e8a065a"
+}
