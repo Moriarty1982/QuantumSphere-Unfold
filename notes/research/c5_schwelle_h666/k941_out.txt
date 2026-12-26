@@ -1,0 +1,24 @@
+H666 / k941: C5 Detektorschwelle vs exaktes Nullwerden. Vorab 31c056c2.
+
+##### H666a: Monte-Carlo N=64 (Saat 666), min-J-Verteilung und Anteil je Schwelle #####
+start 00 s=-1: minJ=4.793931e-01
+start 01 s=+0: minJ=7.041022e-01
+start 02 s=+1: minJ=1.145993e-01
+start 03 s=-1: minJ=4.258162e-01
+start 04 s=+0: minJ=7.251057e-01
+start 05 s=+1: minJ=8.218420e-01
+start 06 s=-1: minJ=3.033420e-02
+start 07 s=+0: minJ=6.083577e-01
+Monte-Carlo: N=64, erreicht=64, min(minJ)=3.0334e-02, Median=5.4545e-01
+Anteil minJ < eps: eps=0.1: 1/64, eps=0.01: 0/64, eps=0.0001: 0/64, eps=1e-06: 0/64, eps=1e-08: 0/64
+
+##### H666b/c: gestörte Ausnahmen (trans/tang), min J(delta) bis tau=1e-4 #####
+
+##### H666b/c: gestörte Ausnahmen (trans/tang), min J(delta) bis tau=1e-4 #####
+trans_s-1: minJ=0.3:1.309e-01, 0.1:2.581e-02, 0.03:7.358e-04, 0.01:7.017e-03, 0.003:2.116e-03, 0.001:7.066e-04 | unter eps 1e-6: [], 1e-8: []
+trans_s+0: minJ=0.3:1.310e-01, 0.1:2.584e-02, 0.03:7.557e-04, 0.01:7.017e-03, 0.003:2.116e-03, 0.001:7.066e-04 | unter eps 1e-6: [], 1e-8: []
+trans_s+1: minJ=0.3:1.322e-01, 0.1:2.962e-02, 0.03:7.500e-03, 0.01:7.017e-03, 0.003:2.116e-03, 0.001:7.066e-04 | unter eps 1e-6: [], 1e-8: []
+tang_s-1: minJ=0.3:1.328e-01, 0.1:5.053e-02, 0.03:1.542e-02, 0.01:4.675e-03, 0.003:8.666e-04, 0.001:1.447e-04 | unter eps 1e-6: [], 1e-8: []
+tang_s+0: minJ=0.3:1.344e-01, 0.1:5.172e-02, 0.03:1.622e-02, 0.01:5.094e-03, 0.003:1.670e-03, 0.001:5.652e-04 | unter eps 1e-6: [], 1e-8: []
+tang_s+1: minJ=0.3:1.366e-01, 0.1:5.243e-02, 0.03:1.658e-02, 0.01:5.613e-03, 0.003:1.693e-03, 0.001:5.652e-04 | unter eps 1e-6: [], 1e-8: []
+Fertig (Modus exc).
