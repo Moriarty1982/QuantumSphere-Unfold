@@ -92,3 +92,7 @@ bleiben DOP853 rtol = 1e-13. Teil a (s = 0) bleibt DOP853 rtol = 1e-12 und ist a
 - **d1 präzisiert:** Vorzeichenwechsel J > 0 (x < 0) / J < 0 (x > 0) und J gegen t·x³·s (s aus dem Zustand) mit
   rel. Fehler < 1e-6 — das ist die in k929 geprüfte Größe (J_gegen_txs ~ 10⁻¹⁰); „J/(t−T) → j_T“ gilt erst im
   Limes x → 0, nicht an endlichen Stützstellen.
+
+## Nachtrag 26.12.2026, 06:35 UTC (vor dem vierten Lauf)
+- d2-Vergleichspunkte als x-Werte zwischen xmax und 0 (t = T + x³), nicht als feste t − T (bei xmax = −0,005 liegen
+  t − T = −10⁻² usw. vor t₀). d3 mit TimeUp-Abfang und x ≤ −10⁻⁴ (Division durch 3x²).

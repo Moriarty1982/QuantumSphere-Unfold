@@ -261,42 +261,40 @@ def teil_b(M, C, ds):
                 P = xmax**3 * R
                 t0 = T_ + xmax**3
                 z0 = np.concatenate([u.ravel(), H.ravel(), P.ravel()])
-                # (S) vorwärts bis t = T - 1e-6, eigene DOP853
+                # (S) vorwärts ab t0; Vergleichspunkte als x-Werte zwischen xmax und 0 (Nachtrag 4)
                 try:
-                    tfin, z, steps, secS = dop853(sys.S_rhs, t0, T_ - 1e-6, z0, rtol=1e-9, atol=1e-11, wall=WALL)
+                    xs2 = [xmax*0.8, xmax*0.4, xmax*0.2]
                     d2 = {}
-                    # J(t) entlang (S): nutze dense? eigener Integrator ohne dense -> Stuetzstellen als Segmente
-                    # einfacher: J am Ende und an Zwischenpunkten neu integrieren
-                    for tt in (-1e-2, -1e-4, -1e-6):
-                        t = T_ + tt
-                        if t <= t0: d2[f'{tt:g}'] = None; continue
+                    for x2 in xs2:
+                        t = T_ + x2**3
                         _, zz, _, _ = dop853(sys.S_rhs, t0, t, z0, rtol=1e-9, atol=1e-11, wall=30.0)
                         uS = zz[:2*sys.n].reshape(sys.n, 2)
                         JS = sys.J(uS)
-                        x = np.sign(t - T_)*abs(t - T_)**(1/3)
-                        # Referenz aus (R): eigener Lauf bis x
-                        _, yR, _, _ = dop853(sys.R_rhs, -1e-4, x, ystart, rtol=1e-10, atol=1e-12, wall=30.0)
+                        _, yR, _, _ = dop853(sys.R_rhs, -1e-4, x2, ystart, rtol=1e-10, atol=1e-12, wall=30.0)
                         JR = J_of(sys, yR)
-                        d2[f'{tt:g}'] = abs(JS - JR)/abs(JR) if JR != 0 else None
-                    pl(f'  d2 ab x = {xmax:+.4g} (t0 = {t0:.6f}): ' + ', '.join(f't-T={k}: rel J = {v:.3e}' if v is not None else f't-T={k}: -' for k, v in d2.items()))
+                        d2[f'x={x2:.2e}'] = abs(JS - JR)/abs(JR) if JR != 0 else None
+                    pl(f'  d2 ab x = {xmax:+.4g} (t0 = {t0:.9f}): ' + ', '.join(f'{k}: rel J = {v:.3e}' if v is not None else f'{k}: -' for k, v in d2.items()))
                     res['d2'] = d2
                 except TimeUp:
                     pl(f'  d2: (S)-Lauf ab x = {xmax:+.4g} nicht fertig'); res['d2'] = None
                 # d3: Rest auf 50 Punkten
                 rests = []
                 rng = np.random.default_rng(936)
-                for x in -xmax*rng.random(50):
-                    if x == 0: continue
-                    t = T_ + x**3
-                    _, y, _, _ = dop853(sys.R_rhs, -1e-4, x, ystart, rtol=1e-10, atol=1e-12, wall=30.0)
-                    u, H, s, R = sys.unpack(y)
-                    P = x**3*R
-                    z = np.concatenate([u.ravel(), H.ravel(), P.ravel()])
-                    rS = sys.S_rhs(t, z)
-                    rR = sys.R_rhs(x, y)/(3*x**2)
-                    rests.append(float(np.max(np.abs(rS - rR))))
+                try:
+                    for x in -xmax*rng.random(50):
+                        if x == 0 or x > -1e-4: continue
+                        t = T_ + x**3
+                        _, y, _, _ = dop853(sys.R_rhs, -1e-4, x, ystart, rtol=1e-10, atol=1e-12, wall=30.0)
+                        u, H, s, R = sys.unpack(y)
+                        P = x**3*R
+                        z = np.concatenate([u.ravel(), H.ravel(), P.ravel()])
+                        rS = sys.S_rhs(t, z)
+                        rR = sys.R_rhs(x, y)/(3*x**2)
+                        rests.append(float(np.max(np.abs(rS - rR))))
+                except TimeUp:
+                    pl(f'  d3: TimeUp nach {len(rests)} Punkten')
                 if rests:
-                    pl(f'  d3: max Rest |S_rhs - (1/(3x^2)) R_rhs| auf {len(rests)} Punkten in ({xmax:+.4g}, 0): {max(rests):.3e}')
+                    pl(f'  d3: max Rest |S_rhs - (1/(3x^2)) R_rhs| auf {len(rests)} Punkten in ({xmax:+.4g}, -1e-4): {max(rests):.3e}')
                     res['d3_max'] = max(rests)
         out.append(res)
     return out
