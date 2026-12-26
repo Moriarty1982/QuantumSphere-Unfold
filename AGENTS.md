@@ -1,15 +1,5 @@
 # AGENTS.md
 
-<!-- LOCAL-MOVE BEGIN -->
-## Neue Arbeitskopie (16.12.2026)
-
-Lokaler Hinweis auf diesem Windows-PC. Diesen Block nicht committen oder publizieren.
-Projekt ab jetzt in `C:\workspace\Quantum-Sphera` öffnen. Vor Änderungen mit
-`git rev-parse --show-toplevel` prüfen. Alte Sitzungen sichern und im neuen Ordner neu starten.
-Keine parallelen Änderungen in OneDrive oder alten Worktrees. Die Kopie startete bei eaa00b84.
-Vor Release-Arbeiten den aktuellen Stand von github/main prüfen. Den lokalen Hinweis beim
-Aktualisieren separat bewahren. Das benachbarte v5.15.0-Draft-Bundle benötigt b920ed41.
-<!-- LOCAL-MOVE END -->
 
 Gemeinsame Arbeitsanleitung für alle KI-Assistenten in diesem Repository (Codex, Claude, ChatGPT und andere). Sie gilt
 unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. Regeln werden **hier** geändert.
@@ -22,7 +12,7 @@ und wann es zu lesen ist.** Die Regeln selbst stehen in den Modulen unter `notes
 ## Was dieses Repository ist
 
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum Sphaera“.
-Die öffentliche Baseline ist **v5.16.0** vom 2026-12-20 (Version-DOI 10.5281/zenodo.25453434, Concept-DOI 10.5281/zenodo.19210728,
+Die öffentliche Baseline ist **v5.16.0** vom 2026-12-20; **v5.17.0 ist in Vorbereitung** (26.12.2026, noch nicht veröffentlicht) (Version-DOI 10.5281/zenodo.25453434, Concept-DOI 10.5281/zenodo.19210728,
 Details `release/v5.16.0/README.md`). Offene Probleme OP1–OP5, C5, C6/T2 bleiben offen. Der laufende Stand der Forschungsschicht
 (Runden, Nummern, Urteile) steht nicht hier, sondern in [notes/agents/stand.md](notes/agents/stand.md).
 
