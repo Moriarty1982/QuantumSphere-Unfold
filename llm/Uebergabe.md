@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · H661 (k936), Runde v5-r176 · Vibe-Desktop-Sitzung
+
+- **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Guard von H654 (v5-r171) geklärt, Wahl des Autors („OP5: H654-Guard klären"). **Trägt teilweise** nach Wortlaut der Vorab-Regel (a erfüllt; b: d1 erfüllt, d2/d3 bei s=+1 nicht erreichbar; c Bericht). Der Wolfram-FAIL `s0_J_xm04` (1,23e-6) ist Interpolations-Artefakt: Endpunkt-Methode Python vs Wolfram 1,4e-10 rel., gegen interpolierten Block 3 genau der alte FAIL. s=+1-Ausnahme beidseitig belegt (DS 1 beidseitig, DS 2 positiv, DS 3 negativ bis x=−0,05; Wolfram ≤ 4,4e-7); k929s falsche Vorzeichen für x>0 nicht reproduziert. Vorab fe60e1aa + Nachträge 1–4. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen (OP5 offen). H654s Urteil bleibt „nicht entschieden“ (append-only); dessen QAM-Quittung bleibt guard (Wertevergleich enthält den FAIL selbst).
+- **Einschränkungen:** scipy solve_ivp hängt am steifen s=+1-System; gcc für k929-C-Integrator fehlt in diesem PATH → eigener DOP853 mit wall-Check. Wolfram-MCP: Engine nicht aktiviert, WA-API ohne NDSolve → Vergleich gegen k929b-Blöcke. mpmath-Referenz scheitert an 1/x-Singularität (nicht durchführbar protokolliert). d2 bei xmax=−0,005 nicht auswertbar. Teilweise blind, kein Mensch hat geprüft.
+- **Buchführung:** Ordner `notes/research/h654_guard_h661/` (Vorab, k936 Skript + k936_out.txt + k936_daten.json, Ergebnis, vergleich.json, k936b_out.txt/k936b_gegenprobe.wl als Kopien, QAM-Akte continue — Quittung 4250296a622e9f45, Record E2647A94), Runde v5-r176 (`sec:v5-r176-guard-h654`, `notes/research/v5_r176_guard_h654/`, JSON-Eintrag 255, stand.md, Wiki 9 Seiten). Zweig `research/v5-r176-h661-guard-h654`.
+- **Zuletzt vergeben:** H661, k936, v5-r176. **Nächste freie Nummern:** H662, k937, v5-r177 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** PR öffnen, CI grün, mergen; OP-Register #17 und OP5-Issue #12 kommentieren.
+
+
 ## 25.12.2026 · H660 (k935), Runde v5-r175 · Claude-Thread
 
 - **Modell:** Claude Opus 5.5 (claude.ai Cloud-Thread) für alles, ohne Subagenten (Modellweiche). Tabelle: `llm/Modell-Einsatz.md`.
