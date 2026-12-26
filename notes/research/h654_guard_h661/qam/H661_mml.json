@@ -1,0 +1,120 @@
+{
+ "id": "htest_h661",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H661",
+  "files": [
+   {
+    "path": "notes/research/h654_guard_h661/Ergebnis_H661_Guard_H654.md",
+    "role": "ergebnis",
+    "sha256": "a9e9bb5e9c00c73a4071fa287e501d801d6981c690d9b44ebda3aef9addf0e7d"
+   },
+   {
+    "path": "notes/research/h654_guard_h661/k936_daten.json",
+    "role": "output",
+    "sha256": "f02053ba28d69cea7aecc17ec5b8a9d201b9295fe95ef0d42690191fc45af277"
+   },
+   {
+    "path": "notes/research/h654_guard_h661/k936_guard_h654.py",
+    "role": "script",
+    "sha256": "e575a6cfddfb770f6529c99b19ea486e86039d6fcfcf14df7d595d55dee1e638"
+   },
+   {
+    "path": "notes/research/h654_guard_h661/k936_out.txt",
+    "role": "output",
+    "sha256": "41433b3fa4f81fcde4cb4fa835b43ee465824cb377775cf31a33e8c35e3b7ea4"
+   },
+   {
+    "path": "notes/research/h654_guard_h661/k936b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "31a4b113433c328617aaa01761f1c04c3fe9cb97167b7e22ddec5221454c7ce0"
+   },
+   {
+    "path": "notes/research/h654_guard_h661/k936b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "66df519dbe8f16cad3500dc7e857cf4c8b0d18fc800ff48aeed96c2177c75460"
+   },
+   {
+    "path": "notes/research/h654_guard_h661/vergleich.json",
+    "role": "output",
+    "sha256": "b3dc3989bd7db118a10c2e03529b35c2ef3be1d34176292520e528d813cd4240"
+   },
+   {
+    "path": "notes/research/h654_guard_h661/Vorab_H661_Guard_H654.md",
+    "role": "vorab",
+    "sha256": "eb151fd80f4e33811d1fa3a5dad6d4f9313e18687700a3404a1309e287dedb80"
+   }
+  ],
+  "compare": [
+   {
+    "name": "s0_endpunkt_xm04",
+    "main": {
+     "path": "notes/research/h654_guard_h661/k936_out.txt",
+     "pattern": "(?m)^  Endpunkt x = -0\\.4: J = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/h654_guard_h661/k936b_out.txt",
+     "pattern": "\\{-2/5, (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)\\}"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "s0_endpunkt_xp04",
+    "main": {
+     "path": "notes/research/h654_guard_h661/k936_out.txt",
+     "pattern": "(?m)^  Endpunkt x = \\+0\\.4: J = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "cross": {
+     "path": "notes/research/h654_guard_h661/k936b_out.txt",
+     "pattern": "\\{2/5, (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)\\}"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "sp1_c_ds1_xp0005",
+    "main": {
+     "path": "notes/research/h654_guard_h661/k936_out.txt",
+     "pattern": "(?m)Datensatz 1: x=\\+0\\.005: J=(-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/h654_guard_h661/k936b_out.txt",
+     "pattern": "\\{0\\.005, (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)\\}"
+    },
+    "rel": "1e-6",
+    "abs": "1e-18"
+   },
+   {
+    "name": "sp1_c_ds1_xp001",
+    "main": {
+     "path": "notes/research/h654_guard_h661/k936_out.txt",
+     "pattern": "(?m)Datensatz 1: x=\\+0\\.005: J=-?[0-9.e+-]+, x=\\+0\\.01: J=(-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/h654_guard_h661/k936b_out.txt",
+     "pattern": "\\{0\\.01, (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)\\}"
+    },
+    "rel": "1e-6",
+    "abs": "1e-18"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/h654_guard_h661/Ergebnis_H661_Guard_H654.md": "20a9cd0c",
+    "notes/research/h654_guard_h661/k936_daten.json": "20a9cd0c",
+    "notes/research/h654_guard_h661/k936_guard_h654.py": "bed61252",
+    "notes/research/h654_guard_h661/k936_out.txt": "6df80782",
+    "notes/research/h654_guard_h661/k936b_gegenprobe.wl": null,
+    "notes/research/h654_guard_h661/k936b_out.txt": null,
+    "notes/research/h654_guard_h661/vergleich.json": "20a9cd0c",
+    "notes/research/h654_guard_h661/Vorab_H661_Guard_H654.md": "fe60e1aa"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
