@@ -18271,7 +18271,7 @@ with \(K\to\infty\) (\(b_S=-1\), from R only). The number of hits is \(N_{\rm re
 above T3.
 
 \begin{center}
-\begin{tabular}{lcccl}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccl}
 target & value & nearest value & distance & start and word\\
 \hline
 T1 \(=\tfrac23-K\)(kernel \(C\)) & \(4.663\cdot10^{-4}\) & \(3.201\cdot10^{-4}\) & \(-31\,\%\) & T: \(G(\alpha)G(x_S)\)\\
@@ -18280,7 +18280,7 @@ T3 \(=(x_S-x_A)/x_S\) & \(0.043675\) & \(0.042487\) (no \(x_A,x_S\) in the word)
 T4 \(=(\beta_{\rm sym}-\tfrac12\ln3)/\beta_{\rm sym}\) & \(1.811\cdot10^{-4}\) & \(1.911\cdot10^{-4}\) & \(+5.5\,\%\) & T: \(G(\alpha)BG(x_A)\)\\
 T5 \(=2/9-\delta^*\) & \(1.751\cdot10^{-7}\) & \(2.239\cdot10^{-5}\) & factor 128 & as T2\\
 T6 \(=\gamma_W/6-\mathrm{Z3}\) & \(1.964\cdot10^{-6}\) & \(2.239\cdot10^{-5}\) & factor 11 & as T2
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 The recount k910c (own version with \(2\times2\) density matrices, \(\beta_{\rm sym}\) to 15 digits) also finds no hit. Without \(x_A\) or
@@ -18409,13 +18409,13 @@ The mixing angles, \((1+\rho^2)/3\) and \(\Delta m^2_{21}/\Delta m^2_{31}\) pass
 
 \textbf{(c) not met (blind).} 231 pairs at three targets give 693 needed ratios \(q^*\).
 \begin{center}
-\begin{tabular}{lcccc}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
 level & strict hits (\(x_A/x_C/x_S\)) & random targets with a hit & \(p_{\rm fam}\) & within 1\,\%: counted / expected\\
 \hline
 T0 & 0 / 0 / 0 & 0.0015 & 0.0045 & 699, 674, 671 / 693\\
 T1 & 0 / 0 / 0 & 0.0010 & 0.0030 & 1224, 1190, 1173 / 1193\\
 T2 (report) & 0 / 0 / 0 & 0.0245 & 0.0717 & 19936, 20271, 20412 / 20114
-\end{tabular}
+\end{tabular}}
 \end{center}
 The nearest candidate in T1, the pair \((\cos(\pi/3-2x),\sin12x)\) at \(x_A\) with \(\operatorname{artanh}(\beta_{\rm sym})/4\), is
 \(300\,\sigma_q\) off. The controls hold (\(0.0793204104\) and \(0.0852479136\), both H167).
@@ -18503,9 +18503,9 @@ line \(\pm v\); subalgebras of the core \(\mathrm{span}\{e_{8j}\}\) are not coun
 \]
 with \(\kappa_n(v,w)\) in the core, \(\kappa_n(v,v)=-|v|^2\), and \(M_n\) bilinear on \(\mathbb R^m\). Hence \(O_v\) is closed iff
 \(M_n(v,v)=\lambda v\). The doubling formula gives the recursion
-\[
+{\small \[
 M_{n+1}\big((v,v'),(w,w')\big)=\big(M_n(v,w)-M_n(w',v'),\;-M_n(w',v)-M_n(v',w)\big),\qquad M_3(v,w)=vw .
-\]
+\]}
 By induction \(M_n(\mathcal Z,\mathcal W)=(\mathcal Z\mathcal W)^{*}\) in the multicomplex numbers \(\mathbb C_{n-3}\) (commuting
 units \(i_1,\dots,i_{n-3}\); \({}^{*}\) conjugates all units); for the sedenions \(M_4(z,w)=\overline{zw}\). In the standard basis
 \[
@@ -19181,7 +19181,7 @@ All statements hold for every \(j\) or \(k\). The assignment to the parts is a r
 note groups the statements by file); some statements serve several parts.
 
 \begin{center}
-\begin{tabular}{lccl}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccl}
 part of the theorem & fixed in advance & added later & holds over\\
 \hline
 1 structure & 10 & 5 & every commutative ring\\
@@ -19192,7 +19192,7 @@ part of the theorem & fixed in advance & added later & holds over\\
 6 product rule & 2 & 1 & ring or field with \(\tfrac12\), \(\sqrt3\)\\
 frame (satisfiability, summary) & 2 & 1 & \(\mathbb Q(\sqrt3)\), built in the file\\
 7 place of the definition & -- & -- & not in Lean
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 \emph{Part 1.} \texttt{struktur\_\allowbreak allgemein} with \texttt{re\_\allowbreak mul\_\allowbreak imag} and
@@ -19623,7 +19623,7 @@ because \((z_0+z_1u)(-\tfrac12-\tfrac{\sqrt3}2u)=(-\tfrac12z_0+\tfrac{\sqrt3}2z_
 \(\varepsilon_t^2=1\), and \(\varepsilon_t\overline{(a,b)}=(\bar a,b)=\overline{\varepsilon_t(a,b)}\). For \(\psi_t\): by
 Lemma v5-r157.3(a) and bilinearity it is enough to check \(\psi_t(xy)=\psi_t(x)\psi_t(y)\) when each of \(x,y\) lies in
 \(\mathbb C_u\) or has the form \([p;z]\). By (a) and Lemma v5-r157.3(b):
-\[
+{\footnotesize \[
 \begin{aligned}
 \psi_t[p;z]\,\psi_t[q;w]&=[p;z\bar\zeta][q;w\bar\zeta]
 =-\langle p,q\rangle\,\bar z\zeta\,w\bar\zeta+[p\wedge q;\,\overline{zw}\,\zeta^2]
@@ -19631,7 +19631,7 @@ Lemma v5-r157.3(a) and bilinearity it is enough to check \(\psi_t(xy)=\psi_t(x)\
 \psi_t(z)\,\psi_t[q;w]&=z\,[q;w\bar\zeta]=[q;\bar zw\bar\zeta]=\psi_t\big(z[q;w]\big),\\
 \psi_t[p;z]\,\psi_t(w)&=[p;z\bar\zeta]\,w=[p;zw\bar\zeta]=\psi_t\big([p;z]w\big),
 \end{aligned}
-\]
+\]}
 and on \(\mathbb C_u\) the map \(\psi_t\) is the identity. Here \(\overline{z\bar\zeta}=\bar z\zeta\),
 \(\overline{z\bar\zeta\,w\bar\zeta}=\overline{zw}\,\zeta^2\), \(\zeta\bar\zeta=1\) and \(\zeta^2=\bar\zeta\) were used, and
 that \(\mathbb C_u\) is commutative. By (a), \(\psi_t^3[p;z]=[p;z\bar\zeta^3]=[p;z]\), so \(\psi_t^3=1\) and \(\psi_t\) is
@@ -21817,10 +21817,10 @@ multiplier for \(e^a=DX^a\); flat homogeneous branch, probes in the upper \(\gam
 
 \emph{Reduced action.} Per comoving volume, with \(e^0=N\,dt\), \(e^i=a\,dx^i\), \(\omega^i{}_0=b_0\,dx^i\) and multiplier
 density \((q,r,r,r)\):
-\[
+{\small \[
 L=-\tfrac{3}{\kappa}\big(a^2\dot b_0+N a\,b_0^2\big)-N a^3\rho_{\rm vac}+q\,(N-\dot X^0)+3r\,(a-b_0X^0)
 +a^3\Big[\tfrac{i}{2}\mathrm{Tr}\big(\Psi^\dagger\dot\Psi-\dot\Psi^\dagger\Psi\big)-N\,\mathrm{Tr}\,\Psi^\dagger M\Psi\Big],
-\]
+\]}
 with \(X^0=\mathrm{Tr}\,\Psi^\dagger C\Psi\). With \(u=a^{3/2}\Psi\) and \(J=\mathrm{Tr}\,u^\dagger Cu\) one has \(X^0=J/a^3\).
 
 \emph{Blindness.} Partial. Not blind: criterion a (hand computation before the advance note), criterion b (analytic), c1 for
