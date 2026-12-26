@@ -80,3 +80,15 @@ s = +1 (q = 5/3) ist selbst ab |x| = 0,1 so steif, dass DOP853 mit rtol = 1e-12 
 60-s-Grenze nicht schafft. Festgelegt: weite (R)-Läufe in Teil b und c mit Radau, rtol = 1e-10,
 max_step = 0,05, wall = 60 s (Schwelle d1 ist 1e-6, also hinreichend genau); die Y1-Mikroläufe nahe x = 0
 bleiben DOP853 rtol = 1e-13. Teil a (s = 0) bleibt DOP853 rtol = 1e-12 und ist abgeschlossen.
+
+## Nachtrag 26.12.2026, 06:20 UTC (vor dem dritten Teil-b-Lauf)
+- **Integrator:** scipy solve_ivp hängt an dem steifen s=+1-System (>60 s schon ab |x| = 0,1, auch Radau/LSODA);
+  gcc für den k929-C-Integrator fehlt in diesem PATH. Festgelegt: eigener DOP853 (Butcher-Tafel aus scipy) mit
+  wall-Check pro Schritt, rtol = 1e-10 für die weiten Läufe.
+- **Start:** Y₀ unkorrigiert wie in k929 (dort gegen Wolfram geprüft: sp1_nachtraeglich-Werte PASS auf 4·10⁻⁷).
+  Die Richardson-Schätzung von Y′(0) ist numerisch instabil (‖Y₁‖ ≈ 548, Verschiebung ε·Y₁ ≈ 0,05 bei ε = 10⁻⁴ —
+  verfälscht J um ~14 %); sie wird nur als Bericht ausgegeben, nicht verwendet.
+- **Reichweite s = +1:** Zielpunkte |x| = 0,005 … 0,1; darüber TimeUp (k929 kam selbst nicht über 0,01 hinaus).
+- **d1 präzisiert:** Vorzeichenwechsel J > 0 (x < 0) / J < 0 (x > 0) und J gegen t·x³·s (s aus dem Zustand) mit
+  rel. Fehler < 1e-6 — das ist die in k929 geprüfte Größe (J_gegen_txs ~ 10⁻¹⁰); „J/(t−T) → j_T“ gilt erst im
+  Limes x → 0, nicht an endlichen Stützstellen.
