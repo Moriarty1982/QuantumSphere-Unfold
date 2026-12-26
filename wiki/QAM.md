@@ -730,6 +730,124 @@ Die vorhandene Werkzeugschicht realisiert typisierte Buchführungsprüfungen fü
 
 **English.** MML 2 is a small, total language over QAM, MML and MMA. A program is checked (frames, status without promotion, kernel, register, blindness), exported as a QAM record for `qamcheck` and compiled to MML requests; it has `match`, branches with CLONE/ROLLBACK, the HC/OP chain of Companion section 15, and recipes from which a Python recipe and a Wolfram counter-check are generated (ported so far: the z6, z3 and two hs recipes as new `mml2.…` recipes with equal results; the hand-written ones stay). Stage 4 adds two MMA instructions. `RUN_PROGRAM` runs a program through MMA, executing each request when the evaluation reaches it and deciding every check, `match` and `if` on the real receipts; a `match` or `if` on a receipt steers which requests run (only the chosen arm executes, the others are type-checked and listed as skipped); the program receipt names each step receipt by hash and replays bit for bit. A `guard` is never lost: if the program does not read the status of a step that ended in `guard` or `reject`, the program ends in `guard`. `RUN_HCOP` executes an HC/OP word on the finite state; the bind/split/frontier rule is computed exactly, route tag and flag are kept, and the certificate register stays empty (`CERTIFY` only records an obligation). Since 21.12.2026 the record also carries the QAM-over-ZF layer of the Companion (`qam/lean/QAM/ZF.lean`): objects are tagged tuples, the eight primitive predicates are tag tests, the coding is proved injective, `qamcheck` checks transports against the record's `convert` lines, and QClEq is the equivalence relation they generate, so the Companion's two axioms are theorems; `same_class(a, b)` asks for it in the language. Computed requests (also 21.12.2026): a value read from a receipt can feed a new request; `RUN_PROGRAM` builds its arguments once the receipt exists, records them in the step and replays them bit for bit; receipt values are type-checked at run time (mismatch: reject; missing: the request is not built, guard). This is bookkeeping and closes no open problem.
 
+## Beispielprogramme in QAM, MMA und MML 2 (26.12.2026)
+
+**Stand: 26. Dezember 2026.** Sechs kurze, geprüfte Beispielprogramme liegen unter [`qam/lang/examples/`](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/qam/lang/examples) und zeigen die drei Ebenen der Sprache an je einem kleinen Programm: QAM-Export mit Frames und Transporten (Stage 2), ein Forschungsrezept als MML-2-Programm mit MMA-Quittung (Stage 3) und die quittungsgesteuerte Ausführung über MMA mit `RUN_PROGRAM` und `RUN_HCOP` (Stage 4). Dazu kommen die Wolfram-Gegenproben unter [`qam/lang/examples/codegen/`](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/qam/lang/examples/codegen) und die acht Fehlerfälle `bad_*.mml2` unter [`qam/lang/examples/qam/`](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/qam/lang/examples/qam), die jeweils genau eine Regelverletzung zeigen und beim Check mit benanntem Fehler abgelehnt werden. Alle Beispiele sind Buchführung: Sie schließen kein offenes Problem (OP1–OP5, C5 und C6/T2 bleiben offen), und die Lesefehler $D$ sind Eingaben, keine Rechnung.
+
+**1. Frames, Abbildung und Transport (Stage 2).** [`ok_frames.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/qam/ok_frames.mml2): zwei Frames, eine typisierte Abbildung `J : M -> T` aus dem Store, eine gemessene Eingabe, eine Funktion mit Frame-Variable und `via`-Transporte — auch verschachtelt in Ausdrücken.
+
+```mml2
+module frames_ok version "1" kernel v5;
+frame M, T;
+map J : M -> T from store:frame-map-exchange-J;
+assume counting = kernel:r67.P;
+measured p : Q@M = mess:phi +- 1/1000;
+fn twice(x: Q@F) -> Q@F { return 2 * x; }
+let x : Q@M = given(twice(p), counting);
+let y = via J(x);
+let z = via J(x) + 1;
+let w = via J(2 * x);
+independent counting;
+```
+
+**2. ZF-Schicht und Abschlussklassen (QClEq).** [`ok_zf.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/qam/ok_zf.mml2): dasselbe Programm mit ZF-Kodierung — jeder Wert ist ein getaggtes Tupel, jeder Transport über `via` fordert die Zeile `y := convert(J,x)`; `same_class(a, b)` fragt die Abschlussklasse ab, `derive` allein transportiert nicht.
+
+```mml2
+module zf_ok version "1" kernel v5;
+frame M, T;
+map J : M -> T from store:frame-map-exchange-J;
+map K : T -> M from store:frame-map-exchange-J;
+assume counting = kernel:r67.P;
+measured p : Q@M = mess:phi +- 1/1000;
+let x : Q@M = given(2 * p, counting);
+let y = via J(x);
+let u = via K(y);
+let x2 : Q@M = x + 1;
+check same_class(x, u) else reject "x and u are one closure class (two admissible transports)";
+check same_class(u, y) else reject "closure classes are symmetric";
+check not same_class(x, x2) else reject "derive does not transport";
+```
+
+**3. Rezept als MML-2-Programm (Stage 3, MMA-Quittung).** [`z3_copies.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/z3_copies.mml2): die Kopierregel `z3.copy-rule` (H242) als Programm — alle 27 Phasen-Zuweisungen laufen als `readout`-Anfragen durch MMA, und die `check`s entscheiden an den echten Quittungen, dass genau die 9 Zuweisungen mit $g_1+g_2+g_3 \equiv 0 \bmod 3$ schließen.
+
+```mml2
+module z3_copies version "1" kernel v5;
+frame *;
+
+assume copies = kernel:H138-copies;          -- three G2 copies with phase g*2pi/3
+assume cd     = kernel:cayley-dickson-k457;  -- convention
+assume xor    = kernel:xor-reading;          -- reading
+assume e8     = kernel:embedding-e8;
+assume e3     = kernel:kernel-e3;
+
+fn phase(g: Q) -> Angle { return g * 2/3 * pi; }
+
+fn closes(g1: Q, g2: Q, g3: Q) -> Receipt {
+  return readout "z3.copy-rule" { assignment: list[g1, g2, g3], with: list[copies, cd, xor, e8, e3] };
+}
+
+let all_runs = for g in triples(0..2) collect closes(g.0, g.1, g.2);
+let closing  = for q in all_runs count q.status == continue;
+let expected = for g in triples(0..2) count (g.0 + g.1 + g.2) mod 3 == 0;
+
+check expected == 9 else guard "Z3 law: 9 of 27 assignments";
+check closing == expected else guard "H242: 9 of 27 close";
+check for q in all_runs all (q.status == continue) == ((q.args.assignment.0 + q.args.assignment.1 + q.args.assignment.2) mod 3 == 0)
+      else guard "closing assignments are exactly g1+g2+g3 = 0 mod 3";
+```
+
+**4. Bewusste Fehler, damit die Prüfung sie fängt.** [`mw_counting_errors.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/mw_counting_errors.mml2): derselbe Aufbau mit drei eingebauten Fehlern — Hebung ohne Beweis (`error[S4]`), Zuweisung gegen den falschen Frame (`error[F1]`) und eine Vorhersage gegen ein veröffentlichtes, gefrorenes Register (`error[R13]`); `python -m qam.lang check` meldet alle drei mit Zeilennummer und bricht mit Exit-Code 1 ab, das Programm wird nicht kompiliert. Die acht `bad_*.mml2`-Dateien in [`qam/lang/examples/qam/`](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/qam/lang/examples/qam) isolieren je eine Regelverletzung (doppelter Name, unbekannter Frame, fehlende Unabhängigkeit, verbotene `same_class`-Nutzung, Promotion ohne Beweis).
+
+```mml2
+module mw_from_counting version "1" kernel v5 register v5.14.0;
+frame M, R;
+
+assume counting = kernel:r67.P;            -- counting rule, S2
+assume relation = kernel:H15-relation;     -- cot theta_W = gamma_L (identification)
+assume ct       = kernel:CT-004;           -- placeholder
+measured mZ : Interval@M = mess:m_Z +- 21/10000;
+
+let gL : approx@M!proved = readout "op1.gamma-L" { with: list[counting, ct] }.result;   -- error S4 (promotion)
+let mW = given(mZ * gL / sqrt(1 + gL^2), relation) source "H15";
+let mW_R : Interval@R = mW;                                                    -- error F1 (R against M)
+
+predict mW_new of m_W = mW criterion refuted_if |mW - 803615/10000| > 0 at 3 sigma
+    source "H15" leaves_open [OP1];                                            -- error R13 (frozen)
+```
+
+**5. Quittungsgesteuerte Ausführung (Stage 4, `RUN_PROGRAM`).** [`run/steer.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/run/steer.mml2): ein `match` auf eine Quittung wählt, welche Anfragen überhaupt laufen — nur der gewählte Arm führt aus, der andere wird geprüft und als übersprungen geführt; danach steuert ein `if` auf derselben Quittung das HC/OP-Wort.
+
+```mml2
+module steer version "1" kernel v5;
+let probe = readout "z3.copy-rule" { assignment: list[0, 0, 1] };
+let next = match probe.status {
+  continue => readout "z3.copy-rule" { assignment: list[1, 1, 1] };
+  _ => readout "z3.copy-rule" { assignment: list[0, 1, 2] }
+};
+check next.status == continue else guard "the repair closes";
+let r = route(normalize(handoff(capture(1, "rho_CL+rho_TR"))), true);
+let word = if next.status == continue then execute(return_op(resolve(compare(r, 21/200, 1/10), 1/100)))
+           else execute(certify(return_op(route(normalize(handoff(capture(1, "rho_CL"))), false))));
+check word.status == continue else guard "HC/OP word after the repair";
+```
+
+**6. HC/OP-Wörter (Stage 4, `RUN_HCOP`).** [`run/hcop_words.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/run/hcop_words.mml2): die bind/split/frontier-Entscheidung wird exakt aus $D_{\mathrm{joint}}$, $D_{\mathrm{sep}}$ und $\varepsilon$ berechnet (bind bei $\Delta_{\mathrm{sep}} = 1/200 \le \varepsilon = 1/100$, frontier bei $\Delta_{\mathrm{sep}} = 1/20$); `CERTIFY` trägt nur eine Verpflichtung, das Zertifikatsregister bleibt leer und die Quittung steht auf `guard`.
+
+```mml2
+module hcop_words version "1" kernel v5;
+let r = route(normalize(handoff(capture(1, "rho_CL+rho_TR"))), true);
+let bound = execute(return_op(resolve(compare(r, 21/200, 1/10), 1/100)));
+check bound.status == continue else guard "bind computed";
+let front = execute(return_op(resolve(compare(r, 1/10, 1/20), 1/100, false)));
+let decision = match front.status { continue => "frontier computed"; _ => "not run" };
+let single = execute(certify(return_op(route(normalize(handoff(capture(1, "rho_CL"))), false))));
+check single.status == guard else reject "CERTIFY never fills the certificate register";
+```
+
+Größere Programme mit Rezept-Codegen (Python-Rezept plus bytegleiche Wolfram-Gegenprobe) sind [`z6_branch.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/z6_branch.mml2) (Rezept `mml2.z6.branch-reflection`, H245), [`z3_recipes.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/z3_recipes.mml2) und [`hs_tower.mml2`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/examples/hs_tower.mml2) (Hurwitz–Radon); die erzeugten Gegenproben liegen in [`codegen/`](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/main/qam/lang/examples/codegen). Kompiliert und geprüft werden die Beispiele mit `python -m qam.lang check <datei>`, `compile`, `codegen` und `qam` (QAM-Akte), die Ausführung läuft über `python -m qam.lang run` (`RUN_PROGRAM`/`RUN_HCOP`); siehe [`qam/lang/README.md`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/lang/README.md).
+
+**English.** Six short, checked example programs under `qam/lang/examples/` show the three layers of the language, one small program each: QAM export with frames and transports (stage 2, `ok_frames.mml2`), the ZF layer with closure classes `same_class` (stage 2, `ok_zf.mml2`), a research recipe as an MML 2 program whose `check`s are decided on real MMA receipts (stage 3, `z3_copies.mml2`: exactly the 9 of 27 assignments with $g_1+g_2+g_3 \equiv 0 \bmod 3$ close), a program with three deliberate errors that the checker rejects by error code with line numbers and exit code 1 (S4 promotion, F1 frame, R13 frozen register; `mw_counting_errors.mml2` plus the eight isolated `bad_*.mml2` cases), receipt-steered execution where `match`/`if` on a receipt selects which requests run (stage 4, `run/steer.mml2`), and HC/OP words with the exact bind/split/frontier decision and `CERTIFY` recording only an obligation (stage 4, `run/hcop_words.mml2`). Larger programs with recipe codegen (Python recipe plus byte-identical Wolfram counter-check): `z6_branch.mml2`, `z3_recipes.mml2`, `hs_tower.mml2`, counter-checks in `codegen/`. Check and compile with `python -m qam.lang check/compile/codegen/qam`, run with `python -m qam.lang run`. All examples are bookkeeping: they close no open problem (OP1–OP5, C5, C6/T2 remain open).
+
 ## Tests HNNN mit QAM-Akte und MMA-Quittung (21.12.2026)
 
 **Stand: 21. Dezember 2026.** Bis hierhin liefen die einzelnen Tests HNNN (Python-Skript `kNNN`, Wolfram-Gegenprobe `kNNNb_gegenprobe.wl`, Ergebnis-Notiz) neben der QAM: In den Aussagenspeicher kamen sie erst gebündelt als Runde. Eine Bestandsaufnahme am 21.12.2026 fand 18 von 1720 Python-Skripten unter `notes/research/` und `analysis/` mit QAM-Bezug und keine der rund 850 Wolfram-Gegenproben mit Quittung. Der Autor hat entschieden, diese Lücke für neue Tests zu schließen. Das Werkzeug `python -m qam.tools.htest_record make <ordner> --test HNNN --compare vergleich.json` hasht alle Dateien des Tests (SHA-256, CRLF als LF gelesen) und lässt das MMA-Rezept `htest.check` laufen ([`qam/recipes/README_htest.md`](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/qam/recipes/README_htest.md)). Das Rezept prüft, dass die Dateien die deklarierten Hashes haben, dass die in `vergleich.json` genannten Zahlen aus Python-Ausgabe und Wolfram-Ausgabe innerhalb der Toleranz gleich sind, dass die Ergebnis-Notiz den Blindheits-Kopf trägt und ein Urteil nennt und dass eine Gegenprobe vorliegt (sonst ist ein Grund nötig). Sind alle Bedingungen erfüllt, lautet die Quittung `continue`; sonst `guard`, mit den offenen Punkten als Pflichten. Im Ordner `qam/` des Tests liegen danach die MML-Anfrage, die Quittung und die QAM-Akte `HNNN.qam`. Die Akte enthält je Datei eine Aussage mit Hash, die Ausgaben sind aus ihren Skripten abgeleitet, die Übereinstimmung der Gegenprobe aus beiden Ausgaben (mit Quittungs-Hash) und das Urteil aus Vorab-Notiz, Ausgaben und Gegenprobe. `qamcheck` (Lean) und `qamhash.py` prüfen die Akte. Die CI wiederholt jede gespeicherte Anfrage (`htest_record verify`) und prüft jede Akte mit `qamcheck`. Beispiel und Boot-Probe ist H618 (`notes/research/grund_d2_zaehlflaeche_h618/qam/`, nachträglich angelegt). Die Quittung ist Buchführung: Sie prüft weder die Physik noch das Vorab-Kriterium, noch ob das Urteil daraus folgt. Die Reihenfolge „Vorab vor Rechnung“ wird nur aus der Git-Geschichte mitgeschrieben und von MMA nicht geprüft; nach einem Squash-Merge ist sie dort nicht sichtbar. OP1–OP5, C5 und C6/T2 bleiben offen. Seit dem Nachtrag vom selben Tag gilt eine Gegenprobe ohne jeden Wertevergleich als offener Punkt (`guard`). Die älteren Tests sind nachgetragen, siehe den übernächsten Absatz.
