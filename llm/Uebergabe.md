@@ -1,5 +1,13 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · Veröffentlichung v5.17.0 (Zenodo-Record 25666594) · Vibe-Desktop-Sitzung
+
+- **Freigabe:** Autor „veröffentlichen“ (26.12.2026). Companion allein; Preprint 0.15.0, OOTF 1.12.0, QAM 1.9.0 bleiben bei ihren v5.16.0-Records.
+- **Ablauf:** Metadaten-Fix PR #1089 (isNewVersionOf -> v5.16.0/25453434); Reservierung Lauf 51997891642 (Trockenlauf 51997673667) -> Entwurf 25666594, DOI 10.5281/zenodo.25666594; DOI-Stempel PR #1090; LF-Restore PR #1091 (PR #1083 hatte v5-research-layers.tex auf CRLF umgestellt); Overfull-Fixes PR #1092 (7 Boxen -> 0); Paketquellstand 63c6b2ba81db55abb7e5511a6ee11ef30f23e539; Paired-Build 52003725194 (364 Checksums, 0 Findings); Upload 52004138315 (7 Dateien verifiziert, Preview = full.pdf); Publish 52004643390 -> https://zenodo.org/records/25666594; Preview-Check 52005228732 korrekt.
+- **Danach:** Vermerke-PR (dieser), Tag v5.17.0 + GitHub-Release auf 63c6b2ba8, Issues #17/#12/#13 kommentiert.
+- **Inhalt:** Runden v5-r177 bis v5-r181 (OP5 global geschlossen, C5 beantwortet), Seed-Liste und Register unverändert. Nächste freie Nummern: H667, k942, v5-r182.
+
+
 ## 26.12.2026 · H666 (k941), Runde v5-r181 · Vibe-Desktop-Sitzung
 
 - **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

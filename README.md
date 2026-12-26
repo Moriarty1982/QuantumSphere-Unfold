@@ -1,16 +1,16 @@
 # Quantum Sphaera Companion
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25453434.svg)](https://doi.org/10.5281/zenodo.25453434)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25666594.svg)](https://doi.org/10.5281/zenodo.25666594)
 
 Structure-first mathematical companion material for the Quantum Sphaera / Sphere Framework project.
 
 ## Current public release
 
-**[Quantum Sphaera Companion v5.16.0](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.16.0)** · 20 December 2026 · [Zenodo record](https://zenodo.org/records/25453434) · [Version DOI 10.5281/zenodo.25453434](https://doi.org/10.5281/zenodo.25453434) · [All versions](https://doi.org/10.5281/zenodo.19210728)
+**[Quantum Sphaera Companion v5.17.0](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0)** · 26 December 2026 · [Zenodo record](https://zenodo.org/records/25666594) · [Version DOI 10.5281/zenodo.25666594](https://doi.org/10.5281/zenodo.25666594) · [All versions](https://doi.org/10.5281/zenodo.19210728)
 
-Layer v5-r136 examines two probes at the Heisenberg compensator. The phase-averaged contact strength is half the peak value. The physical coherence factor remains open. The [v5-r137 register](qam/recipes/data/register_v5_16_0.json) preserves all 27 predictions and their dependencies from [v5.15.0](https://doi.org/10.5281/zenodo.25303952).
+Layers v5-r177 to v5-r181 close OP5 globally (Satz 7 numerically evidenced, D_T<=0 complement, local closure, exception data of measure zero) and answer C5 (the detector threshold decides). The [register](qam/recipes/data/register_v5_16_0.json) stays at v5.16.0: all 27 predictions and their dependencies unchanged.
 
-The [seven release files](release/v5.16.0/README.md) include the full English Companion PDF, source archive, database, manifests, README and checksums. The [package source](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/e36264b1ddd21737c42355dc0629870f50975982) is the merge of PR #1009.
+The [seven release files](release/v5.17.0/README.md) include the full English Companion PDF, source archive, database, manifests, README and checksums. The [package source](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/63c6b2ba81db55abb7e5511a6ee11ef30f23e539) is the merge of PR #1092.
 
 | Related publication | Release | Zenodo |
 |---|---|---|

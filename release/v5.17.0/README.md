@@ -1,8 +1,8 @@
-# Quantum Sphaera Companion v5.17.0 — in preparation (not yet published)
+# Quantum Sphaera Companion v5.17.0 — published
 
-Prepared on 26 December 2026. Status: **preparation PR only** — Zenodo reservation done on 26 December 2026 after the author's go ("veröffentlichen"): unpublished draft 25666594, reserved Version DOI 10.5281/zenodo.25666594 (reservation run 51997891642, dry run 51997673667, branched from v5.16.0 record 25453434); upload, publish and tag still pending.
-Those steps require the author's explicit go (see `notes/anleitungen/zenodo-release.md`). Last published release: v5.16.0
-(Companion DOI 10.5281/zenodo.25453434, Concept DOI 10.5281/zenodo.19210728).
+**Published on 26 December 2026** with the author's go ("veröffentlichen"): Version DOI [10.5281/zenodo.25666594](https://doi.org/10.5281/zenodo.25666594), [Zenodo record 25666594](https://zenodo.org/records/25666594), [GitHub release v5.17.0](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0). Concept DOI 10.5281/zenodo.19210728; predecessor v5.16.0 (10.5281/zenodo.25453434, record 25453434). Companion-only release: the German preprint, the physics paper and the QAM paper stay at their v5.16.0 records.
+
+Reservation: dry run 51997673667, reservation run 51997891642 (draft 25666594, branched from v5.16.0 record 25453434); metadata fix PR #1089 (isNewVersionOf -> v5.16.0); DOI stamp PR #1090; LF restore PR #1091 (PR #1083 had switched v5-research-layers.tex to CRLF); overfull fixes PR #1092 (7 boxes -> 0). Package source state 63c6b2ba81db55abb7e5511a6ee11ef30f23e539 (merge of PR #1092); paired build run 52003725194 (364 input checksums, 0 findings); upload run 52004138315 (7 files, checksums verified, default preview Quantum_Sphaera_Companion_v5_17_0_full.pdf); publish run 52004643390; preview check run 52005228732 (correct). MD5 of the published files: see upload log run 52004138315.
 
 ## What changes
 

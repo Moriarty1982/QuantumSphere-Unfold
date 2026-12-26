@@ -3,11 +3,13 @@
 Wortlaut unverändert aus `AGENTS.md` (Abschnitt „Was dieses Repository ist“, vor der Auslagerung vom 24.12.2026). Das Release-Prüfskript verlangt die aktuelle Versionsnummer weiterhin in `AGENTS.md`. Fortschreiben: hier anhängen bzw. die Stand-Zeile ersetzen.
 
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum Sphaera“.
-Die öffentliche Baseline ist **v5.16.0** vom 2026-12-20
-(Version-DOI 10.5281/zenodo.25453434, Concept-DOI 10.5281/zenodo.19210728,
-Vorgänger v5.15.0, 10.5281/zenodo.25303952, davor v5.14.0, 10.5281/zenodo.25220578).
+Die öffentliche Baseline ist **v5.17.0** vom 2026-12-26
+(Version-DOI 10.5281/zenodo.25666594, Concept-DOI 10.5281/zenodo.19210728,
+Vorgänger v5.16.0, 10.5281/zenodo.25453434, davor v5.15.0, 10.5281/zenodo.25303952).
 
 **v5.16.0 (veröffentlicht 20.12.2026, Paketquellstand e36264b1ddd21737c42355dc0629870f50975982, PR #1009)** erschien mit Preprint 0.15.0 (10.5281/zenodo.25453435), One Object, Three Frames 1.12.0 (10.5281/zenodo.25453436) und QAM 1.9.0 (10.5281/zenodo.25453437). Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen. Siehe `release/v5.16.0/README.md`.
+
+**v5.17.0 (veröffentlicht 26.12.2026, Paketquellstand 63c6b2ba81db55abb7e5511a6ee11ef30f23e539, PR #1092, Record 25666594 / DOI 10.5281/zenodo.25666594)** erschien allein (Companion); Preprint 0.15.0, One Object, Three Frames 1.12.0 und QAM 1.9.0 bleiben bei ihren v5.16.0-Ständen. Runden v5-r177 bis v5-r181 (PRs #1083 bis #1087): Satz 7 numerisch belegt (H662), Komplement D_T<=0 (H663), lokale Schließung (H664), globale Sperre mit Ausnahmemengen vom Maß null (H665), C5 beantwortet (H666). Seed-Liste und Register unverändert (6 Zahlen, 1 Bit, 8 Setzungen; 27 Vorhersagen). Siehe `release/v5.17.0/README.md`.
 
 **Eigenständiges Paper „Turm-Sätze“ (veröffentlicht 25.12.2026, Freigabe des Autors):** „Copies of the octonions in the Cayley–Dickson algebras“ 1.0.0, eigener Zenodo-Record 10.5281/zenodo.25621143 (Concept-Record 25621142), Quelle `paper/tower-theorems/`, Payload `release/tower-theorems-v1.0.0/`, Ablauf `notes/anleitungen/paper-release.md`. Reine Algebra aus H638–H644; Beweise von KI-Modellen, kein Mensch hat geprüft; OP1–OP5, C5, C6/T2 unberührt und offen.
 
