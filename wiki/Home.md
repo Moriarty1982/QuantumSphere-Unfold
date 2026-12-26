@@ -2,11 +2,11 @@
 
 Dieses Wiki erschließt den **Quantum Sphaera Companion**: ein strukturorientiertes mathematisches Forschungsprojekt mit lokalen, bedingten und readout-abhängigen Aussagen. Es bietet Menschen und LLMs einen Einstieg, eine Quellenkarte und benannte Aussagegrenzen.
 
-**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
 
-Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
+Die Runden v5-r177 bis v5-r181 schließen OP5 global (Satz 7 numerisch belegt, D_T≤0-Komplement, lokale Schließung, Ausnahmemengen vom Maß null) und beantworten C5 (die Detektorschwelle entscheidet). Seed-Liste und Register bleiben unverändert (27 Vorhersagen aus v5-r137). OP1 bis OP4 und C6/T2 bleiben offen; OP5 ist in der Forschungsschicht global geschlossen, C5 beantwortet (siehe `release/v5.17.0/README.md` mit Caveats).
 
-[Paketquellstand e36264b1](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/e36264b1ddd21737c42355dc0629870f50975982) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.16.0) · [Alle Versionen](https://doi.org/10.5281/zenodo.19210728) · [Vorgänger v5.15.0](https://doi.org/10.5281/zenodo.25303952)
+[Paketquellstand 63c6b2ba](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/63c6b2ba81db55abb7e5511a6ee11ef30f23e539) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0) · [Alle Versionen](https://doi.org/10.5281/zenodo.19210728) · [Vorgänger v5.16.0](https://doi.org/10.5281/zenodo.25453434)
 
 ## Einstieg
 

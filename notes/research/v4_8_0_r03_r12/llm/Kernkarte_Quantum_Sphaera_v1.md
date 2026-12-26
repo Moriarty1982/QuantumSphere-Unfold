@@ -1,4 +1,4 @@
-# Kernkarte Quantum Sphaera — Stand v5.17.0 (in Vorbereitung, noch nicht veröffentlicht)
+# Kernkarte Quantum Sphaera — Stand v5.17.0 (veröffentlicht 26.12.2026, DOI 10.5281/zenodo.25666594)
 
 **Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
 
