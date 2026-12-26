@@ -137,40 +137,18 @@ def DT_of(M, C, H, u):
     return float(np.real(np.vdot(u, (C @ (A @ C - C @ A) - (A @ C - C @ A) @ C) @ u)))
 
 def daten_n3():
-    # M, C des Laufs (Saat 654 wie k929), drei u_T (Saat 662) mit J=0, j=0, D_T>0
-    base = os.path.join(RES, 'erkundung_flache_frames_sonden_2026_12_06', 'rueckwirkung_a3', 'k_rueckwirkung.py')
-    src = open(base, encoding='utf-8').read().rsplit('if __name__=="__main__":', 1)[0]
-    g = {'__name__': 'basis', '__file__': base}
-    with contextlib.redirect_stdout(io.StringIO()): exec(src, g)
-    Cp = g['Cp']; cd = np.rint(4*np.diag(Cp).real)/4.0
-    M0 = 1j*np.rint((g['M0']/1j).real*np.sqrt(15)).astype(int)/np.sqrt(15)
-    rng = np.random.default_rng(654)
-    Q = np.zeros((16, 3), complex)
-    for k, e in enumerate((-0.25, 0.0, 0.25)):
-        v = (rng.standard_normal(16) + 1j*rng.standard_normal(16))*(cd == e)
-        Q[:, k] = v/np.linalg.norm(v)
-    M = Q.conj().T @ M0 @ Q; M = (M + M.conj().T)/2
-    C = np.diag([-0.25, 0.0, 0.25]).astype(complex)
+    # n=3-Einbettung des n2-Beispiels: C = diag(-1, 1, 0), M = a*sigma_x im Block (0,1), u = ((1,1)/sqrt2, 0) -> J = j = 0, D = -a > 0
+    sx = np.array([[0, 1], [1, 0]], complex)
+    C = np.diag([-1.0, 1.0, 0.0]).astype(complex)
     H = np.zeros((3, 3), complex)
     out = []
-    rng2 = np.random.default_rng(662)
-    for k in range(3):
-        w0 = rng2.standard_normal(2)  # u = (1, w, 1)/norm -> J = 0 automatisch
-        def pen(x):
-            w = x[0] + 1j*x[1]
-            v = np.array([1.0, w, 1.0], complex)
-            v = v/np.linalg.norm(v)
-            u = v.reshape(3, 1)
-            j = np.real(1j*np.vdot(u, (M @ C - C @ M) @ u))
-            D = DT_of(M, C, H, u)
-            return -max(D, 0.0) + 1e10*j*j
-        r = minimize(pen, w0, method='L-BFGS-B', options={'maxiter': 500})
-        w = r.x[0] + 1j*r.x[1]
-        v = np.array([1.0, w, 1.0], complex); v = v/np.linalg.norm(v)
-        u = v.reshape(3, 1)
-        J = float(np.real(np.vdot(u, C @ u))); j = float(np.real(1j*np.vdot(u, (M @ C - C @ M) @ u)))
-        D = float(DT_of(M, C, H, u))
-        out.append(dict(u=u, H=H, J=J, j=j, D=D))
+    for a in (-1.0, -0.5, -2.0):
+        M = np.zeros((3, 3), complex)
+        M[:2, :2] = a*sx
+        v = np.array([1/np.sqrt(2), 1/np.sqrt(2), 0.0], complex).reshape(3, 1)
+        J = float(np.real(np.vdot(v, C @ v))); j = float(np.real(1j*np.vdot(v, (M @ C - C @ M) @ v)))
+        D = float(DT_of(M, C, H, v))
+        out.append(dict(u=v, H=H, J=J, j=j, D=D, a=a))
     return M, C, out
 
 def daten_n2():
