@@ -54,3 +54,9 @@ unabhängige Modell-Instanzen (Bericht im Ergebnis).
 
 ## Seed-Liste
 Kein Eintrag kann fallen.
+
+## Nachtrag 2026-12-26 (vor dem korrigierten Lauf, nach dem ersten Testlauf)
+
+Zufällige u liegen zu ~50 % bei J(u) < 0 — außerhalb des Sperrgebiets J > 0. Startbedingung ergänzt: u wird so lange
+resampelt, bis J(u) > 0.05 (gilt für die Monte-Carlo-Stützprobe; das analytische Codim-Argument in H665a ist davon
+unberührt). Ausnahme-Definition bleibt: min J ≤ 1e-10 oder J ≤ 0 im Lauf.
