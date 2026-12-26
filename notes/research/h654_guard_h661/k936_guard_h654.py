@@ -118,8 +118,10 @@ def Y0_of(sys, d):
 def lauf_R(sys, y0, x0, x1, rtol=1e-12, dense=False, wall=WALL):
     t0 = time.time()
     def f(x, y): return sys.R_rhs(x, y)
+    def ev_wall(x, y): return (time.time() - t0) - wall
+    ev_wall.terminal = True; ev_wall.direction = 1
     sol = solve_ivp(f, (x0, x1), y0, method='DOP853', rtol=rtol, atol=1e-14,
-                    dense_output=dense, max_step=0.02)
+                    dense_output=dense, max_step=0.02, events=ev_wall)
     sec = time.time() - t0
     ok = sol.success and sol.t[-1] == x1
     return sol, ok, sec
@@ -279,11 +281,13 @@ def teil_b(M, C, ds):
                 P = xmax**3 * R
                 t0 = T_ + xmax**3
                 z0 = np.concatenate([u.ravel(), H.ravel(), P.ravel()])
-                solS, okS, secS = (None, False, 0)
                 t0w = time.time()
+                def ev_wallS(t, y): return (time.time() - t0w) - WALL
+                ev_wallS.terminal = True; ev_wallS.direction = 1
                 solS = solve_ivp(sys.S_rhs, (t0, T_ - 1e-6), z0, method='DOP853', rtol=1e-10, atol=1e-13,
-                                 dense_output=True, max_step=1e-3)
-                okS = solS.success
+                                 dense_output=True, max_step=1e-3, events=ev_wallS)
+                okS = solS.success and solS.t[-1] == T_ - 1e-6
+                secS = time.time() - t0w
                 d2 = {}
                 for tt in (-1e-2, -1e-4, -1e-6):
                     t = T_ + tt
