@@ -115,13 +115,18 @@ def Y0_of(sys, d):
     u, H, jT = d['u'], d['H'], d['jT']
     return sys.pack(u, H, jT/T_, -GAMd*(u @ u.conj().T))
 
+class TimeUp(Exception): pass
+
 def lauf_R(sys, y0, x0, x1, rtol=1e-12, dense=False, wall=WALL):
     t0 = time.time()
-    def f(x, y): return sys.R_rhs(x, y)
-    def ev_wall(x, y): return (time.time() - t0) - wall
-    ev_wall.terminal = True; ev_wall.direction = 1
-    sol = solve_ivp(f, (x0, x1), y0, method='DOP853', rtol=rtol, atol=1e-14,
-                    dense_output=dense, max_step=0.02, events=ev_wall)
+    def f(x, y):
+        if time.time() - t0 > wall: raise TimeUp
+        return sys.R_rhs(x, y)
+    try:
+        sol = solve_ivp(f, (x0, x1), y0, method='DOP853', rtol=rtol, atol=1e-14,
+                        dense_output=dense, max_step=0.02)
+    except TimeUp:
+        return None, False, time.time() - t0
     sec = time.time() - t0
     ok = sol.success and sol.t[-1] == x1
     return sol, ok, sec
@@ -282,16 +287,23 @@ def teil_b(M, C, ds):
                 t0 = T_ + xmax**3
                 z0 = np.concatenate([u.ravel(), H.ravel(), P.ravel()])
                 t0w = time.time()
-                def ev_wallS(t, y): return (time.time() - t0w) - WALL
-                ev_wallS.terminal = True; ev_wallS.direction = 1
-                solS = solve_ivp(sys.S_rhs, (t0, T_ - 1e-6), z0, method='DOP853', rtol=1e-10, atol=1e-13,
-                                 dense_output=True, max_step=1e-3, events=ev_wallS)
-                okS = solS.success and solS.t[-1] == T_ - 1e-6
+                def fS(t, y):
+                    if time.time() - t0w > WALL: raise TimeUp
+                    return sys.S_rhs(t, y)
+                try:
+                    solS = solve_ivp(fS, (t0, T_ - 1e-6), z0, method='DOP853', rtol=1e-10, atol=1e-13,
+                                     dense_output=True, max_step=1e-3)
+                    okS = solS.success and solS.t[-1] == T_ - 1e-6
+                except TimeUp:
+                    solS, okS = None, False
                 secS = time.time() - t0w
                 d2 = {}
+                if not okS:
+                    pl(f'  d2: (S)-Lauf nicht fertig ({secS:.0f} s) — d2 für diesen Datensatz nicht ausgewertet')
+                    res['d2'] = None
                 for tt in (-1e-2, -1e-4, -1e-6):
                     t = T_ + tt
-                    if t < solS.t[0] or t > solS.t[-1]: d2[f'{tt:g}'] = None; continue
+                    if not okS or t < solS.t[0] or t > solS.t[-1]: d2[f'{tt:g}'] = None; continue
                     z = solS.sol(t)
                     uS = z[:2*sys.n].reshape(sys.n, 2)
                     JS = sys.J(uS)
