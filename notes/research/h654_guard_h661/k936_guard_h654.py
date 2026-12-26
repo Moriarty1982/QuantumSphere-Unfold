@@ -159,6 +159,8 @@ def lauf_R_pts(sys, y0, x0, pts, rtol=1e-10, atol=1e-12, wall=WALL):
     """(R) von x0 bis zu jedem Zielpunkt in pts (sortiert in Laufrichtung); Rückgabe {x: (y, J)} für erreichte."""
     out = {}
     x = x0; y = y0.copy()
+    t0 = time.time()
+    sec = 0.0
     for p in pts:
         try:
             x, y, steps, sec = dop853(sys.R_rhs, x, p, y, rtol=rtol, atol=atol, wall=wall)
