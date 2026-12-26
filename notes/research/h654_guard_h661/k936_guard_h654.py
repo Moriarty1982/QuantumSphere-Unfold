@@ -163,7 +163,7 @@ def lauf_R_pts(sys, y0, x0, pts, rtol=1e-10, atol=1e-12, wall=WALL):
         try:
             x, y, steps, sec = dop853(sys.R_rhs, x, p, y, rtol=rtol, atol=atol, wall=wall)
         except TimeUp:
-            return out, False, sec
+            return out, False, time.time() - t0
         out[p] = (y.copy(), J_of(sys, y))
     return out, True, sec
 
