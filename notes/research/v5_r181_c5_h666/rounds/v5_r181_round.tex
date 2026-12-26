@@ -1,0 +1,67 @@
+\clearpage
+\section*{v5-r181 C5 answered: the detector threshold decides — exact vanishing of J lies only on the measure-zero families}
+\addcontentsline{toc}{section}{v5-r181 C5 answered: the detector threshold decides — exact vanishing of J lies only on the measure-zero families}
+\label{sec:v5-r181-c5-threshold}
+
+\paragraph{Purpose.}
+Test H666 follows the choice of the author of 26 December 2026 (``continue'' after v5-r180). C5 = Issue \#13 (detector
+threshold versus exact finite vanishing). Status: OP5 globally closed (v5-r180, H665: barrier for almost all starts,
+exceptions of measure zero), exceptions locally isolated (v5-r179, H664). Question: from which detector threshold
+\(\varepsilon>0\) is the vanishing of \(J\) physically invisible? No new data enter, no row of the register moves and
+no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r181 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r181.1: Question and criteria (H666)}
+\label{subsec:v5-r181-h666}
+
+\paragraph{Test H666 / v5-r181.1 (k941; folder \texttt{notes/\allowbreak research/\allowbreak c5\_schwelle\_h666/}; advance note commit 31c056c2 before every computation; 26 December 2026). Partly blind: the exception families and the H664/H665 verdicts are on hand; the Monte-Carlo seed is fixed.}
+System (S): \(T=1\), \(\lambda=1/2\), \(\mu=1\), \(\gamma=1\), \(\kappa=1\); \(n=2\), \(C=\sigma_z\), \(M=-\sigma_x\).
+\emph{a (Monte-Carlo, blind).} \(N=64\) random starts (seed 666, 16 per \(s\in\{-1,0,+1\}\), \(t_0=0.98\), \(u\) resampled until
+\(J(u)>0.05\), \(H,P=0.1\cdot\)random hermitian); (S) forward to \(\tau=10^{-3}\). Criterion: fraction of runs with
+min \(J<\varepsilon\) for \(\varepsilon\in\{10^{-1},10^{-2},10^{-4},10^{-6},10^{-8}\}\) falls to 0 as \(\varepsilon\to0\).
+\emph{b/c (perturbed exceptions, blind).} Satz 4 (transversal, \(u_T=(1,i)/\sqrt2\)) and Satz 7 (tangential,
+\(D_T=+4\)), perturbation \(\delta\in\{0.3,\dots,10^{-3}\}\) as in H664, to \(\tau=10^{-4}\). Criterion: min \(J(\delta)>0\)
+for all \(\delta\); record below which \(\varepsilon\) min \(J\) falls.
+\emph{Control.} mpmath (30 digits) for 2 Monte-Carlo starts and one trans \(\delta=0.01\); Wolfram MCP status recorded.
+
+\subsection*{v5-r181.2: Results}
+\label{subsec:v5-r181-results}
+
+\emph{a: fulfilled.} min \(J\) over all 64 starts: minimum \(3.03\cdot10^{-2}\), median \(5.45\cdot10^{-1}\). Fraction with
+min \(J<\varepsilon\): \(\varepsilon=0.1\): \(1/64\); \(\varepsilon=0.01\): \(0/64\); \(\varepsilon=10^{-4},10^{-6},10^{-8}\):
+\(0/64\) each. Exact vanishing does not occur in the random sample — consistent with measure zero (H665).
+
+\emph{b/c: fulfilled.} All 36 perturbed exception runs (both families, all \(s\), all \(\delta\)): min \(J>0\); smallest
+min \(J=7.4\cdot10^{-4}\) (trans) resp. \(1.4\cdot10^{-4}\) (tang); no run below \(\varepsilon=10^{-6}\) or \(10^{-8}\). Even
+perturbed exceptions stay above the detector threshold in the reached range — exact \(J=0\) only on the undisturbed
+families (measure zero).
+
+\subsection*{v5-r181.3: Controls}
+\label{subsec:v5-r181-controls}
+
+mpmath (30 digits): MC start 0 min \(J=0.47939843823\) vs numpy \(4.793931\cdot10^{-1}\) (rel.\ \(1.1\cdot10^{-5}\)); trans
+\(\delta=0.01\) min \(J=0.00701731688\) vs numpy \(7.017\cdot10^{-3}\) (rel.\ \(4\cdot10^{-5}\)); pairs
+\texttt{mc\_start00\_minJ}, \texttt{trans\_d001\_minJ} PASS. Wolfram MCP on 26 December 2026: local engine installed but
+not activated, WA-API cannot run NDSolve — status recorded. QAM receipt of H666: cross-check executed, receipt
+\texttt{45509f01a37f9894}, status \texttt{guard} (standard obligation line). Verdict: \textbf{trägt}.
+
+\subsection*{v5-r181.4: What follows and what does not}
+\label{subsec:v5-r181-follows}
+
+C5 (Issue \#13) is answered: physically the threshold decides; exact finite vanishing of \(J\) lies only on the known
+measure-zero families (Satz 4, Satz 7). This supplies the closing condition for OP1/C6 (Issues \#10/\#14): the readout
+cannot null \(J\) exactly almost everywhere — the threshold \(\varepsilon>0\) is invisible against the barrier. Seed list
+unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged, H654--H665 verdicts unchanged (append-only). Partly
+blind; no person has checked.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
+remain open. The articles stay at the state of v5.16.0. Nothing is published.

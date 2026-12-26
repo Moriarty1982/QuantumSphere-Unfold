@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · H666 (k941), Runde v5-r181 · Vibe-Desktop-Sitzung
+
+- **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** C5 (Issue #13: Detektorschwelle vs exaktes Nullwerden), Autor „weiter“ nach v5-r180. **Trägt** (teilweise blind): Monte-Carlo (Saat 666, N=64, bis τ=1e-3): min(min J)=3,0e-2, Median 5,5e-1; Anteil min J<ε: 1/64 bei ε=0,1, sonst 0/64 bis ε=1e-8. Gestörte Satz-4/7-Ausnahmen (δ=0,3…1e-3, bis τ=1e-4): min J>0 in allen 36 Fällen, kleinstes 1,4e-4, nie unter 1e-6. mpmath 30 Stellen konsistent (rel ≤ 4e-5, vergleich.json PASS). C5 beantwortet: exaktes Nullwerden nur auf Maß-null-Familien, die Schwelle entscheidet; OP1/C6 (Issues #10/#14) erhalten die Abschlussbedingung. Vorab 31c056c2. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert. H654–H665-Urteile bleiben (append-only).
+- **Einschränkungen:** eigener DOP853 mit wall-Check; Wolfram-MCP: Engine nicht aktiviert, WA-API ohne NDSolve. Teilweise blind, kein Mensch hat geprüft.
+- **Buchführung:** Ordner `notes/research/c5_schwelle_h666/` (Vorab, k941_c5.py, k941_out.txt, k941_daten.json, k941b_out.txt mpmath, vergleich.json, Ergebnis, README, QAM-Akte guard — receipt 45509f01a37f9894, Record 6D69743E), Runde v5-r181 (`sec:v5-r181-c5-threshold`, `notes/research/v5_r181_c5_h666/`, JSON-Eintrag 260, stand.md, Wiki 9 Seiten). Zweig `research/v5-r181-h666-c5`.
+- **Zuletzt vergeben:** H666, k941, v5-r181. **Nächste freie Nummern:** H667, k942, v5-r182 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** PR öffnen, CI grün, squash-mergen; OP-Register #17, C5-Issue #13 und OP5-Issue #12 kommentieren; lokal auf main pullen.
+
+
 ## 26.12.2026 · H665 (k940), Runde v5-r180 · Vibe-Desktop-Sitzung
 
 - **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
