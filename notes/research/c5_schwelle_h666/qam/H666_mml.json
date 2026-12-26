@@ -1,0 +1,87 @@
+{
+ "id": "htest_h666",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H666",
+  "files": [
+   {
+    "path": "notes/research/c5_schwelle_h666/Ergebnis_H666_C5.md",
+    "role": "ergebnis",
+    "sha256": "41b4ce6365a5f3e4a694a4447c7bac1593ff357a212085394cbd2a21d8adb420"
+   },
+   {
+    "path": "notes/research/c5_schwelle_h666/k941_c5.py",
+    "role": "script",
+    "sha256": "6f25563300794eb985446b8b0efe97352c181a855d415e7e6b0694a247b426ba"
+   },
+   {
+    "path": "notes/research/c5_schwelle_h666/k941_daten.json",
+    "role": "output",
+    "sha256": "62177dc5b550a9caac00ca0cf742228502fa22be47c4bfe5ea013ddf04c6ee51"
+   },
+   {
+    "path": "notes/research/c5_schwelle_h666/k941_out.txt",
+    "role": "output",
+    "sha256": "25fedc86b26042f7841c7960fe55244058a9f8a70e63a0dca629a77eec09c884"
+   },
+   {
+    "path": "notes/research/c5_schwelle_h666/k941b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9f68fac2ef43dda91561f1e1d5928186518ad7ea049ddfdcd72fec0e342d5a92"
+   },
+   {
+    "path": "notes/research/c5_schwelle_h666/vergleich.json",
+    "role": "output",
+    "sha256": "43e16930401bcc2d21d1c7f29f720f397e884e7465e90fb3d7ceea83a8b06620"
+   },
+   {
+    "path": "notes/research/c5_schwelle_h666/Vorab_H666_C5.md",
+    "role": "vorab",
+    "sha256": "e6fa1d7ee44d478242f6851621f0098d508fdf3d2e742d9df3c0cac6cbed7a8f"
+   }
+  ],
+  "compare": [
+   {
+    "name": "mc_start00_minJ",
+    "main": {
+     "path": "notes/research/c5_schwelle_h666/k941_out.txt",
+     "pattern": "(?m)^start 00 s=-1: minJ=(-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/c5_schwelle_h666/k941b_out.txt",
+     "pattern": "(?m)^  mp mc0: minJ = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-2",
+    "abs": "1e-12"
+   },
+   {
+    "name": "trans_d001_minJ",
+    "main": {
+     "path": "notes/research/c5_schwelle_h666/k941_out.txt",
+     "pattern": "(?m)^trans_s\\+0: minJ=[^,]+, [^,]+, [^,]+, 0\\.01:(-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?),"
+    },
+    "cross": {
+     "path": "notes/research/c5_schwelle_h666/k941b_out.txt",
+     "pattern": "(?m)^  mp trans_d001: minJ = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-2",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/c5_schwelle_h666/Ergebnis_H666_C5.md": "52784008",
+    "notes/research/c5_schwelle_h666/k941_c5.py": "52784008",
+    "notes/research/c5_schwelle_h666/k941_daten.json": "52784008",
+    "notes/research/c5_schwelle_h666/k941_out.txt": "52784008",
+    "notes/research/c5_schwelle_h666/k941b_out.txt": "52784008",
+    "notes/research/c5_schwelle_h666/vergleich.json": "52784008",
+    "notes/research/c5_schwelle_h666/Vorab_H666_C5.md": "31c056c2"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
