@@ -17,7 +17,7 @@ OUT = os.path.join(HERE, 'k936_out.txt')
 DAT = os.path.join(HERE, 'k936_daten.json')
 
 T_, LAMd, MUd, GAMd, KAP = 1.0, 0.5, 1.0, 1.0, 1.0
-WALL = 150.0
+WALL = 60.0  # Nachtrag 26.12.2026 (vor Teil b): 150 s -> 60 s je Lauf; s=+1 ist steif, sonst >2 h Gesamtlaufzeit
 
 def pl(*a):
     s = ' '.join(str(x) for x in a)
@@ -242,7 +242,8 @@ def teil_b(M, C, ds):
                 if y1 is None:
                     pl(f'  eps {eps:g}, vz {vz:+d}: Y1 nicht bestimmbar'); continue
                 ystart = y0 + vz*eps*y1
-                for xa in (0.1, 0.2, 0.4, 0.6):
+                xas = (0.1, 0.2, 0.4, 0.6) if eps == 1e-4 else (0.1, 0.2, 0.4)  # Nachtrag: eps=1e-3 nur bis 0.4
+                for xa in xas:
                     xziel = vz*xa
                     sol, ok, sec = lauf_R(sys, ystart, vz*eps, xziel, rtol=1e-12, wall=WALL)
                     if ok:

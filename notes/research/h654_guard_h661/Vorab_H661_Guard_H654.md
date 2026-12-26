@@ -67,3 +67,10 @@ scipy 1.18.1 (solve_ivp DOP853), mpmath 1.3.0 (50 Stellen), Wolfram-MCP (Status 
 
 ## Seed-Liste
 Kein Eintrag kann durch diesen Test fallen.
+
+## Nachtrag 26.12.2026, 05:40 UTC (vor Teil b, nach einem abgebrochenen Vorlauf)
+Teil a ist fertig (Ergebnisse siehe k936_out.txt). Der erste Vorlauf von Teil b wurde nach ~5 min abgebrochen:
+s = +1 ist steif, bei wall = 150 s je Lauf und 48 Läufen drohen > 2 h Gesamtlaufzeit. Festgelegt: wall = 60 s je
+Lauf; für eps = 1e-3 werden nur die Zielpunkte |x| = 0,1 / 0,2 / 0,4 gerechnet (eps = 1e-4 weiterhin bis 0,6).
+Das Kriterium d1–d3 bleibt unverändert; die eps-Kontrolle bleibt über beide eps erhalten. Teil a und die
+Daten sind vom Vorlauf unverändert (Saat 654).
