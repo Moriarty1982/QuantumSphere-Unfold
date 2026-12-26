@@ -207,6 +207,7 @@ explizit notiert ist.
 | 25.12.2026 | Companion-Runde v5-r173 zu H656, H657, H658 (Rundentext, Wiki, QAM-Notiz, Stand, Übergabe; keine neue Rechnung, kein neues Urteil) | Claude Fable 5.2 (claude-fable-5-2) für alles, ohne Subagenten | Claude-Code-Cloud-Thread (claude.ai, Projekt-Thread, Cloud-Container) | niedrig | `Uebergabe.md`, `notes/research/v5_r173_vier_grundkraefte/` |
 
 - H661 (k936, v5-r176): Guard von H654 klären — Vorab (fe60e1aa) + Nachträge 1–4, Rechnung k936 (eigener DOP853, wall-Check), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert | `notes/research/h654_guard_h661/`, `notes/research/v5_r176_guard_h654/` |
+- H662 (k937, v5-r177): Satz 7 aus H659 numerisch belegen — Vorab (784daa6f) + Nachtrag (803f6899), Rechnung k937 (eigener DOP853, wall-Check; mpmath 30 Stellen als Referenz), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
 
 ## Offene Nachträge
 
