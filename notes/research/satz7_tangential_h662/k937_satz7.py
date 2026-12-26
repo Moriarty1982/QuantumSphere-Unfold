@@ -202,10 +202,13 @@ def main():
             sy0 = SysS7(M3, C3, q)
             ximax = 0.05**(1.0/sy0.N)
             pts_rel = [0.2, 0.4, 0.6, 0.8, 1.0]
-            for name, ds, M, C in [('n2', ds2, None, None), ('n3', ds3, M3, C3)]:
+            for name, ds, M, C in [('n2', ds2, None, None), ('n3', ds3, None, C3)]:
                 for k, d in enumerate(ds):
-                    sy = SysS7(M if M is not None else (d['a']*np.array([[0,1],[1,0]],complex)),
-                               C if C is not None else np.array([[1,0],[0,-1]],complex), q)
+                    if name == 'n2':
+                        Mm = d['a']*np.array([[0,1],[1,0]],complex); Cc = np.array([[1,0],[0,-1]],complex)
+                    else:
+                        Mm = np.zeros((3, 3), complex); Mm[:2, :2] = d['a']*np.array([[0,1],[1,0]],complex); Cc = C
+                    sy = SysS7(Mm, Cc, q)
                     for eps in (1e-2, 1e-3):
                         r = lauf_fall(sy, None, None, d, eps, ximax, pts_rel)
                         key = f's{s:+d}_{name}_k{k+1}_eps{eps:g}'
