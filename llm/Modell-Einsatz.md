@@ -210,6 +210,7 @@ explizit notiert ist.
 - H662 (k937, v5-r177): Satz 7 aus H659 numerisch belegen — Vorab (784daa6f) + Nachtrag (803f6899), Rechnung k937 (eigener DOP853, wall-Check; mpmath 30 Stellen als Referenz), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
 - H663 (k938, v5-r178): Komplement zu Satz 7 (D_T ≤ 0) — Vorab (85bf1784), Rechnung k938 (eigener DOP853, wall-Check; zweiter Lauf als Kontrolle), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
 - H664 (k939, v5-r179): lokale Schließung für OP5 — Vorab (c4854eff) + Nachtrag (8dcdc59e), Rechnung k939 (eigener DOP853, wall-Check; mpmath 30 Stellen als Kontrolle), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
+- H665 (k940, v5-r180): globaler Schluss OP5 (Codim-1-Argument + Monte-Carlo) — Vorab (0d884b60) + Nachtrag (e743456a), Rechnung k940 (eigener DOP853, wall-Check; mpmath 30 Stellen für 2 Starts), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert
 
 ## Offene Nachträge
 

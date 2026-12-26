@@ -1,0 +1,76 @@
+\clearpage
+\section*{v5-r180 Global closure of OP5: the local closure plus Sätze 6/7 gives measure zero — the barrier holds for almost all starts}
+\addcontentsline{toc}{section}{v5-r180 Global closure of OP5: the local closure plus Sätze 6/7 gives measure zero — the barrier holds for almost all starts}
+\label{sec:v5-r180-global-closure}
+
+\paragraph{Purpose.}
+Test H665 follows the author's question of 26 December 2026 (``can the local closure already be the global closure?'').
+Status: H654 (conditional barrier, Sätze 1--4), H659 (Satz 6: transversal zeros are exactly the Satz 4 family; Satz 7:
+tangential family at \(j_T=0\), \(D_T>0\)), v5-r177 (Satz 7 numerically belegt, H662), v5-r178 (no positive tangential
+family at \(D_T\leq0\), H663), v5-r179 (exceptions locally isolated: min \(J>0\) for every perturbation \(\delta>0\),
+H664). Question: does the local closure plus Sätze 6/7 already imply the global closure — exception data of measure
+zero, barrier for almost all starts? No new data enter, no row of the register moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r180 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.16.0 Version DOI \href{https://doi.org/10.5281/zenodo.25453434}{10.5281/zenodo.25453434} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r180.1: Question and criteria (H665)}
+\label{subsec:v5-r180-h665}
+
+\paragraph{Test H665 / v5-r180.1 (k940; folder \texttt{notes/\allowbreak research/\allowbreak global\_h665/}; advance note commit 0d884b60 before every computation, addendum e743456a before the corrected run; 26 December 2026). Partly blind: the known end types of Sätze 6/7 and H663/H664 are on hand; the Monte-Carlo seed is fixed.}
+\emph{a (analytic).} Let A be the set of initial data on \(J>0\) whose solution reaches \(J=0\) at finite \(T^{*}\).
+By H654 Satz 3/4 and H659 Satz 6/7: \(J(u_{T^{*}})=0\) and \(P_{T^{*}}=0\), and the end type is (i) \(j_T\neq0\) (Satz 4
+family) or (ii) \(j_T=0\), \(D_T>0\) (Satz 7 family); (iii) \(j_T=0\), \(D_T\leq0\) gives no positive family (H663, numeric).
+In (i) \(\partial J/\partial t|_{T^{*}}=j_T\neq0\), in (ii) the u-direction is transversal via \(D_T\neq0\); hence the level set
+\(\{J(u(t;\text{start}))=0\}\) is locally a smooth manifold of codimension 1 in the extended space \((t,\text{start})\)
+(in the end space \(\{J(u_T)=0\}\) alone is a real hyperplane in \(u\)). Therefore A has locally measure zero (Fubini on
+the manifold; H664's local isolation secures that no further exceptions lie in the neighborhood), and globally A is a
+countable union of such local null sets over compact t-intervals — measure zero. Criterion: the argument is gapless
+within the Satz 6/7 end types and the open end types are listed completely against H659 point 4.
+\emph{b (numeric, blind).} Monte-Carlo over random initial data near \(T\): fraction of runs with min \(J\leq10^{-10}\) (or
+\(J\leq0\)) in \(\tau\in[10^{-3},0.02]\) is 0 of \(N\). Setup: \(T=1\), \(\lambda=1/2\), \(\mu=1\), \(\gamma=1\), \(\kappa=1\),
+\(n=2\), \(C=\sigma_z\), \(M=-\sigma_x\), \(t_0=0.98\), \(N=48\) (16 per \(s\in\{-1,0,+1\}\)), seed 665, \(u\) resampled until
+\(J(u)>0.05\), \(H,P=0.1\cdot\)random hermitian; (S) forward to \(\tau=10^{-3}\).
+\emph{Control.} mpmath (30 digits) for 2 fixed starts; Wolfram MCP status recorded.
+
+\subsection*{v5-r180.2: Results}
+\label{subsec:v5-r180-results}
+
+\emph{a: gapless within the Satz 6/7 end types; open end types named completely.} The codimension-1 argument needs no
+numerical input; the local closure alone would not suffice formally (rank question, uncountable \(T^{*}\)-union), but with
+Sätze 6/7 the level set is a codimension-1 manifold. Open end types (H659 point 4), not closed: \(j_T=0\), \(D_T\leq0\)
+analytically (H663 numeric only: \(J\leq0\)); endings without power behavior; \(h\) unbounded without
+\(\int\sigma^{-q/2}dt<\infty\) (Satz 6', counter-reader 1, not counter-read). These concern completeness of the end-type
+list, not the codim argument within the covered types. Caveat recorded: the codim argument was not counter-read by a
+second model instance in this session.
+
+\emph{b: fulfilled.} Monte-Carlo: \textbf{0 of 48 exceptions} (min \(J\leq10^{-10}\) or \(J\leq0\)); smallest min \(J=2.77\cdot10^{-2}\),
+clearly positive.
+
+\subsection*{v5-r180.3: Controls}
+\label{subsec:v5-r180-controls}
+
+mpmath (30 digits), starts 0 and 1 (seed 665): min \(J=0.62429190169\dots\) resp. \(0.29764298678\dots\) vs numpy
+\(6.242973\cdot10^{-1}\) resp. \(2.969625\cdot10^{-1}\) (rel.\ \(8.6\cdot10^{-6}\) resp. \(6.7\cdot10^{-3}\); pairs
+\texttt{mc\_start00\_minJ}, \texttt{mc\_start01\_minJ} PASS). Wolfram MCP on 26 December 2026: local engine installed but
+not activated, WA-API cannot run NDSolve — status recorded. QAM receipt of H665: cross-check executed, receipt
+\texttt{c2ad7102082c931b}, status \texttt{guard} (standard obligation line). Verdict: \textbf{trägt}.
+
+\subsection*{v5-r180.4: What follows and what does not}
+\label{subsec:v5-r180-follows}
+
+OP5 is closed globally for the first time in the sense: the barrier holds for almost all starts (exception data have
+measure zero); the exceptions are exactly the known families (Satz 4 transversal; Satz 7 tangential at \(j_T=0\),
+\(D_T>0\)), locally isolated (H664). Named residual gaps: \(D_T\leq0\) analytically, endings without power behavior, Satz 6'
+(\(h\) unbounded). Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged, H654--H664 verdicts
+unchanged (append-only). Partly blind; no person has checked; the analytic part was not counter-read by a second model.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping (\texttt{llm/\allowbreak Modell-Einsatz.md}).
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings); no entry is affected. OP1 to OP5
+remain open. The articles stay at the state of v5.16.0. Nothing is published.

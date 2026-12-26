@@ -1,0 +1,28 @@
+[
+ {
+  "name": "mc_start00_minJ",
+  "main": {
+   "path": "k940_out.txt",
+   "pattern": "(?m)^start 00 s=-1: minJ=(-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+  },
+  "cross": {
+   "path": "k940b_out.txt",
+   "pattern": "(?m)^  mp start 0: minJ = (-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+  },
+  "rel": "1e-2",
+  "abs": "1e-12"
+ },
+ {
+  "name": "mc_start01_minJ",
+  "main": {
+   "path": "k940_out.txt",
+   "pattern": "(?m)^start 01 s=\\+0: minJ=(-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+  },
+  "cross": {
+   "path": "k940b_out.txt",
+   "pattern": "(?m)^  mp start 1: minJ = (-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+  },
+  "rel": "1e-2",
+  "abs": "1e-12"
+ }
+]

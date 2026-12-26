@@ -1,0 +1,132 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "efff7fd73d2f3f45d6484499cd76ee8d4496f30e0a69369595a1367c27d787a1549051d461eb4be99ed9ed11ef29eb9bb29aef6e8b4d37b5f328b51e9d2441f2",
+ "mma_status": "guard",
+ "errors": [],
+ "obligations": [
+  "no cross-check (role gegenprobe) and no reason given in no_cross_check"
+ ],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H665",
+  "files": [
+   {
+    "path": "notes/research/global_h665/Ergebnis_H665_Global.md",
+    "role": "ergebnis",
+    "sha256": "e9df20e9d968fe7b3c0125f545edc51058a0cb34cc43dab3f34fb9d4abaeac6d",
+    "found": "e9df20e9d968fe7b3c0125f545edc51058a0cb34cc43dab3f34fb9d4abaeac6d"
+   },
+   {
+    "path": "notes/research/global_h665/k940_daten.json",
+    "role": "output",
+    "sha256": "882ef18f4e1b591b0bea333b22977e8f9b488b369860cf165d23dc2c2f663fa3",
+    "found": "882ef18f4e1b591b0bea333b22977e8f9b488b369860cf165d23dc2c2f663fa3"
+   },
+   {
+    "path": "notes/research/global_h665/k940_global.py",
+    "role": "script",
+    "sha256": "1b4abaf2ec210b6717b6b1baf780618f943dcc23f12cb2e9eb6681409ce89ab3",
+    "found": "1b4abaf2ec210b6717b6b1baf780618f943dcc23f12cb2e9eb6681409ce89ab3"
+   },
+   {
+    "path": "notes/research/global_h665/k940_out.txt",
+    "role": "output",
+    "sha256": "94e2169937f84d3e617bfa13610468a1f9f94372d0f897f17b30d76c455c330e",
+    "found": "94e2169937f84d3e617bfa13610468a1f9f94372d0f897f17b30d76c455c330e"
+   },
+   {
+    "path": "notes/research/global_h665/k940b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b8220492a6a4a4c83a5402dd7e83e519adf01b8204eb6af3084eb21d7149b1ed",
+    "found": "b8220492a6a4a4c83a5402dd7e83e519adf01b8204eb6af3084eb21d7149b1ed"
+   },
+   {
+    "path": "notes/research/global_h665/vergleich.json",
+    "role": "output",
+    "sha256": "7ef32c8f3b1fd7fd7ac0382211acf10cf095f7584b7f4256b0b7f564d550cc49",
+    "found": "7ef32c8f3b1fd7fd7ac0382211acf10cf095f7584b7f4256b0b7f564d550cc49"
+   },
+   {
+    "path": "notes/research/global_h665/Vorab_H665_Global.md",
+    "role": "vorab",
+    "sha256": "bc238f281984ab8ee5028cf58df488d86e358d89951b1f082db10cf526e6982b",
+    "found": "bc238f281984ab8ee5028cf58df488d86e358d89951b1f082db10cf526e6982b"
+   }
+  ],
+  "verdict": {
+   "line": "## Urteil: trägt (a ohne Lücke innerhalb der Satz-6/7-Endtypen, b mit 0 von 48 Ausnahmen) — globale Schließung: Ausnahmedaten haben Maß null, die Sperre gilt für fast alle Starts",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/global_h665/Ergebnis_H665_Global.md",
+   "blind": "partial",
+   "not_blind": [
+    "Satz 6/7 und H663/H664-Urteile auf Hand (bekannte Endtypen)",
+    "Monte-Carlo-Saat fest",
+    "mpmath-Kontrolle fuer 2 Starts; Gegenlesen des Codim-Arguments nur durch dieselbe Sitzung (kein zweites Modell",
+    "kein Mensch)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "mc_start00_minJ",
+    "rel": "0.01",
+    "abs": "1E-12",
+    "main": "6.242973e-01",
+    "cross": "0.62429190169749531645",
+    "difference": "5.398E-6",
+    "agree": true
+   },
+   {
+    "name": "mc_start01_minJ",
+    "rel": "0.01",
+    "abs": "1E-12",
+    "main": "2.969625e-01",
+    "cross": "0.29764298678581805331",
+    "difference": "6.805E-4",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/global_h665/Ergebnis_H665_Global.md": null,
+    "notes/research/global_h665/k940_daten.json": null,
+    "notes/research/global_h665/k940_global.py": "e743456a",
+    "notes/research/global_h665/k940_out.txt": "e743456a",
+    "notes/research/global_h665/k940b_out.txt": null,
+    "notes/research/global_h665/vergleich.json": null,
+    "notes/research/global_h665/Vorab_H665_Global.md": "0d884b60"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "c2ad7102082c931bfc996692921b015883e2acf979c23d7a6dd513ce9aa95ec336affaf3a0b513063d81840bc6da084d3779ef57c3de893ffdb33adeaa5b4d45"
+}

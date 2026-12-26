@@ -1,0 +1,88 @@
+{
+ "id": "htest_h665",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H665",
+  "files": [
+   {
+    "path": "notes/research/global_h665/Ergebnis_H665_Global.md",
+    "role": "ergebnis",
+    "sha256": "e9df20e9d968fe7b3c0125f545edc51058a0cb34cc43dab3f34fb9d4abaeac6d"
+   },
+   {
+    "path": "notes/research/global_h665/k940_daten.json",
+    "role": "output",
+    "sha256": "882ef18f4e1b591b0bea333b22977e8f9b488b369860cf165d23dc2c2f663fa3"
+   },
+   {
+    "path": "notes/research/global_h665/k940_global.py",
+    "role": "script",
+    "sha256": "1b4abaf2ec210b6717b6b1baf780618f943dcc23f12cb2e9eb6681409ce89ab3"
+   },
+   {
+    "path": "notes/research/global_h665/k940_out.txt",
+    "role": "output",
+    "sha256": "94e2169937f84d3e617bfa13610468a1f9f94372d0f897f17b30d76c455c330e"
+   },
+   {
+    "path": "notes/research/global_h665/k940b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b8220492a6a4a4c83a5402dd7e83e519adf01b8204eb6af3084eb21d7149b1ed"
+   },
+   {
+    "path": "notes/research/global_h665/vergleich.json",
+    "role": "output",
+    "sha256": "7ef32c8f3b1fd7fd7ac0382211acf10cf095f7584b7f4256b0b7f564d550cc49"
+   },
+   {
+    "path": "notes/research/global_h665/Vorab_H665_Global.md",
+    "role": "vorab",
+    "sha256": "bc238f281984ab8ee5028cf58df488d86e358d89951b1f082db10cf526e6982b"
+   }
+  ],
+  "compare": [
+   {
+    "name": "mc_start00_minJ",
+    "main": {
+     "path": "notes/research/global_h665/k940_out.txt",
+     "pattern": "(?m)^start 00 s=-1: minJ=(-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/global_h665/k940b_out.txt",
+     "pattern": "(?m)^  mp start 0: minJ = (-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-2",
+    "abs": "1e-12"
+   },
+   {
+    "name": "mc_start01_minJ",
+    "main": {
+     "path": "notes/research/global_h665/k940_out.txt",
+     "pattern": "(?m)^start 01 s=\\+0: minJ=(-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/global_h665/k940b_out.txt",
+     "pattern": "(?m)^  mp start 1: minJ = (-?[0-9.]+(?:e[+-]?[0-9]+)?)"
+    },
+    "rel": "1e-2",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/global_h665/Ergebnis_H665_Global.md": null,
+    "notes/research/global_h665/k940_daten.json": null,
+    "notes/research/global_h665/k940_global.py": "e743456a",
+    "notes/research/global_h665/k940_out.txt": "e743456a",
+    "notes/research/global_h665/k940b_out.txt": null,
+    "notes/research/global_h665/vergleich.json": null,
+    "notes/research/global_h665/Vorab_H665_Global.md": "0d884b60"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
