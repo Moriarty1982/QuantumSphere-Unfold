@@ -126,7 +126,8 @@ class SysS7:
         du = -1j*((self.M + GAM*H) @ u + g*(self.C @ u))
         dH = P/(MU*sq)
         dP = -2*LAM*sig*H - GAM*(u @ u.conj().T)
-        return np.concatenate([du.ravel(), dH.ravel(), dP.ravel()])
+        return np.concatenate([du.real.ravel(), du.imag.ravel(), dH.real.ravel(), dH.imag.ravel(),
+                               dP.real.ravel(), dP.imag.ravel()])
 
 def a_pred(q, DT, trRho2, T=T_):
     alpha = 4.0/(q+2.0)
@@ -299,6 +300,66 @@ def main():
                 pl(f's={s:+d}: TimeUp in c/d')
                 cd[f's{s:+d}'] = None
         D['cd'] = cd
+    if mode in ('all', 'cd2'):
+        pl('\n################ H662c/d v2: Rest bei tau=1e-4, (S) ab tau0 in {0.02, 1e-3} ################')
+        cd2 = {}
+        M2 = -np.array([[0,1],[1,0]],complex); C2 = np.array([[1,0],[0,-1]],complex)
+        for s in (-1, 0, 1):
+            q = 1 + 2*s/3
+            sy = SysS7(M2, C2, q)
+            d = daten_n2()[0]
+            Y0 = sy.pack(d['u'], d['H'], GAM*(d['u'] @ d['u'].conj().T), a_pred(q, d['D'], 1.0), sy.alpha*a_pred(q, d['D'], 1.0))
+            erg = {}
+            for tau0 in (0.02, 1e-3):
+                xi0 = tau0**(1.0/sy.N)
+                try:
+                    x, Y, sec = dop853(sy.xi_rhs, min(1e-4, xi0/10), xi0, Y0, rtol=1e-12, atol=1e-14, wall=WALL)
+                    u, H, R, y, z = sy.unpack(Y)
+                    t0 = T_ - tau0
+                    P = tau0*R
+                    z0 = np.concatenate([u.real.ravel(), u.imag.ravel(), H.real.ravel(), H.imag.ravel(), P.real.ravel(), P.imag.ravel()])
+                    for tau in (1e-2, 1e-3, 1e-4, 1e-5):
+                        if tau >= tau0: continue
+                        t = T_ - tau
+                        _, zz, _ = dop853(sy.S_rhs, t0, t, z0, rtol=1e-12, atol=1e-14, wall=60.0)
+                        n = sy.n; a2 = n*1
+                        uS = (zz[:a2] + 1j*zz[a2:2*a2]).reshape(n, 1)
+                        JS = sy.J(uS)
+                        xi_r = tau**(1.0/sy.N)
+                        _, Yr, _ = dop853(sy.xi_rhs, min(1e-4, xi_r/10), xi_r, Y0, rtol=1e-12, atol=1e-14, wall=60.0)
+                        ur, _, _, yr, _ = sy.unpack(Yr)
+                        JR = float(np.real(sy.J(ur)))  # tatsaechliches J(u_xi), nicht tau^alpha*y
+                        erg[f'tau0={tau0:g},tau={tau:g}'] = abs(JS-JR)/abs(JR) if JR != 0 else None
+                except TimeUp:
+                    erg[f'tau0={tau0:g}'] = 'TimeUp'
+            # Rest bei tau = 1e-4
+            try:
+                xi_r = 1e-4**(1.0/sy.N)
+                _, Y, _ = dop853(sy.xi_rhs, min(1e-4, xi_r/10), xi_r, Y0, rtol=1e-12, atol=1e-14, wall=60.0)
+                u, H, R, y, z = sy.unpack(Y)
+                tau = 1e-4; t0 = T_ - tau; P = tau*R
+                z0 = np.concatenate([u.real.ravel(), u.imag.ravel(), H.real.ravel(), H.imag.ravel(), P.real.ravel(), P.imag.ravel()])
+                rS = sy.S_rhs(t0, z0)
+                # Rest mit konsistentem sigma = J(u)/t (sonst mischt er die Korrektur
+                # J(u)-tau^alpha*y ein, die durch sigma^{-(q+1)} in g verstaerkt wird)
+                sig2 = float(np.real(sy.J(u)))/t0
+                sq2 = sig2**q
+                trR2 = np.real(np.vdot(R, R)); trH2 = np.real(np.vdot(H, H))
+                g2 = 1/(KAP*t0**3) - q*(tau*tau*trR2)/(2*MU*t0*sig2**(q+1)) + LAM*trH2/t0
+                A2 = sy.M + GAM*H
+                du2 = 1j*(A2 @ u + g2*(sy.C @ u))
+                dH2 = -tau*R/(MU*sq2)
+                Pdot_tau = 2*LAM*sig2*H + GAM*(u @ u.conj().T)
+                dZ_tau = np.concatenate([du2.real.ravel(), du2.imag.ravel(), dH2.real.ravel(), dH2.imag.ravel(),
+                                         Pdot_tau.real.ravel(), Pdot_tau.imag.ravel()])
+                rest = float(np.max(np.abs(rS + dZ_tau)))
+                _, _, _, _, _, _, sig_t, _ = sy.teile_tau(tau, u, H, R, y, z)
+                devJ = abs(float(np.real(sy.J(u))) - tau**sy.alpha*y)/abs(tau**sy.alpha*y)
+            except TimeUp:
+                rest = None
+            cd2[f's{s:+d}'] = dict(d2=erg, rest_tau1e4=rest, devJ_tau1e4=devJ)
+            pl(f's={s:+d}: rest(tau=1e-4, sig=J(u)/t) = {rest:.3e}, relDev(J,tau^a y) = {devJ:.3e}; d2: ' + ', '.join(f'{k}: {v:.2e}' if isinstance(v, float) else f'{k}: {v}' for k, v in erg.items()))
+        D['cd2'] = cd2
     if mode in ('all', 'mp'):
         pl('\nmpmath-Referenz (s = 0, n2 a=-1, xi = 1e-3 bis 0.05):')
         try:
