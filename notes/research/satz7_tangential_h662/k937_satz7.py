@@ -218,8 +218,8 @@ def main():
         erg = {}
         for s in (-1, 0, 1):
             q = 1 + 2*s/3
-            sys = SysS7(M3, C3, q)
-            ximax = 0.05**(1.0/sys.N)
+            sy0 = SysS7(M3, C3, q)
+            ximax = 0.05**(1.0/sy0.N)
             pts_rel = [0.2, 0.4, 0.6, 0.8, 1.0]
             for name, ds, M, C in [('n2', ds2, None, None), ('n3', ds3, M3, C3)]:
                 for k, d in enumerate(ds):
@@ -262,6 +262,59 @@ def main():
                     pl(f'auswertung s{s:+d} {name} k{k}: a_pred={a_p:.8g}, a_rich={a_r:.8g}, rel={abs(a_r-a_p)/a_p:.3e}, '
                        f'alpha_pred={alpha:.6f}, alpha_fit={afit:.6f}')
         D['auswertung'] = aw
+    if mode in ('all', 'cd'):
+        pl('\n################ H662c/d: Rest und (S) vorwärts ab tau0 = 0,02 ################')
+        cd = {}
+        M2 = -np.array([[0,1],[1,0]],complex); C2 = np.array([[1,0],[0,-1]],complex)
+        for s in (-1, 0, 1):
+            q = 1 + 2*s/3
+            sy = SysS7(M2, C2, q)
+            d = daten_n2()[0]
+            ximax = 0.05**(1.0/sy.N)
+            r = lauf_fall(sy, None, None, d, 1e-3, ximax, [0.02**(1.0/sy.N)/ximax])
+            # Zustand bei tau0 = 0.02: xi0 = 0.02^(1/N)
+            xi0 = 0.02**(1.0/sy.N)
+            Y0 = sy.pack(d['u'], d['H'], GAM*(d['u'] @ d['u'].conj().T), r['a_pred'], sy.alpha*r['a_pred'])
+            W, ok, sec = lauf_pts(sy.xi_rhs, 1e-3, [xi0, 1e-4**(1.0/sy.N)*0+xi0], Y0, rtol=1e-10, wall=WALL) if False else (None, False, 0)
+            # einfacher: eigener Lauf bis xi0
+            try:
+                x, Y, sec = dop853(sy.xi_rhs, 1e-3, xi0, Y0, rtol=1e-10, wall=WALL)
+                u, H, R, y, z = sy.unpack(Y)
+                tau0 = 0.02; t0 = T_ - tau0
+                P = tau0*R
+                z0 = np.concatenate([u.real.ravel(), u.imag.ravel(), H.real.ravel(), H.imag.ravel(), P.real.ravel(), P.imag.ravel()])
+                # (S) vorwärts in t bis t = T - 1e-4
+                taus = [1e-2, 1e-3, 1e-4]
+                erg = {}
+                for tau in taus:
+                    t = T_ - tau
+                    _, zz, _ = dop853(sy.S_rhs, t0, t, z0, rtol=1e-9, atol=1e-11, wall=30.0)
+                    n = sy.n; a2 = n*1
+                    uS = (zz[:a2] + 1j*zz[a2:2*a2]).reshape(n, 1)
+                    JS = sy.J(uS)
+                    # Referenz aus xi-Lösung bei xi = tau^(1/N)
+                    xi_r = tau**(1.0/sy.N)
+                    _, Yr, _ = dop853(sy.xi_rhs, 1e-3, xi_r, Y0, rtol=1e-10, wall=30.0)
+                    _, _, _, yr, _ = sy.unpack(Yr)
+                    JR = tau**sy.alpha * yr
+                    erg[f'tau={tau:g}'] = dict(J_S=JS, J_xi=JR, rel=abs(JS-JR)/abs(JR) if JR != 0 else None)
+                # Rest c: auf xi-Lösung bei xi0: S_rhs(t0, z0) vs -d/dtau = -(xi_rhs/(N xi^(N-1)))
+                Ydot_xi = sy.xi_rhs(xi0, Y)
+                dYdtau = Ydot_xi/(sy.N*xi0**(sy.N-1))
+                # d/dt = -d/dtau; S_rhs(t0, z0) muss gleich -d/dtau des (u,H,P)-Anteils sein
+                rS = sy.S_rhs(t0, z0)
+                # (u,H,P)-Anteil von dYdtau in gleicher Packung:
+                du, dH, dR, dy, dz, j, sig, g = sy.teile_tau(tau0, u, H, R, y, z)
+                Pdot_tau = 2*LAM*sig*H + GAM*(u @ u.conj().T) - 0  # dP/dtau
+                dZ_tau = np.concatenate([du.real.ravel(), du.imag.ravel(), dH.real.ravel(), dH.imag.ravel(),
+                                         Pdot_tau.real.ravel(), Pdot_tau.imag.ravel()])
+                rest = float(np.max(np.abs(rS + dZ_tau)))  # S_rhs = d/dt = -d/dtau
+                cd[f's{s:+d}'] = dict(erg=erg, rest=rest)
+                pl(f's={s:+d}: d2 tau-Vergleich: ' + ', '.join(f'{k}: rel={v["rel"]:.2e}' for k, v in erg.items()) + f'; Rest c = {rest:.3e}')
+            except TimeUp:
+                pl(f's={s:+d}: TimeUp in c/d')
+                cd[f's{s:+d}'] = None
+        D['cd'] = cd
     if mode in ('all', 'mp'):
         pl('\nmpmath-Referenz (s = 0, n2 a=-1, xi = 1e-3 bis 0.05):')
         try:
