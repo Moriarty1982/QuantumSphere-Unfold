@@ -361,27 +361,39 @@ def mpmath_ref(M, C, d, xziel, dps=30):
     return J
 
 def main():
-    open(OUT, 'w').close()
-    pl('H661 / k936 v2: Guard von H654 klären (Vorab fe60e1aa + Nachträge). Eigener DOP853 mit wall-Check.')
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    if mode == 'all':
+        open(OUT, 'w').close()
+        pl('H661 / k936 v2: Guard von H654 klären (Vorab fe60e1aa + Nachträge). Eigener DOP853 mit wall-Check.')
     m0, cd = lade_lauf()
     M, C = matrizen_n3(m0, cd)
     ds = daten(M, C)
-    for d in ds:
-        pl(f"Datensatz s = {d['s']:+d}, k = {d['k']}: j_T = {d['jT']:.17g}")
-    D = {'a': teil_a(M, C, ds), 'b': teil_b(M, C, ds), 'c': teil_c(M, C, ds)}
-    pl('\n################ mpmath-Referenz (s = 0, Datensatz 1, x = -0.4) ################')
-    d0 = [x for x in ds if x['s'] == 0 and x['k'] == 1][0]
-    try:
-        t0 = time.time()
-        import mpmath as mp
-        Jm = mpmath_ref(M, C, d0, -0.4)
-        pl(f'  mpmath (dps 30) s = 0, x = -0.4: J = {mp.nstr(Jm, 20)}  ({time.time()-t0:.0f} s)')
-        D['mp_s0_xm04'] = mp.nstr(Jm, 25)
-    except Exception as e:
-        pl(f'  mpmath-Referenz fehlgeschlagen: {e}')
-        D['mp_s0_xm04'] = None
+    D = {}
+    if os.path.exists(DAT) and mode != 'all':
+        try: D = json.load(open(DAT))
+        except Exception: D = {}
+    if mode == 'all':
+        for d in ds:
+            pl(f"Datensatz s = {d['s']:+d}, k = {d['k']}: j_T = {d['jT']:.17g}")
+        D['a'] = teil_a(M, C, ds)
+        D['b'] = teil_b(M, C, ds)
+        D['c'] = teil_c(M, C, ds)
+    elif mode == 'c':
+        D['c'] = teil_c(M, C, ds)
+    if mode in ('all', 'mp'):
+        pl('\n################ mpmath-Referenz (s = 0, Datensatz 1, x = -0.4) ################')
+        d0 = [x for x in ds if x['s'] == 0 and x['k'] == 1][0]
+        try:
+            t0 = time.time()
+            import mpmath as mp
+            Jm = mpmath_ref(M, C, d0, -0.4)
+            pl(f'  mpmath (dps 30) s = 0, x = -0.4: J = {mp.nstr(Jm, 20)}  ({time.time()-t0:.0f} s)')
+            D['mp_s0_xm04'] = mp.nstr(Jm, 25)
+        except Exception as e:
+            pl(f'  mpmath-Referenz fehlgeschlagen: {e}')
+            D['mp_s0_xm04'] = None
     json.dump(D, open(DAT, 'w'), separators=(',', ':'), default=lambda o: float(o) if isinstance(o, np.floating) else str(o))
-    pl('\nFertig. Ausgabe: k936_out.txt, k936_daten.json')
+    pl('\nFertig (Modus ' + mode + '). Ausgabe: k936_out.txt, k936_daten.json')
 
 if __name__ == '__main__':
     main()
