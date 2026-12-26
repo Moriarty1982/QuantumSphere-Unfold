@@ -1,5 +1,15 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · H662 (k937), Runde v5-r177 · Vibe-Desktop-Sitzung
+
+- **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.
+- **Ergebnis:** Satz 7 aus H659 (v5-r174) numerisch belegt, Wahl des Autors („weiter mit satz 7“). **Trägt** (teilweise blind): tangentiale Ausnahmefamilie J = a·τ^{4/(q+2)} für alle s = −1, 0, +1 (α = 12/7, 4/3, 12/11). a_rich vs a_pred rel < 1e-2 für s = 0/+1 (s = −1: 1,6e-2…3,6e-2, Richardson über Start-ε unwirksam, Extrapolation β≈1,9 — Nachtrag 803f6899); H→H_T und R→γρ mit β > 0 in allen 18 Fällen (s = −1 direkt < 1e-3); Rest 0…5,7e-14 (konsistentes σ = J(u)/t); (S)-Vorwärtslauf vs ξ-Lösung beste Werte 1,1e-11 / 2,0e-4 / 1,3e-5 (rtol 1e-12, Vergleich gegen J(u_ξ)); n2 ≡ n3; mpmath 30 Stellen unabhängig konsistent bis 5,6e-9 (Paare mp_a_pred, mp_y_ximax). Vorab 784daa6f + Nachtrag 803f6899. Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen — OP5 bleibt offen: Satz 7 belegt die Ausnahmefamilie, nicht die Sperre. H659s Urteil bleibt (append-only).
+- **Einschränkungen:** scipy solve_ivp hängt an den steifen Systemen, gcc fehlt → eigener DOP853 mit wall-Check. Wolfram-MCP: Engine nicht aktiviert, WA-API ohne NDSolve → Status protokolliert, kein Wolfram-Vergleich. α-Fit nur Leitwert (y-Korrektur, bis 1,6e-2). Teilweise blind, kein Mensch hat geprüft.
+- **Buchführung:** Ordner `notes/research/satz7_tangential_h662/` (Vorab + Nachtrag, k937_satz7.py, k937_out.txt / k937_out_cd2.txt / k937_all_run.txt, k937_daten.json, k937b_out.txt mpmath, vergleich.json, Ergebnis, README, QAM-Akte guard — receipt 3da88dd1eb2a82c3, Record 7326F697), Runde v5-r177 (`sec:v5-r177-satz7-tangential`, `notes/research/v5_r177_satz7_h662/`, JSON-Eintrag 256, stand.md, Wiki 9 Seiten). Zweig `research/v5-r177-h662-satz7`.
+- **Zuletzt vergeben:** H662, k937, v5-r177. **Nächste freie Nummern:** H663, k938, v5-r178 (vor Vergabe gegen main und offene Zweige prüfen).
+- **Nächster Schritt:** PR öffnen, CI grün, squash-mergen; OP-Register #17 und OP5-Issue #12 kommentieren; lokal auf main pullen.
+
+
 ## 26.12.2026 · H661 (k936), Runde v5-r176 · Vibe-Desktop-Sitzung
 
 - **Modell:** Mistral Vibe (Vibe-Desktop-Sitzung), Denktiefe nicht dokumentiert. Tabelle: `llm/Modell-Einsatz.md`.

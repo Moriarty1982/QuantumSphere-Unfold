@@ -346,3 +346,4 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 25.12.2026, v5-r175.** H660 (k935) als Runde v5-r175 im Companion: keine neue registrierte Vorhersage (nur umbenannt nach Wortlaut der Vorab-Regel). Die Frage, ob die Kopienzahlen des Turms die Zählregel festlegen, ändert keinen Registerwert; nichts wird registriert. Register und Seed-Liste unverändert.
 
 **Nachtrag vom 26.12.2026, v5-r176.** H661 (k936) als Runde v5-r176 im Companion: keine neue registrierte Vorhersage (trägt teilweise nach Wortlaut der Vorab-Regel — Guard-Klärung, kein Registerwert bewegt sich). Register und Seed-Liste unverändert.
+**Nachtrag vom 26.12.2026, v5-r177.** H662 (k937) als Runde v5-r177 im Companion: keine neue registrierte Vorhersage (trägt, teilweise blind — numerischer Beleg für Satz 7 aus H659, die Ausnahmefamilie J = a·τ^{4/(q+2)} für alle s). OP5 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.

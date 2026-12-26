@@ -1,0 +1,6 @@
+# v5-r177: Satz 7 aus H659 numerisch belegen (H662, k937)
+
+- **Runde:** `rounds/v5_r177_round.tex`, Label `sec:v5-r177-satz7-tangential`, angehängt an `sources/research/parts/v5-research-layers.tex`; JSON-Eintrag `layer-v5-r177-satz7-tangential`.
+- **Test:** H662 / k937 in `notes/research/satz7_tangential_h662/` (Vorab 784daa6f + datierter Nachtrag 803f6899, Skript, k937_out.txt / k937_out_cd2.txt / k937_all_run.txt, k937_daten.json, k937b_out.txt mpmath, Ergebnis, vergleich.json, QAM-Akte `qam/` — cross-check PASS, receipt 3da88dd1eb2a82c3, Status guard).
+- **Befund:** Satz 7 (tangentiale Ausnahmefamilie J = a·τ^{4/(q+2)}, a^{q+2} = qT^qγ²Trρ²D_T/(2μα(α−1))) ist erstmals im Repo numerisch belegt für alle s ∈ {−1,0,+1}: a_rich rel < 1e-2 für s=0/+1 (s=−1 extrapoliert, β≈1,9), H→H_T und R→γρ mit positivem Exponenten in allen 18 Fällen, Rest 0…5,7e-14, (S)-Vorwärtslauf vs ξ-Lösung beste Werte 1,1e-11 / 2,0e-4 / 1,3e-5. n2 ≡ n3. mpmath (30 Stellen) unabhängig konsistent bis 5,6e-9. Urteil: **trägt** (teilweise blind). OP5 bleibt offen — Satz 7 belegt die Ausnahmefamilie, nicht die Sperre. H659s Urteil bleibt (append-only).
+- **Buchführung:** Seed-Liste gleich (6/1/8), Register v5.16.0 unverändert, OP1–OP5 offen. Keine Veröffentlichung. Nächste freie Nummern: H663, k938, v5-r178.

@@ -1,0 +1,100 @@
+{
+ "id": "htest_h662",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H662",
+  "files": [
+   {
+    "path": "notes/research/satz7_tangential_h662/Ergebnis_H662_Satz7.md",
+    "role": "ergebnis",
+    "sha256": "ede81660395edab87549b8afb82aae108725d21972b90fd787ee5edafe5c953d"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/k937_all_run.txt",
+    "role": "output",
+    "sha256": "9db224dfc4c13b30779c2a13993506b2c0d0ea4b9f90db1ccf010a02c8c97662"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/k937_daten.json",
+    "role": "output",
+    "sha256": "ecabb161d79e2228d51e4b9652f42a84e4e25706203cfc90106223fc8b7bb3f7"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/k937_out.txt",
+    "role": "output",
+    "sha256": "2bc281173b82c55cf2718db6a44300401d4cc56b966753995516e950829f922b"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/k937_out_cd2.txt",
+    "role": "output",
+    "sha256": "1d97178f09c4cbb02fddd39e7bb90244f89fd954c7f811ccb7258911e8b532ce"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/k937_satz7.py",
+    "role": "script",
+    "sha256": "1e6caa8f7cbc9218e5bd3ecb12c15a3587d1752ad78ee6bf9c93a8aaa52be2d6"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/k937b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "58fb6f1e1abc0d91f4f7b1fdc26ca7fe6e2dd350d07c5109d83140947f47e5ba"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/vergleich.json",
+    "role": "output",
+    "sha256": "98c774b76b48c074c29aca9e2daae65c8a19ae57cfccd6aea0590ada66e36183"
+   },
+   {
+    "path": "notes/research/satz7_tangential_h662/Vorab_H662_Satz7.md",
+    "role": "vorab",
+    "sha256": "6c0c76e589afc648e1bcdb601ca7083e6a13bb6e59486e499d64c0bcce60aa66"
+   }
+  ],
+  "compare": [
+   {
+    "name": "mp_a_pred",
+    "main": {
+     "path": "notes/research/satz7_tangential_h662/k937_out.txt",
+     "pattern": "(?m)^s\\+0_n2_k1_eps0\\.001: a_pred = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?),"
+    },
+    "cross": {
+     "path": "notes/research/satz7_tangential_h662/k937b_out.txt",
+     "pattern": "(?m)^  mp_a_pred = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)$"
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   },
+   {
+    "name": "mp_y_ximax",
+    "main": {
+     "path": "notes/research/satz7_tangential_h662/k937_out.txt",
+     "pattern": "(?m)^s\\+0_n2_k1_eps0\\.001: a_pred = [0-9.]+, y\\(pts\\) = (?:-?[0-9.]+(?:e[+-]?[0-9]+)?, )+(-?[0-9.]+(?:e[+-]?[0-9]+)?)  \\(ok=True"
+    },
+    "cross": {
+     "path": "notes/research/satz7_tangential_h662/k937b_out.txt",
+     "pattern": "(?m)^  mp_y_ximax = (-?[0-9]+(?:\\.[0-9]+)?(?:e[+-]?[0-9]+)?)  "
+    },
+    "rel": "1e-6",
+    "abs": "1e-12"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/satz7_tangential_h662/Ergebnis_H662_Satz7.md": null,
+    "notes/research/satz7_tangential_h662/k937_all_run.txt": null,
+    "notes/research/satz7_tangential_h662/k937_daten.json": null,
+    "notes/research/satz7_tangential_h662/k937_out.txt": "868ca160",
+    "notes/research/satz7_tangential_h662/k937_out_cd2.txt": "868ca160",
+    "notes/research/satz7_tangential_h662/k937_satz7.py": "8c0c4aa4",
+    "notes/research/satz7_tangential_h662/k937b_out.txt": null,
+    "notes/research/satz7_tangential_h662/vergleich.json": null,
+    "notes/research/satz7_tangential_h662/Vorab_H662_Satz7.md": "784daa6f"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
