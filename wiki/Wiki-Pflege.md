@@ -1,4 +1,5 @@
 # Wiki-Pflege
+26.12.2026, Companion-Runde v5-r176 (H661, Guard von H654): Absätze in Content-overview, Forschungslinie, Forschungsstand, Inhalt, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Versionen-und-Quellen und Offene-Probleme (Abschnitt OP5) ergänzt; Register v5.16.0 und Seed-Liste unverändert; Baseline v5.16.0, keine Veröffentlichung.
 
 **24.12.2026, QAM-Hashes auf SHA-512:** QAM ergänzt: neue Akten mit SHA-512 (Kopfzeile `% hash sha512`), MD5-Altbestand bleibt gültig, Übergang mit `qamhash.py migrate` und geprüften `% legacy md5`-Zeilen; keine inhaltliche Änderung an Tests oder Runden.
 

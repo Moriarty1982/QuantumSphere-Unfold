@@ -206,6 +206,8 @@ explizit notiert ist.
 | 25.12.2026 | H660 (k935, Vorab 9134a09 vor der Rechnung): Zählregel aus Turm-Gewichten, OP1 (Hypothese, Vorab-Kriterien, Rechnung, Gegenprobe k935b in Wolfram, Nullmodell, Bestandssuche, Urteil, Companion-Runde v5-r175, Bild, Wiki, Buchführung) | Claude Opus 5.5 (claude-opus-5-5) für alles (Modellweiche Kombinatorik/Algebra), ohne Subagenten | Claude-Code-Cloud-Thread (claude.ai, Projekt-Thread, Cloud-Container) | nicht dokumentiert | `Uebergabe.md`, `notes/research/zaehlregel_turm_gewichte_h660/` |
 | 25.12.2026 | Companion-Runde v5-r173 zu H656, H657, H658 (Rundentext, Wiki, QAM-Notiz, Stand, Übergabe; keine neue Rechnung, kein neues Urteil) | Claude Fable 5.2 (claude-fable-5-2) für alles, ohne Subagenten | Claude-Code-Cloud-Thread (claude.ai, Projekt-Thread, Cloud-Container) | niedrig | `Uebergabe.md`, `notes/research/v5_r173_vier_grundkraefte/` |
 
+- H661 (k936, v5-r176): Guard von H654 klären — Vorab (fe60e1aa) + Nachträge 1–4, Rechnung k936 (eigener DOP853, wall-Check), Urteil, Ergebnis-Notiz, Rundeneinbau, Wiki, Buchführung: Mistral Vibe (Vibe-Desktop-Sitzung) | Vibe Desktop | nicht dokumentiert | `notes/research/h654_guard_h661/`, `notes/research/v5_r176_guard_h654/` |
+
 ## Offene Nachträge
 
 - Modellnamen der Claude-Threads und der ChatGPT-Nutzung im Zeitraum
