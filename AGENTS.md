@@ -1,5 +1,19 @@
 # AGENTS.md
 
+<!-- LOCAL-MOVE BEGIN -->
+## Neue Arbeitskopie (16.12.2026)
+
+Lokaler Hinweis auf diesem Windows-PC. Diesen Block nicht committen oder publizieren.
+Projekt ab jetzt in `C:\workspace\Quantum-Sphera` öffnen. Vor Änderungen mit
+`git rev-parse --show-toplevel` prüfen. Alte Sitzungen sichern und im neuen Ordner neu starten.
+Keine parallelen Änderungen in OneDrive oder alten Worktrees. Die Kopie startete bei eaa00b84.
+Vor Release-Arbeiten den aktuellen Stand von github/main prüfen. Den lokalen Hinweis beim
+Aktualisieren separat bewahren. Das benachbarte v5.15.0-Draft-Bundle benötigt b920ed41.
+<!-- LOCAL-MOVE END -->
+
+Gemeinsame Arbeitsanleitung für alle KI-Assistenten in diesem Repository (Codex, Claude, ChatGPT und andere). Sie gilt
+unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. Regeln werden **hier** geändert.
+
 Gemeinsame Arbeitsanleitung für alle KI-Assistenten in diesem Repository (Codex, Claude, ChatGPT, Mistral und andere),
 unabhängig vom Werkzeug. `CLAUDE.md` verweist nur hierauf. **Diese Datei ist nur der Einstieg: sie sagt kurz, was wo steht
 und wann es zu lesen ist.** Die Regeln selbst stehen in den Modulen unter `notes/agents/` und in `notes/anleitungen/`; Regeln werden
