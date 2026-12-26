@@ -117,14 +117,14 @@ def Y0_of(sys, d):
 
 class TimeUp(Exception): pass
 
-def lauf_R(sys, y0, x0, x1, rtol=1e-12, dense=False, wall=WALL):
+def lauf_R(sys, y0, x0, x1, rtol=1e-12, dense=False, wall=WALL, method='DOP853', max_step=0.02):
     t0 = time.time()
     def f(x, y):
         if time.time() - t0 > wall: raise TimeUp
         return sys.R_rhs(x, y)
     try:
-        sol = solve_ivp(f, (x0, x1), y0, method='DOP853', rtol=rtol, atol=1e-14,
-                        dense_output=dense, max_step=0.02)
+        sol = solve_ivp(f, (x0, x1), y0, method=method, rtol=rtol, atol=1e-14,
+                        dense_output=dense, max_step=max_step)
     except TimeUp:
         return None, False, time.time() - t0
     sec = time.time() - t0
@@ -252,7 +252,9 @@ def teil_b(M, C, ds):
                 xas = (0.1, 0.2, 0.4, 0.6) if eps == 1e-4 else (0.1, 0.2, 0.4)  # Nachtrag: eps=1e-3 nur bis 0.4
                 for xa in xas:
                     xziel = vz*xa
-                    sol, ok, sec = lauf_R(sys, ystart, vz*eps, xziel, rtol=1e-12, wall=WALL)
+                    # Nachtrag 2: s=+1 ist steif; weite Läufe mit Radau rtol 1e-10 (DOP853 rtol 1e-12 braucht >60 s schon ab |x|=0.1)
+                    sol, ok, sec = lauf_R(sys, ystart, vz*eps, xziel, rtol=1e-10, wall=WALL,
+                                          method='Radau', max_step=0.05)
                     if ok:
                         werte[f'{xziel:+.1f}'] = J_of(sys, sol.y[:, -1])
                     else:
@@ -279,7 +281,7 @@ def teil_b(M, C, ds):
             xmax = neg[-1]
             y1 = Y1_richardson(sys, y0, -1)
             ystart = y0 - 1e-4*y1
-            sol, ok, sec = lauf_R(sys, ystart, -1e-4, xmax, rtol=1e-12, dense=True, wall=WALL)
+            sol, ok, sec = lauf_R(sys, ystart, -1e-4, xmax, rtol=1e-10, dense=True, wall=WALL, method='Radau', max_step=0.05)
             if ok:
                 y = sol.sol(xmax)
                 u, H, s, R = sys.unpack(y)
@@ -361,7 +363,7 @@ def main():
         ystart = y0 + 1e-4*y1
         erg = {}
         for xa in (0.1, 0.2, 0.4, 0.6):
-            sol, ok, sec = lauf_R(sys, ystart, 1e-4, xa, rtol=1e-12, wall=WALL)
+            sol, ok, sec = lauf_R(sys, ystart, 1e-4, xa, rtol=1e-10, wall=WALL, method='Radau', max_step=0.05)
             erg[f'+{xa:.1f}'] = (J_of(sys, sol.y[:, -1]) if ok else None)
         pl(f'  Datensatz {d["k"]}: ' + ', '.join(f'x={k}: J={v:.6e}' if v is not None else f'x={k}: nicht erreicht' for k, v in erg.items()))
         c_out.append({'k': d['k'], 'pos': erg})

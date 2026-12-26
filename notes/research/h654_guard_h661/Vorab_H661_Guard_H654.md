@@ -74,3 +74,9 @@ s = +1 ist steif, bei wall = 150 s je Lauf und 48 Läufen drohen > 2 h Gesamtlau
 Lauf; für eps = 1e-3 werden nur die Zielpunkte |x| = 0,1 / 0,2 / 0,4 gerechnet (eps = 1e-4 weiterhin bis 0,6).
 Das Kriterium d1–d3 bleibt unverändert; die eps-Kontrolle bleibt über beide eps erhalten. Teil a und die
 Daten sind vom Vorlauf unverändert (Saat 654).
+
+## Nachtrag 26.12.2026, 06:00 UTC (vor dem zweiten Teil-b-Lauf)
+s = +1 (q = 5/3) ist selbst ab |x| = 0,1 so steif, dass DOP853 mit rtol = 1e-12 und max_step = 0,02 die
+60-s-Grenze nicht schafft. Festgelegt: weite (R)-Läufe in Teil b und c mit Radau, rtol = 1e-10,
+max_step = 0,05, wall = 60 s (Schwelle d1 ist 1e-6, also hinreichend genau); die Y1-Mikroläufe nahe x = 0
+bleiben DOP853 rtol = 1e-13. Teil a (s = 0) bleibt DOP853 rtol = 1e-12 und ist abgeschlossen.
