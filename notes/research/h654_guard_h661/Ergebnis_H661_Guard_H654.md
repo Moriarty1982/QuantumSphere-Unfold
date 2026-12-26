@@ -5,6 +5,8 @@ not_blind: [alte Werte aus k929/k929b liegen vor (FAIL s0_J_xm04, Block 3/5), Da
 ---
 # Ergebnis H661: Guard von H654 geklärt — der Wolfram-FAIL s0_J_xm04 ist ein Interpolations-Artefakt; s=+1-Vorzeichenfälle nicht reproduziert
 
+**Urteil: trägt teilweise** (H661a erfüllt — Guard-Grund ist Interpolations-Artefakt; H661b d1 belegt, d2/d3 bei s = +1 nicht erreichbar; H661c Bericht).
+
 **26.12.2026.** Vorab-Notiz `Vorab_H661_Guard_H654.md` (Commit fe60e1aa, vor der Rechnung; Nachträge 1–4 datiert vor
 den jeweiligen Läufen). Skript `k936_guard_h654.py` (eigener DOP853 mit wall-Check; scipy solve_ivp hängt am steifen
 s=+1-System, gcc für den k929-C-Integrator fehlt in diesem PATH) → `k936_out.txt`, `k936_daten.json`.
