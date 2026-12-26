@@ -1,10 +1,10 @@
-# Zenodo-Angaben zur Fassung 0.15.0
+# Zenodo-Angaben zur Fassung 0.16.0
 
-**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
 
-[Paketquellstand e36264b1](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/e36264b1ddd21737c42355dc0629870f50975982) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.15.0) · [Alle Fassungen](https://doi.org/10.5281/zenodo.24405552)
+[Paketquellstand 937b3ec7](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/937b3ec7) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.16.0) · Record 25668576, DOI 10.5281/zenodo.25668576 · [Alle Fassungen](https://doi.org/10.5281/zenodo.24405552)
 
-Das öffentliche Paket enthält das PDF mit 199 Seiten, die README und die Prüfsummen. Die PDF-Vorschau und die drei Querverweise wurden geprüft.
+Das öffentliche Paket enthält das PDF mit 200 Seiten, die README und die Prüfsummen. Die PDF-Vorschau und die drei Querverweise wurden geprüft (Reservierung Lauf 52009941116, Upload 52011074923, Publish 52011494628, Vorschau geprüft).
 
 ## Archiv zur Fassung 0.14.0
 

@@ -1,5 +1,14 @@
 # Übergabe: Stand der letzten Sitzung
 
+## 26.12.2026 · Artikel veröffentlicht: Preprint 0.16.0 (25668576), OOTF 1.13.0 (25668577), QAM 1.10.0 (25668582) · Vibe-Desktop-Sitzung
+
+- **Prep-PRs:** #1094 (OOTF 1.13.0), #1095 (Preprint 0.16.0), #1096 (QAM 1.10.0) — Inhalt: Runden v5-r138–v5-r181 (OP5-Sperre fast überall, Ausnahmen Maß null; C5-Schwellenfrage beantwortet), OP1–OP5/C5/C6-T2 bleiben offen, Register/Seed unverändert.
+- **Stempel-PR #1097**, Payload-PR #1098 (finale Builds auf b5f479e1: Preprint 200 S., OOTF 133 S., QAM 78 S.; je 0 Fehler/0 Overfull).
+- **Zenodo:** Reservierungen 52009941116 (Preprint, dry 52009711436), 52009934990 (OOTF, dry 52009704555), 52009937845 (QAM, dry 52009707765); Uploads 52011074923 / 52011069574 / 52011072193; Publish 52011494628 / 52011487733 / 52011491350 → records 25668576 / 25668577 / 25668582; Preview-Checks 52011969441 / 52011972516 / 52011975315 korrekt.
+- **Tags + GitHub-Releases** preprint-de-v0.16.0, physics-paper-v1.13.0, qam-paper-v1.10.0 auf 937b3ec7. Companion v5.17.0 (25666594) von heute Morgen bleibt Baseline.
+- **Nächste freie Nummern:** H667, k942, v5-r182.
+
+
 ## 26.12.2026 · Veröffentlichung v5.17.0 (Zenodo-Record 25666594) · Vibe-Desktop-Sitzung
 
 - **Freigabe:** Autor „veröffentlichen“ (26.12.2026). Companion allein; Preprint 0.15.0, OOTF 1.12.0, QAM 1.9.0 bleiben bei ihren v5.16.0-Records.
