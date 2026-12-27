@@ -1,0 +1,67 @@
+\clearpage
+\section*{v5-r183 Source-Only: counting rules under the H666 closing condition (DL/M, ABCK, Casimir/smooth)}
+\addcontentsline{toc}{section}{v5-r183 Source-Only: counting rules under the H666 condition}
+\label{sec:v5-r183-op1-counting-rules}
+
+\paragraph{Purpose.}
+Test H668 continues OP1 (Issue \#10) after v5-r182: the frame-matrix row ``counting rules'' lists DL/M, ABCK and
+Casimir/smooth; v5-r182 showed the ring family generic under the H666 condition. Question: which counting rule is
+compatible with the H666 closing condition ``no exact vanishing almost everywhere'', and does any of them deliver
+\(\beta_{\mathrm{sym}}\) as an exact counting value instead of the postulate S2? No new data enter, no register row
+moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r183 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r183.1: Question and criteria (H668)}
+\label{subsec:v5-r183-h668}
+
+\paragraph{Test H668 / v5-r183.1 (k943; folder \texttt{notes/\allowbreak research/\allowbreak op1\_zaehlregeln\_h666\_h668/}; advance note commit f09575b4 before the computation; 27 December 2026). Partly blind: the counting rules, their \(\gamma\) values (H629/k904) and the relations \(\beta_{\mathrm{sym}}=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\), \(\gamma_L=\gamma_M/\gamma_T\), \(\beta_{\mathrm{sym}}=0.5494056\) are on hand; blind are the perturbation statistics (seed 668) and the comparison against the exact-value catalog.}
+Rules: DL/M (weight \(2\) on all spins, \(\gamma_M\)), ABCK (\(j=\tfrac12\), \(\gamma_T\); analytic control
+\(\kappa_{\rm ABCK}=\ln2/(4\pi\sqrt3)\)), Casimir/smooth (weight \(n+1\), \(\gamma_P\)).
+\emph{a.} Each counting equation has a unique root, residual \(<10^{-30}\); report \(\gamma_L=\gamma_M/\gamma_T\) and
+\(\beta_{\mathrm{pair}}=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\). \emph{b (H666 genericity).} Perturb the area law
+\(A_n\to A_n(1+\delta)\), \(\delta\in[-10^{-3},10^{-3}]\), 64 trials (seed 668) per rule; fraction of perturbed roots
+within \(10^{-12}\) of an exact catalog value (rationals \(p/q\), \(q\le100\); \(\ln2/(4\pi\sqrt3)\), \(\pi/\sqrt3\),
+\(\ln2\), \(\sqrt2/\pi\), \(1/\pi\), \(\pi/4\)) must be \(0/192\). \emph{c.} \(|\beta_{\mathrm{pair}}-\beta_{\mathrm{sym}}|>10^{-9}\)
+(no exact counting value), with the \(m_W\) window \([0.545,0.570]\) only as comparison; same for Casimir/ABCK.
+
+\subsection*{v5-r183.2: Results}
+\label{subsec:v5-r183-results}
+
+\emph{a: fulfilled.} \(\gamma_M=0.23753295796592066\), \(\gamma_T=0.12738402314094803\),
+\(\gamma_P=0.27406685823282999\) (H629 reproduced to 15 digits), \(\gamma_L=1.86469976460937\),
+\(\beta_{\mathrm{pair}}=0.54940564097452899867\). \emph{b: fulfilled.} \(0/192\) perturbed roots within \(10^{-12}\) of a
+catalog value — all three rules generic, consistent with H666. \emph{c: fulfilled.} \(|\beta_{\mathrm{pair}}-\beta_{\mathrm{sym}}|=4.0975\cdot10^{-8}\),
+above \(10^{-9}\) (no exact counting value) but at the rounding floor of the register value (7 digits); the pair stays inside
+the \(m_W\) window (the known \(0.6\sigma\) hit). Casimir/ABCK control: \(\beta=0.6044682\), far outside — only the
+DL/M--ABCK pair hits.
+
+\subsection*{v5-r183.3: Controls}
+\label{subsec:v5-r183-controls}
+
+Python (mpmath, 40 digits): 9 PASS, 0 FAIL. Independent cross-check \texttt{k943b} (pure \texttt{math}, bisection;
+Wolfram Engine installed but not activated, as in v5-r181/v5-r182): \(\gamma_L\) and \(\beta_{\mathrm{pair}}\) agree to
+\(\le10^{-14}\), 6/6 compared values within tolerance (\texttt{vergleich.json}). The random control (H668b) is not
+recomputed in the cross-check (documented). Frame: frame-free counting (matrix row ``counting rules''); translation does
+not change the verdict. QAM receipt of H668: cross-check executed, receipt \texttt{b70aa810cb15f301}, status
+\texttt{continue}. Verdict: \textbf{trägt teilweise}.
+
+\subsection*{v5-r183.4: What follows and what does not}
+\label{subsec:v5-r183-follows}
+
+The H666 closing condition excludes none of the counting rules, and none of them derives \(\beta_{\mathrm{sym}}\): the
+DL/M--ABCK pair matches the postulate only to register precision (rounding floor \(5\cdot10^{-8}\)), not beyond
+\(10^{-9}\). OP1 (Issue \#10) remains open — the derivation of \(\beta_{\mathrm{sym}}\) from the cascade dynamics is not
+delivered; counting rule S2 stays set. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged.
+Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
