@@ -6,6 +6,8 @@ startet **einen Job je Ordnung p**; jeder Runner hat 4 Kerne und 16 GB, die Jobs
 fasst alles zu einer Tabelle zusammen (Lauf-Zusammenfassung unter *Actions*, Einzelergebnisse als Artefakt `op5-ergebnisse`).
 Die Laufzeit bestimmt damit die größte Ordnung, nicht die Summe aller.
 
+> **Stand-Hinweis (26.12.2026):** Die Parallelisierung ist Werkzeug, kein Befund. Der aktuelle OP5-Stand steht in [Offene Probleme](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Offene-Probleme) und [Forschungsstand](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungsstand): Im Sondenlauf gilt die Sperre für fast alle Starts (Ausnahmen = Satz-4/7-Familien, Maß null, v5-r180). OP5 bleibt offen.
+
 ## Starten
 
 - *Actions → OP5 parallel (Symbolränge) → Run workflow*, Feld „Ordnungen“ z. B. `2-12` oder `7,9,11`.

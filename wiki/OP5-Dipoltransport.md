@@ -2,6 +2,8 @@
 
 Forschungsstand nach PR #190 und anschließender thermischer Prüfung. Die Größen beziehen sich auf das geometrische Randmodell, nicht auf eine bereits hergeleitete kosmologische Ladung.
 
+> **Stand-Hinweis (26.12.2026):** Diese Seite fasst Erkundungen des OP5-Vergleichsmodells (Stand: November 2026) zusammen; sie sind Befunde ohne Vorab-Urteil. Der aktuelle OP5-Stand steht in [Offene Probleme](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Offene-Probleme) und [Forschungsstand](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungsstand): Im Sondenlauf gilt die Sperre für fast alle Starts (Ausnahmen = Satz-4/7-Familien, Maß null, v5-r180; Monte-Carlo 0/48), die Schwellenfrage C5 ist im Sondenmodell numerisch beantwortet (v5-r181). OP5 bleibt offen; kein OP wird als geschlossen dargestellt.
+
 - Nachbardiffusion erhält den Mittelwert, lässt den Dipol aber abklingen. Ein eigens gewählter Generator mit geschützter erster Winkelharmonischer kann den Dipol erhalten.
 - Eine reellwertige Umlagerung auf vier benachbarten Stellen kann Gesamtmenge und beide Dipolmomente exakt erhalten. Die getestete Blockprojektion dämpft höhere Winkelmoden langsam.
 - Für ganzzahlige Änderungen in derselben Einheit auf einem 32er-Ring erzwingt exakte Dipolerhaltung gleiche Änderungen an antipodalen Punkten. Die kürzeste zusammenhängende Strecke für einen nichttrivialen Schritt umfasst 18 Plätze. Ein 6er-Ring erlaubt dagegen vier benachbarte Plätze. Damit ist die Einschränkung rasterabhängig.
