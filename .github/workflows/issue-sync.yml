@@ -1,0 +1,37 @@
+name: Issue-Pflege (OP-Register)
+
+# Automatische Pflege der OP-Issues nach jedem Merge auf main, der Forschung
+# oder Wiki ändert: tools/issue_sync.py --apply postet je Issue einen
+# Fortschrittskommentar mit den neuen Runden (Format siehe Skill qsc-open-points).
+# Read-only-Gate ist der --check-Schritt in docs-check.yml bei jedem PR.
+# Läuft nur auf push nach main; bei PRs greift der Check in docs-check.yml.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "notes/research/**"
+      - "wiki/**"
+      - "release/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    name: issue_sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fehlende Runden in OP-Issues kommentieren
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/issue_sync.py --apply
