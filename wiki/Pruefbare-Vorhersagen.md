@@ -353,3 +353,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 26.12.2026, v5-r181.** H666 (k941) als Runde v5-r181 im Companion: keine neue registrierte Vorhersage (trägt, teilweise blind — C5 bleibt offen; beantwortet ist die Schwellenfrage im Sondenmodell: Detektorschwelle entscheidet, exaktes Nullwerden nur auf Maß-null-Familien). Seed-Liste und Register v5.16.0 unverändert.
 
 **Nachtrag vom 26.12.2026, v5-r182.** H667 (k942) als Runde v5-r182 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — H666-Abschlussbedingung auf der Ring-Zählgleichung verträglich, selektiert nichts, k=4 nicht getroffen). OP1 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
+
+**Nachtrag vom 27.12.2026, v5-r183.** H668 (k943) als Runde v5-r183 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — Zählregeln unter H666-Bedingung generisch, β_pair stimmt mit β_sym nur bis zur Register-Rundung). OP1 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
