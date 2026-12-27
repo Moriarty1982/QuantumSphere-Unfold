@@ -24386,3 +24386,65 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+\clearpage
+\section*{v5-r187 Source-Only: does the Hopf chain \(S^{15}\to S^8\to S^4\to S^2\) deliver \(\beta_{\mathrm{sym}}\) as a direct count? (H672)}
+\addcontentsline{toc}{section}{v5-r187 Source-Only: Hopf chain vs.\ beta\_sym (H672)}
+\label{sec:v5-r187-op1-hopf-kette}
+
+\paragraph{Purpose.}
+Test H672 continues OP1 (Issue \#10) on the globally open point: the derivation of \(\beta_{\mathrm{sym}}\). Author's
+candidate 3: the Hopf chain itself (fibers \(S^1, S^3, S^7\); bases \(S^2, S^4, S^8, S^15\)) as a direct source of
+\(\beta_{\mathrm{sym}}\) — H660 showed the tower copy numbers do not fix the counting rule, but the Hopf chain itself had
+not yet been scanned against the register. No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r187 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r187.1: Question and criteria (H672)}
+\label{subsec:v5-r187-h672}
+
+\paragraph{Test H672 / v5-r187.1 (k947; folder \texttt{notes/\allowbreak research/\allowbreak op1\_hopf\_kette\_h672/}; advance note commit 9e018856 before the computation; 27 December 2026). Partly blind: the Hopf chain and its fibers, the Hopf value \(1/\sqrt3\) and \(\beta_{\mathrm{sym}}=\sin(\theta_H/2)\) (H352), the register readouts (H668) and the register values are on hand; \(\operatorname{artanh}(1/2)\) was already noted as lying in the \(m_W\) corridor (H271) and as the closest cascade value (H671) — tolerance not loosened. Blind is the scan itself.}
+Base numbers of the chain \(F=\{1,2,3,4,7,8,15\}\). Generators (only the corpus's own readings): pairs \(a>b\) in
+\(F\): \(\beta=\sqrt{(a/b-1)/(a/b+1)}\) (H668 readout), \(\beta=\sin(\pi b/(2a))\) (H352 reading), \(\beta=(a-b)/(a+b)\);
+singles \(a\): \(\beta=1/\sqrt a\) (Hopf value), \(\gamma=a\), \(\eta=\ln a\). Targets \(\beta_{\mathrm{sym}}=0.5494056\),
+\(\gamma_L=1.8646996\), \(\eta=0.6175295\), tolerance \(\pm5\cdot10^{-8}\). \emph{a.} hit if some generator is within
+\(5\cdot10^{-8}\) of a target. \emph{Control:} \(1/\sqrt3\) must appear at \(|d|=0.0279448\) (H352). \emph{Chance control:}
+all generators against all numeric register values at the same \(5\cdot10^{-8}\).
+
+\subsection*{v5-r187.2: Results}
+\label{subsec:v5-r187-results}
+
+\emph{Control fulfilled.} \(1/\sqrt3=0.5773502692\), \(|d|=0.0279447\) to \(\beta_{\mathrm{sym}}\) (H352). \emph{a: not
+fulfilled.} 0 hits among 84 generators; closest \(\beta=\sqrt{(15/8-1)/(15/8+1)}=0.5516772844\), \(|d|=2.272\cdot10^{-3}\)
+(\(\approx 45\,000\times\) the rounding). \emph{Chance control:} 1 hit in 84\(\times\)17, and that only the boundary
+artifact \(\ln 1=0\) against the register value 0; expected \(\approx 9.5\cdot10^{-6}\). So at \(5\cdot10^{-8}\) every real hit
+would be \(\sim10^5\) times above chance — there is none.
+
+\subsection*{v5-r187.3: Controls}
+\label{subsec:v5-r187-controls}
+
+Python: K0 PASS. Independent cross-check \texttt{k947b} (pure \texttt{math}, different code structure; Wolfram Engine
+installed but not activated, as in v5-r181--v5-r186): 8/8 compared values within tolerance (\texttt{vergleich.json}).
+Frame: counting rules (matrix row 2.2, proven) plus cascade attractor (open, H671); the Hopf value reads in R
+(r61.1(b)); counting ratios are invariant, comparison in M — the translation does not change the verdict. QAM receipt of
+H672: cross-check executed, receipt \texttt{a1a7a9bb8701d8e5}, status \texttt{continue}. Verdict: \textbf{widerlegt}.
+
+\subsection*{v5-r187.4: What follows and what does not}
+\label{subsec:v5-r187-follows}
+
+The Hopf chain as a \emph{direct} \(\beta_{\mathrm{sym}}\) source is refuted: no generator from \(F\) hits
+\(\beta_{\mathrm{sym}}/\gamma_L/\eta\) within the register rounding. The Hopf gap (H352: Casimir area \(\sqrt{j(j+1)}\) vs
+\(j+\tfrac12\)) remains the reading of the distance \(1/\sqrt3 \leftrightarrow \beta_{\mathrm{sym}}\). OP1 stays globally open
+(Hopf chain no, cascade attractor at distinguished angles no, H671); locally closed in the declared frame (v5-r184).
+S2/Z1 stay set. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has
+checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
