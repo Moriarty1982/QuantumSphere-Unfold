@@ -1,0 +1,263 @@
+{
+ "id": "htest_h671",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H671",
+  "files": [
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/Ergebnis_H671_Kaskade_Attraktor.md",
+    "role": "ergebnis",
+    "sha256": "dc4bc0d67d2f9984b6f11b77879c344e5b44e9af25ddf1143bcb7feb804bda60"
+   },
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/k946_daten.json",
+    "role": "output",
+    "sha256": "534418ee05fae1650dde9a4016e15171c0e1845c5df9b5a060ac2d2493807641"
+   },
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/k946_op1_kaskade.py",
+    "role": "script",
+    "sha256": "70c109eb8c3206ef68d0b958053257010d767f96085b7b6c43a36e0b8aa84f36"
+   },
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+    "role": "output",
+    "sha256": "f3d9efba4544db77a72089e0fa1b94d454accb343929ec39f4317ea7241f42da"
+   },
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/k946b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "0d847a9648859870e1d1715a527f69ecb16fa45a744242927ca88a939c43c1b7"
+   },
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "175a8630f88e91603ecc80c9702302b66b472f3ca1fc9e84c5a77fdef5dd4190"
+   },
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/vergleich.json",
+    "role": "output",
+    "sha256": "e4be680af6df1d6f5a138a22db7bda20378d371bb7c3bbe490d770f729a8c217"
+   },
+   {
+    "path": "notes/research/op1_kaskade_attraktor_h671/Vorab_H671_Kaskade_Attraktor.md",
+    "role": "vorab",
+    "sha256": "9581ccef70079687020fad3ffe02a3b1d92fb1b1f19ba3eca1c77f5aadf0bf12"
+   }
+  ],
+  "compare": [
+   {
+    "name": "b_inf_1",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^b_inf_1 = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^b_inf_1\\.0 = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "b_inf_30",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^b_inf_30 = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^b_inf_30\\.0 = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "b_inf_60",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^b_inf_60 = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^b_inf_60\\.0 = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "b_inf_899",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^b_inf_899 = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^b_inf_89\\.9 = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "b_inf_hopf",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^b_inf_hopf = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^b_inf_hopf = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "theta_hopf_deg",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^theta_hopf_deg = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^theta_hopf_deg = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "R1_hopf",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^R1_hopf = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^R1_hopf = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "R6_hopf",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^R6_hopf = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^R6_hopf = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "R6_absdiff_beta",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^R6_hopf_absdiff = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^R6_hopf_absdiff_beta = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-6",
+    "abs": "0.0"
+   },
+   {
+    "name": "theta_star_R1_deg",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^theta_star_R1_deg = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^theta_star_R1 = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-9",
+    "abs": "0.0"
+   },
+   {
+    "name": "theta_star_R6_deg",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^theta_star_R6_deg = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^theta_star_R6 = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-9",
+    "abs": "0.0"
+   },
+   {
+    "name": "theta_star_R6_dist_hopf",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^theta_star_R6_dist = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^theta_star_R6_dist_hopf = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-9",
+    "abs": "0.0"
+   },
+   {
+    "name": "K1_hits",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^K1_hits = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^K1_hits = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "K2_hits",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^K2_hits = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^K2_hits = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "K3_hits_nonzero",
+    "main": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946_out.txt",
+     "pattern": "(?m)^K3_hits = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt",
+     "pattern": "(?m)^K3_hits_nonzero = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "40"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_kaskade_attraktor_h671/Ergebnis_H671_Kaskade_Attraktor.md": null,
+    "notes/research/op1_kaskade_attraktor_h671/k946_daten.json": null,
+    "notes/research/op1_kaskade_attraktor_h671/k946_op1_kaskade.py": null,
+    "notes/research/op1_kaskade_attraktor_h671/k946_out.txt": null,
+    "notes/research/op1_kaskade_attraktor_h671/k946b_gegenprobe.py": null,
+    "notes/research/op1_kaskade_attraktor_h671/k946b_out.txt": null,
+    "notes/research/op1_kaskade_attraktor_h671/vergleich.json": null,
+    "notes/research/op1_kaskade_attraktor_h671/Vorab_H671_Kaskade_Attraktor.md": "f7946ff5"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
