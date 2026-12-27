@@ -24639,3 +24639,71 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+\clearpage
+\section*{v5-r191 Source-Only: independent existence/self-adjointness check of \(D_-\) and the bridge to spectral readout (H676)}
+\addcontentsline{toc}{section}{v5-r191 Source-Only: D\_minus self-adjointness + spectrum (H676)}
+\label{sec:v5-r191-op2-dirac-dminus}
+
+\paragraph{Purpose.}
+Test H676 works on OP2 (Issue \#189), author's candidate 2: an \emph{independent} existence/self-adjointness proof-check of the
+Dirac operator \(D_-\) on the J-antisymmetric sector, plus the bridge to spectral readout that \#189 names as missing. No new data
+enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r191 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r191.1: Question and criteria (H676)}
+\label{subsec:v5-r191-h676}
+
+\paragraph{Test H676 / v5-r191.1 (k951; folder \texttt{notes/\allowbreak research/\allowbreak op2\_dirac\_dminus\_h676/}; advance note commit db918f38 before the computation; 27 December 2026). Partly blind: the H270 results (\(D_-=ALA\), \(J=-L(e_8)R(e_8)\), Clifford, ranks 2/14, odd share 7/32, \(D_-^2=|k|^2-K\) rank 2, characteristic polynomial, shift \(\tfrac12\), \(\beta_{\mathrm{sym}}-\tfrac12=0.0494\)), H545 and Issue \#189 are on hand; blind is the independent reimplementation and the spectral scan.}
+Own 16-dimensional Cayley-Dickson implementation (Fano-plane table, different code path from k487's recursive product):
+\(\Gamma_\mu=L(u_\theta(e_\mu))\), \(\mu=1..7\), \(\Gamma_8=L(e_8)\), \(H_\theta(k)=\sum k_\mu i\Gamma_\mu\), \(J=-L(e_8)R(e_8)\),
+\(C=\tfrac12(1+J)\), \(A=\tfrac12(1-J)\), \(D_-(k)=A H(k) A\) on \(H_-\) (14 directions). \emph{a.} existence/self-adjointness:
+Clifford \(\{\Gamma_\mu,\Gamma_\nu\}=-2\delta_{\mu\nu}\), \(\Gamma\) real antisymmetric, \(H\) hermitian, \(H^2=|k|^2\),
+\(J^2=1\) with diag \(+1\) on \(\{0,8\}\), ranks 2/14, \([J,H]\neq0\), \(D_-\) hermitian on \(H_-\),
+\(D_-^2=|k|^2-K\) with rank \(K\in\{0,2\}\), characteristic polynomial \((x-k_8)(x+k_8)(x^2-|k|^2)^6\), spectrum \(\pm|k|\) sixfold plus
+\(\pm k_8\); all deviations below \(10^{-10}\) (numerical floor \(10^{-11}\)). \emph{b.} bridge to spectral readout: shift \(\tfrac12\) on the
+copy circle; scan all eigenvalues of \(D_-\) (400 random momenta) plus \(K\)-eigenvalues and the shift against all numeric
+register values at \(5\cdot10^{-8}\).
+
+\subsection*{v5-r191.2: Results}
+\label{subsec:v5-r191-results}
+
+\emph{a: fulfilled.} Clifford max \(2.2\cdot10^{-16}\), \(H\) hermitian exactly, \(H^2-|k|^2\) max \(3.6\cdot10^{-15}\), \(J^2=1\) exactly,
+ranks 2/14, odd share \(7/32=0.21875\), \(D_-\) hermitian on \(H_-\) exactly, \(\|D_-^2-|k|^2+K\|=1.1\cdot10^{-14}\), rank \(K\in\{0,2\}\),
+characteristic polynomial matches below \(10^{-8}\), spectrum \(\pm|k|\) sixfold plus \(\pm k_8\). \emph{b:} shift \(\tfrac12\);
+spectral scan: 11 201 spectral values against 16 nonzero register values — \textbf{0 hits} at \(5\cdot10^{-8}\) (all 4 800 raw hits are
+the 0-artifact: zero eigenvalues of \(K\) against register value 0); \(\min|\mathrm{ev}-\beta_{\mathrm{sym}}|=5.2\cdot10^{-4}\).
+
+\subsection*{v5-r191.3: Controls}
+\label{subsec:v5-r191-controls}
+
+Python (own Fano-table Cayley-Dickson): K0 PASS (reproduces H270: 7/32, rank 2, shift \(\tfrac12\), \(\beta_{\mathrm{sym}}-\tfrac12=0.0494\)).
+Independent cross-check \texttt{k951b} (recursive Cayley-Dickson product, different code path; Wolfram Engine installed but not
+activated, as in v5-r181--v5-r190): 10/10 compared values within tolerance (\texttt{vergleich.json}; numerical floor
+\(10^{-11}\) respected). Frame: the sector is frame-neutral (algebra); the spectral readout compares in M (matrix rows 2.3/2.2)
+— the translation does not change the verdict. QAM receipt of H676: cross-check executed, receipt \texttt{bc6683d7c4801590},
+status \texttt{continue}. Verdict: \textbf{trägt teilweise}.
+
+\subsection*{v5-r191.4: What follows and what does not}
+\label{subsec:v5-r191-follows}
+
+The independent second implementation confirms H270 natively, without the Riemann work: \(D_-\) is the compression \(A L_0 A\) of
+the copy-field-equation Dirac Hamiltonian onto the 14 antisymmetric directions, hermitian (hence essentially self-adjoint on
+\(C_c^\infty\), closed on \(H^1\)), with \(D_-^2=|k|^2-K\), rank-2 \(K\), and spectrum \(\pm|k|\) sixfold plus \(\pm k_8\). This
+documents the independent existence/self-adjointness check that \#189 asks for — as a computational check, not a published proof.
+But the bridge to spectral readout reads nothing: no eigenvalue, no \(K\)-mode, not the shift \(\tfrac12\) hits \(\beta_{\mathrm{sym}}\) or any
+other nonzero register value within \(5\cdot10^{-8}\). The native spectral shift stays \(\tfrac12\), not \(\beta_{\mathrm{sym}}\) — (D3) of
+OP2 remains open, exactly as H270 found. OP1 unchanged (locally closed v5-r184, globally open). Seed list unchanged
+(6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2
+remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

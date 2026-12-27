@@ -1,0 +1,220 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "be9bc502686600fb27877d45c91c4128aefaadb0c6fabfd18eea5badea3d8def3900fe35a84d517edd4c66249441a87484570a42e68def70036807d4afc785cd",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H676",
+  "files": [
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+    "role": "ergebnis",
+    "sha256": "ec9f5b44020f2e8ad6107fcf32c8f636b96de4a4d26bb6666ef01b5eb6b32ae2",
+    "found": "ec9f5b44020f2e8ad6107fcf32c8f636b96de4a4d26bb6666ef01b5eb6b32ae2"
+   },
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/k951_daten.json",
+    "role": "output",
+    "sha256": "bc52c4ad1bb2694e16b729ca1d382ad4450c95eb4d49595379381fcdbc5d48f8",
+    "found": "bc52c4ad1bb2694e16b729ca1d382ad4450c95eb4d49595379381fcdbc5d48f8"
+   },
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/k951_op2_dirac_dminus.py",
+    "role": "script",
+    "sha256": "e37bcb1c65d3d81a3c0ad285643b20b4cd83cbb852d96992ea8136706dc5c46b",
+    "found": "e37bcb1c65d3d81a3c0ad285643b20b4cd83cbb852d96992ea8136706dc5c46b"
+   },
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/k951_out.txt",
+    "role": "output",
+    "sha256": "02d4a8fc0676fe483c190a894de194ecdf13e98d42316d22acecc44ea6d69ba1",
+    "found": "02d4a8fc0676fe483c190a894de194ecdf13e98d42316d22acecc44ea6d69ba1"
+   },
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/k951b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "829975cc0bdb525deec5e2860c3e7c752fba17d4114205d2a19685d0d48a3048",
+    "found": "829975cc0bdb525deec5e2860c3e7c752fba17d4114205d2a19685d0d48a3048"
+   },
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/k951b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "c35f0ad67dd65c117d95d120f5ed9ce9ca0b6ffb98746667225a3750a691cb8a",
+    "found": "c35f0ad67dd65c117d95d120f5ed9ce9ca0b6ffb98746667225a3750a691cb8a"
+   },
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/vergleich.json",
+    "role": "output",
+    "sha256": "1088ed3a2a95098f1f7a9d1d821c03224b41a8461b5dd07e2a57eb22c73b67a6",
+    "found": "1088ed3a2a95098f1f7a9d1d821c03224b41a8461b5dd07e2a57eb22c73b67a6"
+   },
+   {
+    "path": "notes/research/op2_dirac_dminus_h676/Vorab_H676_Dirac_Dminus.md",
+    "role": "vorab",
+    "sha256": "5488e5c436bfe142af971fa606e110085262b5462903eb585385f4c6d6bed2e8",
+    "found": "5488e5c436bfe142af971fa606e110085262b5462903eb585385f4c6d6bed2e8"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH676DiracDminus.md (Commit db918f38, vor der Rechnung). Skript k951op2diracdminus.py (eigene 16-dim Cayley–Dickson-Implementierung über Fano-Tabelle), Ausgabe k951out.txt + k951daten.json; unabhängige Gegenprobe k951bgegenprobe.py (rekursive CD-Multiplikation, anderer Codepfad; Wolfram Engine nicht aktiviert, dokumentiert), k951bout.txt; vergleich.json 10/10 in Toleranz. Status: H676a/b nach Wortlaut — Urteil: trägt teilweise (a erfüllt: unabhängiger Existenz-/Selbstadjungiertheits-Nachweis; b: Spektrum liest keine Register-Zahl aus, OP2 bleibt offen).",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+   "blind": "partial",
+   "not_blind": [
+    "H270/k487 (D_- = A L0 A",
+    "J = -L(e8)R(e8)",
+    "Clifford",
+    "Rang 2/14",
+    "7/32",
+    "D_-^2=|k|^2-K Rang 2",
+    "char. Polynom",
+    "Versatz 1/2",
+    "beta_sym-1/2=0",
+    "0494) lag vor",
+    "Issue #189 (fehlender unabhaengiger Existenz-/Selbstadjungiertheitsnachweis",
+    "fehlende Spektralauslesung) lag vor",
+    "H545 (D_- auf der Wand",
+    "freies Spektrum +-|p|) lag vor",
+    "Autor-Wahl Kandidat 2 (OP2)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "cliff_max",
+    "rel": "0",
+    "abs": "1E-11",
+    "main": "2.2204460492503131e-16",
+    "cross": "4.453069500813586e-17",
+    "difference": "1.775E-16",
+    "agree": true
+   },
+   {
+    "name": "herm_max",
+    "rel": "0",
+    "abs": "1E-11",
+    "main": "0",
+    "cross": "0.0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H2_max",
+    "rel": "0",
+    "abs": "1E-11",
+    "main": "3.5527136788005009e-15",
+    "cross": "3.552713678800501e-15",
+    "difference": "1.000E-31",
+    "agree": true
+   },
+   {
+    "name": "J2_max",
+    "rel": "0",
+    "abs": "1E-11",
+    "main": "0",
+    "cross": "0.0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "rank_C",
+    "rel": "0",
+    "abs": "0",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "rank_A",
+    "rel": "0",
+    "abs": "0",
+    "main": "14",
+    "cross": "14",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "odd_frac",
+    "rel": "0",
+    "abs": "1E-11",
+    "main": "0.21875",
+    "cross": "0.21875",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "DK_max",
+    "rel": "0",
+    "abs": "1E-11",
+    "main": "1.0658141036401503e-14",
+    "cross": "5.329070518200751e-15",
+    "difference": "5.329E-15",
+    "agree": true
+   },
+   {
+    "name": "min_dist_beta_sym",
+    "rel": "0",
+    "abs": "0.01",
+    "main": "0.00052273831039095775",
+    "cross": "0.0040228110914535264",
+    "difference": "3.500E-3",
+    "agree": true
+   },
+   {
+    "name": "H676b_hits_nonzero",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md": null,
+    "notes/research/op2_dirac_dminus_h676/k951_daten.json": null,
+    "notes/research/op2_dirac_dminus_h676/k951_op2_dirac_dminus.py": null,
+    "notes/research/op2_dirac_dminus_h676/k951_out.txt": null,
+    "notes/research/op2_dirac_dminus_h676/k951b_gegenprobe.py": null,
+    "notes/research/op2_dirac_dminus_h676/k951b_out.txt": null,
+    "notes/research/op2_dirac_dminus_h676/vergleich.json": null,
+    "notes/research/op2_dirac_dminus_h676/Vorab_H676_Dirac_Dminus.md": "db918f38"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "bc6683d7c4801590805f05ca97dabc47263fb36007618e5382c9e15e68ef7f8411e9979b1090f0a24cd02f4ae2fe9457405b3d88783ca99fb4d4c173784ba7f2"
+}
