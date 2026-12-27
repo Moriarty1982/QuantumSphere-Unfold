@@ -25,6 +25,8 @@ Rechen-Frame: keiner — Register-/Buchführungsinventur (kein Frame, keine Übe
 - **H669c (β-Konsistenz):** |β_computed(register) − β_pair(H668)| < 1e-9 (dieselbe Zählkette); |β_Z1(7 Stellen) − β_pair| ≤ 5e-8 (Register-Rundungsgrenze). Kontrollwert: β_pair = 0.54940564097452899867 aus k943_daten.json.
 - **H669d (Urteil, vorab festgelegt):** Bei a+b+c erfüllt: OP1 ist **im erklärten Rahmen (Frame M, Zählregel S2 mit C1, Readout γ_L=γ_M/γ_T) lokal geschlossen** im r59-Sinne — alle 27 Registerzeilen folgen aus der Abhängigkeitskette, Wurzel = model_state; Restdefekte = die explizit gelisteten Setzungen (H669b). Global offen bleibt die Herleitung aus der Kaskadendynamik; H666-Abschlussbedingung wird mitgeführt. Urteil „trägt teilweise“. Seed-Liste und Register unverändert. Kein OP wird global geschlossen dargestellt.
 
+**Nachtrag vom 27.12.2026 (vor dem zweiten Lauf, nach dem ersten Lauf):** Der erste Lauf fand in den dependency blocks zwei Frames: M (14 blocks) und Horizon (1 block, H105, mit setting V1 „each horizon crossing a T quantum“). Kriterium d.1 wird präzisiert: deklarierte Frames sind {M, Horizon}; Horizon ist über V1 dokumentiert. Dieser Punkt des Laufs gilt als nicht blind (nachträglich gesehen).
+
 ## Folge, vorab festgelegt
 
 Falls a–c nicht erfüllt (dangling refs, nicht rückverfolgbare Setzungen, β-Inkonsistenz > Toleranz): OP1 bleibt auch lokal offen, Befunde als Restdefekte benennen. Keine Aussage über OP2–OP5.
