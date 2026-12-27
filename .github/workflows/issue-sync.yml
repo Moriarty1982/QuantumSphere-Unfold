@@ -35,3 +35,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python tools/issue_sync.py --apply
+
+      - name: Verifizieren, dass danach alle Issues aktuell sind
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/issue_sync.py --check
