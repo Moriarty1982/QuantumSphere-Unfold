@@ -1,0 +1,74 @@
+[
+ {
+  "name": "mtau_Z_count",
+  "main": {
+   "path": "k945_out.txt",
+   "pattern": "(?m)^mtau_Z_count = ([0-9.]+) MeV"
+  },
+  "cross": {
+   "path": "k945b_out.txt",
+   "pattern": "(?m)^mtau_Z_count = ([0-9.]+)"
+  },
+  "rel": "1e-12"
+ },
+ {
+  "name": "mtau_W",
+  "main": {
+   "path": "k945_out.txt",
+   "pattern": "(?m)^mtau_W = ([0-9.]+) MeV"
+  },
+  "cross": {
+   "path": "k945b_out.txt",
+   "pattern": "(?m)^mtau_W = ([0-9.]+)"
+  },
+  "rel": "1e-12"
+ },
+ {
+  "name": "mtau_self",
+  "main": {
+   "path": "k945_out.txt",
+   "pattern": "(?m)^mtau_self = ([0-9.]+) MeV"
+  },
+  "cross": {
+   "path": "k945b_out.txt",
+   "pattern": "(?m)^mtau_self = ([0-9.]+)"
+  },
+  "rel": "1e-12"
+ },
+ {
+  "name": "d_sigma",
+  "main": {
+   "path": "k945_out.txt",
+   "pattern": "(?m)d = ([0-9.]+) sigma"
+  },
+  "cross": {
+   "path": "k945b_out.txt",
+   "pattern": "(?m)^d_sigma = ([0-9.]+)"
+  },
+  "rel": "1e-6"
+ },
+ {
+  "name": "x_gammaM",
+  "main": {
+   "path": "k945_out.txt",
+   "pattern": "(?m)x_gammaM = gamma_M/6 = ([0-9.]+)"
+  },
+  "cross": {
+   "path": "k945b_out.txt",
+   "pattern": "(?m)^x_gammaM = ([0-9.]+)"
+  },
+  "rel": "1e-12"
+ },
+ {
+  "name": "scan_hits",
+  "main": {
+   "path": "k945_out.txt",
+   "pattern": "(?m)innerhalb 1e-6 von Z3 oder pi/4 - gamma_M/2: ([0-9]+)"
+  },
+  "cross": {
+   "path": "k945b_out.txt",
+   "pattern": "(?m)^scan_hits = ([0-9]+)"
+  },
+  "rel": "0"
+ }
+]

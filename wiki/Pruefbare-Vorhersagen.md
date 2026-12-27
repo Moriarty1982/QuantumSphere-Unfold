@@ -357,3 +357,5 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 27.12.2026, v5-r183.** H668 (k943) als Runde v5-r183 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — Zählregeln unter H666-Bedingung generisch, β_pair stimmt mit β_sym nur bis zur Register-Rundung). OP1 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
 
 **Nachtrag vom 27.12.2026, v5-r184.** H669 (k944) als Runde v5-r184 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — OP1-Restdefekt-Inventur: lokal geschlossen im erklärten Rahmen M+Horizon/S2/C1, 13 Rest-Setzungen; global offen). OP1 bleibt global offen; Seed-Liste und Register v5.16.0 unverändert.
+
+**Nachtrag vom 27.12.2026, v5-r185.** H670 (k945) als Runde v5-r185 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — Φ_e-Bindung an γ_M nicht getragen, d = 7,1785σ > 3σ; Ersatz-Scan 0 Treffer; P8 bleibt gesetzt, Z3 bleibt Messzahl). OP1 bleibt global offen (lokal geschlossen im erklärten Rahmen, v5-r184); Seed-Liste und Register v5.16.0 unverändert.
