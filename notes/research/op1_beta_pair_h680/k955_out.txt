@@ -1,0 +1,44 @@
+== K0/H668-Reproduktion ==
+gamma_M = 0.2375329579659206643583771
+gamma_T = 0.1273840231409480328676042  (ln2/(pi*sqrt3) = 0.1273840231409480328676042)
+gamma_P = 0.2740668582328299962167637
+gamma_L = 1.864699764609372563527857
+beta_pair = 0.5494056409745289986679325
+residuen: M 0.0, T 0.0
+K0 PASS=True
+== H680a: |beta_pair - beta_sym_voll| ==
+|beta_pair - beta_sym_voll| = 2.54710013320675e-11
+H680a hit = True (Kriterium <= 5e-8)
+== H680b: Zaehlung vs Postulat ==
+|gamma_M - gamma_BI(7 Stellen)| = 4.203407934e-8
+|gamma_L - gamma_L(r67)| = 9.372563528e-12
+|gamma_L(Zaehlung) - gamma_L(beta_sym_voll)| = 1.148411037e-10
+gamma_L(beta_sym_voll) = 1.8646997647242136672
+== H680c: numerische Register-Werte innerhalb 5e-8 von beta_pair: 0 []
+== H680c: numerische Register-Werte innerhalb 5e-8 von beta_sym_voll: 0 []
+== H680c: String-Tokens innerhalb 5e-8 von beta_pair: 1 [(0.549405641, '/model_state[1]/input')]
+Zufallserwartung ~ 4.11e-09 von 83 numerischen Werten
+== H680d: Varianten ==
+  gewicht_1_sqrtjj1: beta = 0.344031290123968  |d zu beta_sym_voll| = 0.20537435
+  gewicht_2_sqrtjj1: beta = 0.549405640974529  |d zu beta_sym_voll| = 2.5471001e-11
+  gewicht_3_sqrtjj1: beta = 0.623019753026396  |d zu beta_sym_voll| = 0.073614112
+  gewicht_4_sqrtjj1: beta = 0.663965405158656  |d zu beta_sym_voll| = 0.11455976
+  gewicht_2_flach_jhalb: beta = 0.517638090205042  |d zu beta_sym_voll| = 0.031767551
+== key values ==
+beta_pair = 0.54940564097452899867
+d_H680a = 2.54710013321e-11
+H680a_hit = True
+gamma_M = 0.237532957965920664
+gamma_L = 1.86469976460937256
+d_gammaM_BI = 4.2034079e-8
+d_gammaL_r67 = 9.3725635e-12
+d_gammaL_bs = 1.148411e-10
+reg_hits_pair = 0
+reg_hits_bs = 0
+string_hits_pair = 1
+d_variant_gewicht_1 = 0.2053743509
+d_variant_gewicht_2 = 2.547100133e-11
+d_variant_gewicht_3 = 0.07361411203
+d_variant_gewicht_4 = 0.1145597642
+d_variant_gewicht_2_flach = 0.03176755079
+K0_pass = True
