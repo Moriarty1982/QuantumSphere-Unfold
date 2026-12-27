@@ -1,0 +1,69 @@
+\clearpage
+\section*{v5-r194 Source-Only: cascade attractor in 2D — does it reach \(\gamma_L\)/\(\eta_M\)/\(\beta_{\mathrm{sym}}\) at a distinguished \((\theta,\alpha)\)? (H679)}
+\addcontentsline{toc}{section}{v5-r194 Source-Only: cascade attractor 2D (H679)}
+\label{sec:v5-r194-op1-gamma-fixpunkt}
+
+\paragraph{Purpose.}
+Test H679 is candidate 1 of 3 (author: \emph{all three}) for the global OP1 question after v5-r193: H671 tested the cascade
+attractor only at \(\alpha=\pi/6\); here the attractor is scanned in 2D over \((\theta,\alpha)\) in the
+\(\gamma_L\)-/\(\eta_M\)-readout. No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r194 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r194.1: Question and criteria (H679)}
+\label{subsec:v5-r194-h679}
+
+\paragraph{Test H679 / v5-r194.1 (k954; folder \texttt{notes/\allowbreak research/\allowbreak op1\_gamma\_fixpunkt\_h679/}; advance note commit 4bc80d62 before the computation; 27 December 2026). Partly blind: the r23.4(a)/r28.2(c) values at \(\alpha=\pi/6\), the H671 verdict (refuted at \(\alpha=\pi/6\), nearest \(\mathrm{artanh}(1/2)\) with \(|d|=9.946\cdot10^{-5}\)), the register and the targets are on hand; blind is the 2D scan.}
+Attractor \(b_\infty(\theta,\alpha)=\sin^2\theta/(1-\cos^2\theta\cos2\alpha)\) (r28.2(c)/r23.4(a)); readouts R1--R6 as in H671
+(\(\beta=b\), \(\beta=\sqrt{(1-b)/(1+b)}\), \(\beta=\sqrt{(\gamma-1)/(\gamma+1)}\), \(\eta=\mathrm{artanh}\,b\),
+\(\gamma_L=(1+b^2)/(1-b^2)\), \(\beta=\mathrm{artanh}\,b\)); targets \(\beta_{\mathrm{sym}}=0.5494056410\),
+\(\gamma_L=1.86469976460937\), \(\eta_M=0.6175295\). Distinguished angles
+\(\theta\in\{1^\circ,30^\circ,60^\circ,89.9^\circ,\theta_{\mathrm{Hopf}},\pi/6,\pi/12\}\), distinguished
+\(\alpha\in\{\pi/12,\pi/6,\pi/4,\pi/3\}\).
+\emph{a.} direct: hit if \(|R(b_\infty(\theta,\alpha))-T|\le5\cdot10^{-8}\) at a distinguished pair. \emph{b.} inverse:
+for 2000 \(\alpha\) solve \(\theta^*(\alpha)\); hit if \(\theta^*\) within \(10^{-6}\) rad of a distinguished angle;
+also the 2D-grid minimum of \(|d|\) per readout. \emph{c.} \(\gamma_A=R5(b_\infty)\), \(\eta_A=\mathrm{artanh}\,b_\infty\):
+min over the 2D grid and argmin — is the argmin distinguished? \emph{Control:} reproduce r23.4(a), Hopf \(b_\infty=\tfrac12\),
+H671 min. \emph{Chance:} 2D sample vs.\ nonzero register values.
+
+\subsection*{v5-r194.2: Results}
+\label{subsec:v5-r194-results}
+
+\emph{Control fulfilled.} r23.4(a) values reproduced; Hopf \(b_\infty=0.5\) to \(10^{-12}\); H671 min at distinguished
+\(\theta\), \(\alpha=\pi/6\): \(9.9497\cdot10^{-5}\) at the Hopf point (H671: \(9.946\cdot10^{-5}\)).
+\emph{a: not fulfilled — 0 hits} on 7\(\times\)4 distinguished pairs \(\times\) 6 readouts. \emph{b: not fulfilled —
+0 \(\theta^*\)-hits} over 2000 \(\alpha\); the 2D-grid minima are \(|d|=6.098\cdot10^{-8}\) (R1 vs.\ \(\beta_{\mathrm{sym}}\)),
+\(8.734\cdot10^{-8}\) (R4 vs.\ \(\eta_M\)), \(2.750\cdot10^{-7}\) (R5 vs.\ \(\gamma_L\)), all at
+\(\theta=0.4386\), \(\alpha=0.3051\) — \emph{not} distinguished. \emph{c:} min\(|\gamma_A-\gamma_L|=2.750\cdot10^{-7}\),
+min\(|\eta_A-\eta_M|=8.734\cdot10^{-8}\), same non-distinguished argmin. \emph{Chance:} 0 hits (k954) resp.\ 1 (k954b,
+other seed) on 16 nonzero register values from 120000 readouts, expected \(\approx3.84\) — chance level.
+
+\subsection*{v5-r194.3: Controls}
+\label{subsec:v5-r194-controls}
+
+Python (float): K0 PASS. Independent cross-check \texttt{k954b} (own bisection for \(\theta^*\), other random seed;
+Wolfram Engine installed but not activated, as in v5-r181--v5-r193): 10/10 compared values within tolerance
+(\texttt{vergleich.json}; the 2D minima agree exactly, the chance counts K1 are seed-dependent and documented in
+daten.json, not compared). Frame: M-readouts of an open-system attractor; no transport factor. QAM receipt of H679:
+cross-check executed, receipt \texttt{96d1dfe3546f449f}, status \texttt{continue}. Verdict: \textbf{widerlegt}.
+
+\subsection*{v5-r194.4: What follows and what does not}
+\label{subsec:v5-r194-follows}
+
+The cascade attractor covers values near \(\beta_{\mathrm{sym}}\) only in the continuum (2D-grid min \(6.1\cdot10^{-8}\)),
+never at a distinguished \((\theta,\alpha)\) — neither directly nor inversely. \(\gamma_L=1.8646997646\) is not reached
+at a distinguished angle either (min \(2.75\cdot10^{-7}\)). The H671 verdict generalizes from \(\alpha=\pi/6\) to the whole
+\(\alpha\)-plane. OP1 stays locally closed in the declared frame (v5-r184), globally open — the cascade does not derive
+\(\gamma_L\) at a distinguished angle. Z1/S2 stay set. Seed list unchanged (6 numbers, 1 bit, 8 settings), register
+v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

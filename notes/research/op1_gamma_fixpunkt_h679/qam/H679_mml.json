@@ -1,0 +1,198 @@
+{
+ "id": "htest_h679",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H679",
+  "files": [
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/Ergebnis_H679_Gamma_Fixpunkt.md",
+    "role": "ergebnis",
+    "sha256": "7f72add94d76e866926eddcff3e80096bd15803ea5bc27a11c179ff391a18607"
+   },
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/k954_daten.json",
+    "role": "output",
+    "sha256": "0f52e17019f9864d66a78c9312b7d0288c21db5995281d6630160f40615c482b"
+   },
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/k954_op1_gamma_fixpunkt.py",
+    "role": "script",
+    "sha256": "416daf66c1f5eb59663adb1aed2764cf880ac0de36c19b2aa0bc661f9f6c78a6"
+   },
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+    "role": "output",
+    "sha256": "84709883a24112f3ecc431faaeb0b1d08c507570b2a2b1a8d0f8c85f98610591"
+   },
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "bcff2426ed97c298f22796145866930972a91f07e258b3c29d2fa62b410a9cbe"
+   },
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "99d4d4dcace1a4b5ba586a8c8a22aaf13fe4c679f2f2571a375e0ea73d2acd6b"
+   },
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/vergleich.json",
+    "role": "output",
+    "sha256": "3160070d7ec335848fef169af96f8bfcc9b89756d3887422c897190e32bcb021"
+   },
+   {
+    "path": "notes/research/op1_gamma_fixpunkt_h679/Vorab_H679_Gamma_Fixpunkt.md",
+    "role": "vorab",
+    "sha256": "d25528f85a87eaf4f5b37036e1eeb03b9152f49c9df07e341665fde4db99ea90"
+   }
+  ],
+  "compare": [
+   {
+    "name": "H679a_hits",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "H679a_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "H679a_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "H679b_theta_hits",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "H679b_theta_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "H679b_theta_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min_gamma",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min_gamma\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min_gamma\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min_eta",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min_eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min_eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min2d_R1_beta_sym",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min2d_R1_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min2d_R1_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min2d_R2_beta_sym",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min2d_R2_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min2d_R2_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min2d_R3_beta_sym",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min2d_R3_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min2d_R3_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min2d_R4_eta",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min2d_R4_eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min2d_R4_eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min2d_R5_gamma_L",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min2d_R5_gamma_L\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min2d_R5_gamma_L\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min2d_R6_beta_sym",
+    "main": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt",
+     "pattern": "min2d_R6_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt",
+     "pattern": "min2d_R6_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_gamma_fixpunkt_h679/Ergebnis_H679_Gamma_Fixpunkt.md": null,
+    "notes/research/op1_gamma_fixpunkt_h679/k954_daten.json": null,
+    "notes/research/op1_gamma_fixpunkt_h679/k954_op1_gamma_fixpunkt.py": null,
+    "notes/research/op1_gamma_fixpunkt_h679/k954_out.txt": null,
+    "notes/research/op1_gamma_fixpunkt_h679/k954b_gegenprobe.py": null,
+    "notes/research/op1_gamma_fixpunkt_h679/k954b_out.txt": null,
+    "notes/research/op1_gamma_fixpunkt_h679/vergleich.json": null,
+    "notes/research/op1_gamma_fixpunkt_h679/Vorab_H679_Gamma_Fixpunkt.md": "4bc80d62"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
