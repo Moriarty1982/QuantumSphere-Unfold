@@ -24707,3 +24707,64 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+\clearpage
+\section*{v5-r192 Source-Only: register-wide scan of the \(m_\tau\) corridor — is \(\ln 3/2\) the only distinguished value inside? (H677)}
+\addcontentsline{toc}{section}{v5-r192 Source-Only: m\_tau corridor scan (H677)}
+\label{sec:v5-r192-op1-mtau-scan}
+
+\paragraph{Purpose.}
+Test H677 is the H675 follow-up, author's candidate 3 ("danach kandidat 3"): scan the \emph{whole register} for values inside the
+\(2\sigma\) \(m_\tau\) corridor in \(\beta\) — which registered or derived values lie there, and is \(\ln 3/2\) the only distinguished
+one? No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r192 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r192.1: Question and criteria (H677)}
+\label{subsec:v5-r192-h677}
+
+\paragraph{Test H677 / v5-r192.1 (k952; folder \texttt{notes/\allowbreak research/\allowbreak op1\_mtau\_scan\_h677/}; advance note commit e1fa1579 before the computation; 27 December 2026). Partly blind: the H675 corridor \([0.5491262780;0.5493880890]\) and the candidate table (\(\beta_{\mathrm{sym}}\) outside, \(\ln3/2\) inside), the H319 corridors and the register are on hand; blind is the register-wide scan.}
+Corridor from \(z_\tau(\beta)=\pm2\) via the H102 \(m_\tau\) formula (k908/k950). Scan sources (fixed a priori): all numeric values of
+\texttt{register\_v5\_16\_0.json} — entries' predictions, model\_state, dependencies (derived/set/measured/post\_hoc),
+not\_registered — with source path. Distinguished structural values: \(\ln3/2\), \(1/\sqrt3\), \(\sqrt2/2\), the fixed point
+\(\beta=2^{1-\gamma_L(\beta)}\), \(2^{1-\gamma_L}\), \(\beta_{\rm pair}\) (H668). \emph{a.} hit if at least one \emph{derived} register value lies
+in the corridor. \emph{b.} report the distinguished values inside. \emph{Control:} reproduce the H675 corridor. \emph{Chance:}
+expected count vs. observed.
+
+\subsection*{v5-r192.2: Results}
+\label{subsec:v5-r192-results}
+
+\emph{Control fulfilled.} Corridor \([0.549126277972388;0.549388089049725]\) (H675), \(z_\tau(\beta_{\mathrm{sym}})=2.268394419\).
+\emph{a: not fulfilled.} 0 of 83 register values lie in the corridor; 0 of them derived — the corridor is register-wide empty
+(chance expectation \(\approx1.1\cdot10^{-5}\)). \emph{b.} Inside the corridor: \(\ln3/2=0.549306144334\), fixed point
+\(0.549315451920\), \(2^{1-\gamma_L}=0.549160679313\); \(\beta_{\mathrm{sym}}=0.5494056410\) and \(\beta_{\rm pair}=0.549405640975\) are
+\emph{above} the corridor edge. So \(\ln3/2\) is not the only distinguished value inside — but \(\beta_{\mathrm{sym}}\) is outside.
+
+\subsection*{v5-r192.3: Controls}
+\label{subsec:v5-r192-controls}
+
+Python (mpmath 40 digits, as k908/k950): K0 PASS. Independent cross-check \texttt{k952b} (float + own bisection, own register
+collection; Wolfram Engine installed but not activated, as in v5-r181--v5-r191): 6/6 numeric compared values within
+tolerance (\texttt{vergleich.json}; the string list dist\_in is documented in daten.json). Frame: M (\(\beta\) is an M-value, corridor
+from the \(m_\tau\) readout in M); no transport factor. QAM receipt of H677: cross-check executed, receipt
+\texttt{928c508cae5d8c28}, status \texttt{continue}. Verdict: \textbf{widerlegt}.
+
+\subsection*{v5-r192.4: What follows and what does not}
+\label{subsec:v5-r192-follows}
+
+The \(2\sigma\) \(m_\tau\) corridor in \(\beta\) is empty register-wide: no registered or derived value lies in
+\([0.5491263;0.5493881]\), and \(\beta_{\mathrm{sym}}\) sits above its edge (\(z_\tau=+2.27\sigma\)). Only \(\ln3/2\), the fixed point and
+\(2^{1-\gamma_L}\) — all unregistered — lie inside. The H675 tension is thus fully quantified: \(\beta_{\mathrm{sym}}\) is the \(m_W\)
+optimum, but the \(m_\tau\) corridor contains no register value at all. OP1 stays locally closed in the declared frame (v5-r184),
+globally open. Z1/S2 stay set. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind;
+no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

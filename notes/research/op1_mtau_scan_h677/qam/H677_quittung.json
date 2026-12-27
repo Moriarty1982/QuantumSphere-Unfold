@@ -1,0 +1,177 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "a2103af8593271654e849a5fa865d08487faf3489ee21ebfaa4a5c19394434bbcda83096f9e12d583a7ba07b1ee9c8770f464ffbed6e1ee6878a7dc6babb692a",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H677",
+  "files": [
+   {
+    "path": "notes/research/op1_mtau_scan_h677/Ergebnis_H677_mtau_Scan.md",
+    "role": "ergebnis",
+    "sha256": "a3b3d3834fb91be3809d2d61a55eb2b72a843ca8fa9fce8f6d9c7b08cd7e1575",
+    "found": "a3b3d3834fb91be3809d2d61a55eb2b72a843ca8fa9fce8f6d9c7b08cd7e1575"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952_daten.json",
+    "role": "output",
+    "sha256": "9370086309b6126a1a27cffa256ca57a0552c1e06b958db8fd7c1da4e68c859a",
+    "found": "9370086309b6126a1a27cffa256ca57a0552c1e06b958db8fd7c1da4e68c859a"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952_op1_mtau_scan.py",
+    "role": "script",
+    "sha256": "2075c10ce204441ca11e1a3afb3af2dee51d79c2d4709a337f0fd3dca1e238a9",
+    "found": "2075c10ce204441ca11e1a3afb3af2dee51d79c2d4709a337f0fd3dca1e238a9"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+    "role": "output",
+    "sha256": "679a3ea5f85226e4941656dbe355ab9a09aea1b96f10f4f928d1c8126f3ae5fd",
+    "found": "679a3ea5f85226e4941656dbe355ab9a09aea1b96f10f4f928d1c8126f3ae5fd"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "245927bd2aea57bd7478e71438118b583b391c05ff09d352115a2187b6c55816",
+    "found": "245927bd2aea57bd7478e71438118b583b391c05ff09d352115a2187b6c55816"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "44383e17dfb14d95ebed7bf893cc5241c4537312b815c599fa95be58b63a413e",
+    "found": "44383e17dfb14d95ebed7bf893cc5241c4537312b815c599fa95be58b63a413e"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/vergleich.json",
+    "role": "output",
+    "sha256": "a61c696d32e4e501afad043a59e6eb917f3b8e34347520d816f16c42aadf2b36",
+    "found": "a61c696d32e4e501afad043a59e6eb917f3b8e34347520d816f16c42aadf2b36"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/Vorab_H677_mtau_Scan.md",
+    "role": "vorab",
+    "sha256": "777cd5b0f1a6708f3dc89c4f67b043c87d688574c016a11256d026dcf0031aad",
+    "found": "777cd5b0f1a6708f3dc89c4f67b043c87d688574c016a11256d026dcf0031aad"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH677mtauScan.md (Commit e1fa1579, vor der Rechnung). Skript k952op1mtauscan.py (mpmath 40), Ausgabe k952out.txt + k952daten.json; unabhängige Gegenprobe k952bgegenprobe.py (float + Bisektion, eigene Registersammlung; Wolfram Engine nicht aktiviert, dokumentiert), k952bout.txt; vergleich.json 7/7 in Toleranz. Status: H677a/b nach Wortlaut — Urteil: widerlegt (kein derived Register-Wert im mτ-Korridor; der Korridor ist registerweit leer; OP1 bleibt global offen).",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_mtau_scan_h677/Ergebnis_H677_mtau_Scan.md",
+   "blind": "partial",
+   "not_blind": [
+    "H675/v5-r190 fixierte den 2sigma-Schnitt m_W∩m_tau = [0",
+    "5491262780; 0",
+    "5493880890] und die Kandidaten-Tabelle (beta_sym ausserhalb",
+    "ln3/2 innerhalb)",
+    "H319-Korridore lagen vor",
+    "Register v5.16.0 lag vor",
+    "ln3/2 = artanh(1/2) = beta_W der E4-Lesart (H633/H673) war bekannt",
+    "Autor-Wahl Kandidat 3 ('danach kandidat 3')"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "t_lo",
+    "rel": "1E-12",
+    "abs": "0.0",
+    "main": "0.549126277972388061",
+    "cross": "0.5491262779723827",
+    "difference": "5.361E-15",
+    "agree": true
+   },
+   {
+    "name": "t_hi",
+    "rel": "1E-12",
+    "abs": "0.0",
+    "main": "0.549388089049725457",
+    "cross": "0.5493880890497218",
+    "difference": "3.657E-15",
+    "agree": true
+   },
+   {
+    "name": "zT_beta_sym",
+    "rel": "1E-9",
+    "abs": "0.0",
+    "main": "2.26839441902992",
+    "cross": "2.268394419125899",
+    "difference": "9.598E-11",
+    "agree": true
+   },
+   {
+    "name": "n_in_corridor",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_derived_in",
+    "rel": "0",
+    "abs": "0",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "K1_expected",
+    "rel": "0",
+    "abs": "0.0001",
+    "main": "1.07682455e-05",
+    "cross": "1.0768245500073474e-05",
+    "difference": "7.347E-17",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_mtau_scan_h677/Ergebnis_H677_mtau_Scan.md": null,
+    "notes/research/op1_mtau_scan_h677/k952_daten.json": null,
+    "notes/research/op1_mtau_scan_h677/k952_op1_mtau_scan.py": null,
+    "notes/research/op1_mtau_scan_h677/k952_out.txt": null,
+    "notes/research/op1_mtau_scan_h677/k952b_gegenprobe.py": null,
+    "notes/research/op1_mtau_scan_h677/k952b_out.txt": null,
+    "notes/research/op1_mtau_scan_h677/vergleich.json": null,
+    "notes/research/op1_mtau_scan_h677/Vorab_H677_mtau_Scan.md": "e1fa1579"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "928c508cae5d8c28afe88a764afabd36bad89d9963824888e7903f010dfe2fb641f0a7bf446314c4fd5ce04e2fbf9f139d271f9e9e50cb2997e7e662e14172aa"
+}
