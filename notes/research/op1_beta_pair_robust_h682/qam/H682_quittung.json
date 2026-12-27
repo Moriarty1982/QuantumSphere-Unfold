@@ -1,0 +1,180 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "085e614d29f7fe6ab0cee8de9a30e02ee534c01bf16fa25ec4e418627c1c9f1b68ce5d984990e35583c8613a8594d43dc839f6ef2666c8b20ff9982b36001704",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H682",
+  "files": [
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/Ergebnis_H682_Beta_Pair_Robust.md",
+    "role": "ergebnis",
+    "sha256": "85432681a4415eabc55c0782c7b5aaf28b3a23cbfe57e69dfefd0c1aef08d9e6",
+    "found": "85432681a4415eabc55c0782c7b5aaf28b3a23cbfe57e69dfefd0c1aef08d9e6"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957_daten.json",
+    "role": "output",
+    "sha256": "50d43ff7785548beb1b71f009c850ac055f1fb789a9dcb581065a4d073847eec",
+    "found": "50d43ff7785548beb1b71f009c850ac055f1fb789a9dcb581065a4d073847eec"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957_op1_beta_pair_robust.py",
+    "role": "script",
+    "sha256": "2715288ffaa699df5f63014848f98585cc9bd84f68e80c1274620dc0b1730e0f",
+    "found": "2715288ffaa699df5f63014848f98585cc9bd84f68e80c1274620dc0b1730e0f"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+    "role": "output",
+    "sha256": "0e7ac10d84d053a8fd602a82774151a15564c564258f07e118b7771c0bd48130",
+    "found": "0e7ac10d84d053a8fd602a82774151a15564c564258f07e118b7771c0bd48130"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "5b9c46baec787fd65765c42f87346dc9fb6f6b350287c5af481d4b2206d3de69",
+    "found": "5b9c46baec787fd65765c42f87346dc9fb6f6b350287c5af481d4b2206d3de69"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1cc10892c663d56ab47e1e91ea3e1d79c0ae49214134f55f6f9e940d4e4c97e1",
+    "found": "1cc10892c663d56ab47e1e91ea3e1d79c0ae49214134f55f6f9e940d4e4c97e1"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/vergleich.json",
+    "role": "output",
+    "sha256": "f68d14337195d33740cbc267869cb7afef1e68ad2d349f21f0034c57a1f51e3f",
+    "found": "f68d14337195d33740cbc267869cb7afef1e68ad2d349f21f0034c57a1f51e3f"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/Vorab_H682_Beta_Pair_Robust.md",
+    "role": "vorab",
+    "sha256": "9a991e917adcf7f082ccc79c3bdbe371a0ea7e199ad2e72884e44a1f176d4602",
+    "found": "9a991e917adcf7f082ccc79c3bdbe371a0ea7e199ad2e72884e44a1f176d4602"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH682BetaPairRobust.md (Commit 62956da3, vor der Rechnung). Skript k957op1betapairrobust.py (mpmath 40), Ausgabe k957out.txt + k957daten.json; unabhängige Gegenprobe k957bgegenprobe.py (float, eigene Bisektion; Wolfram Engine nicht aktiviert, dokumentiert), k957bout.txt; vergleich.json 6/6 in Toleranz. Status: H682a/b/c nach Wortlaut — Urteil: trägt (Limes-Treffer; NJ bereits ab 50 konvergiert; Trefferfenster eng aber zentriert; OP1 bleibt „lokal geschlossen im erklärten Rahmen (v5-r184)“).",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_beta_pair_robust_h682/Ergebnis_H682_Beta_Pair_Robust.md",
+   "blind": "partial",
+   "not_blind": [
+    "k955/H680-Werte (gamma_M",
+    "beta_pair = 0",
+    "54940564097452899867",
+    "|d| = 2",
+    "547e-11 bei NJ=2000) lagen vor",
+    "H668/k943-Varianten (Gewicht 1/3/4",
+    "Flaeche j+1/2 mind. 0",
+    "03 daneben) lagen vor",
+    "beta_sym_voll = 0",
+    "5494056410 (r67) und Register v5.16.0 lagen vor",
+    "Autor „ja mach das bitte“ (H680-Folge)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "beta_pair_inf",
+    "rel": "1.202279184043053E-15",
+    "abs": "1.1213332476497815E-16",
+    "main": "0.54940564097452899867",
+    "cross": "0.5494056409745289",
+    "difference": "9.867E-17",
+    "agree": true
+   },
+   {
+    "name": "d_H682a",
+    "rel": "0.000002686829022794961",
+    "abs": "6.943622558762206E-17",
+    "main": "2.547100133e-11",
+    "cross": "2.547106969785773e-11",
+    "difference": "6.837E-17",
+    "agree": true
+   },
+   {
+    "name": "delta_star_area",
+    "rel": "8.17367340097594E-10",
+    "abs": "9.976609438125953E-17",
+    "main": "1.208345506e-7",
+    "cross": "1.2083455069866742e-07",
+    "difference": "9.867E-17",
+    "agree": true
+   },
+   {
+    "name": "delta_star_w",
+    "rel": "3.0689755759167107E-10",
+    "abs": "1.4680255423793332E-16",
+    "main": "4.750869654e-7",
+    "cross": "4.750869655456569e-07",
+    "difference": "1.457E-16",
+    "agree": true
+   },
+   {
+    "name": "gamma_M_2000",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.237532957965920664",
+    "cross": "0.23753295796592067",
+    "difference": "6.000E-18",
+    "agree": true
+   },
+   {
+    "name": "K1_hits",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_beta_pair_robust_h682/Ergebnis_H682_Beta_Pair_Robust.md": null,
+    "notes/research/op1_beta_pair_robust_h682/k957_daten.json": null,
+    "notes/research/op1_beta_pair_robust_h682/k957_op1_beta_pair_robust.py": null,
+    "notes/research/op1_beta_pair_robust_h682/k957_out.txt": null,
+    "notes/research/op1_beta_pair_robust_h682/k957b_gegenprobe.py": null,
+    "notes/research/op1_beta_pair_robust_h682/k957b_out.txt": null,
+    "notes/research/op1_beta_pair_robust_h682/vergleich.json": null,
+    "notes/research/op1_beta_pair_robust_h682/Vorab_H682_Beta_Pair_Robust.md": "62956da3"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "fdd248cb78af9f98d30b85a017fb19667de1f2ce848bd511c670acaf8b0658651b79aadd8ffad6a8aff47eca2847093ea450ee7b72f7a98d83216c7815b145e3"
+}

@@ -1,0 +1,146 @@
+{
+ "id": "htest_h682",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H682",
+  "files": [
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/Ergebnis_H682_Beta_Pair_Robust.md",
+    "role": "ergebnis",
+    "sha256": "85432681a4415eabc55c0782c7b5aaf28b3a23cbfe57e69dfefd0c1aef08d9e6"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957_daten.json",
+    "role": "output",
+    "sha256": "50d43ff7785548beb1b71f009c850ac055f1fb789a9dcb581065a4d073847eec"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957_op1_beta_pair_robust.py",
+    "role": "script",
+    "sha256": "2715288ffaa699df5f63014848f98585cc9bd84f68e80c1274620dc0b1730e0f"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+    "role": "output",
+    "sha256": "0e7ac10d84d053a8fd602a82774151a15564c564258f07e118b7771c0bd48130"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "5b9c46baec787fd65765c42f87346dc9fb6f6b350287c5af481d4b2206d3de69"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1cc10892c663d56ab47e1e91ea3e1d79c0ae49214134f55f6f9e940d4e4c97e1"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/vergleich.json",
+    "role": "output",
+    "sha256": "f68d14337195d33740cbc267869cb7afef1e68ad2d349f21f0034c57a1f51e3f"
+   },
+   {
+    "path": "notes/research/op1_beta_pair_robust_h682/Vorab_H682_Beta_Pair_Robust.md",
+    "role": "vorab",
+    "sha256": "9a991e917adcf7f082ccc79c3bdbe371a0ea7e199ad2e72884e44a1f176d4602"
+   }
+  ],
+  "compare": [
+   {
+    "name": "beta_pair_inf",
+    "main": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+     "pattern": "beta_pair_inf\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+     "pattern": "beta_pair_inf\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.202279184043053e-15,
+    "abs": 1.1213332476497815e-16
+   },
+   {
+    "name": "d_H682a",
+    "main": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+     "pattern": "d_H682a\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+     "pattern": "d_H682a\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.686829022794961e-06,
+    "abs": 6.943622558762206e-17
+   },
+   {
+    "name": "delta_star_area",
+    "main": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+     "pattern": "delta_star_area\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+     "pattern": "delta_star_area\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 8.17367340097594e-10,
+    "abs": 9.976609438125953e-17
+   },
+   {
+    "name": "delta_star_w",
+    "main": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+     "pattern": "delta_star_w\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+     "pattern": "delta_star_w\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 3.0689755759167107e-10,
+    "abs": 1.4680255423793332e-16
+   },
+   {
+    "name": "gamma_M_2000",
+    "main": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+     "pattern": "gamma_M_2000\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+     "pattern": "gamma_M_2000\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "K1_hits",
+    "main": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957_out.txt",
+     "pattern": "K1_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_beta_pair_robust_h682/k957b_out.txt",
+     "pattern": "K1_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_beta_pair_robust_h682/Ergebnis_H682_Beta_Pair_Robust.md": null,
+    "notes/research/op1_beta_pair_robust_h682/k957_daten.json": null,
+    "notes/research/op1_beta_pair_robust_h682/k957_op1_beta_pair_robust.py": null,
+    "notes/research/op1_beta_pair_robust_h682/k957_out.txt": null,
+    "notes/research/op1_beta_pair_robust_h682/k957b_gegenprobe.py": null,
+    "notes/research/op1_beta_pair_robust_h682/k957b_out.txt": null,
+    "notes/research/op1_beta_pair_robust_h682/vergleich.json": null,
+    "notes/research/op1_beta_pair_robust_h682/Vorab_H682_Beta_Pair_Robust.md": "62956da3"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
