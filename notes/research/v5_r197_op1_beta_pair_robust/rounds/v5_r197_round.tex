@@ -1,0 +1,61 @@
+\clearpage
+\section*{v5-r197 Source-Only: robustness of the H680 chain \(\beta_{\mathrm{pair}}=\beta_{\mathrm{sym}}\) — NJ limit and rule perturbations (H682)}
+\addcontentsline{toc}{section}{v5-r197 Source-Only: robustness of beta\_pair chain (H682)}
+\label{sec:v5-r197-op1-beta-pair-robust}
+
+\paragraph{Purpose.}
+Test H682 follows up H680 (author: \emph{ja mach das bitte}): is the hit \(|\beta_{\mathrm{pair}}-\beta_{\mathrm{sym},\mathrm{voll}}|=2.5\cdot10^{-11}\) an artifact of the cutoff \(N_J\), and how sensitive is it to perturbations of the counting rule? No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r197 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r197.1: Question and criteria (H682)}
+\label{subsec:v5-r197-h682}
+
+\paragraph{Test H682 / v5-r197.1 (k957; folder \texttt{notes/\allowbreak research/\allowbreak op1\_beta\_pair\_robust\_h682/}; advance note commit 62956da3 before the computation; 27 December 2026). Partly blind: the k955/H680 values, the H668 variants and the register are on hand; blind are the NJ convergence and the perturbation slopes.}
+Counting equation DL/M: \(\sum_{n=1}^{N_J}2\,e^{-2\pi\gamma_M A_n(1+\delta)}=1\), \(A_n=\sqrt{n/2\,(n/2+1)}\),
+weight \(w=2+\delta_w\); \(\gamma_T=\ln2/(\pi\sqrt3)\) exact; \(\beta_{\mathrm{pair}}=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\),
+\(\gamma_L=\gamma_M/\gamma_T\). \emph{a.} NJ convergence for \(N_J\in\{50,\dots,10000\}\), limit \(\beta_{\mathrm{pair}}(\infty)\);
+hit if \(|\beta_{\mathrm{pair}}(\infty)-\beta_{\mathrm{sym},\mathrm{voll}}|\le5\cdot10^{-8}\). \emph{b/c.} area perturbation
+\(\delta\) and weight perturbation \(\delta_w\): critical \(\delta^*\) where \(|d|=5\cdot10^{-8}\). \emph{Control:} reproduce k955.
+\emph{Chance:} register values within \(5\cdot10^{-8}\) of \(\beta_{\mathrm{pair}}(\infty)\).
+
+\subsection*{v5-r197.2: Results}
+\label{subsec:v5-r197-results}
+
+\emph{Control fulfilled.} \(\gamma_M(2000)=0.2375329579659206643583771\), \(\beta_{\mathrm{pair}}(2000)=0.5494056409745289986679325\).
+\emph{a: fulfilled.} \(\beta_{\mathrm{pair}}(N_J)\) is constant from \(N_J=50\) on (to 20 digits, up to \(N_J=10000\));
+\(\beta_{\mathrm{pair}}(\infty)=0.54940564097452899867\), \(|d_{\infty}|=2.547\cdot10^{-11}\le5\cdot10^{-8}\).
+\emph{b:} \(|d(\delta)|\approx0.414\,|\delta|\) (area); critical \(\delta^*_{\mathrm{area}}=1.208\cdot10^{-7}\).
+\emph{c:} \(|d(\delta_w)|\approx0.105\,|\delta_w|\) (weight); critical \(\delta^*_w=4.75\cdot10^{-7}\).
+\emph{Chance:} 0 of 83 numeric register values within \(5\cdot10^{-8}\) of \(\beta_{\mathrm{pair}}(\infty)\) (expected \(\approx4\cdot10^{-9}\)).
+
+\subsection*{v5-r197.3: Controls}
+\label{subsec:v5-r197-controls}
+
+Python (mpmath 40): K0 PASS. Independent cross-check \texttt{k957b} (pure float, own bisection; Wolfram Engine installed
+but not activated, as in v5-r181--v5-r196): 6/6 compared values within tolerance (\texttt{vergleich.json}). Frame: M /
+dynamics-internal; no transport factor. QAM receipt of H682: cross-check executed, receipt
+\texttt{fdd248cb78af9f98}, status \texttt{continue}. Verdict: \textbf{trägt}.
+
+\subsection*{v5-r197.4: What follows and what does not}
+\label{subsec:v5-r197-follows}
+
+The H680 hit is not a cutoff artifact: \(\beta_{\mathrm{pair}}\) is converged from \(N_J=50\) on and the infinite limit
+equals \(\beta_{\mathrm{sym},\mathrm{voll}}\) to \(2.5\cdot10^{-11}\). In rule space the \(5\cdot10^{-8}\) window is narrow
+(\( \delta^*\approx1.2\cdot10^{-7}\) area, \(4.8\cdot10^{-7}\) weight) but centered exactly on the distinguished rule
+(weight 2, area \(\sqrt{j(j+1)}\)); neighboring rules are \(\ge0.03\) away. So the chain
+\(\beta_{\mathrm{sym}}=\beta_{\mathrm{pair}}(\gamma_M/\gamma_T)\) is precise and NJ-robust, with the exactness residing in
+the choice of rule. Guard rule unchanged: OP1 is not called closed — locally closed in the declared frame (v5-r184), global
+chain documented and now perturbation-quantified. Z1/S2 stay set. Seed list unchanged (6 numbers, 1 bit, 8 settings), register
+v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
