@@ -373,3 +373,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 **Nachtrag vom 27.12.2026, v5-r191.** H676 (k951) als Runde v5-r191 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — D₋ unabhängig selbstadjungiert bestätigt wie H270, aber Spektrum liest keine Register-Zahl aus: 0 Treffer bei 5e-8, min|ev−β_sym|=5,2e-4; Versatz ½). OP2 bleibt offen (D3), OP1 unverändert; Seed-Liste und Register v5.16.0 unverändert.
 
 **Nachtrag vom 27.12.2026, v5-r192.** H677 (k952) als Runde v5-r192 im Companion: keine neue registrierte Vorhersage (widerlegt, teilweise blind — m_τ-Korridor registerweit leer: 0 von 83 Werten, 0 derived; darin nur ln3/2/Fixpunkt/2^(1−γ_L), β_sym oberhalb der Kante mit z_τ=+2,27σ). OP1 bleibt global offen (lokal geschlossen im erklärten Rahmen, v5-r184); Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 27.12.2026, v5-r193.** H678 (k953) als Runde v5-r193 im Companion: keine neue registrierte Vorhersage (widerlegt, teilweise blind — phasenverschobener Ueberlapp 2-4 Wurzeln im m_tau-Korridor erreicht beta_sym nicht: 0 Treffer bei 5e-8, naechster Abstand 1,76e-5 an der Kante). OP1 bleibt global offen (lokal geschlossen im erklaerten Rahmen, v5-r184); Seed-Liste und Register v5.16.0 unveraendert.
