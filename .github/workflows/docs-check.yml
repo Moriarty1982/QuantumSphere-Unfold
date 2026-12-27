@@ -24,3 +24,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python tools/release_check.py
+      - name: Wiki auf Release-Stand pruefen
+        run: python tools/wiki_release_sync.py --check

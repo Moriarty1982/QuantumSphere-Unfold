@@ -92,6 +92,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Wiki auf Release-Stand pruefen (Gate vor jedem Zenodo-Schritt)
+        run: python tools/wiki_release_sync.py --check
+
       - name: Validate inputs
         shell: bash
         run: |
