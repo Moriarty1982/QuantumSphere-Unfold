@@ -26,3 +26,8 @@ jobs:
       - run: python tools/release_check.py
       - name: Wiki auf Release-Stand pruefen
         run: python tools/wiki_release_sync.py --check
+
+      - name: OP-Issues auf Forschungsstand pruefen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/issue_sync.py --check
