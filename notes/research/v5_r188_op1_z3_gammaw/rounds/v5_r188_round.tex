@@ -1,0 +1,62 @@
+\clearpage
+\section*{v5-r188 Source-Only: is \(Z_3\approx\gamma_W/6\) a carried claim with chance control? (H673)}
+\addcontentsline{toc}{section}{v5-r188 Source-Only: Z3 vs.\ gamma\_W/6 (H673)}
+\label{sec:v5-r188-op1-z3-gammaw}
+
+\paragraph{Purpose.}
+Test H673 is the follow-up named in H633 (restated in H670, v5-r185): \(Z_3\approx\gamma_W/6\) as its own advance claim
+with a chance control. Author's candidate 1. No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r188 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r188.1: Question and criteria (H673)}
+\label{subsec:v5-r188-h673}
+
+\paragraph{Test H673 / v5-r188.1 (k948; folder \texttt{notes/\allowbreak research/\allowbreak op1\_z3\_gammaw\_h673/}; advance note commit b2e84e96 before the computation; 27 December 2026). Partly blind: \(\gamma_W=0.2374758275\) (E4, \(\beta_W=\ln3/2\)), \(\gamma_Z\), \(Z_3\), \(\sigma_\phi\) and the H670 value \(d_Z=7.1785\sigma\) are on hand; the H633 proposal named this test; blind is the computation itself.}
+As k908: \(\gamma_T=\ln2/(\pi\sqrt3)\), \(\gamma_L(\beta)=(1+\beta^2)/(1-\beta^2)\), \(\gamma_W=\gamma_L(\ln3/2)\gamma_T\),
+\(x_W=\gamma_W/6\), counting equation \(S(\gamma_L)=\sum_{k=1}^{1500}2^{1-\gamma_L\sqrt{k(k+2)/3}}\). \emph{a.} hit if
+\(d_W=|Z_3-x_W|/\sigma_\phi\le3\) (\(\sigma_\phi=1.6\cdot10^{-6}\) primary, \(7.8\cdot10^{-7}\) secondary). \emph{b.} carried in the
+register iff \(\gamma_W\) occurs as a registered/derived register value AND \(|S(\gamma_L(\beta_W))-1|\le10^{-9}\).
+\emph{Control:} reproduce H633/H670. \emph{Chance control (H633 c):} 20 000 \(x\) uniform in \([0.035;0.045]\) (seed 673),
+\(p_2\) for \(|z|\le2\), \(p_{\rm obs}\) for \(|z|\le d_W\), with the 8-comparison correction of H633 (4 readings \(\times\) 2 \(\gamma\)).
+
+\subsection*{v5-r188.2: Results}
+\label{subsec:v5-r188-results}
+
+\emph{Control fulfilled.} \(\gamma_W=0.237475827549\), \(d_Z=7.178518807\) (H670), \(6Z_3=0.2374640442\),
+\(S(\gamma_L(\beta_W))-1=+4.7248\cdot10^{-4}\) (H633), \(S(\gamma_L(\beta_Z))-1=-1.2\cdot10^{-10}\).
+\emph{a: fulfilled.} \(x_W=\gamma_W/6=0.0395793045915\), \(d_W=1.2274\sigma\le3\sigma\) (secondary \(\sigma\): \(2.5178\sigma\));
+for comparison \(d_Z=7.1785\sigma\) (H670). \emph{b: not fulfilled.} \(\gamma_W\) does not occur in register v5.16.0 and
+violates the counting equation by \(4.72\cdot10^{-4}\). \emph{Chance control:} \(p_2=4.5\cdot10^{-4}\),
+\(p_{\rm obs}=2.5\cdot10^{-4}\), \(8\,p_{\rm obs}=2.0\cdot10^{-3}\) — the hit is rare under the null, but \(\gamma_W\) is
+precisely the one hand-picked E4 reading (\(\beta_W=\ln3/2=\operatorname{artanh}\tfrac12\)).
+
+\subsection*{v5-r188.3: Controls}
+\label{subsec:v5-r188-controls}
+
+Python (mpmath, 40 digits): K0 PASS. Independent cross-check \texttt{k948b} (pure \texttt{math}; Wolfram Engine installed
+but not activated, as in v5-r181--v5-r187): 9/9 compared values within tolerance (\texttt{vergleich.json}). Frame: counting
+rules (matrix row 2.2), H102 identity in M; both \(\sigma_\phi\) values computed, verdict per primary. QAM receipt of H673:
+cross-check executed, receipt \texttt{4b8e91a42aee88d2}, status \texttt{continue}. Verdict: \textbf{trägt teilweise}.
+
+\subsection*{v5-r188.4: What follows and what does not}
+\label{subsec:v5-r188-follows}
+
+\(Z_3\approx\gamma_W/6\) hits numerically (1.23\(\sigma\)) — much closer than the counting value (7.18\(\sigma\), H670) —
+but it is not carried in the register: \(\gamma_W\) is E4, unregistered, and violates the counting equation by
+\(4.7\cdot10^{-4}\). By the advance rule this is no derivation: \(Z_3\) stays a measured input, \(\gamma_W\) stays E4, P8 stays
+a set relation. The numerical closeness (Koide point \(6Z_3=0.2374640\) lies between \(\gamma_W\) and \(\gamma_Z\)) is noted,
+not a finding. OP1 is unchanged: locally closed in the declared frame (v5-r184), globally open. Seed list unchanged
+(6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and
+C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
