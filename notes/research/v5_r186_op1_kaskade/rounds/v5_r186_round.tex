@@ -1,0 +1,69 @@
+\clearpage
+\section*{v5-r186 Source-Only: does the cascade dynamics (r28.2(c) attractor) deliver \(\beta_{\mathrm{sym}}\) at a distinguished angle? (H671)}
+\addcontentsline{toc}{section}{v5-r186 Source-Only: cascade attractor vs.\ beta\_sym (H671)}
+\label{sec:v5-r186-op1-cascade-attractor}
+
+\paragraph{Purpose.}
+Test H671 continues OP1 (Issue \#10) on the globally open point of v5-r184: the derivation of \(\beta_{\mathrm{sym}}\)
+from the cascade dynamics. Author's candidate 2: the closed-form attractor of the open system with tachyon reservoir,
+\(|b|_\infty=\sin^2\theta/(1-\cos^2\theta\cos 2\alpha)\) (v4.9.0-r28.2(c), restated v4.10.0-r23.4(a)) — does a readout of
+\(|b|_\infty\) at a distinguished angle reproduce \(\beta_{\mathrm{sym}}\) within the register rounding? No new data enter,
+no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r186 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r186.1: Question and criteria (H671)}
+\label{subsec:v5-r186-h671}
+
+\paragraph{Test H671 / v5-r186.1 (k946; folder \texttt{notes/\allowbreak research/\allowbreak op1\_kaskade\_attraktor\_h671/}; advance note commit f7946ff5 before the computation; 27 December 2026). Partly blind: the r28.2(c)/r23.4(a) values, the register values (\(\beta_{Z1}\), \(\gamma_L\), \(\eta\)) are on hand, and the proximity \(\operatorname{artanh}(1/2)=0.5493061\) vs \(\beta_{\mathrm{sym}}=0.5494056\) was noticed after fixing the readouts (readout R6 added, tolerance not loosened); blind is the scan itself.}
+Attractor at fixed \(\alpha=\pi/6\) (as r23.4(a)): \(b_\infty(\theta)=2u/(1+u)\), \(u=\sin^2\theta\), strictly monotone on
+\((0,\pi/2)\). Distinguished angles: Hopf point \(u=1/3\) (\(\theta=35.2644^\circ\)), \(\pi/6\), \(\pi/12\). Readouts (fixed a
+priori): R1 \(\beta=b\), R2 \(\beta=\sqrt{(1-b)/(1+b)}\), R3 \(\beta=\sqrt{(\gamma-1)/(\gamma+1)}\) with
+\(\gamma=1/\sqrt{1-b^2}\), R4 \(\eta=\operatorname{artanh} b\), R5 \(\gamma=(1+b^2)/(1-b^2)=\cosh 2\eta\), R6
+\(\beta=\operatorname{artanh} b\). Targets: \(\beta_{\mathrm{sym}}=0.5494056\) (Z1), \(\gamma_L=1.8646996\),
+\(\eta=0.6175295\), rounding \(\pm 5\cdot10^{-8}\). \emph{a.} Direct: exists readout, distinguished \(\theta\), target with
+\(|R(b_\infty(\theta))-T|\le 5\cdot10^{-8}\). \emph{b.} Inverse: solve \(R(b)=T\), then \(b_\infty(\theta)=b\) by bisection;
+hit if \(\theta^*\) lies within \(10^{-6}\) rad of a distinguished angle (otherwise generic, no finding). \emph{Control:}
+reproduce r23.4(a) values. \emph{Chance control:} 20 000 \(\theta\) uniform, all readouts against all register values,
+count hits within \(10^{-6}\).
+
+\subsection*{v5-r186.2: Results}
+\label{subsec:v5-r186-results}
+
+\emph{Control fulfilled.} \(b_\infty\) at \(\theta=1^\circ,30^\circ,60^\circ,89.9^\circ\) = 0.000609, 0.400000, 0.857143,
+0.999998 (r23.4(a): 0.0006, 0.40, 0.86, 1.0000); Hopf point \(b_\infty=0.5\) to \(10^{-12}\).
+\emph{a: not fulfilled.} 0 hits. Closest: R6 at the Hopf point \(\operatorname{artanh}(1/2)=0.549306144334\), \(|d|=9.946\cdot10^{-5}\) to \(\beta_{\mathrm{sym}}\) (\(\approx 2000\times\) the rounding). \emph{b: not fulfilled.}
+\(\theta^*(\mathrm{R6}\to\beta_{\mathrm{sym}})=35.268419^\circ\) vs Hopf \(35.264386^\circ\), \(\min|\Delta\theta|=7.03\cdot10^{-5}\) rad; all other readouts give \(\theta^*\) far from distinguished angles.
+\emph{Chance control:} 3 hits against the 16 nonzero register values (expected \(\approx 2.4\)); 43 including the boundary artifact at register value 0 — chance level.
+
+\subsection*{v5-r186.3: Controls}
+\label{subsec:v5-r186-controls}
+
+Python: K0 PASS. Independent cross-check \texttt{k946b} (pure \texttt{math}, own bisection; Wolfram Engine installed but
+not activated, as in v5-r181--v5-r185): 15/15 compared values within tolerance (\texttt{vergleich.json}). Frame: attractor
+read as an M-reading (new matrix row ``cascade attractor'', status open; related row ``field energy, E/B shares'',
+proven); \(\alpha=\pi/6\) fixed as in r23.4(a); comparison only in M — the translation does not change the verdict.
+QAM receipt of H671: cross-check executed, receipt \texttt{9af0f02b979fd9b8}, status \texttt{continue}. Verdict:
+\textbf{widerlegt}.
+
+\subsection*{v5-r186.4: What follows and what does not}
+\label{subsec:v5-r186-follows}
+
+The closed form \(b_\infty(\theta)=2u/(1+u)\) is strictly monotone, so every \(\beta\) is reachable by tuning \(\theta\) —
+that is exactly why the inverse (b) alone would be no finding. Decisive is (a): no readout at a distinguished angle
+(Hopf point, \(\pi/6\), \(\pi/12\)) hits \(\beta_{\mathrm{sym}}/\gamma_L/\eta\) within \(\pm5\cdot10^{-8}\); the closest is
+\(\operatorname{artanh}(1/2)\) at \(9.9\cdot10^{-5}\) — no hit, no finding. The cascade dynamics does \emph{not} deliver
+\(\beta_{\mathrm{sym}}\) at a distinguished angle. OP1 stays globally open (locally closed in the declared frame,
+v5-r184); S2/Z1 stay set. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind;
+no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

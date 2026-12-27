@@ -1,0 +1,83 @@
+== K0 Kontrolle r23.4(a), alpha=pi/6 ==
+  theta=  1.0°  b_inf=0.000609  (r23.4(a): 0.0006)
+  theta= 30.0°  b_inf=0.400000  (r23.4(a): 0.4)
+  theta= 60.0°  b_inf=0.857143  (r23.4(a): 0.86)
+  theta= 89.9°  b_inf=0.999998  (r23.4(a): 1.0)
+  Hopf-Punkt theta=35.2644°  b_inf=0.500000000000000  (erwartet 0.5)
+  K0 PASS=True
+== K1 direkte Readouts an ausgezeichneten Winkeln, Schranke 5e-8 ==
+  theta=hopf   R1: b_inf=0.500000000000 R=0.500000000000 T=0.5494056 |d|=4.941e-02 hit=False
+  theta=hopf   R2: b_inf=0.500000000000 R=0.577350269190 T=0.5494056 |d|=2.794e-02 hit=False
+  theta=hopf   R3: b_inf=0.500000000000 R=0.267949192431 T=0.5494056 |d|=2.815e-01 hit=False
+  theta=hopf   R4: b_inf=0.500000000000 R=0.549306144334 T=0.6175295 |d|=6.822e-02 hit=False
+  theta=hopf   R5: b_inf=0.500000000000 R=1.666666666667 T=1.8646996 |d|=1.980e-01 hit=False
+  theta=hopf   R6: b_inf=0.500000000000 R=0.549306144334 T=0.5494056 |d|=9.946e-05 hit=False
+  theta=pi/6   R1: b_inf=0.400000000000 R=0.400000000000 T=0.5494056 |d|=1.494e-01 hit=False
+  theta=pi/6   R2: b_inf=0.400000000000 R=0.654653670708 T=0.5494056 |d|=1.052e-01 hit=False
+  theta=pi/6   R3: b_inf=0.400000000000 R=0.208712152522 T=0.5494056 |d|=3.407e-01 hit=False
+  theta=pi/6   R4: b_inf=0.400000000000 R=0.423648930194 T=0.6175295 |d|=1.939e-01 hit=False
+  theta=pi/6   R5: b_inf=0.400000000000 R=1.380952380952 T=1.8646996 |d|=4.837e-01 hit=False
+  theta=pi/6   R6: b_inf=0.400000000000 R=0.423648930194 T=0.5494056 |d|=1.258e-01 hit=False
+  theta=pi/12  R1: b_inf=0.125563440589 R=0.125563440589 T=0.5494056 |d|=4.238e-01 hit=False
+  theta=pi/12  R2: b_inf=0.125563440589 R=0.881412416655 T=0.5494056 |d|=3.320e-01 hit=False
+  theta=pi/12  R3: b_inf=0.125563440589 R=0.063031147395 T=0.5494056 |d|=4.864e-01 hit=False
+  theta=pi/12  R4: b_inf=0.125563440589 R=0.126229639250 T=0.6175295 |d|=4.913e-01 hit=False
+  theta=pi/12  R5: b_inf=0.125563440589 R=1.032037463566 T=1.8646996 |d|=8.327e-01 hit=False
+  theta=pi/12  R6: b_inf=0.125563440589 R=0.126229639250 T=0.5494056 |d|=4.232e-01 hit=False
+  K1 hits=0
+== K2 inverse: theta*(R,T), Vergleich mit ausgezeichneten Winkeln (1e-6 rad) ==
+  R1 -> beta_sym: b*=0.549405600000, theta*=37.982644°, min|dtheta|=4.744e-02 hit=False
+  R2 -> beta_sym: b*=0.536279415085, theta*=37.250011°, min|dtheta|=3.466e-02 hit=False
+  R3 -> beta_sym: b*=0.844040513812, theta*=58.704166°, min|dtheta|=4.091e-01 hit=False
+  R4 -> eta: b*=0.549405581692, theta*=37.982643°, min|dtheta|=4.744e-02 hit=False
+  R5 -> gamma_L: b*=0.549405604465, theta*=37.982644°, min|dtheta|=4.744e-02 hit=False
+  R6 -> beta_sym: b*=0.500074588040, theta*=35.268419°, min|dtheta|=7.032e-05 hit=False
+  K2 hits=0
+== K3 Zufallskontrolle: 20000 theta x 6 Readouts x Register-Werte, |d|<=1e-6 ==
+  Register-Werte geladen: 17
+  K3 hits=43, expected~2.60
+    z.B. {'theta_deg': 0.00225, 'readout': 'R1', 'value': 3.0842513689986868e-09, 'register': 0.0}
+    z.B. {'theta_deg': 0.00225, 'readout': 'R3', 'value': 0.0, 'register': 0.0}
+    z.B. {'theta_deg': 0.00225, 'readout': 'R4', 'value': 3.0842513689986868e-09, 'register': 0.0}
+    z.B. {'theta_deg': 0.00225, 'readout': 'R6', 'value': 3.0842513689986868e-09, 'register': 0.0}
+    z.B. {'theta_deg': 0.00675, 'readout': 'R1', 'value': 2.775826186438308e-08, 'register': 0.0}
+    z.B. {'theta_deg': 0.00675, 'readout': 'R3', 'value': 1.4901161193847655e-08, 'register': 0.0}
+    z.B. {'theta_deg': 0.00675, 'readout': 'R4', 'value': 2.7758261864383087e-08, 'register': 0.0}
+    z.B. {'theta_deg': 0.00675, 'readout': 'R6', 'value': 2.7758261864383087e-08, 'register': 0.0}
+    z.B. {'theta_deg': 0.011250000000000001, 'readout': 'R1', 'value': 7.710628041992476e-08, 'register': 0.0}
+    z.B. {'theta_deg': 0.011250000000000001, 'readout': 'R3', 'value': 3.9424766765007205e-08, 'register': 0.0}
+== key values ==
+b_inf_1 = 0.00060898749154149215
+b_inf_30 = 0.40000000000000008
+b_inf_60 = 0.8571428571428571
+b_inf_899 = 0.99999847691212784
+b_inf_hopf = 0.5
+theta_hopf_deg = 35.264389682754654
+R1_hopf = 0.5
+R1_hopf_absdiff = 0.049405600000000049
+R2_hopf = 0.57735026918962573
+R2_hopf_absdiff = 0.027944669189625682
+R3_hopf = 0.26794919243112281
+R3_hopf_absdiff = 0.28145640756887724
+R4_hopf = 0.54930614433405489
+R4_hopf_absdiff = 0.068223355665945062
+R5_hopf = 1.6666666666666667
+R5_hopf_absdiff = 0.19803293333333327
+R6_hopf = 0.54930614433405489
+R6_hopf_absdiff = 9.9455665945158422e-05
+theta_star_R1_deg = 37.982644078492704
+theta_star_R1_dist = 0.047442489112437869
+theta_star_R2_deg = 37.25001132114074
+theta_star_R2_dist = 0.034655635288681319
+theta_star_R3_deg = 58.704165944393161
+theta_star_R3_dist = 0.40910127169639976
+theta_star_R4_deg = 37.982643050806459
+theta_star_R4_dist = 0.047442471175929146
+theta_star_R5_deg = 37.982644329142829
+theta_star_R5_dist = 0.047442493487107829
+theta_star_R6_deg = 35.268418952719024
+theta_star_R6_dist = 7.0324027329871086e-05
+K1_hits = 0
+K2_hits = 0
+K3_hits = 43
+K3_expected = 2.597409
