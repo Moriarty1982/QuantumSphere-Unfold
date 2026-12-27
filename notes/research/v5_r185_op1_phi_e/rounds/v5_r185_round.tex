@@ -1,0 +1,64 @@
+\clearpage
+\section*{v5-r185 Source-Only: does a derivation of \(\Phi_e\) carry or replace the binding to \(\gamma_M\)? (H670)}
+\addcontentsline{toc}{section}{v5-r185 Source-Only: Phi_e vs. gamma_M binding (H102/H494 follow-up)}
+\label{sec:v5-r185-op1-phi-e-binding}
+
+\paragraph{Purpose.}
+Test H670 continues OP1 (Issue \#10) with the follow-up named in H632 (v5-r149): does a derivation of \(\Phi_e\) carry or
+replace the binding of \(\Phi_e\) to \(\gamma_M\) (H102, register row P8: \(\Phi_e=\pi/4-\gamma_M/2\), set relation found in
+a scan; H494: self-reference \(3\delta=K\) at \(+0.41\sigma\))? No new data enter, no register row moves and no Seed-list
+entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r185 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r185.1: Question and criteria (H670)}
+\label{subsec:v5-r185-h670}
+
+\paragraph{Test H670 / v5-r185.1 (k945; folder \texttt{notes/\allowbreak research/\allowbreak op1\_phi\_e\_binding\_h670/}; advance note commit c3183bae before the computation; 27 December 2026). Partly blind: the H102/H494/H633 findings, \(Z3\), \(\sigma_\phi\), \(\gamma_M\) (H668) and the \(m_\tau\) formula (k908) are on hand; blind are the reproduction of the readings under the current counting value, the \(\sigma\)-distance of \(x=\gamma_M/6\) to \(Z3\), and the replacement scan.}
+\(m_\tau\) formula as in k908: \(t=(\pi/4-\gamma/2)/3\), \(r^2\) from \(\mathrm{ratios}(r^2,t)[0]=m_e/m_\mu\),
+\(m_\tau=\mathrm{ratios}[2]\,m_\mu\); PDG masses as k525/k908. \emph{a.} Reproduce the three readings:
+\(\gamma=\gamma_L(\beta_{Z1})\gamma_T\) (counting value) \(\to z=2.27\sigma\), \(\gamma_W\) (\(\beta_W=\tfrac12\ln3\)) \(\to z=0.75\sigma\),
+\(\gamma=\pi/2-4/3\) (self-reference \(\Phi_e=K\)) \(\to m_\tau=1776.9665\) MeV, \(z=+0.41\sigma\) (tolerance \(\pm0.005\sigma\)).
+\emph{b.} \(x=\gamma_M/6\) with \(\gamma_M=0.23753295796592066\) (H668): \(d=|Z3-x|/\sigma_\phi\), \(\sigma_\phi=1.6\cdot10^{-6}\) (v5-r03);
+criterion \(d>3\sigma\). \emph{c.} Scan of register v5.16.0 (model-state, entries' predictions, not\_registered) for derived
+values within \(10^{-6}\) of \(Z3=0.0395773407\) or \(\pi/4-\gamma_M/2\): count must be \(0\).
+
+\subsection*{v5-r185.2: Results}
+\label{subsec:v5-r185-results}
+
+\emph{a: fulfilled.} \(m_\tau(\gamma_{\rm count})=1777.13409906927\) MeV (\(z=2.2678\sigma\)), \(m_\tau(\gamma_W)=1776.99726011885\) MeV
+(\(z=0.7473\sigma\)), \(m_\tau(\pi/2-4/3)=1776.96650951666\) MeV (\(z=+0.4057\sigma\)); extra reading \(m_\tau(6Z_3)=1776.9690\) MeV
+(\(z=0.4336\sigma\)). \emph{b: fulfilled.} \(x=\gamma_M/6=0.0395888263276534\), \(|Z_3-x|=1.1485628\cdot10^{-5}\),
+\(d=7.1785\sigma>3\sigma\) — the counting value does \emph{not} carry the binding \(x=\gamma_M/6\) (H633: \(\approx7.2\sigma\)).
+\emph{c: fulfilled.} \(0\) derived values within \(10^{-6}\) of \(Z_3\) or \(\pi/4-\gamma_M/2\) — no derivation of \(\Phi_e\)
+replaces the binding.
+
+\subsection*{v5-r185.3: Controls}
+\label{subsec:v5-r185-controls}
+
+Python (mpmath, 40 digits): 5 PASS, 0 FAIL. Independent cross-check \texttt{k945b} (pure \texttt{math}, grid root search;
+Wolfram Engine installed but not activated, as in v5-r181--v5-r184): \(m_\tau\) values agree to \(10^{-10}\) MeV, 6/6
+compared values within tolerance (\texttt{vergleich.json}). Frame M (H102 is an Im-sector statement in M); PDG masses as
+k525/k908. QAM receipt of H670: cross-check executed, receipt \texttt{73023f2e81c37861}, status \texttt{continue}. Verdict:
+\textbf{trägt teilweise}.
+
+\subsection*{v5-r185.4: What follows and what does not}
+\label{subsec:v5-r185-follows}
+
+The counting value does not carry the H102 binding (7.18\(\sigma\) from \(Z_3\)), and no derivation of \(\Phi_e\) in the
+corpus replaces it: P8 stays an unregistered set relation (scan find), \(Z_3\) stays a measured input. The H494 readings
+remain a reading comparison, not a finding (H632). OP1 is unchanged: locally closed in the declared frame (v5-r184),
+globally open — the derivation of \(\beta_{\mathrm{sym}}\) from the cascade dynamics is still missing; the H666 closing
+condition is carried along. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no
+person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

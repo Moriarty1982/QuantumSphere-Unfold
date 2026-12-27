@@ -1,0 +1,140 @@
+{
+ "id": "htest_h670",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H670",
+  "files": [
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/Ergebnis_H670_OP1_Phi_e_Bindingung.md",
+    "role": "ergebnis",
+    "sha256": "59e0b76126a724cf7265122387968d03a6840eca8aa68170afd6f110ddbec6fc"
+   },
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/k945_daten.json",
+    "role": "output",
+    "sha256": "0f3e9c98ba4750e3bb661052d194c082db77f14dd35162e79fc855bf283723f9"
+   },
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/k945_op1_phi_e.py",
+    "role": "script",
+    "sha256": "fd0e86dd70fa85e33fd588ad7a50bc2cd0054536639ddb221ed291b61c86ce69"
+   },
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/k945_out.txt",
+    "role": "output",
+    "sha256": "89ce43ad7ada1bc6cf320c8ad3aa9e0bb6d2837c2309f41329c9709c013b960e"
+   },
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/k945b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "a04884f80d8b3e6c1dbe06774366a6933c4be8c951e2e03abb364610a07c38ce"
+   },
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/k945b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "88bb25d48122e698cd2614e6cb5e73154d3c001b4206f9c38298d4c8508badcf"
+   },
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/vergleich.json",
+    "role": "output",
+    "sha256": "010d88af4c6d01b2c09b11e637a2a142ade1ad08993dd9b458e8aec294ac2d7b"
+   },
+   {
+    "path": "notes/research/op1_phi_e_binding_h670/Vorab_H670_OP1_Phi_e_Bindingung.md",
+    "role": "vorab",
+    "sha256": "36f8a39a745c7d6e5098d0f04cf1d7d3face9f5ffb9896b3a5865c1a95232827"
+   }
+  ],
+  "compare": [
+   {
+    "name": "mtau_Z_count",
+    "main": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945_out.txt",
+     "pattern": "(?m)^mtau_Z_count = ([0-9.]+) MeV"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945b_out.txt",
+     "pattern": "(?m)^mtau_Z_count = ([0-9.]+)"
+    },
+    "rel": "1e-12"
+   },
+   {
+    "name": "mtau_W",
+    "main": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945_out.txt",
+     "pattern": "(?m)^mtau_W = ([0-9.]+) MeV"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945b_out.txt",
+     "pattern": "(?m)^mtau_W = ([0-9.]+)"
+    },
+    "rel": "1e-12"
+   },
+   {
+    "name": "mtau_self",
+    "main": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945_out.txt",
+     "pattern": "(?m)^mtau_self = ([0-9.]+) MeV"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945b_out.txt",
+     "pattern": "(?m)^mtau_self = ([0-9.]+)"
+    },
+    "rel": "1e-12"
+   },
+   {
+    "name": "d_sigma",
+    "main": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945_out.txt",
+     "pattern": "(?m)d = ([0-9.]+) sigma"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945b_out.txt",
+     "pattern": "(?m)^d_sigma = ([0-9.]+)"
+    },
+    "rel": "1e-6"
+   },
+   {
+    "name": "x_gammaM",
+    "main": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945_out.txt",
+     "pattern": "(?m)x_gammaM = gamma_M/6 = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945b_out.txt",
+     "pattern": "(?m)^x_gammaM = ([0-9.]+)"
+    },
+    "rel": "1e-12"
+   },
+   {
+    "name": "scan_hits",
+    "main": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945_out.txt",
+     "pattern": "(?m)innerhalb 1e-6 von Z3 oder pi/4 - gamma_M/2: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_e_binding_h670/k945b_out.txt",
+     "pattern": "(?m)^scan_hits = ([0-9]+)"
+    },
+    "rel": "0"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_phi_e_binding_h670/Ergebnis_H670_OP1_Phi_e_Bindingung.md": null,
+    "notes/research/op1_phi_e_binding_h670/k945_daten.json": null,
+    "notes/research/op1_phi_e_binding_h670/k945_op1_phi_e.py": null,
+    "notes/research/op1_phi_e_binding_h670/k945_out.txt": null,
+    "notes/research/op1_phi_e_binding_h670/k945b_gegenprobe.py": null,
+    "notes/research/op1_phi_e_binding_h670/k945b_out.txt": null,
+    "notes/research/op1_phi_e_binding_h670/vergleich.json": null,
+    "notes/research/op1_phi_e_binding_h670/Vorab_H670_OP1_Phi_e_Bindingung.md": "c3183bae"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

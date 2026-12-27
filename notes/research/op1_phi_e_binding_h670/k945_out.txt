@@ -1,0 +1,23 @@
+== H670a: drei Lesarten (H633/H494) ==
+mtau_Z_count = 1777.13409906927 MeV, z = 2.26776743635 sigma   (gamma = 0.237532934432762)
+mtau_W = 1776.99726011885 MeV, z = 0.747334653893 sigma   (gamma = 0.237475827549093)
+mtau_self = 1776.96650951666 MeV, z = 0.405661296229 sigma   (gamma = 0.237462993461563)
+mtau_Z_meas = 1776.96902706459 MeV, z = 0.433634051015 sigma   (gamma = 0.2374640442)
+PASS  a.1 z(Zaehlwert) = 2.27 sigma (H633)
+PASS  a.2 z(W) = 0.75 sigma (H633)
+PASS  a.3 self m_tau = 1776.9665 MeV, z = +0.41 sigma (H494)
+
+== H670b: Zaehlwert traegt die Bindung x = gamma_M/6? ==
+gamma_M = 0.23753295796592066436
+x_gammaM = gamma_M/6 = 0.0395888263276534
+Z3 = 0.0395773407; |Z3 - x| = 1.1485628e-5; d = 7.1785173 sigma (sigma_phi = 1.6e-6)
+PASS  b.1 d > 3 sigma: Bindung wird vom Zaehlwert nicht getragen (H633: ~7.2 sigma)
+
+== H670c: Ersatz-Scan im Register (derived Phi_e nahe Z3?) ==
+derived Werte innerhalb 1e-6 von Z3 oder pi/4 - gamma_M/2: 0
+PASS  c.1 keine derived Phi_e im Bestand ersetzt die Bindung (0 Treffer)
+
+== JSON ==
+k945_daten.json geschrieben
+
+== chk summary: 5 PASS, 0 FAIL ==
