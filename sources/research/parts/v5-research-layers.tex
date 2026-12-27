@@ -24974,3 +24974,72 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r196 Source-Only: is \(\beta_{\mathrm{sym}}\) the joint mass-\(\chi^2\) optimum? (H681)}
+\addcontentsline{toc}{section}{v5-r196 Source-Only: joint mass chi2 optimum (H681)}
+\label{sec:v5-r196-op1-massen-chi2}
+
+\paragraph{Purpose.}
+Test H681 is candidate 3 of 3 (author: \emph{all three}) for the global OP1 question: H675 tested only \(z_W\), H677 only the
+\(m_\tau\) corridor; here the joint \(\chi^2=\,z_W^2+z_\tau^2+z_e^2\) over all masses predicted from \(\beta\) is minimized.
+No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r196 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r196.1: Question and criteria (H681)}
+\label{subsec:v5-r196-h681}
+
+\paragraph{Test H681 / v5-r196.1 (k956; folder \texttt{notes/\allowbreak research/\allowbreak op1\_massen\_chi2\_h681/}; advance note commit 34f0cc54 before the computation; 27 December 2026). Partly blind: the H675 \(z_W/z_\tau\) values, the H677 corridor, the H680 \(\beta_{\mathrm{pair}}\) chain, the PDG masses and the H271 \(m_Z\) are on hand; blind is the joint \(\chi^2\) scan.}
+Model masses from \(\beta\): \(\gamma_L(\beta)=(1+\beta^2)/(1-\beta^2)\);
+\(m_W(\beta)=m_Z\gamma_L/\sqrt{1+\gamma_L^2}\), \(m_Z=91.1880\) (H271), PDG \(m_W=80.3625\pm0.0077\);
+\(m_\tau(\beta),m_e(\beta)\) via the H102/k908 ratios \((t=(\pi/4-\gamma_L\gamma_T/2)/3,\ \gamma_T=\ln2/(\pi\sqrt3))\),
+PDG \(m_\tau=1776.93\pm0.09\), \(m_e=0.51099895069\pm1.6\cdot10^{-10}\). \(m_\mu\) is the normalization (\(z_\mu\equiv0\)).
+\(\chi^2(\beta)=z_W^2+z_\tau^2+z_e^2\) on a 100000-point grid in \([0.50;0.60]\).
+\emph{a.} hit if \(|\beta^*-\beta_{\mathrm{sym},\mathrm{voll}}|\le5\cdot10^{-8}\), \(\beta^*=\arg\min\chi^2\),
+\(\beta_{\mathrm{sym},\mathrm{voll}}=0.5494056410\). \emph{b.} \(\Delta\chi^2=\chi^2(\beta_{\mathrm{sym}})-\chi^2_{\min}\)
+(1\(\sigma\) contour: \(\le1\), 2\(\sigma\): \(\le4\)). \emph{c.} single argmins of \(|z_W|,|z_\tau|,|z_e|\). \emph{Control:}
+reproduce H675 \(z_W,z_\tau\) and the H677 corridor. \emph{Chance:} register values within \(5\cdot10^{-8}\) of \(\beta^*\).
+
+\subsection*{v5-r196.2: Results}
+\label{subsec:v5-r196-results}
+
+\emph{Control fulfilled.} \(z_W(\beta_{\mathrm{sym}})=-0.13174932\), \(z_\tau(\beta_{\mathrm{sym}})=2.2683929\), corridor
+\([0.5491262780711;0.5493880891483]\). \emph{a: not fulfilled.} \(\beta^*=0.5492775\),
+\(|\beta^*-\beta_{\mathrm{sym}}|=1.281\cdot10^{-4}>5\cdot10^{-8}\). \emph{b:} \(\chi^2_{\min}=0.825\) at \(\beta^*\),
+\(\chi^2(\beta_{\mathrm{sym}})=5.163\), \(\Delta\chi^2=4.34\) — outside the 1\(\sigma\) contour and marginally outside the
+2\(\sigma\) contour (\(4.34>4\)). \emph{c:} \(\arg\min|z_W|=0.5494295\) (H675: \(0.5494290\)), \(\arg\min|z_\tau|=0.5492575\)
+(inside the corridor), \(\arg\min|z_e|=0.5001\) (\(z_e\approx0\), \(m_e\) nearly flat in \(\beta\)). At \(\beta^*\):
+\(z_W=-0.854\), \(z_\tau=+0.310\); at \(\beta_{\mathrm{sym}}\): \(z_W=-0.1317\), \(z_\tau=+2.2684\), \(z_e\approx2\cdot10^{-6}\).
+\emph{Chance:} 0 of 83 numeric register values within \(5\cdot10^{-8}\) of \(\beta^*\) (expected \(\approx4\cdot10^{-9}\)).
+
+\subsection*{v5-r196.3: Controls}
+\label{subsec:v5-r196-controls}
+
+K0 in mpmath 40: PASS. Independent cross-check \texttt{k956b} (pure float, own bisection, 50000-point grid; Wolfram Engine
+installed but not activated, as in v5-r181--v5-r195): 12/12 compared values within tolerance (\texttt{vergleich.json};
+\(\beta^*\) agrees to grid resolution \(10^{-6}\), \(z_W/z_\tau\) exactly). Frame: M; PDG comparison in M; no transport
+factor. QAM receipt of H681: cross-check executed, receipt \texttt{d250320d1892b4cb}, status \texttt{continue}.
+Verdict: \textbf{widerlegt}.
+
+\subsection*{v5-r196.4: What follows and what does not}
+\label{subsec:v5-r196-follows}
+
+The joint mass \(\chi^2\) is minimized at \(\beta^*=0.5492775\) — between the \(m_\tau\) optimum (\(0.5492575\)) and the
+\(m_W\) optimum (\(0.5494295\)), \(1.28\cdot10^{-4}\) away from \(\beta_{\mathrm{sym}}\), with \(\Delta\chi^2(\beta_{\mathrm{sym}})=4.34\).
+\(\beta_{\mathrm{sym}}\) is \emph{not} a joint mass optimum: it is the \(m_W\) optimum with \(z_\tau=+2.27\sigma\) tension.
+The supporting derivation remains H680's chain \(\beta_{\mathrm{sym}}=\beta_{\mathrm{pair}}(\gamma_M/\gamma_T)\) at
+\(2.5\cdot10^{-11}\). OP1 stays locally closed in the declared frame (v5-r184), globally open. Z1/S2 stay set. Seed list
+unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5,
+C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

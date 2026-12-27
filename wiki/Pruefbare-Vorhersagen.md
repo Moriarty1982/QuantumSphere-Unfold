@@ -382,3 +382,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 27.12.2026, v5-r195.** H680 (k955) als Runde v5-r195 im Companion: keine neue registrierte Vorhersage, aber Herleitungsbeleg (trägt, teilweise blind — β_pair = β_sym_voll auf 2,55e-11; γ_L auf 9,4e-12; spezifisch für Gewicht 2 + Fläche √(j(j+1))). OP1: lokal geschlossen (v5-r184), globale Kette β_sym = β_pair(γ_M/γ_T) dokumentiert; Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 27.12.2026, v5-r196.** H681 (k956) als Runde v5-r196 im Companion: keine neue registrierte Vorhersage (widerlegt, teilweise blind — β_sym ist nicht das gemeinsame Massen-χ²-Optimum: β* = 0,5492775, Δχ²(β_sym) = 4,34). OP1 bleibt global offen (H680-Kette dokumentiert; lokal geschlossen v5-r184); Seed-Liste und Register v5.16.0 unverändert.

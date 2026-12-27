@@ -1,0 +1,224 @@
+{
+ "id": "htest_h681",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H681",
+  "files": [
+   {
+    "path": "notes/research/op1_massen_chi2_h681/Ergebnis_H681_Massen_Chi2.md",
+    "role": "ergebnis",
+    "sha256": "640f70fafd08b8a5f6a41448bddd7ca490c2a7c7dba050c94d1a21d8a614054f"
+   },
+   {
+    "path": "notes/research/op1_massen_chi2_h681/k956_daten.json",
+    "role": "output",
+    "sha256": "24cb3599a387f42205dbd011762976fb60e1b1305bf48c7c292401b2e5d4888d"
+   },
+   {
+    "path": "notes/research/op1_massen_chi2_h681/k956_op1_massen_chi2.py",
+    "role": "script",
+    "sha256": "854ece4efc6ad71b62d613ca566685f44f7a5e5618eb31bd36545420b11f97ba"
+   },
+   {
+    "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+    "role": "output",
+    "sha256": "281bdb7604995cc52bb3c75fd3f0ea11515fd6a7d4acdeee9aeb6489e82a5c83"
+   },
+   {
+    "path": "notes/research/op1_massen_chi2_h681/k956b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "752d85ea71687f53a4d1e801f4c33a6f1a107b2fdaa16d7e6a3457695bb91ee5"
+   },
+   {
+    "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a8c6a57d3710c1638a3cacb6050a6b3bd7c44dbac73558d965297aa8e34eb9d5"
+   },
+   {
+    "path": "notes/research/op1_massen_chi2_h681/vergleich.json",
+    "role": "output",
+    "sha256": "e64bfb0fcee9815031b5bb1f03be8e2b3599fba1f966fe1d35f60706b6882213"
+   },
+   {
+    "path": "notes/research/op1_massen_chi2_h681/Vorab_H681_Massen_Chi2.md",
+    "role": "vorab",
+    "sha256": "774e936f5cd7c30fb6c71991ddd0d17f90b68154cbeda57502d68cd8a26ea862"
+   }
+  ],
+  "compare": [
+   {
+    "name": "beta_star",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "beta_star\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "beta_star\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 9.111969824143588e-07,
+    "abs": 5.004999999598256e-07
+   },
+   {
+    "name": "chi2_min",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "chi2_min\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "chi2_min\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 0.0001814787179443703,
+    "abs": 0.00014976191704193928
+   },
+   {
+    "name": "chi2_beta_sym",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "chi2_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "chi2_beta_sym\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.0537146647890003e-10,
+    "abs": 1.0603203853828623e-09
+   },
+   {
+    "name": "d_H681a",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "d_H681a\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "d_H681a\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 0.0039058537077036387,
+    "abs": 5.004999999598256e-07
+   },
+   {
+    "name": "dchi2",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "dchi2\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "dchi2\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 3.452514409507382e-05,
+    "abs": 0.0001497608567214438
+   },
+   {
+    "name": "argmin_zw",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "argmin_zw\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "argmin_zw\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 9.109448992241133e-07,
+    "abs": 5.004999999598256e-07
+   },
+   {
+    "name": "argmin_zt",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "argmin_zt\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "argmin_zt\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 9.112301616420041e-07,
+    "abs": 5.004999999598256e-07
+   },
+   {
+    "name": "argmin_ze",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "argmin_ze\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "argmin_ze\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 7.906532170028618e-05,
+    "abs": 3.953949999997108e-05
+   },
+   {
+    "name": "zW_bs",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "zW_bs\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "zW_bs\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "zT_bs",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "zT_bs\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "zT_bs\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "zE_bs",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "zE_bs\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "zE_bs\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 14.681333333333333,
+    "abs": 3.056166431037e-05
+   },
+   {
+    "name": "K1_hits",
+    "main": {
+     "path": "notes/research/op1_massen_chi2_h681/k956_out.txt",
+     "pattern": "K1_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_massen_chi2_h681/k956b_out.txt",
+     "pattern": "K1_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_massen_chi2_h681/Ergebnis_H681_Massen_Chi2.md": null,
+    "notes/research/op1_massen_chi2_h681/k956_daten.json": null,
+    "notes/research/op1_massen_chi2_h681/k956_op1_massen_chi2.py": null,
+    "notes/research/op1_massen_chi2_h681/k956_out.txt": null,
+    "notes/research/op1_massen_chi2_h681/k956b_gegenprobe.py": null,
+    "notes/research/op1_massen_chi2_h681/k956b_out.txt": null,
+    "notes/research/op1_massen_chi2_h681/vergleich.json": null,
+    "notes/research/op1_massen_chi2_h681/Vorab_H681_Massen_Chi2.md": "34f0cc54"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
