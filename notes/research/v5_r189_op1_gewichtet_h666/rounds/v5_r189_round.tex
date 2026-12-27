@@ -1,0 +1,64 @@
+\clearpage
+\section*{v5-r189 Source-Only: does the weighted ring count select a \(k^*\) that delivers \(\beta_{\mathrm{sym}}\)? (H674)}
+\addcontentsline{toc}{section}{v5-r189 Source-Only: weighted H666 condition (H674)}
+\label{sec:v5-r189-op1-gewichtet-h666}
+
+\paragraph{Purpose.}
+Test H674 continues OP1 (Issue \#10) on the globally open point. Author's candidate 1: the H666 closing condition on the
+\emph{weighted} ring counting equation — Casimir/glatt weight \(w(n)=n+1\) on the A2 area (new against v5-r182), DL/M
+(\(w=2\)) and ABCK (\(j=1/2\)) as controls. Does a root \(k^*\) of a weighted equation deliver \(\beta_{\mathrm{sym}}\) via the
+Wandkette-Leiter \(\beta(k)=2/(k+\tau_0/2\pi)\) within the register rounding? No new data enter, no register row moves
+and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r189 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r189.1: Question and criteria (H674)}
+\label{subsec:v5-r189-h674}
+
+\paragraph{Test H674 / v5-r189.1 (k949; folder \texttt{notes/\allowbreak research/\allowbreak op1\_gewichtet\_h666\_h674/}; advance note commit 4b419fe9 before the computation; 27 December 2026). Partly blind: the ring counting equation, its roots (56, min \(|k^*-n|=6.1555\cdot10^{-3}\), MC 0/3584) from H667, the counting-rule weights and \(\gamma_{T,M,P}\) from H629/H668, the ladder \(\beta(k)=2/(k+\tau_0/2\pi)\) and \(\beta_{\mathrm{sym}}\) (Z1) are on hand; blind is the weighted computation itself.}
+Weighted families: Casimir \(w(n)=n+1\) on A2, rng \(\in\{\mathrm{Z},\mathrm{N0}\}\), \(\gamma\in\{\gamma_T,\gamma_M,\gamma_P\}\), both senses
+\(s=\pm1\); controls unweighted (A1/A2/A3, \(g\in\{1,2\}\)). Roots \(k^*\) by grid + refinement (residues \(<10^{-30}\)). Readout
+\(\beta(k^*)=2/(k^*+\tau_0/2\pi)\). \emph{a.} hit if some \(|\beta(k^*)-\beta_{\mathrm{sym}}|\le5\cdot10^{-8}\). \emph{b.} H666 condition on the
+weighted roots: \(\min|k^*-n|>10^{-8}\). \emph{Control:} reproduce H667 (min \(|k^*-n|\), \(\min|F(4)|\)). \emph{MC:} seed 674,
+\(N=64\), \(\delta\in[-10^{-3};10^{-3}]\) on the \(\gamma\)'s, count roots with \(|k^*-n|<10^{-8}\). \emph{Chance control:} all \(\beta(k^*)\)
+against all numeric register values at \(5\cdot10^{-8}\).
+
+\subsection*{v5-r189.2: Results}
+\label{subsec:v5-r189-results}
+
+\emph{Control fulfilled.} Full unweighted control reproduces H667: \(\min|k^*-n|=0.00615547582\) (H667: 6,1555e-3),
+\(\min|F(4)|=0.1239091544\) (H667: 0,124); the cross-check finds exactly 56 roots like H667 (main run 60, bracket-dependent
+count, documented). \emph{a: not fulfilled.} 0 hits; closest \(\beta(k^*)=0.6372168\) (A3 control, \(s=-1\), \(k^*=3.4984\)),
+\(|d|=8.78\cdot10^{-2}\) (\(\approx1.8\) million times the rounding). \emph{b: fulfilled.} 10 weighted roots, \(\min|k^*-n|=0.0563>10^{-8}\) —
+generic, the H666 condition holds for the weighted family too. \emph{MC:} 0/384 disturbed roots with \(|k^*-n|<10^{-8}\).
+\emph{Chance control:} 0 hits of 32 \(\beta(k^*)\times17\) register values (expected \(\approx7.7\cdot10^{-6}\)).
+
+\subsection*{v5-r189.3: Controls}
+\label{subsec:v5-r189-controls}
+
+Python (mpmath 40 digits + numpy grid, as k942): K0 PASS, K1 PASS. Independent cross-check \texttt{k949b} (float + own bisection,
+fine grid; Wolfram Engine installed but not activated, as in v5-r181--v5-r188): 8/8 compared values within tolerance
+(\texttt{vergleich.json}). Frame: counting rules (matrix row 2.2, proven); counting equations frame-invariant, readout in M —
+the translation does not change the verdict. QAM receipt of H674: cross-check executed, receipt \texttt{8fb6b98327262a7b},
+status \texttt{continue}. Verdict: \textbf{widerlegt}.
+
+\subsection*{v5-r189.4: What follows and what does not}
+\label{subsec:v5-r189-follows}
+
+The weighted ring count (Casimir \(w(n)=n+1\)) selects nothing: no root \(k^*\) delivers \(\beta_{\mathrm{sym}}\) via the ladder
+\(\beta(k)=2/(k+\tau_0/2\pi)\) within \(\pm5\cdot10^{-8}\), and the weighted roots are generic (\(\min|k^*-n|=0.0563\), MC 0/384) —
+the H666 closing condition extends to the weighted family unchanged. OP1 stays globally open (weighted H666 condition no,
+Hopf chain no H672, cascade attractor no H671); locally closed in the declared frame (v5-r184). S2/Z1 stay set. Seed list
+unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5,
+C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

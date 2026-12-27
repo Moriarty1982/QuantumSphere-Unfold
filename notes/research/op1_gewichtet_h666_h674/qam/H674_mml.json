@@ -1,0 +1,172 @@
+{
+ "id": "htest_h674",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H674",
+  "files": [
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/Ergebnis_H674_Gewichtete_H666_Bedingung.md",
+    "role": "ergebnis",
+    "sha256": "764e1c6fc0be3024ab65e5b0ded1c9f1a5d0a0784c47b447804fbd42942629eb"
+   },
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/k949_daten.json",
+    "role": "output",
+    "sha256": "9e8abf7276f122fcb4115904e47b44576d175f9fe867121af501bb5386fb95a1"
+   },
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/k949_op1_gewichtet_h666.py",
+    "role": "script",
+    "sha256": "fdd9d65fa8dee7c1378b9ab92cd0fdb3f45fea2b1402187a641eb7f76b539f46"
+   },
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+    "role": "output",
+    "sha256": "df4874e5c17745821b3c90edddf1574223b7241b6a3c598f70f6043460780268"
+   },
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/k949b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "ec839d05fe24379fa96c2d6d2797b04185bae3b953744346cb977231d2687024"
+   },
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7c684057068f8b8adc24d9a0b161f91326f86784670ac1aeeaea28273a80da4d"
+   },
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/vergleich.json",
+    "role": "output",
+    "sha256": "9e66e75e14d401c5207ae73df409a7a1c2d4ba0138b2643b5b163128ffe14feb"
+   },
+   {
+    "path": "notes/research/op1_gewichtet_h666_h674/Vorab_H674_Gewichtete_H666_Bedingung.md",
+    "role": "vorab",
+    "sha256": "e6070756e0777306abba9c7b0a2078da7b36c6903e127198f854bfa34d2315d5"
+   }
+  ],
+  "compare": [
+   {
+    "name": "n_full_roots",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^n_full_roots = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^n_full_roots = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "4"
+   },
+   {
+    "name": "min_dist_full",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^min_dist_full = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^min_dist_full = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-9",
+    "abs": "0.0"
+   },
+   {
+    "name": "min_F4",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^min_F4 = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^min_F4 = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-9",
+    "abs": "0.0"
+   },
+   {
+    "name": "n_weighted_roots",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^n_weighted_roots = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^n_weighted_roots = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "min_dist_weighted",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^min_dist_weighted = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^min_dist_weighted = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "1.0"
+   },
+   {
+    "name": "H674a_hits",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^H674a_hits = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^H674a_hits = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "best_absdiff",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^best_absdiff = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^best_absdiff = ([0-9.eE+-]+)"
+    },
+    "rel": "1e-9",
+    "abs": "0.0"
+   },
+   {
+    "name": "K2_hits",
+    "main": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949_out.txt",
+     "pattern": "(?m)^K2_hits = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gewichtet_h666_h674/k949b_out.txt",
+     "pattern": "(?m)^K2_hits = ([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_gewichtet_h666_h674/Ergebnis_H674_Gewichtete_H666_Bedingung.md": null,
+    "notes/research/op1_gewichtet_h666_h674/k949_daten.json": null,
+    "notes/research/op1_gewichtet_h666_h674/k949_op1_gewichtet_h666.py": null,
+    "notes/research/op1_gewichtet_h666_h674/k949_out.txt": null,
+    "notes/research/op1_gewichtet_h666_h674/k949b_gegenprobe.py": null,
+    "notes/research/op1_gewichtet_h666_h674/k949b_out.txt": null,
+    "notes/research/op1_gewichtet_h666_h674/vergleich.json": null,
+    "notes/research/op1_gewichtet_h666_h674/Vorab_H674_Gewichtete_H666_Bedingung.md": "4b419fe9"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
