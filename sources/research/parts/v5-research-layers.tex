@@ -24901,3 +24901,76 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r195 Source-Only: \(\beta_{\mathrm{sym}}\) equals the counting value \(\beta_{\mathrm{pair}}\) at full precision (H680)}
+\addcontentsline{toc}{section}{v5-r195 Source-Only: beta\_sym = beta\_pair (H680)}
+\label{sec:v5-r195-op1-beta-pair}
+
+\paragraph{Purpose.}
+Test H680 is candidate 2 of 3 (author: \emph{all three}) for the global OP1 question: H668 compared \(\beta_{\mathrm{pair}}\) only
+with the 7-digit register value (\(|d|=4.1\cdot10^{-8}\), rounding window); here the comparison against the full 10-digit r67
+reference \(\beta_{\mathrm{sym}}=0.5494056410\) is tested. No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r195 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r195.1: Question and criteria (H680)}
+\label{subsec:v5-r195-h680}
+
+\paragraph{Test H680 / v5-r195.1 (k955; folder \texttt{notes/\allowbreak research/\allowbreak op1\_beta\_pair\_h680/}; advance note commit 2b004a42 before the computation; 27 December 2026). Partly blind: the H668/k943 counting values, the r67 reference values and the register are on hand; blind is the full-precision comparison.}
+Counting equations (H668/k943): DL/M, weight 2, area \(\sqrt{j(j+1)}\):
+\(\sum_{n=1}^{2000}2\,e^{-2\pi\gamma_M\sqrt{n/2\,(n/2+1)}}=1\); ABCK \((j=\tfrac12)\): \(\gamma_T=\ln2/(\pi\sqrt3)\);
+Casimir/smooth: weight \(n+1\). \(\gamma_L=\gamma_M/\gamma_T\), \(\beta_{\mathrm{pair}}=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\).
+\emph{a.} hit if \(|\beta_{\mathrm{pair}}-\beta_{\mathrm{sym},\mathrm{voll}}|\le5\cdot10^{-8}\) with
+\(\beta_{\mathrm{sym},\mathrm{voll}}=0.5494056410\). \emph{b.} chain: \(\gamma_M\) vs the postulate value
+\(\gamma_{\mathrm{BI}}=0.2375330\), \(\gamma_L\) vs r67 and vs \(\gamma_L(\beta_{\mathrm{sym},\mathrm{voll}})\).
+\emph{c.} how many of the 83 numeric register values lie within \(5\cdot10^{-8}\) of \(\beta_{\mathrm{pair}}\)?
+\emph{d.} variants: weight \(w\in\{1,2,3,4\}\), area \(j+\tfrac12\) — min \(|d|\) each. \emph{Control:} reproduce k943.
+
+\subsection*{v5-r195.2: Results}
+\label{subsec:v5-r195-results}
+
+\emph{Control fulfilled.} \(\gamma_M=0.237532957965920664\), \(\gamma_T=0.12738402314094803\),
+\(\gamma_P=0.27406685823282995\), \(\gamma_L=1.86469976460937\), \(\beta_{\mathrm{pair}}=0.54940564097452899867\),
+residuals 0. \emph{a: fulfilled — hit.}
+\(|\beta_{\mathrm{pair}}-\beta_{\mathrm{sym},\mathrm{voll}}|=2.547\cdot10^{-11}\le5\cdot10^{-8}\).
+\emph{b:} \(|\gamma_M-\gamma_{\mathrm{BI}}|=4.20\cdot10^{-8}\) (register rounding window),
+\(|\gamma_L-\gamma_L(\mathrm{r67})|=9.37\cdot10^{-12}\), \(|\gamma_L(\mathrm{counting})-\gamma_L(\beta_{\mathrm{sym},\mathrm{voll}})|=1.15\cdot10^{-10}\).
+\emph{c:} 0 of 83 numeric register values within \(5\cdot10^{-8}\) of \(\beta_{\mathrm{pair}}\); the only token hit is the
+\texttt{model\_state} input line carrying \(\beta_{\mathrm{sym}}=0.5494056410\) itself (chance expectation \(\approx4\cdot10^{-9}\)).
+\emph{d:} weight 1/3/4 give \(|d|=0.205/0.0736/0.115\), flat area \(j+\tfrac12\) gives \(0.0318\); only
+(weight 2, area \(\sqrt{j(j+1))}\)) hits at \(2.5\cdot10^{-11}\).
+
+\subsection*{v5-r195.3: Controls}
+\label{subsec:v5-r195-controls}
+
+Python (mpmath 40, as k943): K0 PASS. Independent cross-check \texttt{k955b} (pure float, own bisection for the counting
+equations; Wolfram Engine installed but not activated, as in v5-r181--v5-r194): 14/14 compared values within tolerance
+(\texttt{vergleich.json}). Frame: M; counting equations are internal to the dynamics; no transport factor. QAM receipt of
+H680: cross-check executed, receipt \texttt{188ab45eac888883}, status \texttt{continue}. Verdict: \textbf{trägt}.
+
+\subsection*{v5-r195.4: What follows and what does not}
+\label{subsec:v5-r195-follows}
+
+The chain counting equation (DL/M, weight 2, area \(\sqrt{j(j+1))}\) \(\to\gamma_M\), ABCK \((j=\tfrac12)\to\gamma_T=\ln2/(\pi\sqrt3)\),
+\(\gamma_L=\gamma_M/\gamma_T\), \(\beta_{\mathrm{pair}}=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\) yields
+\(\beta_{\mathrm{pair}}=0.54940564097452899867\), which equals the full reference \(\beta_{\mathrm{sym}}=0.5494056410\) to
+\(2.5\cdot10^{-11}\) — H668's rounding-window finding resolves into a genuine hit against the full reference value.
+\(\gamma_L\) agrees with the r67 value to \(9.4\cdot10^{-12}\). The derivation of \(\beta_{\mathrm{sym}}\) from the counting rule
+(without postulating \(\beta_{\mathrm{sym}}\) itself) is thus numerically established, specific to the Seed choice
+(weight 2, area \(\sqrt{j(j+1))}\); all variants are at least \(0.03\) away). Guard rule unchanged: OP1 is not called
+\emph{closed} — it remains locally closed in the declared frame (v5-r184), and the global derivation chain
+\(\beta_{\mathrm{sym}}=\beta_{\mathrm{pair}}(\gamma_M/\gamma_T)\) is now documented at \(2.5\cdot10^{-11}\). Z1/S2 stay set.
+Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked.
+OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
