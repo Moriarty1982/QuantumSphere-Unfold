@@ -1,0 +1,41 @@
+== Kandidaten: z_W und z_tau ==
+  beta_sym_Z1      beta=0.549405641  m_W=80.36148553 GeV z_W=-0.131749  m_tau=1777.134155 MeV z_tau=2.26839  survives=False
+  beta_pair_H668   beta=0.549405640975  m_W=80.36148553 GeV z_W=-0.131749  m_tau=1777.134155 MeV z_tau=2.26839  survives=False
+  2^(1-gamma_L)    beta=0.549160679313  m_W=80.35085325 GeV z_W=-1.51257  m_tau=1776.79727 MeV z_tau=-1.47478  survives=True
+  Fixpunkt         beta=0.54931545192  m_W=80.35757118 GeV z_W=-0.640107  m_tau=1777.010063 MeV z_tau=0.889585  survives=True
+  ln3/2            beta=0.549306144334  m_W=80.3571672 GeV z_W=-0.692572  m_tau=1776.99726 MeV z_tau=0.747335  survives=True
+== K0 ==
+  H271 z_W: beta_sym -0.131749 (erw -0,13), 2^(1-g) -1.51257 (erw -1,47), Fixpunkt -0.640107 (erw -0,62), ln3/2 -0.692572 (erw -0,68)
+  H670: z_tau(gamma_Z) = 2.26839 (erw 2,2678), z_tau(gamma_W=ln3/2) = 0.747335 (erw 0,7473)
+  m_W-2sigma-Korridor: [0.549074216209; 0.549783899408]  (H271/H319: [0,549074; 0,549784])
+  m_tau-2sigma-Korridor: [0.549126277972; 0.54938808905]  (H319: [0,549126; 0,549388])
+  Schnitt: [0.549126277972; 0.54938808905]
+  K0 PASS=True
+== H675b: Kandidaten im 2sigma-Schnitt m_W ∩ m_tau ==
+  beta_sym_Z1      im Schnitt: False
+  beta_pair_H668   im Schnitt: False
+  2^(1-gamma_L)    im Schnitt: True
+  Fixpunkt         im Schnitt: True
+  ln3/2            im Schnitt: True
+== K1 Scan: 20000 beta im m_W-2sigma-Korridor, Saat 675 ==
+  p(|z_W|<=2 und |z_tau|<=2) = 0.3688 (Schnitt-Anteil im m_W-Korridor)
+  Perzentil von beta_sym in |z_tau|: 41.7% der Korridor-beta haben |z_tau| <= |z_tau(beta_sym)|
+  argmin |z_W| im Korridor: beta = 0.5494290 (|z_W| = 0.0001); beta_sym = 0.5494056
+== key values ==
+zW_beta_sym_Z1 = -0.131749324623944
+zT_beta_sym_Z1 = 2.26839441902992
+zW_beta_pair_H668 = -0.131749468192082
+zT_beta_pair_H668 = 2.26839402951199
+zW_2^(1-gamma_L) = -1.51256551244595
+zT_2^(1-gamma_L) = -1.47478014562302
+zW_Fixpunkt = -0.640106946366135
+zT_Fixpunkt = 0.889585004795762
+zW_ln3/2 = -0.692571599132242
+zT_ln3/2 = 0.747334653893253
+w_lo = 0.54907421620912405
+w_hi = 0.54978389940840185
+t_lo = 0.54912627797238806
+t_hi = 0.54938808904972546
+K1_p_both = 0.3688
+K1_pct_sym = 41.665
+argmin_zW_beta = 0.5494290287

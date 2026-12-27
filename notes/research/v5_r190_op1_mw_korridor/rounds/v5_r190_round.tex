@@ -1,0 +1,65 @@
+\clearpage
+\section*{v5-r190 Source-Only: \(\beta_{\mathrm{sym}}\) through the \(m_W\) error corridor — which candidates survive \(m_W\) and \(m_\tau\)? (H675)}
+\addcontentsline{toc}{section}{v5-r190 Source-Only: beta\_sym vs.\ m\_W corridor (H675)}
+\label{sec:v5-r190-op1-mw-korridor}
+
+\paragraph{Purpose.}
+Test H675 continues OP1 (Issue \#10) on the globally open point, following H271/H319. Author's candidate 2 ("dann versuche
+das"): the \(m_W\) error corridor decides between the \(\beta\) readings. Question: which candidates survive \emph{both} sharp
+corridors, \(m_W\) and \(m_\tau\) (H102)? No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r190 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r190.1: Question and criteria (H675)}
+\label{subsec:v5-r190-h675}
+
+\paragraph{Test H675 / v5-r190.1 (k950; folder \texttt{notes/\allowbreak research/\allowbreak op1\_mw\_korridor\_h675/}; advance note commit df7444c1 before the computation; 27 December 2026). Partly blind: the H271 table (\(m_W=m_Z\gamma_L/\sqrt{1+\gamma_L^2}\), PDG 2026 \(80.3625\pm0.0077\) GeV, corridor \([0.549074;0.549784]\)), the H319 corridors (\(m_\tau\) \([0.549126;0.549388]\)), the H102 \(m_\tau\) formula (k908) and the H670/H673 \(z_\tau\) values are on hand; blind is the joint corridor analysis.}
+\(\gamma_L(\beta)=(1+\beta^2)/(1-\beta^2)\), \(m_W(\beta)=m_Z\gamma_L/\sqrt{1+\gamma_L^2}\) with \(m_Z=91.1880\) GeV (as H271/k488),
+\(m_\tau(\beta)\) via H102 with \(\gamma=\gamma_L(\beta)\gamma_T\), \(\gamma_T=\ln2/(\pi\sqrt3)\). Candidates: \(\beta_{\mathrm{sym}}\) (Z1, root of
+the counting equation, \(0.5494056410\)), \(\beta_{\rm pair}=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\) (H668), \(2^{1-\gamma_L}\), the fixed point
+\(\beta=2^{1-\gamma_L(\beta)}\), \(\ln3/2\). \emph{a.} candidate survives iff \(|z_W|\le2\) \emph{and} \(|z_\tau|\le2\). \emph{b.} report the
+\(2\sigma\) intersection \(m_W\cap m_\tau\) and which candidates lie in it. \emph{Control:} reproduce H271/H319/H670. \emph{Scan:}
+20 000 \(\beta\) in the \(m_W\) corridor (seed 675): fraction satisfying both, percentile of \(\beta_{\mathrm{sym}}\) in \(|z_\tau|\), argmin
+\(|z_W|\).
+
+\subsection*{v5-r190.2: Results}
+\label{subsec:v5-r190-results}
+
+\emph{Control fulfilled.} Corridors: \(m_W\) \([0.54907422;0.54978390]\), \(m_\tau\) \([0.54912628;0.54938809]\) — as H271/H319;
+\(z_W(\beta_{\mathrm{sym}})=-0.1317\), \(z_\tau(\beta_{\mathrm{sym}})=2.2684\), \(z_\tau(\ln3/2)=0.7473\) — as H670.
+\emph{a/b.} \(\beta_{\mathrm{sym}}\) and \(\beta_{\rm pair}\): \(z_W=-0.13\) but \(z_\tau=+2.27\) — \emph{not} surviving (\(m_\tau\) outside \(2\sigma\),
+as H319/k527). \(2^{1-\gamma_L}\): \((-1.51,-1.47)\), Fixpunkt: \((-0.64,+0.89)\), \(\ln3/2\): \((-0.69,+0.75)\) — all three survive
+both and lie in the intersection \([0.5491263;0.5493881]\). \emph{Scan:} 36.9\% of the \(m_W\) corridor also satisfies \(m_\tau\);
+\(\beta_{\mathrm{sym}}\) sits at the 41.7th percentile of \(|z_\tau|\) (not distinguished); argmin \(|z_W|=0.5494290\) —
+\(\beta_{\mathrm{sym}}\) is the \(m_W\) minimum within \(2.3\cdot10^{-5}\).
+
+\subsection*{v5-r190.3: Controls}
+\label{subsec:v5-r190-controls}
+
+Python (mpmath 40 digits, as k908/k488): K0 PASS. Independent cross-check \texttt{k950b} (float, grid + own bisection; Wolfram
+Engine installed but not activated, as in v5-r181--v5-r189): 13/13 compared values within tolerance
+(\texttt{vergleich.json}). Frame: rest masses (matrix row 2.3, proven) + counting rules (2.2); \(m_W,m_\tau\) are M-readings
+(scalars, no transport factor) — the translation does not change the verdict. QAM receipt of H675: cross-check executed,
+receipt \texttt{98c0a273fb5ce858}, status \texttt{continue}. Verdict: \textbf{trägt teilweise}.
+
+\subsection*{v5-r190.4: What follows and what does not}
+\label{subsec:v5-r190-follows}
+
+The corridor analysis sharpens OP1 precisely: \(\beta_{\mathrm{sym}}\) (Z1) is the \(m_W\)-optimal value but sits \(2.27\sigma\)
+outside the \(m_\tau\) corridor — the open global point is now quantitatively fixed (\(\beta_{\mathrm{sym}}\) \(1.76\cdot10^{-5}\) above
+the \(m_\tau\) corridor edge). The only candidates in the intersection of both sharp corridors are \(\ln3/2\), the fixed point and
+\(2^{1-\gamma_L}\) — none register-carried (\(\ln3/2\) is the E4 reading that violates the counting equation, H673). So Z1 is
+not derived, but the tension is measured, not asserted. OP1 stays locally closed in the declared frame (v5-r184), globally open.
+Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked.
+OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
