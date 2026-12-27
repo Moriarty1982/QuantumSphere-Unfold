@@ -1,0 +1,46 @@
+entries=27 dependencies=15 model_state=21
+
+== H669a: Abhaengigkeitsketten ==
+entries mit depends_on: 27/27; dangling: []
+dependency blocks ohne vollstaendige Felder: []
+model_state ohne kind/class/source: []
+PASS  a.1 27/27 entries, depends_on loest sich auf
+PASS  a.2 15/15 dependency blocks vollstaendig
+PASS  a.3 21/21 model_state mit kind+class+source
+
+== H669b: Klassifikation model_state ==
+Klassen: {'derived_from_counting': 1, 'set_standalone': 13, 'measured': 3, 'derived_other': 4}
+Restannahmen (standalone set):
+  - counting rule (weight 2 per spin, Casimir area, one bit for T)
+  - equal standing of the frames J, hence K=2/3
+  - Brannen form in both lepton sectors, H99 sector assignment
+  - N-hat real in the Re sector
+  - one-field form of the mixing
+  - theta_12 correction only from the plane G_anti (purely Z_3-charged, antisymmetri
+  - dictionary copy k <-> edge opposite site k
+  - copy = generation
+  - share 2/3: masses see the overlap o_k, currents the share c_k=(2/3)o_k
+  - sign bit: orientation of the copy currents relative to the Brannen phase of the 
+  - axis of Convention F (left open in r70.2)
+  - placeholders CT-001, CT-002 (H102), CT-004 (H15, H46, H96)
+  - seed list (6 numbers, 1 bit, 8 structural settings)
+set-Eintraege ohne source: []
+PASS  b.1 jeder set-Eintrag hat source (rueckverfolgbar)
+PASS  b.2 Restdefekt-Liste nicht leer und vollstaendig reportet
+
+== H669c: beta-Konsistenz ==
+beta_register(computed) = 0.5494056410000
+beta_pair(H668/k943)     = 0.54940564097452904146
+|diff| = 2.547096e-11   |beta_Z1 - beta_pair| = 4.097453e-08
+PASS  c.1 |beta_register - beta_pair| < 1e-9 (dieselbe Zaehlkette)
+PASS  c.2 |beta_Z1(7 Stellen) - beta_pair| <= 5e-8 (Register-Rundungsgrenze)
+
+== H669d: lokaler Rahmen ==
+Frames in dependency blocks: ['Horizon', 'M']
+set-Eintraege in den 15 dependency blocks gesamt: 44
+PASS  d.1 alle dependency frames deklariert (M/Horizon, Horizon via V1 dokumentiert)
+
+== JSON ==
+k944_daten.json geschrieben
+
+== chk summary: 8 PASS, 0 FAIL ==

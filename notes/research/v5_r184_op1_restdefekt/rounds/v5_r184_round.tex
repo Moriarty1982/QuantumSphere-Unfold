@@ -1,0 +1,74 @@
+\clearpage
+\section*{v5-r184 Source-Only: OP1 locally closed in the declared frame — residual-defect inventory (H669)}
+\addcontentsline{toc}{section}{v5-r184 Source-Only: OP1 local closure in the declared frame}
+\label{sec:v5-r184-op1-restdefekt}
+
+\paragraph{Purpose.}
+Test H669 follows the author's question of 27 December 2026 (``can we close OP1 locally?''). OP1 = Issue \#10.
+Template: the r59 local closure of OP5 (``under the declared null-register assumptions no open class remains — locally
+closed in the declared framework, open only at the boundary to the full integration''). Question: within the declared
+frame (M, plus Horizon via V1 for H105), counting rule S2 with reading C1 and readout \(\gamma_L=\gamma_M/\gamma_T\), do all
+27 register rows follow from the dependency chain rooted in the model state — and which assumptions remain set (residual
+defects)? No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r184 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r184.1: Question and criteria (H669)}
+\label{subsec:v5-r184-h669}
+
+\paragraph{Test H669 / v5-r184.1 (k944; folder \texttt{notes/\allowbreak research/\allowbreak op1\_restdefekt\_h669/}; advance note commit e6beeb66, addendum 6300a96f before the second run; 27 December 2026). Partly blind: register, Seed list, H667/H668 findings and the r59 template are on hand; the frame ``Horizon'' (H105/V1) was seen after the first run and recorded in the addendum — that point is not blind.}
+Source: \texttt{qam/recipes/data/register\_v5\_16\_0.json} (27 entries, 15 dependency blocks, 21 model-state inputs).
+\emph{a (chain completeness).} Every entry's \texttt{depends\_on} resolves to a dependency block; every block has
+frame/derived/set/measured/post\_hoc; every model-state entry has kind/class/source. \emph{b (residual-defect
+inventory).} Classify the 21 model-state inputs: \(\beta\)-chain (computed from the counting postulate) vs.\ standalone
+\emph{set} vs.\ measured vs.\ derived; every set item must carry a source. \emph{c (\(\beta\) consistency).}
+\(|\beta_{\rm register}-\beta_{\rm pair}(\mathrm{H668})|<10^{-9}\); \(|\beta_{Z1}-\beta_{\rm pair}|\le5\cdot10^{-8}\).
+\emph{d.} All dependency frames declared (M, plus Horizon via V1).
+
+\subsection*{v5-r184.2: Results}
+\label{subsec:v5-r184-results}
+
+\emph{a: fulfilled.} 27/27 entries resolve, 0 dangling references; 15/15 blocks complete; 21/21 model-state entries carry
+kind/class/source. \emph{b: fulfilled.} Classes: 1 \(\beta\)-chain (S2 \(\to\) \(\beta_{\mathrm{sym}},\gamma_L,\gamma_M,\gamma_T,\gamma_P\)),
+13 standalone set, 3 measured, 4 derived-other; 44 set items across the dependency blocks; every set item traceable to a
+source. Residual defects (the 13 set assumptions): \(K=2/3\) (postulate J), Brannen form + H99 sector assignment,
+\(\hat N\) real (Re sector), one-field mixing + circulant/tree level, \(\theta_{12}\) correction from \(G_{\rm anti}\) only,
+dictionary copy\(\leftrightarrow\)edge, copy\(=\)generation, share \(2/3\) (masses \(o_k\), currents \(c_k=(2/3)o_k\)),
+sign bit \(\mathrm{S\text{-}\hat A}\),
+axis convention F, placeholders CT-001/002/004 + S1 + V1, Seed list (6/1/8) as bookkeeping. \emph{c: fulfilled.}
+\(|\beta_{\rm register}-\beta_{\rm pair}|=2.547\cdot10^{-11}<10^{-9}\) (same counting chain); \(|\beta_{Z1}-\beta_{\rm pair}|=4.097\cdot10^{-8}\le5\cdot10^{-8}\)
+(register rounding floor). \emph{d: fulfilled.} Frames \(\{\mathrm{M},\mathrm{Horizon}\}\); Horizon only in H105 via V1.
+
+\subsection*{v5-r184.3: Controls}
+\label{subsec:v5-r184-controls}
+
+Python (json): 8 PASS, 0 FAIL. Independent cross-check \texttt{k944b} (own JSON evaluation): 6/6 compared values within
+tolerance (\texttt{vergleich.json}). Addendum before the second run documented the frame set \(\{\mathrm{M},\mathrm{Horizon}\}\);
+that point of the run is not blind (disclosed). Frame: bookkeeping inventory, no computational frame; frame labels checked
+for declaredness only. QAM receipt of H669: cross-check executed, receipt \texttt{a794606d94a9d1d1}, status
+\texttt{continue}. Verdict: \textbf{trägt teilweise}.
+
+\subsection*{v5-r184.4: What follows and what does not}
+\label{subsec:v5-r184-follows}
+
+Within the declared frame — M (plus Horizon via V1 for H105), counting rule S2 with reading C1, readout
+\(\gamma_L=\gamma_M/\gamma_T\) — every one of the 27 register rows follows from the dependency chain rooted in the model
+state; \(\beta_{\mathrm{sym}}\) is the counting value there (consistent with H668 to \(2.5\cdot10^{-11}\) against the
+register-computed value, \(4.1\cdot10^{-8}\) against the 7-digit Z1 rounding). Hence OP1 is \textbf{locally closed in the
+r59 sense}: no open class remains inside the declared frame; the residual defects are exactly the 13 listed set
+assumptions, all with sources. \textbf{Globally open} remains the derivation of \(\beta_{\mathrm{sym}}\) from the cascade
+dynamics beyond register precision; the H666 closing condition (no exact vanishing almost everywhere) is carried along.
+Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind (Horizon/V1 point not blind);
+no person has checked. OP1 to OP5, C5 and C6/T2 are not represented as closed — the local closure is a statement about the
+declared frame only; no open problem is closed globally.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

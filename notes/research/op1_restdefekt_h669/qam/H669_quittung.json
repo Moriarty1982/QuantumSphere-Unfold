@@ -1,0 +1,175 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "5f6ef3d17682a114ffe3ca1c30c1c928afad56bd7c5c7fca4dfc88c06efbf7f39125afba3a00012cd6212ef43336854b96ae2cdc7cccbc35e7e2eb12112e5fc2",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H669",
+  "files": [
+   {
+    "path": "notes/research/op1_restdefekt_h669/Ergebnis_H669_OP1_Restdefekt.md",
+    "role": "ergebnis",
+    "sha256": "daef25c6201bb915db684d14b56654b0fdd2a2c6ab1e859f4ee388704b0db3e1",
+    "found": "daef25c6201bb915db684d14b56654b0fdd2a2c6ab1e859f4ee388704b0db3e1"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944_daten.json",
+    "role": "output",
+    "sha256": "572e2e58e18b9c8c016d0e099b486d485554435060b7d5d51e985f4f6d010176",
+    "found": "572e2e58e18b9c8c016d0e099b486d485554435060b7d5d51e985f4f6d010176"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944_op1_restdefekt.py",
+    "role": "script",
+    "sha256": "7ffde52bedd1191f5e328943745454349437715ed4b629ab0ad8566c3026a822",
+    "found": "7ffde52bedd1191f5e328943745454349437715ed4b629ab0ad8566c3026a822"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+    "role": "output",
+    "sha256": "06aaaa4e09da13aeda46c332483cfe7136b595d96149303f4dfbc8facfba05e3",
+    "found": "06aaaa4e09da13aeda46c332483cfe7136b595d96149303f4dfbc8facfba05e3"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "f094281cf9dccf9d144e7d9b445067b18a86022157c52474c6179762cbe437f1",
+    "found": "f094281cf9dccf9d144e7d9b445067b18a86022157c52474c6179762cbe437f1"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "89a0f43f64f4c3922a2e30d19459a814e7841e1d5737b3628f467dae2732daed",
+    "found": "89a0f43f64f4c3922a2e30d19459a814e7841e1d5737b3628f467dae2732daed"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/vergleich.json",
+    "role": "output",
+    "sha256": "9e4063afad8e4fc23d3e95de7afa91cd7c56e3e936181babefb49ac7ffe8d368",
+    "found": "9e4063afad8e4fc23d3e95de7afa91cd7c56e3e936181babefb49ac7ffe8d368"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/Vorab_H669_OP1_Restdefekt.md",
+    "role": "vorab",
+    "sha256": "522fbe5b22b59a72bd2c33f0a098a245c923e6ade75fb34ed7fb0cf6630747ee",
+    "found": "522fbe5b22b59a72bd2c33f0a098a245c923e6ade75fb34ed7fb0cf6630747ee"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH669OP1Restdefekt.md (Commit e6beeb66, Nachtrag 6300a96f vor dem zweiten Lauf). Skript k944op1restdefekt.py, Ausgabe k944out.txt + k944daten.json; unabhängige Gegenprobe k944bgegenprobe.py, k944bout.txt; vergleich.json 6 Werte in Toleranz. Status: H669a–d nach Wortlaut erfüllt — Urteil: trägt teilweise (OP1 lokal geschlossen im erklärten Rahmen; global offen).",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/op1_restdefekt_h669/Ergebnis_H669_OP1_Restdefekt.md",
+   "blind": "partial",
+   "not_blind": [
+    "Register v5.16.0",
+    "Seed-Liste",
+    "H667/H668-Befunde",
+    "r59-OP5-Template lagen vor",
+    "Frame Horizon (H105/V1) im ersten Lauf nachträglich gesehen — Nachtrag in der Vorab-Notiz vor dem zweiten Lauf",
+    "dieser Punkt nicht blind"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "n_entries",
+    "rel": "0",
+    "abs": "0",
+    "main": "27",
+    "cross": "27",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_dependencies",
+    "rel": "0",
+    "abs": "0",
+    "main": "15",
+    "cross": "15",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_model_state",
+    "rel": "0",
+    "abs": "0",
+    "main": "21",
+    "cross": "21",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_set_standalone",
+    "rel": "0",
+    "abs": "0",
+    "main": "13",
+    "cross": "13",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_register_pair",
+    "rel": "0.000001",
+    "abs": "0",
+    "main": "2.547096e-11",
+    "cross": "2.547096e-11",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "set_total_in_deps",
+    "rel": "0",
+    "abs": "0",
+    "main": "44",
+    "cross": "44",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_restdefekt_h669/Ergebnis_H669_OP1_Restdefekt.md": null,
+    "notes/research/op1_restdefekt_h669/k944_daten.json": null,
+    "notes/research/op1_restdefekt_h669/k944_op1_restdefekt.py": "6300a96f",
+    "notes/research/op1_restdefekt_h669/k944_out.txt": null,
+    "notes/research/op1_restdefekt_h669/k944b_gegenprobe.py": null,
+    "notes/research/op1_restdefekt_h669/k944b_out.txt": null,
+    "notes/research/op1_restdefekt_h669/vergleich.json": null,
+    "notes/research/op1_restdefekt_h669/Vorab_H669_OP1_Restdefekt.md": "e6beeb66"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "a794606d94a9d1d11deb5ec6fff2c9ee6b581c6121290d9106a0d9a1cfe0c957ee2cd08fdb76a47ec9bf9c200c89467ddb9be4b222c7321c3858454e5e980d1e"
+}

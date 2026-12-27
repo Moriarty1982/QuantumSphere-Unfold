@@ -84,7 +84,7 @@ d_c = abs(beta_reg - beta_pair)
 d_Z1 = abs(beta_Z1 - beta_pair)
 P(f"beta_register(computed) = {beta_reg:.13f}")
 P(f"beta_pair(H668/k943)     = {beta_pair:.20f}")
-P(f"|diff| = {d_c:.3e}   |beta_Z1 - beta_pair| = {d_Z1:.3e}")
+P(f"|diff| = {d_c:.6e}   |beta_Z1 - beta_pair| = {d_Z1:.6e}")
 chk("c.1 |beta_register - beta_pair| < 1e-9 (dieselbe Zaehlkette)", d_c < 1e-9)
 chk("c.2 |beta_Z1(7 Stellen) - beta_pair| <= 5e-8 (Register-Rundungsgrenze)", d_Z1 <= 5e-8)
 
