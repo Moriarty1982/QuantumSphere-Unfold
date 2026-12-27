@@ -1,0 +1,172 @@
+{
+ "id": "htest_h678",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H678",
+  "files": [
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/Ergebnis_H678_Phasen_Overlap.md",
+    "role": "ergebnis",
+    "sha256": "68e7f812163dbdb917f2c755cf379d1017365c264ef5a6277166750d395404ff"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953_daten.json",
+    "role": "output",
+    "sha256": "77c0e027f41c972d273b7aec32976e66c6644a5beec672bb5f3f64f059604b43"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953_op1_phasen_overlap.py",
+    "role": "script",
+    "sha256": "1678b880fd40645030d059863b9c5596eeeb7379ac44be5a302ac085f756639a"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+    "role": "output",
+    "sha256": "28a22a9d79b57022bc870e399c3696d0e6b2dfd34be46f9a027f65dc5b0435ee"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "df26226908c8874592b68fa0fc171400106ea157382af021060148cc471189c5"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "4366fa2bbd8e163c83b96def710657996c1e2114f84a8f318da560ffe4542063"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/vergleich.json",
+    "role": "output",
+    "sha256": "34dc1813e4f8361d391d53996da67b67de2e87e2d90af77ac9d77fb072438061"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/Vorab_H678_Phasen_Overlap.md",
+    "role": "vorab",
+    "sha256": "59ef0950328a947c65049e877f0496e579b9a43860b359e03d48e6486a6bca8e"
+   }
+  ],
+  "compare": [
+   {
+    "name": "min_R1b",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "min_R1b\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "min_R1b\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.0836584006296995e-10,
+    "abs": 3.668399717244279e-15
+   },
+   {
+    "name": "min_R2",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "min_R2\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "min_R2\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.0886853688457987e-10,
+    "abs": 3.668399717244279e-15
+   },
+   {
+    "name": "min_R3",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "min_R3\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "min_R3\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.6099398182548664e-14,
+    "abs": 4.446332990599126e-15
+   },
+   {
+    "name": "H678a_hits",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "H678a_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "H678a_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "z_tau_ref",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "z_tau\\(beta_sym\\)\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "z_tau\\(beta_sym\\)\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 5.555800068202524e-11,
+    "abs": 1.260251912834852e-10
+   },
+   {
+    "name": "r_star_n2",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "n=2: r\\* = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "r_star\\(2\\) = ([0-9.eE+-]+)"
+    },
+    "rel": 2.4851788920938815e-15,
+    "abs": 4.455332990599126e-16
+   },
+   {
+    "name": "r_star_n3",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "n=3: r\\* = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "r_star\\(3\\) = ([0-9.eE+-]+)"
+    },
+    "rel": 1.5474970129580049e-15,
+    "abs": 1.1213332476497815e-16
+   },
+   {
+    "name": "r_star_n4",
+    "main": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+     "pattern": "n=4: r\\* = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+     "pattern": "r_star\\(4\\) = ([0-9.eE+-]+)"
+    },
+    "rel": 3.5394860275412304e-15,
+    "abs": 3.899666366774236e-16
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_phasen_overlap_h678/Ergebnis_H678_Phasen_Overlap.md": null,
+    "notes/research/op1_phasen_overlap_h678/k953_daten.json": null,
+    "notes/research/op1_phasen_overlap_h678/k953_op1_phasen_overlap.py": null,
+    "notes/research/op1_phasen_overlap_h678/k953_out.txt": null,
+    "notes/research/op1_phasen_overlap_h678/k953b_gegenprobe.py": null,
+    "notes/research/op1_phasen_overlap_h678/k953b_out.txt": null,
+    "notes/research/op1_phasen_overlap_h678/vergleich.json": null,
+    "notes/research/op1_phasen_overlap_h678/Vorab_H678_Phasen_Overlap.md": "316de0a3"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
