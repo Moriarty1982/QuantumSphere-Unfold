@@ -1,0 +1,35 @@
+== K0: r23.4(a) Reproduktion (alpha=pi/6) ==
+  theta=  1.0  b_inf=0.000609  (erwartet ~0.0006)
+  theta= 30.0  b_inf=0.400000  (erwartet ~0.4)
+  theta= 60.0  b_inf=0.857143  (erwartet ~0.86)
+  theta= 89.9  b_inf=0.999998  (erwartet ~1.0)
+  Hopf: b_inf = 0.500000000000000 (erwartet 0.5)
+  H671-Repro: min|artanh(b_inf)-beta_sym| an ausgezeichnetem theta, alpha=pi/6 = 9.949667e-05 bei hopf (H671: 9,946e-5 am Hopf-Punkt)
+K0 PASS=True
+== H679a: direkt, ausgezeichnete (theta, alpha) x R1-R6 x Ziele ==
+H679a hits = 0
+== H679b: invers 2D + 2D-Gitter min|d| ==
+H679b theta*-Treffer an ausgezeichnetem Winkel = 0
+  2D-min R1_beta_sym: |d| = 6.097773e-08 bei theta=0.438645 alpha=0.305127
+  2D-min R2_beta_sym: |d| = 1.338975e-07 bei theta=0.945227 alpha=1.143932
+  2D-min R3_beta_sym: |d| = 1.163973e-07 bei theta=1.224043 alpha=0.999419
+  2D-min R4_eta: |d| = 8.734145e-08 bei theta=0.438645 alpha=0.305127
+  2D-min R5_gamma_L: |d| = 2.750452e-07 bei theta=0.438645 alpha=0.305127
+  2D-min R6_beta_sym: |d| = 1.078948e-07 bei theta=0.939729 alpha=1.315149
+== H679c: gamma_Attractor vs gamma_L, eta_Attractor vs eta_M ==
+  min|gamma_A - gamma_L| = 2.750452e-07 bei theta=0.438645 alpha=0.305127
+  min|eta_A - eta_M|     = 8.734145e-08 bei theta=0.438645 alpha=0.305127
+== K1: 0 Treffer auf 16 nonzero Register-Werte (Sample 120000 Readouts), erwartet ~3.84e+00 ==
+== key values ==
+H679a_hits = 0
+H679b_theta_hits = 0
+min2d_R1_beta_sym = 6.097773441737786e-08
+min2d_R2_beta_sym = 1.3389752695491808e-07
+min2d_R3_beta_sym = 1.163973050166689e-07
+min2d_R4_eta = 8.734145495736811e-08
+min2d_R5_gamma_L = 2.750451963962064e-07
+min2d_R6_beta_sym = 1.0789475735073495e-07
+min_gamma = 2.750451963962064e-07
+min_eta = 8.734145495736811e-08
+K1_hits = 0
+K0_pass = True

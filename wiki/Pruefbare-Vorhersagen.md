@@ -376,3 +376,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 27.12.2026, v5-r193.** H678 (k953) als Runde v5-r193 im Companion: keine neue registrierte Vorhersage (widerlegt, teilweise blind — phasenverschobener Ueberlapp 2-4 Wurzeln im m_tau-Korridor erreicht beta_sym nicht: 0 Treffer bei 5e-8, naechster Abstand 1,76e-5 an der Kante). OP1 bleibt global offen (lokal geschlossen im erklaerten Rahmen, v5-r184); Seed-Liste und Register v5.16.0 unveraendert.
+
+
+**Nachtrag vom 27.12.2026, v5-r194.** H679 (k954) als Runde v5-r194 im Companion: keine neue registrierte Vorhersage (widerlegt, teilweise blind — Kaskaden-Attraktor erreicht γ_L/β_sym nicht an ausgezeichnetem (θ,α): 0 Treffer, 2D-Min 6,1e-8 an nicht ausgezeichnetem Winkel). OP1 bleibt global offen (lokal geschlossen im erklärten Rahmen, v5-r184); Seed-Liste und Register v5.16.0 unverändert.

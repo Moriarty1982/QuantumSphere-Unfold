@@ -2312,3 +2312,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H678 (OP1, Issue #10: phasenverschobener Ueberlapp von Wurzeln im m_tau-Korridor, Autor-Idee): getestet in Companion-Runde v5-r193 (Vorab 316de0a3, teilweise blind), Urteil widerlegt:** 0 Treffer bei 5e-8 — auch phasenverschoben erreicht der Ueberlapp beta_sym nicht (naechster Abstand 1,76e-5 an der Korridor-Kante, z_tau = +2,27sigma; r*(2/3/4) ausserhalb des Korridors). OP1 lokal geschlossen im erklaerten Rahmen (v5-r184), global offen — kein OP wird global als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unveraendert.
+
+
+**27.12.2026, H679 (OP1, Issue #10: Kaskaden-Attraktor 2D in gamma_L-/eta_M-Lesart, Kandidat 1 von 3): getestet in Companion-Runde v5-r194 (Vorab 4bc80d62, teilweise blind), Urteil widerlegt:** 0 Treffer an ausgezeichnetem (θ,α) — 2D-Min R1 = 6,1e-8 und min|γ_A−γ_L| = 2,75e-7 liegen an nicht ausgezeichnetem (θ=0,4386, α=0,3051); invers 0 θ*-Treffer. OP1 lokal geschlossen im erklärten Rahmen (v5-r184), global offen — kein OP wird global als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
