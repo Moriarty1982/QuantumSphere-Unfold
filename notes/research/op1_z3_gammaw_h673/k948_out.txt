@@ -1,0 +1,34 @@
+gamma_T = 0.12738402314094803287
+beta_W = ln3/2 = 0.5493061443340548457
+gamma_L(beta_Z) = 1.8646997647242136672
+gamma_L(beta_W) = 1.8642512749525117758
+gamma_Z = 0.23753295798054958616
+gamma_W = 0.23747582754909263393
+x_W = gamma_W/6 = 0.039579304591515438989
+x_Z = gamma_Z/6 = 0.039588826330091597694
+gstar = 6*Z3 = 0.2374640442
+d_W = |Z3 - x_W|/sigma_phi(1.6e-6) = 1.227432197
+d_W sekundaer (7.8e-7) = 2.517809635
+d_Z = |Z3 - x_Z|/sigma_phi = 7.178518807  (H670: 7,1785)
+== K0 ==
+S(gamma_L(beta_Z)) - 1 = -1.2094777e-10
+S(gamma_L(beta_W)) - 1 = 0.00047247814  (H633: ~4,7e-4 Verletzung)
+K0 PASS=True
+H673a: d_W=1.2274322 <= 3 -> True
+H673b: gamma_W im Register: nein; |S-1| = 0.000472478 > 1e-9 -> b erfuellt: False
+== K1 Zufallskontrolle ==
+p2 (|z|<=2) = 0.000450 (erwartet ~0.000640)
+p_obs (|z|<=d_W=1.2274) = 0.000250 (erwartet ~0.000393)
+8er-Mehrfachtest: 8*p2 = 0.003600, 8*p_obs = 0.002000
+== key values ==
+gamma_W = 0.23747582754909263393
+x_W = 0.039579304591515438989
+d_W = 1.22743219714937
+d_W_sek = 2.51780963517819
+d_Z = 7.17851880724856
+S_W_minus_1 = 0.0004724781415163
+H673a_hit = 1
+H673b_hit = 0
+K1_p2 = 0.00045
+K1_p_obs = 0.00025
+K1_pobs_x8 = 0.002
