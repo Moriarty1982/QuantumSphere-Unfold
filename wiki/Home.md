@@ -22,18 +22,20 @@ die Veröffentlichung schließt keine offenen physikalischen Probleme.
 - **[Forschungslinie](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungslinie):** was die Runden seit v4.8.0 ergeben haben, nach Themen.
 - **[Vorhersagen und Tests](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Vorhersagen-und-Tests):** alle vorab festgelegten Tests mit Ergebnis und die offenen Vorhersagen.
 - **[Offene Probleme](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Offene-Probleme):** OP1–OP5, C4–C6 und woran die Arbeit derzeit hängt.
+- **[Prüfbare Vorhersagen](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Pruefbare-Vorhersagen):** die registrierten Vorhersagen nach Experiment, mit Abhängigkeiten.
 - **[Schritt für Schritt durch das Dokument](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Dokumentfuehrer):** ein gemeinsamer Leseweg für Menschen und LLMs: acht verständliche Lernstationen mit gesetzten Formeln, Rechenbeispiel und gesonderten Anmerkungen zur Quellenprüfung.
 - **[English reader entry](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/English):** English guide and worked example; Deutsch bleibt die redaktionelle Hauptfassung.
 - [Leseweg](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Leseweg): Wo anfangen und welche Quellen anschließend lesen?
 - [Versionen und Quellen](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Versionen-und-Quellen): Veröffentlichung, Arbeitsstand und historische Unterlagen unterscheiden.
 - [Forschungsstand](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Forschungsstand): Bedingte Ergebnisse, jüngste Korrekturen und offene Pflichten.
+- **[QAM: Buchführungsprüfung](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/QAM):** QAM/MML/MMA-Werkzeuge, Quittungen und Beispielprogramme (QAM, MMA, MML 2).
 - [Begriffe](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Begriffe): Readouts, Guards, Residuen und QAM/MML/MMA.
 - [Hinweise für LLMs](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Hinweise-fuer-LLMs): Quellengebundene Antworten und Versionsdisziplin.
 - [Wiki-Pflege](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Wiki-Pflege): Wie diese Übersicht aktualisiert wird.
 
 ## Veröffentlichung und Reichweite
 
-[Zenodo v4.9.0](https://zenodo.org/records/23534954) · [Version DOI](https://doi.org/10.5281/zenodo.23534954) · [Concept DOI](https://doi.org/10.5281/zenodo.19210728) · [Repository](https://github.com/Moriarty1982/QuantumSphere-Unfold)
+[Zenodo v5.17.0 (Record 25666594)](https://zenodo.org/records/25666594) · [Version DOI](https://doi.org/10.5281/zenodo.25666594) · [Concept DOI](https://doi.org/10.5281/zenodo.19210728) · [Repository](https://github.com/Moriarty1982/QuantumSphere-Unfold) · ältere Veröffentlichung z. B. [v4.9.0](https://zenodo.org/records/23534954)
 
 Der Companion beansprucht laut Repository-README keinen peer-reviewten Beweis globaler physikalischer Closure, globaler All-Readout-Terminalität, der Riemannschen Vermutung oder einer globalen QFT/GR-Vereinigung. Bedingte Sätze, endliche Rechnungen, deklarative Prüfungen und physikalische Identifikation sind getrennt zu beurteilen.
 
