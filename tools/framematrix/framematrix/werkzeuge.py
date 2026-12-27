@@ -121,6 +121,11 @@ registriere(Werkzeug("kern_pfad_e8", "Pfad durch den Kern (e₈)", "M",
                      {"Rate des e₈-Wegs": "rate", "Wirkung des Wegs": "skalar"},
                      "offen", belege=("Erkundung flache Frames 60–66", "H497"),
                      offen=("Pfad aus R, M, T getrennt rechnen; Transport M → T über J_B oder D_MT (Holonomie)",)))
+registriere(Werkzeug("kaskaden_attraktor_r282c", "Kaskaden-Attraktor (offenes System mit Tachyon-Reservoir)", "R",
+                     {"|b|∞": "skalar"},
+                     "offen (H671)", belege=("r28.2(c)", "r23.4(a)"),
+                     hinweis="|b|∞ = sin²θ/(1−cos²θ·cos 2α); offenes System zwischen P und R; Ablesung als β = |b|∞ ist M-Lesart; α = π/6 wie r23.4(a)",
+                     offen=("α festgesetzt auf π/6 (r23.4(a)); θ variiert im Test",)))
 # --- Thermik ----------------------------------------------------------------
 registriere(Werkzeug("zustandssumme", "Zustandssumme Z = Tr e^{−H/kT}", "R",
                      {"Entropie": "skalar", "Temperatur": "temperatur"},
