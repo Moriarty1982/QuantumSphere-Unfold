@@ -2315,3 +2315,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H679 (OP1, Issue #10: Kaskaden-Attraktor 2D in gamma_L-/eta_M-Lesart, Kandidat 1 von 3): getestet in Companion-Runde v5-r194 (Vorab 4bc80d62, teilweise blind), Urteil widerlegt:** 0 Treffer an ausgezeichnetem (θ,α) — 2D-Min R1 = 6,1e-8 und min|γ_A−γ_L| = 2,75e-7 liegen an nicht ausgezeichnetem (θ=0,4386, α=0,3051); invers 0 θ*-Treffer. OP1 lokal geschlossen im erklärten Rahmen (v5-r184), global offen — kein OP wird global als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H680 (OP1, Issue #10: beta_sym = Zaehlwert beta_pair auf volle Praezision, Kandidat 2 von 3): getestet in Companion-Runde v5-r195 (Vorab 2b004a42, teilweise blind), Urteil traegt:** |β_pair − β_sym_voll| = 2,55e-11 ≤ 5e-8 — die Zählregel (DL/M Gewicht 2, Fläche √(j(j+1)); ABCK j=½) liefert β_sym = 0,5494056410 auf 2,5e-11 (γ_L auf 9,4e-12 gegen r67); spezifisch für die Seed-Wahl (Varianten ≥ 0,03 daneben). OP1 bleibt lokal geschlossen im erklärten Rahmen (v5-r184) — kein OP wird global als geschlossen dargestellt; die globale Herleitungskette ist jetzt dokumentiert. Seed-Liste gleich, Register v5.16.0 unverändert.
