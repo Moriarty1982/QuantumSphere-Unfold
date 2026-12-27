@@ -27,7 +27,6 @@ jobs:
       - name: Wiki auf Release-Stand pruefen
         run: python tools/wiki_release_sync.py --check
 
-      - name: OP-Issues auf Forschungsstand pruefen
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python tools/issue_sync.py --check
+      # issue_sync --check laeuft bewusst nicht hier: Auf Research-PRs ist das Wiki
+      # genau um die neue Runde voraus, bis issue-sync.yml nach dem Merge postet.
+      # Verifikation nach dem Posten steht in issue-sync.yml (apply + check).
