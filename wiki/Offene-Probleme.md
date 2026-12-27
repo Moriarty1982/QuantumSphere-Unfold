@@ -2321,3 +2321,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H681 (OP1, Issue #10: gemeinsames Massen-chi2-Optimum, Kandidat 3 von 3): getestet in Companion-Runde v5-r196 (Vorab 34f0cc54, teilweise blind), Urteil widerlegt:** β* = 0,5492775 liegt 1,28e-4 von β_sym entfernt (χ²_min = 0,825, χ²(β_sym) = 5,163, Δχ² = 4,34 — knapp außerhalb 2σ); argmin|z_W| = 0,5494295, argmin|z_τ| = 0,5492575. OP1 lokal geschlossen im erklärten Rahmen (v5-r184), global offen — kein OP wird global als geschlossen dargestellt; H680-Kette β_sym = β_pair(γ_M/γ_T) bleibt dokumentiert. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H682 (OP1, Issue #10: Robustheit der H680-Kette beta_pair = beta_sym, H680-Folge): getestet in Companion-Runde v5-r197 (Vorab 62956da3, teilweise blind), Urteil traegt:** NJ-Limes β_pair(∞) = β_sym_voll auf 2,55e-11 (ab NJ=50 konvergiert); δ*_area = 1,21e-7, δ*_w = 4,75e-7 — Trefferfenster eng, aber zentriert auf Gewicht 2 + Fläche √(j(j+1)). OP1 lokal geschlossen im erklärten Rahmen (v5-r184), globale Kette störungsquantifiziert dokumentiert — kein OP wird global als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
