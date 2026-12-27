@@ -1,0 +1,140 @@
+{
+ "id": "htest_h669",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H669",
+  "files": [
+   {
+    "path": "notes/research/op1_restdefekt_h669/Ergebnis_H669_OP1_Restdefekt.md",
+    "role": "ergebnis",
+    "sha256": "daef25c6201bb915db684d14b56654b0fdd2a2c6ab1e859f4ee388704b0db3e1"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944_daten.json",
+    "role": "output",
+    "sha256": "572e2e58e18b9c8c016d0e099b486d485554435060b7d5d51e985f4f6d010176"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944_op1_restdefekt.py",
+    "role": "script",
+    "sha256": "7ffde52bedd1191f5e328943745454349437715ed4b629ab0ad8566c3026a822"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+    "role": "output",
+    "sha256": "06aaaa4e09da13aeda46c332483cfe7136b595d96149303f4dfbc8facfba05e3"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "f094281cf9dccf9d144e7d9b445067b18a86022157c52474c6179762cbe437f1"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "89a0f43f64f4c3922a2e30d19459a814e7841e1d5737b3628f467dae2732daed"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/vergleich.json",
+    "role": "output",
+    "sha256": "9e4063afad8e4fc23d3e95de7afa91cd7c56e3e936181babefb49ac7ffe8d368"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_h669/Vorab_H669_OP1_Restdefekt.md",
+    "role": "vorab",
+    "sha256": "522fbe5b22b59a72bd2c33f0a098a245c923e6ade75fb34ed7fb0cf6630747ee"
+   }
+  ],
+  "compare": [
+   {
+    "name": "n_entries",
+    "main": {
+     "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+     "pattern": "(?m)^entries=([0-9]+) dependencies"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+     "pattern": "(?m)^n_entries = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "n_dependencies",
+    "main": {
+     "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+     "pattern": "(?m)^entries=[0-9]+ dependencies=([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+     "pattern": "(?m)^n_dependencies = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "n_model_state",
+    "main": {
+     "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+     "pattern": "(?m)model_state=([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+     "pattern": "(?m)^n_model_state = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "n_set_standalone",
+    "main": {
+     "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+     "pattern": "(?m)'set_standalone': ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+     "pattern": "(?m)^n_set_standalone = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "diff_register_pair",
+    "main": {
+     "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+     "pattern": "(?m)^\\|diff\\| = ([0-9.e-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+     "pattern": "(?m)^diff_register_pair = ([0-9.e-]+)"
+    },
+    "rel": "1e-6"
+   },
+   {
+    "name": "set_total_in_deps",
+    "main": {
+     "path": "notes/research/op1_restdefekt_h669/k944_out.txt",
+     "pattern": "(?m)^set-Eintraege in den 15 dependency blocks gesamt: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_h669/k944b_out.txt",
+     "pattern": "(?m)^set_total_in_deps = ([0-9]+)"
+    },
+    "rel": "0"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_restdefekt_h669/Ergebnis_H669_OP1_Restdefekt.md": null,
+    "notes/research/op1_restdefekt_h669/k944_daten.json": null,
+    "notes/research/op1_restdefekt_h669/k944_op1_restdefekt.py": "6300a96f",
+    "notes/research/op1_restdefekt_h669/k944_out.txt": null,
+    "notes/research/op1_restdefekt_h669/k944b_gegenprobe.py": null,
+    "notes/research/op1_restdefekt_h669/k944b_out.txt": null,
+    "notes/research/op1_restdefekt_h669/vergleich.json": null,
+    "notes/research/op1_restdefekt_h669/Vorab_H669_OP1_Restdefekt.md": "e6beeb66"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

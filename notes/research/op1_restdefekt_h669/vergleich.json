@@ -1,0 +1,38 @@
+[
+ {
+  "name": "n_entries",
+  "main": {"path": "k944_out.txt", "pattern": "(?m)^entries=([0-9]+) dependencies"},
+  "cross": {"path": "k944b_out.txt", "pattern": "(?m)^n_entries = ([0-9]+)"},
+  "rel": "0"
+ },
+ {
+  "name": "n_dependencies",
+  "main": {"path": "k944_out.txt", "pattern": "(?m)^entries=[0-9]+ dependencies=([0-9]+)"},
+  "cross": {"path": "k944b_out.txt", "pattern": "(?m)^n_dependencies = ([0-9]+)"},
+  "rel": "0"
+ },
+ {
+  "name": "n_model_state",
+  "main": {"path": "k944_out.txt", "pattern": "(?m)model_state=([0-9]+)"},
+  "cross": {"path": "k944b_out.txt", "pattern": "(?m)^n_model_state = ([0-9]+)"},
+  "rel": "0"
+ },
+ {
+  "name": "n_set_standalone",
+  "main": {"path": "k944_out.txt", "pattern": "(?m)'set_standalone': ([0-9]+)"},
+  "cross": {"path": "k944b_out.txt", "pattern": "(?m)^n_set_standalone = ([0-9]+)"},
+  "rel": "0"
+ },
+ {
+  "name": "diff_register_pair",
+  "main": {"path": "k944_out.txt", "pattern": "(?m)^\\|diff\\| = ([0-9.e-]+)"},
+  "cross": {"path": "k944b_out.txt", "pattern": "(?m)^diff_register_pair = ([0-9.e-]+)"},
+  "rel": "1e-6"
+ },
+ {
+  "name": "set_total_in_deps",
+  "main": {"path": "k944_out.txt", "pattern": "(?m)^set-Eintraege in den 15 dependency blocks gesamt: ([0-9]+)"},
+  "cross": {"path": "k944b_out.txt", "pattern": "(?m)^set_total_in_deps = ([0-9]+)"},
+  "rel": "0"
+ }
+]

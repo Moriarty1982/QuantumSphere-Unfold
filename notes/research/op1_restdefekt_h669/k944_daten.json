@@ -1,0 +1,73 @@
+{
+ "test": "H669",
+ "k": "k944",
+ "n_entries": 27,
+ "n_dependencies": 15,
+ "n_model_state": 21,
+ "dangling": [],
+ "classes": {
+  "derived_from_counting": 1,
+  "set_standalone": 13,
+  "measured": 3,
+  "derived_other": 4
+ },
+ "restdefekte": [
+  "counting rule (weight 2 per spin, Casimir area, one bit for T)",
+  "equal standing of the frames J, hence K=2/3",
+  "Brannen form in both lepton sectors, H99 sector assignment",
+  "N-hat real in the Re sector",
+  "one-field form of the mixing",
+  "theta_12 correction only from the plane G_anti (purely Z_3-charged, antisymmetri",
+  "dictionary copy k <-> edge opposite site k",
+  "copy = generation",
+  "share 2/3: masses see the overlap o_k, currents the share c_k=(2/3)o_k",
+  "sign bit: orientation of the copy currents relative to the Brannen phase of the ",
+  "axis of Convention F (left open in r70.2)",
+  "placeholders CT-001, CT-002 (H102), CT-004 (H15, H46, H96)",
+  "seed list (6 numbers, 1 bit, 8 structural settings)"
+ ],
+ "beta_register": 0.549405641,
+ "beta_pair_H668": 0.549405640974529,
+ "beta_Z1": 0.5494056,
+ "diff_register_pair": 2.5470958675555266e-11,
+ "diff_Z1_pair": 4.097452899198828e-08,
+ "frames": [
+  "Horizon",
+  "M"
+ ],
+ "set_total_in_deps": 44,
+ "chk": [
+  [
+   "a.1 27/27 entries, depends_on loest sich auf",
+   true
+  ],
+  [
+   "a.2 15/15 dependency blocks vollstaendig",
+   true
+  ],
+  [
+   "a.3 21/21 model_state mit kind+class+source",
+   true
+  ],
+  [
+   "b.1 jeder set-Eintrag hat source (rueckverfolgbar)",
+   true
+  ],
+  [
+   "b.2 Restdefekt-Liste nicht leer und vollstaendig reportet",
+   true
+  ],
+  [
+   "c.1 |beta_register - beta_pair| < 1e-9 (dieselbe Zaehlkette)",
+   true
+  ],
+  [
+   "c.2 |beta_Z1(7 Stellen) - beta_pair| <= 5e-8 (Register-Rundungsgrenze)",
+   true
+  ],
+  [
+   "d.1 alle dependency frames deklariert (M/Horizon, Horizon via V1 dokumentiert)",
+   true
+  ]
+ ]
+}
