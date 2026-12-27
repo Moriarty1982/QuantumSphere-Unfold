@@ -67,6 +67,7 @@ nicht gibt. Format je Zeile: `Pfad` – Zweck. Start: Befehl (aus der Repo-Wurze
 - `notes/anleitungen/zenodo-release-uebergabe.md` – Release-Vorbereitung an ein LLM übergeben.
 - `notes/anleitungen/paper-release.md` – eigenständige Papers als eigene Zenodo-Records.
 - `tools/release_check.py` – Release-Vollständigkeit, Links und dieses Menü prüfen. Start: `python tools/release_check.py`.
+- `tools/wiki_release_sync.py` – Wiki-Abgleich mit dem Release-Stand: `--check` ist CI-Gate vor jeder Veröffentlichung (Baseline-Seiten, Release-Blöcke, Wiki-Pflege, Sidebar, Links, Guard-Regel), `--apply` aktualisiert die mechanischen Felder. Start: `python tools/wiki_release_sync.py --check`.
 - `tools/paper_release.py` – Release-Pipeline der Einzelpapers. Start: `python tools/paper_release.py --help`.
 - `tools/zenodo_publish.py` – Zenodo-Hilfe (nie Token ausgeben). Start: `python tools/zenodo_publish.py --help`.
 - `tools/zenodo_fix_preview.py` – Standardvorschau eines Records setzen. Start: `python tools/zenodo_fix_preview.py --record <id> --file <name>`.
