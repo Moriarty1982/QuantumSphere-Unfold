@@ -1,0 +1,31 @@
+m_tau-Korridor: [0.549126277972388; 0.549388089049725]  (H675: [0,549126277972; 0,54938808905])
+z_tau(beta_sym) = 2.268394419  (H675: 2,2684)
+H164: Bloch-Mischung 0,5493; Tetraeder 1/sqrt3 = 0.57735026919
+K0 PASS=True
+== H678b: r*(n) = tanh(artanh(beta_sym)/n) ==
+  n=2: r* = 0.299312965883313  im Korridor: False
+  n=3: r* = 0.202984349018727  im Korridor: False
+  n=4: r* = 0.153167464777913  im Korridor: False
+== H678a: Scan n in {2,3,4}, r-Gitter 20000 im Korridor ==
+  R1 (symmetrische Phasen): |Summe e^(i(phi0+2 pi k/n))| = 0 identisch -> Overlap 0
+  R1b: min|overlap - beta_sym| = 0.00001760  bei n=2, r=0.549388082504, delta=0.000785
+  R2: min|overlap - beta_sym| = 0.00001756  bei n=2, r=0.549388082504
+  R3: min|overlap - beta_sym| = 0.29440465  bei n=2, r=0.549126284518
+  H678a hits = 0
+== m_W-Lesart: z_W(overlap) vs z_W(einzelwurzel) ==
+  n=2: z_W(r*) = -1348.89, z_W(overlap=beta_sym) = -0.131749
+  n=3: z_W(r*) = -1725.07, z_W(overlap=beta_sym) = -0.131749
+  n=4: z_W(r*) = -1868.61, z_W(overlap=beta_sym) = -0.131749
+  K1: 2 Treffer auf 16 nonzero Register-Werte (Sample 802400 Overlaps), erwartet ~1.28e+00
+== key values ==
+t_lo = 0.549126277972388061
+t_hi = 0.549388089049725457
+zT_beta_sym = 2.26839441902992
+min_R1b = 1.7600856824673272e-05
+min_R2 = 1.755849555151734e-05
+min_R3 = 0.2944046469174434
+r_star_n2 = 0.29931296588331262
+r_star_n3 = 0.20298434901872689
+r_star_n4 = 0.15316746477791338
+H678a_hits = 0
+K1_hits = 2

@@ -1,0 +1,62 @@
+\clearpage
+\section*{v5-r193 Source-Only: phase-shifted overlap of 2--4 roots in the \(m_\tau\) corridor — can the overlap equal \(\beta_{\mathrm{sym}}\)? (H678)}
+\addcontentsline{toc}{section}{v5-r193 Source-Only: phase-shifted root overlap (H678)}
+\label{sec:v5-r193-op1-phasen-overlap}
+
+\paragraph{Purpose.}
+Test H678 is the author's own idea: maybe there are 2--3 roots in the \(m_\tau\) corridor that overlap only phase-shifted, and their
+overlap gives \(\beta_{\mathrm{sym}}\). No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r193 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r193.1: Question and criteria (H678)}
+\label{subsec:v5-r193-h678}
+
+\paragraph{Test H678 / v5-r193.1 (k953; folder \texttt{notes/\allowbreak research/\allowbreak op1\_phasen\_overlap\_h678/}; advance note commit 316de0a3 before the computation; 27 December 2026). Partly blind: the H675 corridor \([0.5491262780;0.5493880890]\), the register-wide emptiness (H677) and the rapidity-additive bound (H275) are on hand; blind is the overlap scan.}
+Model: \(n\in\{2,3,4\}\) roots \(z_k = r\,e^{i(\varphi_0+2\pi k/n)}\) with radius \(r\) on a 20000-point grid inside the \(m_\tau\) corridor.
+Overlap rules: R1 coherent \(|\sum_k z_k|/n\) (analytically 0 for symmetric phases), R1b \(n=2\) with free relative angle
+\(\delta\), overlap \(r|\cos(\delta/2)|\), R2 incoherent \((=r)\), R3 rapidity-additive \(\tanh(n\,\mathrm{artanh}\,r)\) (H275).
+\emph{a.} hit if \(|\mathrm{overlap}-\beta_{\mathrm{sym}}|\le 5\cdot10^{-8}\) with \(r\) in the corridor. \emph{b.} \(r^*(n)=\tanh(\mathrm{artanh}(\beta_{\mathrm{sym}})/n)\)
+in the corridor? \emph{Control:} reproduce the H675 corridor and the H164 values. \emph{Chance:} overlap sample vs.\ nonzero register values;
+\(z_W(\mathrm{overlap})\) vs.\ \(z_W(r)\).
+
+\subsection*{v5-r193.2: Results}
+\label{subsec:v5-r193-results}
+
+\emph{Control fulfilled.} Corridor \([0.549126277972388;0.549388089049725]\) (H675), \(z_\tau(\beta_{\mathrm{sym}})=2.268394419\).
+\emph{a: not fulfilled — 0 hits.} R1 identically 0; closest approach R1b \(1.76009\cdot10^{-5}\) at the corridor edge
+\(r=0.54938808\) (\(\delta\to0\)), R2 \(1.75585\cdot10^{-5}\) at \(r=t_{\mathrm{hi}}\), R3 \(0.294405\) (overshooting).
+That closest distance is exactly the edge distance \(\beta_{\mathrm{sym}}-t_{\mathrm{hi}}\) (\(z_\tau=+2.27\sigma\), H675/H677) —
+a factor \(\approx350\) above the \(5\cdot10^{-8}\) tolerance. \emph{b: not fulfilled.} \(r^*(2)=0.299313\), \(r^*(3)=0.202984\),
+\(r^*(4)=0.153167\) — none in the corridor. \emph{Chance:} 2 hits on 16 nonzero register values from 802400 overlaps, expected
+\(\approx1.28\) — chance level. \(z_W(r^*(n))=-1349/-1725/-1869\) vs.\ \(z_W(\beta_{\mathrm{sym}})=-0.1317\).
+
+\subsection*{v5-r193.3: Controls}
+\label{subsec:v5-r193-controls}
+
+Python (mpmath 40 digits, scan in float, as k908/k950): K0 PASS. Independent cross-check \texttt{k953b} (pure \texttt{math} module,
+own bisection for \(r\) and for the corridor inversion; Wolfram Engine installed but not activated, as in v5-r181--v5-r192):
+8/8 compared values within tolerance (\texttt{vergleich.json}, max rel \(2.1\cdot10^{-10}\)). Frame: M; no transport factor.
+QAM receipt of H678: cross-check executed, receipt \texttt{f69e79d29a70331d}, status \texttt{continue}. Verdict: \textbf{widerlegt}.
+
+\subsection*{v5-r193.4: What follows and what does not}
+\label{subsec:v5-r193-follows}
+
+Even with free phase shift, the overlap of 2--4 roots with radius inside the \(m_\tau\) corridor cannot reach
+\(\beta_{\mathrm{sym}}\) within \(5\cdot10^{-8}\): coherent/symmetric overlap is identically zero, incoherent is bounded by
+\(r\le t_{\mathrm{hi}}\), rapidity-additive can cross the edge but misses \(\beta_{\mathrm{sym}}\) by \(0.294\). The phase-overlap
+hypothesis does not explain \(\beta_{\mathrm{sym}}\). OP1 stays locally closed in the declared frame (v5-r184), globally open —
+the derivation of \(\beta_{\mathrm{sym}}\) remains without a corridor mechanism. Z1/S2 stay set. Seed list unchanged
+(6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2
+remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

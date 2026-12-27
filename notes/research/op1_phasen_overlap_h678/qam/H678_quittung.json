@@ -1,0 +1,195 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "7d1dd95e9ee0a2ec65962628d5bd923a7704d65a96605a7a2848f80e819770e42e92655578541ce870e435747a545ef8a93597b0042fe61678be7c6fc4a30ab5",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H678",
+  "files": [
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/Ergebnis_H678_Phasen_Overlap.md",
+    "role": "ergebnis",
+    "sha256": "68e7f812163dbdb917f2c755cf379d1017365c264ef5a6277166750d395404ff",
+    "found": "68e7f812163dbdb917f2c755cf379d1017365c264ef5a6277166750d395404ff"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953_daten.json",
+    "role": "output",
+    "sha256": "77c0e027f41c972d273b7aec32976e66c6644a5beec672bb5f3f64f059604b43",
+    "found": "77c0e027f41c972d273b7aec32976e66c6644a5beec672bb5f3f64f059604b43"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953_op1_phasen_overlap.py",
+    "role": "script",
+    "sha256": "1678b880fd40645030d059863b9c5596eeeb7379ac44be5a302ac085f756639a",
+    "found": "1678b880fd40645030d059863b9c5596eeeb7379ac44be5a302ac085f756639a"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953_out.txt",
+    "role": "output",
+    "sha256": "28a22a9d79b57022bc870e399c3696d0e6b2dfd34be46f9a027f65dc5b0435ee",
+    "found": "28a22a9d79b57022bc870e399c3696d0e6b2dfd34be46f9a027f65dc5b0435ee"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "df26226908c8874592b68fa0fc171400106ea157382af021060148cc471189c5",
+    "found": "df26226908c8874592b68fa0fc171400106ea157382af021060148cc471189c5"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/k953b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "4366fa2bbd8e163c83b96def710657996c1e2114f84a8f318da560ffe4542063",
+    "found": "4366fa2bbd8e163c83b96def710657996c1e2114f84a8f318da560ffe4542063"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/vergleich.json",
+    "role": "output",
+    "sha256": "34dc1813e4f8361d391d53996da67b67de2e87e2d90af77ac9d77fb072438061",
+    "found": "34dc1813e4f8361d391d53996da67b67de2e87e2d90af77ac9d77fb072438061"
+   },
+   {
+    "path": "notes/research/op1_phasen_overlap_h678/Vorab_H678_Phasen_Overlap.md",
+    "role": "vorab",
+    "sha256": "59ef0950328a947c65049e877f0496e579b9a43860b359e03d48e6486a6bca8e",
+    "found": "59ef0950328a947c65049e877f0496e579b9a43860b359e03d48e6486a6bca8e"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH678PhasenOverlap.md (Commit 316de0a3, vor der Rechnung). Skript k953op1phasenoverlap.py (mpmath 40, Scan in float), Ausgabe k953out.txt + k953daten.json; unabhaengige Gegenprobe k953bgegenprobe.py (reines math-Modul, eigene Bisection fuer r und Korridor-Inversion; Wolfram Engine nicht aktiviert, dokumentiert), k953bout.txt; vergleich.json 8/8 in Toleranz (max rel 2,1e-10). Status: H678a/b nach Wortlaut — Urteil: widerlegt (kein Ueberlapp im Korridor innerhalb 5e-8 von betasym; OP1 bleibt global offen).",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_phasen_overlap_h678/Ergebnis_H678_Phasen_Overlap.md",
+   "blind": "partial",
+   "not_blind": [
+    "H675/v5-r190 fixierte den 2sigma-m_tau-Korridor [0",
+    "5491262780; 0",
+    "5493880890] und z_tau(beta_sym) = 2",
+    "2684",
+    "H677/v5-r192: Korridor registerweit leer",
+    "H275: rapidity-additive tanh(n*artanh r) als Obergrenze bekannt",
+    "Autor-Idee: 2-3 phasenverschobene Wurzeln im m_tau-Korridor",
+    "deren Ueberlapp beta_sym ergibt (Wahl durch Autor)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "min_R1b",
+    "rel": "2.0836584006296995E-10",
+    "abs": "3.668399717244279E-15",
+    "main": "1.7600856824673272e-05",
+    "cross": "1.7600856828337008e-05",
+    "difference": "3.664E-15",
+    "agree": true
+   },
+   {
+    "name": "min_R2",
+    "rel": "2.0886853688457987E-10",
+    "abs": "3.668399717244279E-15",
+    "main": "1.755849555151734e-05",
+    "cross": "1.7558495555181075e-05",
+    "difference": "3.664E-15",
+    "agree": true
+   },
+   {
+    "name": "min_R3",
+    "rel": "1.6099398182548664E-14",
+    "abs": "4.446332990599126E-15",
+    "main": "0.2944046469174434",
+    "cross": "0.29440464691743895",
+    "difference": "4.450E-15",
+    "agree": true
+   },
+   {
+    "name": "H678a_hits",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_tau_ref",
+    "rel": "5.555800068202524E-11",
+    "abs": "1.260251912834852E-10",
+    "main": "2.268394419",
+    "cross": "2.268394419125899",
+    "difference": "1.259E-10",
+    "agree": true
+   },
+   {
+    "name": "r_star_n2",
+    "rel": "2.4851788920938815E-15",
+    "abs": "4.455332990599126E-16",
+    "main": "0.299312965883313",
+    "cross": "0.2993129658833126",
+    "difference": "4.000E-16",
+    "agree": true
+   },
+   {
+    "name": "r_star_n3",
+    "rel": "1.5474970129580049E-15",
+    "abs": "1.1213332476497815E-16",
+    "main": "0.202984349018727",
+    "cross": "0.2029843490187269",
+    "difference": "1.000E-16",
+    "agree": true
+   },
+   {
+    "name": "r_star_n4",
+    "rel": "3.5394860275412304E-15",
+    "abs": "3.899666366774236E-16",
+    "main": "0.153167464777913",
+    "cross": "0.15316746477791338",
+    "difference": "3.800E-16",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_phasen_overlap_h678/Ergebnis_H678_Phasen_Overlap.md": null,
+    "notes/research/op1_phasen_overlap_h678/k953_daten.json": null,
+    "notes/research/op1_phasen_overlap_h678/k953_op1_phasen_overlap.py": null,
+    "notes/research/op1_phasen_overlap_h678/k953_out.txt": null,
+    "notes/research/op1_phasen_overlap_h678/k953b_gegenprobe.py": null,
+    "notes/research/op1_phasen_overlap_h678/k953b_out.txt": null,
+    "notes/research/op1_phasen_overlap_h678/vergleich.json": null,
+    "notes/research/op1_phasen_overlap_h678/Vorab_H678_Phasen_Overlap.md": "316de0a3"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "f69e79d29a70331d2322a1450e661f1d836604a741374eb26a7895b1afb37ba628c6289bc135da00f17d5eb8e0331e09b49e248b7b8309e7a6258039eda1edd8"
+}
