@@ -1,0 +1,38 @@
+[
+ {
+  "name": "gamma_M_DL_M",
+  "main": {"path": "k943_out.txt", "pattern": "(?m)^gamma_M_DL_M = ([0-9.]+)"},
+  "cross": {"path": "k943b_out.txt", "pattern": "(?m)^gamma_M_DL_M = ([0-9.]+)"},
+  "rel": "1e-15"
+ },
+ {
+  "name": "gamma_T_ABCK",
+  "main": {"path": "k943_out.txt", "pattern": "(?m)^gamma_T_ABCK = ([0-9.]+)"},
+  "cross": {"path": "k943b_out.txt", "pattern": "(?m)^gamma_T_ABCK = ([0-9.]+)"},
+  "rel": "1e-15"
+ },
+ {
+  "name": "gamma_P_Casimir",
+  "main": {"path": "k943_out.txt", "pattern": "(?m)^gamma_P_Casimir = ([0-9.]+)"},
+  "cross": {"path": "k943b_out.txt", "pattern": "(?m)^gamma_P_Casimir = ([0-9.]+)"},
+  "rel": "1e-15"
+ },
+ {
+  "name": "gamma_L",
+  "main": {"path": "k943_out.txt", "pattern": "(?m)^gamma_L = ([0-9.]+)"},
+  "cross": {"path": "k943b_out.txt", "pattern": "(?m)^gamma_L = ([0-9.]+)"},
+  "rel": "1e-15"
+ },
+ {
+  "name": "beta_pair",
+  "main": {"path": "k943_out.txt", "pattern": "(?m)^beta_pair = ([0-9.]+)"},
+  "cross": {"path": "k943b_out.txt", "pattern": "(?m)^beta_pair = ([0-9.]+)"},
+  "rel": "1e-14"
+ },
+ {
+  "name": "abs_beta_diff",
+  "main": {"path": "k943_out.txt", "pattern": "(?m)^\\|beta_pair - beta_sym\\| = ([0-9.e-]+)"},
+  "cross": {"path": "k943b_out.txt", "pattern": "(?m)^abs_beta_diff = ([0-9.e-]+)"},
+  "rel": "1e-6"
+ }
+]

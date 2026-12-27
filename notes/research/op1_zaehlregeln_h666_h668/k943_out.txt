@@ -1,0 +1,30 @@
+== H668a: Zaehlwerte pro Regel ==
+gamma_M_DL_M = 0.2375329579659206643583771
+gamma_T_ABCK = 0.1273840231409480328676042
+gamma_P_Casimir = 0.2740668582328299962167637
+kappa_ABCK_exact = 0.03184600578523700821690104
+gamma_L = 1.864699764609372563527857
+beta_pair = 0.5494056409745289986679325
+beta_sym = 0.5494056
+|beta_pair - beta_sym| = 4.09745289986679e-8
+PASS  a.1 gamma_M wie H629 (15 Stellen)
+PASS  a.2 gamma_T wie H629 (15 Stellen)
+PASS  a.3 gamma_P wie H629 (15 Stellen)
+PASS  a.4 gamma_L = 1.864700 (6 Stellen, tex)
+PASS  a.5 Residuen < 1e-30
+
+== H668b: Flaechenstoerung A_n -> A_n*(1+delta), Saat 668, 64 Versuche je Regel ==
+gestoerte Wurzeln gesamt: 192, innerhalb 1e-12 eines Katalogwerts: 0
+PASS  b.1 Anteil exakter Werte unter Stoerung = 0 (Mass null, H666)
+
+== H668c: beta_pair vs beta_sym ==
+beta_pair = 0.54940564097452899867, |diff| = 4.0974529e-8
+PASS  c.1 |beta_pair - beta_sym| > 1e-9 (kein exakter Zaehlwert, nur Fenster)
+PASS  c.2 beta_pair im m_W-Fenster [0.545, 0.570] (bekannter 0.6-sigma-Treffer)
+Kontrolle Casimir/ABCK: gamma_L = 2.15150103973071, beta = 0.604468174269943, |diff zu beta_sym| = 0.0550626
+PASS  c.3 Casimir/ABCK liefert beta_sym nicht exakt
+
+== JSON ==
+k943_daten.json geschrieben
+
+== chk summary: 9 PASS, 0 FAIL ==
