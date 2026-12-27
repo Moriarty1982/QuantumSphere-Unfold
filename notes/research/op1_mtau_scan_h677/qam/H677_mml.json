@@ -1,0 +1,146 @@
+{
+ "id": "htest_h677",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H677",
+  "files": [
+   {
+    "path": "notes/research/op1_mtau_scan_h677/Ergebnis_H677_mtau_Scan.md",
+    "role": "ergebnis",
+    "sha256": "a3b3d3834fb91be3809d2d61a55eb2b72a843ca8fa9fce8f6d9c7b08cd7e1575"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952_daten.json",
+    "role": "output",
+    "sha256": "9370086309b6126a1a27cffa256ca57a0552c1e06b958db8fd7c1da4e68c859a"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952_op1_mtau_scan.py",
+    "role": "script",
+    "sha256": "2075c10ce204441ca11e1a3afb3af2dee51d79c2d4709a337f0fd3dca1e238a9"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+    "role": "output",
+    "sha256": "679a3ea5f85226e4941656dbe355ab9a09aea1b96f10f4f928d1c8126f3ae5fd"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "245927bd2aea57bd7478e71438118b583b391c05ff09d352115a2187b6c55816"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "44383e17dfb14d95ebed7bf893cc5241c4537312b815c599fa95be58b63a413e"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/vergleich.json",
+    "role": "output",
+    "sha256": "a61c696d32e4e501afad043a59e6eb917f3b8e34347520d816f16c42aadf2b36"
+   },
+   {
+    "path": "notes/research/op1_mtau_scan_h677/Vorab_H677_mtau_Scan.md",
+    "role": "vorab",
+    "sha256": "777cd5b0f1a6708f3dc89c4f67b043c87d688574c016a11256d026dcf0031aad"
+   }
+  ],
+  "compare": [
+   {
+    "name": "t_lo",
+    "main": {
+     "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+     "pattern": "(?m)^t_lo = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+     "pattern": "(?m)^t_lo = (.+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "t_hi",
+    "main": {
+     "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+     "pattern": "(?m)^t_hi = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+     "pattern": "(?m)^t_hi = (.+)"
+    },
+    "rel": "1e-12",
+    "abs": "0.0"
+   },
+   {
+    "name": "zT_beta_sym",
+    "main": {
+     "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+     "pattern": "(?m)^zT_beta_sym = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+     "pattern": "(?m)^zT_beta_sym = (.+)"
+    },
+    "rel": "1e-9",
+    "abs": "0.0"
+   },
+   {
+    "name": "n_in_corridor",
+    "main": {
+     "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+     "pattern": "(?m)^n_in_corridor = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+     "pattern": "(?m)^n_in_corridor = (.+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "n_derived_in",
+    "main": {
+     "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+     "pattern": "(?m)^n_derived_in = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+     "pattern": "(?m)^n_derived_in = (.+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "K1_expected",
+    "main": {
+     "path": "notes/research/op1_mtau_scan_h677/k952_out.txt",
+     "pattern": "(?m)^K1_expected = ([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_mtau_scan_h677/k952b_out.txt",
+     "pattern": "(?m)^K1_expected = (.+)"
+    },
+    "rel": "0",
+    "abs": "0.0001"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_mtau_scan_h677/Ergebnis_H677_mtau_Scan.md": null,
+    "notes/research/op1_mtau_scan_h677/k952_daten.json": null,
+    "notes/research/op1_mtau_scan_h677/k952_op1_mtau_scan.py": null,
+    "notes/research/op1_mtau_scan_h677/k952_out.txt": null,
+    "notes/research/op1_mtau_scan_h677/k952b_gegenprobe.py": null,
+    "notes/research/op1_mtau_scan_h677/k952b_out.txt": null,
+    "notes/research/op1_mtau_scan_h677/vergleich.json": null,
+    "notes/research/op1_mtau_scan_h677/Vorab_H677_mtau_Scan.md": "e1fa1579"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
