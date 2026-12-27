@@ -100,23 +100,26 @@ def issue_max_round(issue: int, gh_repo: str) -> int:
     return max(nums) if nums else 0
 
 
-def missing_per_issue(rounds: dict[int, dict], gh_repo: str) -> dict[int, list[int]]:
-    """Issue -> fehlende Runden, neuer als die höchste irgendwo kommentierte Runde.
+# Automation eingefuehrt am 26.12.2026 mit Stand v5-r181: Aeltere Runden stehen im
+# Wiki und werden nicht nachtraeglich als Kommentare gespammt. Pro Issue zaehlt nur,
+# was das Issue selbst noch nicht kommentiert hat (Rounds > AUTOMATION_FLOOR und
+# neuer als die diesem Issue zuletzt kommentierte Runde).
+AUTOMATION_FLOOR = 181
 
-    Baseline ist die neueste Runde, die in irgendeinem der gepflegten Issues schon
-    kommentiert ist (heute v5-r181); ältere Runden stehen im Wiki und werden nicht
-    nachträglich als Kommentare gespammt. Das Gate feuert also nur auf *neue* Runden.
-    """
-    baseline = max((issue_max_round(i, gh_repo) for i in set(OP_ISSUES.values()) | {REGISTER_ISSUE}),
-                   default=0)
+
+def missing_per_issue(rounds: dict[int, dict], gh_repo: str) -> dict[int, list[int]]:
+    """Issue -> fehlende Runden (neuer als AUTOMATION_FLOOR, relevant fuer das Issue,
+    und neuer als die diesem Issue zuletzt kommentierte Runde)."""
     out: dict[int, list[int]] = {}
+    maxes = {i: issue_max_round(i, gh_repo) for i in set(OP_ISSUES.values()) | {REGISTER_ISSUE}}
     for n in sorted(rounds):
-        if n <= baseline:
+        if n <= AUTOMATION_FLOOR:
             continue
         ops = rounds[n]['ops']
         targets = {OP_ISSUES[o] for o in ops if o in OP_ISSUES} | {REGISTER_ISSUE}
         for issue in targets:
-            out.setdefault(issue, []).append(n)
+            if n > maxes[issue]:
+                out.setdefault(issue, []).append(n)
     return out
 
 
