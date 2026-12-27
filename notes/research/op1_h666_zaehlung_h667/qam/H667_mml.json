@@ -1,0 +1,158 @@
+{
+ "id": "htest_h667",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H667",
+  "files": [
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/Ergebnis_H667_OP1_H666_Bedingung.md",
+    "role": "ergebnis",
+    "sha256": "0000dad938c63d9419ee8123bdc8774d75c0dd3b99d0d1b72dd5f94f72fcc13f"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/k942_daten.json",
+    "role": "output",
+    "sha256": "9a87b7bd07f0fbb9080877352e0ab96ed78eb97c393c5bb108cffcd5c65bfb92"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/k942_op1_h666.py",
+    "role": "script",
+    "sha256": "b3d40092e23ebb85b3461f948df901d590f5eabd1c99316e82aba7fb5eebbb20"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+    "role": "output",
+    "sha256": "3fbc44463a0e4fc98cc726734e11ef0baf06a43814006caf81bcb99b2128cc6b"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/k942b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "61269685917dc076b41ad900c699e34db897fda4474268f20118fdd848f5c589"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/k942b_gegenprobe.wl",
+    "role": "gegenprobe",
+    "sha256": "e4c6f37ea161d525172e4f3eadb9097bcdfac510b5ee465bda490dfd61f136f3"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "66cc00990259ea2ccf84807b39ed36a8306728b67d913d7bdde4862ee61b0b1b"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/vergleich.json",
+    "role": "output",
+    "sha256": "d972d2783913eb6c29ec2b5e79c8162e6acb8ca83b90fcf1136bb4bd9f6638bf"
+   },
+   {
+    "path": "notes/research/op1_h666_zaehlung_h667/Vorab_H667_OP1_H666_Bedingung.md",
+    "role": "vorab",
+    "sha256": "cff2a3824abed34ab53d169b9b1a775ca097a459855564b86d26f0f935a20915"
+   }
+  ],
+  "compare": [
+   {
+    "name": "gamma_T",
+    "main": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+     "pattern": "(?m)^gamma_T = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+     "pattern": "(?m)^gamma_T = ([0-9.]+)"
+    },
+    "rel": "1e-14"
+   },
+   {
+    "name": "gamma_M",
+    "main": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+     "pattern": "(?m)^gamma_M = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+     "pattern": "(?m)^gamma_M = ([0-9.]+)"
+    },
+    "rel": "1e-14"
+   },
+   {
+    "name": "gamma_P",
+    "main": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+     "pattern": "(?m)^gamma_P = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+     "pattern": "(?m)^gamma_P = ([0-9.]+)"
+    },
+    "rel": "1e-14"
+   },
+   {
+    "name": "n_roots",
+    "main": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+     "pattern": "(?m)^Wurzeln gesamt: ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+     "pattern": "(?m)^n_roots = ([0-9]+)"
+    },
+    "rel": "0"
+   },
+   {
+    "name": "min_dist_to_int",
+    "main": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+     "pattern": "(?m)^min \\|k\\* - n\\| = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+     "pattern": "(?m)^min_dist_to_int = ([0-9.]+)"
+    },
+    "rel": "1e-6"
+   },
+   {
+    "name": "kstar_min_entry_sp_A2_g1_Z_P",
+    "main": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+     "pattern": "(?m)k\\*=([0-9.]+) n=2"
+    },
+    "cross": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+     "pattern": "(?m)^kstar_sp_A2_g1_Z_P = ([0-9.]+)"
+    },
+    "rel": "1e-12"
+   },
+   {
+    "name": "min_abs_F_at_k4",
+    "main": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942_out.txt",
+     "pattern": "(?m)^min \\|F\\(k=4\\)\\| ueber alle 72 Gleichungen: ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_h666_zaehlung_h667/k942b_out.txt",
+     "pattern": "(?m)^min_abs_F_at_k4 = ([0-9.]+)"
+    },
+    "rel": "1e-6"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_h666_zaehlung_h667/Ergebnis_H667_OP1_H666_Bedingung.md": null,
+    "notes/research/op1_h666_zaehlung_h667/k942_daten.json": null,
+    "notes/research/op1_h666_zaehlung_h667/k942_op1_h666.py": null,
+    "notes/research/op1_h666_zaehlung_h667/k942_out.txt": null,
+    "notes/research/op1_h666_zaehlung_h667/k942b_gegenprobe.py": null,
+    "notes/research/op1_h666_zaehlung_h667/k942b_gegenprobe.wl": null,
+    "notes/research/op1_h666_zaehlung_h667/k942b_out.txt": null,
+    "notes/research/op1_h666_zaehlung_h667/vergleich.json": null,
+    "notes/research/op1_h666_zaehlung_h667/Vorab_H667_OP1_H666_Bedingung.md": "2f639ab3"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

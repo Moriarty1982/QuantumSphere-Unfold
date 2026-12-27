@@ -1,0 +1,29 @@
+c = tau0/(2 pi) = -0.3597811009962282589334977
+gamma_T = 0.1273840231409480328676042
+gamma_M = 0.2375329579659206643583771
+gamma_P = 0.2740668582328299962167637
+PASS  c.1 gamma_T, gamma_M, gamma_P wie in H629 (15 Stellen)
+A2-Abschneidefehler max 9.96e-34
+PASS  c.2 Abschneidefehler A2 < 1e-30
+
+== H667a: Wurzelabstand zu ganzen Zahlen, 36 Gleichungen x 2 Drehsinne ==
+Wurzeln gesamt: 56 je Drehsinn: {1: {'roots': 36, 'eq_without_root': 0}, -1: {'roots': 20, 'eq_without_root': 16}} (H629: s=+1 -> 36, s=-1 -> 20, 16 ohne Wurzel)
+max Residuum: 8.25e-35
+min |k* - n| = 0.00615547582025 bei s=+1 ('A2', 1, 'Z', 'P') k*=1.99384452417974871131052816517 n=2 d=-0.00615548
+PASS  a.1 Wurzelzahl wie H629 (36 bei s=+1, 20 bei s=-1, 56 gesamt)
+PASS  a.2 Residuen < 1e-30
+PASS  a.3 kein |k* - n| < 1e-8 (kein exaktes Nullwerden auf der gesetzten Familie)
+PASS  b.1 Kontrolle: min |k* - n| in (1e-3, 1e-1) (Scan sensitiv)
+
+== H667c: Stoerungs-Monte-Carlo ueber gamma_T, gamma_M, gamma_P (Saat 667, N=64, delta in [-1e-3, 1e-3]) ==
+gestoerte Gleichungen gesamt: 3584, mit |k* - n| < 1e-8: 0
+PASS  c.1 Anteil exakten Nullwerdens unter Stoerung = 0 (Mass-null, konsistent mit H666)
+
+== H667d: Selektion von k unter der H666-Bedingung ==
+min |F(k=4)| ueber alle 72 Gleichungen: 0.1239091544 (0 hieße exaktes Nullwerden bei k=4)
+PASS  d.1 kein F(k=4) = 0 (k=4 wird nicht selektiert, H629 konsistent)
+
+== JSON ==
+k942_daten.json geschrieben
+
+== chk summary: 8 PASS, 0 FAIL ==
