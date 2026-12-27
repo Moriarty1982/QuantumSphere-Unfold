@@ -1,0 +1,44 @@
+== H676a: Clifford, Hermitezitaet, J, D_- ==
+  Clifford max = 2.22e-16;  antisym max = 0.00e+00
+  H hermitesch max = 0.00e+00;  H^2-|k|^2 max = 3.55e-15
+  Anteil J-ungerade je theta = [np.float64(0.21875), np.float64(0.21875), np.float64(0.21875), np.float64(0.21875)]  (H270: 7/32 = 0.218750)
+  J^2-1 max = 0.00e+00;  diag(J) = [1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1]
+  Rang C = 2, Rang A = 14  (H270: 2 / 14)
+  [J,H(k)] max (50 trials) = 5.515  (<>0 -> Einschraenkung nicht moeglich)
+  D_- hermitesch max = 0.00e+00;  D_-^2-|k|^2+K max = 1.07e-14
+  Rang K = [np.int64(0), np.int64(2)]  (H270: 2)
+  charpoly-Abweichung max = <1e-8 OK
+  H676a erfuellt = True
+  Spektrum D_- (generic k): min=-3.476970 max=3.476970; erwartet +-|k|=3.476970 je 6-fach, +-k8=1.182183
+  Spektrum wie (x-k8)(x+k8)(x^2-|k|^2)^6: True
+== H676b: Spektralauslesung — Scan gegen Register, 5e-8 ==
+  Spektralwerte: 11203; Register-Werte: 17; Treffer (5e-8): 4800; erwartet ~8.48e-04
+    Treffer: spektral -0.000000000000 vs Register 0.0
+    Treffer: spektral -0.000000000000 vs Register 0.0
+    Treffer: spektral -0.000000000000 vs Register 0.0
+    Treffer: spektral -0.000000000000 vs Register 0.0
+    Treffer: spektral -0.000000000000 vs Register 0.0
+    Treffer: spektral 0.000000000000 vs Register 0.0
+    Treffer: spektral 0.000000000000 vs Register 0.0
+    Treffer: spektral 0.000000000000 vs Register 0.0
+    Treffer: spektral 0.000000000000 vs Register 0.0
+    Treffer: spektral 0.000000000000 vs Register 0.0
+  beta_sym im Spektrum? min|ev - beta_sym| = 0.000523
+  Treffer ohne 0-Artefakt (nonzero Register): 0
+  K0 PASS=True (7/32, Rang 2, charpoly, Versatz 1/2, beta_sym-1/2=0,0494)
+== key values ==
+cliff_max = 2.2204460492503131e-16
+herm_max = 0
+H2_max = 3.5527136788005009e-15
+J2_max = 0
+rank_C = 2
+rank_A = 14
+odd_frac = 0.21875
+Dm_herm_max = 0
+DK_max = 1.0658141036401503e-14
+rank_K_set = [np.int64(0), np.int64(2)]
+H676a_ok = 1
+spektrum_ok = 1
+min_dist_beta_sym = 0.00052273831039095775
+H676b_hits = 4800
+H676b_hits_nonzero = 0
