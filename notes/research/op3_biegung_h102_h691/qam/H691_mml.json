@@ -1,0 +1,198 @@
+{
+ "id": "htest_h691",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H691",
+  "files": [
+   {
+    "path": "notes/research/op3_biegung_h102_h691/Ergebnis_H691_OP3_Biegung_H102.md",
+    "role": "ergebnis",
+    "sha256": "8d46e67d531f1205b0352f3a55080cf00f2663fd2e221cf0a6798c4d4c0eafed"
+   },
+   {
+    "path": "notes/research/op3_biegung_h102_h691/k966_daten.json",
+    "role": "output",
+    "sha256": "8cf80830acbce54375afde881a6a771a696390677b8de29f1d843c85f30ea2fd"
+   },
+   {
+    "path": "notes/research/op3_biegung_h102_h691/k966_op3_biegung_h102.py",
+    "role": "script",
+    "sha256": "a3eb90cdcf8e443e3340fc82aafca68d61920a140ceb2fca860bebf2b5d8a565"
+   },
+   {
+    "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+    "role": "output",
+    "sha256": "8d976179d7ae2c38203216d6991c97b80fc1ac488ee88e5fa17ed8aabb06c44a"
+   },
+   {
+    "path": "notes/research/op3_biegung_h102_h691/k966b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "d19d025dd284720e7ffe708b376eaf78a9be5eb5bdc6e1757e250480d1138975"
+   },
+   {
+    "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "79999c5b33e478ea01f51a7278c350bbb95b8c86c04a24a2bdc4fca9ea75e374"
+   },
+   {
+    "path": "notes/research/op3_biegung_h102_h691/vergleich.json",
+    "role": "output",
+    "sha256": "226be43458cd5037d4aea3279b7ab3615cb4e6c49ad5b14415914c8f29c57f28"
+   },
+   {
+    "path": "notes/research/op3_biegung_h102_h691/Vorab_H691_OP3_Biegung_H102.md",
+    "role": "vorab",
+    "sha256": "0dea020ebce99bb519eb3cbf28d33232d53bca56e88c3a5efca9579d3e65f1c9"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "b",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "b\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "b\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_combos",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "n_combos\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "n_combos\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "dict_hits",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "dict_hits\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "dict_hits\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "min_d",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "min_d\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "min_d\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "min_at_is_combo",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "min_at_is_combo\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "min_at_is_combo\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "d_gammaM2",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "d_gammaM2\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "d_gammaM2\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "z_h102",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "z_h102\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "z_h102\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "z_koide",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "z_koide\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "z_koide\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "interim_refuted",
+    "main": {
+     "path": "notes/research/op3_biegung_h102_h691/k966_out.txt",
+     "pattern": "interim_refuted\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "cross": {
+     "path": "notes/research/op3_biegung_h102_h691/k966b_out.txt",
+     "pattern": "interim_refuted\\s*=\\s*([0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
+    },
+    "rel": 1.001e-12,
+    "abs": 1.001e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op3_biegung_h102_h691/Ergebnis_H691_OP3_Biegung_H102.md": null,
+    "notes/research/op3_biegung_h102_h691/k966_daten.json": null,
+    "notes/research/op3_biegung_h102_h691/k966_op3_biegung_h102.py": null,
+    "notes/research/op3_biegung_h102_h691/k966_out.txt": null,
+    "notes/research/op3_biegung_h102_h691/k966b_gegenprobe.py": null,
+    "notes/research/op3_biegung_h102_h691/k966b_out.txt": null,
+    "notes/research/op3_biegung_h102_h691/vergleich.json": null,
+    "notes/research/op3_biegung_h102_h691/Vorab_H691_OP3_Biegung_H102.md": "599e21c3"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
