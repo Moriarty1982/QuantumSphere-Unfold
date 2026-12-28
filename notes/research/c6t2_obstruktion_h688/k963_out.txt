@@ -1,0 +1,61 @@
+== K0: Scope-Sperre und gefrorene Obstruktion ==
+  v4.8.0-Quelle Quantum_Sphaera_Companion_v4_8_0_source.tex: alle 5 Verbotsphrasen im Lock: True, Theta^all: True, O_all^4.6.0: True, "not supplied": True
+  PROJECT_STATE v4.7.0: "Forbidden claims remain" + alle 5 Phrasen: True
+K0 PASS=True
+== H688a: Register v5.16.0 ==
+  witness: 0 Vorkommen im Register
+  C6: 0 Vorkommen im Register
+  T2: 1 Vorkommen im Register
+  all-readout: 0 Vorkommen im Register
+  all_readout: 0 Vorkommen im Register
+  photon-clock: 0 Vorkommen im Register
+  photon_clock: 0 Vorkommen im Register
+  closure: 0 Vorkommen im Register
+  obstruction: 0 Vorkommen im Register
+  Obstruktion: 0 Vorkommen im Register
+H688a: Witness-Zeilen: 0, C6-Zeilen: 0 (T2 nur als Token in Input-String, keine Zeile)
+== H688b: Fundstellen der Verbotsphrasen ==
+  "C6/T2 closure": 51 Fundstellen = 51 deklariert (Verbotskontext) + 0 historisch (eingefroren) + 0 unbelegte Behauptungen
+  "exact all-readout terminality": 1010 Fundstellen = 1010 deklariert (Verbotskontext) + 0 historisch (eingefroren) + 0 unbelegte Behauptungen
+  "global photon-clock/RH": 631 Fundstellen = 631 deklariert (Verbotskontext) + 0 historisch (eingefroren) + 0 unbelegte Behauptungen
+  "global all-readout closure": 1466 Fundstellen = 1466 deklariert (Verbotskontext) + 0 historisch (eingefroren) + 0 unbelegte Behauptungen
+  "exact finite C5 zero closure": 45 Fundstellen = 45 deklariert (Verbotskontext) + 0 historisch (eingefroren) + 0 unbelegte Behauptungen
+H688b: unbelegte Behauptungen der Verbotsphrasen gesamt: 0
+== H688c: Issue #14 Abschlusskriterien vs. Obstruktionsdokumentation ==
+  - Kriterium 1: C6/T2 + Witness-Familie exakt definieren/referenzieren: nicht erfuellt — Theta^all als "all-readout demand ... not supplied by the bounded result" deklariert; 0 witness-Zeilen im Register
+  - Kriterium 2: fehlende Existenz-/Kompatibilitaets-/Natuerlichkeitsnachweise einzeln benennen: erfuellt (benannt) — O_all^4.6.0: missing universal exterior selector, all-readout naturality family, unrestricted exterior collar slot
+  - Kriterium 3: vollstaendigen zulaessigen Witness oder praezise Obstruktion dokumentieren: erfuellt (Obstruktion) — O_all^4.6.0 als frozen all-readout obstruction in v4.8.0-Quelle (~Z. 382-383), Scope-Sperre v4.7.0/v4.8.0
+  - Kriterium 4: globaler photon-clock/RH-Schluss separat pruefen, kein automatisches Mit-Schliessen: erfuellt (separat offen) — "global photon-clock/RH theorem" in beiden Verbotslisten; kein Mit-Schliessen behauptet
+== key values ==
+K0_pass = 1
+reg0_witness = 0
+reg1_C6 = 0
+reg2_T2 = 1
+reg3_all_readout = 0
+reg4_all_readout = 0
+reg5_photon_clock = 0
+reg6_photon_clock = 0
+reg7_closure = 0
+reg8_obstruction = 0
+reg9_Obstruktion = 0
+count_C6_T2_closure = 51
+declared_C6_T2_closure = 51
+asserted_C6_T2_closure = 0
+historical_C6_T2_closure = 0
+count_exact_all_readout_terminality = 1010
+declared_exact_all_readout_terminality = 1010
+asserted_exact_all_readout_terminality = 0
+historical_exact_all_readout_terminality = 0
+count_global_photon_clock_RH = 631
+declared_global_photon_clock_RH = 631
+asserted_global_photon_clock_RH = 0
+historical_global_photon_clock_RH = 0
+count_global_all_readout_closure = 1466
+declared_global_all_readout_closure = 1466
+asserted_global_all_readout_closure = 0
+historical_global_all_readout_closure = 0
+count_exact_finite_C5_zero_closure = 45
+declared_exact_finite_C5_zero_closure = 45
+asserted_exact_finite_C5_zero_closure = 0
+historical_exact_finite_C5_zero_closure = 0
+asserted_total = 0

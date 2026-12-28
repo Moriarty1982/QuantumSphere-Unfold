@@ -1,0 +1,407 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "92e8b805fdfe355fc92b8e217bc39fb60be5847758f251ab13ff6e0cb0ef6d2865554ae6076e1e3b0fce982260e856fe193c828d1cc5a1592fc5d44921540fb0",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H688",
+  "files": [
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/Ergebnis_H688_C6T2_Obstruktion.md",
+    "role": "ergebnis",
+    "sha256": "f841345be14740f1801bcc0418e98c890909c580fbbbe1973fde481f1a9589a3",
+    "found": "f841345be14740f1801bcc0418e98c890909c580fbbbe1973fde481f1a9589a3"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963_c6t2_obstruktion.py",
+    "role": "script",
+    "sha256": "7efdbd1f0909c2b6c56884b47a8f4a99af4c4e4eec8e8101238549e07b06eca5",
+    "found": "7efdbd1f0909c2b6c56884b47a8f4a99af4c4e4eec8e8101238549e07b06eca5"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963_daten.json",
+    "role": "output",
+    "sha256": "97d714f095100345a6d21bb8bdeb1e38c97ceac2a921a83aca01310e40aeb9ea",
+    "found": "97d714f095100345a6d21bb8bdeb1e38c97ceac2a921a83aca01310e40aeb9ea"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+    "role": "output",
+    "sha256": "d46b29f1b9b480559cfbf4a34025d882def635d94e2a563bcbeb36e74227f5fd",
+    "found": "d46b29f1b9b480559cfbf4a34025d882def635d94e2a563bcbeb36e74227f5fd"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "75abd04082f90f342bcad9342569564e37bd1f12e1791e7a15797c95dad56b16",
+    "found": "75abd04082f90f342bcad9342569564e37bd1f12e1791e7a15797c95dad56b16"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "3836bbb36977ea31d909e6a54b2427b07f2983786aac77ec40f636a57a259dd2",
+    "found": "3836bbb36977ea31d909e6a54b2427b07f2983786aac77ec40f636a57a259dd2"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/vergleich.json",
+    "role": "output",
+    "sha256": "fa13f119facfcbe4c018973ec84ccc29f0af31786d568f798a2097871bd3d946",
+    "found": "fa13f119facfcbe4c018973ec84ccc29f0af31786d568f798a2097871bd3d946"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/Vorab_H688_C6T2_Obstruktion.md",
+    "role": "vorab",
+    "sha256": "dd91ba4a369d507d97b77bc38d8ebbdb6c73756d4f991ec1f2ff56212333ec07",
+    "found": "dd91ba4a369d507d97b77bc38d8ebbdb6c73756d4f991ec1f2ff56212333ec07"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH688C6T2Obstruktion.md (Commit 1256deb9, vor der Rechnung). Audit-Skript k963c6t2obstruktion.py, Ausgabe k963out.txt + k963daten.json; unabhängige Gegenprobe k963bgegenprobe.py (anderer Scan-Pfad: pathlib rglob, Regex-Absatzsplit, JSON-Walk), k963bout.txt; vergleich.json 32/32 in Toleranz. Status: Audit nach Wortlaut — Urteil: trägt (Audit beantwortet die Dokumentationskriterien aus Issue #14: die Obstruktion ist präzise dokumentiert, keine der verbotenen Claims wird behauptet; C6/T2 bleibt offen; Guard-Regel unverändert).",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/c6t2_obstruktion_h688/Ergebnis_H688_C6T2_Obstruktion.md",
+   "blind": "partial",
+   "not_blind": [
+    "Issue #14-Abschlusskriterien lagen vor",
+    "Scope-Sperre v4.8.0 (Z. ~254) und PROJECT_STATE v4.7.0 (verbotene Claims ~Z. 50-53) lagen vor",
+    "Gefrorene Obstruktionsreihen Theta^all / O_all^4.6.0 (~Z. 382-383) lagen vor",
+    "Autor „dann mach beide“ nach H687/v5-r202 (PR #1130)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "asserted_total",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg0_witness",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg1_C6",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg2_T2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg3_all_readout",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg4_all_readout",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg5_photon_clock",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg6_photon_clock",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg7_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg8_obstruction",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "reg9_Obstruktion",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "count_exact_finite_C5_zero_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "45",
+    "cross": "45",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "declared_exact_finite_C5_zero_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "45",
+    "cross": "45",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "asserted_exact_finite_C5_zero_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "historical_exact_finite_C5_zero_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "count_global_all_readout_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "1466",
+    "cross": "1466",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "declared_global_all_readout_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "1466",
+    "cross": "1466",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "asserted_global_all_readout_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "historical_global_all_readout_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "count_global_photon_clock_RH",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "631",
+    "cross": "631",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "declared_global_photon_clock_RH",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "631",
+    "cross": "631",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "asserted_global_photon_clock_RH",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "historical_global_photon_clock_RH",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "count_exact_all_readout_terminality",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "1010",
+    "cross": "1010",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "declared_exact_all_readout_terminality",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "1010",
+    "cross": "1010",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "asserted_exact_all_readout_terminality",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "historical_exact_all_readout_terminality",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "count_C6_T2_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "51",
+    "cross": "51",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "declared_C6_T2_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "51",
+    "cross": "51",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "asserted_C6_T2_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "historical_C6_T2_closure",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/c6t2_obstruktion_h688/Ergebnis_H688_C6T2_Obstruktion.md": null,
+    "notes/research/c6t2_obstruktion_h688/k963_c6t2_obstruktion.py": null,
+    "notes/research/c6t2_obstruktion_h688/k963_daten.json": null,
+    "notes/research/c6t2_obstruktion_h688/k963_out.txt": null,
+    "notes/research/c6t2_obstruktion_h688/k963b_gegenprobe.py": null,
+    "notes/research/c6t2_obstruktion_h688/k963b_out.txt": null,
+    "notes/research/c6t2_obstruktion_h688/vergleich.json": null,
+    "notes/research/c6t2_obstruktion_h688/Vorab_H688_C6T2_Obstruktion.md": "1256deb9"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "13ccc3bc68a813a4a0ef757203b800fb5a23fe18be36b2312a2603b93ccbbf1cb43057af3c4535216f057dbd1d26154f26f02eace26ef7756a5f549fc33fb40b"
+}
