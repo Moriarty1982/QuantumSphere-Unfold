@@ -1,0 +1,237 @@
+{
+ "id": "htest_h692",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H692",
+  "files": [
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/Ergebnis_H692_OP1_Restdefekt_Graph.md",
+    "role": "ergebnis",
+    "sha256": "551b6afd07467035823002bdeb1192708f619a5b2894612219792dc4e17c39f8"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/k967_daten.json",
+    "role": "output",
+    "sha256": "4c270f015b256525f200908be7f80c787115aaf9b646df4cfabda75a796920f0"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/k967_op1_restdefekt_graph.py",
+    "role": "script",
+    "sha256": "6f4eb036c5fcd6e2f2dff316ab4d92e895a8deb47ed39315b6d11df704b01c66"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+    "role": "output",
+    "sha256": "c4111f4d0801e7b88778ed7585d5586606df19f864468780e4ba755fad31d9a2"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/k967b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "ae7a1fff304793ff53eedae5e279d6f79d49a18b5529b801096946cbbcd5c2ec"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7eedd0d47f1afa189f9cd4a1934030fd607ce82bbb1c6fc7e9022ca4cf60da69"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/vergleich.json",
+    "role": "output",
+    "sha256": "c819a155b43cc1a0d40f27256998a3a80194ba8ba339ed44a2f5d926aec6fed1"
+   },
+   {
+    "path": "notes/research/op1_restdefekt_graph_h692/Vorab_H692_OP1_Restdefekt_Graph.md",
+    "role": "vorab",
+    "sha256": "185245d264733fe636f3eb6d6919671d73f1ba3377298939021f8a810dd9d0ed"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_entries",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_entries\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_entries\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_blocks",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_blocks\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_blocks\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_model_state",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_model_state\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_model_state\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_set_items",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_set_items\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_set_items\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_distinct_set",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_distinct_set\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_distinct_set\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_beta_entries",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_beta_entries\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_beta_entries\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_nonbeta_entries",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_nonbeta_entries\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_nonbeta_entries\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_load_bearing",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_load_bearing\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_load_bearing\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "n_entries_no_block",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "n_entries_no_block\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "n_entries_no_block\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "K1_hits_bp",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "K1_hits_bp\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "K1_hits_bp\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "K1_hits_bs",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "K1_hits_bs\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "K1_hits_bs\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "set_class_count",
+    "main": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967_out.txt",
+     "pattern": "set_class_count\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_restdefekt_graph_h692/k967b_out.txt",
+     "pattern": "set_class_count\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_restdefekt_graph_h692/Ergebnis_H692_OP1_Restdefekt_Graph.md": null,
+    "notes/research/op1_restdefekt_graph_h692/k967_daten.json": null,
+    "notes/research/op1_restdefekt_graph_h692/k967_op1_restdefekt_graph.py": null,
+    "notes/research/op1_restdefekt_graph_h692/k967_out.txt": null,
+    "notes/research/op1_restdefekt_graph_h692/k967b_gegenprobe.py": null,
+    "notes/research/op1_restdefekt_graph_h692/k967b_out.txt": null,
+    "notes/research/op1_restdefekt_graph_h692/vergleich.json": null,
+    "notes/research/op1_restdefekt_graph_h692/Vorab_H692_OP1_Restdefekt_Graph.md": "6e5cffe1"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
