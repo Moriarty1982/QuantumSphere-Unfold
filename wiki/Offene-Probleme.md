@@ -2330,3 +2330,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H684 (OP2, Issue #189: D3-Bruecke Spektralversatz <-> Zaehl-Bit, Autor „dann 1.“): getestet in Companion-Runde v5-r199 (Vorab 8df905fe, teilweise blind), Urteil traegt teilweise:** 0 Ketten-Treffer bei 5e-8 (min|ev−β_pair_voll| = 5,96e-4) — Spektralauslesung negativ; aber Versatz ½ gezwungen (R(2π)=−I auf dem 14-dim Sektor) und = Zähl-Bit j₀=½ (H683c) — Brücke OP2↔OP1 dokumentiert. OP2 bleibt offen — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H685 (OP3, Issue #131: Biegung pi/4-2/3 = gamma_M/2? Koide-Dictionary, Autor „dann 2.“): getestet in Companion-Runde v5-r200 (Vorab d163897b, teilweise blind), Urteil widerlegt:** |(π/4−2/3) − γ_M/2| = 3,498e-5 ≫ 5e-8; 0 Dictionary-Treffer vs {2/3, 1/2, π/4}; 3 Generationen ohne Träger. OP3 bleibt offen — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.

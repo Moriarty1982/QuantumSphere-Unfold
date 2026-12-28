@@ -1,4 +1,6 @@
 # Wiki-Pflege
+**27.12.2026, v5-r200 (H685, OP3 #131 Biegung/Koide-Dictionary) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r200/H685 ergaenzt (widerlegt: |d| = 3,498e-5, 0 Dictionary-Treffer; OP3 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
+
 **27.12.2026, v5-r199 (H684, OP2 #189 D3-Bruecke Spektralversatz/Zaehl-Bit) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r199/H684 ergaenzt (traegt teilweise: 0 Ketten-Treffer, Versatz 1/2 = Bit j0=1/2 gezwungen; OP2 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
 
 **27.12.2026, v5-r198 (H683, OP1 Zwang der Zaehlregel — fehlender Link global) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r198/H683 ergaenzt (traegt: Casimir-Flaeche, Gewicht 2, Bit j=1/2 eindeutig; OP1 lokal geschlossen (v5-r184), Kette vollstaendig — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.

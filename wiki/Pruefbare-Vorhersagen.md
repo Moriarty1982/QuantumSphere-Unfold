@@ -394,3 +394,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 27.12.2026, v5-r199.** H684 (k959) als Runde v5-r199 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — Versatz ½ = Bit j₀=½ gezwungen, aber keine Spektralauslesung von β_pair: 0 Treffer bei 5e-8). OP2 bleibt offen (D3 teilweise); Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 27.12.2026, v5-r200.** H685 (k960) als Runde v5-r200 im Companion: keine neue registrierte Vorhersage (widerlegt, teilweise blind — Biegung π/4−2/3 ≠ γ_M/2 auf 5e-8, |d| = 3,5e-5; Koide-Dictionary 0 Treffer). OP3 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
