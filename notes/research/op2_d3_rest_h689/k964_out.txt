@@ -1,0 +1,43 @@
+== K0: Kontrollen ==
+  beta_sym im Register: True, v5-r184-Label: True, Register-Werte: 1426
+K0 PASS=1
+== H689a: D3-Rest-Scan (Versatz 1/2 + Register-Rest vs beta_sym/beta_pair) ==
+  beta_sym_voll shift=+0.0: Treffer(<=5e-8)=1, min|d|=0.000e+00 bei /model_state[1]/input~token v=0.549405641
+    HIT /model_state[1]/input~token v=0.549405641 d=0.000e+00
+  beta_sym_voll shift=+0.5: Treffer(<=5e-8)=0, min|d|=5.944e-04 bei /entries[24]/refuted_if~token v=0.05
+  beta_sym_voll shift=-0.5: Treffer(<=5e-8)=0, min|d|=3.900e-02 bei /not_registered[17]/value~token v=1.010408
+  beta_pair_voll shift=+0.0: Treffer(<=5e-8)=1, min|d|=2.547e-11 bei /model_state[1]/input~token v=0.549405641
+    HIT /model_state[1]/input~token v=0.549405641 d=2.547e-11
+  beta_pair_voll shift=+0.5: Treffer(<=5e-8)=0, min|d|=5.944e-04 bei /entries[24]/refuted_if~token v=0.05
+  beta_pair_voll shift=-0.5: Treffer(<=5e-8)=0, min|d|=3.900e-02 bei /not_registered[17]/value~token v=1.010408
+H689a: Treffer gesamt (alle Targets/Shifts): 2
+== H689b: Restdefekt-Inventur ==
+  model_state: 21 Eintraege, Klassen: {'set': 14, 'measured': 3, 'derived': 3, 'derived (under S6, S8, B4)': 1}
+  set-Items in Dependency-Bloecken: 44
+  Abgleich v5-r184: 21 model-state, 13 standalone set, 44 set items — Ist: 21 / 14 / 44
+== H689c: offene OP2-Punkte ==
+  - D3 Spektralauslesung: Versatz 1/2 gezwungen, Rest beta_sym-1/2 = Rest von OP1 (H270/H684)
+  - ART/QFT-Sondenzuordnung zu den M/T-Kristallen (offen)
+  - nativer Reparaturterm (offen)
+  - Bruecke 1/2 = Zaehl-Bit j0=1/2 dokumentiert (H683c/H684)
+  - jede Erweiterung braucht Beweis + Gegenkontrollen + Review (Issues #189/#10)
+== key values ==
+K0_pass = 1
+n_register_values = 1426
+n_pure_floats = 83
+total_hits = 2
+hits_beta_sym_voll_shiftp0_0 = 1
+min_d_beta_sym_voll_shiftp0_0 = 0.0
+hits_beta_sym_voll_shiftp0_5 = 0
+min_d_beta_sym_voll_shiftp0_5 = 0.0005943590000000443
+hits_beta_sym_voll_shiftm0_5 = 0
+min_d_beta_sym_voll_shiftm0_5 = 0.03899764100000003
+hits_beta_pair_voll_shiftp0_0 = 1
+min_d_beta_pair_voll_shiftp0_0 = 2.5470958675555266e-11
+hits_beta_pair_voll_shiftp0_5 = 0
+min_d_beta_pair_voll_shiftp0_5 = 0.0005943590254710029
+hits_beta_pair_voll_shiftm0_5 = 0
+min_d_beta_pair_voll_shiftm0_5 = 0.03899764097452907
+model_state_len = 21
+set_items = 44
+set_class_count = 14
