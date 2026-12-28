@@ -1,4 +1,6 @@
 # Wiki-Pflege
+**28.12.2026, v5-r204 (H689, OP2 #189/OP1 #10 D3-Rest-Scan) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r204/H689 ergaenzt (traegt teilweise: ½+Rest=β_sym widerlegt, Inventur = v5-r184; OP2/OP1 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
+
 **27.12.2026, v5-r203 (H688, C6/T2 #14 Obstruktions-Audit) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r203/H688 ergaenzt (traegt: Obstruktion dokumentiert, 0 unbelegte Schliessungsbehauptungen, 0 Witness-Zeilen; C6/T2 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
 
 **27.12.2026, v5-r202 (H687, OP5 #12 Nullregister-Audit) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r202/H687 ergaenzt (traegt: Nullregister = deklarierte Annahmen, 0 Register-Zeilen, 0 Belege; OP5 offen, lokal geschlossen in der Grammatik — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.

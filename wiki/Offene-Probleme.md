@@ -2342,3 +2342,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H688 (C6/T2, Issue #14: Obstruktions-Audit, Autor „dann mach beide“): Audit in Companion-Runde v5-r203 (Vorab 1256deb9, teilweise blind), Urteil traegt:** Obstruktion präzise dokumentiert — 0 unbelegte Schliessungsbehauptungen im Tree, 0 Witness-Zeilen im Register, Θ^all „not supplied by the bounded result“, 𝔒_all^4.6.0 benennt die fehlenden Nachweise. C6/T2 bleibt offen (photon-clock/RH separat offen) — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**28.12.2026, H689 (OP2 #189 / OP1 #10, D3-Rest-Scan, Autor „dann versuchen wir das als nächstes zu schließen“): Test in Companion-Runde v5-r204 (Vorab 924ef1be, teilweise blind), Urteil trägt teilweise:** Kandidat „½ + Register-Rest = β_sym“ widerlegt (0 Treffer bei 5e-8 in allen ±½-Scans, min 5,94e-4 = H684); Restdefekt-Inventur bestätigt v5-r184 (21 model-state, 44 set-Items). Brücke ½ = Zähl-Bit j₀=½ (H684) bleibt; Rest β_sym−½ = OP1-Rest. OP2 und OP1 bleiben offen — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.

@@ -1,0 +1,63 @@
+\clearpage
+\section*{v5-r204 Source-Only: OP2/D3 remainder scan (H689) — "1/2 + register remainder = beta\_sym" refuted; residual-defect inventory confirms v5-r184; OP2 and OP1 stay open}
+\addcontentsline{toc}{section}{v5-r204 Source-Only: OP2/D3 remainder scan (H689)}
+\label{sec:v5-r204-op2-d3-rest}
+
+\paragraph{Purpose.}
+Follow-up to issue \#189 (OP2) and issue \#10 (OP1), author: \emph{then let us try to close that next}. H684/v5-r199 documented
+the bridge spectral offset \(1/2\) = counting bit \(j_0=1/2\) (H683c) but found 0 chain hits at \(5\cdot10^{-8}\) (minimum distance
+\(5.96\cdot10^{-4}\)). This round tests the shifted candidate directly: does the forced OP2 spectral offset \(1/2\) plus any
+register remainder reach \(\beta_{\rm sym}\) (or \(\beta_{\rm pair}\) at full precision)? Additionally the residual-defect
+inventory of register v5.16.0 is cross-checked against v5-r184. No new data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r204 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r204.1: Question and criteria (H689)}
+\label{subsec:v5-r204-h689}
+
+\paragraph{Test H689 / v5-r204.1 (k964; folder \texttt{notes/research/op2\_d3\_rest\_h689/}; advance note commit 924ef1be before the scan; 28 December 2026). Partly blind: issues \#189/\#10, H270/H676 (D\(_-\) self-adjoint, offset \(1/2\) forced), H683c (\(j_0=1/2\)), H684 (min \(5.96\cdot10^{-4}\)) and the v5-r184 inventory (13 set / 44 set items) were on hand; blind was the shifted register scan itself.}
+\emph{a.} for all numeric register values \(v\) (83 pure floats plus regex tokens): \(|v-\beta_{\rm sym}|\),
+\(|(v+1/2)-\beta_{\rm sym}|\), \(|(v-1/2)-\beta_{\rm sym}|\) and the same against \(\beta_{\rm pair}^{\rm voll}=0.54940564097452899867\);
+count hits \(\le 5\cdot10^{-8}\), report minima. \emph{b.} residual-defect inventory: model-state classes and set items,
+cross-checked against v5-r184. \emph{c.} open OP2 items of issue \#189 listed.
+
+\emph{Control:} \(\beta_{\rm sym}\) present in the register, label \texttt{sec:v5-r184-op1-restdefekt} present in the layers file,
+83 pure float values extractable.
+
+\subsection*{v5-r204.2: Results}
+\label{subsec:v5-r204-results}
+
+\emph{Control fulfilled.} \emph{a:} shift 0 gives exactly 1 hit per target — the register's own \(\beta_{\rm sym}\) token
+(\(0.549405641\), \(d=0\) resp.\ \(2.55\cdot10^{-11}\) against \(\beta_{\rm pair}^{\rm voll}\)); all shifted scans (\(\pm1/2\)) give
+\textbf{0 hits} — nearest distance \(5.94\cdot10^{-4}\) at shift \(+1/2\) (token \(0.05\) in an entry note), \(3.90\cdot10^{-2}\) at shift
+\(-1/2\). The candidate ``\(1/2+\)register remainder \(=\beta_{\rm sym}\)'' is refuted, consistent with H684. \emph{b:} 21 model-state
+entries (14 set, 3 measured, 3 derived, 1 derived under S6/S8/B4) and 44 set items across dependency blocks — matches v5-r184
+(14 set = 13 standalone set + 1 \(\beta\)-chain rooted in S2). \emph{c:} open OP2 items: D3 spectral readout (remainder
+\(\beta_{\rm sym}-1/2\) = OP1 remainder), ART/QFT probe-to-crystal assignment, native repair term; bridge \(1/2=j_0\) documented.
+
+\subsection*{v5-r204.3: Controls}
+\label{subsec:v5-r204-controls}
+
+Register scan (k964). Independent cross-check \texttt{k964b} (different traversal: raw-text regex instead of JSON walk, reversed
+target/shift order): 18/18 compared values within tolerance (\texttt{vergleich.json}). QAM receipt of H689: cross-check executed,
+receipt \texttt{fcda548ace5b166e}, status \texttt{continue}. Verdict: \textbf{trägt teilweise} (candidate refuted; inventory
+confirmed).
+
+\subsection*{v5-r204.4: What follows and what does not}
+\label{subsec:v5-r204-follows}
+
+The forced spectral offset \(1/2\) of OP2 cannot be closed onto \(\beta_{\rm sym}\) via any register remainder — the residual
+\(\beta_{\rm sym}-1/2\) remains exactly the OP1 remainder. OP2 stays open; OP1 stays locally closed in the explained framework
+(v5-r184), globally open. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person
+has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
