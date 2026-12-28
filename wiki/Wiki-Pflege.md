@@ -1,4 +1,6 @@
 # Wiki-Pflege
+**27.12.2026, v5-r199 (H684, OP2 #189 D3-Bruecke Spektralversatz/Zaehl-Bit) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r199/H684 ergaenzt (traegt teilweise: 0 Ketten-Treffer, Versatz 1/2 = Bit j0=1/2 gezwungen; OP2 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
+
 **27.12.2026, v5-r198 (H683, OP1 Zwang der Zaehlregel — fehlender Link global) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r198/H683 ergaenzt (traegt: Casimir-Flaeche, Gewicht 2, Bit j=1/2 eindeutig; OP1 lokal geschlossen (v5-r184), Kette vollstaendig — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
 
 **27.12.2026, v5-r197 (H682, OP1 Robustheit der H680-Kette beta_pair = beta_sym) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r197/H682 ergaenzt (traegt: NJ-Limes 2,55e-11, delta* 1,21e-7/4,75e-7; OP1 lokal geschlossen (v5-r184) — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.

@@ -391,3 +391,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 27.12.2026, v5-r198.** H683 (k958) als Runde v5-r198 im Companion: keine neue registrierte Vorhersage (trägt, teilweise blind — Zählregel gezwungen: Casimir-Fläche, Gewicht 2, Bit j=½ eindeutig). OP1: Abhängigkeitskette bis β_sym dokumentiert, formal lokal geschlossen (v5-r184); Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 27.12.2026, v5-r199.** H684 (k959) als Runde v5-r199 im Companion: keine neue registrierte Vorhersage (trägt teilweise, teilweise blind — Versatz ½ = Bit j₀=½ gezwungen, aber keine Spektralauslesung von β_pair: 0 Treffer bei 5e-8). OP2 bleibt offen (D3 teilweise); Seed-Liste und Register v5.16.0 unverändert.

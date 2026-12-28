@@ -2327,3 +2327,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H683 (OP1, Issue #10: Zwang der Zaehlregel — der fehlende Link global, Autor „ja bitte“): getestet in Companion-Runde v5-r198 (Vorab 61a13b0a, teilweise blind), Urteil traegt:** Casimir-Flaeche sqrt(j(j+1)) gezwungen, Gewicht 2 aus Modenpaarung gezwungen, Bit eindeutig bei j=1/2 (2,55e-11; andere j0 >= 0,16 daneben). Zusammen mit H680/H682: vollstaendige Abhängigkeitskette Dynamik -> beta_sym = beta_pair(gamma_M/gamma_T) auf 2,5e-11. OP1 bleibt formal lokal geschlossen im erklärten Rahmen (v5-r184) — kein OP wird global als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H684 (OP2, Issue #189: D3-Bruecke Spektralversatz <-> Zaehl-Bit, Autor „dann 1.“): getestet in Companion-Runde v5-r199 (Vorab 8df905fe, teilweise blind), Urteil traegt teilweise:** 0 Ketten-Treffer bei 5e-8 (min|ev−β_pair_voll| = 5,96e-4) — Spektralauslesung negativ; aber Versatz ½ gezwungen (R(2π)=−I auf dem 14-dim Sektor) und = Zähl-Bit j₀=½ (H683c) — Brücke OP2↔OP1 dokumentiert. OP2 bleibt offen — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
