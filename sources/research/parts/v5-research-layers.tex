@@ -25747,3 +25747,52 @@ Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeep
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r208 Source-Only: OP1 global — elimination of the 7 load-bearing set items refuted (H693); 0/7 derivable, OP1 stays globally open}
+\addcontentsline{toc}{section}{v5-r208 Source-Only: OP1 global elimination (H693)}
+\label{sec:v5-r208-op1-global}
+
+\paragraph{Purpose.}
+Follow-up test on issue \#10 (OP1), author: \emph{close OP1 globally}. The 7 load-bearing set items of the \(\beta\)-chain found in
+v5-r207 (H692) are tested for derivability from the remaining bestand: a candidate scan over all register floats, tokens and
+combinations with shifts \(\{0,\pm 1/2\}\) at tolerance \(5\cdot 10^{-8}\), plus a structural check whether \(K=2/3\) (postulate J)
+follows from the forced counting-rule ingredients of H683 (Casimir \(j(j+1)\), weight 2 on the 2-dim kernel, bit \(j_0=1/2\)) without a
+sign choice. No new data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r208 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r208.1: Question and criteria (H693)}
+\label{subsec:v5-r208-h693}
+
+\paragraph{Test H693 / v5-r208.1 (k968; folder \texttt{notes/research/op1\_global\_h693/}; advance note commit 8676e793 before the scan; 29 December 2026). Partly blind: the H692 graph (7 load-bearing set items), H683/H684/H689 (forced counting rule, offset \(1/2\), negative D3 residual scan) and the v5-r184 inventory were on hand; blind was the elimination scan itself.}
+\emph{a.} candidate elimination: for each of the 5 numeric targets (\(\beta_{\rm sym}^{\rm voll}\), \(K=2/3\), \(\epsilon=\operatorname{artanh}\beta_{\rm sym}\), \(|U_{e2}|^2=\beta_{\rm sym}^2\), \(\gamma_M\)) scan 637 candidates (register floats + tokens + combinations) with shifts \(\{0,\pm 1/2\}\) for hits within \(5\cdot 10^{-8}\). \emph{b.} structural check: does \(K=2/3\) follow from the H683 ingredients without a sign choice (Koide-like variants over \(j\in\{1/2,1,3/2\}\) with and without weight 2)? \emph{c.} \(\beta\)-readings: is \(\epsilon\) reconstructible from \(\gamma_L=\cosh 2\epsilon\) beyond the identity? \emph{d.} negative control: hits at shift 0 must be only token aliases.
+
+\emph{Control:} register loads with 27 entries, 15 dependency blocks, 21 model-state entries, 44 set items; the 7 load-bearing set items of H692 are reproduced.
+
+\subsection*{v5-r208.2: Results}
+\label{subsec:v5-r208-results}
+
+\emph{Control fulfilled} (K0 PASS in both implementations). \emph{a:} hits per target: \(\beta_{\rm sym}^{\rm voll}\) 7, \(K=2/3\) 3,
+\(\epsilon\) 3, \(\beta_{\rm sym}^2\) 5, \(\gamma_M\) 4 — at shift 0 only token aliases (10-digit vs full \(\beta_{\rm sym}\), \(\beta^2\) variants, 6-digit vs full \(\gamma_M\)); at shifts \(\pm 1/2\) only tautological candidates (candidate = target \(\mp 1/2\)). No independent candidate hits. \emph{b:} Koide-like variants \(\{0.6923, 1.3846, 0.8448, 1.6897\}\), minimum distance to \(2/3\) is \(2.56\cdot 10^{-2}\) — \(K=2/3\) does \emph{not} follow from the H683 ingredients without the sign/projector choice (H386/H475/H476: the kernel-projector choice remains a setting). \emph{c:} \(\epsilon = \frac12\operatorname{arcosh}\gamma_L\) reproduces \(\operatorname{artanh}\beta_{\rm sym}\) exactly — a pure identity \(\cosh 2\epsilon\), confirming the reading but not deriving \(\beta_{\rm sym}\). \emph{d:} negative control clean.
+
+\subsection*{v5-r208.3: Controls}
+\label{subsec:v5-r208-controls}
+
+Candidate scan (k968, Python float). Independent cross-check \texttt{k968b} (mpmath, 50 digits, different traversal and candidate structure): all compared counts identical (\texttt{vergleich.json}, 9/9 match); WA-API spot checks (local Wolfram engine not activated) confirm \(\epsilon=0.617529584913165\), the \(K\)-variant \(0.692307692307692\) and the \(\epsilon\)-reconstruction. QAM receipt of H693: receipt \texttt{b66eb421f4c58751}, record \texttt{E13034A2}, status \texttt{continue}. Verdict: \textbf{widerlegt} — none of the 7 load-bearing set items is derivable from the remaining bestand; per the advance note, OP1 stays globally open.
+
+\subsection*{v5-r208.4: What follows and what does not}
+\label{subsec:v5-r208-follows}
+
+The residual defect of the local OP1 closure is now quantified \emph{and} elimination-negative: 7 load-bearing set items (counting postulate/S2, \(\gamma_M\), \(\gamma_{BI}\), \(K=2/3\) postulate J, postulate J, H46 \(\epsilon=\operatorname{artanh}\beta_{\rm sym}\), reading \(|U_{e2}|^2=\beta_{\rm sym}^2\)) plus the 13 standalone set assumptions of v5-r184 are not derivable from the rest. OP1 stays locally closed in the explained framework (v5-r184), globally open; no seed-list entry falls (6 numbers, 1 bit, 8 settings unchanged), register v5.16.0 unchanged. Next step is not a new computation but the outstanding human review (issue \#10) or the seed-list reclassification \#1137 as release preparation. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
