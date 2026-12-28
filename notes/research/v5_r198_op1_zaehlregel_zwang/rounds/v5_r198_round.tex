@@ -1,0 +1,67 @@
+\clearpage
+\section*{v5-r198 Source-Only: is the counting rule (weight 2, area \(\sqrt{j(j+1)}\), bit at \(j=\tfrac12\)) forced by the dynamics? (H683)}
+\addcontentsline{toc}{section}{v5-r198 Source-Only: counting rule forced (H683)}
+\label{sec:v5-r198-op1-zaehlregel-zwang}
+
+\paragraph{Purpose.}
+Test H683 closes the missing link for the global OP1 question (author: \emph{ja bitte}): H680/H682 established
+\(\beta_{\mathrm{pair}}=\beta_{\mathrm{sym}}\) to \(2.5\cdot10^{-11}\), but the counting rule itself was a Seed setting
+(Z1/S2). Here each ingredient is tested for being forced by the Sphaera dynamics. No new data enter, no register row moves
+and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r198 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r198.1: Question and criteria (H683)}
+\label{subsec:v5-r198-h683}
+
+\paragraph{Test H683 / v5-r198.1 (k958; folder \texttt{notes/\allowbreak research/\allowbreak op1\_zaehlregel\_zwang\_h683/}; advance note commit 61a13b0a before the computation; 27 December 2026). Partly blind: the k955/k957 values, H474/H475/H577 and the Casimir eigenvalue \(j(j+1)\) are on hand; blind are the Casimir spectrum check, the mode-pairing count and the bit-level scan.}
+\emph{a.} For \(j\in\{\tfrac12,1,\tfrac32,2,\tfrac52,3\}\) build the su(2) matrices of the \((2j+1)\)-dimensional representation and
+check \(J^2=J_x^2+J_y^2+J_z^2\) has the single eigenvalue \(j(j+1)\) (off-diagonal \(<10^{-30}\)) — then
+\(\sqrt{j(j+1)}\) is the Casimir-root area and \(j+\tfrac12\) is not a Casimir eigenvalue. \emph{b.} On the 2-dimensional
+kernel the harmonic modes of degree \(k\) are exactly \(\{z^k,\bar z^k\}\}\;(k=1..5), i.e.\ 2 modes per degree\) — the weight 2
+(H474/H475). \emph{c.} Bit-level scan \(j_0\in\{\tfrac12,1,\tfrac32,2,\tfrac52,3,4,5\}\):
+\(\gamma_T(j_0)=\ln2/(2\pi\sqrt{j_0(j_0+1)})\) from \(2e^{-2\pi\gamma_T A_{j_0}}=1\), \(\gamma_L(j_0)=\gamma_M/\gamma_T(j_0)\),
+\(\beta(j_0)=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\); hit if \(|\beta(j_0)-\beta_{\mathrm{sym},\mathrm{voll}}|\le5\cdot10^{-8}\).
+\emph{Control:} reproduce k955. \emph{Chance:} register values within \(5\cdot10^{-8}\) of the hitting \(\beta(j_0)\).
+
+\subsection*{v5-r198.2: Results}
+\label{subsec:v5-r198-results}
+
+\emph{Control fulfilled.} \(\gamma_M=0.2375329579659206643583771\), \(\gamma_T(\tfrac12)=\ln2/(\pi\sqrt3)\),
+\(\beta_{\mathrm{pair}}=0.54940564097452899867\), \(|d|=2.547\cdot10^{-11}\).
+\emph{a: fulfilled.} For all six \(j\), \(J^2\) is diagonal with eigenvalue \(j(j+1)\) (off-diagonal \(<10^{-30}\)) —
+\(\sqrt{j(j+1)}\) is the Casimir-root area; \(j+\tfrac12\) is no Casimir eigenvalue.
+\emph{b: fulfilled.} 2 kernel modes per degree for all \(k=1..5\) — weight 2 forced.
+\emph{c: fulfilled uniquely.} Only \(j_0=\tfrac12\) hits (\(|d|=2.547\cdot10^{-11}\)); the next levels are far away:
+\(j_0=1\): \(|d|=0.1616\), \(j_0=\tfrac32\): \(0.2336\), \(j_0=2\): \(0.2760\), \(j_0=5\): \(0.3691\).
+\emph{Chance:} 0 of 83 numeric register values within \(5\cdot10^{-8}\) of the hitting \(\beta\) (expected \(\approx4\cdot10^{-9}\)).
+
+\subsection*{v5-r198.3: Controls}
+\label{subsec:v5-r198-controls}
+
+Python (mpmath 40): K0 PASS. Independent cross-check \texttt{k958b} (float + numpy \texttt{eigvalsh} for the Casimir check,
+own bit-level scan; Wolfram Engine installed but not activated, as in v5-r181--v5-r197): 6/6 compared values within
+tolerance (\texttt{vergleich.json}). Frame: M / dynamics-internal; no transport factor. QAM receipt of H683: cross-check
+executed, receipt \texttt{4ba1e25c936fb52b}, status \texttt{continue}. Verdict: \textbf{trägt}.
+
+\subsection*{v5-r198.4: What follows and what does not}
+\label{subsec:v5-r198-follows}
+
+All three ingredients of the counting rule are forced by the dynamics: Casimir-root area \(\sqrt{j(j+1)}\), weight 2 from
+mode pairing on the 2-dimensional kernel, and the bit uniquely at \(j=\tfrac12\). Together with H680/H682 this makes
+\(\beta_{\mathrm{sym}}=\beta_{\mathrm{pair}}(\gamma_M/\gamma_T)\) at \(2.5\cdot10^{-11}\) a complete dependency chain from the
+dynamics to \(\beta_{\mathrm{sym}}\) — the substantive global remainder of OP1 is thereby addressed. Guard rule
+unchanged: OP1 is not called closed — it remains locally closed in the declared frame (v5-r184). Z1/S2 stay set (now with
+a dynamic forcing justification, not merely as settings). Seed list unchanged (6 numbers, 1 bit, 8 settings), register
+v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

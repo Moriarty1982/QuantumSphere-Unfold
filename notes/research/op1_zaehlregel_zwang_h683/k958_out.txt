@@ -1,0 +1,58 @@
+== K0: k955-Reproduktion ==
+gamma_M = 0.2375329579659206643583771
+gamma_T(1/2) = 0.1273840231409480328676042
+gamma_L = 1.864699764609372563527857
+beta_pair = 0.5494056409745289986679325
+|d| = 2.547100133e-11
+K0 PASS=True
+== H683a: Casimir J^2 = J_x^2+J_y^2+J_z^2, Eigenwerte vs j(j+1) ==
+  j=0.5: dim=2, J^2 = j(j+1) = 0.75 auf allen Diagonaleintraegen, Off-Diag max 0.0  -> OK
+  j=1.0: dim=3, J^2 = j(j+1) = 2.0 auf allen Diagonaleintraegen, Off-Diag max 0.0  -> OK
+  j=1.5: dim=4, J^2 = j(j+1) = 3.75 auf allen Diagonaleintraegen, Off-Diag max 0.0  -> OK
+  j=2.0: dim=5, J^2 = j(j+1) = 6.0 auf allen Diagonaleintraegen, Off-Diag max 0.0  -> OK
+  j=2.5: dim=6, J^2 = j(j+1) = 8.75 auf allen Diagonaleintraegen, Off-Diag max 0.0  -> OK
+  j=3.0: dim=7, J^2 = j(j+1) = 12.0 auf allen Diagonaleintraegen, Off-Diag max 0.0  -> OK
+H683a (Flaeche sqrt(j(j+1)) = Casimir-Wurzel, alternatives j+1/2 keins) = True
+== H683b: harmonische Kern-Moden je Grad (2-dim Kern) ==
+  Grad k=1: Kern-Moden = {z^1, zbar^1} -> Anzahl 2
+  Grad k=2: Kern-Moden = {z^2, zbar^2} -> Anzahl 2
+  Grad k=3: Kern-Moden = {z^3, zbar^3} -> Anzahl 2
+  Grad k=4: Kern-Moden = {z^4, zbar^4} -> Anzahl 2
+  Grad k=5: Kern-Moden = {z^5, zbar^5} -> Anzahl 2
+H683b Gewicht = Modenanzahl je Grad = 2 ( fuer alle k=1..5 ) = True
+== H683c: j0-Scan — nur j0=1/2 darf treffen ==
+  j0=0.5: A=0.8660254, gamma_T=0.1273840231, gamma_L=1.864699765, beta=0.549405640974529, |d|=2.5471e-11  hit=True
+  j0=1.0: A=1.4142136, gamma_T=0.07800646452, gamma_L=3.045041965, beta=0.711032736372234, |d|=0.161627  hit=False
+  j0=1.5: A=1.9364917, gamma_T=0.056967867, gamma_L=4.169595431, beta=0.783021411116884, |d|=0.233616  hit=False
+  j0=2.0: A=2.4494897, gamma_T=0.04503705329, gamma_L=5.274167394, beta=0.825368162909983, |d|=0.275963  hit=False
+  j0=2.5: A=2.9580399, gamma_T=0.03729422324, gamma_L=6.369162227, beta=0.85357994837744, |d|=0.304174  hit=False
+  j0=3.0: A=3.4641016, gamma_T=0.03184600579, gamma_L=7.458799058, beta=0.873819098375174, |d|=0.324413  hit=False
+  j0=4.0: A=4.472136, gamma_T=0.02466781001, gamma_L=9.629268179, beta=0.90102180422818, |d|=0.351616  hit=False
+  j0=5.0: A=5.4772256, gamma_T=0.02014118253, gamma_L=11.79339682, beta=0.918514753902345, |d|=0.369109  hit=False
+H683c hits = ['0.5'] (erwartet nur 1/2)
+== K1: 0 von 83 Register-Werten innerhalb 5e-8 der treffenden beta (erwartet ~4.11e-09) ==
+== key values ==
+beta_pair = 0.54940564097452899867
+d_K0 = 2.547100133e-11
+H683a_casimir = True
+H683b_weight2 = True
+H683c_hits = ['0.5']
+H683c_only_half = True
+beta_j0_0.5 = 0.549405640974529
+d_j0_0.5 = 2.5471001e-11
+beta_j0_1.0 = 0.711032736372234
+d_j0_1.0 = 0.1616271
+beta_j0_1.5 = 0.783021411116884
+d_j0_1.5 = 0.23361577
+beta_j0_2.0 = 0.825368162909983
+d_j0_2.0 = 0.27596252
+beta_j0_2.5 = 0.85357994837744
+d_j0_2.5 = 0.30417431
+beta_j0_3.0 = 0.873819098375174
+d_j0_3.0 = 0.32441346
+beta_j0_4.0 = 0.90102180422818
+d_j0_4.0 = 0.35161616
+beta_j0_5.0 = 0.918514753902345
+d_j0_5.0 = 0.36910911
+K1_hits = 0
+K0_pass = True

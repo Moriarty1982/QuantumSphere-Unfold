@@ -1,0 +1,146 @@
+{
+ "id": "htest_h683",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H683",
+  "files": [
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/Ergebnis_H683_Zaehlregel_Zwang.md",
+    "role": "ergebnis",
+    "sha256": "c4fe5c9f891c2cda3f0d6fc061112f33f026f62a63017c24b9c221a42fe018b6"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958_daten.json",
+    "role": "output",
+    "sha256": "c9b10bb1d5e8649f8838e93568c095a0a97385ed3bac973fc6fa23f181d380ca"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958_op1_zaehlregel_zwang.py",
+    "role": "script",
+    "sha256": "9291b53bd29f35b43151b396c534f1687b540f71b35ed249d326cbdfc4a2d184"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+    "role": "output",
+    "sha256": "306d4848f724dcfa723bb293ca7144913cefd858e52718ebb8da7fcf36feb85f"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "c9ae350e85ecef0bac59ff691fd18c5f138b04fb6212159d14a1d947f3f59a6d"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "4e104a9ebcfb939a4db34543f0efd658ead6e0e606fafc82dd2fa8a8b8775275"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/vergleich.json",
+    "role": "output",
+    "sha256": "6853c15f1d5a01b87bec1cab6171021654fd89a8f749812399ade76ad91d9e58"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/Vorab_H683_Zaehlregel_Zwang.md",
+    "role": "vorab",
+    "sha256": "e9151f13a9a426f722cd0e7fe58f3d868c3d177bf33f52911008d27015004a8f"
+   }
+  ],
+  "compare": [
+   {
+    "name": "beta_pair",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+     "pattern": "beta_pair\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+     "pattern": "beta_pair\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.202279184043053e-15,
+    "abs": 1.1213332476497815e-16
+   },
+   {
+    "name": "d_K0",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+     "pattern": "d_K0\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+     "pattern": "d_K0\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.686829022794961e-06,
+    "abs": 6.943622558762206e-17
+   },
+   {
+    "name": "gamma_M",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+     "pattern": "gamma_M\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+     "pattern": "gamma_M\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "beta_j0_0.5",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+     "pattern": "beta_j0_0\\.5\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+     "pattern": "beta_j0_0\\.5\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.202279184043053e-15,
+    "abs": 1.1213332476497815e-16
+   },
+   {
+    "name": "d_j0_0.5",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+     "pattern": "d_j0_0\\.5\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+     "pattern": "d_j0_0\\.5\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.699797923619626e-06,
+    "abs": 6.976655558684242e-17
+   },
+   {
+    "name": "K1_hits",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+     "pattern": "K1_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+     "pattern": "K1_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_zaehlregel_zwang_h683/Ergebnis_H683_Zaehlregel_Zwang.md": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958_daten.json": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958_op1_zaehlregel_zwang.py": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958b_gegenprobe.py": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt": null,
+    "notes/research/op1_zaehlregel_zwang_h683/vergleich.json": null,
+    "notes/research/op1_zaehlregel_zwang_h683/Vorab_H683_Zaehlregel_Zwang.md": "61a13b0a"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
