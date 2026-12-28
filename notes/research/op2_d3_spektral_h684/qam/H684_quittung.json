@@ -1,0 +1,158 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "bcfedde74f1667ff806678df9c1937dfc93070087df936e470691697776050c124f44ca40fe786468753a0397aa3200ba9fbd0e6c41a73f47e8fb56ed35dbfbc",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H684",
+  "files": [
+   {
+    "path": "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+    "role": "ergebnis",
+    "sha256": "f6a45c970782ada962b381dce16817e7ec5875091e6dc55730e7e5964016fc56",
+    "found": "f6a45c970782ada962b381dce16817e7ec5875091e6dc55730e7e5964016fc56"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959_daten.json",
+    "role": "output",
+    "sha256": "39b1eef2fa732199df6f317e5a087b707f915fec5f724ac43108bbd99eb93e4f",
+    "found": "39b1eef2fa732199df6f317e5a087b707f915fec5f724ac43108bbd99eb93e4f"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959_op2_d3_spektral.py",
+    "role": "script",
+    "sha256": "84eef977f0c6cc3c220a224753e049669ebf4a525ad7418e2b0830e97a9307ac",
+    "found": "84eef977f0c6cc3c220a224753e049669ebf4a525ad7418e2b0830e97a9307ac"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959_out.txt",
+    "role": "output",
+    "sha256": "1e8443589c6add214f9a8640312c330d4e51c2c890e38477eacf824ef65e289a",
+    "found": "1e8443589c6add214f9a8640312c330d4e51c2c890e38477eacf824ef65e289a"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "022470604a2877a522d10a46a175287edbbb6cddb70bc3f159577c568dd58338",
+    "found": "022470604a2877a522d10a46a175287edbbb6cddb70bc3f159577c568dd58338"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1f4d3ea575ea8aa2b01aab9e3bcd5329409620599a95b186adbff51edfcaa103",
+    "found": "1f4d3ea575ea8aa2b01aab9e3bcd5329409620599a95b186adbff51edfcaa103"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/vergleich.json",
+    "role": "output",
+    "sha256": "362a69cbb5138749fc94ac02fb5ffd019cd4e404feb7283c175a3fa786bbd8fc",
+    "found": "362a69cbb5138749fc94ac02fb5ffd019cd4e404feb7283c175a3fa786bbd8fc"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/Vorab_H684_D3_Spektral.md",
+    "role": "vorab",
+    "sha256": "0d66a3994d181527c893c43fcfcabdafdc24b8765388cccd7bd0c8d5a857b7f7",
+    "found": "0d66a3994d181527c893c43fcfcabdafdc24b8765388cccd7bd0c8d5a857b7f7"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH684D3Spektral.md (Commit 8df905fe, vor der Rechnung). Skript k959op2d3spektral.py (numpy, Saat 684), Ausgabe k959out.txt + k959daten.json; unabhängige Gegenprobe k959bgegenprobe.py (rekursiver CD-Multiplikationspfad, Saat 9590; Wolfram Engine nicht aktiviert, dokumentiert), k959bout.txt; vergleich.json 3/3 in Toleranz (Ketten-Treffer 0 = 0 exakt). Status: H684a/b/c nach Wortlaut — Urteil: trägt teilweise (Versatz ½ = Bit j₀=½ gezwungen und über H683c mit der OP1-Kette verbunden; Spektralauslesung von βpair/βsym widerlegt). OP2 bleibt offen.",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+   "blind": "partial",
+   "not_blind": [
+    "k951/H676-Befunde (D₋ selbstadjungiert",
+    "Spektrum ±|k| 6-fach + ±k₈",
+    "Versatz ½",
+    "0 nonzero-Treffer bei 5e-8",
+    "min|ev−β_sym| = 5",
+    "2e-4) lagen vor",
+    "H680/H682/H683-Ketten-Werte (β_pair_voll = 0",
+    "54940564097452899867",
+    "γ_L/T/M/P",
+    "ln3/2",
+    "1/√3",
+    "Fixpunkt",
+    "2^(1−γ_L); Bit j₀=½) lagen vor",
+    "Register v5.16.0 (83 numerische Werte) lag vor",
+    "Autor „dann 1.“ (OP2 #189",
+    "D3)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "n_spec",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "12001",
+    "cross": "12001",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H684a_chain_hits",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "min_ev_beta_pair",
+    "rel": "1.00383735964948",
+    "abs": "0.0005987752140972824",
+    "main": "0.000596486281708386",
+    "cross": "0.0011946633187686073",
+    "difference": "5.982E-4",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md": null,
+    "notes/research/op2_d3_spektral_h684/k959_daten.json": null,
+    "notes/research/op2_d3_spektral_h684/k959_op2_d3_spektral.py": null,
+    "notes/research/op2_d3_spektral_h684/k959_out.txt": null,
+    "notes/research/op2_d3_spektral_h684/k959b_gegenprobe.py": null,
+    "notes/research/op2_d3_spektral_h684/k959b_out.txt": null,
+    "notes/research/op2_d3_spektral_h684/vergleich.json": null,
+    "notes/research/op2_d3_spektral_h684/Vorab_H684_D3_Spektral.md": "8df905fe"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "c8d3b65ca4156e5d2c463ea9a1527b141d4e56f9af884e6ec3b31d37c35828b13e0ad277ca9dd9d2f39d3fd848ebd3dccfa0282a523a1c4bafe6a70ae0dae3fd"
+}
