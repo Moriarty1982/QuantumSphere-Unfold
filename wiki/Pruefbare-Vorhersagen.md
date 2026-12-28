@@ -406,3 +406,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 27.12.2026, v5-r203.** H688 (k963) als Audit-Runde v5-r203 im Companion: keine neue registrierte Vorhersage (trägt — C6/T2-Obstruktion dokumentiert, keine verbotene Schliessung behauptet). C6/T2 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 28.12.2026, v5-r204.** H689 (k964) als Test-Runde v5-r204 im Companion: D3-Rest-Scan (trägt teilweise — Kandidat ½+Rest=β_sym widerlegt, Inventur bestätigt v5-r184). OP2/OP1 bleiben offen; Seed-Liste und Register v5.16.0 unverändert.
