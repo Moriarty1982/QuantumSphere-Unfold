@@ -2324,3 +2324,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H682 (OP1, Issue #10: Robustheit der H680-Kette beta_pair = beta_sym, H680-Folge): getestet in Companion-Runde v5-r197 (Vorab 62956da3, teilweise blind), Urteil traegt:** NJ-Limes β_pair(∞) = β_sym_voll auf 2,55e-11 (ab NJ=50 konvergiert); δ*_area = 1,21e-7, δ*_w = 4,75e-7 — Trefferfenster eng, aber zentriert auf Gewicht 2 + Fläche √(j(j+1)). OP1 lokal geschlossen im erklärten Rahmen (v5-r184), globale Kette störungsquantifiziert dokumentiert — kein OP wird global als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H683 (OP1, Issue #10: Zwang der Zaehlregel — der fehlende Link global, Autor „ja bitte“): getestet in Companion-Runde v5-r198 (Vorab 61a13b0a, teilweise blind), Urteil traegt:** Casimir-Flaeche sqrt(j(j+1)) gezwungen, Gewicht 2 aus Modenpaarung gezwungen, Bit eindeutig bei j=1/2 (2,55e-11; andere j0 >= 0,16 daneben). Zusammen mit H680/H682: vollstaendige Abhängigkeitskette Dynamik -> beta_sym = beta_pair(gamma_M/gamma_T) auf 2,5e-11. OP1 bleibt formal lokal geschlossen im erklärten Rahmen (v5-r184) — kein OP wird global als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
