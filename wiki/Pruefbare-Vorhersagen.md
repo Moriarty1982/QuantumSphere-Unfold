@@ -397,3 +397,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 27.12.2026, v5-r200.** H685 (k960) als Runde v5-r200 im Companion: keine neue registrierte Vorhersage (widerlegt, teilweise blind — Biegung π/4−2/3 ≠ γ_M/2 auf 5e-8, |d| = 3,5e-5; Koide-Dictionary 0 Treffer). OP3 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 27.12.2026, v5-r201.** H686 (k961) als Runde v5-r201 im Companion: H9 (sin²θ₁₂ = β_pair²/cos²θ₁₃ = 0,308646) verträglich mit JUNO bei 0,79σ, aber nicht entscheidend (σ > 0,004); H46 unentschieden; cot θ_W = γ_L widerlegt (z = 201). OP4 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
