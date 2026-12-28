@@ -1,0 +1,185 @@
+{
+ "id": "htest_h686",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H686",
+  "files": [
+   {
+    "path": "notes/research/op4_mixing_h686/Ergebnis_H686_OP4_Mixing.md",
+    "role": "ergebnis",
+    "sha256": "1f109c509483b6e4dc98e997e43dddda3064845c2af13b2ef64fc651fcc3d4c0"
+   },
+   {
+    "path": "notes/research/op4_mixing_h686/k961_daten.json",
+    "role": "output",
+    "sha256": "6792746464091da1bb984a439fda2207f0cf1b77866f46fd9100813464870811"
+   },
+   {
+    "path": "notes/research/op4_mixing_h686/k961_op4_mixing.py",
+    "role": "script",
+    "sha256": "2e4417b0943010bba0cae8bae292f971f82720e9063f82a0e9becee1c357e272"
+   },
+   {
+    "path": "notes/research/op4_mixing_h686/k961_out.txt",
+    "role": "output",
+    "sha256": "23a3a720e47b3dd979a4013af35f5908ddbdb6e81ca5b31a6e9ce25aa1b559c0"
+   },
+   {
+    "path": "notes/research/op4_mixing_h686/k961b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "d21e78f32ef69a42c825b80a121349f59ceca17a3a1bf810250876bd95a899e2"
+   },
+   {
+    "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "716b0586e5010e0a3a4be52a444cdb0660438a45e95919f6829c88317e124bd2"
+   },
+   {
+    "path": "notes/research/op4_mixing_h686/vergleich.json",
+    "role": "output",
+    "sha256": "2a506346265d1d2bd4adb50d39e562897650c2415cb0ba989d63d2340b18f2bc"
+   },
+   {
+    "path": "notes/research/op4_mixing_h686/Vorab_H686_OP4_Mixing.md",
+    "role": "vorab",
+    "sha256": "b74191d9f2577f0af7bc9f765bbc4c44deecc0f7cdbe631fb4823b7622c64535"
+   }
+  ],
+  "compare": [
+   {
+    "name": "beta_pair",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "beta_pair\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "beta_pair\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.202279184043053e-15,
+    "abs": 1.1213332476497815e-16
+   },
+   {
+    "name": "pred_s12",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "pred_s12\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "pred_s12\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.90016810378798e-15,
+    "abs": 2.788333119124454e-16
+   },
+   {
+    "name": "z_H686a_juno",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "z_H686a_juno\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "z_H686a_juno\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 3.1755051912477575e-09,
+    "abs": 2.5037016704318124e-09
+   },
+   {
+    "name": "z_H686c",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "z_H686c\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "z_H686c\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.2043909171119716e-08,
+    "abs": 4.4289187443392616e-06
+   },
+   {
+    "name": "cotW",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "cotW\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "cotW\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 2.1491974281655317e-13,
+    "abs": 3.9007896992507337e-13
+   },
+   {
+    "name": "gamma_L",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "gamma_L\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "gamma_L\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.1191970169935202e-15,
+    "abs": 2.2326664952995633e-16
+   },
+   {
+    "name": "eta",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.202279184043053e-15,
+    "abs": 1.1213332476497815e-16
+   },
+   {
+    "name": "K1_hits_bp2",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "K1_hits_bp2\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "K1_hits_bp2\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "K1_hits_eta",
+    "main": {
+     "path": "notes/research/op4_mixing_h686/k961_out.txt",
+     "pattern": "K1_hits_eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op4_mixing_h686/k961b_out.txt",
+     "pattern": "K1_hits_eta\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op4_mixing_h686/Ergebnis_H686_OP4_Mixing.md": null,
+    "notes/research/op4_mixing_h686/k961_daten.json": null,
+    "notes/research/op4_mixing_h686/k961_op4_mixing.py": null,
+    "notes/research/op4_mixing_h686/k961_out.txt": null,
+    "notes/research/op4_mixing_h686/k961b_gegenprobe.py": null,
+    "notes/research/op4_mixing_h686/k961b_out.txt": null,
+    "notes/research/op4_mixing_h686/vergleich.json": null,
+    "notes/research/op4_mixing_h686/Vorab_H686_OP4_Mixing.md": "2257ddea"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

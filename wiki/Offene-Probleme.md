@@ -2333,3 +2333,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H685 (OP3, Issue #131: Biegung pi/4-2/3 = gamma_M/2? Koide-Dictionary, Autor „dann 2.“): getestet in Companion-Runde v5-r200 (Vorab d163897b, teilweise blind), Urteil widerlegt:** |(π/4−2/3) − γ_M/2| = 3,498e-5 ≫ 5e-8; 0 Dictionary-Treffer vs {2/3, 1/2, π/4}; 3 Generationen ohne Träger. OP3 bleibt offen — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H686 (OP4, Issue #11: Mischung gegen OP1-Kette, Autor „weiter“): getestet in Companion-Runde v5-r201 (Vorab 2257ddea, teilweise blind), Urteil traegt teilweise:** H9 verträglich (z = 0,79σ, σ_JUNO = 0,0064 > 0,004 — nicht entschieden); H46 unentschieden (1σ berührt Fenster nicht, 2σ schon); cot θ_W = γ_L bei z = 201σ widerlegt. OP4 bleibt offen — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.

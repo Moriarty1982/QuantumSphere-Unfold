@@ -1,0 +1,38 @@
+== K0: Kette ==
+gamma_M = 0.2375329579659206643584
+gamma_L = 1.864699764609372563528
+beta_pair = 0.5494056409745289986679325
+|beta_pair - beta_sym_voll| = 2.547100133e-11
+eta = artanh(beta_pair) = 0.61752958491316469548
+K0 PASS=True
+== H686a: H9 — |U_e2|^2 = beta_pair^2, sin^2 th12 = beta_pair^2/cos^2 th13 ==
+beta_pair^2 = 0.301846558334633057  (|U_e2|^2-Prediktion)
+pred sin^2 th12 = 0.308646030384
+z vs JUNO 29.09.2026 (0,3036 +- 0,0064): 0.788442  (Kriterium: |z|<2 vertraeglich, >=3 widerlegt; sigma 0,0064 > 0,004 -> nicht entscheidend)
+z vs NuFIT v6.1 (0,303 +- 0,012): 0.470503
+H686a = vertraeglich (z_JUNO = 0.7884); sigma_JUNO = 0,0064 > 0,004 -> H9 nicht entschieden
+== H686b: H45/H46 — eta = artanh(beta_pair), Fenster sin^2 th23 [0,4913; 0,4975] ==
+NuFIT v6.1 sin^2 th23 = 0.4715 +- 0.0155: 1sigma [0.456; 0.487], 2sigma [0.4405; 0.5025] (Breite 0.062)
+1sigma beruehrt Fenster: False; 2sigma beruehrt Fenster: True
+H686b = unentschieden (Kriterium H46 wie vorab)
+Abstand Bestwert zu Fenster = 0.0198 = 1.277 sigma
+== H686c: cot theta_W vs gamma_L ==
+sin^2 thW = 0.23121 +- 4.0e-5 -> cot thW = 1.823478117 +- 0.0002052
+gamma_L(beta_pair) = 1.864699765
+z = 200.914
+== K1: Register innerhalb 5e-8: beta_pair^2 0, eta 0 von 83 ==
+== key values ==
+beta_pair = 0.54940564097452899867
+pred_s12 = 0.308646030383992
+z_H686a_juno = 0.78844225
+H686a = vertraeglich
+H686b = unentschieden
+touch1 = False
+touch2 = True
+z_H686c = 200.9135
+cotW = 1.82347811749
+gamma_L = 1.86469976460937
+eta = 0.617529584913165
+K1_hits_bp2 = 0
+K1_hits_eta = 0
+K0_pass = True
