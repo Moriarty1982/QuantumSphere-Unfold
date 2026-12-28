@@ -12,6 +12,8 @@
 
 - **Zuletzt vergeben:** H692, k967, v5-r207 (PR #1135 gemergt als squash). **Nächste freie Nummern:** H693, k968, v5-r208 (main hat max H692/k967/v5-r207, keine offenen PRs). H692-Befund (OP1 #10, Restdefekt-Abhängigkeitsgraph, Autor „weiter“, Vorab 6e5cffe1, teilweise blind): trägt — 27/27 entries auflösbar (15 blocks), 41 distinct set-Items, 7 load-bearing der β-Kette (Zähl-Postulat/S2, K=2/3 postulate J, β-Readings); 11 β-relevante entries, 16/27 ohne β-Bezug; negative Kontrolle: nur der β_sym-Token innerhalb 5e-8 von β_pair_voll. OP1 lokal geschlossen (v5-r184), global offen. Gegenprobe k967b 13/13, Receipt 67491d92bdda11c9, Record 37FE571A; issue_sync OK (#10/#17 kommentiert, neueste Runde v5-r207).
 
+- **Eingeplant für nächstes Release:** Issue #1137 (Seed-List-Reclassification set→derived; Gates: OP1 global nach #10 inkl. Review, S2-Herleitung, Guard-Regel; Ablauf: eigenes Register v5.17.x + eigener PR + Zenodo-Neuveröffentlichung). Seed-Liste bleibt bis dahin 6/1/8. **Sicherheitshinweis:** Issue #1136 enthielt durch Backtick-Shellfehler geleakte Umgebungsvariablen (u. a. ANTHROPIC_API_KEY, CTRADER_CLIENT_SECRET) — Body bereinigt, Issue geschlossen; Secrets müssen sofort rotiert werden (Edit-Historie bleibt sichtbar).
+
 ## 26.12.2026 · Artikel veröffentlicht: Preprint 0.16.0 (25668576), OOTF 1.13.0 (25668577), QAM 1.10.0 (25668582) · Vibe-Desktop-Sitzung
 
 - **Prep-PRs:** #1094 (OOTF 1.13.0), #1095 (Preprint 0.16.0), #1096 (QAM 1.10.0) — Inhalt: Runden v5-r138–v5-r181 (OP5-Sperre fast überall, Ausnahmen Maß null; C5-Schwellenfrage beantwortet), OP1–OP5/C5/C6-T2 bleiben offen, Register/Seed unverändert.
