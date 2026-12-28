@@ -25238,3 +25238,66 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and b
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r200 Source-Only: OP3 — does the bending \(\pi/4-2/3\) equal \(\gamma_M/2\) from the OP1 chain? Koide dictionary (H685)}
+\addcontentsline{toc}{section}{v5-r200 Source-Only: OP3 bending vs gamma\_M/2 (H685)}
+\label{sec:v5-r200-op3-koide-biegung}
+
+\paragraph{Purpose.}
+Test H685 addresses OP3 issue \#131 (author: \emph{dann 2.}): the bending \(\pi/4-2/3=0.118731\) was read as \(\gamma_M/2\) and
+said to coincide with OP1. With \(\gamma_M\) now forced by the counting rule (H683), the identity is testable at \(5\cdot10^{-8}\).
+No new data enter, no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r200 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r200.1: Question and criteria (H685)}
+\label{subsec:v5-r200-h685}
+
+\paragraph{Test H685 / v5-r200.1 (k960; folder \texttt{notes/\allowbreak research/\allowbreak op3\_koide\_biegung\_h685/}; advance note commit d163897b before the computation; 27 December 2026). Partly blind: the issue \#131 wording, the H680--H683 chain values and the register are on hand; blind is the bending comparison.}
+Chain values: \(\gamma_M=0.237532957965920664\) (forced counting rule, H683), \(\gamma_T=\ln2/(\pi\sqrt3)\),
+\(\gamma_L=\gamma_M/\gamma_T=1.86469976460937\), \(\beta_{\mathrm{pair}}=0.54940564097452899867\)
+(\(=\beta_{\mathrm{sym},\mathrm{voll}}\) to \(2.5\cdot10^{-11}\)).
+\emph{a.} \(|(\pi/4-2/3)-\gamma_M/2|\); hit if \(\le5\cdot10^{-8}\). \emph{b.} dictionary of 15 algebraic functions of the chain
+values vs.\ \(\{2/3,1/2,\pi/4\}\) (Koide \(K\), overlap, Fubini--Study angle); hits at \(5\cdot10^{-8}\).
+\emph{c.} three generations: not numerically testable — report only. \emph{Control:} reproduce k955/k957.
+\emph{Chance:} register values within \(5\cdot10^{-8}\) of bending or \(\gamma_M/2\).
+
+\subsection*{v5-r200.2: Results}
+\label{subsec:v5-r200-results}
+
+\emph{Control fulfilled.} \(\gamma_M,\gamma_T,\gamma_L,\beta_{\mathrm{pair}}\) reproduced, \(|d|=2.547\cdot10^{-11}\).
+\emph{a: not fulfilled.} \(\pi/4-2/3=0.118731496730782\), \(\gamma_M/2=0.118766478982960\),
+\(|d|=3.498\cdot10^{-5}\) — a factor \(\approx700\) above \(5\cdot10^{-8}\). The bending does \emph{not} equal \(\gamma_M/2\).
+\emph{b: not fulfilled.} 0 of 45 dictionary comparisons hit; nearest: \(1-\gamma_M\) vs \(2/3\) with \(0.0958\).
+\emph{c:} no carrier with exactly three generations is established. \emph{Chance:} 0 of 83 register values within
+\(5\cdot10^{-8}\) of the bending or of \(\gamma_M/2\).
+
+\subsection*{v5-r200.3: Controls}
+\label{subsec:v5-r200-controls}
+
+Python (mpmath 40): K0 PASS. Independent cross-check \texttt{k960b} (pure float; Wolfram Engine installed but not activated,
+as in v5-r181--v5-r199): 8/8 compared values within tolerance (\texttt{vergleich.json}). Frame: M; no transport factor.
+QAM receipt of H685: cross-check executed, receipt \texttt{2018e3fc38079e7e}, status \texttt{continue}.
+Verdict: \textbf{widerlegt}.
+
+\subsection*{v5-r200.4: What follows and what does not}
+\label{subsec:v5-r200-follows}
+
+The OP3 claim \(\pi/4-2/3=\gamma_M/2\) is refuted at \(5\cdot10^{-8}\) (actual distance \(3.5\cdot10^{-5}\)) now that
+\(\gamma_M\) is available from the forced counting rule; the Koide quantities (\(K=2/3\), overlap \(1/2\), \(\pi/4\)) do not attach
+to the OP1 chain in a broad algebraic dictionary. OP3 remains structurally open (overlap \(1/2\), phase \(2/3\), three
+generations without a carrier). Guard rule unchanged: no OP called closed. Z1/S2 stay set. Seed list unchanged
+(6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and
+C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

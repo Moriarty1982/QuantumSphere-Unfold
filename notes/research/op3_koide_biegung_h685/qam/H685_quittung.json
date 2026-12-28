@@ -1,0 +1,199 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "5f277741748fedf423f303a01bcfa4f5ce2f549ff907b3c9dd3a9d6c401def7f760f826718f54c17e8208c93e18484a2ef77fae8e9d0d5e54d2df257e8228544",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H685",
+  "files": [
+   {
+    "path": "notes/research/op3_koide_biegung_h685/Ergebnis_H685_Koide_Biegung.md",
+    "role": "ergebnis",
+    "sha256": "bd6c390a897ab9cef000ebd9828df13b7e851d31eba09a39bdc2d498b6ccb235",
+    "found": "bd6c390a897ab9cef000ebd9828df13b7e851d31eba09a39bdc2d498b6ccb235"
+   },
+   {
+    "path": "notes/research/op3_koide_biegung_h685/k960_daten.json",
+    "role": "output",
+    "sha256": "4be788b7039f2799eeaf5092082e3d4302348f108991f9b7589a67356b9be7ef",
+    "found": "4be788b7039f2799eeaf5092082e3d4302348f108991f9b7589a67356b9be7ef"
+   },
+   {
+    "path": "notes/research/op3_koide_biegung_h685/k960_op3_koide_biegung.py",
+    "role": "script",
+    "sha256": "ab45e09871c812418fcfee35bdd560cb351e94c0cd1b19ed3b14757f764743e2",
+    "found": "ab45e09871c812418fcfee35bdd560cb351e94c0cd1b19ed3b14757f764743e2"
+   },
+   {
+    "path": "notes/research/op3_koide_biegung_h685/k960_out.txt",
+    "role": "output",
+    "sha256": "0c7c2149546d017987a1d427b4b0d3b1da95a63ac402a7f87c357fe025cc61c4",
+    "found": "0c7c2149546d017987a1d427b4b0d3b1da95a63ac402a7f87c357fe025cc61c4"
+   },
+   {
+    "path": "notes/research/op3_koide_biegung_h685/k960b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "22ee27e789fbc6d29146454d0c382a77dbf98c8ded20defc2699ea7f556cdba6",
+    "found": "22ee27e789fbc6d29146454d0c382a77dbf98c8ded20defc2699ea7f556cdba6"
+   },
+   {
+    "path": "notes/research/op3_koide_biegung_h685/k960b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "d3ba28e2be210daad579a9fb4c43386159502fa5adc34d6d19c8f4b5c8ddc3e7",
+    "found": "d3ba28e2be210daad579a9fb4c43386159502fa5adc34d6d19c8f4b5c8ddc3e7"
+   },
+   {
+    "path": "notes/research/op3_koide_biegung_h685/vergleich.json",
+    "role": "output",
+    "sha256": "715092c1422eb1f662323a886ca31407ee168fa98b0adf6826e107b3c7f3024e",
+    "found": "715092c1422eb1f662323a886ca31407ee168fa98b0adf6826e107b3c7f3024e"
+   },
+   {
+    "path": "notes/research/op3_koide_biegung_h685/Vorab_H685_Koide_Biegung.md",
+    "role": "vorab",
+    "sha256": "4a234d8a7dc2f65aeb2f39370c2b87f74e050181892feadba701e0ff8066f209",
+    "found": "4a234d8a7dc2f65aeb2f39370c2b87f74e050181892feadba701e0ff8066f209"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH685KoideBiegung.md (Commit d163897b, vor der Rechnung). Skript k960op3koidebiegung.py (mpmath 40), Ausgabe k960out.txt + k960daten.json; unabhängige Gegenprobe k960bgegenprobe.py (float; Wolfram Engine nicht aktiviert, dokumentiert), k960bout.txt; vergleich.json 8/8 in Toleranz. Status: H685a/b nach Wortlaut — Urteil: widerlegt (Biegung ≠ γM/2 auf 5e-8; kein Koide-Dictionary-Treffer; OP3 bleibt offen).",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/op3_koide_biegung_h685/Ergebnis_H685_Koide_Biegung.md",
+   "blind": "partial",
+   "not_blind": [
+    "Issue #131-Formulierung (Biegung π/4−2/3 = 0",
+    "118731 als γ_M/2 gelesen",
+    "Koide K=⅔",
+    "Überlappung ½) lag vor",
+    "H680/H682/H683-Ketten-Werte (γ_M = 0",
+    "237532957965920664 gezwungen",
+    "γ_T",
+    "γ_L",
+    "β_pair = β_sym_voll auf 2",
+    "5e-11) lagen vor",
+    "Register v5.16.0 (83 numerische Werte) lag vor",
+    "Autor „dann 2.“ (OP3 #131)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "biegung",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.118731496730781643",
+    "cross": "0.11873149673078165",
+    "difference": "7.000E-18",
+    "agree": true
+   },
+   {
+    "name": "gamma_M_halb",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.118766478982960332",
+    "cross": "0.11876647898296033",
+    "difference": "2.000E-18",
+    "agree": true
+   },
+   {
+    "name": "d_H685a",
+    "rel": "4.714000923580127E-13",
+    "abs": "1.7455654655751773E-17",
+    "main": "3.49822521787e-5",
+    "cross": "3.498225217868356e-05",
+    "difference": "1.644E-17",
+    "agree": true
+   },
+   {
+    "name": "gamma_M",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.2375329579659206643583771",
+    "cross": "0.23753295796592067",
+    "difference": "5.642E-18",
+    "agree": true
+   },
+   {
+    "name": "beta_pair",
+    "rel": "1.202279184043053E-15",
+    "abs": "1.1213332476497815E-16",
+    "main": "0.5494056409745289986679325",
+    "cross": "0.5494056409745289",
+    "difference": "9.867E-17",
+    "agree": true
+   },
+   {
+    "name": "H685b_hits",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "K1_hits_biegung",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "K1_hits_gM2",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op3_koide_biegung_h685/Ergebnis_H685_Koide_Biegung.md": null,
+    "notes/research/op3_koide_biegung_h685/k960_daten.json": null,
+    "notes/research/op3_koide_biegung_h685/k960_op3_koide_biegung.py": null,
+    "notes/research/op3_koide_biegung_h685/k960_out.txt": null,
+    "notes/research/op3_koide_biegung_h685/k960b_gegenprobe.py": null,
+    "notes/research/op3_koide_biegung_h685/k960b_out.txt": null,
+    "notes/research/op3_koide_biegung_h685/vergleich.json": null,
+    "notes/research/op3_koide_biegung_h685/Vorab_H685_Koide_Biegung.md": "d163897b"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "2018e3fc38079e7eac34643e6eb99a3869f6ab2006d330aa67b7789ba93a9cf863875409eec593ec1121636318e6cac5440f07363804c74b36c42dfecc075af3"
+}
