@@ -1,0 +1,224 @@
+{
+ "id": "htest_h687",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H687",
+  "files": [
+   {
+    "path": "notes/research/op5_nullregister_h687/Ergebnis_H687_OP5_Nullregister.md",
+    "role": "ergebnis",
+    "sha256": "5843e27478da82e4a2b7a075845139f969709651a015ac8f167dfd987e50f1de"
+   },
+   {
+    "path": "notes/research/op5_nullregister_h687/k962_daten.json",
+    "role": "output",
+    "sha256": "a9247bd2651d4bed211ebd1b4663c4212dfffb1afc62e310e5954aec17b21697"
+   },
+   {
+    "path": "notes/research/op5_nullregister_h687/k962_op5_nullregister.py",
+    "role": "script",
+    "sha256": "80e360ef4f86309e0a4d72016413d0b6fc322eb9e0394b3a364cf3f1d97cdda6"
+   },
+   {
+    "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+    "role": "output",
+    "sha256": "6fb9ffa4ae428dea0dafbaf62fec05ac813c472214536947990eaea9e1d7783f"
+   },
+   {
+    "path": "notes/research/op5_nullregister_h687/k962b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "d5ca0ae12f56ee9633ac864cedd8c2265bef3c38df5a363f8233576fae133c64"
+   },
+   {
+    "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "ec8e9e8633dc6ba0ce4e1758be3e1ae274b315e2ecf9326abab1c0e0b685e428"
+   },
+   {
+    "path": "notes/research/op5_nullregister_h687/vergleich.json",
+    "role": "output",
+    "sha256": "b885298084058f7065bf2a4d93c7ebd8a6e42011f7135e4d27e395a214859e70"
+   },
+   {
+    "path": "notes/research/op5_nullregister_h687/Vorab_H687_OP5_Nullregister.md",
+    "role": "vorab",
+    "sha256": "868a27aa9139eebf753beb426ab4175ff0d6e3e9a3255691eb875c34b39b2bbf"
+   }
+  ],
+  "compare": [
+   {
+    "name": "count_D_HS5",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "count_D_HS5\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "count_D_HS5\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_D_HS5",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "declared_D_HS5\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "declared_D_HS5\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "proven_D_HS5",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "proven_D_HS5\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "proven_D_HS5\\s*=\\s*([0-9]+)"
+    },
+    "rel": 0,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_R_HS4",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "count_R_HS4\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "count_R_HS4\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_R_HS4",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "declared_R_HS4\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "declared_R_HS4\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "proven_R_HS4",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "proven_R_HS4\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "proven_R_HS4\\s*=\\s*([0-9]+)"
+    },
+    "rel": 0,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_B_HC_MM",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "count_B_HC_MM\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "count_B_HC_MM\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_B_HC_MM",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "declared_B_HC_MM\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "declared_B_HC_MM\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "proven_B_HC_MM",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "proven_B_HC_MM\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "proven_B_HC_MM\\s*=\\s*([0-9]+)"
+    },
+    "rel": 0,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_L_unr",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "count_L_unr\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "count_L_unr\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_L_unr",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "declared_L_unr\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "declared_L_unr\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "proven_L_unr",
+    "main": {
+     "path": "notes/research/op5_nullregister_h687/k962_out.txt",
+     "pattern": "proven_L_unr\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op5_nullregister_h687/k962b_out.txt",
+     "pattern": "proven_L_unr\\s*=\\s*([0-9]+)"
+    },
+    "rel": 0,
+    "abs": 1e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op5_nullregister_h687/Ergebnis_H687_OP5_Nullregister.md": null,
+    "notes/research/op5_nullregister_h687/k962_daten.json": null,
+    "notes/research/op5_nullregister_h687/k962_op5_nullregister.py": null,
+    "notes/research/op5_nullregister_h687/k962_out.txt": null,
+    "notes/research/op5_nullregister_h687/k962b_gegenprobe.py": null,
+    "notes/research/op5_nullregister_h687/k962b_out.txt": null,
+    "notes/research/op5_nullregister_h687/vergleich.json": null,
+    "notes/research/op5_nullregister_h687/Vorab_H687_OP5_Nullregister.md": "696ed974"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

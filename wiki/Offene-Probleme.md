@@ -2336,3 +2336,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H686 (OP4, Issue #11: Mischung gegen OP1-Kette, Autor „weiter“): getestet in Companion-Runde v5-r201 (Vorab 2257ddea, teilweise blind), Urteil traegt teilweise:** H9 verträglich (z = 0,79σ, σ_JUNO = 0,0064 > 0,004 — nicht entschieden); H46 unentschieden (1σ berührt Fenster nicht, 2σ schon); cot θ_W = γ_L bei z = 201σ widerlegt. OP4 bleibt offen — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H687 (OP5, Issue #12: Nullregister-Audit L_unr/B_HC/MM/R_HS4/D_HS5, Autor „dann mach beide“): Audit in Companion-Runde v5-r202 (Vorab 696ed974, teilweise blind), Urteil traegt:** Nullregister sind deklarierte Scope-Lock-Annahmen (v4.8.0), 0 Register-Zeilen, 0 nachgewiesene Nullwerte — Annahmen von Nullwerten getrennt. OP5 bleibt offen (lokal geschlossen in der deklarierten Grammatik) — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
