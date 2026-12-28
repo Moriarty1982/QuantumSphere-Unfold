@@ -1,0 +1,119 @@
+[
+  {
+    "name": "K0_pass",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "n_load_bearing",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "n_load_bearing\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "n_load_bearing\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "hits_beta_sym",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "hits\\['beta_sym_voll[^']*'\\]\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "hits\\[beta_sym_voll\\]\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "hits_K",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "hits\\['K=2/3[^']*'\\]\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "hits\\[K_2_3\\]\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "hits_eps",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "hits\\['epsilon=artanh[^']*'\\]\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "hits\\[eps\\]\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "hits_beta_sq",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "hits\\['\\|U_e2\\|\\^2[^']*'\\]\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "hits\\[beta_sq\\]\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "hits_gamma_M",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "hits\\['gamma_M[^']*'\\]\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "hits\\[gamma_M\\]\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "k_follows_from_H683",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "k_follows_from_H683\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "k_follows_from_H683\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  },
+  {
+    "name": "eps_recon_ident",
+    "main": {
+      "path": "k968_out.txt",
+      "pattern": "eps_recon_ident\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k968b_out.txt",
+      "pattern": "eps_recon_ident\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+  }
+]

@@ -1,0 +1,87 @@
+== K0: Kontrollen ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  LB_7: True
+  beta_sym_token: True
+K0_pass = 1
+  LB-Items:
+    LB: H46: epsilon=artanh(beta_sym) (counting postulate)
+    LB: K=2/3 (postulate J)
+    LB: beta_sym from the counting postulate
+    LB: gamma_BI from the counting equation (postulate)
+    LB: gamma_M from the counting rule
+    LB: postulate J
+    LB: reading |U_e2|^2=beta_sym^2
+== Tokens ==
+  beta_sym_voll = 0.549405640974529
+  beta_sym_10 = 0.549405641
+  K_2_3 = 0.6666666666666666
+  eps_artanh_beta = 0.6175295849131648
+  beta_sq = 0.3018465583346331
+  gamma_L = 1.8646997646093728
+  gamma_M = 0.23753295796592
+  ln3 = 1.0986122886681098
+  pi_4 = 0.7853981633974483
+  half = 0.5
+== H693a: Kandidaten-Elimination (Shifts 0, +/-1/2, TOL 5e-8) ==
+  Kandidaten gesamt: 637 (Floats 1426 + Tokens 10 + Kombis)
+  Ziel beta_sym_voll (S2/counting) = 0.549405640974529: 7 Treffer
+    Treffer Kandidat=0.549405641 shift=0.0 |d|=2.547e-11
+    Treffer Kandidat=0.549405640974529 shift=0.0 |d|=0.000e+00
+    Treffer Kandidat=1.0494056409745292 shift=-0.5 |d|=1.110e-16
+    Treffer Kandidat=0.04940564097452904 shift=0.5 |d|=0.000e+00
+    Treffer Kandidat=1.049405641 shift=-0.5 |d|=2.547e-11
+    Treffer Kandidat=0.049405641 shift=0.5 |d|=2.547e-11
+  Ziel K=2/3 (postulate J) = 0.6666666666666666: 3 Treffer
+    Treffer Kandidat=0.6666666666666666 shift=0.0 |d|=0.000e+00
+    Treffer Kandidat=1.1666666666666665 shift=-0.5 |d|=1.110e-16
+    Treffer Kandidat=0.16666666666666663 shift=0.5 |d|=0.000e+00
+  Ziel epsilon=artanh(beta_sym) (H46) = 0.6175295849131648: 3 Treffer
+    Treffer Kandidat=0.6175295849131648 shift=0.0 |d|=0.000e+00
+    Treffer Kandidat=1.1175295849131648 shift=-0.5 |d|=0.000e+00
+    Treffer Kandidat=0.11752958491316479 shift=0.5 |d|=0.000e+00
+  Ziel |U_e2|^2=beta_sym^2 (reading) = 0.3018465583346331: 5 Treffer
+    Treffer Kandidat=0.3018465583346331 shift=0.0 |d|=0.000e+00
+    Treffer Kandidat=0.301846558348627 shift=0.0 |d|=1.399e-11
+    Treffer Kandidat=0.30184655836262086 shift=0.0 |d|=2.799e-11
+    Treffer Kandidat=0.801846558334633 shift=-0.5 |d|=5.551e-17
+    Treffer Kandidat=-0.19815344166536691 shift=0.5 |d|=0.000e+00
+  Ziel gamma_M (counting rule) = 0.23753295796592: 4 Treffer
+    Treffer Kandidat=0.237533 shift=0.0 |d|=4.203e-08
+    Treffer Kandidat=0.23753295796592 shift=0.0 |d|=0.000e+00
+    Treffer Kandidat=0.73753295796592 shift=-0.5 |d|=0.000e+00
+    Treffer Kandidat=-0.26246704203408 shift=0.5 |d|=0.000e+00
+== H693b: Struktur-Check K=2/3 (postulate J) ==
+  K=(sum j)^2/(2 sum j(j+1)) = 0.6923076923076923  |d zu 2/3| = 2.564e-02  Treffer(5e-8): False
+  K=(sum j)^2/(sum j(j+1)) = 1.3846153846153846  |d zu 2/3| = 7.179e-01  Treffer(5e-8): False
+  K gewichtet (sum j)^2/(2 sum j(j+1)) = 0.8448275862068966  |d zu 2/3| = 1.782e-01  Treffer(5e-8): False
+  K gewichtet (sum j)^2/(sum j(j+1)) = 1.6896551724137931  |d zu 2/3| = 1.023e+00  Treffer(5e-8): False
+  K=2/3 folgt aus H683-Zutaten ohne Vorzeichenwahl: False
+  H386/H475/H476: Kernprojektor-Wahl (Seite des Lichtrands) bleibt gesetzt -> Vorzeichen gesetzt.
+== H693c: beta-Readings ==
+  Rekonstruktion eps aus gamma_L: 0.5*acosh(gamma_L) = 0.6175295849131648, |d| zu artanh(beta) = 0.000e+00 (Identitaet cosh(2e)=cosh(2 atanh b))
+  H693c Kandidaten-Treffer fuer eps und beta^2 siehe H693a.
+== H693d: negative Kontrolle ==
+  Ziel beta_sym_voll (S2/counting): Treffer bei shift=0 innerhalb 5e-8: 3 (nur Token selbst erwartet)
+  Ziel K=2/3 (postulate J): Treffer bei shift=0 innerhalb 5e-8: 1 (nur Token selbst erwartet)
+  Ziel epsilon=artanh(beta_sym) (H46): Treffer bei shift=0 innerhalb 5e-8: 1 (nur Token selbst erwartet)
+  Ziel |U_e2|^2=beta_sym^2 (reading): Treffer bei shift=0 innerhalb 5e-8: 3 (nur Token selbst erwartet)
+  Ziel gamma_M (counting rule): Treffer bei shift=0 innerhalb 5e-8: 2 (nur Token selbst erwartet)
+  Ziel beta_sym_voll (S2/counting): Treffer bei shift +/-1/2: 4
+  Ziel K=2/3 (postulate J): Treffer bei shift +/-1/2: 2
+  Ziel epsilon=artanh(beta_sym) (H46): Treffer bei shift +/-1/2: 2
+  Ziel |U_e2|^2=beta_sym^2 (reading): Treffer bei shift +/-1/2: 2
+  Ziel gamma_M (counting rule): Treffer bei shift +/-1/2: 2
+== key values ==
+K0_pass = 1
+n_load_bearing = 7
+n_cands = 637
+hits['beta_sym_voll (S2/counting)'] = 7
+hits['K=2/3 (postulate J)'] = 3
+hits['epsilon=artanh(beta_sym) (H46)'] = 3
+hits['|U_e2|^2=beta_sym^2 (reading)'] = 5
+hits['gamma_M (counting rule)'] = 4
+k_follows_from_H683 = 0
+eps_recon_ident = 1
