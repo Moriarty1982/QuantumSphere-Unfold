@@ -1,0 +1,63 @@
+\clearpage
+\section*{v5-r205 Source-Only: OP4 follow-up — H9 with combined JUNO+NuFIT stays compatible but not decidable (H690); OP4 stays open}
+\addcontentsline{toc}{section}{v5-r205 Source-Only: OP4 follow-up, H9 combined (H690)}
+\label{sec:v5-r205-op4-h9-kombi}
+
+\paragraph{Purpose.}
+Follow-up to issue \#11 (OP4), author: \emph{then continue}. H686/v5-r201 left H9 undecided
+(\(z_{\rm JUNO}=0.788\), but \(\sigma_{\rm JUNO}=0.0064>0.004\)) and H46 undecided. This round combines JUNO and NuFIT
+for \(\sin^2\theta_{12}\) (inverse-variance mean) and recomputes the H9 z-score; H46 window and the
+\(\cot\theta_W=\gamma_L\) control are rechecked. No new data enter beyond the data of record, no register row moves and no
+seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r205 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r205.1: Question and criteria (H690)}
+\label{subsec:v5-r205-h690}
+
+\paragraph{Test H690 / v5-r205.1 (k965; folder \texttt{notes/research/op4\_h9\_kombi\_h690/}; advance note commit 26ba7778 before the scan; 28 December 2026). Partly blind: H686 findings and the data of record (JUNO 29.09.2026 \(\sin^2\theta_{12}=0.3036\pm0.0064\), NuFIT v6.1 \(0.303\pm0.012\), \(\sin^2\theta_{13}=0.02203\), PDG \(\sin^2\theta_W=0.23121\pm0.00004\)) were on hand; blind was the combination itself.}
+\emph{a.} prediction \(\sin^2\theta_{12}^{\rm pred}=\beta_{\rm pair}^2/\cos^2\theta_{13}\) with \(\beta_{\rm pair}\) from the chain
+\(\gamma_M\to\gamma_L=\gamma_M/\gamma_T\to\beta_{\rm pair}=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\); combined measurement
+(mean, \(\sigma_{\rm comb}\), \(z_{\rm comb}\)). Criteria as H686: \(|z|<2\) compatible, \(|z|\ge3\) refuted, plus
+\(\sigma_{\rm comb}\le0.004\) as decidability threshold. \emph{b.} H46 window \(\sin^2\theta_{23}\in[0.4913;0.4975]\) vs NuFIT 1\(\sigma\)/2\(\sigma\).
+\emph{c.} controls: \(\cot\theta_W\) vs \(\gamma_L\); register scan near \(\beta_{\rm pair}^2\) and \(\eta\) at \(5\cdot10^{-8}\).
+
+\emph{Control:} chain reproduces \(\beta_{\rm pair}=0.54940564097452899867\) (\(|\Delta|<10^{-15}\) against \(\beta_{\rm sym}\) full).
+
+\subsection*{v5-r205.2: Results}
+\label{subsec:v5-r205-results}
+
+\emph{Control fulfilled.} \emph{a:} \(\sin^2\theta_{12}^{\rm pred}=0.308646\); \(z_{\rm JUNO}=0.788\), \(z_{\rm NuFIT}=0.471\),
+combined mean \(0.303467\), \(\sigma_{\rm comb}=0.005647\), \textbf{\(z_{\rm comb}=0.917\)} — compatible, but
+\(\sigma_{\rm comb}>0.004\), so H9 remains undecided. \emph{b:} 1\(\sigma\) [0.456; 0.487] does not touch the window, 2\(\sigma\) does
+(distance \(1.277\sigma\)) — H46 undecided. \emph{c:} \(\cot\theta_W=1.823478\pm0.000205\) vs \(\gamma_L=1.864700\),
+\(z=200.9\) — refuted; 0/83 register values within \(5\cdot10^{-8}\) of \(\beta_{\rm pair}^2\) or \(\eta\).
+
+\subsection*{v5-r205.3: Controls}
+\label{subsec:v5-r205-controls}
+
+Chain + combination (k965, mpmath 40). Independent cross-check \texttt{k965b} (mpmath 50, \(N_J=3000\), reversed weight order,
+raw-text regex register scan): 17/17 compared values within tolerance (\texttt{vergleich.json}). QAM receipt of H690:
+receipt \texttt{02bff69740d94e18}, status \texttt{continue}. Verdict: \textbf{trägt teilweise} (H9 compatible with combined
+\(z_{\rm comb}=0.917\), still not decidable; H46 undecided; \(\cot\theta_W=\gamma_L\) refuted).
+
+\subsection*{v5-r205.4: What follows and what does not}
+\label{subsec:v5-r205-follows}
+
+Combining JUNO with NuFIT does not decide H9 — the prediction \(\beta_{\rm pair}^2/\cos^2\theta_{13}=0.3086\) sits
+\(0.92\sigma_{\rm comb}\) above the combined measurement, and \(\sigma_{\rm comb}=0.0056\) is still above the decidability
+threshold \(0.004\). A decision requires JUNO-level precision \(\sigma\le0.004\) on \(\sin^2\theta_{12}\). OP4 stays open; OP1 stays
+locally closed in the explained framework (v5-r184), globally open; OP2 stays open (H689). Seed list unchanged
+(6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2
+remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

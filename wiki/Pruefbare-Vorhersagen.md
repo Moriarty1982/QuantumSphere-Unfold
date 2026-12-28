@@ -409,3 +409,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 28.12.2026, v5-r204.** H689 (k964) als Test-Runde v5-r204 im Companion: D3-Rest-Scan (trägt teilweise — Kandidat ½+Rest=β_sym widerlegt, Inventur bestätigt v5-r184). OP2/OP1 bleiben offen; Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 28.12.2026, v5-r205.** H690 (k965) als Folgetest-Runde v5-r205 im Companion: H9 mit kombiniertem JUNO+NuFIT (trägt teilweise — z_comb = 0,917 verträglich, nicht entscheidbar; cot θ_W widerlegt). OP4 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
