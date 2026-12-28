@@ -412,3 +412,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 28.12.2026, v5-r205.** H690 (k965) als Folgetest-Runde v5-r205 im Companion: H9 mit kombiniertem JUNO+NuFIT (trägt teilweise — z_comb = 0,917 verträglich, nicht entscheidbar; cot θ_W widerlegt). OP4 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 28.12.2026, v5-r206.** H691 (k966) als Folgetest-Runde v5-r206 im Companion: Biegung-Dictionary + H102-Interim (trägt teilweise — 0 Treffer, H102 interim z = 2,28). OP3 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.

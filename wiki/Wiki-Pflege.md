@@ -1,4 +1,6 @@
 # Wiki-Pflege
+**28.12.2026, v5-r206 (H691, OP3 #131 Biegung+H102) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r206/H691 ergaenzt (traegt teilweise: Dictionary 0 Treffer, H102 interim z = 2,28; OP3 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
+
 **28.12.2026, v5-r205 (H690, OP4 #11 H9-Kombi) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r205/H690 ergaenzt (traegt teilweise: H9 z_comb = 0,917 verträglich/nicht entscheidbar, cot θ_W widerlegt; OP4 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
 
 **28.12.2026, v5-r204 (H689, OP2 #189/OP1 #10 D3-Rest-Scan) (v5.17.0, dieser Branch):** Forschungsstand, Forschungslinie, Vorhersagen-und-Tests, Pruefbare-Vorhersagen, Inhalt, Offene-Probleme und Content-overview (EN) um v5-r204/H689 ergaenzt (traegt teilweise: ½+Rest=β_sym widerlegt, Inventur = v5-r184; OP2/OP1 offen — Guard-Formulierung beachtet). Zeilenenden zeilenendtreu. `wiki_release_sync --check` gruen.
