@@ -1,0 +1,62 @@
+\clearpage
+\section*{v5-r206 Source-Only: OP3 follow-up — extended curvature dictionary without hits; H102 interim blind check z = 2.28 (> 2) (H691); OP3 stays open}
+\addcontentsline{toc}{section}{v5-r206 Source-Only: OP3 follow-up, curvature dictionary + H102 interim (H691)}
+\label{sec:v5-r206-op3-biegung-h102}
+
+\paragraph{Purpose.}
+Follow-up to issue \#131 (OP3), author: \emph{then continue}. H685/v5-r200 refuted the reading of the core size
+(bend) \(\pi/4-2/3=0.118731\) as \(\gamma_M/2\) (\(|d|=3.498\cdot10^{-5}\)). This round extends the dictionary scan to all
+register values plus nine derived combinations, and evaluates the H102 \(m_\tau\) prediction (fixed 13 Nov 2026) against the
+current PDG mass as an interim blind check. No new data enter beyond the data of record, no register row moves and no
+seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r206 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r206.1: Question and criteria (H691)}
+\label{subsec:v5-r206-h691}
+
+\paragraph{Test H691 / v5-r206.1 (k966; folder \texttt{notes/research/op3\_biegung\_h102\_h691/}; advance note commit 599e21c3 before the scan; 28 December 2026). Partly blind: issue \#131 criteria, H685 findings and the data of record (PDG \(m_\tau=1776.86\pm0.12\,\mathrm{MeV}\); H102 prediction \(1777.134\,\mathrm{MeV}\); Koide H227 \(1776.969\,\mathrm{MeV}\)) were on hand; blind was the extended dictionary scan and the interim z.}
+\emph{a.} target \(b=\pi/4-2/3\); scan against all register numbers (83 pure floats plus regex tokens) and combinations
+\(\gamma_M/2, \gamma_T, \gamma_M\gamma_T, 1-\beta_{\rm sym}, \beta_{\rm sym}-1/2, \gamma_L-\pi/4, \gamma_M(1-\beta_{\rm sym}), \gamma_T/2, \gamma_L-\gamma_M\);
+count hits \(\le5\cdot10^{-8}\), report minima. \emph{b.} interim H102 blind check:
+\(z=(1777.134-1776.86)/0.12\); formal criterion stays the first PDG edition after 13 Nov 2026 (\texttt{refuted\_if} \(|z|>2\), strict).
+\emph{c.} open OP3 items listed.
+
+\emph{Control:} register loads (27 entries), H102-mtau entry present, 83 pure floats, \(\gamma\)-tokens extractable.
+
+\subsection*{v5-r206.2: Results}
+\label{subsec:v5-r206-results}
+
+\emph{Control fulfilled.} \emph{a:} \(b=0.118731496730781643\); 1435 scanned values (83 pure + tokens + 9 combinations),
+\textbf{0 hits} within \(5\cdot10^{-8}\); minimum \(3.5003\cdot10^{-5}\) at \(\gamma_M/2\) — consistent with H685
+(\(3.498\cdot10^{-5}\)). \emph{b:} \(z_{\rm H102}=2.2833>2\) (interim refutation signal; formally open until the first PDG
+edition after 13 Nov 2026, valid until end of 2028); Koide H227 \(z=0.9083\) — compatible. \emph{c:} overlap \(1/2\)
+(Fubini--Study \(\pi/4\)), neutral three-generation carrier, core size without placeholders CT-001/002/003 — all open.
+
+\subsection*{v5-r206.3: Controls}
+\label{subsec:v5-r206-controls}
+
+Dictionary scan + interim z (k966, mpmath 40). Independent cross-check \texttt{k966b} (mpmath 50, raw-text regex, combinations
+from raw tokens): 10/10 compared values within tolerance (\texttt{vergleich.json}). QAM receipt of H691:
+receipt \texttt{5bbd89293aa20789}, status \texttt{continue}. Verdict: \textbf{trägt teilweise} (dictionary without hits;
+H102 interim \(z=2.28>2\) documented, formally pending).
+
+\subsection*{v5-r206.4: What follows and what does not}
+\label{subsec:v5-r206-follows}
+
+The core size \(\pi/4-2/3\) appears neither in the register nor in nine derived combinations within \(5\cdot10^{-8}\) —
+the closest candidate \(\gamma_M/2\) stays at \(3.5\cdot10^{-5}\), confirming H685. The H102 \(m_\tau\) prediction shows an interim
+\(z=2.28>2\) against the current PDG mass, but the formal blind decision waits for the first PDG edition after 13 Nov 2026.
+OP3 stays open. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has
+checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

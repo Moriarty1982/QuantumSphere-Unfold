@@ -1,0 +1,30 @@
+== K0: Kontrollen ==
+  entries=27: True, H102=1777.134: True, pure floats: 83
+  beta_sym=0.549405641, gamma_M=0.237533, gamma_L=1.8646997646, gamma_T=0.127384023141, gamma_P=None
+K0_pass = 1
+== H691a: Biegung b = pi/4 - 2/3 vs Register + Kombis ==
+b = 0.11873149673078164295
+  gescannt: 1435 Werte (83 pure + Tokens + 9 Kombis); Treffer(<=5e-8): 0
+  min|d| = 3.5003269e-5 bei combo:gamma_M/2
+  Recheck H685: |b - gamma_M/2| = 3.5003269e-5 (H685: 3,498e-5)
+== H691b: H102-Blindcheck (interim vs PDG 2026) ==
+  H102: pred 1777.134 vs PDG 1776.86 +- 0.12 -> z = 2.28333  (refuted_if |z|>2 strict; formell: erste PDG-Edition nach 13.11.2026)
+  Koide H227: pred 1776.969 vs PDG -> z = 0.908333
+  interim |z_H102| > 2: True
+== H691c: offene OP3-Punkte (Issue #131) ==
+  - Ueberlappung 1/2 (Fubini-Study pi/4) herleiten oder ausschliessen — offen
+  - ladungsneutraler Drei-Generationen-Traeger — offen
+  - Kerngroesse pi/4-2/3 ohne CT-001/002/003 herleiten — offen (Biegung-Dictionary 0 Treffer)
+  - H102 formell bis erste PDG-Edition nach 13.11.2026 offen; interim z = 2,28 > 2
+== key values ==
+K0_pass = 1
+b = 0.118731496730781643
+n_scanned = 1435
+n_combos = 9
+dict_hits = 0
+min_d = 3.50032692184e-5
+min_at_is_combo = 1
+d_gammaM2 = 3.50032692184e-5
+z_h102 = 2.283333333
+z_koide = 0.9083333333
+interim_refuted = 1
