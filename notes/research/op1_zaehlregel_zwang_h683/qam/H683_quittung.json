@@ -1,0 +1,181 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "3ccd3269d8340afd8a7d5b6052d73c67e86b3518248ca5acb549773cebe42d7eb89690a25a4a1ec5dc765c188e987f1b68d7bd1b9bc687350849480930302bcc",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H683",
+  "files": [
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/Ergebnis_H683_Zaehlregel_Zwang.md",
+    "role": "ergebnis",
+    "sha256": "c4fe5c9f891c2cda3f0d6fc061112f33f026f62a63017c24b9c221a42fe018b6",
+    "found": "c4fe5c9f891c2cda3f0d6fc061112f33f026f62a63017c24b9c221a42fe018b6"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958_daten.json",
+    "role": "output",
+    "sha256": "c9b10bb1d5e8649f8838e93568c095a0a97385ed3bac973fc6fa23f181d380ca",
+    "found": "c9b10bb1d5e8649f8838e93568c095a0a97385ed3bac973fc6fa23f181d380ca"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958_op1_zaehlregel_zwang.py",
+    "role": "script",
+    "sha256": "9291b53bd29f35b43151b396c534f1687b540f71b35ed249d326cbdfc4a2d184",
+    "found": "9291b53bd29f35b43151b396c534f1687b540f71b35ed249d326cbdfc4a2d184"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt",
+    "role": "output",
+    "sha256": "306d4848f724dcfa723bb293ca7144913cefd858e52718ebb8da7fcf36feb85f",
+    "found": "306d4848f724dcfa723bb293ca7144913cefd858e52718ebb8da7fcf36feb85f"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "c9ae350e85ecef0bac59ff691fd18c5f138b04fb6212159d14a1d947f3f59a6d",
+    "found": "c9ae350e85ecef0bac59ff691fd18c5f138b04fb6212159d14a1d947f3f59a6d"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "4e104a9ebcfb939a4db34543f0efd658ead6e0e606fafc82dd2fa8a8b8775275",
+    "found": "4e104a9ebcfb939a4db34543f0efd658ead6e0e606fafc82dd2fa8a8b8775275"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/vergleich.json",
+    "role": "output",
+    "sha256": "6853c15f1d5a01b87bec1cab6171021654fd89a8f749812399ade76ad91d9e58",
+    "found": "6853c15f1d5a01b87bec1cab6171021654fd89a8f749812399ade76ad91d9e58"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_zwang_h683/Vorab_H683_Zaehlregel_Zwang.md",
+    "role": "vorab",
+    "sha256": "e9151f13a9a426f722cd0e7fe58f3d868c3d177bf33f52911008d27015004a8f",
+    "found": "e9151f13a9a426f722cd0e7fe58f3d868c3d177bf33f52911008d27015004a8f"
+   }
+  ],
+  "verdict": {
+   "line": "27.12.2026. Vorab-Notiz VorabH683ZaehlregelZwang.md (Commit 61a13b0a, vor der Rechnung). Skript k958op1zaehlregelzwang.py (mpmath 40), Ausgabe k958out.txt + k958daten.json; unabhängige Gegenprobe k958bgegenprobe.py (float + numpy eigvalsh; Wolfram Engine nicht aktiviert, dokumentiert), k958bout.txt; vergleich.json 6/6 in Toleranz. Status: H683a/b/c nach Wortlaut — Urteil: trägt (alle drei Zutaten der Zählregel aus der Dynamik gezwungen; OP1 bleibt formal „lokal geschlossen im erklärten Rahmen (v5-r184)“ gemäß Guard-Regel).",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_zaehlregel_zwang_h683/Ergebnis_H683_Zaehlregel_Zwang.md",
+   "blind": "partial",
+   "not_blind": [
+    "k955/k957-Werte (gamma_M",
+    "gamma_T",
+    "beta_pair = beta_sym_voll auf 2",
+    "5e-11) lagen vor",
+    "H474 (Gewicht 2 aus J_B + positiver Frequenz",
+    "2-dim Kern)",
+    "H475 (Ladung trennt)",
+    "H577 lagen vor",
+    "Casimir-Eigenwert j(j+1) der su(2) war bekannt",
+    "beta_sym_voll = 0",
+    "5494056410 (r67) und Register v5.16.0 lagen vor",
+    "Autor „ja bitte“ (fehlender Link OP1 global)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "beta_pair",
+    "rel": "1.202279184043053E-15",
+    "abs": "1.1213332476497815E-16",
+    "main": "0.5494056409745289986679325",
+    "cross": "0.5494056409745289",
+    "difference": "9.867E-17",
+    "agree": true
+   },
+   {
+    "name": "d_K0",
+    "rel": "0.000002686829022794961",
+    "abs": "6.943622558762206E-17",
+    "main": "2.547100133e-11",
+    "cross": "2.547106969785773e-11",
+    "difference": "6.837E-17",
+    "agree": true
+   },
+   {
+    "name": "gamma_M",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0.2375329579659206643583771",
+    "cross": "0.23753295796592067",
+    "difference": "5.642E-18",
+    "agree": true
+   },
+   {
+    "name": "beta_j0_0.5",
+    "rel": "1.202279184043053E-15",
+    "abs": "1.1213332476497815E-16",
+    "main": "0.549405640974529",
+    "cross": "0.5494056409745289",
+    "difference": "1.000E-16",
+    "agree": true
+   },
+   {
+    "name": "d_j0_0.5",
+    "rel": "0.000002699797923619626",
+    "abs": "6.976655558684242E-17",
+    "main": "2.5471001e-11",
+    "cross": "2.547106969785773e-11",
+    "difference": "6.870E-17",
+    "agree": true
+   },
+   {
+    "name": "K1_hits",
+    "rel": "1E-15",
+    "abs": "1E-18",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_zaehlregel_zwang_h683/Ergebnis_H683_Zaehlregel_Zwang.md": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958_daten.json": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958_op1_zaehlregel_zwang.py": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958_out.txt": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958b_gegenprobe.py": null,
+    "notes/research/op1_zaehlregel_zwang_h683/k958b_out.txt": null,
+    "notes/research/op1_zaehlregel_zwang_h683/vergleich.json": null,
+    "notes/research/op1_zaehlregel_zwang_h683/Vorab_H683_Zaehlregel_Zwang.md": "61a13b0a"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "4ba1e25c936fb52b4a1e7cf7347a94091ad31ca8a4dc34904d96c34854180ca64286e086cd8df84f371abd10d5fb27ec70e19b32777b650fb6a4e0b22e4aee2f"
+}
