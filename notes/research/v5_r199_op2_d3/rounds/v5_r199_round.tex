@@ -1,0 +1,64 @@
+\clearpage
+\section*{v5-r199 Source-Only: D3 bridge — spectral offset \(\tfrac12\) equals the counting bit \(j_0=\tfrac12\), but the \(D_-\) spectrum reads no chain value (H684)}
+\addcontentsline{toc}{section}{v5-r199 Source-Only: D3 bridge (H684)}
+\label{sec:v5-r199-op2-d3-bruecke}
+
+\paragraph{Purpose.}
+Test H684 addresses OP2 issue \#189, open point D3 (author: \emph{dann 1.}). H676 confirmed \(D_-=ALA\) self-adjoint but found
+0 spectral hits on nonzero register values at \(5\cdot10^{-8}\). With the OP1 chain now available
+(H680/H682: \(\beta_{\mathrm{pair}}=\beta_{\mathrm{sym}}\) to \(2.5\cdot10^{-11}\); H683: bit uniquely at \(j_0=\tfrac12\)),
+we test whether the spectrum reads the chain values and whether the offset \(\tfrac12\) is the counting bit. No new data enter,
+no register row moves and no Seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r199 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r199.1: Question and criteria (H684)}
+\label{subsec:v5-r199-h684}
+
+\paragraph{Test H684 / v5-r199.1 (k959; folder \texttt{notes/\allowbreak research/\allowbreak op2\_d3\_spektral\_h684/}; advance note commit 8df905fe before the computation; 27 December 2026). Partly blind: the k951/H676 findings, the H680--H683 chain values and the register are on hand; blind are the extended spectral scan and the offset forcing.}
+16-dim Cayley--Dickson algebra (Fano), \(J=-L_8R_8\), projectors \(C/A\), 14-dim antisymmetric sector \texttt{idx};
+\(D_-=AHA\), \(K=AHCHA\). \emph{a.} spectral scan (\(D_-\) and \(K\) eigenvalues over 400 trials plus \(\{\tfrac12,|k_8|,|k|\}\))
+against 83 register values + 10 chain values
+\((\beta_{\mathrm{pair},\mathrm{voll}},\beta_{\mathrm{sym},\mathrm{voll}},\gamma_L,\gamma_T,\gamma_M,\gamma_P,\ln3/2,1/\sqrt3,\text{fixpoint},2^{1-\gamma_L})\)
+at \(5\cdot10^{-8}\), nonzero only. \emph{b.} offset forced? \(R(2\pi)=e^{i\pi J}\) on the sector. \emph{c.} bridge:
+offset \(\tfrac12\) = bit \(j_0=\tfrac12\) (H683c). \emph{Control:} reproduce k951/H676. \emph{Chance:} expected hits.
+
+\subsection*{v5-r199.2: Results}
+\label{subsec:v5-r199-results}
+
+\emph{Control fulfilled.} Clifford \(<10^{-12}\), \(J^2=1\), ranks 2/14, \(J=-1\) on the 14-dim sector.
+\emph{a: not fulfilled for the chain values.} 12001 spectral values \(\times\) 93 candidates: \textbf{0 chain hits}
+(\(5\cdot10^{-8}\)); 2 nonzero register hits (chance level). min\(|\mathrm{ev}-\beta_{\mathrm{pair},\mathrm{voll}}|=5.96\cdot10^{-4}\)
+(k959b, other seed: \(1.19\cdot10^{-3}\); both far above \(5\cdot10^{-8}\)).
+\emph{b: fulfilled.} \(R(2\pi)=e^{i\pi J}=-I\) on the sector \((J=-1)\) — half-integer charges, offset \(\tfrac12\) forced.
+\emph{c: fulfilled.} offset \(\tfrac12\) = bit \(j_0=\tfrac12\) (H683c unique) — the OP2--OP1 bridge is the offset/bit identity.
+
+\subsection*{v5-r199.3: Controls}
+\label{subsec:v5-r199-controls}
+
+numpy (seed 684): K0 PASS. Independent cross-check \texttt{k959b} (recursive Cayley--Dickson multiplication path, seed 9590;
+Wolfram Engine installed but not activated, as in v5-r181--v5-r198): 3/3 compared values within tolerance
+(\texttt{vergleich.json}; chain hits \(0=0\) exactly). Frame: M; no transport factor. QAM receipt of H684: cross-check
+executed, receipt \texttt{c8d3b65ca4156e5d}, status \texttt{continue}. Verdict: \textbf{trägt teilweise}.
+
+\subsection*{v5-r199.4: What follows and what does not}
+\label{subsec:v5-r199-follows}
+
+The \(D_-\) spectrum reads neither \(\beta_{\mathrm{sym}}\) nor \(\beta_{\mathrm{pair}}\) nor any chain value (0 hits at
+\(5\cdot10^{-8}\), nearest \(\approx6\cdot10^{-4}\)) — the spectral readout of D3 remains negative. But the spectral offset
+\(\tfrac12\) is forced (\(R(2\pi)=-I\) on the antisymmetric sector, half-integer charges) and coincides exactly with the
+counting bit \(j_0=\tfrac12\) that H683c uniquely identifies as the source of \(\beta_{\mathrm{sym}}\). The OP2--OP1 bridge
+is thus established at the offset/bit identity, while the spectral readout itself stays open. OP2 remains open; guard
+rule unchanged (no OP called closed). Z1/S2 stay set. Seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0
+unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The Seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

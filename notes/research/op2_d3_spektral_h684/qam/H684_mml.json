@@ -1,0 +1,107 @@
+{
+ "id": "htest_h684",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H684",
+  "files": [
+   {
+    "path": "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+    "role": "ergebnis",
+    "sha256": "f6a45c970782ada962b381dce16817e7ec5875091e6dc55730e7e5964016fc56"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959_daten.json",
+    "role": "output",
+    "sha256": "39b1eef2fa732199df6f317e5a087b707f915fec5f724ac43108bbd99eb93e4f"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959_op2_d3_spektral.py",
+    "role": "script",
+    "sha256": "84eef977f0c6cc3c220a224753e049669ebf4a525ad7418e2b0830e97a9307ac"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959_out.txt",
+    "role": "output",
+    "sha256": "1e8443589c6add214f9a8640312c330d4e51c2c890e38477eacf824ef65e289a"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "022470604a2877a522d10a46a175287edbbb6cddb70bc3f159577c568dd58338"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/k959b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1f4d3ea575ea8aa2b01aab9e3bcd5329409620599a95b186adbff51edfcaa103"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/vergleich.json",
+    "role": "output",
+    "sha256": "362a69cbb5138749fc94ac02fb5ffd019cd4e404feb7283c175a3fa786bbd8fc"
+   },
+   {
+    "path": "notes/research/op2_d3_spektral_h684/Vorab_H684_D3_Spektral.md",
+    "role": "vorab",
+    "sha256": "0d66a3994d181527c893c43fcfcabdafdc24b8765388cccd7bd0c8d5a857b7f7"
+   }
+  ],
+  "compare": [
+   {
+    "name": "n_spec",
+    "main": {
+     "path": "notes/research/op2_d3_spektral_h684/k959_out.txt",
+     "pattern": "n_spec\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d3_spektral_h684/k959b_out.txt",
+     "pattern": "n_spec\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "H684a_chain_hits",
+    "main": {
+     "path": "notes/research/op2_d3_spektral_h684/k959_out.txt",
+     "pattern": "H684a_chain_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d3_spektral_h684/k959b_out.txt",
+     "pattern": "H684a_chain_hits\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "min_ev_beta_pair",
+    "main": {
+     "path": "notes/research/op2_d3_spektral_h684/k959_out.txt",
+     "pattern": "min_ev_beta_pair\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d3_spektral_h684/k959b_out.txt",
+     "pattern": "min_ev_beta_pair\\s*=\\s*([0-9.eE+-]+)"
+    },
+    "rel": 1.00383735964948,
+    "abs": 0.0005987752140972824
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md": null,
+    "notes/research/op2_d3_spektral_h684/k959_daten.json": null,
+    "notes/research/op2_d3_spektral_h684/k959_op2_d3_spektral.py": null,
+    "notes/research/op2_d3_spektral_h684/k959_out.txt": null,
+    "notes/research/op2_d3_spektral_h684/k959b_gegenprobe.py": null,
+    "notes/research/op2_d3_spektral_h684/k959b_out.txt": null,
+    "notes/research/op2_d3_spektral_h684/vergleich.json": null,
+    "notes/research/op2_d3_spektral_h684/Vorab_H684_D3_Spektral.md": "8df905fe"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
