@@ -1,0 +1,44 @@
+== K0: Kontrollen ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  beta_sym_token: True
+K0_pass = 1
+== H692a: Graph-Trace ==
+  entries mit depends_on: 27/27
+  entries ohne auflösbaren Block: 0 []
+== H692b: Klassifikation ==
+  entries gesamt: 27; beta-ketten-relevant (set erwähnt counting/beta_sym/S2/postulate J): 11
+  distinct set-Items gesamt: 41; davon load-bearing für beta-Kette: 7
+    LB: H46: epsilon=artanh(beta_sym) (counting postulate)
+    LB: K=2/3 (postulate J)
+    LB: beta_sym from the counting postulate
+    LB: gamma_BI from the counting equation (postulate)
+    LB: gamma_M from the counting rule
+    LB: postulate J
+    LB: reading |U_e2|^2=beta_sym^2
+  model_state Klassen: {'set': 14, 'measured': 3, 'derived': 3, 'derived (under S6, S8, B4)': 1}
+== H692c: negative Kontrolle ==
+  entries ohne beta-Bezug: 16 von 27
+  K1-artig: Werte innerhalb 5e-8 von beta_pair_voll: 1, von beta_sym(10-stellig): 1 (von 1426)
+== H692d: offene Punkte (Issue #10) ==
+  - Restdefekt = 7 load-bearing set-Items der beta-Kette + 13 standalone set (v5-r184)
+  - Restdefekt/Zusatzannahmen als Graph dokumentiert (dieser Audit)
+  - Gegenbeispiele/negative Kontrollen: K1 0 Treffer; H678/H679/H681 widerlegt
+  - unabhängige Prüfung / menschliches Gegenlesen steht aus
+  - jede Erweiterung braucht Beweis + Gegenkontrollen + Review
+== key values ==
+K0_pass = 1
+n_entries = 27
+n_blocks = 15
+n_model_state = 21
+n_set_items = 44
+n_distinct_set = 41
+n_beta_entries = 11
+n_nonbeta_entries = 16
+n_load_bearing = 7
+n_entries_no_block = 0
+K1_hits_bp = 1
+K1_hits_bs = 1
+set_class_count = 14

@@ -415,3 +415,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 28.12.2026, v5-r206.** H691 (k966) als Folgetest-Runde v5-r206 im Companion: Biegung-Dictionary + H102-Interim (trägt teilweise — 0 Treffer, H102 interim z = 2,28). OP3 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 28.12.2026, v5-r207.** H692 (k967) als Audit-Runde v5-r207 im Companion: Restdefekt-Graph (trägt — 7 load-bearing set-Items der β-Kette dokumentiert). OP1 lokal geschlossen (v5-r184)/global offen; Seed-Liste und Register v5.16.0 unverändert.
