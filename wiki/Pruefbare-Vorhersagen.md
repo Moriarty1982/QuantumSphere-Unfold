@@ -403,3 +403,6 @@ Quellen: Ergebnis-Notizen H227 (`massen_bilanz_h227/`), H176 (`mischung_h176/`),
 
 
 **Nachtrag vom 27.12.2026, v5-r202.** H687 (k962) als Audit-Runde v5-r202 im Companion: keine neue registrierte Vorhersage (trägt — Nullregister dokumentiert als Annahmen ohne Belege). OP5 bleibt offen (lokal geschlossen in der deklarierten Grammatik); Seed-Liste und Register v5.16.0 unverändert.
+
+
+**Nachtrag vom 27.12.2026, v5-r203.** H688 (k963) als Audit-Runde v5-r203 im Companion: keine neue registrierte Vorhersage (trägt — C6/T2-Obstruktion dokumentiert, keine verbotene Schliessung behauptet). C6/T2 bleibt offen; Seed-Liste und Register v5.16.0 unverändert.

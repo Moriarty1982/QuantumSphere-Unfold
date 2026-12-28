@@ -2339,3 +2339,6 @@ OP5 offen (k571, Gegenprobe k571b). [Ergebnis](https://github.com/Moriarty1982/Q
 
 
 **27.12.2026, H687 (OP5, Issue #12: Nullregister-Audit L_unr/B_HC/MM/R_HS4/D_HS5, Autor „dann mach beide“): Audit in Companion-Runde v5-r202 (Vorab 696ed974, teilweise blind), Urteil traegt:** Nullregister sind deklarierte Scope-Lock-Annahmen (v4.8.0), 0 Register-Zeilen, 0 nachgewiesene Nullwerte — Annahmen von Nullwerten getrennt. OP5 bleibt offen (lokal geschlossen in der deklarierten Grammatik) — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
+
+
+**27.12.2026, H688 (C6/T2, Issue #14: Obstruktions-Audit, Autor „dann mach beide“): Audit in Companion-Runde v5-r203 (Vorab 1256deb9, teilweise blind), Urteil traegt:** Obstruktion präzise dokumentiert — 0 unbelegte Schliessungsbehauptungen im Tree, 0 Witness-Zeilen im Register, Θ^all „not supplied by the bounded result“, 𝔒_all^4.6.0 benennt die fehlenden Nachweise. C6/T2 bleibt offen (photon-clock/RH separat offen) — kein OP wird als geschlossen dargestellt. Seed-Liste gleich, Register v5.16.0 unverändert.
