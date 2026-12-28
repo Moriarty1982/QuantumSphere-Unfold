@@ -25422,3 +25422,73 @@ Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeep
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r203 Source-Only: C6/T2 obstruction audit (H688) — obstruction documented, no closure claim raised; C6/T2 stays open}
+\addcontentsline{toc}{section}{v5-r203 Source-Only: C6/T2 obstruction audit (H688)}
+\label{sec:v5-r203-c6t2-obstruction}
+
+\paragraph{Purpose.}
+Audit for C6/T2 issue \#14 (author: \emph{dann mach beide}): the published scope lock forbids C6/T2 closure,
+exact all-readout terminality, a global photon-clock/RH theorem and global all-readout closure. The audit checks whether
+anywhere in the repository one of these forbidden claims is actually asserted, whether the register carries witness rows,
+and whether the required witness family / precise obstruction is documented. No new data enter, no register row moves and
+no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r203 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r203.1: Question and criteria (H688)}
+\label{subsec:v5-r203-h688}
+
+\paragraph{Audit H688 / v5-r203.1 (k963; folder \texttt{notes/research/c6t2\_obstruktion\_h688/}; advance note commit 1256deb9 before the scan; 27 December 2026). Partly blind: the issue wording, the v4.8.0 scope lock, the v4.7.0 forbidden-claims list and the frozen obstruction rows were on hand; blind was the register/tree scan itself.}
+\emph{a.} tokens witness/C6/T2/all-readout/photon-clock/closure/obstruction in \texttt{register\_v5\_16\_0.json}.
+\emph{b.} all occurrences of the five forbidden phrases in \texttt{release/}, \texttt{audits/}, \texttt{sources/}, \texttt{notes/}, \texttt{wiki/},
+classified per paragraph as declared (negation/forbidden context) vs.\ asserted (unbacked claim); historical snapshots counted separately.
+\emph{c.} the four closure criteria of issue \#14 mapped against the documented obstruction.
+
+\emph{Control:} all five forbidden phrases plus the frozen symbols \(\Theta^{\mathrm{all}}\) and
+\(\mathfrak O_{\mathrm{all}}^{4.6.0}\) and the phrase ``not supplied by the bounded result'' present in the v4.8.0 source;
+``Forbidden claims remain'' plus all five phrases present in the v4.7.0 project state.
+
+\subsection*{v5-r203.2: Results}
+\label{subsec:v5-r203-results}
+
+\emph{Control fulfilled.} \emph{a:} register v5.16.0 carries 0 witness, 0 C6, 0 closure, 0 obstruction, 0 all-readout and
+0 photon-clock tokens; the single T2 token is a postulate reference ``(T2)'' inside a not\_registered note, not a row.
+\emph{b:} 2203 occurrences of the five forbidden phrases (51/1010/631/1466/45) — 100\,\% inside declared
+negation/forbidden contexts, 0 in historical snapshots, \textbf{0 unbacked assertions}. \emph{c:} criterion 1 (exact
+definition of C6/T2 and the witness family) is not met — \(\Theta^{\mathrm{all}}\) is declared ``not supplied by the
+bounded result'' and the register has no witness rows; criterion 2 (name the missing existence/compatibility/naturality
+proofs) is met by name — \(\mathfrak O_{\mathrm{all}}^{4.6.0}\) lists the missing universal exterior selector, the all-readout
+naturality family and the unrestricted exterior collar slot; criterion 3 (full admissible witness or precise obstruction)
+is met as obstruction — \(\mathfrak O_{\mathrm{all}}^{4.6.0}\) frozen in the v4.8.0 source plus the scope locks of v4.7.0/v4.8.0;
+criterion 4 (global photon-clock/RH separately) is met as separately open — listed in both forbidden-claim lists, no
+co-closure claimed.
+
+\subsection*{v5-r203.3: Controls}
+\label{subsec:v5-r203-controls}
+
+Repo scan (k963). Independent cross-check \texttt{k963b} (different traversal: \texttt{pathlib.rglob}, regex paragraph split,
+JSON walk): 32/32 compared counts within tolerance (\texttt{vergleich.json}). QAM receipt of H688: cross-check executed,
+receipt \texttt{13ccc3bc68a813a4}, status \texttt{continue}. Verdict: \textbf{trägt} (the obstruction is documented and no
+forbidden closure claim is asserted anywhere; issue \#14's documentation criteria are answered).
+
+\subsection*{v5-r203.4: What follows and what does not}
+\label{subsec:v5-r203-follows}
+
+C6/T2 and unrestricted all-readout terminality remain excluded by the published scope lock, and the scan documents that no
+site in the repository asserts otherwise. The witness family required for a T2 solution is nowhere defined — that is the
+precise obstruction, not a gap in bookkeeping. The global photon-clock/RH question stays separately open. Seed list
+unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5,
+C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

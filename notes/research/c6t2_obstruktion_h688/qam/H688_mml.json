@@ -1,0 +1,484 @@
+{
+ "id": "htest_h688",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H688",
+  "files": [
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/Ergebnis_H688_C6T2_Obstruktion.md",
+    "role": "ergebnis",
+    "sha256": "f841345be14740f1801bcc0418e98c890909c580fbbbe1973fde481f1a9589a3"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963_c6t2_obstruktion.py",
+    "role": "script",
+    "sha256": "7efdbd1f0909c2b6c56884b47a8f4a99af4c4e4eec8e8101238549e07b06eca5"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963_daten.json",
+    "role": "output",
+    "sha256": "97d714f095100345a6d21bb8bdeb1e38c97ceac2a921a83aca01310e40aeb9ea"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+    "role": "output",
+    "sha256": "d46b29f1b9b480559cfbf4a34025d882def635d94e2a563bcbeb36e74227f5fd"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "75abd04082f90f342bcad9342569564e37bd1f12e1791e7a15797c95dad56b16"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "3836bbb36977ea31d909e6a54b2427b07f2983786aac77ec40f636a57a259dd2"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/vergleich.json",
+    "role": "output",
+    "sha256": "fa13f119facfcbe4c018973ec84ccc29f0af31786d568f798a2097871bd3d946"
+   },
+   {
+    "path": "notes/research/c6t2_obstruktion_h688/Vorab_H688_C6T2_Obstruktion.md",
+    "role": "vorab",
+    "sha256": "dd91ba4a369d507d97b77bc38d8ebbdb6c73756d4f991ec1f2ff56212333ec07"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "asserted_total",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "asserted_total\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "asserted_total\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg0_witness",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg0_witness\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg0_witness\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg1_C6",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg1_C6\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg1_C6\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg2_T2",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg2_T2\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg2_T2\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg3_all_readout",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg3_all_readout\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg3_all_readout\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg4_all_readout",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg4_all_readout\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg4_all_readout\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg5_photon_clock",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg5_photon_clock\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg5_photon_clock\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg6_photon_clock",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg6_photon_clock\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg6_photon_clock\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg7_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg7_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg7_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg8_obstruction",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg8_obstruction\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg8_obstruction\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "reg9_Obstruktion",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "reg9_Obstruktion\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "reg9_Obstruktion\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_exact_finite_C5_zero_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "count_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "count_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_exact_finite_C5_zero_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "declared_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "declared_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "asserted_exact_finite_C5_zero_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "asserted_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "asserted_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "historical_exact_finite_C5_zero_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "historical_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "historical_exact_finite_C5_zero_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_global_all_readout_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "count_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "count_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_global_all_readout_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "declared_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "declared_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "asserted_global_all_readout_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "asserted_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "asserted_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "historical_global_all_readout_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "historical_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "historical_global_all_readout_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_global_photon_clock_RH",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "count_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "count_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_global_photon_clock_RH",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "declared_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "declared_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "asserted_global_photon_clock_RH",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "asserted_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "asserted_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "historical_global_photon_clock_RH",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "historical_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "historical_global_photon_clock_RH\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_exact_all_readout_terminality",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "count_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "count_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_exact_all_readout_terminality",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "declared_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "declared_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "asserted_exact_all_readout_terminality",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "asserted_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "asserted_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "historical_exact_all_readout_terminality",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "historical_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "historical_exact_all_readout_terminality\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "count_C6_T2_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "count_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "count_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "declared_C6_T2_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "declared_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "declared_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "asserted_C6_T2_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "asserted_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "asserted_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   },
+   {
+    "name": "historical_C6_T2_closure",
+    "main": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963_out.txt",
+     "pattern": "historical_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/c6t2_obstruktion_h688/k963b_out.txt",
+     "pattern": "historical_C6_T2_closure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1e-15,
+    "abs": 1e-18
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/c6t2_obstruktion_h688/Ergebnis_H688_C6T2_Obstruktion.md": null,
+    "notes/research/c6t2_obstruktion_h688/k963_c6t2_obstruktion.py": null,
+    "notes/research/c6t2_obstruktion_h688/k963_daten.json": null,
+    "notes/research/c6t2_obstruktion_h688/k963_out.txt": null,
+    "notes/research/c6t2_obstruktion_h688/k963b_gegenprobe.py": null,
+    "notes/research/c6t2_obstruktion_h688/k963b_out.txt": null,
+    "notes/research/c6t2_obstruktion_h688/vergleich.json": null,
+    "notes/research/c6t2_obstruktion_h688/Vorab_H688_C6T2_Obstruktion.md": "1256deb9"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
