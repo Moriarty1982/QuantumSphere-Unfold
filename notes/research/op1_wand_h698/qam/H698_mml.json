@@ -1,0 +1,152 @@
+{
+ "id": "htest_h698",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H698",
+  "files": [
+   {
+    "path": "notes/research/op1_wand_h698/Ergebnis_H698_Wandwert.md",
+    "role": "ergebnis",
+    "sha256": "13cad89d19571e7c4475abbefc83cc5ab1de1fc1ea35de32ff7089dea54710cd"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/k973_daten.json",
+    "role": "output",
+    "sha256": "8996da2c2d7418078f2560fff4f9e88ff89e7f0db2a03e4be49cd12a216d8984"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/k973_h698_wand.py",
+    "role": "script",
+    "sha256": "5e82eb696bf4230e38e24a5b8b410ffca2a36ceb4e14b04b6ef0ceda96ba83a3"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/k973_out.txt",
+    "role": "output",
+    "sha256": "3fec40d8782e08dc909d581bb3aa608f136cd968e4cce693e376e5efc0779147"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/k973b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "9f888b28c9afbb4b779482ffa75dd420444eecb13cd30f31d00a3379442a4379"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/k973b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "9c0023899a30de8e3550098a9b89bbbf6e4e76504cfc7e80f4a7bd4643d33d1f"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/k973b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b196262ddae69ef2be4a4ec5a841d9fcc1130792e0aab400459ad89f5b18a51b"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/vergleich973.json",
+    "role": "output",
+    "sha256": "7e2ba9e174fb05460d152aa572abefd30c8f04f82bbe6ae274cadb45ac97d1d3"
+   },
+   {
+    "path": "notes/research/op1_wand_h698/Vorab_H697_H698_Frame_Wand.md",
+    "role": "vorab",
+    "sha256": "5f14d2802b6a51137cb3eb5ce2ce188586fc6fa152b0c68096fd8aa2297d0062"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_wand_h698/k973_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_wand_h698/k973b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zaehlverletzung_W",
+    "main": {
+     "path": "notes/research/op1_wand_h698/k973_out.txt",
+     "pattern": "zaehlverletzung_W\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_wand_h698/k973b_out.txt",
+     "pattern": "zaehlverletzung_W = ([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "mtau_W",
+    "main": {
+     "path": "notes/research/op1_wand_h698/k973_out.txt",
+     "pattern": "mtau_W\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_wand_h698/k973b_out.txt",
+     "pattern": "mtau_W = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_W",
+    "main": {
+     "path": "notes/research/op1_wand_h698/k973_out.txt",
+     "pattern": "z_W\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_wand_h698/k973b_out.txt",
+     "pattern": "z_W = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "d_6Z3_W",
+    "main": {
+     "path": "notes/research/op1_wand_h698/k973_out.txt",
+     "pattern": "d_6Z3_W\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_wand_h698/k973b_out.txt",
+     "pattern": "d_6Z3_W = ([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "hits_gamma_W",
+    "main": {
+     "path": "notes/research/op1_wand_h698/k973_out.txt",
+     "pattern": "hits_gamma_W\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_wand_h698/k973b_out.txt",
+     "pattern": "hits_gamma_W\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_wand_h698/Ergebnis_H698_Wandwert.md": null,
+    "notes/research/op1_wand_h698/k973_daten.json": null,
+    "notes/research/op1_wand_h698/k973_h698_wand.py": null,
+    "notes/research/op1_wand_h698/k973_out.txt": null,
+    "notes/research/op1_wand_h698/k973b_daten.json": null,
+    "notes/research/op1_wand_h698/k973b_gegenprobe.py": null,
+    "notes/research/op1_wand_h698/k973b_out.txt": null,
+    "notes/research/op1_wand_h698/vergleich973.json": null,
+    "notes/research/op1_wand_h698/Vorab_H697_H698_Frame_Wand.md": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

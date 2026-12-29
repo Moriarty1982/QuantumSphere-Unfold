@@ -1,0 +1,80 @@
+[
+  {
+    "name": "K0_pass",
+    "main": {
+      "path": "k973_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k973b_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "zaehlverletzung_W",
+    "main": {
+      "path": "k973_out.txt",
+      "pattern": "zaehlverletzung_W\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+      "path": "k973b_out.txt",
+      "pattern": "zaehlverletzung_W = ([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "mtau_W",
+    "main": {
+      "path": "k973_out.txt",
+      "pattern": "mtau_W\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+      "path": "k973b_out.txt",
+      "pattern": "mtau_W = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "z_W",
+    "main": {
+      "path": "k973_out.txt",
+      "pattern": "z_W\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+      "path": "k973b_out.txt",
+      "pattern": "z_W = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "d_6Z3_W",
+    "main": {
+      "path": "k973_out.txt",
+      "pattern": "d_6Z3_W\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+      "path": "k973b_out.txt",
+      "pattern": "d_6Z3_W = ([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "hits_gamma_W",
+    "main": {
+      "path": "k973_out.txt",
+      "pattern": "hits_gamma_W\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k973b_out.txt",
+      "pattern": "hits_gamma_W\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  }
+]
