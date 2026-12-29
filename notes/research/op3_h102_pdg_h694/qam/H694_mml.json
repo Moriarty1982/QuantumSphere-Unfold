@@ -1,0 +1,139 @@
+{
+ "id": "htest_h694",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H694",
+  "files": [
+   {
+    "path": "notes/research/op3_h102_pdg_h694/Ergebnis_H694_OP3_H102_PDG.md",
+    "role": "ergebnis",
+    "sha256": "ec470843e7a9712a585f48e5f24a3cb7d31e62bb02ecba51ca0dca1459fdc1e1"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/k969_daten.json",
+    "role": "output",
+    "sha256": "c07fd32a36296dd5371cd744b6a92e98c7a87353d8d30b7aad05c16a47a09e1a"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/k969_op3_h102_pdg.py",
+    "role": "script",
+    "sha256": "e36c8ce05cc29ffa2f74c66cc468ef3d33c2b731ef9931346fa88d1eda022cac"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/k969_out.txt",
+    "role": "output",
+    "sha256": "9feecebdec566d65f3f26db85294e16d77ae0b39a65b3eb567edd5465157b72e"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/k969b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "6fd875df1cc7e4e6cc6512072229d298d991c5def18bcb3345f3bfc7488ad523"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/k969b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "14391ff0943ab542caec27a93fd124a3509d1fb3265c5ae5ea794af08ce3772b"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/k969b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2dfbc94579e9372c2e81585433d968e75934b29dfee371e87b98d643a02bb512"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/vergleich.json",
+    "role": "output",
+    "sha256": "b00ef4fe086cbfe692b45827a7541bdba234db24747e11d032b0f1ba51fd434d"
+   },
+   {
+    "path": "notes/research/op3_h102_pdg_h694/Vorab_H694_OP3_H102_PDG.md",
+    "role": "vorab",
+    "sha256": "d52fb04960b0a39984f23e2f139f9ca89c673f4919f4143f52f729bee1715fa6"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op3_h102_pdg_h694/k969_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op3_h102_pdg_h694/k969b_out.txt",
+     "pattern": "K0_pass = (\\d)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "z_H102_PDG2026",
+    "main": {
+     "path": "notes/research/op3_h102_pdg_h694/k969_out.txt",
+     "pattern": "z_H102_PDG2026\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op3_h102_pdg_h694/k969b_out.txt",
+     "pattern": "z_H102_PDG2026\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "verdict_widerlegt",
+    "main": {
+     "path": "notes/research/op3_h102_pdg_h694/k969_out.txt",
+     "pattern": "verdict_widerlegt\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op3_h102_pdg_h694/k969b_out.txt",
+     "pattern": "verdict_widerlegt\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-15,
+    "abs": 1.001e-18
+   },
+   {
+    "name": "z_Koide_PDG2026",
+    "main": {
+     "path": "notes/research/op3_h102_pdg_h694/k969_out.txt",
+     "pattern": "z_Koide_PDG2026\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op3_h102_pdg_h694/k969b_out.txt",
+     "pattern": "z_Koide_PDG2026\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_interim_repro",
+    "main": {
+     "path": "notes/research/op3_h102_pdg_h694/k969_out.txt",
+     "pattern": "z_interim_repro\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op3_h102_pdg_h694/k969b_out.txt",
+     "pattern": "z_interim_repro\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op3_h102_pdg_h694/Ergebnis_H694_OP3_H102_PDG.md": null,
+    "notes/research/op3_h102_pdg_h694/k969_daten.json": null,
+    "notes/research/op3_h102_pdg_h694/k969_op3_h102_pdg.py": null,
+    "notes/research/op3_h102_pdg_h694/k969_out.txt": null,
+    "notes/research/op3_h102_pdg_h694/k969b_daten.json": null,
+    "notes/research/op3_h102_pdg_h694/k969b_gegenprobe.py": null,
+    "notes/research/op3_h102_pdg_h694/k969b_out.txt": null,
+    "notes/research/op3_h102_pdg_h694/vergleich.json": null,
+    "notes/research/op3_h102_pdg_h694/Vorab_H694_OP3_H102_PDG.md": "45198c1b"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
