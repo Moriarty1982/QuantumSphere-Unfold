@@ -25856,3 +25856,61 @@ Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeep
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r210 Source-Only: OP1 via Koide path refuted (H695) — beta\_pair(6 phi / gamma\_T) misses beta\_sym by 1.2e-4; beta\_sym requires exactly the counting-rule gamma\_M}
+\addcontentsline{toc}{section}{v5-r210 Source-Only: OP1 Koide path (H695)}
+\label{sec:v5-r210-op1-koide}
+
+\paragraph{Purpose.}
+After H694/v5-r209 confirmed the Koide point \(K=2/3\) against PDG 2026 final (\(z_K=-0.43\)) while refuting the counting-rule
+reading H102 (\(z=2.27>2\)), test whether OP1 can be closed via the Koide path: \(\beta_{\rm sym}=\beta_{\rm pair}(\gamma_M/\gamma_T)\)
+(as forced in H683/v5-r198) but with \(\gamma_M = 6\varphi = 6\cdot Z3\) (Koide reading) instead of the counting-rule
+\(\gamma_Z\). No new data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r210 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r210.1: Question and criteria (H695)}
+\label{subsec:v5-r210-h695}
+
+\paragraph{Test H695 / v5-r210.1 (k970; folder \texttt{notes/research/op1\_koide\_h695/}; advance note commit 2ae4e63b before the scan; 29 December 2026). Partly blind: H683 (beta\_pair with \(\gamma_Z\), \(|d|=2.5\cdot10^{-11}\)), H494 (\(K=2/3\) vs \(\gamma_Z\) incompatible at Pol masses, \(\sim 438\sigma\)) and H694 (Koide confirmed, H102 refuted) were on hand; blind was the beta computation with the Koide \(\gamma\).}
+\(\gamma_T(1/2)=\ln 2/(\pi\sqrt 3)\) as in H683; \(\beta(\gamma_L)=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\) is the M-frame map (T6); no extra factor.
+\emph{a.} \(\gamma_M=6\cdot Z3\) (Koide) \(\to\gamma_L\to\beta\), criterion \(|\beta-\beta_{\rm sym}^{\rm voll}|\le 5\cdot10^{-8}\).
+\emph{b.} backwards: \(\gamma_M^*\) from \(\beta_{\rm sym}^{\rm voll}\) exactly; report \(\gamma_M^*/Z3\) (6 would be Koide).
+\emph{Control:} \(\gamma_Z\) path reproduces \(\beta_{\rm sym}\) within \(10^{-10}\).
+
+\subsection*{v5-r210.2: Results}
+\label{subsec:v5-r210-results}
+
+\emph{Control fulfilled} (K0 PASS both implementations). \emph{a:} \(\gamma_M=6\cdot0.0395773=0.2374638\) gives
+\(\gamma_L=1.8641568553\), \(\beta=0.549285191243499\), \(|d|=1.204\cdot10^{-4}\) — a factor 2409 above \(5\cdot10^{-8}\):
+\textbf{no hit}. \emph{b:} \(\beta_{\rm sym}^{\rm voll}\) requires \(\gamma_M^*=0.23753295796592067=\gamma_Z\) to \(3.4\cdot10^{-11}\);
+\(\gamma_M^*/Z3 = 6.001747 \neq 6\).
+
+\subsection*{v5-r210.3: Controls}
+\label{subsec:v5-r210-controls}
+
+beta-chain (k970, Python float). Independent cross-check \texttt{k970b} (mpmath, 50 digits): 5/5 compared values within
+tolerance (\texttt{vergleich.json}). QAM receipt of H695: receipt \texttt{0f718508d99f2066}, record \texttt{A3B28258}, status
+\texttt{continue}. Verdict: \textbf{widerlegt} — the Koide path does not yield \(\beta_{\rm sym}\).
+
+\subsection*{v5-r210.4: What follows and what does not}
+\label{subsec:v5-r210-follows}
+
+Koide (\(K=2/3\), confirmed by PDG 2026 final for \(m_\tau\), \(z=0.43\)) explains the tau mass, but \(\beta_{\rm sym}\) follows only
+from the counting-rule \(\gamma_Z\) (exactly), not from \(\gamma=6\varphi\) (\(\gamma_M^*/Z3=6.0017\neq 6\)). The Koide point and
+the counting-rule \(\gamma\) are incompatible also in the \(\beta\)-chain — the same tension as H494, now expressed in \(\beta\).
+OP1 stays open; the residual defect (H692/H693: 7 load-bearing set items) is unchanged; S2 stays a set seed entry
+(6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2
+remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

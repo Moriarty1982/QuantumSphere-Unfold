@@ -1,0 +1,67 @@
+[
+  {
+    "name": "K0_pass",
+    "main": {
+      "path": "k970_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k970b_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "beta_koide",
+    "main": {
+      "path": "k970_out.txt",
+      "pattern": "beta_koide\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+      "path": "k970b_out.txt",
+      "pattern": "beta_koide\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "d_koide",
+    "main": {
+      "path": "k970_out.txt",
+      "pattern": "d_koide\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+      "path": "k970b_out.txt",
+      "pattern": "d_koide\\s*=\\s*([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "hit_5e-8",
+    "main": {
+      "path": "k970_out.txt",
+      "pattern": "hit_5e-8\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k970b_out.txt",
+      "pattern": "hit_5e-8\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "gamma_M_star_over_Z3",
+    "main": {
+      "path": "k970_out.txt",
+      "pattern": "gamma_M_star_over_Z3\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+      "path": "k970b_out.txt",
+      "pattern": "gamma_M_star_over_Z3\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  }
+]
