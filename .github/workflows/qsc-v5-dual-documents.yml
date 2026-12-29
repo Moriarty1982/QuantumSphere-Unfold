@@ -44,6 +44,7 @@ jobs:
       - name: Preserve PDFs, sources, evidence and failure diagnostics
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true  # Artifact-Quota (Free: 500 MB mit Logs) darf den Job nicht killen
         with:
           name: qsc-v5-paired-documents-${{ github.run_number }}
           path: build/v5-paired-documents
@@ -77,6 +78,7 @@ jobs:
             done) || exit 1
           done
       - uses: actions/upload-artifact@v4
+        continue-on-error: true  # Artifact-Quota (Free: 500 MB mit Logs) darf den Job nicht killen
         with:
           name: companion-paper-drafts
           path: |

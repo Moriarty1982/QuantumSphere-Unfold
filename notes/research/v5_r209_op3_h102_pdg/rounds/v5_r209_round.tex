@@ -1,0 +1,59 @@
+\clearpage
+\section*{v5-r209 Source-Only: OP3 follow-up — H102 tau-mass candidate refuted by PDG 2026 final (H694); OP3 stays open}
+\addcontentsline{toc}{section}{v5-r209 Source-Only: OP3 H102 vs PDG 2026 final (H694)}
+\label{sec:v5-r209-op3-h102-pdg}
+
+\paragraph{Purpose.}
+Blind check of the H102 \(\tau\)-mass candidate against the first PDG edition after 13 November 2026 — the criterion fixed with
+H102 (register entry \texttt{H102-mtau}, prediction \(1777.134\,\mathrm{MeV}\), fixed 2026-11-13) and carried by H691/v5-r206 as
+formally open until that edition. The PDG 2026 final value is \(m_\tau = 1776.93 \pm 0.09\,\mathrm{MeV}\)
+(\href{http://pdg.lbl.gov/2026/tables/rpp2026-sum-leptons.pdf}{rpp2026-sum-leptons.pdf}, read 29 December 2026). No new model
+data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r209 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r209.1: Question and criteria (H694)}
+\label{subsec:v5-r209-h694}
+
+\paragraph{Test H694 / v5-r209.1 (k969; folder \texttt{notes/research/op3\_h102\_pdg\_h694/}; advance note commit 45198c1b before the scan; 29 December 2026). Partly blind: H691/v5-r206 with the H102 prediction, the strict criterion \(|z|>2\) and the interim z were on hand; blind was the z against the final PDG value.}
+Ruhemassen sind Lorentz-Skalare (frame-werkzeug-matrix, Zeile „Ruhemassen, Polmassen: invariant“); the PDG value is the rest mass
+of the \(\tau\), H102 the model reading of the same mass — no frame factor, no offset. \emph{a:} \(z = (1777.134 - 1776.93)/0.09\)
+against PDG 2026 final; criterion (fixed in advance, from H691): \(|z| > 2\) refutes H102. \emph{b:} Koide H227 \(=1776.969\) as control.
+\emph{c:} reproduce the interim z of H691.
+
+\emph{Control:} register loads with 27 entries; entry \texttt{H102-mtau} prediction 1777.134 present.
+
+\subsection*{v5-r209.2: Results}
+\label{subsec:v5-r209-results}
+
+\emph{Control fulfilled} (K0 PASS in both implementations). \emph{a:} \(z = 2.2667 > 2\) — H102 is \textbf{refuted} by the PDG 2026
+final mass (strict criterion). \emph{b:} Koide H227: \(z = 0.4333\), compatible. \emph{c:} interim reproduction \(z = 2.2833 =\) H691.
+
+\subsection*{v5-r209.3: Controls}
+\label{subsec:v5-r209-controls}
+
+z-scan (k969, Python float). Independent cross-check \texttt{k969b} (mpmath, 50 digits): 5/5 compared values within tolerance
+(\texttt{vergleich.json}; z-tolerances rel \(10^{-9}\) for float-vs-mpmath, the test threshold \(|z|>2\) unchanged). QAM receipt of
+H694: receipt \texttt{30620e5e6b6e2666}, record \texttt{AAD1ACB2}, status \texttt{continue}. Verdict: \textbf{widerlegt} — H102 is
+refuted by the first PDG edition after 13 November 2026.
+
+\subsection*{v5-r209.4: What follows and what does not}
+\label{subsec:v5-r209-follows}
+
+The H102 candidate for \(m_\tau\) (1777.134 MeV) is refuted by PDG 2026 final (\(1776.93 \pm 0.09\) MeV, \(z = 2.27 > 2\)); the interim
+signal of H691 (\(z = 2.28\)) is confirmed. Koide (H227) stays compatible (\(z = 0.43\)). OP3 (issue \#131) stays open: the other
+criteria (overlap \(1/2\), three-generation carrier, kernel size without CT-001/002/003) are untouched. H102 is a register token, not a
+seed-list entry — no seed entry falls (6 numbers, 1 bit, 8 settings unchanged), register v5.16.0 unchanged. Partly blind; no person
+has checked; the PDG value was read from the public table via web search and is marked as such. OP1 to OP5, C5 and C6/T2 remain
+open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
