@@ -1,0 +1,165 @@
+{
+ "id": "htest_h696",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H696",
+  "files": [
+   {
+    "path": "notes/research/op1_selektor_h696/Ergebnis_H696_Selektor.md",
+    "role": "ergebnis",
+    "sha256": "6c3096dcd5ea0c936c371d6ff7d8352bc2aced2d4ed552f5bb5ac54932263dbc"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/k971_daten.json",
+    "role": "output",
+    "sha256": "f94a18e8eabdcbde56df03c4046f7c3075386db31eef9329c33211c0514b1737"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/k971_op1_selektor.py",
+    "role": "script",
+    "sha256": "21a2196f6df9cdae3911ae5a10b42fb74aa0a5931ab06faaccc05ed7e6412e01"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/k971_out.txt",
+    "role": "output",
+    "sha256": "75f6b460f78c99f7ba17a224c828ab410de469c11acf07aca3f467469810d98a"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/k971b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "e241ad3adaa20a8d55c74da755e51d46f05c34215788ebee77935f6cf512c031"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/k971b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "ab28c3eee6ba97597d0575e8146a28b408c41233dd028a80a4782dc1d36e4d52"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "0b48d55187fda67ca201d7f9b8035110d447cfe1df4ddf5b2ed06df2d2e381c6"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/vergleich.json",
+    "role": "output",
+    "sha256": "525f590066c257685e3c562826f5cdef7de9545bf7483410abb70a1fc718edc4"
+   },
+   {
+    "path": "notes/research/op1_selektor_h696/Vorab_H696_Selektor.md",
+    "role": "vorab",
+    "sha256": "eb8795da5b740ba8bf3010a2806a9d0a18a0536d2ccab4dbb1c6fc347ab24632"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_selektor_h696/k971_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "r",
+    "main": {
+     "path": "notes/research/op1_selektor_h696/k971_out.txt",
+     "pattern": "^r = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+     "pattern": "r = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "hits_r_echt",
+    "main": {
+     "path": "notes/research/op1_selektor_h696/k971_out.txt",
+     "pattern": "hits_r_echt\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+     "pattern": "hits_r_echt\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "d_gamma_L",
+    "main": {
+     "path": "notes/research/op1_selektor_h696/k971_out.txt",
+     "pattern": "d_gamma_L\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+     "pattern": "d_gamma_L = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "hits_dgL_echt",
+    "main": {
+     "path": "notes/research/op1_selektor_h696/k971_out.txt",
+     "pattern": "hits_dgL_echt\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+     "pattern": "hits_dgL_echt\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "beta_via_Z",
+    "main": {
+     "path": "notes/research/op1_selektor_h696/k971_out.txt",
+     "pattern": "beta_via_Z\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+     "pattern": "beta_via_Z = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "mtau_via_6Z3",
+    "main": {
+     "path": "notes/research/op1_selektor_h696/k971_out.txt",
+     "pattern": "mtau_via_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_selektor_h696/k971b_out.txt",
+     "pattern": "mtau_via_6Z3 = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_selektor_h696/Ergebnis_H696_Selektor.md": null,
+    "notes/research/op1_selektor_h696/k971_daten.json": null,
+    "notes/research/op1_selektor_h696/k971_op1_selektor.py": null,
+    "notes/research/op1_selektor_h696/k971_out.txt": null,
+    "notes/research/op1_selektor_h696/k971b_daten.json": null,
+    "notes/research/op1_selektor_h696/k971b_gegenprobe.py": null,
+    "notes/research/op1_selektor_h696/k971b_out.txt": null,
+    "notes/research/op1_selektor_h696/vergleich.json": null,
+    "notes/research/op1_selektor_h696/Vorab_H696_Selektor.md": "477e60cc"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

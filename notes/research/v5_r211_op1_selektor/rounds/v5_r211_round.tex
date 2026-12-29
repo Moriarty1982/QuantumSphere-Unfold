@@ -1,0 +1,57 @@
+\clearpage
+\section*{v5-r211 Source-Only: selector scan gamma\_Z vs 6 phi negative (H696) — no selector in the bestand; frame/mass split stays set}
+\addcontentsline{toc}{section}{v5-r211 Source-Only: selector scan (H696)}
+\label{sec:v5-r211-op1-selektor}
+
+\paragraph{Purpose.}
+After H694/v5-r209 (Koide \(K=2/3\) confirmed by PDG 2026 final, \(z_K=-0.43\); H102/counting-rule reading refuted, \(z=2.27\)) and
+H695/v5-r210 (\(\beta_{\rm sym}\) needs exactly the counting-rule \(\gamma_Z\), not \(6\varphi\)), test whether a selection rule says which
+\(\gamma\) applies when: frame quantities (\(\beta_{\rm sym}, \gamma_L\)) via \(\gamma_Z\) vs masses (\(m_\tau\)) via \(6\varphi=6\cdot Z3\).
+No new data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r211 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r211.1: Question and criteria (H696)}
+\label{subsec:v5-r211-h696}
+
+\paragraph{Test H696 / v5-r211.1 (k971; folder \texttt{notes/research/op1\_selektor\_h696/}; advance note commit 477e60cc before the scan; 29 December 2026). Partly blind: H683, H694, H695, H416/H417 (85 worlds, 8 binary choices, no measure), H475/H476, H633 were on hand; blind was the selector scan itself.}
+Both \(\gamma\) are M-frame quantities; \(\beta(\gamma_L)=\sqrt{(\gamma_L-1)/(\gamma_L+1)}\) in M (T6); no extra factor.
+\emph{a.} scan the selector ratio \(r=\gamma_Z/(6\varphi)=1.0002912360\) against all register floats + tokens + combinations, shifts
+\(\{0,\pm 1/2\}\), tolerance \(5\cdot10^{-8}\), tautological hits (\(r\) itself) excluded. \emph{b.} same for
+\(\Delta\gamma_L = \gamma_L(\gamma_Z)-\gamma_L(6\varphi) = 5.429\cdot10^{-4}\). \emph{c.} structure: H416/H417 — no measure over the 85 worlds.
+\emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) reproduces \(\beta_{\rm sym}^{\rm voll}\) within \(10^{-10}\); \(m_\tau(6\varphi)\) gives \(z=0.43\) vs PDG 2026.
+
+\subsection*{v5-r211.2: Results}
+\label{subsec:v5-r211-results}
+
+\emph{Control fulfilled} (K0 PASS both implementations). \emph{a:} \(r\): 2 hits, both tautological — \textbf{0 real selector candidates}.
+\emph{b:} \(\Delta\gamma_L\): 1 hit, tautological — \textbf{0 real candidates}. \emph{c:} no measure over the 85 worlds
+(H416/H417), so no selector is derivable from the dynamics.
+
+\subsection*{v5-r211.3: Controls}
+\label{subsec:v5-r211-controls}
+
+Selector scan (k971, Python float). Independent cross-check \texttt{k971b} (mpmath, 50 digits): 7/7 compared values within tolerance
+(\texttt{vergleich.json}). QAM receipt of H696: receipt \texttt{c09bfb84a839c670}, record \texttt{59A9D548}, status \texttt{continue}.
+Verdict: \textbf{trägt teilweise} (negative audit: no selector in the bestand; the frame/mass split stays a set assignment).
+
+\subsection*{v5-r211.4: What follows and what does not}
+\label{subsec:v5-r211-follows}
+
+There is no quantity in the bestand that encodes the switching value \(\gamma_Z/(6\varphi)\) or \(\Delta\gamma_L\). The assignment
+\(\gamma_Z\) for frame quantities (\(\beta_{\rm sym}, \gamma_L\)) and \(6\varphi\) for masses (\(m_\tau\)) is therefore not a derivable
+selection rule but a set, data-consistent split: PDG 2026 final confirms the \(6\varphi\) side (\(K=2/3\), \(z=0.43\); H102 refuted,
+\(z=2.27\)), H683 the \(\gamma_Z\) side (\(\beta_{\rm sym}\) to \(2.5\cdot10^{-11}\)). OP1 stays open; the residual defect (H692/H693)
+is unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person has checked.
+OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scan, verdict and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
