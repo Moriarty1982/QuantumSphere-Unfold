@@ -1,0 +1,126 @@
+{
+ "id": "htest_h697",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H697",
+  "files": [
+   {
+    "path": "notes/research/op1_frame_h697/Ergebnis_H697_Frame_Transport.md",
+    "role": "ergebnis",
+    "sha256": "19b77ebee445ccd59329733ca825a1e24bcf67412e790410b8b4b1e670b98a0e"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/k972_daten.json",
+    "role": "output",
+    "sha256": "7b3d61e24ea5ed04ce7ada433ff19af1fb147f817523d3973474f154f1e65c42"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/k972_h697_frame_transport.py",
+    "role": "script",
+    "sha256": "41293109c4beab8e47953c047d32458144420ce7b2118225324176c83a58bb48"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/k972_out.txt",
+    "role": "output",
+    "sha256": "a1a1fc3f0c846dd414d67b73975031af2eed1bcba06651a75831d7bc75d85b43"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/k972b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "b138f2b15f63cce67b0ec3ac3a5124c07b53db33e601249e32b88757ee5846e2"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/k972b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "a58b7c3db3c9c936c9edb92920a36c8ec28631dd0d94269872e7d177f0d6cfd4"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/k972b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "dbcc6f63895ca506fc6891556beee22ce792dd93096ed6a6510c96c7030da263"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/vergleich972.json",
+    "role": "output",
+    "sha256": "473e3829c4674c7033e5c7eaf5433518373c7e64aa0e5d24fb30d905d9fa0278"
+   },
+   {
+    "path": "notes/research/op1_frame_h697/Vorab_H697_H698_Frame_Wand.md",
+    "role": "vorab",
+    "sha256": "5f14d2802b6a51137cb3eb5ce2ce188586fc6fa152b0c68096fd8aa2297d0062"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_frame_h697/k972_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_frame_h697/k972b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H697a_hits",
+    "main": {
+     "path": "notes/research/op1_frame_h697/k972_out.txt",
+     "pattern": "H697a_hits\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_frame_h697/k972b_out.txt",
+     "pattern": "H697a_hits\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H697b_hits",
+    "main": {
+     "path": "notes/research/op1_frame_h697/k972_out.txt",
+     "pattern": "H697b_hits\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_frame_h697/k972b_out.txt",
+     "pattern": "H697b_hits\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "d_gamma_L",
+    "main": {
+     "path": "notes/research/op1_frame_h697/k972_out.txt",
+     "pattern": "d_gamma_L\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_frame_h697/k972b_out.txt",
+     "pattern": "d_gamma_L = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_frame_h697/Ergebnis_H697_Frame_Transport.md": null,
+    "notes/research/op1_frame_h697/k972_daten.json": null,
+    "notes/research/op1_frame_h697/k972_h697_frame_transport.py": null,
+    "notes/research/op1_frame_h697/k972_out.txt": null,
+    "notes/research/op1_frame_h697/k972b_daten.json": null,
+    "notes/research/op1_frame_h697/k972b_gegenprobe.py": null,
+    "notes/research/op1_frame_h697/k972b_out.txt": null,
+    "notes/research/op1_frame_h697/vergleich972.json": null,
+    "notes/research/op1_frame_h697/Vorab_H697_H698_Frame_Wand.md": null
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
