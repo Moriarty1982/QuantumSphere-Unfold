@@ -1,0 +1,53 @@
+name: "Forschungsfrage / Hypothesentest"
+description: Neue Hypothese (H-/k-Nummer) oder Forschungsfrage mit Entscheidungskriterium — Ablauf nach notes/anleitungen/hypothese-testen.md.
+title: "HNNN / Frage: <kurzer Titel>"
+labels: ["research", "question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vor jeder neuen Hypothese das Repo nach Vorbefunden durchsuchen und die Vorab-Notiz **vor** der Rechnung committen.
+        Freie H-/k-/v5-r-Nummern vorher gegen `origin/main` prüfen (`notes/agents/stand.md`).
+  - type: input
+    id: nummer
+    attributes:
+      label: Test-/Hypothesen-Nummer
+      placeholder: H042
+    validations:
+      required: true
+  - type: textarea
+    id: hypothese
+    attributes:
+      label: Hypothese / Frage
+      description: Exakt formuliert, mit Geltungsbereich.
+    validations:
+      required: true
+  - type: input
+    id: vorab-notiz
+    attributes:
+      label: Vorab-Notiz (Commit vor der Rechnung)
+      placeholder: Commit-Hash der Vorab-Notiz
+    validations:
+      required: true
+  - type: textarea
+    id: vorbefunde
+    attributes:
+      label: Geprüfte Vorbefunde
+      description: Suchbegriffe/Dateien, Runden, frühere Tests — „nicht blind" dokumentieren.
+  - type: textarea
+    id: entscheidungskriterium
+    attributes:
+      label: Entscheidungskriterium
+      description: Was zählt als bestätigt / widerlegt? Vorab festgelegt, nicht nachträglich.
+    validations:
+      required: true
+  - type: textarea
+    id: rechnung
+    attributes:
+      label: Rechnung und Gegenprobe
+      description: Python plus unabhängige Gegenprobe (Wolfram/Qiskit), Ausgaben in run/*.txt — nach dem Test hier verlinken.
+  - type: textarea
+    id: ergebnis
+    attributes:
+      label: Ergebnis und Urteil
+      description: Bestätigt / widerlegt / offen — mit Beweissstatus oder numerischer Evidenz. Numerische Checks nicht als allgemeinen Beweis ausgeben.

@@ -1,0 +1,62 @@
+name: "Offener Punkt (OP)"
+description: Neuen offenen Punkt (OP, C, T) mit überprüfbaren Abschlusskriterien melden. Vorher Dupletten gegen die Übersicht #17 und bestehende Issues prüfen.
+title: "OP: <kurzer Titel>"
+labels: ["research", "open-point", "scope-guard"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte zuerst prüfen, ob der Punkt bereits in der Übersicht **#17** oder einem bestehenden Issue steht.
+        Numerische Checks sind keine allgemeinen Beweise; Geltungsbereich getrennt angeben.
+  - type: input
+    id: op-id
+    attributes:
+      label: OP-Nummer / Kennung
+      description: z. B. OP3, C5, C6/T2 — oder „neu" mitKurzname
+      placeholder: OP3
+    validations:
+      required: true
+  - type: input
+    id: fundstelle
+    attributes:
+      label: Fundstelle (Quellstand)
+      description: Commit-Hash plus Datei/Abschnitt/Satz, an dem der offene Punkt sichtbar ist. Uncommittete lokale Ergebnisse ausdrücklich kennzeichnen.
+      placeholder: 63c6b2b — sources/research/…, Abschnitt …
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was ist offen?
+      description: Präzise Fragestellung. Hergeleitet / gesetzt / nachträglich / nur umbenannt getrennt ausweisen.
+    validations:
+      required: true
+  - type: textarea
+    id: geltungsbereich
+    attributes:
+      label: Geltungsbereich
+      description: Lokal, eingeschränkt, effektiv — oder global? Mathematischer Geltungsbereich getrennt vom Arbeitsstatus.
+    validations:
+      required: true
+  - type: textarea
+    id: vorbefunde
+    attributes:
+      label: Vorbefunde / bisherige Versuche
+      description: Verwandte Issues, Runden (v4.x.y-rNN), Tests (H-/k-Nummern) — mit Links.
+  - type: textarea
+    id: abschlusskriterien
+    attributes:
+      label: Abschlusskriterien (Checkliste)
+      description: Überprüfbare Kriterien, erst wenn alle erfüllt sind, darf das Issue geschlossen werden.
+      placeholder: |
+        - [ ] …
+        - [ ] …
+    validations:
+      required: true
+  - type: input
+    id: naechster-schritt
+    attributes:
+      label: Nächster überprüfbarer Schritt
+      placeholder: z. B. Gegenrechnung in Wolfram, Guard-Lauf, Lemma in Abschnitt …
+    validations:
+      required: true
