@@ -1,0 +1,139 @@
+{
+ "id": "htest_h704",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H704",
+  "files": [
+   {
+    "path": "notes/research/op1_gammaw_h704/Ergebnis_H704_GammaW.md",
+    "role": "ergebnis",
+    "sha256": "9b2b6a3a4b74cd1a8d16681bfc4a80c78ee30a1590e5c01718a724d8da033975"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979_daten.json",
+    "role": "output",
+    "sha256": "bf6278ce80407ffd8623bea025c55da5336e0d2014a5e4e8bc09986d3600775d"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979_h704_gammaw.py",
+    "role": "script",
+    "sha256": "902f04595ffa3137470c7fc5826e8aeace3a00581350f94cce4ff2a8ec608964"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979_out.txt",
+    "role": "output",
+    "sha256": "8a419db8ffdb9f5c3a0fdb1ca3b56931bf2e4c543a8160418d4ab51b1abafede"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "4828e97edc1c24eb4cabcfc46c8eacaf08cd7728c95d9131d00e6045feb6df4e"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "0529994b937e5a9a15d013fd0b89f0ae189228fb227cbac44721a7ae336e3440"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1795299ac06ded106fad3ab6c6e5b8d68075c7df8aa1115a3c4c3cb0763d837d"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/vergleich979.json",
+    "role": "output",
+    "sha256": "d42fe89820a2595dccd0f308b9cf65fcd2efca815ec5754441860a2b0d5acdf7"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/Vorab_H704_GammaW_Quelle.md",
+    "role": "vorab",
+    "sha256": "b5b2cbadeda5fafa7227b9847e480a1cd4a46c66f18713fa8d19b4f97cf0a730"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_gammaw_h704/k979_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_h704/k979b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_variants",
+    "main": {
+     "path": "notes/research/op1_gammaw_h704/k979_out.txt",
+     "pattern": "n_variants\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_h704/k979b_out.txt",
+     "pattern": "n_variants\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "match_gamma_W",
+    "main": {
+     "path": "notes/research/op1_gammaw_h704/k979_out.txt",
+     "pattern": "match_gamma_W\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_h704/k979b_out.txt",
+     "pattern": "match_gamma_W\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "base_root",
+    "main": {
+     "path": "notes/research/op1_gammaw_h704/k979_out.txt",
+     "pattern": "base_root\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_h704/k979b_out.txt",
+     "pattern": "base_root\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "root_a05_f20_gsqrt",
+    "main": {
+     "path": "notes/research/op1_gammaw_h704/k979_out.txt",
+     "pattern": "root_a0\\.5_f2\\.0_gsqrt\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_h704/k979b_out.txt",
+     "pattern": "base_root\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_gammaw_h704/Ergebnis_H704_GammaW.md": null,
+    "notes/research/op1_gammaw_h704/k979_daten.json": null,
+    "notes/research/op1_gammaw_h704/k979_h704_gammaw.py": null,
+    "notes/research/op1_gammaw_h704/k979_out.txt": null,
+    "notes/research/op1_gammaw_h704/k979b_daten.json": null,
+    "notes/research/op1_gammaw_h704/k979b_gegenprobe.py": null,
+    "notes/research/op1_gammaw_h704/k979b_out.txt": null,
+    "notes/research/op1_gammaw_h704/vergleich979.json": null,
+    "notes/research/op1_gammaw_h704/Vorab_H704_GammaW_Quelle.md": "7299534a"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
