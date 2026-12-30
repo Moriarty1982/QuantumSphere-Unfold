@@ -1,0 +1,152 @@
+{
+ "id": "htest_h699",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H699",
+  "files": [
+   {
+    "path": "notes/research/op1_invarianz_h699/Ergebnis_H699_Invarianz.md",
+    "role": "ergebnis",
+    "sha256": "8503da06027cd25eecd67bb224e0bd2975d6b83f5e7a6608b7a97077aac003e9"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/k974_daten.json",
+    "role": "output",
+    "sha256": "cc2dcc9de2d2f3fbe3f250cfb63495dd10977a36e23f3217050f9e63687f0bc8"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/k974_h699_invarianz.py",
+    "role": "script",
+    "sha256": "6cbcd6b61d9bf392e2cc78a94bbc966376b397a6bc9ffe63b2cfd1b7292a47cc"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/k974_out.txt",
+    "role": "output",
+    "sha256": "b703d4ebeafa3a65dbf330a7b627c8edd72277cbc153ba696760c12cbeb5c7e9"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/k974b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "2a9831f45540964f89b52218c0549af8a938d5e771b9ee206077bc1ffa347110"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/k974b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "7a72c9b6f4a3e2bb08cdbe3961ba7f89e3d272331c1d32a3392d17947e1e5472"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/k974b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "eb970c573393800c890fcac03765a397c2c1d4b1a5a5a7b32a953b0b0cc12b1b"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/vergleich974.json",
+    "role": "output",
+    "sha256": "7d18325d25f394df00b25a242c009c0d394bcd2a39e1ec7c8e0b91e688238ba1"
+   },
+   {
+    "path": "notes/research/op1_invarianz_h699/Vorab_H699_Invarianz.md",
+    "role": "vorab",
+    "sha256": "06d6a6e1b507abd0b8eed3791cfea97253aaafd2c7ce78a8535e82ea9b1904e7"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_invarianz_h699/k974_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_invarianz_h699/k974b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hits_z2",
+    "main": {
+     "path": "notes/research/op1_invarianz_h699/k974_out.txt",
+     "pattern": "n_hits_z2\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_invarianz_h699/k974b_out.txt",
+     "pattern": "n_hits_z2\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hits_scalar",
+    "main": {
+     "path": "notes/research/op1_invarianz_h699/k974_out.txt",
+     "pattern": "n_hits_scalar\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_invarianz_h699/k974b_out.txt",
+     "pattern": "n_hits_scalar\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "six_phi_unique_scalar_hit",
+    "main": {
+     "path": "notes/research/op1_invarianz_h699/k974_out.txt",
+     "pattern": "six_phi_unique_scalar_hit\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_invarianz_h699/k974b_out.txt",
+     "pattern": "six_phi_unique_scalar_hit\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_6Z3",
+    "main": {
+     "path": "notes/research/op1_invarianz_h699/k974_out.txt",
+     "pattern": "z = \\+?([0-9.]+), skalar-kodiert: True"
+    },
+    "cross": {
+     "path": "notes/research/op1_invarianz_h699/k974b_out.txt",
+     "pattern": "z_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "beta_absdiff",
+    "main": {
+     "path": "notes/research/op1_invarianz_h699/k974_out.txt",
+     "pattern": "\\|d\\| = ([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_invarianz_h699/k974b_out.txt",
+     "pattern": "beta_absdiff\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_invarianz_h699/Ergebnis_H699_Invarianz.md": null,
+    "notes/research/op1_invarianz_h699/k974_daten.json": null,
+    "notes/research/op1_invarianz_h699/k974_h699_invarianz.py": null,
+    "notes/research/op1_invarianz_h699/k974_out.txt": null,
+    "notes/research/op1_invarianz_h699/k974b_daten.json": null,
+    "notes/research/op1_invarianz_h699/k974b_gegenprobe.py": null,
+    "notes/research/op1_invarianz_h699/k974b_out.txt": null,
+    "notes/research/op1_invarianz_h699/vergleich974.json": null,
+    "notes/research/op1_invarianz_h699/Vorab_H699_Invarianz.md": "cb79fc7c"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

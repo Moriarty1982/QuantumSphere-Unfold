@@ -1,0 +1,44 @@
+[
+  {
+    "name": "K0_pass",
+    "main": { "path": "k974_out.txt", "pattern": "K0_pass\\s*=\\s*([0-9]+)" },
+    "cross": { "path": "k974b_out.txt", "pattern": "K0_pass\\s*=\\s*([0-9]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "n_hits_z2",
+    "main": { "path": "k974_out.txt", "pattern": "n_hits_z2\\s*=\\s*([0-9]+)" },
+    "cross": { "path": "k974b_out.txt", "pattern": "n_hits_z2\\s*=\\s*([0-9]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "n_hits_scalar",
+    "main": { "path": "k974_out.txt", "pattern": "n_hits_scalar\\s*=\\s*([0-9]+)" },
+    "cross": { "path": "k974b_out.txt", "pattern": "n_hits_scalar\\s*=\\s*([0-9]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "six_phi_unique_scalar_hit",
+    "main": { "path": "k974_out.txt", "pattern": "six_phi_unique_scalar_hit\\s*=\\s*([0-9]+)" },
+    "cross": { "path": "k974b_out.txt", "pattern": "six_phi_unique_scalar_hit\\s*=\\s*([0-9]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "z_6Z3",
+    "main": { "path": "k974_out.txt", "pattern": "z = \\+?([0-9.]+), skalar-kodiert: True" },
+    "cross": { "path": "k974b_out.txt", "pattern": "z_6Z3\\s*=\\s*([0-9.]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "beta_absdiff",
+    "main": { "path": "k974_out.txt", "pattern": "\\|d\\| = ([0-9.e+-]+)" },
+    "cross": { "path": "k974b_out.txt", "pattern": "beta_absdiff\\s*=\\s*([0-9.]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  }
+]
