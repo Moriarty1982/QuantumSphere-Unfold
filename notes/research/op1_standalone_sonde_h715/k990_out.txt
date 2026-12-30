@@ -1,0 +1,84 @@
+== K0: Register-Reproduktion ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  classes_14_3_3: True
+  load_bearing_7: True
+  beta_sym_token: True
+  Klassen: {'set': 14, 'measured': 3, 'derived': 3, 'derived (under S6, S8, B4)': 1}; LB: 7
+  K0_pass = 1
+
+== H715a: Zeilen-Identifikation (model_state set-Zeilen 2-14) ==
+  set-Zeilen gesamt: 14; standalone (2-14): 13; identifiziert: 13/13
+    r2_betawerte: kind=computed from the postulate | beta_sym=0.5494056410, gamma_L=1.8646997646, gamma_M=gamma_BI=0.2375330
+    r3_J_K23: kind=postulate | equal standing of the frames J, hence K=2/3
+    r4_brannen: kind=setting | Brannen form in both lepton sectors, H99 sector assignment
+    r5_nhat: kind=setting | N-hat real in the Re sector
+    r6_einfeld: kind=setting | one-field form of the mixing; circulant sector, tree level
+    r7_ganti: kind=setting | theta_12 correction only from the plane G_anti (purely Z_3-charged, antisymmetric)
+    r8_woerterbuch: kind=setting | dictionary copy k <-> edge opposite site k
+    r9_kopie: kind=setting | copy = generation
+    r10_anteil: kind=setting | share 2/3: masses see the overlap o_k, currents the share c_k=(2/3)o_k
+    r11_signbit: kind=setting (S-A-hat), read off  | sign bit: orientation of the copy currents relative to the Brannen phase of the Im sector;
+    r12_konventionF: kind=convention of the author | axis of Convention F (left open in r70.2)
+    r13_platzhalter: kind=settings / placeholders | placeholders CT-001, CT-002 (H102), CT-004 (H15, H46, H96); setting S1 (H125); setting V1 
+    r14_seedliste: kind=bookkeeping, not a register  | seed list (6 numbers, 1 bit, 8 structural settings)
+
+== H715b: Status-Scan (703 Quellen) ==
+  r2_betawerte: Treffer=5 Nebenfund=12 Status=hergeleitet (H319, Token 'folgt', d=91)
+  r3_J_K23: Treffer=38 Nebenfund=38 Status=entlastet (H714, Token 'extern bestätigt', d=8)
+  r4_brannen: Treffer=27 Nebenfund=69 Status=bleibt_gesetzt (H669, Token 'Postulat', d=13)
+  r5_nhat: Treffer=40 Nebenfund=81 Status=bleibt_gesetzt (H669, Token 'Postulat', d=49)
+  r6_einfeld: Treffer=24 Nebenfund=61 Status=bleibt_gesetzt (H669, Token 'Postulat', d=73)
+  r7_ganti: Treffer=10 Nebenfund=39 Status=widerlegt (H500, Token 'widerlegt', d=18)
+  r8_woerterbuch: Treffer=65 Nebenfund=154 Status=bleibt_gesetzt (H592, Token 'gesetzt', d=45)
+  r9_kopie: Treffer=13 Nebenfund=19 Status=bleibt_gesetzt (H640, Token 'gesetzt', d=35)
+  r10_anteil: Treffer=0 Nebenfund=5 Status=unverändert
+  r11_signbit: Treffer=4 Nebenfund=27 Status=hergeleitet (H411, Token 'hergeleitet', d=35)
+  r12_konventionF: Treffer=0 Nebenfund=6 Status=unverändert
+  r13_platzhalter: Treffer=0 Nebenfund=13 Status=unverändert
+  r14_seedliste: Treffer=587 Nebenfund=432 Status=bleibt_gesetzt (H693, Token 'Setzungen', d=38)
+  Nebenfund-Regel (H715d iv): Status-Token jenseits der Distanz-Schranke oder mit
+  Satzgrenze zwischen Schluessel und Token werden berichtet, nicht klassifiziert.
+
+== H715d(iv): Nebenfund-Beurteilung (3 dokumentierte Ueberschreibungen) ==
+  r2_betawerte: hergeleitet -> unverändert (Nebenfund: Token 'folgt' (H319) gehoert zum Flussverlauf nach M, nicht zur Beta-Werte-Zeile; die Zeile bleibt ...)
+  r7_ganti: widerlegt -> bleibt_gesetzt (H500 K4(b) sagt explizit 'z3-charged-perturbation ... ist gesetzt' (H246-Bilanz) und 'Herleitung aus der Feldg...)
+  r11_signbit: hergeleitet -> unverändert (Nebenfund: Token 'hergeleitet' (H411, Zeile 63) gehoert zur Achse e8 (H409); das Vorzeichenbit bleibt dort 'ue...)
+
+== H715c: Konsolidierung ==
+  r14_seedliste: nach Register-kind als bookkeeping klassifiziert (kein physikalischer Status)
+  Status-Verteilung: {'unverändert': 5, 'entlastet': 1, 'bleibt_gesetzt': 6, 'bookkeeping': 1}
+  entlastet: 1 ['r3_J_K23']
+  hergeleitet: 0 []
+  widerlegt: 0 []
+  bleibt gesetzt: 6 ['r4_brannen', 'r5_nhat', 'r6_einfeld', 'r7_ganti', 'r8_woerterbuch', 'r9_kopie']
+  unverändert: 5 ['r2_betawerte', 'r10_anteil', 'r11_signbit', 'r12_konventionF', 'r13_platzhalter']
+  Standalone-Restdefekt v2 (ohne Entlastung/Herkunft/Widerlegung): 11 von 13
+  Gesamt-Inventar OP1: 7 beta-LB (H692; 2 extern entlastet, H708) + 13 standalone (diese Runde) + 4 Massen-LB (H714)
+
+== H715d: negative Kontrolle ==
+  Zeilen ohne Klassifikation: 0; Status ohne Zitat: 0
+  Bookkeeping-Zeile korrekt: True
+  H96-Anteil in r13 (CT-004): datenblockiert — H96-Ausloeser nicht gefeuert (DR3 nicht erschienen, Websuche 30.12.2026)
+
+== key values ==
+K0_pass = 1.0000000000
+n_set_rows = 14.0000000000
+n_standalone = 13.0000000000
+n_identified = 13.0000000000
+n_classified = 13.0000000000
+n_entlastet = 1.0000000000
+n_hergeleitet = 0.0000000000
+n_widerlegt = 0.0000000000
+n_bleibt_gesetzt = 6.0000000000
+n_unveraendert = 5.0000000000
+n_bookkeeping = 1.0000000000
+standalone_restdefekt_v2 = 11.0000000000
+n_status_with_quote = 10.0000000000
+n_sources = 703.0000000000
+n_unclassified = 0.0000000000
+n_no_quote = 0.0000000000
+n_load_bearing = 7.0000000000
+n_nebenfund = 956.0000000000

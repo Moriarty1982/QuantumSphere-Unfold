@@ -1,0 +1,251 @@
+{
+  "K0": {
+    "entries_27": true,
+    "blocks_15": true,
+    "model_state_21": true,
+    "set_items_44": true,
+    "classes_14_3_3": true,
+    "load_bearing_7": true,
+    "beta_sym_token": true
+  },
+  "K0_pass": true,
+  "rows": {
+    "r2_betawerte": {
+      "input": "beta_sym=0.5494056410, gamma_L=1.8646997646, gamma_M=gamma_BI=0.2375330",
+      "kind": "computed from the postulate"
+    },
+    "r3_J_K23": {
+      "input": "equal standing of the frames J, hence K=2/3",
+      "kind": "postulate"
+    },
+    "r4_brannen": {
+      "input": "Brannen form in both lepton sectors, H99 sector assignment",
+      "kind": "setting"
+    },
+    "r5_nhat": {
+      "input": "N-hat real in the Re sector",
+      "kind": "setting"
+    },
+    "r6_einfeld": {
+      "input": "one-field form of the mixing; circulant sector, tree level",
+      "kind": "setting"
+    },
+    "r7_ganti": {
+      "input": "theta_12 correction only from the plane G_anti (purely Z_3-charged, antisymmetric)",
+      "kind": "setting"
+    },
+    "r8_woerterbuch": {
+      "input": "dictionary copy k <-> edge opposite site k",
+      "kind": "setting"
+    },
+    "r9_kopie": {
+      "input": "copy = generation",
+      "kind": "setting"
+    },
+    "r10_anteil": {
+      "input": "share 2/3: masses see the overlap o_k, currents the share c_k=(2/3)o_k",
+      "kind": "setting"
+    },
+    "r11_signbit": {
+      "input": "sign bit: orientation of the copy currents relative to the Brannen phase of the Im sector; setting S-A-hat: A-hat = sign<kappa,(F0 F1)F2> = +1 (copy product along the kernel)",
+      "kind": "setting (S-A-hat), read off after the fact"
+    },
+    "r12_konventionF": {
+      "input": "axis of Convention F (left open in r70.2)",
+      "kind": "convention of the author"
+    },
+    "r13_platzhalter": {
+      "input": "placeholders CT-001, CT-002 (H102), CT-004 (H15, H46, H96); setting S1 (H125); setting V1 (H105)",
+      "kind": "settings / placeholders"
+    },
+    "r14_seedliste": {
+      "input": "seed list (6 numbers, 1 bit, 8 structural settings)",
+      "kind": "bookkeeping, not a register input"
+    }
+  },
+  "status": {
+    "r2_betawerte": {
+      "status": "unverändert",
+      "evidenz": {
+        "h": 319,
+        "quelle": "notes\\research\\hilbert_shift_felder_2026_11_24\\beta_grenzfaelle_h319\\Ergebnis_H319_Beta_Grenzfaelle.md",
+        "status": "hergeleitet",
+        "token": "folgt",
+        "dist": 91,
+        "quote": "stoßungspunkt. Mit c/a = −(1+β²)/(2β) = −1/0,8440 = −1,184777 sind das genau M und T. Der Fluss läuft   dann von R, von P und von knapp unter T nach M (t(60) = 0,5494056410), von jenseits T über den Gegenpol und die negative Seite ebenfalls   nach M (folgt aus den zwei festen Pun"
+      },
+      "n_hits": 5,
+      "mech_status": "hergeleitet",
+      "override_grund": "Nebenfund: Token 'folgt' (H319) gehoert zum Flussverlauf nach M, nicht zur Beta-Werte-Zeile; die Zeile bleibt 'computed from the postulate' (Register), ihre J-Komponente ist extern entlastet (H708/H714, Lesart)"
+    },
+    "r3_J_K23": {
+      "status": "entlastet",
+      "evidenz": {
+        "h": 714,
+        "quelle": "notes\\research\\op1_restdefekt_graph_v2_h714\\Ergebnis_H714_Restdefekt_Graph_v2.md",
+        "status": "entlastet",
+        "token": "extern bestätigt",
+        "dist": 8,
+        "quote": "6e-4, H703; H711 benennt das isoliert verbleibende Setzungsstück d3/P8, π/12 ist Im-Baum verwurzelt, H547), **koide_wurzel** (semi-zirkulär dokumentiert, H709; K = 2/3 extern bestätigt, H708), **doppel_anker_krit** (0,1-Konvention, H710, Margin γ_W 0,314σ explizit berichtet), **s"
+      },
+      "n_hits": 38
+    },
+    "r4_brannen": {
+      "status": "bleibt_gesetzt",
+      "evidenz": {
+        "h": 669,
+        "quelle": "notes\\research\\op1_restdefekt_h669\\Ergebnis_H669_OP1_Restdefekt.md",
+        "status": "bleibt_gesetzt",
+        "token": "Postulat",
+        "dist": 13,
+        "quote": " | erfüllt | | d | Frames {M, Horizon} | deklariert | erfüllt |  Python 8 PASS, 0 FAIL.  ## Restdefekt-Liste (die 13 standalone-Setzungen)  K=2/3 (Postulat J), Brannen-Form + H99-Sektorzuordnung, N-hat real (Re-Sektor), one-field mixing + circulant/tree-level, theta_12-Korrektur "
+      },
+      "n_hits": 27
+    },
+    "r5_nhat": {
+      "status": "bleibt_gesetzt",
+      "evidenz": {
+        "h": 669,
+        "quelle": "notes\\research\\op1_restdefekt_h669\\Ergebnis_H669_OP1_Restdefekt.md",
+        "status": "bleibt_gesetzt",
+        "token": "Postulat",
+        "dist": 49,
+        "quote": "n} | deklariert | erfüllt |  Python 8 PASS, 0 FAIL.  ## Restdefekt-Liste (die 13 standalone-Setzungen)  K=2/3 (Postulat J), Brannen-Form + H99-Sektorzuordnung, N-hat real (Re-Sektor), one-field mixing + circulant/tree-level, theta_12-Korrektur nur aus G_anti, Wörterbuch copy↔edge"
+      },
+      "n_hits": 40
+    },
+    "r6_einfeld": {
+      "status": "bleibt_gesetzt",
+      "evidenz": {
+        "h": 669,
+        "quelle": "notes\\research\\op1_restdefekt_h669\\Ergebnis_H669_OP1_Restdefekt.md",
+        "status": "bleibt_gesetzt",
+        "token": "Postulat",
+        "dist": 73,
+        "quote": "t |  Python 8 PASS, 0 FAIL.  ## Restdefekt-Liste (die 13 standalone-Setzungen)  K=2/3 (Postulat J), Brannen-Form + H99-Sektorzuordnung, N-hat real (Re-Sektor), one-field mixing + circulant/tree-level, theta_12-Korrektur nur aus G_anti, Wörterbuch copy↔edge, copy=generation, share"
+      },
+      "n_hits": 24
+    },
+    "r7_ganti": {
+      "status": "bleibt_gesetzt",
+      "evidenz": {
+        "h": 500,
+        "quelle": "notes\\research\\hilbert_shift_felder_2026_11_24\\additive_kopplung_h500\\Ergebnis_H500.md",
+        "status": "widerlegt",
+        "token": "widerlegt",
+        "dist": 18,
+        "quote": " der Setzungen, Abschnitt 5, Nr. 1) ist gesetzt; H253 (Zeile 37) hat die Kommutator-Wirkung V = ‖[M_e, M_ν]‖² als einzigen Wirkungskandidaten widerlegt (Anteil G_anti 0,81); H264 (Zeilen 27, 33): „Herleitung aus der Feldgleichung fehlt“. (c) M auf der Bahn von C₀: Lesart (L) aus "
+      },
+      "n_hits": 10,
+      "mech_status": "widerlegt",
+      "override_grund": "H500 K4(b) sagt explizit 'z3-charged-perturbation ... ist gesetzt' (H246-Bilanz) und 'Herleitung aus der Feldgleichung fehlt' (H264); das 'widerlegt' (d=18) gehoert zum Kommutator-Kandidaten H253, nicht zur Zeile"
+    },
+    "r8_woerterbuch": {
+      "status": "bleibt_gesetzt",
+      "evidenz": {
+        "h": 592,
+        "quelle": "notes\\research\\hc_potential_stelle_h592\\Ergebnis_H592_HC_Potential_Stelle.md",
+        "status": "bleibt_gesetzt",
+        "token": "gesetzt",
+        "dist": 45,
+        "quote": "oden, und das steht im Bestand nur als gesetzte Lesart der T-Mode (H77 Lesart B).   „Rang 1“ aus H562 wandert von „gesetzt“ zu „aus dem HC-Potential, falls das Wörterbuch (a, b) ↔ (q_M, q_T) samt Vorzeichen gesetzt wird“. - **Nichts rückwärts bestimmt.** Die Erwartung der Vorab-N"
+      },
+      "n_hits": 65
+    },
+    "r9_kopie": {
+      "status": "bleibt_gesetzt",
+      "evidenz": {
+        "h": 640,
+        "quelle": "notes\\research\\kopien_turm_sorten_h640\\Ergebnis_H640_Kopien_Turm_Sorten.md",
+        "status": "bleibt_gesetzt",
+        "token": "gesetzt",
+        "dist": 35,
+        "quote": "e Schaltung). Freier Arbeitsspeicher vor den Läufen geprüft (15 GB).  ## Seed-Liste  Unverändert: 6 Zahlen, 1 Bit, 8 Setzungen. Kein Eintrag konnte fallen; P3 (Kopie = Generation) und B4 bleiben gesetzt. Register v5.16.0 unverändert, OP1 bis OP5 offen.  ## Mögliche Folgetests  - "
+      },
+      "n_hits": 13
+    },
+    "r10_anteil": {
+      "status": "unverändert",
+      "evidenz": null,
+      "n_hits": 0
+    },
+    "r11_signbit": {
+      "status": "unverändert",
+      "evidenz": {
+        "h": 411,
+        "quelle": "notes\\research\\hilbert_shift_felder_2026_11_24\\lepton_im_kern_h411\\Ergebnis_H411.md",
+        "status": "hergeleitet",
+        "token": "hergeleitet",
+        "dist": 35,
+        "quote": "*H408:** Kopientreue Ladung mit G unverträglich (Erkundung). - **H409 (trägt teilweise):** Achse e₈ aus der Ladungserhaltung hergeleitet; übrig Typ L/R und ein Vorzeichenbit. - **H410 (trägt teilweise):** Typ L aus S6 hergeleitet; das Bit wird physikalisch: Welche Teilchenart lie"
+      },
+      "n_hits": 4,
+      "mech_status": "hergeleitet",
+      "override_grund": "Nebenfund: Token 'hergeleitet' (H411, Zeile 63) gehoert zur Achse e8 (H409); das Vorzeichenbit bleibt dort 'uebrig'; kein Statuswechsel der S-A-Zeile gefunden"
+    },
+    "r12_konventionF": {
+      "status": "unverändert",
+      "evidenz": null,
+      "n_hits": 0
+    },
+    "r13_platzhalter": {
+      "status": "unverändert",
+      "evidenz": null,
+      "n_hits": 0
+    },
+    "r14_seedliste": {
+      "status": "bookkeeping",
+      "evidenz": {
+        "h": 693,
+        "quelle": "notes\\research\\op1_global_h693\\Ergebnis_H693_OP1_Global.md",
+        "status": "bleibt_gesetzt",
+        "token": "Setzungen",
+        "dist": 38,
+        "quote": "l-Postulat, γ_M, γ_BI, K=2/3 postulate J, postulate J, H46 ε=artanh β_sym, |U_e2|²=β_sym²) + 13 standalone set (v5-r184) sind keine aus dem Bestand herleitbar. Seed-Liste gleich (6 Zahlen, 1 Bit, 8 Setzungen); Register v5.16.0 unverändert; nichts veröffentlicht. Nächste Frage nur"
+      },
+      "n_hits": 587
+    }
+  },
+  "verteilung": {
+    "unverändert": 5,
+    "entlastet": 1,
+    "bleibt_gesetzt": 6,
+    "bookkeeping": 1
+  },
+  "relieved": [
+    "r3_J_K23"
+  ],
+  "derived": [],
+  "refuted": [],
+  "stays": [
+    "r4_brannen",
+    "r5_nhat",
+    "r6_einfeld",
+    "r7_ganti",
+    "r8_woerterbuch",
+    "r9_kopie"
+  ],
+  "unchanged": [
+    "r2_betawerte",
+    "r10_anteil",
+    "r11_signbit",
+    "r12_konventionF",
+    "r13_platzhalter"
+  ],
+  "standalone_restdefekt_v2": 11,
+  "nebenfund": {
+    "r2_betawerte": 12,
+    "r3_J_K23": 38,
+    "r4_brannen": 69,
+    "r5_nhat": 81,
+    "r6_einfeld": 61,
+    "r7_ganti": 39,
+    "r8_woerterbuch": 154,
+    "r9_kopie": 19,
+    "r10_anteil": 5,
+    "r11_signbit": 27,
+    "r12_konventionF": 6,
+    "r13_platzhalter": 13,
+    "r14_seedliste": 432
+  }
+}
