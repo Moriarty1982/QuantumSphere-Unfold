@@ -1,0 +1,173 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "f55b5b14cce61bcaf69fffdb51515a684825b33de810583d83d469945ed3fb6fa2e925080ea3d5c31c372ab8bbfd40b5c75ca92fc39b9e411645c76d579a80ac",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H704",
+  "files": [
+   {
+    "path": "notes/research/op1_gammaw_h704/Ergebnis_H704_GammaW.md",
+    "role": "ergebnis",
+    "sha256": "9b2b6a3a4b74cd1a8d16681bfc4a80c78ee30a1590e5c01718a724d8da033975",
+    "found": "9b2b6a3a4b74cd1a8d16681bfc4a80c78ee30a1590e5c01718a724d8da033975"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979_daten.json",
+    "role": "output",
+    "sha256": "bf6278ce80407ffd8623bea025c55da5336e0d2014a5e4e8bc09986d3600775d",
+    "found": "bf6278ce80407ffd8623bea025c55da5336e0d2014a5e4e8bc09986d3600775d"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979_h704_gammaw.py",
+    "role": "script",
+    "sha256": "902f04595ffa3137470c7fc5826e8aeace3a00581350f94cce4ff2a8ec608964",
+    "found": "902f04595ffa3137470c7fc5826e8aeace3a00581350f94cce4ff2a8ec608964"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979_out.txt",
+    "role": "output",
+    "sha256": "8a419db8ffdb9f5c3a0fdb1ca3b56931bf2e4c543a8160418d4ab51b1abafede",
+    "found": "8a419db8ffdb9f5c3a0fdb1ca3b56931bf2e4c543a8160418d4ab51b1abafede"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "4828e97edc1c24eb4cabcfc46c8eacaf08cd7728c95d9131d00e6045feb6df4e",
+    "found": "4828e97edc1c24eb4cabcfc46c8eacaf08cd7728c95d9131d00e6045feb6df4e"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "0529994b937e5a9a15d013fd0b89f0ae189228fb227cbac44721a7ae336e3440",
+    "found": "0529994b937e5a9a15d013fd0b89f0ae189228fb227cbac44721a7ae336e3440"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/k979b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "1795299ac06ded106fad3ab6c6e5b8d68075c7df8aa1115a3c4c3cb0763d837d",
+    "found": "1795299ac06ded106fad3ab6c6e5b8d68075c7df8aa1115a3c4c3cb0763d837d"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/vergleich979.json",
+    "role": "output",
+    "sha256": "d42fe89820a2595dccd0f308b9cf65fcd2efca815ec5754441860a2b0d5acdf7",
+    "found": "d42fe89820a2595dccd0f308b9cf65fcd2efca815ec5754441860a2b0d5acdf7"
+   },
+   {
+    "path": "notes/research/op1_gammaw_h704/Vorab_H704_GammaW_Quelle.md",
+    "role": "vorab",
+    "sha256": "b5b2cbadeda5fafa7227b9847e480a1cd4a46c66f18713fa8d19b4f97cf0a730",
+    "found": "b5b2cbadeda5fafa7227b9847e480a1cd4a46c66f18713fa8d19b4f97cf0a730"
+   }
+  ],
+  "verdict": {
+   "line": "29.12.2026. Vorab VorabH704GammaWQuelle.md (Commit 7299534a, vor der Rechnung). Skript k979h704gammaw.py (k979out.txt, k979daten.json); Gegenprobe k979bgegenprobe.py (mpmath 50) (k979bout.txt, k979bdaten.json); vergleich979.json 5/5. Status: H704a — Urteil: widerlegt (keine strukturelle Erklärung): In 8 Varianten der Zählgleichung (Gitter-Start a ∈ {0, ½}, Normierung f ∈ {1, 2}, Exponent g ∈ {√{j(j+1)}, j}) liegt keine Wurzel bei γW = 0,2374758275 (Match-Schwelle 5e-8): die Basis-Variante reproduziert γZ = 0,2375329580 (zv = −2,8e-10), die einzige weitere Wurzel in [0.2, 0.3] ist 0,2206356 (a=½, f=1, g=j). An γW bleibt zv in allen Varianten ≥ 4,7e-4 im Betrag. γW ist damit kein Zählwert einer Variante, sondern bleibt ein freier Wandwert neben 6φ (H698). OP1 bleibt offen; Seed-Liste 6/1/8, Register v5.16.0 unverändert.",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_gammaw_h704/Ergebnis_H704_GammaW.md",
+   "blind": "partial",
+   "not_blind": [
+    "H694–H703 lagen vor (H698: γ_W Wandwert",
+    "zv = 4",
+    "72e-4",
+    "keine Kodierung in 13 Kandidaten; H700–H703: Spaltung von Zählseite gezwungen",
+    "Massenseite weich)",
+    "Autor: „weiter“ — strukturelle Quelle von γ_W testen"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_variants",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "8",
+    "cross": "8",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "match_gamma_W",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "base_root",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.237532957966",
+    "cross": "0.237532957966",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "root_a05_f20_gsqrt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.237532957966",
+    "cross": "0.237532957966",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_gammaw_h704/Ergebnis_H704_GammaW.md": null,
+    "notes/research/op1_gammaw_h704/k979_daten.json": null,
+    "notes/research/op1_gammaw_h704/k979_h704_gammaw.py": null,
+    "notes/research/op1_gammaw_h704/k979_out.txt": null,
+    "notes/research/op1_gammaw_h704/k979b_daten.json": null,
+    "notes/research/op1_gammaw_h704/k979b_gegenprobe.py": null,
+    "notes/research/op1_gammaw_h704/k979b_out.txt": null,
+    "notes/research/op1_gammaw_h704/vergleich979.json": null,
+    "notes/research/op1_gammaw_h704/Vorab_H704_GammaW_Quelle.md": "7299534a"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "cf0cacd62e807bcb6bd8801f858291afd668ae37eba4780936a7f8f73dd68cd108768d20b8e0bde4a3edc105863da7d8fd8b4862c1fedce76a8681e6e55be44b"
+}

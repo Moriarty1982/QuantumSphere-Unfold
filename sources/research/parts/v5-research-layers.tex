@@ -26280,3 +26280,53 @@ Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookke
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r218 Source-Only: gamma\_W is not the counting root of any rule variant — no structural explanation in the family (H704)}
+\addcontentsline{toc}{section}{v5-r218 Source-Only: gamma\_W unexplained as variant root (H704)}
+\label{sec:v5-r218-gammaw}
+
+\paragraph{Purpose.}
+After v5-r217 (H703: mass side adjustable; split forced by the counting side alone), clarify the status of the wall value
+\(\gamma_W=0.2374758275\) (H698: no coding, counting violation \(4.72\cdot10^{-4}\)): is it the counting root of a variant of the
+counting equation (different lattice start, normalization or exponent)? No new data enter, no register row moves and no
+seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r218 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r218.1: H704 variant-root scan (k979)}
+\label{subsec:v5-r218-h704}
+
+\paragraph{Test H704 / v5-r218.1 (k979; folder \texttt{notes/research/op1\_gammaw\_h704/}; advance note commit 7299534a before the scan; 29 December 2026). Partly blind: H694–H703 were on hand.}
+8 variants of \(\mathrm{zv}_{var}(\gamma)=f\sum_{k=0}^{3998} e^{-2\pi\gamma g(a+k/2)}-1\) with \(a\in\{0,\frac12\}\), \(f\in\{1,2\}\),
+\(g\in\{\sqrt{j(j+1)}, j\}\). Base variant (\(a=\frac12, f=2, g=\sqrt{\cdot}\)) reproduces the root \(\gamma_Z=0.2375329580\)
+(\(\mathrm{zv}=-2.8\cdot10^{-10}\)); the only other root in \([0.2,0.3]\) is \(0.2206356\) (\(a=\frac12, f=1, g=j\)).
+No variant has a root within \(5\cdot10^{-8}\) of \(\gamma_W\); \(\mathrm{zv}(\gamma_W)\) stays \(\ge 4.7\cdot10^{-4}\) in all variants.
+\emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) reproduces \(\beta_{\rm sym}^{\rm voll}\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: 0 matches — \(\gamma_W\) is not the counting root of any variant; it remains a free wall value next to \(6\varphi\). Verdict widerlegt (no structural explanation in the family).}
+
+\subsection*{v5-r218.2: Controls}
+\label{subsec:v5-r218-controls}
+
+k979 (Python float) with cross-check k979b (mpmath, 50 digits): vergleich979.json 5/5 within tolerance.
+QAM receipt: H704 receipt \texttt{cf0cacd62e807bcb} (record \texttt{DC80BA9A}), status \texttt{continue}.
+
+\subsection*{v5-r218.3: What follows and what does not}
+\label{subsec:v5-r218-follows}
+
+\(\gamma_W\) is neither coded by bestand quantities (H698) nor the counting root of a nearby rule variant (H704): it stays a set
+wall value \(1.2\cdot10^{-5}\) next to \(6\varphi\), violating the counting equation and less precise on the mass side
+(\(z=0.75\) vs \(0.43\)). OP1 stays open; residual defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit,
+8 settings), register v5.16.0 unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open
+problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
