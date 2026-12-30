@@ -1,0 +1,68 @@
+\clearpage
+\section*{v5-r230 Source-Only: provenance of the mass-channel value traced to the PDG masses — 6 phi is a sixfold defined quantity extracted without gamma (z = +0.445 vs H158d), the binding gamma = 6 phi is exactly d3/P8, and the branch choice c is a new open edge (H716)}
+\addcontentsline{toc}{section}{v5-r230 Source-Only: phi provenance audit (H716)}
+\label{sec:v5-r230-phi-provenienz}
+
+\paragraph{Purpose.}
+After the row-by-row inventory (H714 mass side, H715 standalone rows) one measured value carries the mass channel:
+\(\varphi=0.0395773\), ``the one measured number of the lepton picture''. This round traces its provenance to the last
+edge: where exactly does the channel value \(6\varphi\) come from, and where does the set-piece d3/P8 sit — in the
+value or only in the binding? No new data enter, no register row moves, no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r230 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r230.1: H716 phi provenance audit (k991)}
+\label{subsec:v5-r230-h716}
+
+\paragraph{Test H716 / v5-r230.1 (k991; folder \texttt{notes/research/op1\_phi\_provenienz\_h716/}; advance note commit b23d2ffc before the audit; 30 December 2026). Partly blind: the register phi row, k525 lines 29/50/61, H158d, H168, H547 and H711 were on hand; blind were the full evidence balance and the numeric chain.}
+Register reproduction exact (27/15/21, classes 14/3/3/1, 44 set-items, 7 load-bearing; the phi row is one of the 3
+measured rows, with its negative controls quoted: not fixed by kernel phase sums, H290--H294). Numeric chain:
+\(\delta_e=\pi/12-\varphi=0.2222220471\) lies \(+0.445\sigma\) from H158d \(\delta_{exp}=0.2222217\pm7.8\cdot10^{-7}\);
+\(6\varphi=0.2374640442\); \(\gamma_{H102}=2(\pi/4-3\delta_e)=0.2374640442\), difference exactly 0 — the H102 flux
+relation is algebraically identical to \(\gamma=6\varphi\); the arc value \(0.2374638\) is exactly \(6\cdot Z_3\) at 7
+decimals (rounding difference \(2.44\cdot10^{-7}\), inside the H706 c-window). 11/11 sources resolved with quotes
+(register phi row, k525 lines 29/50/61, H158d, H168a, H168b, the open point of H168, H547, H711, the register Z3
+token). Provenance graph, 10/10 nodes classified: 3 measured (\(m_e,m_\mu\); \(\delta_e\); \(\varphi\)), 3 set
+(Brannen form r4; the binding \(\gamma=6\varphi\), i.e. d3/P8; \(K=2/3\) postulate J, externally relieved H708), 1
+definition (\(x:=\pi/12-\delta_e\), k525 (h)), 3 derived (the \(\pi/12\) branch, H168a symbolic plus H547
+\(J_B\)-invariance of the triples at \(15^\circ+n\cdot30^\circ\), H293; the neutrino cross-check
+\(\delta_\nu=\pi/6-x\), H168b, identity \(10^{-12}\); \(6\varphi\) itself). \textbf{Result: verdict traegt — the value
+\(6\varphi\) is extracted without any recourse to \(\gamma\) (the H168b quote is gamma-free: masses, \(K\), Brannen
+form, \(\pi/12\) branch only); the binding \(\gamma=6\varphi\) is exactly the (s)-content of H102, i.e. the set-piece
+d3/P8; a new open edge appears: the branch choice c (why the charged sector sits at c = 1, H168/H167). A naming
+collision is documented: the register's ``Z3'' is a dictionary (assignment generation to copy t, formerly Z5,
+\(a_0=30^\circ\), bit B4), whereas the arc's ``Z3'' is the value \(\varphi\) — two different objects.}
+
+\subsection*{v5-r230.2: Controls}
+\label{subsec:v5-r230-controls}
+
+k991 (Python float, forward traversal) with cross-check k991b (mpmath 50 digits, reversed traversal, substring quotes):
+vergleich991.json 20/20 within tolerance. Development run disclosed: the first run checked the register's negative
+controls within a \(\pm250\) window of the phi row (too narrow, H290 outside); the check was moved to the full row
+text before the final run — no advance-note criterion changed. QAM receipt: H716 receipt \texttt{b2ac2166c6847d65}
+(record \texttt{D2F6F271}), status \texttt{continue}.
+
+\subsection*{v5-r230.3: What follows and what does not}
+\label{subsec:v5-r230-follows}
+
+The mass-channel value is now traced to the PDG masses edge by edge: \(6\varphi\) is a sixfold defined quantity
+(\(x:=\pi/12-\delta_e\) with the measured Brannen phase \(\delta_e\), \(+0.445\sigma\) against H158d), doubly supported
+by the two-sector cross-check (the same offset x in the charged and the neutral sector, identity \(10^{-12}\)); the
+set-piece d3/P8 sits entirely in the binding \(\gamma=6\varphi\), and the number 6 is the multiple, not part of any
+derivation. The attack surface of issue \#10/\#131 sharpens to two points: d3/P8 (the binding of the counting scalar
+to the lepton-phase angle, H711) and the branch choice c (why the charged sector takes the \(\pi/12\) branch at
+c = 1, H168/H167 — the \(\pi/12\) itself is doubly supported, the choice is not). The naming collision (register Z3
+versus arc Z3) should be kept apart in future rounds. OP1/OP3 stay open; seed list unchanged (6 numbers, 1 bit, 8
+settings), register v5.16.0 unchanged. No new \(\Lambda\) computation (OP5 suspension untouched). Partly blind; no
+person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, audit, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

@@ -1,0 +1,83 @@
+== K0: Register + numerische Kette ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  classes_ok: True
+  load_bearing_7: True
+  phi_row: True
+  z_delta_ok: True
+  binding_identity: True
+  arc_round: True
+  delta_e = 0.2222220471; z(delta_e vs delta_exp) = +0.4450 (sigma 7.8e-07)
+  6*phi = 0.2374640442; gamma_H102 = 2*(pi/4 - 3*delta_e) = 0.2374640442; |diff| = 0.00e+00
+  6*Z3(7 Dezimalen) = 0.2374638; Bogen-Wert 0,2374638; |diff| = 0.00e+00;
+  Rundungsdifferenz voller Wert vs Bogen: 2.44e-07
+  K0_pass = 1
+
+== H716a: Fundstellen (11) ==
+  reg_phi_row: OK (register_v5_16_0.json)
+  k525_z29: OK (Abhaengigkeiten_Modellgroessen.md)
+  k525_z61: OK (Abhaengigkeiten_Modellgroessen.md)
+  k525_z50: OK (Abhaengigkeiten_Modellgroessen.md)
+  h158d: OK (Ergebnis_H158_Albert_Zyklus_und_delta.md)
+  h168a: OK (Ergebnis_H168_Skala_und_Sektoren.md)
+  h168b: OK (Ergebnis_H168_Skala_und_Sektoren.md)
+  h168_coffen: OK (Ergebnis_H168_Skala_und_Sektoren.md)
+  h547_imbaum: OK (Ergebnis_H547_Blattvertauschung_und_Kern_45_Grad.md)
+  h711_versatz: OK (Ergebnis_H711_Winkel.md)
+  reg_z3_kollision: OK (register_v5_16_0.json)
+  aufgeloest: 11/11
+
+== H716b: Provenienz-Graph ==
+  m_e_m_mu: measured | PDG-Polmassen (k525 Eingaben-Tabelle, Zeile 29-Umfeld; H708-Kette)
+  K_2_3: set_extern_entlastet | postulate J (r3, H715); extern besttigt H708, z_K = -0,43
+  brannen_form: set | r4 standalone (H715: bleibt gesetzt)
+  pi12_zweig: derived_symbolisch | H168a c=1-Zweig (symbolisch); H547 J_B-Invarianz 15+n*30; c-Wahl offen (H168)
+  delta_e: measured | Brannen-Phase aus m_e/m_mu bei festem K (H158d: delta_exp = 0,2222217 +/- 7,8e-7)
+  x_def: definition | x := pi/12 - delta_e (k525 (h), H168b)
+  phi_reg: measured | Register-Zeile common rotation angle phi=0.0395773, class measured
+  delta_nu_kreuz: derived_identitaet | delta_nu = pi/6 - x, Differenz 0, Identitaet 1e-12 (H168b)
+  sechs_phi: derived_wert | 6*(Definitionsgroesse); Bogen 0,2374638 = 6*Z3(7 Dezimalen), Rundungsdifferenz dokumentier
+  bindung_gamma: set | gamma = 6*phi = d3/P8 (k525 (s) H102; H711: isoliertes Setzungsstück)
+  Klassifikation: {'measured': 3, 'set_extern_entlastet': 1, 'set': 2, 'derived_symbolisch': 1, 'definition': 1, 'derived_identitaet': 1, 'derived_wert': 1}; klassifiziert 10/10
+
+== H716c: Antwort ==
+  (i) Extraktion ohne gamma: H168b-Fenster enthaelt kein gamma-Token: True
+      (x = 0,0395773407 aus delta_e = pi/12 - x, delta_nu = pi/6 - x; nur Massen, K, Brannen-Form, pi/12-Zweig)
+  (ii) Bindung gamma = 6*phi: k525 (s)-Zitat gefunden: True; H711-Versatz-Zitat: True
+      Algebraische Identitaet: gamma_H102 = 2*(pi/4 - 3*(pi/12 - phi)) = 6*phi (|diff| = 0.00e+00);
+      der (s)-Inhalt von H102 ist allein die Behauptung gamma = 6*phi.
+  (iii) Neue offene Kante: c-Wahl (0/1) — H168-Zitat gefunden: True
+  (iv) Restdefekt-Graph v3 (Kanalwert-Kette): d3/P8 traegt die Bindung; der Wert traegt auf
+       2 internen Sets (Brannen-Form r4; c-Wahl offen), 1 extern entlasteten (K, H708),
+       2 Messgroessen (m_e, m_u), 1 doppelt gestuetzten symbolischen Zweig (pi/12: H168a + H547/H293).
+
+== H716d: negative Kontrolle ==
+  (i) Register-Negativkontrollen (H290/H292/H294) im phi-Zeilen-Zitat: True
+  (ii) Neutrino-Kreuzprobe: H168b-Zitat gefunden: True (Identitaet 1e-12, zwei Sektoren)
+  (iii) numerisch: z(delta_e) = +0.4450 <= 2: True
+  (iv) Namens-Kollision: Register-Z3 (Wörterbuch, a_0 = 30 deg): True;
+       Bogen-Z3 = phi (Skripte): H695-Wortlaut; beide Objekte unterschieden dokumentiert.
+
+== key values ==
+K0_pass = 1.0000000000
+z_delta_e = 0.4449989095
+delta_e_val = 0.2222220471
+six_phi = 0.2374640442
+gamma_h102 = 0.2374640442
+diff_binding = 0.0000000000
+diff_arc = 0.0000000000
+diff_arc_full = 0.0000002442
+n_fundstellen = 11.0000000000
+n_fund_resolved = 11.0000000000
+n_nodes = 10.0000000000
+n_nodes_classified = 10.0000000000
+n_measured_nodes = 3.0000000000
+n_set_nodes = 3.0000000000
+n_def_nodes = 1.0000000000
+n_derived_nodes = 3.0000000000
+extraction_gamma_frei = 1.0000000000
+neg_ctrl_quotes = 1.0000000000
+n_kollision = 2.0000000000
+n_load_bearing = 7.0000000000
