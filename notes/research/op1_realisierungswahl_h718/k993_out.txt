@@ -1,0 +1,170 @@
+== K0: Register + Numerik ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  classes_ok: True
+  load_bearing_7: True
+  chi_pi4: True
+  rho_ok: True
+  parity_c1: True
+  parity_c0: True
+  mixed_c05: True
+  back_ok: True
+  chi = arctan(1) = 0.785398163397; tan(2 phi) = 0.0793204103512; rho* = 0.0793204104; |diff| = 4.876e-11
+  Klassen-Koeffizienten: c=1 |cos-Anteil| = 0.0 (sigma-ungerade rein); c=0 |sin-Anteil| = 0.0 (sigma-gerade rein);
+  c=1/2 gemischt: |cos| = 0.6, |sin| = 0.8 (0,6/0,8 nach H717)
+  delta_e aus rho* rueckwaerts = 0.222222047075; |diff| = 2.423e-11
+  K0_pass = 1
+
+== H718a: Majorana-Ausschluss (exakt) ==
+  T(delta) - T(-delta) = -4*c*sin(2*delta)/(c**2 + 1)
+  T(delta) + T(-delta) = 2*(c**2 - 1)*cos(2*delta)/(c**2 + 1)
+  Identifizierung (Majorana) T(delta) = T(-delta) fuer alle delta <=> sin 2chi = 0 <=> c in [0]
+  sigma-ungerade Reinheit T(delta) = -T(-delta) <=> cos 2chi = 0 <=> c in [-1, 1]
+  H169d-Identitaet T = [(c^2-1)cos2d - 2c sin2d]/(1+c^2): Rest = 0 (erwartet 0)
+  c=0 mit Identifizierung vertraeglich: True;  c=1: Identifizierung UNVERTRAEGLICH (Differenz != 0): True
+  c=1 sigma-ungerade rein: True
+  Vanishing-Kern: auf identifiziertem Sektor erzwingt sigma-ungerader Term T = -T, also T == 0 — Klasse c = +-1 ausgeschlossen
+  H718a_pass = 1
+
+== H718b: eine Form, Re/Im-Paritaet (exakt) ==
+  G(-delta) - conj(G(delta)) = 0 (erwartet 0)
+  T_Re * r^2 - Re G = 0 (erwartet 0) — Re-Sektor liest Re G
+  T_Im * r^2 - Im G = 0 (erwartet 0) — Im-Sektor liest Im G
+  Re G sigma-gerade: 0 (erwartet 0);  Im G sigma-ungerade: 0 (erwartet 0)
+  H718b_pass = 1
+
+== H718c: Spiegelzweig-Status + r76.9-Abgleich ==
+  (i) sigma-Spiegel Multimenge: cos(-d) = cos(d): True; cos(-d+2pi/3) = cos(d+4pi/3): True; cos(-d+4pi/3) = cos(d+2pi/3): True
+      96 Stichproben: worst |diff| = 8.69e-51; Multimengen gleich: True
+  (ii) r76.9-Z2 delta->pi/3-delta: cos 3(pi/3-d) + cos 3d = 0 (erwartet 0 — Spektrumgroesse cos 3d dreht um)
+      Multimengen bei delta=0 vs pi/3 verschieden: True — Z2 ist eine ANDERE Spiegelung als sigma
+  (iii) H222-Produkt: Pi(1+sqrt2 cos) vs (4-3a^2+a^3 cos3d)/4: Rest = 5.43e-51 (Spektrum nur über cos 3d)
+      Brannen-Tripel exakt: Summe x = 3.0 (3), Summe x^2 = 6.0 (6) — K_roh = 0,5 identisch
+  (iv) Koide-Panel gegen r76.9-Zahl 0,4247 (8 Lesarten):
+      r1_im_baum_z2: 0.77378907
+      r2_im_baum_z2_roh: 0.5
+      r3_im_daten_z2: 0.7849529
+      r4_re_baum: 0.66105442
+      r5_re_daten_z2: 0.68192817
+      r6_oktant: 0.5
+      r7_h171b_zweig1: 0.77378907
+      r8_im_daten: 0.5
+      Treffer auf 0,4247: KEINER — Zahl bleibt r76.9-Zitat, Lesart in k993 nicht identifiziert (Nachtrag cf4129be)
+  H718c_pass (strukturell) = 1
+
+== H718d: Fundstellen (23) ==
+  h166_dipol: OK
+  h169c_spiegel: OK
+  h169d_klassen: OK
+  h169e_vorzeichen: OK
+  h169_keine_herleitung: OK
+  h169_konvention: OK
+  h170_form: OK
+  h170_im: OK
+  h170_beinahe: OK
+  h171_kein_grund: OK
+  h171_umformulierungen: OK
+  h172_majorana_dirac: OK
+  k282_sigma: OK
+  k282_majorana: OK
+  r769_z2: OK
+  r769_folge: OK
+  r769_j: OK
+  bilanz_majorana: OK
+  h717_reste: OK
+  h168_h99: OK
+  wiki_h169: OK
+  wiki_h170: OK
+  wiki_h171: OK
+  aufgeloest: 23/23
+
+== H718e: Kette ==
+  n1_sigma_lesart: Lesart | sigma = Ladungskonjugation (k282: "sigma ist die Ladungskonjugation ... eine Lesart")
+  n2_sigma_action: exakt | sigma am Feld: delta -> -delta (H166 Dipol B sigma-ungerade; H169c sigma(P) = P-bar)
+  n3_majorana_lesart: gesetzt | Majorana-Lesart des Re-Sektors (Bilanz 29.11.: "Majorana-Lesart | gesetzt", H227/H250)
+  n4_vanishing: hergeleitet | sigma-ungerader Term verschwindet auf identifiziertem Sektor (T = -T erzwingt T = 0; exakt + n1 
+  n5_c_re: hergeleitet | Identifizierung => sin 2chi = 0 => c_Re = 0 (endliches Familienmitglied; c = unendlich ist Rando
+  n6_eine_form: hergeleitet | beide Sektorterme = Re/Im der einen holomorphen Form G = -(s+iv)^2 (H170, am Projektorpunkt, unt
+  n7_reim_parity: exakt | G(-delta) = conj G(delta): Re G sigma-gerade, Im G sigma-ungerade (k993 verifiziert)
+  n8_re_reads_re: hergeleitet | Re-Sektor liest Re G (aus n4 + n7: nur der sigma-gerade Teil traegt auf dem identifizierten Sekt
+  n9_im_reads_im: hergeleitet | Im-Sektor liest Im G (komplementaerer Teil der einen Form; unter n6 + n8 + H99-Zweisektorenstruk
+  n10_c_im: hergeleitet | c_Im = +-1, C-sigma-invariant (n7 + n9 + H169d: cos 2chi = 0)
+  n11_beimischung_sign: Konvention | Vorzeichen der Beimischung = sigma-Spiegelzweig delta -> -delta, Spektrum-invariant (H169e + n2)
+  n12_z2_sign: hergeleitet | r76.9-Zweigvorzeichen = Folge der Gueltigkeitsbedingungen sqrt(m)>=0 + N-hat reell (H245; N-hat 
+  n13_rho: offen | rho-Festlegung: keine native Zahl (H167d1, 42 Kandidaten 0 Treffer); rho* = tan 2x (Identitaet H
+  n14_x: gemessen | Versatz x (H716-Kette, +0,445 sigma an H158d)
+  n15_h99: set | H99-Ueberbau (Brannen-Form fuer Neutrinos; "Alles steht unter H99", H168)
+  Verteilung: {'Lesart': 1, 'exakt': 2, 'gesetzt': 1, 'hergeleitet': 7, 'Konvention': 1, 'offen': 1, 'gemessen': 1, 'set': 1}; klassifiziert 15/15
+
+== Antwort ==
+  (i) Realisierungswahl keine nackte Setzung: bedingte Kette n1-n10 (sigma-Lesart + Majorana-Lesart + eine Form H170) —
+      geladen liest Im G, weil der identifizierte (Majorana-)Sektor nur Re G tragen kann: True
+  (ii) Vorzeichen-Rest erledigt: Beimischungsvorzeichen = sigma-Eichkonvention (True);
+      r76.9-Zweigvorzeichen = hergeleitete Folge, Z2 != sigma-Spiegel (True) — kein Widerspruch
+  (iii) Reste danach: die Lesarten selbst (sigma = Konjugation [k282], Majorana-Lesart [gesetzt], H99 [set]), rho-Festlegung, x, d3/P8
+  (iv) Koide 0,4247 (r76.9): Panel ohne Treffer, als Zitat offengelegt (Nachtrag cf4129be)
+  (v) Dokumentations-Lage: wiki-Zeilen H169/H170/H171 vorhanden (True, True, True)
+
+== negative Kontrolle ==
+  (i) c=1/2 gemischt (0,6/0,8): True — Vanishing braucht die Identifizierung, nicht bloß "nicht Majorana"
+  (ii) H172 (Quark-Raster widerlegt, kein Overclaim der Paritaetslesart): True
+  (iii) H167d1 (42 Kandidaten, 0 Treffer — Klasse fixiert nicht den Wert tan 2x): True (H167-Fundstelle ueber h169e/h717)
+  (iv) H170e (beta_sym-Beinahe-Treffer ausgeschlossen): True
+  (v) K_roh = 0,5 identisch fuer jedes Brannen-Tripel (Summe 3, Quadratsumme 6): True
+
+== Urteil ==
+  K0=1 H718a=1 H718b=1 H718c=1 H718d=1 H718e=1
+  TRAEGT = 1
+
+== key values ==
+K0_pass = 1.0000000000
+chi_val = 0.7853981634
+tan_2phi = 0.0793204104
+diff_rho = 0.0000000000
+delta_e_back = 0.2222220471
+diff_back = 0.0000000000
+cos_c1 = 0.0000000000
+sin_c0 = 0.0000000000
+cos_c05 = 0.6000000000
+sin_c05 = 0.8000000000
+ident_h169d_rest = 0.0000000000
+conj_rest = 0.0000000000
+id_re_rest = 0.0000000000
+id_im_rest = 0.0000000000
+mirror_worst = 0.0000000000
+z2_flip_rest = 0.0000000000
+z2_multiset_differs = 1.0000000000
+prod_rest = 0.0000000000
+sum_x = 3.0000000000
+sumsq_x = 6.0000000000
+k_raw = 0.5000000000
+koide_r1_im_baum_z2 = 0.7737890683
+koide_r2_im_baum_z2_roh = 0.5000000000
+koide_r3_im_daten_z2 = 0.7849528991
+koide_r4_re_baum = 0.6610544159
+koide_r5_re_daten_z2 = 0.6819281676
+koide_r6_oktant = 0.5000000000
+koide_r7_h171b_zweig1 = 0.7737890683
+koide_r8_im_daten = 0.5000000000
+panel_hit_04247 = 0.0000000000
+n_fundstellen = 23.0000000000
+n_fund_resolved = 23.0000000000
+n_nodes = 15.0000000000
+n_Lesart = 1.0000000000
+n_exakt = 2.0000000000
+n_gesetzt = 1.0000000000
+n_hergeleitet = 7.0000000000
+n_Konvention = 1.0000000000
+n_offen = 1.0000000000
+n_gemessen = 1.0000000000
+n_set = 1.0000000000
+H718a_pass = 1.0000000000
+H718b_pass = 1.0000000000
+H718c_pass = 1.0000000000
+H718d_pass = 1.0000000000
+H718e_pass = 1.0000000000
+TRAEGT = 1.0000000000
+n_neg_kontrollen = 3.0000000000
+n_load_bearing = 7.0000000000

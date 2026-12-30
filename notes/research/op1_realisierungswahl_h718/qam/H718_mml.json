@@ -1,0 +1,705 @@
+{
+ "id": "htest_h718",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H718",
+  "files": [
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/Ergebnis_H718_Realisierungswahl_Sonde.md",
+    "role": "ergebnis",
+    "sha256": "a4b8561925b8f69383a6eb66af409a7210f564e70dde46561112120ec9b4a73b"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993_daten.json",
+    "role": "output",
+    "sha256": "ad8ff5e71a5e8043033b92742209a0e683be53be012f90ba44a011acc4182b2a"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993_h718_realisierung.py",
+    "role": "script",
+    "sha256": "895299ae26cc49cbcdc62c758046837839a0db264b4c159ca38a7b69c4d4201f"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+    "role": "output",
+    "sha256": "2183eed9d30dfc979f625045ff79094280fdf86d9532204f886e8ac04cf30562"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "a6c6e90128fbcc438233d6c0401fe6e02f879bb429dad24ffd0d2de39c163457"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9199f32052e600679091141b25dbebda06cc522432ebd24adfcc05841be03aa2"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/vergleich993.json",
+    "role": "output",
+    "sha256": "55661c4b358c7acddfa687f86d9e32616925e0736460b0399a31659b2e6dea66"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/Vorab_H718_Realisierungswahl_Sonde.md",
+    "role": "vorab",
+    "sha256": "88dfdf870feeb59744664b352e1f0dfda33521325850f90b3d819565eceea71d"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "K0\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "K0\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "chi_val",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "chi\\_val\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "chi\\_val\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "tan_2phi",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "tan\\_2phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "tan\\_2phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_rho",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "diff\\_rho\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "diff\\_rho\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "delta_e_back",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "delta\\_e\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "delta\\_e\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_back",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "diff\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "diff\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "cos_c1",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "cos\\_c1\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "cos\\_c1\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "sin_c0",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "sin\\_c0\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "sin\\_c0\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "cos_c05",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "cos\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "cos\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "sin_c05",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "sin\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "sin\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "ident_h169d_rest",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "ident\\_h169d\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "ident\\_h169d\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "conj_rest",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "conj\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "conj\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "id_re_rest",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "id\\_re\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "id\\_re\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "id_im_rest",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "id\\_im\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "id\\_im\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "mirror_worst",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "mirror\\_worst\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "mirror\\_worst\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z2_flip_rest",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "z2\\_flip\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "z2\\_flip\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z2_multiset_differs",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "z2\\_multiset\\_differs\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "z2\\_multiset\\_differs\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "prod_rest",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "prod\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "prod\\_rest\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "sum_x",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "sum\\_x\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "sum\\_x\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "sumsq_x",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "sumsq\\_x\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "sumsq\\_x\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "k_raw",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "k\\_raw\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "k\\_raw\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r1_im_baum_z2",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r1\\_im\\_baum\\_z2\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r1\\_im\\_baum\\_z2\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r2_im_baum_z2_roh",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r2\\_im\\_baum\\_z2\\_roh\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r2\\_im\\_baum\\_z2\\_roh\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r3_im_daten_z2",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r3\\_im\\_daten\\_z2\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r3\\_im\\_daten\\_z2\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r4_re_baum",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r4\\_re\\_baum\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r4\\_re\\_baum\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r5_re_daten_z2",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r5\\_re\\_daten\\_z2\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r5\\_re\\_daten\\_z2\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r6_oktant",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r6\\_oktant\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r6\\_oktant\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r7_h171b_zweig1",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r7\\_h171b\\_zweig1\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r7\\_h171b\\_zweig1\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_r8_im_daten",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "koide\\_r8\\_im\\_daten\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "koide\\_r8\\_im\\_daten\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "panel_hit_04247",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "panel\\_hit\\_04247\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "panel\\_hit\\_04247\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fundstellen",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fund_resolved",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_fund\\_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_fund\\_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_nodes",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_Lesart",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_Lesart\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_Lesart\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_exakt",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_exakt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_exakt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_gesetzt",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_gesetzt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_gesetzt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hergeleitet",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_hergeleitet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_hergeleitet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_Konvention",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_Konvention\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_Konvention\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_offen",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_offen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_offen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_gemessen",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_gemessen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_gemessen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_set",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_set\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_set\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H718a_pass",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "H718a\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "H718a\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H718b_pass",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "H718b\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "H718b\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H718c_pass",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "H718c\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "H718c\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H718d_pass",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "H718d\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "H718d\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H718e_pass",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "H718e\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "H718e\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "TRAEGT",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "TRAEGT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "TRAEGT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_neg_kontrollen",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_neg\\_kontrollen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_neg\\_kontrollen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_load_bearing",
+    "main": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+     "pattern": "n\\_load\\_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+     "pattern": "n\\_load\\_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_realisierungswahl_h718/Ergebnis_H718_Realisierungswahl_Sonde.md": null,
+    "notes/research/op1_realisierungswahl_h718/k993_daten.json": null,
+    "notes/research/op1_realisierungswahl_h718/k993_h718_realisierung.py": null,
+    "notes/research/op1_realisierungswahl_h718/k993_out.txt": null,
+    "notes/research/op1_realisierungswahl_h718/k993b_gegenprobe.py": null,
+    "notes/research/op1_realisierungswahl_h718/k993b_out.txt": null,
+    "notes/research/op1_realisierungswahl_h718/vergleich993.json": null,
+    "notes/research/op1_realisierungswahl_h718/Vorab_H718_Realisierungswahl_Sonde.md": "235c7243"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
