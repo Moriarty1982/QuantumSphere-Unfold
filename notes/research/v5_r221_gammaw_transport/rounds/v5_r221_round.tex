@@ -1,0 +1,47 @@
+\clearpage
+\section*{v5-r221 Source-Only: gamma\_W is not a transport image of gamma\_Z or 6 phi under the 16 frame maps (H707)}
+\addcontentsline{toc}{section}{v5-r221 Source-Only: gamma\_W transport scan (H707)}
+\label{sec:v5-r221-gammaw-transport}
+
+\paragraph{Purpose.}
+After v5-r220 (H706: c = 6 selected as the only integer PDG multiple), close the last explanation route for the wall value
+\(\gamma_W\): is it a transport image of \(\gamma_Z\) or \(6\varphi\) under the 16 frame maps of k972? No new data enter, no register
+row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r221 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r221.1: H707 transport scan (k982)}
+\label{subsec:v5-r221-h707}
+
+\paragraph{Test H707 / v5-r221.1 (k982; folder \texttt{notes/research/op1\_gammaw\_transport\_h707/}; advance note commit b3c17303 before the scan; 29 December 2026). Partly blind: H694–H706 were on hand.}
+16 frame maps applied to \(\gamma_Z\) and \(6\varphi\), target \(\gamma_W\), threshold \(5\cdot10^{-8}\): best \(|d|\) is \(5.71\cdot10^{-5}\)
+(from \(\gamma_Z\)) and \(1.20\cdot10^{-5}\) (from \(6\varphi\)), both the identity — i.e. only neighborhood. No cross-matches among
+\(\{\gamma_Z, 6\varphi, \gamma_W\}\). \emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: 0 matches — transport\_explained = 0; with H698 (no coding) and H704 (no variant root), \(\gamma_W\) is unexplained
+in all three families and remains a set wall value. Verdict widerlegt.}
+
+\subsection*{v5-r221.2: Controls}
+\label{subsec:v5-r221-controls}
+
+k982 (Python float) with cross-check k982b (mpmath, 50 digits): vergleich982.json 6/6 within tolerance.
+QAM receipt: H707 receipt 	exttt{9436ed9c0c60c8cb} (record 	exttt{2DF11280}), status 	exttt{continue}.
+
+\subsection*{v5-r221.3: What follows and what does not}
+\label{subsec:v5-r221-follows}
+
+\(\gamma_W\) is now excluded as coding (H698), variant root (H704) and transport image (H707): it stays a free wall value
+\(1.2\cdot10^{-5}\) next to \(6\varphi\), counting-violating and less precise on the mass side. The channel structure of H700
+(\(\gamma_Z\) counting vs \(6\varphi\) mass, c = 6 integer-selected, H706) is unaffected. OP1 stays open; residual defect
+(H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person
+has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
