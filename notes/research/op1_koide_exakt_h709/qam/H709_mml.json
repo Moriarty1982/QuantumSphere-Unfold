@@ -1,0 +1,165 @@
+{
+ "id": "htest_h709",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H709",
+  "files": [
+   {
+    "path": "notes/research/op1_koide_exakt_h709/Ergebnis_H709_Koide_Exakt.md",
+    "role": "ergebnis",
+    "sha256": "2a5fb37a478fcd3115ef26a31cd71ea73169cfb0072487d4c2a2a325295eb910"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/k984_daten.json",
+    "role": "output",
+    "sha256": "6fe2e13d501b38ae51e1371499c9f8aaa170828cd2919517726ed294f840c65c"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/k984_h709_koide_exakt.py",
+    "role": "script",
+    "sha256": "e830b634f6d99a7091f44e5b85f08aa95f79f320156a96a43f7bd3f66206bf81"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+    "role": "output",
+    "sha256": "dd076d7695207498ced5f872a97caabe7b7e1b11d9f5f2dafaa8c25eb8e2b53b"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/k984b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "a2a81c56fcd40e451804ab802d1633b8c937a2edf9f9c4baac63b4b31c9c2852"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/k984b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "271bc61565dfcdaa865410863a82e079777f7fe184e7514203e248a5020764e0"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "76957f72e9be2dfd80efded22de6c3e0e7e7e92089de2cc7a28d89e5fc285145"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/vergleich984.json",
+    "role": "output",
+    "sha256": "a89c7481dae1f79ea4da2db36d3332ed37a1be1b1f7d9772f2044b578d0c1230"
+   },
+   {
+    "path": "notes/research/op1_koide_exakt_h709/Vorab_H709_Koide_Exakt.md",
+    "role": "vorab",
+    "sha256": "b26c11494dbb5461cc129552dbf5e470844561fd1454f5036cb5aa79ae678ce5"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "m_tau_6Z3",
+    "main": {
+     "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+     "pattern": "m_tau_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+     "pattern": "m_tau_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "m_tau_star",
+    "main": {
+     "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+     "pattern": "m_tau_star\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+     "pattern": "m_tau_star\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_MeV",
+    "main": {
+     "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+     "pattern": "diff_MeV\\s*=\\s*\\+?(-?[0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+     "pattern": "diff_MeV\\s*=\\s*\\+?(-?[0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_model",
+    "main": {
+     "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+     "pattern": "z_model\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+     "pattern": "z_model\\s*=\\s*\\+?(-?[0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_diff",
+    "main": {
+     "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+     "pattern": "z_diff\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+     "pattern": "z_diff\\s*=\\s*\\+?(-?[0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "koide_exact_match",
+    "main": {
+     "path": "notes/research/op1_koide_exakt_h709/k984_out.txt",
+     "pattern": "koide_exact_match\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_koide_exakt_h709/k984b_out.txt",
+     "pattern": "koide_exact_match\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_koide_exakt_h709/Ergebnis_H709_Koide_Exakt.md": null,
+    "notes/research/op1_koide_exakt_h709/k984_daten.json": null,
+    "notes/research/op1_koide_exakt_h709/k984_h709_koide_exakt.py": null,
+    "notes/research/op1_koide_exakt_h709/k984_out.txt": null,
+    "notes/research/op1_koide_exakt_h709/k984b_daten.json": null,
+    "notes/research/op1_koide_exakt_h709/k984b_gegenprobe.py": null,
+    "notes/research/op1_koide_exakt_h709/k984b_out.txt": null,
+    "notes/research/op1_koide_exakt_h709/vergleich984.json": null,
+    "notes/research/op1_koide_exakt_h709/Vorab_H709_Koide_Exakt.md": "5605ee32"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
