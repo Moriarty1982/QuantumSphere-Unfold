@@ -1,0 +1,144 @@
+== K0: Register (v5.16.0, nur lesend) + Basiswerte ==
+  entries 27/27; dependencies 15/15; model_state 21/21; Klassen set/measured/derived/derived-unter = 14/3/3/1 (erwartet 14/3/3/1); set-Items 44/44; beta-LB 7/7
+  phi = 0.0395773407; delta_e = 0.2222220471; rho* = 0.0793204104; gamma_Z = 0.237532958; DSTAR = 0.2222220470731
+K0_pass = 1.0000000000
+
+== H720a: Identitaetskette ==
+  (i) sympy exakt: pi/6 - 2*(pi/12 - phi) - 2*phi = 0 (die H167d2-Form tan(pi/6 - 2 delta*) und die H717-Form tan 2x sind dieselbe Gleichung)
+  (ii) tan(2*phi) = 0.079320410351; |tan(2*phi) - rho*|/rho* = 6.147e-10 (Schranke 1e-7; H717: 4,9e-11)
+h720a_tan2phi = 0.0793204104
+h720a_rel = 6.147e-10
+  (iii) delta_e rueckwaerts aus pi/12 - (1/2) arctan(rho*) = 0.222222047075; |diff zu delta_e| = 2.423e-11 (Schranke 1e-9; H717: 2,4e-11)
+h720a_delta_back = 0.2222220471
+h720a_dback = 2.423e-11
+  (iv) Zielverhaeltnisse aus 2 delta = atan2(Y, X) + pi an DSTAR: Betraege 0.0793204104, 1.4530941754, 2.0998653833 (k362: 0,0793204104; 1,4530941754; 2,0998653833)
+h720a_branch1 = 0.0793204104
+h720a_branchdiff1 = 4.000e-12
+h720a_branch2 = 1.4530941754
+h720a_branchdiff2 = 4.300e-11
+h720a_branch3 = 2.0998653833
+h720a_branchdiff3 = 3.100e-11
+  H720a: PASS (exakt True, rel 6.147e-10 <= 1e-7, rueckwaerts 2.423e-11 <= 1e-9, Zweige True)
+h720a_pass = 1.0000000000
+
+== H720b: Zwei-rho-Trennung (rho_M hergeleitet aus phi vs rho* derivat aus x) ==
+  rho_M = sqrt((16 cos phi - 7)/9) = 0.999303685818 (H496: 0,9993036858; Seed-Fit-Rest 6,9e-42)
+  kappa = 4*sqrt(2/3)*sin(phi/2) = 0.0646253087; Kontrolle 1 - rho_M^2 - kappa^2/3 = -6.369e-52
+  rho* = tan 2 phi = 0.0793204104; Trennung: |rho_M - 1| = 6.963e-04 gegen rho* = 7.932e-02 (Faktor ~114) — zwei verschiedene Parameter: rho_M aus der Spur-Bedingung der vollen Matrix (H496, hergeleitet), rho* aus der Minimums-Bedingung des Oktant-Zweigs (H167c, Identitaet auf x)
+h720b_rho_m = 0.9993036858
+h720b_rhom_diff = 1.815e-11
+h720b_kappa = 0.0646253087
+h720b_kappa_check = -6.369e-52
+h720b_rhom_minus_1 = 0.0006963142
+  H720b: PASS
+h720b_pass = 1.0000000000
+
+== H720c: gemessene Anker — Oktant-Relation gegen die drei Quotienten (k525-Massen, PDG) ==
+  K gemessen (sum m / (sum sqrt m)^2, k525-Massen 0.51099895, 105.6583755, 1776.93) = 0.6666644634; K - 2/3 = -2.203e-06 (k727: -2,203e-6)
+  Oktant-Zweig: delta(rho*) = pi/12 - (1/2) arctan(rho*) = 0.222222047099 (= delta_e, exakt); Spektrum (a = 1, r = 1/sqrt2) ev_s/ev_m/ev_l = 0.0403500901 / 0.5802116836 / 2.3794382262
+h720c_ev_s = 0.0403500901
+h720c_ev_m = 0.5802116836
+h720c_ev_l = 2.3794382262
+  Modell-K am Punkt: 0.666666666667 (exakt 2/3, die Spur des Zirkulanten; Rest 0.000e+00)
+h720c_K_model_dev = 0.000e+00
+  m_e/m_mu: Modell 0.0048363317 gegen gemessen 0.0048363317; relativ -7.195e-11
+  m_mu/m_tau: Modell 0.0594598858 gegen gemessen 0.0594611918; relativ -2.196e-05
+  m_e/m_tau: Modell 0.0002875677 gegen gemessen 0.0002875740; relativ -2.196e-05
+h720c_R_em_model = 0.0048363317
+h720c_R_mt_model = 0.0594598858
+h720c_R_et_model = 0.0002875677
+h720c_R_em_meas = 0.0048363317
+h720c_R_mt_meas = 0.0594611918
+h720c_R_et_meas = 0.0002875740
+h720c_res_em = -7.195e-11
+h720c_res_mt = -2.196e-05
+h720c_res_et = -2.196e-05
+  Inversionen (Bisektion, 200 Iterationen):
+    aus m_e/m_mu:   rho = 0.079320410354 (relativ zu tan 2phi: +3.251e-11)
+    aus m_mu/m_tau: rho = 0.079311420803 (relativ zu tan 2phi: -1.133e-04)
+    aus m_e/m_tau:  rho = 0.079321273237 (relativ zu tan 2phi: +1.088e-05)
+  Spread der drei Inversionen: 9.852e-06 (relativ 1.242e-04; Schranke 1e-3) — das Koide-Residuum im rho*-Raum: ein Parameter, drei gemessene Quotienten
+h720c_rho_em_inv = 0.0793204104
+h720c_rho_mt_inv = 0.0793114208
+h720c_rho_et_inv = 0.0793212732
+h720c_spread_rel = 1.242e-04
+    Eindeutigkeit em: 1 Vorzeichenwechsel auf 401 Stuetzpunkten (erwartet 1)
+    Eindeutigkeit mt: 1 Vorzeichenwechsel auf 401 Stuetzpunkten (erwartet 1)
+    Eindeutigkeit et: 1 Vorzeichenwechsel auf 401 Stuetzpunkten (erwartet 1)
+  Phasen-Anker: rho_exp = tan(pi/6 - 2*delta_exp) = 0.0793211089 ± 1.570e-06; z(tan 2phi vs rho_exp) = -0.4450 (dieselbe 0,445-Spanne wie H716, umgekehrtes Vorzeichen der Richtung)
+h720c_rho_exp = 0.0793211089
+h720c_z_rho_exp = -0.4449988850
+  H720c: PASS (Spread 1.242e-04 <= 1e-3; Eindeutigkeit True; K-Abweichung reproduziert: -2.203e-06)
+h720c_K_dev = -2.203e-06
+h720c_pass = 1.0000000000
+
+== H720d: Kandidaten-Audit — Reproduktion der bestehenden Suchen, keine neue Suche ==
+  H167d1 reproduziert: 42 Kandidaten (21 Werte x 2 Vorzeichen) gegen 6 Zielverhaeltnisse, Schwelle rel < 1e-4: 0 Treffer (k362: 0)
+  naechster Kandidat: +1/(4pi) gegen 0.0793204104, relativ 3.241e-03 (k362: +1/(4pi) gegen +0,079320, 3,24e-3)
+h720d_hits = 0.0000000000
+h720d_best_rel = 3.241e-03
+  H170e reproduziert: arcsin(beta_sym) - arctan(beta_sym) = 0.0792659629 (k371: 0,0792660); relativ zu tan 2x: 6.864e-04 (k371: 6,9e-4); Haelfte gegen tan x: 8.830e-04 (k371: 8,8e-4) — als Gleichung ausgeschlossen
+h720d_h170e_val = 0.0792659629
+h720d_h170e_rel = 6.864e-04
+h720d_h170e_half = 8.830e-04
+  Negativkontrolle: 1/(4pi) = 0.0795774715 liegt 3.241e-03 neben rho* — bei einer Eingabepraezision von 4e-10 (x_A-Sigma 3,88e-10) ist das kein Treffer und wird nicht gefoerdert
+  H170e-Beinahe-Treffer ebenso: 6,9e-4 >> 4e-10 — ausgeschlossen (H170e), kein Fishing
+  H720d: PASS (H167d1 True; H170e True; keine neue Kandidaten-Suche)
+h720d_pass = 1.0000000000
+
+== H720e: Fundstellen-Audit ==
+  f01_h166_vorlage: OK [Definition (delta* als Messgroesse, Vorlage von H167)] «Messgr» (Ergebnis_H166_Phase_der_Nebendiagonale.md)
+  f02_h167_rho_def: OK [Definition (rho* = alpha/alpha')] «ρ* = α/α′ = ±tan(π/6 − 2δ» (Ergebnis_H167_Skala_Setzung_Dipol.md)
+  f03_h167d2_identitaet: OK [Identitaet + offene Stelle (rho* nicht hergeleitet, kein Treffer)] «hergeleitet ist ρ* nicht» (Ergebnis_H167_Skala_Setzung_Dipol.md)
+  f04_h167d1_kandidaten: OK [ausgeschlossene Suche (42 Kandidaten, 0 Treffer)] «42 Kandidaten gegen 6 Zielverhältnisse» (Ergebnis_H167_Skala_Setzung_Dipol.md)
+  f05_h167c_arctan: OK [hergeleitet (Oktant-Minimums-Bedingung)] «δ − π/12 = −½ arctan(α/α′)» (Ergebnis_H167_Skala_Setzung_Dipol.md)
+  f06_h167c_exponent: OK [gemessen (m_e/m_tau gegen alpha/alpha', Exponent 2,0013)] «2,0013» (Ergebnis_H167_Skala_Setzung_Dipol.md)
+  f07_h167_fork: OK [Lesart-Fork (Ordnung-6-Weg, ebenfalls klein)] «q/α′ = −0,0852479» (Ergebnis_H167_Skala_Setzung_Dipol.md)
+  f08_h168_zweige: OK [Kontext (Zweigwahl, Skala und Sektoren)] «Zweig» (Ergebnis_H168_Skala_und_Sektoren.md)
+  f09_h169e_beimischung: OK [Identitaet (Beimischung tan 2x, beide Sektoren)] «0,0793204 (= tan 2x)» (Ergebnis_H169_Projektor_und_Ladungsmischung.md)
+  f10_h169_bilanz: OK [offene Stelle (H169-Bilanz)] «die Beimischung tan 2x» (Ergebnis_H169_Projektor_und_Ladungsmischung.md)
+  f11_h170e_84: OK [ausgeschlossene Suche (84 Vergleiche, Beinahe-Treffer 6,9e-4)] «84 Vergleiche» (Ergebnis_H170_c_mal_minus_i_Minkowski.md)
+  f12_h170e_wert: OK [ausgeschlossener Kandidat (arcsin beta_sym - arctan beta_sym)] «0,0792660» (Ergebnis_H170_c_mal_minus_i_Minkowski.md)
+  f13_h228_kein_fixpunkt: OK [ausgeschlossene Suche (kein Fixpunkt im 2-Sigma-Fenster)] «**keiner**» (Ergebnis_H228_Asymptote_phi.md)
+  f14_h228_27sigma: OK [ausgeschlossene Suche (naechster Fixpunkt 27 sigma)] «27σ» (Ergebnis_H228_Asymptote_phi.md)
+  f15_h496_rho_m: OK [Kontrast (das andere rho: Matrix-rho, hergeleitet)] «ρ = 0,9993003786» (Ergebnis_H496.md)
+  f16_h496_form: OK [hergeleitet (geschlossene Form fuer rho_M)] «(16 cos φ − 7)/9» (Ergebnis_H496.md)
+  f17_h636_widerlegt: OK [ausgeschlossene Suche (keine Gleichung fuer x)] «Widerlegt nach Wortlaut» (Ergebnis_H636_Gleichung_Versatz.md)
+  f18_h636_kontrolle: OK [Kontrolle ((cos 2x, sin 2x) gibt rho*)] «0,0793204104» (Ergebnis_H636_Gleichung_Versatz.md)
+  f19_h716_gemessen: OK [gemessen (x an H158d, +0,445 sigma)] «+0,445σ» (Ergebnis_H716_Phi_Provenienz.md)
+  f20_h717_identitaet: OK [Identitaet (tan 2phi = rho* auf 4,9e-11 bestaetigt)] «4,9e-11» (Ergebnis_H717_c_Status_Sonde.md)
+  f21_h717_rest: OK [offene Stelle (H717-Restliste)] «ρ-Festlegung» (Ergebnis_H717_c_Status_Sonde.md)
+  f22_h718_rest: OK [offene Stelle (H718-Restliste)] «ρ-Festlegung» (Ergebnis_H718_Realisierungswahl_Sonde.md)
+  f23_h719_rest: OK [offene Stelle (H719: azimutale Wertfrage = rho-Festlegung)] «ρ-Festlegung» (Ergebnis_H719_d3_Strang_Abgleich.md)
+  f24_register_beta: OK [Register (beta_sym-Wert, Kandidat von H167d1/H170e)] «beta_sym=0.5494056410» (register_v5_16_0.json)
+  f25_wiki_forschungsstand: OK [Dokumentations-Lage (Wiki v5-r233-Zeile)] «azimutale Wertfrage bleibt die ρ-Festlegung» (Forschungsstand.md)
+  f26_wiki_op: OK [Dokumentations-Lage (Wiki OP-Zeile v5-r233)] «azimutale Wertfrage = ρ-Festlegung» (Offene-Probleme.md)
+  f27_tex_r231: OK [Dokumentations-Lage (Tex v5-r231: Reste benannt)] «rho-fixing, x» (v5-research-layers.tex)
+  f28_tex_identitaet: OK [Dokumentations-Lage (Tex: rho* = tan 2x verbindet c- und x-Kette)] «\rho^{*}=\tan 2x» (v5-research-layers.tex)
+  Fundstellen: 28/28 aufgeloest (Schranke: >= 16), fehlend: keine
+h720e_fund_ok = 28.0000000000
+h720e_fund_missing = 0.0000000000
+h720e_pass = 1.0000000000
+
+== H720f: Kette und Kollaps ==
+  n01_rho_definition [Definition]: rho* = alpha/alpha', das Verhaeltnis der beiden Terme der Algebra (k282-Zerlegung, H167)
+  n02_oktant_minimum [hergeleitet]: delta = pi/12 - (1/2) arctan(rho) exakt am Oktant-Zweig (H167c) — die Identitaet rho* = tan 2x ist diese Bedingung, keine Zutat
+  n03_phase_rueckwaerts [Identitaet]: delta_e = pi/12 - (1/2) arctan(rho*) rueckwaerts exakt (H717: 2,4e-11; hier reproduziert)
+  n04_zwei_rho_trennung [Dokumentation]: rho_M (Matrix, 0,9993) hergeleitet aus phi (H496, (16 cos phi - 7)/9); rho* (Beimischung, 0,0793) derivat aus x — zwei verschiedene Parameter
+  n05_anker_ueberbestimmt [gemessen]: drei gemessene Quotienten, ein Parameter: Inversionen bis auf das Koide-Residuum konsistent (hier quantifiziert, Spread <= 1e-3)
+  n06_keine_native_zahl [ausgeschlossen]: H167d1: 42 Kandidaten gegen 6 Zielverhaeltnisse, 0 Treffer
+  n07_1_ueber_4pi [ausgeschlossen]: naechster Kandidat 1/(4pi), relativ 3,2e-3 >> Praezision — kein Treffer, nicht foerderbar
+  n08_h170e [ausgeschlossen]: arcsin(beta_sym) - arctan(beta_sym) = 0,0792660 (6,9e-4) als Gleichung ausgeschlossen (H170e)
+  n09_h228 [ausgeschlossen]: phi ist kein Fixpunkt einer Schleife und kein Fluss-Zwischenstand (H228 widerlegt) — x ohne dynamische Herkunft
+  n10_h636 [ausgeschlossen]: keine Bedingung unter den zulaessigen Termen loest auf x (H636 widerlegt, T0/T1/T2 alle 0)
+  n11_fork_ordnung6 [Lesart]: der Ordnung-6-Weg (q/alpha' = -0,0852) ist ebenfalls x-derivat ((cos 2x, cos(pi/4 - 3x)), H636-Kontrolle); die Daten trennen die Wege nicht (H167)
+  n12_kollaps [Ergebnis]: rho-Festlegung = x-Festlegung: x gemessen (+0,445 sigma an H158d), keine Gleichung (H636) — die Wertfrage muendet in den d3-Strang (Kappengroesse Omega = gamma_M, mit OP1 vereint; CT-002-Kopplung)
+  Knoten: 12/12 (Schranke >= 12); Verteilung: {'Definition': 1, 'hergeleitet': 1, 'Identitaet': 1, 'Dokumentation': 1, 'gemessen': 1, 'ausgeschlossen': 5, 'Lesart': 1, 'Ergebnis': 1}
+  Kollaps: keine Fundstelle legt rho* nativ fest (unabhaengig von x, delta_e, Lepton-Daten); die Restfrage rho-Festlegung reduziert sich dokumentiert auf die x-Festlegung (gemessen) und damit auf die Wertfrage des d3-Strangs (Kappengroesse/CT-002, H719). OP1 bleibt offen.
+h720f_nodes = 12.0000000000
+h720f_pass = 1.0000000000
+
+== Bilanz ==
+  K0 True; H720a True; H720b True; H720c True; H720d True; H720e True; H720f True
+  Urteil-Vorbereitung: traegt-Kandidat — rho* ist rein derivat (zwei gemessene Anker auf denselben Punkt, Identitaet exakt, keine native Zahl in vier unabhaengigen Suchen: H167d1, H170e, H228, H636); der Kollaps auf die x-Festlegung ist dokumentiert.
+all_pass = 1.0000000000

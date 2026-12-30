@@ -1,0 +1,88 @@
+== k995b: Kette (umgekehrt) ==
+  n12_kollaps [Ergebnis]: rho-Festlegung = x-Festlegung (gemessen, keine Gleichung) -> d3-Strang (Kappengroesse, CT-002)
+  n11_fork_ordnung6 [Lesart]: Ordnung-6-Weg ebenfalls x-derivat; Daten trennen die Wege nicht
+  n10_h636 [ausgeschlossen]: keine Gleichung fuer x (H636, alle Stufen 0 Treffer)
+  n09_h228 [ausgeschlossen]: phi kein Fixpunkt (H228)
+  n08_h170e [ausgeschlossen]: arcsin beta_sym - arctan beta_sym ausgeschlossen (6,9e-4)
+  n07_1_ueber_4pi [ausgeschlossen]: 1/(4pi) 3,2e-3 daneben, kein Treffer
+  n06_keine_native_zahl [ausgeschlossen]: H167d1 42 Kandidaten 0 Treffer
+  n05_anker_ueberbestimmt [gemessen]: drei Quotienten, ein Parameter, Koide-Residuum
+  n04_zwei_rho_trennung [Dokumentation]: rho_M hergeleitet (H496), rho* derivat — verschiedene Parameter
+  n03_phase_rueckwaerts [Identitaet]: delta_e aus rho* rueckwaerts exakt
+  n02_oktant_minimum [hergeleitet]: delta = pi/12 - (1/2) arctan(rho) exakt (H167c)
+  n01_rho_definition [Definition]: rho* = alpha/alpha' (k282, H167)
+  Knoten: 12/12
+h720f_nodes = 12.0000000000
+h720f_pass = 1.0000000000
+
+== k995b: Fundstellen (Substring aus k995_daten.json) ==
+  Substring-Fundstellen: 28/28 (Erwartung: alle aus k995)
+h720e_fund_ok = 28.0000000000
+h720e_fund_missing = 0.0000000000
+h720e_pass = 1.0000000000
+
+== k995b: Kandidaten-Audit (Ziele aussen) ==
+  42 Kandidaten gegen 6 Ziele: 0 Treffer; naechster -1/(4pi), relativ 3.241e-03
+h720d_hits = 0.0000000000
+h720d_best_rel = 3.241e-03
+  arcsin(beta_sym) - arctan(beta_sym) = 0.0792659629; rel zu tan 2x 6.864e-04; Haelfte 8.830e-04
+h720d_h170e_val = 0.0792659629
+h720d_h170e_rel = 6.864e-04
+h720d_h170e_half = 8.830e-04
+h720d_pass = 1.0000000000
+
+== k995b: Anker ueber Polynomwurzeln (char. Poly. lambda^3 - 3 lambda^2 + (3/2) lambda - det) ==
+  Polynomwurzeln bei delta(rho*): 0.040350090134 / 0.580211683649 / 2.379438226217
+h720c_ev_s = 0.0403500901
+h720c_ev_m = 0.5802116836
+h720c_ev_l = 2.3794382262
+h720c_K_model_dev = 0.000e+00
+h720c_R_em_model = 0.0048363317
+h720c_R_mt_model = 0.0594598858
+h720c_R_et_model = 0.0002875677
+h720c_R_em_meas = 0.0048363317
+h720c_R_mt_meas = 0.0594611918
+h720c_R_et_meas = 0.0002875740
+h720c_res_em = -7.195e-11
+h720c_res_mt = -2.196e-05
+h720c_res_et = -2.196e-05
+  findroot-Inversionen: em 0.079320410354, mt 0.079311420803, et 0.079321273237
+h720c_rho_em_inv = 0.0793204104
+h720c_rho_mt_inv = 0.0793114208
+h720c_rho_et_inv = 0.0793212732
+  Spread: 9.852e-06 (relativ 1.242e-04)
+h720c_spread_rel = 1.242e-04
+h720c_rho_exp = 0.0793211089
+h720c_z_rho_exp = -0.4449988850
+h720c_K_dev = -2.203e-06
+h720c_pass = 1.0000000000
+
+== k995b: Zwei-rho-Trennung ==
+  rho_M aus sqrt(1 - kappa^2/3) = 0.999303685818; aus (16 cos phi - 7)/9 = 0.999303685818; Differenz 0.000e+00
+h720b_rho_m = 0.9993036858
+h720b_rhom_diff = 1.815e-11
+h720b_kappa = 0.0646253087
+h720b_kappa_check = -6.369e-52
+h720b_rhom_minus_1 = 0.0006963142
+h720b_pass = 1.0000000000
+
+== k995b: Identitaeten (numerisch) ==
+  pi/6 - 2*delta_e - 2*phi = 1.670e-52 (Schranke 1e-45, exakt 0)
+  tan(2*phi) = 0.079320410351; rel zu rho* = 6.147e-10
+h720a_tan2phi = 0.0793204104
+h720a_rel = 6.147e-10
+h720a_delta_back = 0.2222220471
+h720a_dback = 2.423e-11
+h720a_branch1 = 0.0793204104
+h720a_branchdiff1 = 4.000e-12
+h720a_branch2 = 1.4530941754
+h720a_branchdiff2 = 4.300e-11
+h720a_branch3 = 2.0998653833
+h720a_branchdiff3 = 3.100e-11
+h720a_pass = 1.0000000000
+
+== k995b: Register (K0 zuletzt) ==
+  entries 27/27; deps 15/15; model_state 21/21; set-Items 44/44
+K0_pass = 1.0000000000
+  Gegenprobe: PASS
+all_pass = 1.0000000000
