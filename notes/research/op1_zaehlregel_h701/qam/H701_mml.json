@@ -1,0 +1,178 @@
+{
+ "id": "htest_h701",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H701",
+  "files": [
+   {
+    "path": "notes/research/op1_zaehlregel_h701/Ergebnis_H701_Zaehlregel.md",
+    "role": "ergebnis",
+    "sha256": "944dc2b9174910b661526f02ae6f5d5cc7aa341f8918d8303385f128be767f0b"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/k976_daten.json",
+    "role": "output",
+    "sha256": "83dd98e1152a45d121d08457c3b09bb0c0167f4c93f0ebb6aae154ff50944b24"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/k976_h701_zaehlregel.py",
+    "role": "script",
+    "sha256": "8236f473d1403baefa81d603b03612ef849119338e07489bc37a9dc9bd16d821"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+    "role": "output",
+    "sha256": "9cf3bd6458cac5ba77f0c3b7fd15b5c74ef8de687cc4eb09bf00e049abc62563"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/k976b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "c34ec4accd5a595463c3338e6974a2b58d7980ebcb8314b95f65ea7a19db4b18"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/k976b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "5575fcfddb52bf70d02cbd900e4bd67bbd4d1f91ea1b8272cdff1187cd9b59ae"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "8c71e81abefa1eef89c4431e31a639e9f632e41a9d86be6746674550e152bbed"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/vergleich976.json",
+    "role": "output",
+    "sha256": "46d32967beb8b944e697a8e1d461d88246b9f0fd06dec4eccaffeb9773a5fa9e"
+   },
+   {
+    "path": "notes/research/op1_zaehlregel_h701/Vorab_H701_Zaehlregel_Anpassung.md",
+    "role": "vorab",
+    "sha256": "7cc530a273a3c2b095738906b4253d3905d3a4f2790b8a922bf6138bdc8e1466"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "s_6Z3",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "s_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "s_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "s_gamma_Z",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "s_gamma_Z\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "s_gamma_Z\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "rel_adj_6Z3",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "rel_adj_6Z3\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "rel_adj_6Z3\\s*=\\s*([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zv_6Z3_at_sZ",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "zv_6Z3_at_sZ\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "zv_6Z3_at_sZ\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zv_gammaZ_at_s6",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "zv_gammaZ_at_s6\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "zv_gammaZ_at_s6\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "both_consistent",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "both_consistent\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "both_consistent\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "robust_split",
+    "main": {
+     "path": "notes/research/op1_zaehlregel_h701/k976_out.txt",
+     "pattern": "robust_split\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zaehlregel_h701/k976b_out.txt",
+     "pattern": "robust_split\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_zaehlregel_h701/Ergebnis_H701_Zaehlregel.md": null,
+    "notes/research/op1_zaehlregel_h701/k976_daten.json": null,
+    "notes/research/op1_zaehlregel_h701/k976_h701_zaehlregel.py": null,
+    "notes/research/op1_zaehlregel_h701/k976_out.txt": null,
+    "notes/research/op1_zaehlregel_h701/k976b_daten.json": null,
+    "notes/research/op1_zaehlregel_h701/k976b_gegenprobe.py": null,
+    "notes/research/op1_zaehlregel_h701/k976b_out.txt": null,
+    "notes/research/op1_zaehlregel_h701/vergleich976.json": null,
+    "notes/research/op1_zaehlregel_h701/Vorab_H701_Zaehlregel_Anpassung.md": "32f3c4d1"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

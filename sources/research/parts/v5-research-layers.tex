@@ -26129,3 +26129,53 @@ Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookke
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r215 Source-Only: the channel split is robust — no scale adjustment of the counting rule hosts both channels (H701)}
+\addcontentsline{toc}{section}{v5-r215 Source-Only: robust split under rule adjustment (H701)}
+\label{sec:v5-r215-zaehlregel}
+
+\paragraph{Purpose.}
+After v5-r214 (H700: counting equation and mass side have empty intersection, split forced), test whether the counting rule is
+adjustable: can a minimal modification make the mass channel \(6\varphi\) counting-consistent without destroying the counting
+channel \(\gamma_Z\)? No new data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r215 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r215.1: H701 rule adjustment scan (k976)}
+\label{subsec:v5-r215-h701}
+
+\paragraph{Test H701 / v5-r215.1 (k976; folder \texttt{notes/research/op1\_zaehlregel\_h701/}; advance note commit 32f3c4d1 before the scan; 29 December 2026). Partly blind: H694–H700 were on hand.}
+Scale family \(\mathrm{zv}(\gamma;s)=\sum_j 2e^{-2\pi s\gamma\sqrt{j(j+1)}}-1\), roots \(s_X\) of \(\mathrm{zv}(X;s)=0\) in \([0.9,1.1]\):
+\(s_{\gamma_Z}=1-1.4\cdot10^{-10}\), \(s_{6\varphi}=1.0002912\) (relative adjustment \(2.91\cdot10^{-4}\)), \(s_{\gamma_W}=1.0002406\).
+Cross-checks: \(\mathrm{zv}(6\varphi;s_{\gamma_Z})=+5.72\cdot10^{-4}\), \(\mathrm{zv}(\gamma_Z;s_{6\varphi})=-5.72\cdot10^{-4}\) —
+no common scale makes both consistent (\(both=0\)). Moreover \(s_{6\varphi}-1 = 2.91236\cdot10^{-4}\) equals
+\(\gamma_Z/(6\varphi)-1 = 2.91236\cdot10^{-4}\) up to \(1.4\cdot10^{-10}\) (relative) — the adjustment that would save \(6\varphi\)
+is exactly the replacement \(6\varphi\to\gamma_Z\) in the exponent, i.e. tautological (cf. H696).
+\emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) reproduces \(\beta_{\rm sym}^{\rm voll}\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: robust\_split = 1 — the split survives any scale adjustment of the counting rule; verdict traegt.}
+
+\subsection*{v5-r215.2: Controls}
+\label{subsec:v5-r215-controls}
+
+k976 (Python float) with cross-check k976b (mpmath, 50 digits): vergleich976.json 8/8 within tolerance.
+QAM receipt: H701 receipt \texttt{e765c1afb9025f9e} (record \texttt{71160CEC}), status \texttt{continue}.
+
+\subsection*{v5-r215.3: What follows and what does not}
+\label{subsec:v5-r215-follows}
+
+The counting rule cannot be bent to host the mass channel: the required scale for \(6\varphi\) is precisely the ratio
+\(\gamma_Z/6\varphi\), i.e. no genuine new rule exists — the two channels stay separate by construction, not by accident.
+OP1 stays open; residual defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0
+unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
