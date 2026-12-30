@@ -1,0 +1,6 @@
+# Runde v5-r226 — Zählkanal als Massenkanal strukturell ausgeschlossen (H712, k987/k987b)
+
+- **Label:** `sec:v5-r226-zahlkanal` in `sources/research/parts/v5-research-layers.tex`; Kopie: `rounds/v5_r226_round.tex`.
+- **Test:** H712 (Vorab Commit 8421732f, Ergebnis `notes/research/op1_zahlkanal_masse_h712/Ergebnis_H712_Zahlkanal.md`, blind: partial).
+- **Urteil:** trägt (struktureller Zwang) — Zählwerte per Regel frame-gebettet (γ_T = 0,1273840 aus der T-Regel, γ_M = γ_Z = 0,2375329580 aus der M-Regel, γ_L = 1,8646998); Existenzregion der Massenformel (Wurzel r2 in der Koide-Region [0,49; 0,52], Identität K = (1+2r2)/3 verifiziert auf 3,3e-16): g ∈ [0,1872521; 0,3325609]; γ_T weit außerhalb. T-Zweig (weit, alle s_k > 0): r2 = 0,4785508, m_τ(γ_T) = 1541,375 MeV (z = −2617), K = 0,6523672 (z_K = −2815). Frame-Spreizung des Zählkanals 2620σ; K-Karte reproduziert H709/H710 (z_K(6φ) = −0,0065, z_K(γ_W) = +0,3137, z_K(γ_M) = +1,8350). Kanal-Klassen-Wahl dreifach erzwungen (Daten H710, Koide-Anker H708/H709, Struktur H712); H699-Prämisse in der Frame-Indizierung fundiert. Offen: d3/P8 (H711). OP1/OP3 offen; Seed-Liste 6/1/8 gleich; Register v5.16.0 unverändert.
+- **QAM:** Receipt a67a9c46a5e0ed52, Record 47EF2A86, continue; vergleich987.json 19/19.

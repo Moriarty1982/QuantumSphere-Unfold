@@ -26691,3 +26691,71 @@ Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookke
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r226 Source-Only: the counting channel cannot carry a frame-neutral mass — gamma\_T outside the existence region, T-branch 2815 sigma against the Koide anchor, frame spread 2620 sigma (H712)}
+\addcontentsline{toc}{section}{v5-r226 Source-Only: counting channel structurally excluded (H712)}
+\label{sec:v5-r226-zahlkanal}
+
+\paragraph{Purpose.}
+After v5-r225 (H711: the counting gamma is no angle; d3/P8 isolated), test the channel-class choice structurally: the
+counting values are frame-indexed by the rules themselves (r67.P: T counts spin \(\tfrac12\) only, M counts all spins),
+so a counting-channel mass would be frame-dependent. Can the counting channel carry a frame-neutral mass at all? No new
+data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r226 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r226.1: H712 counting channel as mass channel (k987)}
+\label{subsec:v5-r226-h712}
+
+\paragraph{Test H712 / v5-r226.1 (k987; folder \texttt{notes/research/op1\_zahlkanal\_masse\_h712/}; advance note commit 8421732f before the scan; 30 December 2026). Partly blind: H694–H711 were on hand; the existence region, the T-branch and the frame spread were blind.}
+Frame indexing (r67.P): \(\gamma_T=\ln2/(\pi\sqrt3)=0.1273840\) (T counts one bit), \(\gamma_M=\gamma_Z=0.2375329580\)
+(M counting, \(zv=-2.8\cdot10^{-10}\)), ratio \(\gamma_L=1.8646998\) — the counting values are frame-labelled by the
+rules. Existence region: the mass formula has a root \(r_2\) in the Koide region \([0.49,0.52]\) (\(r_2=\tfrac12
+\Leftrightarrow K=2/3\); identity \(K=(1+2r_2)/3\) verified against direct \(K\) from the masses, remainder
+\(3.3\cdot10^{-16}\)) only for \(g\in[0.1872521,0.3325609]\); \(\gamma_T\) has no root there. T-branch in the wide interval
+\([0.30,0.52]\) (H494 convention, all \(s_k>0\)): \(r_2=0.4785508\), \(m_\tau(\gamma_T)=1541.375\) MeV
+(\(z=-2617\)), \(K=0.6523672\) (\(z_K=-2815\) against the externally confirmed Koide anchor of H708). Frame spread of
+the counting channel: \(|m_\tau(\gamma_M)-m_\tau(\gamma_T)|/\sigma=2620\) (control
+\(|m_\tau(\gamma_M)-m_\tau(6\varphi)|/\sigma=1.84\), known). K-map of the inner candidates: \(z_K(6\varphi)=-0.0065\)
+(H709), \(z_K(\gamma_W)=+0.3137\) (H710 margin), \(z_K(\gamma_M)=+1.8350\) (H710 \(z_{diff}(\gamma_Z)\)) — the K anchor
+and the Koide-exact mass anchor are the same information, independently re-verified. \emph{Control:}
+\(\beta(\gamma_Z/\gamma_T)\) within \(5.93\cdot10^{-11}\). \textbf{Result: the counting channel is structurally excluded
+as mass channel — verdict traegt (structural force). The channel-class choice (mass = scalar channel \(6\varphi\),
+counting = \(\gamma_Z\)) is now forced threefold: by data (H710), by the Koide anchor (H708/H709) and by structure
+(frame-indexed values, Koide-violating T-branch); the H699 premise is grounded in the frame indexing of the counting
+values. What remains open is d3/P8 (H711): the value of the offset (why \(Z_3\)) and the angle role of the scalar, not
+the channel class.}
+
+\subsection*{v5-r226.2: Controls}
+\label{subsec:v5-r226-controls}
+
+k987 (Python float) with cross-check k987b (mpmath, 50 digits, bisection): vergleich987.json 19/19 within tolerance.
+QAM receipt: H712 receipt \texttt{a67a9c46a5e0ed52} (record \texttt{47EF2A86}), status \texttt{continue}.
+
+\subsection*{v5-r226.3: What follows and what does not}
+\label{subsec:v5-r226-follows}
+
+The split between counting channel and mass channel, which H696 left as a set but data-consistent assignment, which H699
+grounded in a free premise and H710 forced from the data, is now also structurally forced: the counting values are
+frame-labelled by the counting rules themselves, and a mass carried by them would swing by 2620 sigma between the
+T and M readings; already the T-branch alone is outside the existence region of the mass formula and violates the
+externally confirmed Koide relation by 2815 sigma. The narrow existence window \([0.1873,0.3326]\) contains all three
+mass candidates of the recent rounds; within it, counting value and scalar value are separated by the data (H710) and
+the anchor (K-map: \(-0.0065\) against \(+1.84\)). The H699 premise (mass is a scalar) thereby has its structural
+foundation; the remaining free piece of the mass formula is d3/P8 (H711): why the offset is \(Z_3\) and how a scalar
+acts as an angle. OP1/OP3 stay open; residual defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8
+settings), register v5.16.0 unchanged. No new \(\Lambda\) computation (OP5 suspension untouched); the H96 trigger
+(DESI DR3 BAO alone or Euclid) is still pending. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain
+open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

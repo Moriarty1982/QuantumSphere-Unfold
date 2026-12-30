@@ -1,0 +1,321 @@
+{
+ "id": "htest_h712",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H712",
+  "files": [
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/Ergebnis_H712_Zahlkanal.md",
+    "role": "ergebnis",
+    "sha256": "2890c3a29db0e7e9852fec676440d57748383e38e1b18b21e1f588455749640a"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/k987_daten.json",
+    "role": "output",
+    "sha256": "69793cebfd4e35f6f5c0899a96c374d9de19194998142cfad6df703adbb1c7b0"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/k987_h712_zahlkanal.py",
+    "role": "script",
+    "sha256": "277229eb59d039f106e71f35cc00ca58f7053154f4e4899f937f8d4bdaa194c7"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+    "role": "output",
+    "sha256": "88e5241fa8d5f252dab4ac40fe2f34cffb0ccab174ab8551eaf32284f7f7adb0"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/k987b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "32ff226dac01bde595b3c265ff40a23b37e544e9207492b059be07d7aefe4bba"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/k987b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "2c18e12d248c20acd44303b598c70e6f3f3372aeaf099dad0db25bf18875d93d"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a25ab188fa5c3d7a9b265e8685d237d5537b0041edcf0ae4eb5e547a51e2b2e2"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/vergleich987.json",
+    "role": "output",
+    "sha256": "d450c812e7508faed40490debae60c2599f6855218754a5a895573e72fea678f"
+   },
+   {
+    "path": "notes/research/op1_zahlkanal_masse_h712/Vorab_H712_Zahlkanal.md",
+    "role": "vorab",
+    "sha256": "6f5a8cc7334cb0132e2b05a64adb18722171b2a85b17a9362d36bf68d0154da7"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "g_L",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "g_L\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "g_L\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zv_pass",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "zv_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "zv_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "g_min",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "g_min\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "g_min\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "g_max",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "g_max\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "g_max\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "gamma_T_inside",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "gamma_T_inside\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "gamma_T_inside\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "r2_6phi",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "r2_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "r2_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_k_6phi",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "z_k_6phi\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "z_k_6phi\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "r2_gM",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "r2_gM\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "r2_gM\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_k_gM",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "z_k_gM\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "z_k_gM\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "r2_gW",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "r2_gW\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "r2_gW\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_k_gW",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "z_k_gW\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "z_k_gW\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "r2_T",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "r2_T\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "r2_T\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "m_tau_gT",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "m_tau_gT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "m_tau_gT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_pdg_gT",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "z_pdg_gT\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "z_pdg_gT\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_k_T",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "z_k_T\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "z_k_T\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "spread_ctrl",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "spread_ctrl\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "spread_ctrl\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "spread_MT",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "spread_MT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "spread_MT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "urteil_traegt",
+    "main": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987_out.txt",
+     "pattern": "urteil_traegt\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt",
+     "pattern": "urteil_traegt\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_zahlkanal_masse_h712/Ergebnis_H712_Zahlkanal.md": null,
+    "notes/research/op1_zahlkanal_masse_h712/k987_daten.json": null,
+    "notes/research/op1_zahlkanal_masse_h712/k987_h712_zahlkanal.py": null,
+    "notes/research/op1_zahlkanal_masse_h712/k987_out.txt": null,
+    "notes/research/op1_zahlkanal_masse_h712/k987b_daten.json": null,
+    "notes/research/op1_zahlkanal_masse_h712/k987b_gegenprobe.py": null,
+    "notes/research/op1_zahlkanal_masse_h712/k987b_out.txt": null,
+    "notes/research/op1_zahlkanal_masse_h712/vergleich987.json": null,
+    "notes/research/op1_zahlkanal_masse_h712/Vorab_H712_Zahlkanal.md": "8421732f"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
