@@ -1,0 +1,93 @@
+[
+  {
+    "name": "K0_pass",
+    "main": {
+      "path": "k983_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k983b_out.txt",
+      "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "K_pdg",
+    "main": {
+      "path": "k983_out.txt",
+      "pattern": "K_pdg\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+      "path": "k983b_out.txt",
+      "pattern": "K_pdg\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "sigma_K",
+    "main": {
+      "path": "k983_out.txt",
+      "pattern": "sigma_K\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+      "path": "k983b_out.txt",
+      "pattern": "sigma_K\\s*=\\s*([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "z_K",
+    "main": {
+      "path": "k983_out.txt",
+      "pattern": "z_K\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+      "path": "k983b_out.txt",
+      "pattern": "z_K\\s*=\\s*\\+?(-?[0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "m_tau_star",
+    "main": {
+      "path": "k983_out.txt",
+      "pattern": "m_tau_star\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+      "path": "k983b_out.txt",
+      "pattern": "m_tau_star\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "z_star",
+    "main": {
+      "path": "k983_out.txt",
+      "pattern": "z_star\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+      "path": "k983b_out.txt",
+      "pattern": "z_star\\s*=\\s*\\+?(-?[0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "koide_pdg_ok",
+    "main": {
+      "path": "k983_out.txt",
+      "pattern": "koide_pdg_ok\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+      "path": "k983b_out.txt",
+      "pattern": "koide_pdg_ok\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  }
+]

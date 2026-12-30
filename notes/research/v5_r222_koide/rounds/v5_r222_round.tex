@@ -1,0 +1,45 @@
+\clearpage
+\section*{v5-r222 Source-Only: Koide K = 2/3 externally confirmed by PDG 2026 — z\_K = -0.43, exact m\_tau* = 1776.969 MeV (H708)}
+\addcontentsline{toc}{section}{v5-r222 Source-Only: Koide vs PDG (H708)}
+\label{sec:v5-r222-koide}
+
+\paragraph{Purpose.}
+After v5-r221 (H707: \(\gamma_W\) unexplained in three families), validate the mass side externally: does the Koide relation
+\(K=\sum m/(\sum\sqrt{m})^2=2/3\) hold for the PDG 2026 masses themselves, with error propagation? No new data enter beyond the
+PDG values, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r222 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r222.1: H708 Koide vs PDG (k983)}
+\label{subsec:v5-r222-h708}
+
+\paragraph{Test H708 / v5-r222.1 (k983; folder \texttt{notes/research/op1\_koide\_pdg\_h708/}; advance note commit 91c9601c before the scan; 29 December 2026). Partly blind: H694–H707 were on hand.}
+With \(m_e=0.51099895\), \(m_\mu=105.6583755\), \(m_\tau=1776.93\pm0.09\) MeV (PDG 2026): \(K=0.6666644634\),
+\(\sigma_K=5.08\cdot10^{-6}\) (propagated only through \(m_\tau\)), \(z_K=-0.4336\). The mass giving \(K=2/3\) exactly is
+\(m_\tau^*=1776.969\) MeV, \(z^*=+0.43\sigma\) from PDG. \emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: \(|z_K|\le2\) — Koide \(K=2/3\) is externally confirmed by PDG 2026; verdict traegt.}
+
+\subsection*{v5-r222.2: Controls}
+\label{subsec:v5-r222-controls}
+
+k983 (Python float) with cross-check k983b (mpmath, 50 digits): vergleich983.json 7/7 within tolerance.
+QAM receipt: H708 receipt 	exttt{be52247181eb1232} (record 	exttt{9B5337FB}), status 	exttt{continue}.
+
+\subsection*{v5-r222.3: What follows and what does not}
+\label{subsec:v5-r222-follows}
+
+The Koide deviation is small and statistically unremarkable (\(z_K=-0.43\)), answering the earlier question whether the Koide
+deviation is too large: no. The mass side (\(6\varphi\) channel, H699/H706) thus rests on externally confirmed ground. OP1/OP3
+stay open; residual defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0
+unchanged. Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
