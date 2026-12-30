@@ -1,10 +1,10 @@
-# Kernkarte Quantum Sphaera — Stand v5.17.0 (veröffentlicht 26.12.2026, DOI 10.5281/zenodo.25666594)
+# Kernkarte Quantum Sphaera — Stand v5.18.0 (in Vorbereitung, noch nicht veröffentlicht)
 
-**Veröffentlicht am 20.12.2026** · [Quantum Sphaera Companion v5.16.0](https://doi.org/10.5281/zenodo.25453434) · [Deutscher Preprint 0.15.0](https://doi.org/10.5281/zenodo.25453435) · [One Object, Three Frames 1.12.0](https://doi.org/10.5281/zenodo.25453436) · [What a Conclusion Rests On 1.9.0](https://doi.org/10.5281/zenodo.25453437)
+**Zuletzt veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
 
-Runde v5-r136 untersucht zwei Sonden am Heisenberg-Kompensator. Die mittlere Kontaktstärke bei gleichverteilter Phase beträgt die Hälfte des Spitzenwerts. Daraus folgt keine feste Restkohärenz. Das Register v5-r137 übernimmt alle 27 Vorhersagen und ihre Abhängigkeiten aus v5-r135. Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
+Runde v5-r213 (H699) zeigt: Die Lorentz-Invarianz von m_tau wählt 6 phi als den einzigen skalar-kodierten Gamma-Kanal; PDG 2026 und die Koide-exakte Masse m_tau* wählen den 6-phi-Kanal gemeinsam eindeutig (v5-r224, H710). Die Spaltung zwischen Zählkanal (gamma_Z) und Massenkanal (6 phi) ist erzwungen und robust (H700–H702); die Restkette von OP1 bleibt offen: 7 lastentragende Setzungen, 0/7 herleitbar (v5-r208, H693), 4 weitere auf der Massenseite (v5-r228, H714). Die Beimischung rho* ist rein derivat (v5-r234, H720). Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
 
-Grundlage sind die Companion-Quellen bis v5-r137 und die Tests bis H619. Die gemittelte Kontaktstärke ist kein Nachweis einer physikalischen Restkohärenz. Siehe `notes/research/Seed_Liste.md` und `sources/research/parts/`.
+Grundlage sind die Companion-Quellen bis v5-r234 und die Tests bis H720. Register v5.16.0 unverändert. Siehe `notes/research/Seed_Liste.md` und `sources/research/parts/`.
 
 ---
 

@@ -14,8 +14,8 @@ und wann es zu lesen ist.** Die Regeln selbst stehen in den Modulen unter `notes
 ## Was dieses Repository ist
 
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum Sphaera“.
-Die öffentliche Baseline ist **v5.17.0** vom 2026-12-26 (Version-DOI 10.5281/zenodo.25666594, Concept-DOI 10.5281/zenodo.19210728,
-Details `release/v5.17.0/README.md`). Vorgänger: v5.16.0, 10.5281/zenodo.25453434 (`release/v5.16.0/README.md`). Offene Probleme OP1–OP5, C5, C6/T2 bleiben offen. Der laufende Stand der Forschungsschicht
+Die öffentliche Baseline ist **v5.17.0** vom 2026-12-26; **v5.18.0 ist in Vorbereitung** (30.12.2026, noch nicht veröffentlicht)
+(Version-DOI 10.5281/zenodo.25666594, Concept-DOI 10.5281/zenodo.19210728, Details `release/v5.17.0/README.md`). Vorgänger: v5.16.0, 10.5281/zenodo.25453434 (`release/v5.16.0/README.md`). Offene Probleme OP1–OP5, C5, C6/T2 bleiben offen. Der laufende Stand der Forschungsschicht
 (Runden, Nummern, Urteile) steht nicht hier, sondern in [notes/agents/stand.md](notes/agents/stand.md).
 
 ## Zuerst lesen (nach Anlass)
