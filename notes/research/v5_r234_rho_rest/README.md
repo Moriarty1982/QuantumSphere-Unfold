@@ -35,7 +35,7 @@ Lesart), und der gemessene Versatz x selbst.
 ## Ordner
 
 - `notes/research/op1_rho_rest_h720/`: Vorab (4ce1e5b4), Ergebnis, k995/k995b, k995_daten.json, vergleich995.json
-  (51/51), k995_fundstellen.md (28 Fundstellen), qam/ (Receipt e79f08bf8d3d6573, Record 36EAB032, continue).
+  (51/51), k995_fundstellen.md (28 Fundstellen), qam/ (Receipt e1b9bc2b33827346, Record 1942BD2B, continue).
 - `rounds/v5_r234_round.tex`: die Tex-Runde (Label `sec:v5-r234-rho-rest-sonde`), outline 232 Einträge, Guards 0,
   Build v5.17.0 full ohne Fehler (compile-log 0 „^!").
 
