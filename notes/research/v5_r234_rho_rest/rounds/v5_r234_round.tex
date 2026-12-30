@@ -1,0 +1,69 @@
+\clearpage
+\section*{v5-r234 Source-Only: the rho residue collapses — the admixture rho star is purely derivative (the identity rho star = tan 2x is the exact octant minimum condition, not an extra input), two measured anchors agree up to the Koide residual, and none of four searches finds a native number; the question becomes the measured offset x itself and the d3 value question (H720)}
+\addcontentsline{toc}{section}{v5-r234 Source-Only: rho residue collapses to the offset x (H720)}
+\label{sec:v5-r234-rho-rest-sonde}
+
+\paragraph{Purpose.}
+The attack surface of issue \#10/\#131 names, after the d3 reconciliation of v5-r233, the rho-fixing as the
+azimuthal value question: the admixture \(\rho^{*}=\alpha/\alpha'=0.0793204104\) of the conjugation term against
+the spin-1 term carries no native number (H167d1, 42 candidates, no hit). This round inventories every
+occurrence of \(\rho^{*}\) in the stock, separates the two rho parameters of the stock (the admixture
+\(\rho^{*}\), derivative on \(x\), against the matrix \(\rho_M=0.9993\), derived from \(\phi\) by the closed form
+\(\rho_M^2=(16\cos\phi-7)/9\) of H496), quantifies the over-determination of the measured anchors (one
+parameter against three measured lepton quotients), re-runs the existing candidate searches, and documents the
+collapse. No new data enter, no register row moves, no seed-list entry falls.
+
+\paragraph{Test H720 / v5-r234.1 (k995; folder \texttt{notes/research/op1\_rho\_rest\_h720/}; advance note
+commit 4ce1e5b4, before the computation; cross-check k995b with reversed traversal, characteristic-polynomial
+roots instead of the cosine form and findroot instead of bisection; comparison \texttt{vergleich995.json}
+51/51 within tolerance; partly blind).}
+K0: register v5.16.0 reproduced read-only (27 entries, 15 blocks, 21 model states, classes 14/3/3/1, 44 set
+items, 7 beta load-bearing). H720a: sympy exact
+\(\pi/6-2(\pi/12-\phi)-2\phi=0\) — the H167d2 form \(\tan(\pi/6-2\delta^{*})\) and the H717 form \(\tan 2x\)
+are one and the same equation, not two independent identities; \(\tan(2\phi)=0.079320410351\), relative to
+\(\rho^{*}\) within \(6.1\cdot10^{-10}\) (H717: \(4.9\cdot10^{-11}\) with the 12-digit \(x_A\)); \(\delta_e\)
+backwards from \(\pi/12-\tfrac12\arctan(\rho^{*})\) within \(2.4\cdot10^{-11}\); the three branch magnitudes
+\((0.0793204104;\,1.4530941754;\,2.0998653833)\) from the minimum condition \(2\delta=\operatorname{atan2}(Y,X)+\pi\)
+at DSTAR reproduce k362 to \(4.3\cdot10^{-11}\). H720b: the two rho parameters are separated — \(\rho_M\)
+derived (H496, check \(1-\rho_M^2-\kappa^2/3=-6.4\cdot10^{-52}\)), \(\rho^{*}\) derivative on \(x\); no source
+conflates them. H720c: the octant spectrum at \(\delta(\rho^{*})=\delta_e\) gives
+\((0.0403500901;\,0.5802116836;\,2.3794382262)\) with model \(K\) exactly \(2/3\); the measured k525 masses
+give \(K-2/3=-2.203\cdot10^{-6}\) (as k727); the quotient residuals are \(-7.2\cdot10^{-11}\) for
+\(m_e/m_\mu\) (the same information the phase anchor carries — \(\phi\) was extracted from it),
+\(-2.196\cdot10^{-5}\) for both tau quotients (the Koide residual in quotient space); each measured quotient
+inverted against the octant relation gives \(\rho\) within a spread of \(1.24\cdot10^{-4}\) relative — the
+Koide residual made visible in \(\rho^{*}\) space; the phase anchor gives
+\(z(\tan 2\phi\ \text{vs}\ \rho_{\exp})=-0.4450\), the same \(0.445\sigma\) range as H716. H720d: H167d1
+reproduced (42 candidates, no hit, closest \(1/(4\pi)\) at \(3.24\cdot10^{-3}\), a genuine sign tie), H170e
+reproduced (\(\arcsin\beta_{\mathrm{sym}}-\arctan\beta_{\mathrm{sym}}=0.0792659629\), \(6.9\cdot10^{-4}\) off
+\(\tan 2x\), excluded as an equation), H228 and H636 quoted; no new candidate search, no new equation.
+H720e: 28/28 sources resolved with quotes and classifications. H720f: chain 12/12 nodes classified; the
+collapse is documented. Verdict: \textbf{carries} (rho residue probe). QAM receipt
+e1b9bc2b33827346, record 1942BD2B, status continue.
+
+\paragraph{Consequences.}
+The rho-fixing is not an independent piece of the attack surface. The admixture \(\rho^{*}\) is the ratio of
+the two terms of the algebra; at the octant branch the minimum condition enforces
+\(\delta=\pi/12-\tfrac12\arctan\rho\) exactly (H167c), which under the definition
+\(\delta_e=\pi/12-\phi\) is the identity \(\rho^{*}=\tan 2x\) — no extra input. All measured anchors point at
+the same point: the phase anchor (from \(m_e/m_\mu\) at fixed \(K\), H158d) to \(-0.445\sigma\), the three
+lepton quotients to within the Koide residual (spread \(1.24\cdot10^{-4}\)). None of the four searches finds a
+native number: H167d1 (no hit), H170e (excluded), H228 (\(\phi\) is not a loop fixed point and no flow
+intermediate — refuted), H636 (no term, no model quantity, no equilibrium of two terms solves for \(x\) —
+refuted on all three levels). The order-6 fork (\(q/\alpha'=-0.0852\), H167 addendum) is likewise x-derivative
+(the H636 control reads it as \((\cos 2x,\cos(\pi/4-3x))\)), and the data do not separate the two paths. The
+two rho parameters of the stock stay cleanly apart: \(\rho_M\) is derived from \(\phi\) (H496, with the Z2
+reading caveat unchanged), \(\rho^{*}\) is derivative on \(x\). After H720 the attack surface of issue
+\#10/\#131 consists of: the d3 residues (cap size, unified with OP1; case-choice reason; CT-002 coupling), the
+realization choice (H718, conditional chain, reading), and the measured offset \(x\) itself (value question:
+why the measured channel value carries the counting value — the H102 tension). The seed list is unchanged
+(6 numbers, 1 bit, 8 settings — no entry falls); register v5.16.0 unchanged. No new \(\Lambda\) computation
+(OP5 suspension untouched). Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open
+problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, audit, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

@@ -1,0 +1,585 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "f31d35d9230d015ae379e866dd247295769d155d9fca167199c8a326fc77d05a72323391e037a6a705c8ed35915c9205317b83026a7b98daed18436f9a38ce8b",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H720",
+  "files": [
+   {
+    "path": "notes/research/op1_rho_rest_h720/Ergebnis_H720_Rho_Rest_Sonde.md",
+    "role": "ergebnis",
+    "sha256": "febfe4f845e9dccc8630df95a1c3aff66ef288794962113c6366a9414de473f3",
+    "found": "febfe4f845e9dccc8630df95a1c3aff66ef288794962113c6366a9414de473f3"
+   },
+   {
+    "path": "notes/research/op1_rho_rest_h720/k995_daten.json",
+    "role": "output",
+    "sha256": "d0a7b35230f58fb265323c49ad69d779d8a5f86d2995e9a3ce5223b16a9f7061",
+    "found": "d0a7b35230f58fb265323c49ad69d779d8a5f86d2995e9a3ce5223b16a9f7061"
+   },
+   {
+    "path": "notes/research/op1_rho_rest_h720/k995_h720_rho_rest.py",
+    "role": "script",
+    "sha256": "8642a00d595f01a7547eff9bc24a9217f38894a38e38ee9f676b5667deb69a9f",
+    "found": "8642a00d595f01a7547eff9bc24a9217f38894a38e38ee9f676b5667deb69a9f"
+   },
+   {
+    "path": "notes/research/op1_rho_rest_h720/k995_out.txt",
+    "role": "output",
+    "sha256": "e9653de8e0d4b88e9549caac58c3bd6069b079860e0e14ea86907f85aba508d2",
+    "found": "e9653de8e0d4b88e9549caac58c3bd6069b079860e0e14ea86907f85aba508d2"
+   },
+   {
+    "path": "notes/research/op1_rho_rest_h720/k995b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "ffe7e5240b1ff72b3dd47bf8bf6b72d56601ef5339513e1e56fafcd592f6beb6",
+    "found": "ffe7e5240b1ff72b3dd47bf8bf6b72d56601ef5339513e1e56fafcd592f6beb6"
+   },
+   {
+    "path": "notes/research/op1_rho_rest_h720/k995b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "16164ff3fdf1495feae860071645fb5dfbc2a087838fdef18558d6772570cf96",
+    "found": "16164ff3fdf1495feae860071645fb5dfbc2a087838fdef18558d6772570cf96"
+   },
+   {
+    "path": "notes/research/op1_rho_rest_h720/vergleich995.json",
+    "role": "output",
+    "sha256": "660efd93b85120f270e0ff75339c6f503f8c37e25526683472f3d68967a08506",
+    "found": "660efd93b85120f270e0ff75339c6f503f8c37e25526683472f3d68967a08506"
+   },
+   {
+    "path": "notes/research/op1_rho_rest_h720/Vorab_H720_rho_Rest_Sonde.md",
+    "role": "vorab",
+    "sha256": "eb8196ee21fe2bebb3d7bc52d12e47f0ef6ae6f722e4b8827cd695a3fca99ae8",
+    "found": "eb8196ee21fe2bebb3d7bc52d12e47f0ef6ae6f722e4b8827cd695a3fca99ae8"
+   }
+  ],
+  "verdict": {
+   "line": "30.12.2026. Vorab VorabH720rhoRestSonde.md (Commit 4ce1e5b4, vor der Rechnung, unverändert). Skript k995h720rhorest.py (k995out.txt, k995daten.json); Gegenprobe k995bgegenprobe.py (mpmath 50, umgekehrte Traversale, Polynomwurzeln des charakteristischen Polynoms statt Kosinus-Form, findroot statt Bisektion, Substring-Zitate; k995bout.txt); vergleich995.json 51/51 in Toleranz; Fundstellen k995fundstellen.md. Status: H720a–f — Urteil: trägt (ρ-Rest-Sonde).",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_rho_rest_h720/Ergebnis_H720_Rho_Rest_Sonde.md",
+   "blind": "partial",
+   "not_blind": [
+    "Zielwerte aus den Vorlagen (rho* = 0",
+    "0793204104; tan(pi/6 - 2 delta*) = ±0",
+    "0793204104; 42 Kandidaten 0 Treffer",
+    "naechster 1/(4pi) relativ 3",
+    "2e-3; arcsin(beta_sym) - arctan(beta_sym) = 0",
+    "0792660",
+    "6",
+    "9e-4; rho_M = 0",
+    "9993036858 mit der geschlossenen Form (16 cos phi - 7)/9; Exponent 2",
+    "0013; k362/k371/k442/k727/k911-Ausgaben lagen vor und wurden in der Vorbefund-Suche scharf gelesen)",
+    "Issue #10/#131-Kontext (Restdefekt explizit angeben) lag vor",
+    "Autor „weiter`"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_tan2phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0793204104",
+    "cross": "0.0793204104",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_delta_back",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.2222220471",
+    "cross": "0.2222220471",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_branch1",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0793204104",
+    "cross": "0.0793204104",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_branch2",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.4530941754",
+    "cross": "1.4530941754",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_branch3",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "2.0998653833",
+    "cross": "2.0998653833",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720b_rho_m",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.9993036858",
+    "cross": "0.9993036858",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720b_kappa",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0646253087",
+    "cross": "0.0646253087",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720b_rhom_minus_1",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0006963142",
+    "cross": "0.0006963142",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_ev_s",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0403500901",
+    "cross": "0.0403500901",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_ev_m",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.5802116836",
+    "cross": "0.5802116836",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_ev_l",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "2.3794382262",
+    "cross": "2.3794382262",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_R_em_model",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0048363317",
+    "cross": "0.0048363317",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_R_mt_model",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0594598858",
+    "cross": "0.0594598858",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_R_et_model",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0002875677",
+    "cross": "0.0002875677",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_R_em_meas",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0048363317",
+    "cross": "0.0048363317",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_R_mt_meas",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0594611918",
+    "cross": "0.0594611918",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_R_et_meas",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0002875740",
+    "cross": "0.0002875740",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_rho_em_inv",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0793204104",
+    "cross": "0.0793204104",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_rho_mt_inv",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0793114208",
+    "cross": "0.0793114208",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_rho_et_inv",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0793212732",
+    "cross": "0.0793212732",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_rho_exp",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0793211089",
+    "cross": "0.0793211089",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_z_rho_exp",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "-0.4449988850",
+    "cross": "-0.4449988850",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720d_hits",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720d_h170e_val",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0792659629",
+    "cross": "0.0792659629",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720e_fund_ok",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "28.0000000000",
+    "cross": "28.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720e_fund_missing",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720f_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "12.0000000000",
+    "cross": "12.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720b_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720d_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720e_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720f_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "all_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-10",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_rel",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "6.147e-10",
+    "cross": "6.147e-10",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_dback",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "2.423e-11",
+    "cross": "2.423e-11",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_branchdiff1",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "4.000e-12",
+    "cross": "4.000e-12",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_branchdiff2",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "4.300e-11",
+    "cross": "4.300e-11",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720a_branchdiff3",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "3.100e-11",
+    "cross": "3.100e-11",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720b_rhom_diff",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "1.815e-11",
+    "cross": "1.815e-11",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720b_kappa_check",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "-6.369e-52",
+    "cross": "-6.369e-52",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_K_model_dev",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "0.000e+00",
+    "cross": "0.000e+00",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_res_em",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "-7.195e-11",
+    "cross": "-7.195e-11",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_res_mt",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "-2.196e-05",
+    "cross": "-2.196e-05",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_res_et",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "-2.196e-05",
+    "cross": "-2.196e-05",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_spread_rel",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "1.242e-04",
+    "cross": "1.242e-04",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720c_K_dev",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "-2.203e-06",
+    "cross": "-2.203e-06",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720d_best_rel",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "3.241e-03",
+    "cross": "3.241e-03",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720d_h170e_rel",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "6.864e-04",
+    "cross": "6.864e-04",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h720d_h170e_half",
+    "rel": "0.01001",
+    "abs": "1.001E-12",
+    "main": "8.830e-04",
+    "cross": "8.830e-04",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_rho_rest_h720/Ergebnis_H720_Rho_Rest_Sonde.md": "950ed473",
+    "notes/research/op1_rho_rest_h720/k995_daten.json": "950ed473",
+    "notes/research/op1_rho_rest_h720/k995_h720_rho_rest.py": "950ed473",
+    "notes/research/op1_rho_rest_h720/k995_out.txt": "950ed473",
+    "notes/research/op1_rho_rest_h720/k995b_gegenprobe.py": "950ed473",
+    "notes/research/op1_rho_rest_h720/k995b_out.txt": "950ed473",
+    "notes/research/op1_rho_rest_h720/vergleich995.json": "950ed473",
+    "notes/research/op1_rho_rest_h720/Vorab_H720_rho_Rest_Sonde.md": "4ce1e5b4"
+   },
+   "vorab_before_computation": true
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "e1b9bc2b338273468866395a6f11c7948af63fbef0522320b53532b02f92cc6f9bc30d6ba36c13fa176592798999cee6c53503e37a407eb2f31ece0499723449"
+}
