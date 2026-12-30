@@ -1,0 +1,92 @@
+== K0: Register + Numerik ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  classes_ok: True
+  load_bearing_7: True
+  chi_pi4: True
+  rho_ok: True
+  ident_ok: True
+  parity_c1: True
+  parity_c0: True
+  mixed_c05: True
+  back_ok: True
+  chi = arctan(1) = 0.785398163397; tan(2 phi) = 0.0793204103512; rho* = 0.0793204104; |diff| = 4.876e-11
+  Paritaet: |cos-Koeff bei c=+-1| = 0.0, |sin-Koeff bei c=0| = 0.0, c=1/2 gemischt: True
+  delta_e aus rho* rueckwaerts = 0.222222047075; |diff zu pi/12 - phi| = 2.423e-11
+  K0_pass = 1
+
+== H717a: Fundstellen (16) ==
+  h166_dipol: OK
+  h167a_oktant: OK
+  h167b_ordnung6: OK
+  h167c_rho: OK
+  h167d1_kandidaten: OK
+  h168a_zweige: OK
+  h168_coffen: OK
+  h168_h99: OK
+  h169a_projektor: OK
+  h169d_parity: OK
+  h169e_vorzeichen: OK
+  h170_isteil: OK
+  h170_beinahe: OK
+  k278_r42: OK
+  wiki_h169: OK
+  wiki_h170: OK
+  aufgeloest: 16/16
+
+== H717b: c-Kette ==
+  r42_lesart: widerlegt | Projektor 1/2(1+iL_e7) erzwingt c=1 nicht; Lesart zurueckgenommen (H169a)
+  paritaetsklassen: hergeleitet | c=0/+-1 = die Faelle fester sigma-Paritaet des Spin-1-Terms (H169d)
+  istepp: hergeleitet | -i: Schritt neutraler->geladener Term; Real-/Imaginaerteil (H170)
+  sektorverschiebung: hergeleitet | H99-Verschiebung pi/12 ist der Paritaetstausch (H169)
+  realisierungswahl: offen | warum der geladene Sektor C-sigma-symmetrisch ist / den Imaginaerteil liest (H169/H170)
+  oktant: hergeleitet | Oktant pi/12 aus c=1 + Spin-1-Term (H167a)
+  zweigwahl: hergeleitet | Zweig pi/12/pi/4 durch Ordnung 6, die Skala (H167b)
+  rho_verhaeltnis: offen | was rho = alpha/alpha-prime festlegt: 42 Kandidaten, 0 Treffer (H167d1)
+  x_versatz: gemessen | Versatz x = pi/12 - delta_e, gemessen +0,445 sigma an H158d (H716-Kette)
+  rho_tan2x: identitaet | rho* = tan 2x (H167d2/H169e; numerisch bestuetigt)
+  h99_ueberbau: set | Brannen-Form fuer Neutrinos (H99); alles steht unter H99 (H168)
+  Verteilung: {'widerlegt': 1, 'hergeleitet': 5, 'offen': 2, 'gemessen': 1, 'identitaet': 1, 'set': 1}; klassifiziert 11/11
+
+== H717c: Antwort ==
+  (i) r42-Lesart widerlegt und zurueckgenommen: True (H169a-Zitat)
+  (ii) Paritaetsklassen hergeleitet: True (H169d); -i-Schritt: True (H170);
+      Sektorverschiebung = Paritaetstausch (H169).
+  (iii) Drei Reste benannt: Realisierungswahl (True: wiki-Zeile „warum der geladene Sektor den Imaginaerteil liest"),
+      rho-Festlegung (True: 42 Kandidaten 0 Treffer), Versatz x (True / H716).
+  (iv) H99-Ueberbau: True („Alles steht unter H99") — tragende Setzung.
+  (v) Dokumentations-Lage: wiki-Offene-Probleme-Zeilen H167-H170 vorhanden (True, True);
+      die Reste sind dort bereits scharf benannt — kein Dokumentations-Gap; neu ist die Verknuepfung mit der H716-x-Kette.
+
+== H717d: negative Kontrolle ==
+  (i) H167d1: 42 Kandidaten, 0 Treffer: True
+  (ii) H169e: Vorzeichen nicht festgelegt (Spiegelzweige): True
+  (iii) H170: Beinahe-Treffer beta_sym 7e-4 als Gleichung ausgeschlossen: True
+  (iv) Numerik: tan(2 phi) = 0.07932041035 vs rho* = 0.0793204104 (|diff| = 4.88e-11 <= 1e-7: True)
+
+== key values ==
+K0_pass = 1.0000000000
+chi_val = 0.7853981634
+tan_2phi = 0.0793204104
+diff_rho = 0.0000000000
+diff_ident = 0.0000000000
+parity_cos_c1 = 0.0000000000
+parity_sin_c0 = 0.0000000000
+mixed_cos_c05 = 0.6000000000
+mixed_sin_c05 = 0.8000000000
+delta_e_back = 0.2222220471
+diff_back = 0.0000000000
+n_fundstellen = 16.0000000000
+n_fund_resolved = 16.0000000000
+n_nodes = 11.0000000000
+n_widerlegt = 1.0000000000
+n_hergeleitet = 5.0000000000
+n_offen = 2.0000000000
+n_gemessen = 1.0000000000
+n_identitaet = 1.0000000000
+n_set = 1.0000000000
+widerlegt_zitat = 1.0000000000
+n_neg_kontrollen = 3.0000000000
+n_load_bearing = 7.0000000000

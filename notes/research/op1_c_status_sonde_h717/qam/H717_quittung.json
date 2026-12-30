@@ -1,0 +1,326 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "8ee3cbff4c35aaa76e2204e9359625dc271511beac77cb1ec6914f2d833e5348ac1221d9b7e6eadb2b62dc9aedf76fce99f9607d027663363972d23f203eb5fb",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H717",
+  "files": [
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/Ergebnis_H717_c_Status_Sonde.md",
+    "role": "ergebnis",
+    "sha256": "fe41f00613877063418893deb63b401f78b496e3248c3bab2b1a58e794c3cb9e",
+    "found": "fe41f00613877063418893deb63b401f78b496e3248c3bab2b1a58e794c3cb9e"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992_daten.json",
+    "role": "output",
+    "sha256": "23ddc4ebe6c2ee058dd6aeae68594edb197a5e20ca6ae261353e30794e36b3ad",
+    "found": "23ddc4ebe6c2ee058dd6aeae68594edb197a5e20ca6ae261353e30794e36b3ad"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992_h717_c_status.py",
+    "role": "script",
+    "sha256": "61cba27b00841952653b5f29cba51636555a04efadb75759358a24c86d607a96",
+    "found": "61cba27b00841952653b5f29cba51636555a04efadb75759358a24c86d607a96"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+    "role": "output",
+    "sha256": "6b069bb881a08f485681341a4563ae8727cad6a03f51e2970dac9969eeafb1cc",
+    "found": "6b069bb881a08f485681341a4563ae8727cad6a03f51e2970dac9969eeafb1cc"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "f42ad1bc6341cb4d6d463d289036c67dcd06359a654f45078115b1cf71ddc777",
+    "found": "f42ad1bc6341cb4d6d463d289036c67dcd06359a654f45078115b1cf71ddc777"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2a0ff09ca1af3837ac9e25379dd050c1c17bcad20b7be89063f3bfb5e1c24db2",
+    "found": "2a0ff09ca1af3837ac9e25379dd050c1c17bcad20b7be89063f3bfb5e1c24db2"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/vergleich992.json",
+    "role": "output",
+    "sha256": "7cceb1831002780a5715ae4db426a51b8e1056c03f01c53b0aa2d86ac5aa382d",
+    "found": "7cceb1831002780a5715ae4db426a51b8e1056c03f01c53b0aa2d86ac5aa382d"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/Vorab_H717_c_Status_Sonde.md",
+    "role": "vorab",
+    "sha256": "01da11547e45ca0a7fa095653a11699fa1cfddcf491a7af7370b34a863e71af1",
+    "found": "01da11547e45ca0a7fa095653a11699fa1cfddcf491a7af7370b34a863e71af1"
+   }
+  ],
+  "verdict": {
+   "line": "30.12.2026. Vorab VorabH717cStatusSonde.md (Commit 900c9389, vor der Rechnung). Skript k992h717cstatus.py (k992out.txt, k992daten.json); Gegenprobe k992bgegenprobe.py (mpmath 50, umgekehrte Traversale, Substring-Zitate) (k992bout.txt); vergleich992.json 23/23 in Toleranz. Status: H717a–d — Urteil: trägt (c-Status-Sonde): K0 exakt (Register 27/15/21, Klassen 14/3/3/1, 44 set-Items, 7 β-LB) und Numerik bestätigt die H169-Kette auf mpmath 50: χ = arctan 1 = π/4; tan(2φ) = 0,0793204104 = ρ\\ auf 4,9e-11 (H167d2/H169e); die Identität −cos 2(δ − χ) = [(c² − 1) cos 2δ − 2c sin 2δ]/(1 + c²) exakt; Paritäts-Reinheit: bei c = ±1 verschwindet der cos-Koeffizient exakt (Term = ∓ sin 2δ, σ-ungerade), bei c = 0 der sin-Koeffizient (Term = −cos 2δ, σ-gerade), bei c = ½ gemischt (0,6/0,8) — die H169d-Klassen sind scharf. δe aus ρ\\ rückwärts: 0,2222220471 (|diff| = 2,4e-11). 16/16 Fundstellen mit Zitaten (H166 Dipol; H167 Oktant/Ordnung 6/ρ\\/42 Kandidaten; H168 Zweige/„warum c = 0 und 1“/„Alles steht unter H99“; H169 Projektor widerlegt/Paritätsklassen/Vorzeichen nicht festgelegt; H170 Imaginärteil/Beinahe-Treffer; k278 r42-Frage; wiki-Zeilen H169/H170). c-Kette 11/11 Knoten klassifiziert: 1 widerlegt (r42-Projektor-Lesart — H169a: „erzwingt c = 1 nicht“, Lesart „zurückgenommen“; die k278-offene Frage ist durch Widerlegung erledigt), 5 hergeleitet (Paritätsklassen c = 0/±1 als feste σ-Parität des Spin-1-Terms, H169d; −i-Schritt neutral→geladen als Real-/Imaginärteil der holomorphen quadratischen Form, H170; Sektorverschiebung π/12 = Paritätstausch, H169; Oktant π/12 aus c = 1 + Spin-1-Term, H167a; Zweigwahl π/12/π/4 durch Ordnung 6/die Skala, H167b), 2 offen (Realisierungswahl: warum der geladene Sektor Cσ-symmetrisch ist bzw. den Imaginärteil liest, H169/H170; ρ-Festlegung: keine native Zahl, H167d1), 1 gemessen (Versatz x, H716-Kette, +0,445σ an H158d), 1 Identität (ρ\\ = tan 2x, H167d2/H169e, numerisch bestätigt), 1 set (H99-Überbau: Brannen-Form für Neutrinos; „Alles steht unter H99“, H168). Negative Kontrolle: 3/3 Zitate (H167d1 42 Kandidaten 0 Treffer; H169e Vorzeichen nicht festgelegt, Spiegelzweige; H170 Beinahe-Treffer βsym 7e-4 als Gleichung ausgeschlossen). OP1/OP3 bleiben offen — kein OP wird als geschlossen dargestellt.",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_c_status_sonde_h717/Ergebnis_H717_c_Status_Sonde.md",
+   "blind": "partial",
+   "not_blind": [
+    "H166–H170",
+    "k278/k282 und die wiki-Offene-Probleme-Zeilen wurden in der Vorbefund-Suche scharf gelesen",
+    "Issue #10/#131-Kontext (Restdefekt explizit) lag vor",
+    "Autor „weiter“ (Anschluss an H716: neue offene Kante c-Wahl)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "chi_val",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.7853981634",
+    "cross": "0.7853981634",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "tan_2phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0793204104",
+    "cross": "0.0793204104",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_rho",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_ident",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "parity_cos_c1",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "parity_sin_c0",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mixed_cos_c05",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6000000000",
+    "cross": "0.6000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mixed_sin_c05",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.8000000000",
+    "cross": "0.8000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "delta_e_back",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2222220471",
+    "cross": "0.2222220471",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_back",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fundstellen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "16.0000000000",
+    "cross": "16.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fund_resolved",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "16.0000000000",
+    "cross": "16.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "11.0000000000",
+    "cross": "11.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_widerlegt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_hergeleitet",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "5.0000000000",
+    "cross": "5.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_offen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.0000000000",
+    "cross": "2.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_gemessen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_identitaet",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_set",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "widerlegt_zitat",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_neg_kontrollen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "3.0000000000",
+    "cross": "3.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_load_bearing",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "7.0000000000",
+    "cross": "7.0000000000",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_c_status_sonde_h717/Ergebnis_H717_c_Status_Sonde.md": null,
+    "notes/research/op1_c_status_sonde_h717/k992_daten.json": null,
+    "notes/research/op1_c_status_sonde_h717/k992_h717_c_status.py": null,
+    "notes/research/op1_c_status_sonde_h717/k992_out.txt": null,
+    "notes/research/op1_c_status_sonde_h717/k992b_gegenprobe.py": null,
+    "notes/research/op1_c_status_sonde_h717/k992b_out.txt": null,
+    "notes/research/op1_c_status_sonde_h717/vergleich992.json": null,
+    "notes/research/op1_c_status_sonde_h717/Vorab_H717_c_Status_Sonde.md": "900c9389"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "6af83afe28a5672b0a26f863d4e7d8dceb27efb24e9687b03a4fa6f00209e6b28fde119040bc540f91244d036e58085e23cfa8d40fce2d1790b68b8af549d3fa"
+}
