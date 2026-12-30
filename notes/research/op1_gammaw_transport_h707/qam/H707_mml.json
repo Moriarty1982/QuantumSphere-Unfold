@@ -1,0 +1,152 @@
+{
+ "id": "htest_h707",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H707",
+  "files": [
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/Ergebnis_H707_GammaW_Transport.md",
+    "role": "ergebnis",
+    "sha256": "cfb6f5b2708df6f3e4ea297d4f83757f94d0bb2ec838883cc667e29b5e692ac9"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/k982_daten.json",
+    "role": "output",
+    "sha256": "d81aba1209940a82404b3f950b45787b59dae3598456ce016504c755b7e557df"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/k982_h707_gammaw_transport.py",
+    "role": "script",
+    "sha256": "cec6caf05fb852fc3c43f7289a9876f0823eaf9c7dc337fd7c3b55767ca1f625"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/k982_out.txt",
+    "role": "output",
+    "sha256": "e9daa0725ad844c72d61eb0132af7198077a4ad81ffc7d3185d3c9d5a858b411"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/k982b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "eb033f743e2a1915bd8860443b71e82dc44b8d4e143eefa9c3f43321463c63cb"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/k982b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "e10626178f7ce39710f0c958627a9fcf96a0bfc4abe430fba5847cf0c6fa5be6"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/k982b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "65892114a9507516e7a056b4957dc1c6adb9456de2b670dd81608fb6677d3940"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/vergleich982.json",
+    "role": "output",
+    "sha256": "19eab1ff3bbd75d21a12656c05dd3d91fe255fdd2bb19d06f1745689f36acb3f"
+   },
+   {
+    "path": "notes/research/op1_gammaw_transport_h707/Vorab_H707_GammaW_Transport.md",
+    "role": "vorab",
+    "sha256": "0acf8894ee2cad8f107572c3bfe0b371de4eb4423243e7a28819a0796da85b63"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hits_gW",
+    "main": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982_out.txt",
+     "pattern": "n_hits_gW\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982b_out.txt",
+     "pattern": "n_hits_gW\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "best_d_gZ",
+    "main": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982_out.txt",
+     "pattern": "best_d_gZ\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982b_out.txt",
+     "pattern": "best_d_gZ\\s*=\\s*([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "best_d_6Z3",
+    "main": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982_out.txt",
+     "pattern": "best_d_6Z3\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982b_out.txt",
+     "pattern": "best_d_6Z3\\s*=\\s*([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_cross",
+    "main": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982_out.txt",
+     "pattern": "n_cross\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982b_out.txt",
+     "pattern": "n_cross\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "transport_explained",
+    "main": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982_out.txt",
+     "pattern": "transport_explained\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_gammaw_transport_h707/k982b_out.txt",
+     "pattern": "transport_explained\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_gammaw_transport_h707/Ergebnis_H707_GammaW_Transport.md": null,
+    "notes/research/op1_gammaw_transport_h707/k982_daten.json": null,
+    "notes/research/op1_gammaw_transport_h707/k982_h707_gammaw_transport.py": null,
+    "notes/research/op1_gammaw_transport_h707/k982_out.txt": null,
+    "notes/research/op1_gammaw_transport_h707/k982b_daten.json": null,
+    "notes/research/op1_gammaw_transport_h707/k982b_gegenprobe.py": null,
+    "notes/research/op1_gammaw_transport_h707/k982b_out.txt": null,
+    "notes/research/op1_gammaw_transport_h707/vergleich982.json": null,
+    "notes/research/op1_gammaw_transport_h707/Vorab_H707_GammaW_Transport.md": "b3c17303"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
