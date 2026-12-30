@@ -26379,3 +26379,52 @@ Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookke
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r220 Source-Only: c = 6 is the only integer multiple of Z3 in the PDG window; the counting root sits at c = 6.00175 (H706)}
+\addcontentsline{toc}{section}{v5-r220 Source-Only: integer multiple scan (H706)}
+\label{sec:v5-r220-vielfache}
+
+\paragraph{Purpose.}
+After v5-r219 (H705: split threshold-dependent, T* = 2.2684), answer "why 6?": scan \(\gamma = c\,Z_3\), \(c\in[4,8]\) — is \(c=6\)
+the only integer multiple inside the PDG window, and is any integer multiple counting-consistent? No new data enter, no register
+row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r220 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r220.1: H706 multiple scan (k981)}
+\label{subsec:v5-r220-h706}
+
+\paragraph{Test H706 / v5-r220.1 (k981; folder \texttt{notes/research/op1\_vielfache\_h706/}; advance note commit a443acf8 before the scan; 29 December 2026). Partly blind: H694–H705 were on hand.}
+PDG window in \(c=\gamma/Z_3\): \([5.99770,\,6.00149]\) (\(z=\mp2\)); the only integer inside is \(c=6\) (\(z(6Z_3)=+0.427\)).
+Counting side: \(\mathrm{zv}(cZ_3)\) for \(c=4..8\) is \(+1.07,\,+0.41,\,+5.72\cdot10^{-4},\,-0.27,\,-0.46\) — no integer \(c\) is
+counting-consistent; the counting root sits at \(c_Z=\gamma_Z/Z_3=6.00175\), i.e. just off the integer.
+\emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: unique\_integer\_6 = 1 — the 6 is selected among integer multiples by PDG; the counting root is deliberately
+non-integer. Verdict traegt.}
+
+\subsection*{v5-r220.2: Controls}
+\label{subsec:v5-r220-controls}
+
+k981 (Python float) with cross-check k981b (mpmath, 50 digits): vergleich981.json 8/8 within tolerance.
+QAM receipt: H706 receipt \texttt{056f4b60d13fec38} (record \texttt{0B1260E9}), status \texttt{continue}.
+
+\subsection*{v5-r220.3: What follows and what does not}
+\label{subsec:v5-r220-follows}
+
+Both sides "want" the 6 but for different reasons: the mass side selects \(c=6\) as the only integer PDG hit; the counting side
+has its root at \(c_Z=6.00175\), just off the integer, so no integer multiple satisfies the counting equation. The two channels
+land at \(6Z_3\) vs \(\gamma_Z\) — exactly the H700 split, now with the integer structure made explicit. OP1 stays open; residual
+defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind;
+no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
