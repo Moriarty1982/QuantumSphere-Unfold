@@ -1,0 +1,303 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "7bcefa9720a18d0adbe7c8ac1b8f9867e07c09857ed3d338282beacc4263647a710c44ac714d4d547cb6716507455ec1598df838236a064619d7e242455b3192",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H716",
+  "files": [
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/Ergebnis_H716_Phi_Provenienz.md",
+    "role": "ergebnis",
+    "sha256": "c4fab1ad396f3a65fe663cbee4d94e446fd9dbf48d5c59c5c7fc87a03e6631dd",
+    "found": "c4fab1ad396f3a65fe663cbee4d94e446fd9dbf48d5c59c5c7fc87a03e6631dd"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991_daten.json",
+    "role": "output",
+    "sha256": "566ca292b929e9e21cabbfcc11f284feeb3ca65a6b4f599c4965089419b1bf84",
+    "found": "566ca292b929e9e21cabbfcc11f284feeb3ca65a6b4f599c4965089419b1bf84"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991_h716_phi_provenienz.py",
+    "role": "script",
+    "sha256": "d80e93e158a42cdd209020d1a11cf8026023487078375ec05e2e07235b6ec0e0",
+    "found": "d80e93e158a42cdd209020d1a11cf8026023487078375ec05e2e07235b6ec0e0"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+    "role": "output",
+    "sha256": "527e7c02bbb6b6b1484a4352a9521e837ac88c531162f0bc25daab0af2044603",
+    "found": "527e7c02bbb6b6b1484a4352a9521e837ac88c531162f0bc25daab0af2044603"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "0a83a56c92aaddc9a07c97cf10d21e25b32b7c78f5b97509c6ec20fe1cb1358d",
+    "found": "0a83a56c92aaddc9a07c97cf10d21e25b32b7c78f5b97509c6ec20fe1cb1358d"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "c8312ca4423daf71eb1957c18e9eebb13af02c5182b674cb9a480c688cc31a3d",
+    "found": "c8312ca4423daf71eb1957c18e9eebb13af02c5182b674cb9a480c688cc31a3d"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/vergleich991.json",
+    "role": "output",
+    "sha256": "8ef27b95325b9894c758b59dff19b03bd75a76d82507f78993e5d38df699c75f",
+    "found": "8ef27b95325b9894c758b59dff19b03bd75a76d82507f78993e5d38df699c75f"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/Vorab_H716_Phi_Provenienz.md",
+    "role": "vorab",
+    "sha256": "0332e872a24f9d1511920e6c9e4372a7662539e1d0a6265742fb9a2a0f7512ee",
+    "found": "0332e872a24f9d1511920e6c9e4372a7662539e1d0a6265742fb9a2a0f7512ee"
+   }
+  ],
+  "verdict": {
+   "line": "30.12.2026. Vorab VorabH716PhiProvenienz.md (Commit b23d2ffc, vor der Rechnung). Skript k991h716phiprovenienz.py (k991out.txt, k991daten.json); Gegenprobe k991bgegenprobe.py (mpmath 50, umgekehrte Traversale, Substring-Zitate) (k991bout.txt); vergleich991.json 20/20 in Toleranz. Status: H716a–d — Urteil: trägt (Provenienz-Sonde): K0 exakt (27/15/21, Klassen 14/3/3/1, 44 set-Items, 7 β-LB; φ-Zeile eine der 3 measured) und numerische Kette konsistent: δe = π/12 − φ = 0,2222220471 liegt +0,445σ an H158d δexp = 0,2222217 ± 7,8e-7; 6φ = 0,2374640442; γH102 = 2(π/4 − 3δe) = 0,2374640442, |diff| = 0 exakt — die H102-Flussrelation ist algebraisch identisch mit γ = 6φ (der (s)-Inhalt von H102 ist allein die Behauptung, dass der Zähl-Skalar das Sechsfache des gemessenen Versatzes ist); der Bogen-Wert 0,2374638 ist exakt 6·Z3(7 Dezimalen), Rundungsdifferenz zum vollen Wert 2,44e-7 (im c-Fenster H706 enthalten). 11/11 Fundstellen aufgelöst mit Zitaten (Register-φ-Zeile, k525 Zeilen 29/50/61, H158d, H168a/b, H168- offener Punkt, H547, H711, Register-Z3-Kollision). Provenienz-Graph 10/10 Knoten klassifiziert (3 measured: me/mμ, δe, φ; 3 set: Brannen-Form r4, γ=6φ-Bindung=d3/P8, K=postulate J [extern entlastet, H708, zK = −0,43]; 1 definition: x := π/12 − δe (k525 (h)); 3 derived: π/12-Zweig [H168a symbolisch + H547 JB-Invarianz 15°+n·30°, H293], Neutrino-Kreuzprobe δν = π/6 − x [H168b, Identität 1e-12], 6φ [6×Definitionsgroße]). Antwort: (i) Der Wert 6φ wird ohne γ extrahiert — das H168b-Zitat (δe = π/12 − x, δν = π/6 − x, x = 0,0395773407) enthält kein γ-Token; die Extraktion braucht nur me/mμ (PDG), K = 2/3 (extern bestätigt), die Brannen-Form (set r4) und den π/12-Zweig (c = 1). (ii) Die Bindung γ = 6φ ist das Setzungsstück d3/P8 (k525 (s), H102; H711: „π/12 − θe = Z3“, isoliertes Setzungsstück). (iii) Neue offene Kante: die c-Wahl (warum c = 0 und 1, H168 — die Zweigwahl π/12/π/4 im geladenen Sektor trifft erst Ordnung 6, H167). (iv) Restdefekt-Graph v3 für die Kanalwert-Kette: d3/P8 trägt die Bindung; der Wert trägt auf 2 internen Sets (Brannen-Form; c-Wahl offen), 1 extern entlasteten (K), 2 Messgrößen (me, mμ), 1 doppelt gestützten symbolischen Zweig (π/12: H168a + H547/H293). Negative Kontrolle: Register-Negativkontrollen der φ-Zeile (H290–H294: φ nicht aus Kern-Phase fixiert) zitiert; Neutrino-Kreuzprobe als Zwei-Sektoren-Check; Namens-Kollision dokumentiert: Das Register-„Z3“ ist ein Wörterbuch („assignment generation -> copy t in Z3, formerly Z5, a0 = 30 deg“, Bit B4), der Bogen nennt φ ebenfalls „Z3“ — zwei verschiedene Objekte, beide mit Zitat unterschieden. OP1/OP3 bleiben offen — kein OP wird als geschlossen dargestellt.",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_phi_provenienz_h716/Ergebnis_H716_Phi_Provenienz.md",
+   "blind": "partial",
+   "not_blind": [
+    "Register-phi-Zeile",
+    "k525-Zeilen 29/50/61",
+    "H158d",
+    "H168",
+    "H547",
+    "H711 lagen vor (in der Vorbefund-Suche scharf gelesen)",
+    "Issue #10/#131-Kontext (Restdefekt explizit angeben) lag vor",
+    "Autor „weiter“"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_delta_e",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.4449989095",
+    "cross": "0.4449989095",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "delta_e_val",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2222220471",
+    "cross": "0.2222220471",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "six_phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2374640442",
+    "cross": "0.2374640442",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "gamma_h102",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2374640442",
+    "cross": "0.2374640442",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_binding",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_arc",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_arc_full",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000002442",
+    "cross": "0.0000002442",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fundstellen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "11.0000000000",
+    "cross": "11.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fund_resolved",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "11.0000000000",
+    "cross": "11.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "10.0000000000",
+    "cross": "10.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_nodes_classified",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "10.0000000000",
+    "cross": "10.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_measured_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "3.0000000000",
+    "cross": "3.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_set_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "3.0000000000",
+    "cross": "3.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_def_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_derived_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "3.0000000000",
+    "cross": "3.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "extraction_gamma_frei",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "neg_ctrl_quotes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_kollision",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.0000000000",
+    "cross": "2.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_load_bearing",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "7.0000000000",
+    "cross": "7.0000000000",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_phi_provenienz_h716/Ergebnis_H716_Phi_Provenienz.md": null,
+    "notes/research/op1_phi_provenienz_h716/k991_daten.json": null,
+    "notes/research/op1_phi_provenienz_h716/k991_h716_phi_provenienz.py": null,
+    "notes/research/op1_phi_provenienz_h716/k991_out.txt": null,
+    "notes/research/op1_phi_provenienz_h716/k991b_gegenprobe.py": null,
+    "notes/research/op1_phi_provenienz_h716/k991b_out.txt": null,
+    "notes/research/op1_phi_provenienz_h716/vergleich991.json": null,
+    "notes/research/op1_phi_provenienz_h716/Vorab_H716_Phi_Provenienz.md": "b23d2ffc"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "b2ac2166c6847d653fc824603e0b0a867e34a4b058ada16f1eeeb31977807b0829dcc9d003898892e4644107550402c814ea07dc39db93c52dc2e4f7aafc294f"
+}

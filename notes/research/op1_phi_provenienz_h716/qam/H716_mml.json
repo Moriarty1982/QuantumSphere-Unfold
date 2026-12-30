@@ -1,0 +1,328 @@
+{
+ "id": "htest_h716",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H716",
+  "files": [
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/Ergebnis_H716_Phi_Provenienz.md",
+    "role": "ergebnis",
+    "sha256": "c4fab1ad396f3a65fe663cbee4d94e446fd9dbf48d5c59c5c7fc87a03e6631dd"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991_daten.json",
+    "role": "output",
+    "sha256": "566ca292b929e9e21cabbfcc11f284feeb3ca65a6b4f599c4965089419b1bf84"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991_h716_phi_provenienz.py",
+    "role": "script",
+    "sha256": "d80e93e158a42cdd209020d1a11cf8026023487078375ec05e2e07235b6ec0e0"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+    "role": "output",
+    "sha256": "527e7c02bbb6b6b1484a4352a9521e837ac88c531162f0bc25daab0af2044603"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "0a83a56c92aaddc9a07c97cf10d21e25b32b7c78f5b97509c6ec20fe1cb1358d"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "c8312ca4423daf71eb1957c18e9eebb13af02c5182b674cb9a480c688cc31a3d"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/vergleich991.json",
+    "role": "output",
+    "sha256": "8ef27b95325b9894c758b59dff19b03bd75a76d82507f78993e5d38df699c75f"
+   },
+   {
+    "path": "notes/research/op1_phi_provenienz_h716/Vorab_H716_Phi_Provenienz.md",
+    "role": "vorab",
+    "sha256": "0332e872a24f9d1511920e6c9e4372a7662539e1d0a6265742fb9a2a0f7512ee"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "K0\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "K0\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_delta_e",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "z\\_delta\\_e\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "z\\_delta\\_e\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "delta_e_val",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "delta\\_e\\_val\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "delta\\_e\\_val\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "six_phi",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "six\\_phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "six\\_phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "gamma_h102",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "gamma\\_h102\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "gamma\\_h102\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_binding",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "diff\\_binding\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "diff\\_binding\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_arc",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "diff\\_arc\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "diff\\_arc\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_arc_full",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "diff\\_arc\\_full\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "diff\\_arc\\_full\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fundstellen",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fund_resolved",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_fund\\_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_fund\\_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_nodes",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_nodes_classified",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_nodes\\_classified\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_nodes\\_classified\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_measured_nodes",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_measured\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_measured\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_set_nodes",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_set\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_set\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_def_nodes",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_def\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_def\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_derived_nodes",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_derived\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_derived\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "extraction_gamma_frei",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "extraction\\_gamma\\_frei\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "extraction\\_gamma\\_frei\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "neg_ctrl_quotes",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "neg\\_ctrl\\_quotes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "neg\\_ctrl\\_quotes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_kollision",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_kollision\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_kollision\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_load_bearing",
+    "main": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991_out.txt",
+     "pattern": "n\\_load\\_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_phi_provenienz_h716/k991b_out.txt",
+     "pattern": "n\\_load\\_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_phi_provenienz_h716/Ergebnis_H716_Phi_Provenienz.md": null,
+    "notes/research/op1_phi_provenienz_h716/k991_daten.json": null,
+    "notes/research/op1_phi_provenienz_h716/k991_h716_phi_provenienz.py": null,
+    "notes/research/op1_phi_provenienz_h716/k991_out.txt": null,
+    "notes/research/op1_phi_provenienz_h716/k991b_gegenprobe.py": null,
+    "notes/research/op1_phi_provenienz_h716/k991b_out.txt": null,
+    "notes/research/op1_phi_provenienz_h716/vergleich991.json": null,
+    "notes/research/op1_phi_provenienz_h716/Vorab_H716_Phi_Provenienz.md": "b23d2ffc"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
