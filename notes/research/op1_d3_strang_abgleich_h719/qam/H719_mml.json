@@ -1,0 +1,679 @@
+{
+ "id": "htest_h719",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H719",
+  "files": [
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/Ergebnis_H719_d3_Strang_Abgleich.md",
+    "role": "ergebnis",
+    "sha256": "c7e37e8999120ebc390b1cd53770583df5e34d7b19d0a82da9480f3d5b0e88f2"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994_daten.json",
+    "role": "output",
+    "sha256": "a7fa53ae6fe929e740cca3d800970fb67ead840323d958123691075affee5d0a"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994_h719_d3_strang.py",
+    "role": "script",
+    "sha256": "277595000ffc10e8b57a970375e788ba424636a5f8531ec543e957aca7ba14ec"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+    "role": "output",
+    "sha256": "c0aeff7cfefcf627feb44a53cae2444ae5b9fceff36265f3edcc75d35774e23b"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "31c05542e637958cc045b30286bec67159354a30285d1884b563d53fe7522a73"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7b62185a2754401390999db134c6e11c0688667b4cca78a4f6e22a7bf4fe6f56"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/vergleich994.json",
+    "role": "output",
+    "sha256": "d38d89e1907f4a07759d30ac222cda8ca498c59b8dace8e30c0c9da2b498c775"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/Vorab_H719_d3_Strang_Abgleich.md",
+    "role": "vorab",
+    "sha256": "fac19f1c411126c795c009b2b59a560c1aa83c2bc846779b7d5a9262387ded7d"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "tan_2phi",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "tan_2phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "tan_2phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_rho",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "diff_rho\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "diff_rho\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "delta_e",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "delta_e\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "delta_e\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "drei_delta_e",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "drei_delta_e\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "drei_delta_e\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "omega_okt",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "omega_okt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "omega_okt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "phase_okt",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "phase_okt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "phase_okt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "phase_a_gz",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "phase_a_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "phase_a_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "dist_a_gz",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "dist_a_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "dist_a_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "phase_a_6phi",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "phase_a_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "phase_a_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "dist_a_6phi",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "dist_a_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "dist_a_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "phase_b_gz",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "phase_b_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "phase_b_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "dist_b_r28",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "dist_b_r28\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "dist_b_r28\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "omega_b",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "omega_b\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "omega_b\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "ratio_b",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "ratio_b\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "ratio_b\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_b",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "z_b\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "z_b\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "theta_root",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "theta_root\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "theta_root\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "root_dist",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "root_dist\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "root_dist\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "bal_gz",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "bal_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "bal_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "bal_root",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "bal_root\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "bal_root\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "bal_6phi",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "bal_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "bal_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "kappa",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "kappa\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "kappa\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "kappa_z_h633",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "kappa_z_h633\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "kappa_z_h633\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "kappa_z_ct001",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "kappa_z_ct001\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "kappa_z_ct001\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "gl",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "gl\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "gl\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fundstellen",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fund_resolved",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_fund_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_fund_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_nodes",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_Erkundung",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_Erkundung\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_Erkundung\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_exakt",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_exakt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_exakt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_gemessen-vs-Zaehlwert",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_gemessen\\-vs\\-Zaehlwert\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_gemessen\\-vs\\-Zaehlwert\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_Dokumentations-Korrektur",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_Dokumentations\\-Korrektur\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_Dokumentations\\-Korrektur\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hergeleitet-plus-Daten",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_hergeleitet\\-plus\\-Daten\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_hergeleitet\\-plus\\-Daten\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_Umformung",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_Umformung\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_Umformung\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_Lesart",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_Lesart\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_Lesart\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_placeholder",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_placeholder\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_placeholder\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hergeleitet",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_hergeleitet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_hergeleitet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_offen-benannt",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_offen\\-benannt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_offen\\-benannt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_gesetzt",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_gesetzt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_gesetzt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H719a_pass",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "H719a_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "H719a_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H719b_pass",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "H719b_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "H719b_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H719c_pass",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "H719c_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "H719c_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H719d_pass",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "H719d_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "H719d_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "H719e_pass",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "H719e_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "H719e_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "TRAEGT",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "TRAEGT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "TRAEGT\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_neg_kontrollen",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_neg_kontrollen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_neg_kontrollen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_load_bearing",
+    "main": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+     "pattern": "n_load_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+     "pattern": "n_load_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_d3_strang_abgleich_h719/Ergebnis_H719_d3_Strang_Abgleich.md": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994_daten.json": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994_h719_d3_strang.py": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994b_gegenprobe.py": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt": null,
+    "notes/research/op1_d3_strang_abgleich_h719/vergleich994.json": null,
+    "notes/research/op1_d3_strang_abgleich_h719/Vorab_H719_d3_Strang_Abgleich.md": "a68f44c4"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
