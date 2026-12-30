@@ -1,0 +1,48 @@
+\clearpage
+\section*{v5-r219 Source-Only: threshold sensitivity of the forced split — n\_both flips at T* = 2.268 sigma and V* = 4.7e-4 (H705)}
+\addcontentsline{toc}{section}{v5-r219 Source-Only: threshold sensitivity (H705)}
+\label{sec:v5-r219-schwelle}
+
+\paragraph{Purpose.}
+After v5-r218 (H704: \(\gamma_W\) unexplained as variant root), quantify how threshold-dependent the "forced split" of H700 is:
+at which PDG z-threshold \(T\) or counting tolerance \(V\) does \(n_{\rm both}\) flip from 0 to 1? No new data enter, no register
+row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r219 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r219.1: H705 threshold scan (k980)}
+\label{subsec:v5-r219-h705}
+
+\paragraph{Test H705 / v5-r219.1 (k980; folder \texttt{notes/research/op1\_schwelle\_h705/}; advance note commit 6897c7d0 before the scan; 29 December 2026). Partly blind: H694–H704 were on hand.}
+190 candidates as in k975. Baseline: \(n_{\rm both}(T{=}2, V{=}10^{-9})=0\), \(n_{z2}=2\), \(n_{zv0}=1\). Flip points:
+\(T^*=2.2684=|z(\gamma_Z)|\) (PDG side — \(\gamma_Z\) becomes PDG-consistent only above \(2.27\sigma\)) and
+\(V^*=4.72\cdot10^{-4}=|\mathrm{zv}(\gamma_W)|\) (counting side — \(\gamma_W\) is the first PDG-consistent candidate to become
+counting-consistent, \(6\varphi\) follows at \(5.72\cdot10^{-4}\)). \emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: the split is forced exactly when the PDG side is stricter than \(2.27\sigma\) and the counting side stricter than
+\(\approx5\cdot10^{-4}\); robust = 0 under the advance-note criterion — verdict traegt teilweise (threshold dependence quantified).}
+
+\subsection*{v5-r219.2: Controls}
+\label{subsec:v5-r219-controls}
+
+k980 (Python float, grid) with cross-check k980b (mpmath, 50 digits, exact minima): vergleich980.json 9/9 within tolerance
+(T*, V* with grid tolerance). QAM receipt: H705 receipt \texttt{c97f8fcba367fb41} (record \texttt{3AAF7A58}), status \texttt{continue}.
+
+\subsection*{v5-r219.3: What follows and what does not}
+\label{subsec:v5-r219-follows}
+
+"Forced" is not absolute: \(\gamma_Z\) misses PDG only at \(z=2.27\) (at \(2.5\sigma\) it would be a both-candidate), and the counting
+side needs a tolerance of \(\approx5\cdot10^{-4}\) to admit \(6\varphi/\gamma_W\). Both choices (2 sigma, exact counting) are
+conventional and met, so the split stands — but its strength is now quantified as threshold-dependent. OP1 stays open; residual
+defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind;
+no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
