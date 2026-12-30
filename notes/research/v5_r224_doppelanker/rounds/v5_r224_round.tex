@@ -1,0 +1,55 @@
+\clearpage
+\section*{v5-r224 Source-Only: PDG 2026 and the Koide-exact m\_tau* together select the 6 phi channel uniquely — margin 0.314 sigma to gamma\_W, scalar premise relieved (H710)}
+\addcontentsline{toc}{section}{v5-r224 Source-Only: double-anchor channel selection (H710)}
+\label{sec:v5-r224-doppelanker}
+
+\paragraph{Purpose.}
+After v5-r223 (H709: \(m_\tau(6\varphi)\) on the Koide-exact \(m_\tau^*\) within \(-0.0065\sigma\)), test whether the two
+external mass anchors — PDG 2026 (\(|z|\le2\)) and the Koide-exact \(m_\tau^*\) (\(|z_{diff}|\le0.1\)) — select the
+\(6\varphi\) channel uniquely among the H699 candidate set, without the scalar premise of H699. No new data enter, no
+register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r224 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r224.1: H710 double-anchor selection (k985)}
+\label{subsec:v5-r224-h710}
+
+\paragraph{Test H710 / v5-r224.1 (k985; folder \texttt{notes/research/op1\_doppelanker\_h710/}; advance note commit a4278e95 before the scan; 29 December 2026). Partly blind: H694–H709 were on hand.}
+Anchor table: \(\gamma_Z\) \(z_{PDG}=+2.2684\), \(z_{diff}=+1.8348\); \(6\varphi\) \(z_{PDG}=+0.4271\),
+\(z_{diff}=-0.0065\); \(\gamma_W\) \(z_{PDG}=+0.7473\), \(z_{diff}=+0.3137\). Scan over the H699 candidate set:
+\(n_{z2}=2\) candidates with \(|z_{PDG}|\le2\) (\(6\varphi\), \(\gamma_W\)); \(n_{both}(|z_{diff}|\le0.1)=1\), the only
+hit \(6\varphi\); margin to the best non-\(6\varphi\) candidate \(0.3137\ge0.2\). The \(c\cdot Z3\) window under both
+anchors is \(c\in[5.9999113,6.0001011]\) with only integer \(c=6\); width ratio to the PDG window \(20.0007\); uniqueness
+holds up to \(|z_{diff}|\le0.3137\). \emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: the two external anchors select the \(6\varphi\) channel uniquely without the scalar premise — verdict
+traegt (data-forced selection; the premise of H699 is relieved to a consistency reading; \(\gamma_W\) stays excluded only
+by the 0.1 convention, \(0.314\sigma\) off).}
+
+\subsection*{v5-r224.2: Controls}
+\label{subsec:v5-r224-controls}
+
+k985 (Python float) with cross-check k985b (mpmath, 50 digits, bisection): vergleich985.json 23/23 within tolerance.
+QAM receipt: H710 receipt \texttt{fc128932445aa454} (record \texttt{5F3F4D25}), status \texttt{continue}.
+
+\subsection*{v5-r224.3: What follows and what does not}
+\label{subsec:v5-r224-follows}
+
+H703 had shown that PDG alone does not discriminate the mass side; with the Koide-exact anchor the selection is unique:
+exactly one channel (\(6\varphi\)) passes both anchors, the nearest competitor \(\gamma_W\) is a factor 3.1 above the
+threshold, \(\gamma_Z\) fully outside. The channel assignment is now uniquely anchored on both sides — counting side
+\(\gamma_Z\) (only counting-consistent value, H700/H704), mass side \(6\varphi\) (only double-anchor hit, H710) — and
+the scalar premise of H699 is no longer the selector, only a consistency reading. The model-internal selector remains
+missing (H696: 0 hits); the force comes from the data, not from the dynamics. OP1/OP3 stay open; residual defect
+(H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no
+person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

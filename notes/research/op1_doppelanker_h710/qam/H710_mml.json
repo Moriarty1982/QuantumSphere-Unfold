@@ -1,0 +1,373 @@
+{
+ "id": "htest_h710",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H710",
+  "files": [
+   {
+    "path": "notes/research/op1_doppelanker_h710/Ergebnis_H710_Doppelanker.md",
+    "role": "ergebnis",
+    "sha256": "d7a8988dd956547c64213c3961e43fd587e0fc7cf72204e4ae70c9705d4757df"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985_daten.json",
+    "role": "output",
+    "sha256": "2b59d141d668e026d4813824fba1c1f71bc593bf5e2937ed24ad22459cac2e09"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985_h710_doppelanker.py",
+    "role": "script",
+    "sha256": "68a8e04c94ca41e0241b6fd291f5d456e03f4cfa2fbb073ddc0e9ed13ba4d1cc"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+    "role": "output",
+    "sha256": "9f62a2677d6d7ae41ebc5ee8198fdb49518ab816c8a21a093400121a347f2848"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "008ee7a65d3497b686977c070a8d8d694b63526fee9a8215ba6f41d2d521cfd2"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "952796f11adbaafc65cd1319cbbe5a97bbbd99a81c36161763c88870f74e7e39"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "fd925414320dd5b7b232d66576f045613531f00206d45790fb4e173dc6f65490"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/vergleich985.json",
+    "role": "output",
+    "sha256": "d4e283afb57c1d45f32bd43de3a9fe4b4415da66a5f6fd9f5c5ad01d21ea1f76"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/Vorab_H710_Doppelanker.md",
+    "role": "vorab",
+    "sha256": "5ba78c2b741ae8d3ff78f669ce11b75ef851c6b479dfb3d1351916cbf917dc5a"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "m_tau_star",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "m_tau_star\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "m_tau_star\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "m_tau_6phi",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "m_tau_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "m_tau_6phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_pdg_6phi",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "z_pdg_6phi\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "z_pdg_6phi\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_diff_6phi",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "z_diff_6phi\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "z_diff_6phi\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "m_tau_gz",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "m_tau_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "m_tau_gz\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_pdg_gz",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "z_pdg_gz\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "z_pdg_gz\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_diff_gz",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "z_diff_gz\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "z_diff_gz\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "m_tau_gw",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "m_tau_gw\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "m_tau_gw\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_pdg_gw",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "z_pdg_gw\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "z_pdg_gw\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_diff_gw",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "z_diff_gw\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "z_diff_gw\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_z2",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "n_z2\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "n_z2\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_both",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "n_both\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "n_both\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "margin",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "margin\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "margin\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "c_lo",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "c_lo\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "c_lo\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "c_hi",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "c_hi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "c_hi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "c_lo_pdg",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "c_lo_pdg\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "c_lo_pdg\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "c_hi_pdg",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "c_hi_pdg\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "c_hi_pdg\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "width_ratio",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "width_ratio\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "width_ratio\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "ints_in_window",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "ints_in_window\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "ints_in_window\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "unique_ok",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "unique_ok\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "unique_ok\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "window_ok",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "window_ok\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "window_ok\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "urteil_traegt",
+    "main": {
+     "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+     "pattern": "urteil_traegt\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+     "pattern": "urteil_traegt\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_doppelanker_h710/Ergebnis_H710_Doppelanker.md": null,
+    "notes/research/op1_doppelanker_h710/k985_daten.json": null,
+    "notes/research/op1_doppelanker_h710/k985_h710_doppelanker.py": null,
+    "notes/research/op1_doppelanker_h710/k985_out.txt": null,
+    "notes/research/op1_doppelanker_h710/k985b_daten.json": null,
+    "notes/research/op1_doppelanker_h710/k985b_gegenprobe.py": null,
+    "notes/research/op1_doppelanker_h710/k985b_out.txt": null,
+    "notes/research/op1_doppelanker_h710/vergleich985.json": null,
+    "notes/research/op1_doppelanker_h710/Vorab_H710_Doppelanker.md": "a4278e95"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

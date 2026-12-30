@@ -1,0 +1,334 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "04b0db524609a2f894105f4a18ec06136c18d201bd0643381292aef5fadd5f3a13fa8ff3eb41fc9f7a70995d139cbf6737fea88b0713e489ab9c4c420d6efcb4",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H710",
+  "files": [
+   {
+    "path": "notes/research/op1_doppelanker_h710/Ergebnis_H710_Doppelanker.md",
+    "role": "ergebnis",
+    "sha256": "d7a8988dd956547c64213c3961e43fd587e0fc7cf72204e4ae70c9705d4757df",
+    "found": "d7a8988dd956547c64213c3961e43fd587e0fc7cf72204e4ae70c9705d4757df"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985_daten.json",
+    "role": "output",
+    "sha256": "2b59d141d668e026d4813824fba1c1f71bc593bf5e2937ed24ad22459cac2e09",
+    "found": "2b59d141d668e026d4813824fba1c1f71bc593bf5e2937ed24ad22459cac2e09"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985_h710_doppelanker.py",
+    "role": "script",
+    "sha256": "68a8e04c94ca41e0241b6fd291f5d456e03f4cfa2fbb073ddc0e9ed13ba4d1cc",
+    "found": "68a8e04c94ca41e0241b6fd291f5d456e03f4cfa2fbb073ddc0e9ed13ba4d1cc"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985_out.txt",
+    "role": "output",
+    "sha256": "9f62a2677d6d7ae41ebc5ee8198fdb49518ab816c8a21a093400121a347f2848",
+    "found": "9f62a2677d6d7ae41ebc5ee8198fdb49518ab816c8a21a093400121a347f2848"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "008ee7a65d3497b686977c070a8d8d694b63526fee9a8215ba6f41d2d521cfd2",
+    "found": "008ee7a65d3497b686977c070a8d8d694b63526fee9a8215ba6f41d2d521cfd2"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "952796f11adbaafc65cd1319cbbe5a97bbbd99a81c36161763c88870f74e7e39",
+    "found": "952796f11adbaafc65cd1319cbbe5a97bbbd99a81c36161763c88870f74e7e39"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/k985b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "fd925414320dd5b7b232d66576f045613531f00206d45790fb4e173dc6f65490",
+    "found": "fd925414320dd5b7b232d66576f045613531f00206d45790fb4e173dc6f65490"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/vergleich985.json",
+    "role": "output",
+    "sha256": "d4e283afb57c1d45f32bd43de3a9fe4b4415da66a5f6fd9f5c5ad01d21ea1f76",
+    "found": "d4e283afb57c1d45f32bd43de3a9fe4b4415da66a5f6fd9f5c5ad01d21ea1f76"
+   },
+   {
+    "path": "notes/research/op1_doppelanker_h710/Vorab_H710_Doppelanker.md",
+    "role": "vorab",
+    "sha256": "5ba78c2b741ae8d3ff78f669ce11b75ef851c6b479dfb3d1351916cbf917dc5a",
+    "found": "5ba78c2b741ae8d3ff78f669ce11b75ef851c6b479dfb3d1351916cbf917dc5a"
+   }
+  ],
+  "verdict": {
+   "line": "29.12.2026. Vorab VorabH710Doppelanker.md (Commit a4278e95, vor der Rechnung). Skript k985h710doppelanker.py (k985out.txt, k985daten.json); Gegenprobe k985bgegenprobe.py (mpmath 50, Bisektion) (k985bout.txt, k985bdaten.json); vergleich985.json 23/23. Status: H710a–d — Urteil: trägt (Daten-Zwang): nboth(|zPDG|≤2 und |zdiff|≤0,1) = 1, einziger Treffer 6φ; Margin zum besten Nicht-6φ-Kandidaten (γW) = 0,3137 ≥ 0,2; Doppel-Anker-c-Fenster [5,9999113, 6,0001011] enthält als einzige ganze Zahl c = 6; Breitenverhältnis zum PDG-Fenster 20,0007. Die Kanalwahl der Massenseite ist damit ohne die Skalar-Prämisse von H699 durch zwei externe Anker erzwungen; die Prämisse wird von „Selektor“ zu „Konsistenz-Lesart“ entlastet. Einschränkung: γW liegt nur 0,314σ vom Koide-Anker (kein hartes 2σ-Ausschließen; Eindeutigkeit gilt für Toleranzen bis 0,3137). OP1/OP3 bleiben offen; Seed-Liste 6/1/8, Register v5.16.0 unverändert.",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_doppelanker_h710/Ergebnis_H710_Doppelanker.md",
+   "blind": "partial",
+   "not_blind": [
+    "H694–H709 lagen vor (H708: m_tau* = 1776",
+    "96903 MeV; H709: z_diff(6phi) = −0",
+    "0065; H699: 6phi und gamma_W die einzigen PDG-Treffer; H698: z(gamma_W) = 0",
+    "75; H706: PDG-c-Fenster)",
+    "Autor: „weiter“ — Doppel-Anker-Selektion gegen die Skalar-Prämisse"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "m_tau_star",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1776.9690270830",
+    "cross": "1776.9690270830",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "m_tau_6phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1776.9684419659",
+    "cross": "1776.9684419658",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "z_pdg_6phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.4271329539",
+    "cross": "0.4271329539",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_diff_6phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "-0.0065013018",
+    "cross": "-0.0065013018",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "m_tau_gz",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1777.1341555443",
+    "cross": "1777.1341555443",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_pdg_gz",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.2683949370",
+    "cross": "2.2683949369",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "z_diff_gz",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.8347606813",
+    "cross": "1.8347606812",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "m_tau_gw",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1776.9972600012",
+    "cross": "1776.9972600012",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_pdg_gw",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.7473333470",
+    "cross": "0.7473333469",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "z_diff_gw",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.3136990913",
+    "cross": "0.3136990912",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "n_z2",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_both",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "margin",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.3136990913",
+    "cross": "0.3136990912",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "c_lo",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "5.9999112598",
+    "cross": "5.9999112598",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_hi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "6.0001010802",
+    "cross": "6.0001010802",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_lo_pdg",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "5.9976961772",
+    "cross": "5.9976961772",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_hi_pdg",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "6.0014927167",
+    "cross": "6.0014927167",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "width_ratio",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "20.0007003752",
+    "cross": "20.0007003757",
+    "difference": "5.000E-10",
+    "agree": true
+   },
+   {
+    "name": "ints_in_window",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "unique_ok",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "window_ok",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "urteil_traegt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_doppelanker_h710/Ergebnis_H710_Doppelanker.md": null,
+    "notes/research/op1_doppelanker_h710/k985_daten.json": null,
+    "notes/research/op1_doppelanker_h710/k985_h710_doppelanker.py": null,
+    "notes/research/op1_doppelanker_h710/k985_out.txt": null,
+    "notes/research/op1_doppelanker_h710/k985b_daten.json": null,
+    "notes/research/op1_doppelanker_h710/k985b_gegenprobe.py": null,
+    "notes/research/op1_doppelanker_h710/k985b_out.txt": null,
+    "notes/research/op1_doppelanker_h710/vergleich985.json": null,
+    "notes/research/op1_doppelanker_h710/Vorab_H710_Doppelanker.md": "a4278e95"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "fc128932445aa454611dffb3585882e8f1a8c24eb3f386f5d1d2b5a613dc9c9cc13174a748c72e0e1161bb9d61d4dd32879693a2ab03faa751fcd1b2ba12203d"
+}
