@@ -1,0 +1,119 @@
+== K0: H692-Reproduktion (Register v5.16.0) ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  beta_sym_token: True
+  distinct set-Items: 41; beta-relevante entries: 11; load-bearing: 7
+  K0_pass = 1
+    LB_alt: H46: epsilon=artanh(beta_sym) (counting postulate)
+    LB_alt: K=2/3 (postulate J)
+    LB_alt: beta_sym from the counting postulate
+    LB_alt: gamma_BI from the counting equation (postulate)
+    LB_alt: gamma_M from the counting rule
+    LB_alt: postulate J
+    LB_alt: reading |U_e2|^2=beta_sym^2
+
+== H714a: Bogen-Graph (21 Knoten) ==
+  H693: Vorab=True Ergebnis=True Urteil=widerlegt
+  H694: Vorab=True Ergebnis=True Urteil=widerlegt
+  H695: Vorab=True Ergebnis=True Urteil=widerlegt
+  H696: Vorab=True Ergebnis=True Urteil=trägt teilweise
+  H697: Vorab=True Ergebnis=True Urteil=widerlegt
+  H698: Vorab=True Ergebnis=True Urteil=traegt teilweise
+  H699: Vorab=True Ergebnis=True Urteil=traegt
+  H700: Vorab=True Ergebnis=True Urteil=trägt
+  H701: Vorab=True Ergebnis=True Urteil=trägt (Robustheit)
+  H702: Vorab=True Ergebnis=True Urteil=trägt (verallgemeinerte Robustheit)
+  H703: Vorab=True Ergebnis=True Urteil=widerlegt (Massenseite anpassbar, robust_mass = 0)
+  H704: Vorab=True Ergebnis=True Urteil=widerlegt (keine strukturelle Erklärung)
+  H705: Vorab=True Ergebnis=True Urteil=trägt teilweise (Schwellenabhängigkeit quantifiziert)
+  H706: Vorab=True Ergebnis=True Urteil=trägt
+  H707: Vorab=True Ergebnis=True Urteil=widerlegt (nicht transport-erklärt)
+  H708: Vorab=True Ergebnis=True Urteil=trägt (Koide extern bestätigt)
+  H709: Vorab=True Ergebnis=True Urteil=trägt (Kanal konsistent)
+  H710: Vorab=True Ergebnis=True Urteil=trägt (Daten-Zwang)
+  H711: Vorab=True Ergebnis=True Urteil=widerlegt (Kandidat)
+  H712: Vorab=True Ergebnis=True Urteil=trägt (struktureller Zwang)
+  H713: Vorab=True Ergebnis=True Urteil=trägt (Lückenschluss)
+  Knoten aufgeloest (Vorab+Ergebnis+Urteil): 21/21; interne Kanten: 82
+
+== H714b: Massenkanal-Kette (14 Glieder) ==
+  6phi_kanal: Fundstelle=True Status=derived
+    [set] Vorab_H695_OP1_Koide.md: hit=True token='Lesart' fruehe Lesart, nicht hergeleitet
+    [derived] Ergebnis_H710_Doppelanker.md: hit=True token='erzwungen' Doppel-Anker selektiert 6phi daten-erzwungen
+    [derived] Ergebnis_H713_Registersonde.md: hit=True token='robust' Eindeutigkeit register-weit robust
+  theta_form: Fundstelle=True Status=set
+    [set] Abhaengigkeiten_Modellgroessen.md: hit=True token='(s)' k525-Setzungsmarker (s) fuer H102
+    [set] Ergebnis_H703_Massenseite.md: hit=True token='anpassbar' Form nicht erzwungen: 3,6e-4-Anpassung genuegen (H703)
+    [set] Ergebnis_H711_Winkel.md: hit=True token='Setzungsst' d3/P8 als einziges freies Stueck benannt (H711)
+  koide_wurzel: Fundstelle=True Status=set
+    [set] Abhaengigkeiten_Modellgroessen.md: hit=True token='(s)' H102-Zeile inkl. Wurzelverfahren als (s)
+    [set] Ergebnis_H709_Koide_exakt.md: hit=True token='Semi-zirkul' beide Seiten nutzen die Koide-Struktur (H709)
+  me_mu_masses: Fundstelle=True Status=measured
+    [measured] Abhaengigkeiten_Modellgroessen.md: hit=True token='Messung' 
+    [measured] Ergebnis_H708_Koide_PDG.md: hit=True token='PDG' 
+  pdg_anchor: Fundstelle=True Status=measured
+    [measured] Ergebnis_H708_Koide_PDG.md: hit=True token='PDG' 
+  koide_k23: Fundstelle=True Status=measured
+    [set] Abhaengigkeiten_Modellgroessen.md: hit=True token='Postulat' Register-Postulat J (r63.7), eines der 7 alten LB
+    [measured] Ergebnis_H708_Koide_PDG.md: hit=True token='extern best' PDG 2026 final: z_K = -0,43 — Postulat extern entlastet
+  doppel_anker_krit: Fundstelle=True Status=set
+    [set] Vorab_H710_Doppelanker.md: hit=True token='Konvention' Schwellen vorab festgelegt, Margin explizit berichtet
+  skalar_praemisse: Fundstelle=True Status=set
+    [set] Vorab_H699_Invarianz.md: hit=True token='offen markieren' 
+    [relief] Ergebnis_H710_Doppelanker.md: hit=True token='entlastet' Prämisse wird Konsistenz-Lesart (H710)
+  zaehl_ausschluss: Fundstelle=True Status=derived
+    [derived] Ergebnis_H712_Zahlkanal.md: hit=True token='erzwungen' Zählkanal strukturell als Massenkanal ausgeschlossen (H712)
+  wand_ausschluss: Fundstelle=True Status=derived
+    [derived] Ergebnis_H698_Wandwert.md: hit=True token='Zaehlverletzung' γ_W als Wandwert durch Zählverletzung ausgeschlossen
+  bit_summe: Fundstelle=True Status=derived
+    [derived] Ergebnis_H711_Winkel.md: hit=True token='Bit' Zählgleichung ist Bit-Summe; Winkel-Kandidat widerlegt
+  beta_kette: Fundstelle=True Status=set
+    [set] Ergebnis_H692_OP1_Restdefekt_Graph.md: hit=True token='set-Items' 7 LB set-Items der β-Kette (H692, Register)
+  z3_messzahl: Fundstelle=True Status=measured
+    [measured] Vorab_H695_OP1_Koide.md: hit=True token='Messzahl' 
+    [measured] Abhaengigkeiten_Modellgroessen.md: hit=True token='Messzahl' unter J extrahiert — J-Kopplung dokumentiert
+  frame_t6: Fundstelle=True Status=derived
+    [derived] Vorab_H695_OP1_Koide.md: hit=True token='thm:symmetric-frame' Frame-Abbildung M als Theorem referenziert
+  klassifiziert: 14/14 (set 5, derived 5, measured 4); Luecken: []
+
+== H714c: Konsolidierung ==
+  alte LB (Register, H692-Repro): 7, davon J/K=2/3: 2
+  neue LB der Massenseite: 4 ['theta_form', 'koide_wurzel', 'doppel_anker_krit', 'skalar_praemisse']
+  Overlap neu/alt: 0
+  Restdefekt v2 (kanaltragend) = 7 + 4 - 0 = 11
+  Entlastung: koide_k23: Register-Postulat J extern entlastet (H694/H708, z_K = -0,43)
+  Entlastung: skalar_praemisse: gesetzt (H699), als Selektor entlastet (H710)
+  Fullständig: 7 alte LB + 13 standalone set (v5-r184, H692d) + neue Massenseite oben
+
+== H714d: negative Kontrolle ==
+  Statuswechsel (dokumentierte Uebergänge): 2 ['6phi_kanal', 'koide_k23']
+  Entlastungen: 2
+  fälschlich gesetzte Messanker: 0 []
+    6phi_kanal: set@Vorab_H695_OP1_Koide.md -> derived@Ergebnis_H710_Doppelanker.md -> derived@Ergebnis_H713_Registersonde.
+    koide_k23: set@Abhaengigkeiten_Modellgroess -> measured@Ergebnis_H708_Koide_PDG.md
+
+== key values ==
+K0_pass = 1.0000000000
+n_entries = 27.0000000000
+n_blocks = 15.0000000000
+n_model_state = 21.0000000000
+n_set_items = 44.0000000000
+n_distinct_set = 41.0000000000
+n_load_bearing = 7.0000000000
+n_nodes_ok = 21.0000000000
+n_nodes_urteil = 21.0000000000
+n_edges_internal = 82.0000000000
+n_chain_items = 14.0000000000
+n_chain_classified = 14.0000000000
+n_chain_set = 5.0000000000
+n_chain_derived = 5.0000000000
+n_chain_measured = 4.0000000000
+n_new_lb = 4.0000000000
+n_overlap = 0.0000000000
+n_reliefs = 2.0000000000
+n_status_changes = 2.0000000000
+n_false_set = 0.0000000000
+restdefekt_v2 = 11.0000000000
+n_gaps = 0.0000000000
