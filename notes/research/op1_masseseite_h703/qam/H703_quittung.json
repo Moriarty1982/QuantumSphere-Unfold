@@ -1,0 +1,223 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "14b7db5a894d84223d137eb280578c899e129cd08839d9f127e805409c2af28708b5b0b7542ce461b6a7c787c3f330a90a7961fd9e4fb08537ac8625f4360358",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H703",
+  "files": [
+   {
+    "path": "notes/research/op1_masseseite_h703/Ergebnis_H703_Massenseite.md",
+    "role": "ergebnis",
+    "sha256": "3998dea8cf8fa59ae37c2ab9b7bfb76e45e6169cbf42fe026fe692f464ab7c97",
+    "found": "3998dea8cf8fa59ae37c2ab9b7bfb76e45e6169cbf42fe026fe692f464ab7c97"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/k978_daten.json",
+    "role": "output",
+    "sha256": "7288f12ee97e6fa7b0c7eac74fd354040752fa9d6391910f0b583a94bb18b64d",
+    "found": "7288f12ee97e6fa7b0c7eac74fd354040752fa9d6391910f0b583a94bb18b64d"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/k978_h703_masseseite.py",
+    "role": "script",
+    "sha256": "af72071cc8704e61cec38a5e3bdb34820460c98662eab95eca20a320225890e9",
+    "found": "af72071cc8704e61cec38a5e3bdb34820460c98662eab95eca20a320225890e9"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/k978_out.txt",
+    "role": "output",
+    "sha256": "6447a284ba849e80fc434e5523f04920c09a7bfa29a7f09684749df1f20621b9",
+    "found": "6447a284ba849e80fc434e5523f04920c09a7bfa29a7f09684749df1f20621b9"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/k978b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "db9f06f4cd706dd9bc367068f6794dae3638e08d9f12567c99050a1d22bd9a1b",
+    "found": "db9f06f4cd706dd9bc367068f6794dae3638e08d9f12567c99050a1d22bd9a1b"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/k978b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "f386cae2e90f7a007e9903aefe635b599206cbc2902b79075dc5e3af96ef2711",
+    "found": "f386cae2e90f7a007e9903aefe635b599206cbc2902b79075dc5e3af96ef2711"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/k978b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "a8dcb612098f16ddbb82d27322dd60de34e2071601c0e8e2fb995f72f677cc53",
+    "found": "a8dcb612098f16ddbb82d27322dd60de34e2071601c0e8e2fb995f72f677cc53"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/vergleich978.json",
+    "role": "output",
+    "sha256": "b2df77eb0d113e903195e2306e3ec35ebab346019d7c890fae0918f0a70e4c04",
+    "found": "b2df77eb0d113e903195e2306e3ec35ebab346019d7c890fae0918f0a70e4c04"
+   },
+   {
+    "path": "notes/research/op1_masseseite_h703/Vorab_H703_Massenseite.md",
+    "role": "vorab",
+    "sha256": "e35f75b6be526658aab78f9089a2e71c9c4a610a0215b186272022e7d42b7a5a",
+    "found": "e35f75b6be526658aab78f9089a2e71c9c4a610a0215b186272022e7d42b7a5a"
+   }
+  ],
+  "verdict": {
+   "line": "29.12.2026. Vorab VorabH703Massenseite.md (Commit f937da2d, vor der Rechnung). Skript k978h703masseseite.py (k978out.txt, k978daten.json); Gegenprobe k978bgegenprobe.py (mpmath 50) (k978bout.txt, k978bdaten.json); vergleich978.json 11/11. Status: H703a-c — Urteil: widerlegt (Massenseite anpassbar, robustmass = 0): Skalen-Familie t: tZ = 0,9996413 (rel. 3,59e-4) macht γZ auf z = 0, lässt 6φ bei z = −1,840 (weiter PDG-ok); t6 = 0,9999324 lässt γZ bei z = +1,841 (PDG-ok). Divisor-Familie c: cZ = 2,9998083 lässt 6φ bei z = −1,841; c6 = 2,9999639 lässt γZ bei +1,841. bothM = 1. Damit ist die in H701/H702 gefundene Robustheit asymmetrisch: Die Zählseite ist robust (6φ dort nie konsistent), die Massenseite nicht — dort liegen z(6φ) = 0,427 und z(γZ) = 2,268 so nah beieinander, dass eine ~3,6e-4-Anpassung der Winkelregel beide in |z| ≤ 2 bringt. Die Spaltung wird also allein von der Zählgleichung gezwungen (H700), nicht von PDG. OP1 bleibt offen; Seed-Liste 6/1/8, Register v5.16.0 unverändert.",
+   "class": "widerlegt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_masseseite_h703/Ergebnis_H703_Massenseite.md",
+   "blind": "partial",
+   "not_blind": [
+    "H694–H702 lagen vor (H700 n_both=0; H701/H702 Zählseite robust in Skala/Shift/Power)",
+    "Autor: „weiter“ — Massenseite auf Anpassbarkeit testen"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "t_gamma_Z",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.999641301864",
+    "cross": "0.999641301864",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "t_6Z3",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.999932433368",
+    "cross": "0.999932433368",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_gamma_Z",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.999808296275",
+    "cross": "2.999808296275",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "c_6Z3",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.999963899997",
+    "cross": "2.999963899997",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_6Z3_at_tZ",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "-1.8402645294",
+    "cross": "-1.8402645294",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_gammaZ_at_t6",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.8410740715",
+    "cross": "1.8410740715",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_6Z3_at_cZ",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "-1.8410424529",
+    "cross": "-1.8410424528",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "z_gammaZ_at_c6",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.8412206419",
+    "cross": "1.8412206420",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "both_M",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "robust_mass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_masseseite_h703/Ergebnis_H703_Massenseite.md": null,
+    "notes/research/op1_masseseite_h703/k978_daten.json": null,
+    "notes/research/op1_masseseite_h703/k978_h703_masseseite.py": null,
+    "notes/research/op1_masseseite_h703/k978_out.txt": null,
+    "notes/research/op1_masseseite_h703/k978b_daten.json": null,
+    "notes/research/op1_masseseite_h703/k978b_gegenprobe.py": null,
+    "notes/research/op1_masseseite_h703/k978b_out.txt": null,
+    "notes/research/op1_masseseite_h703/vergleich978.json": null,
+    "notes/research/op1_masseseite_h703/Vorab_H703_Massenseite.md": "f937da2d"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "6b22e59cc2a5600b86c00eb3c669da2d453bec086a877fe966b433bbacc5f5a75dc42d71e63f84ff8dcd2b51611aee382483d1abaec79c5c240035249973ed92"
+}
