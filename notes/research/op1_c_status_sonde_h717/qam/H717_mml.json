@@ -1,0 +1,367 @@
+{
+ "id": "htest_h717",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H717",
+  "files": [
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/Ergebnis_H717_c_Status_Sonde.md",
+    "role": "ergebnis",
+    "sha256": "fe41f00613877063418893deb63b401f78b496e3248c3bab2b1a58e794c3cb9e"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992_daten.json",
+    "role": "output",
+    "sha256": "23ddc4ebe6c2ee058dd6aeae68594edb197a5e20ca6ae261353e30794e36b3ad"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992_h717_c_status.py",
+    "role": "script",
+    "sha256": "61cba27b00841952653b5f29cba51636555a04efadb75759358a24c86d607a96"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+    "role": "output",
+    "sha256": "6b069bb881a08f485681341a4563ae8727cad6a03f51e2970dac9969eeafb1cc"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "f42ad1bc6341cb4d6d463d289036c67dcd06359a654f45078115b1cf71ddc777"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "2a0ff09ca1af3837ac9e25379dd050c1c17bcad20b7be89063f3bfb5e1c24db2"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/vergleich992.json",
+    "role": "output",
+    "sha256": "7cceb1831002780a5715ae4db426a51b8e1056c03f01c53b0aa2d86ac5aa382d"
+   },
+   {
+    "path": "notes/research/op1_c_status_sonde_h717/Vorab_H717_c_Status_Sonde.md",
+    "role": "vorab",
+    "sha256": "01da11547e45ca0a7fa095653a11699fa1cfddcf491a7af7370b34a863e71af1"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "K0\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "K0\\_pass\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "chi_val",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "chi\\_val\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "chi\\_val\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "tan_2phi",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "tan\\_2phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "tan\\_2phi\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_rho",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "diff\\_rho\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "diff\\_rho\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_ident",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "diff\\_ident\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "diff\\_ident\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "parity_cos_c1",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "parity\\_cos\\_c1\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "parity\\_cos\\_c1\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "parity_sin_c0",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "parity\\_sin\\_c0\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "parity\\_sin\\_c0\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "mixed_cos_c05",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "mixed\\_cos\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "mixed\\_cos\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "mixed_sin_c05",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "mixed\\_sin\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "mixed\\_sin\\_c05\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "delta_e_back",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "delta\\_e\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "delta\\_e\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "diff_back",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "diff\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "diff\\_back\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fundstellen",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_fundstellen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_fund_resolved",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_fund\\_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_fund\\_resolved\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_nodes",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_nodes\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_widerlegt",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_widerlegt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_widerlegt\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hergeleitet",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_hergeleitet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_hergeleitet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_offen",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_offen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_offen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_gemessen",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_gemessen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_gemessen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_identitaet",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_identitaet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_identitaet\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_set",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_set\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_set\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "widerlegt_zitat",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "widerlegt\\_zitat\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "widerlegt\\_zitat\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_neg_kontrollen",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_neg\\_kontrollen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_neg\\_kontrollen\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_load_bearing",
+    "main": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992_out.txt",
+     "pattern": "n\\_load\\_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_c_status_sonde_h717/k992b_out.txt",
+     "pattern": "n\\_load\\_bearing\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_c_status_sonde_h717/Ergebnis_H717_c_Status_Sonde.md": null,
+    "notes/research/op1_c_status_sonde_h717/k992_daten.json": null,
+    "notes/research/op1_c_status_sonde_h717/k992_h717_c_status.py": null,
+    "notes/research/op1_c_status_sonde_h717/k992_out.txt": null,
+    "notes/research/op1_c_status_sonde_h717/k992b_gegenprobe.py": null,
+    "notes/research/op1_c_status_sonde_h717/k992b_out.txt": null,
+    "notes/research/op1_c_status_sonde_h717/vergleich992.json": null,
+    "notes/research/op1_c_status_sonde_h717/Vorab_H717_c_Status_Sonde.md": "900c9389"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
