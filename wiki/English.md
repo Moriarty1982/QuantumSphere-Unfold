@@ -12,6 +12,8 @@
 
 **Published baseline:** v5.17.0, 26 December 2026 (research layers up to v5-r181; prediction register unchanged at 27 rows). [Version DOI](https://doi.org/10.5281/zenodo.25666594), concept DOI [10.5281/zenodo.19210728](https://doi.org/10.5281/zenodo.19210728). Previous release: v5.16.0 ([DOI](https://doi.org/10.5281/zenodo.25453434)). Published the same day and cross-linked: the German preprint 0.16.0 ([DOI](https://doi.org/10.5281/zenodo.25668576)), "One Object, Three Frames" 1.13.0 ([DOI](https://doi.org/10.5281/zenodo.25668577)) and the QAM paper "What a Conclusion Rests On" 1.10.0 ([DOI](https://doi.org/10.5281/zenodo.25668582)). The English guide pages below keep their own dated source snapshots.
 
+**Next version:** v5.18.0 in preparation (30 December 2026, not yet published) — research layers v5-r182 through v5-r234 (tests H667 through H720); version DOI pending Zenodo reservation (v5.17.0: 10.5281/zenodo.25666594). The Zenodo reservation is approved by the author; upload and publish wait for the author's explicit go.
+
 The Companion investigates a structure-first framework with conditional, local and readout-dependent results. The repository does not present a peer-reviewed proof of global physical closure, global all-readout terminality, the Riemann Hypothesis or global QFT/GR unification. Each result must be read with its assumptions, corrections and remaining obligations.
 
 Translation scope: German guide ↔ English guide; German worked example ↔ English worked example; German content overview (Inhalt) ↔ English content overview. The research line, the test register and the open-problems page are German only. German changes should be propagated to the paired English pages, with the source snapshot updated when appropriate.

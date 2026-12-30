@@ -6,6 +6,8 @@ Dieses Wiki erschließt den **Quantum Sphaera Companion**: ein strukturorientier
 
 Die Runden v5-r177 bis v5-r181 untersuchen OP5 und C5 im Sondenlauf: Satz 7 ist numerisch belegt (H662), dazu das D_T≤0-Komplement (H663), die lokale Schließung (H664) und die globale Betrachtung (H665) — die Sperre gilt damit im Sondenlauf für fast alle Starts, die Ausnahmen sind die Satz-4/7-Familien (Maß null, Monte-Carlo 0/48). C5: die Detektorschwelle entscheidet, exaktes Nullwerden von J nur auf Maß-null-Familien (H666). Seed-Liste und Register bleiben unverändert (27 Vorhersagen). OP1–OP5, C5 und C6/T2 bleiben offen; kein OP wird als geschlossen dargestellt (Einordnung in [Offene Probleme](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Offene-Probleme); Caveats in `release/v5.17.0/README.md`).
 
+**v5.18.0 in Vorbereitung (30.12.2026), noch nicht veröffentlicht** — die nächste Version trägt die Runden v5-r182 bis v5-r234 (Tests H667 bis H720); Version-DOI pending Zenodo reservation (v5.17.0: 10.5281/zenodo.25666594). Reservierung freigegeben; Upload und Veröffentlichen warten auf das Wort des Autors.
+
 [Paketquellstand 63c6b2ba](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/63c6b2ba81db55abb7e5511a6ee11ef30f23e539) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0) · [Alle Versionen](https://doi.org/10.5281/zenodo.19210728) · [Vorgänger v5.16.0](https://doi.org/10.5281/zenodo.25453434)
 
 ## Einstieg

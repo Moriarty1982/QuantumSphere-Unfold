@@ -2,6 +2,8 @@
 
 **Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
 
+**v5.18.0 in Vorbereitung (30.12.2026), noch nicht veröffentlicht** · trägt die Runden v5-r182 bis v5-r234 (Tests H667 bis H720) · Version-DOI pending Zenodo reservation (v5.17.0: 10.5281/zenodo.25666594) · Vorbereitung auf dem Zweig `release/v5.18.0-prep`; Veröffentlichung nur mit Freigabe des Autors.
+
 [Paketquellstand 63c6b2ba](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/63c6b2ba81db55abb7e5511a6ee11ef30f23e539) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0)
 
 **Veröffentlicht am 26.12.2026, gegenseitig verlinkt:** Companion v5.17.0 ([10.5281/zenodo.25666594](https://doi.org/10.5281/zenodo.25666594), [Record 25666594](https://zenodo.org/records/25666594)) · Preprint 0.16.0 ([10.5281/zenodo.25668576](https://doi.org/10.5281/zenodo.25668576), Record 25668576) · One Object, Three Frames 1.13.0 ([10.5281/zenodo.25668577](https://doi.org/10.5281/zenodo.25668577), Record 25668577) · QAM 1.10.0 ([10.5281/zenodo.25668582](https://doi.org/10.5281/zenodo.25668582), Record 25668582). Inhalt: Companion-Runden v5-r138 bis v5-r181 (OP5-Sperre im Sondenlauf für fast alle Starts, Ausnahmen Maß null; C5-Schwellenfrage numerisch beantwortet); Register und Seed-Liste unverändert; OP1–OP5, C5, C6/T2 offen. Companion-Paketquellstand 63c6b2ba, Artikel-Payloads auf 937b3ec7.
