@@ -1,0 +1,567 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "fdfc8c8681dcbc3a67c8e0d442185801d856866557f0544fba1be3652bb86ed5a84fa768ae33802be54164104345176e52fbbfedd21774fa7cdd8e72dd2794c6",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H718",
+  "files": [
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/Ergebnis_H718_Realisierungswahl_Sonde.md",
+    "role": "ergebnis",
+    "sha256": "a4b8561925b8f69383a6eb66af409a7210f564e70dde46561112120ec9b4a73b",
+    "found": "a4b8561925b8f69383a6eb66af409a7210f564e70dde46561112120ec9b4a73b"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993_daten.json",
+    "role": "output",
+    "sha256": "ad8ff5e71a5e8043033b92742209a0e683be53be012f90ba44a011acc4182b2a",
+    "found": "ad8ff5e71a5e8043033b92742209a0e683be53be012f90ba44a011acc4182b2a"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993_h718_realisierung.py",
+    "role": "script",
+    "sha256": "895299ae26cc49cbcdc62c758046837839a0db264b4c159ca38a7b69c4d4201f",
+    "found": "895299ae26cc49cbcdc62c758046837839a0db264b4c159ca38a7b69c4d4201f"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993_out.txt",
+    "role": "output",
+    "sha256": "2183eed9d30dfc979f625045ff79094280fdf86d9532204f886e8ac04cf30562",
+    "found": "2183eed9d30dfc979f625045ff79094280fdf86d9532204f886e8ac04cf30562"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "a6c6e90128fbcc438233d6c0401fe6e02f879bb429dad24ffd0d2de39c163457",
+    "found": "a6c6e90128fbcc438233d6c0401fe6e02f879bb429dad24ffd0d2de39c163457"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/k993b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9199f32052e600679091141b25dbebda06cc522432ebd24adfcc05841be03aa2",
+    "found": "9199f32052e600679091141b25dbebda06cc522432ebd24adfcc05841be03aa2"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/vergleich993.json",
+    "role": "output",
+    "sha256": "55661c4b358c7acddfa687f86d9e32616925e0736460b0399a31659b2e6dea66",
+    "found": "55661c4b358c7acddfa687f86d9e32616925e0736460b0399a31659b2e6dea66"
+   },
+   {
+    "path": "notes/research/op1_realisierungswahl_h718/Vorab_H718_Realisierungswahl_Sonde.md",
+    "role": "vorab",
+    "sha256": "88dfdf870feeb59744664b352e1f0dfda33521325850f90b3d819565eceea71d",
+    "found": "88dfdf870feeb59744664b352e1f0dfda33521325850f90b3d819565eceea71d"
+   }
+  ],
+  "verdict": {
+   "line": "30.12.2026. Vorab VorabH718RealisierungswahlSonde.md (Commit 235c7243, vor der Rechnung; datierter Nachtrag cf4129be vor dem finalen Lauf). Skript k993h718realisierung.py (k993out.txt, k993daten.json); Gegenprobe k993bgegenprobe.py (mpmath 50, umgekehrte Traversale, Parametrisierung über t = tan χ statt χ, Substring-Zitate) (k993bout.txt); vergleich993.json 49/49 in Toleranz. Status: H718a–e — Urteil: trägt (Realisierungswahl-Sonde): Register exakt (27/15/21, Klassen 14/3/3/1, 44 set-Items, 7 β-LB) und die Algebra auf sympy exakt: T(δ) − T(−δ) = −4c·sin 2δ/(1 + c²) — die Majorana-Identifizierung (T(δ) = T(−δ) für alle δ) erzwingt sin 2χ = 0, also c = 0 (im endlichen Familienbereich; der Rand χ = π/2, c → ∞, ist nach H169d der zweite σ-gerade Fall, kein endliches Familienmitglied), während c = 1 die Identifizierung bricht (Differenz ≠ 0); σ-ungerade Reinheit ⟺ cos 2χ = 0 ⟺ c = ±1 (H169d bestätigt, Rest 0). G(−δ) = conj(G(δ)) exakt (G = −(s + iv)², H170c): Re G ist σ-gerade, Im G σ-ungerade; TRe·r² = Re G und TIm·r² = Im G exakt — die beiden Sekortermen sind genau Real- und Imaginärteil der einen holomorphen Form. Damit zerfällt die Realisierungswahl in eine bedingte Kette: der identifizierte (Majorana-)Sektor kann nur den σ-geraden Teil tragen (Vanishing: auf ihm erzwingt ein σ-ungerader Term T = −T, also T ≡ 0) — er liest Re G (cRe = 0); der geladene Sektor liest den komplementären Teil Im G (σ-ungerade, cIm = ±1, Cσ-invariant nach H169d). Vorzeichen-Rest erledigt: die σ-Spiegelung δ → −δ ist Spektrum-invariant (Multimengen exakt gleich, symbolische Permutation k ↦ −k mod 3, 96 Stichproben worst 8,7·10⁻⁵¹) — das Beimischungsvorzeichen (H169e, „beide Vorzeichen in beiden Sektoren\") ist das σ-Eichpaar, Konvention, keine offene Physik; die r76.9-Z₂ δ → π/3 − δ ist eine andere Spiegelung (cos 3δ dreht um, exakt; Multimengen verschieden), deren Zweigvorzeichen als Folge der Gültigkeitsbedingungen hergeleitet ist (H245, √m ≥ 0 + N̂ reell gesetzt) — kein Widerspruch, zwei getrennte Vorzeichenfragen, beide erledigt. H222-Produktidentität bestätigt (Rest 5,4·10⁻⁵¹): das Spektrum hängt nur an cos 3δ. Brannen-Tripel exakt Σx = 3, Σx² = 6, folglich Kroh ≡ 0,5 für jedes δ. Koide-Panel (8 Lesarten) trifft die r76.9-Zahl 0,4247 nicht (0,50–0,78) — gemäß Nachtrag cf4129be als r76.9-Zitat mit in k993 nicht identifizierter Lesart offengelegt; die strukturellen Z₂-Aussagen stehen davon unberührt. 23/23 Fundstellen mit Zitaten (H166 Dipol; H169c/d/e + Lesart „Dafür gibt es keine Herleitung\" + „gleiches Spektrum\"; H170 Form/Imaginärteil/Beinahe-Treffer; H171 „keinen Grund\" + „Weitere Umformulierungen\"; H172 Majorana-gegen-Dirac; k282 σ = Ladungskonjugation + Majorana-Typ; r76.9 Z₂/Gültigkeitsbedingungen/J-Transfer; Bilanz Majorana-Lesart; H717 Reste; H168 H99; wiki-Zeilen H169/H170/H171). Kette 15/15 Knoten klassifiziert: 1 Lesart (σ = Ladungskonjugation, k282), 2 exakt (σ: δ → −δ; Re/Im-Parität der Form), 1 gesetzt (Majorana-Lesart Re-Sektor, Bilanz H227/H250), 7 hergeleitet (Vanishing; cRe = 0; eine Form H170; Re-Sektor liest Re G; Im-Sektor liest Im G; cIm = ±1; r76.9-Zweigvorzeichen), 1 Konvention (Beimischungsvorzeichen = σ-Spiegelzweig), 1 offen (ρ-Festlegung, H167d1, 42 Kandidaten 0 Treffer; ρ = tan 2x Identität), 1 gemessen (Versatz x, H716-Kette), 1 set (H99-Überbau). Negative Kontrolle: c = ½ gemischt (0,6/0,8 — das Vanishing braucht die Identifizierung, nicht bloß „nicht Majorana\"); H172 (Quark-Raster) bleibt widerlegt und wird von der Paritätslesart nicht beansprucht; H167d1 (42 Kandidaten — die Kette fixiert die Klasse, nicht den Wert tan 2x); H170e (βsym-Beinahe-Treffer ausgeschlossen). OP1/OP3 bleiben offen — kein OP wird als geschlossen dargestellt.",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_realisierungswahl_h718/Ergebnis_H718_Realisierungswahl_Sonde.md",
+   "blind": "partial",
+   "not_blind": [
+    "H166-H172",
+    "k282",
+    "r76.9/H245",
+    "die Bilanz der Setzungen (29.11.) und die wiki-Offene-Probleme-Zeilen wurden in der Vorbefund-Suche scharf gelesen",
+    "Vorab-Nachtrag cf4129be (0",
+    "4247-Teilkriterium) vor dem finalen Lauf",
+    "Teil k993 insoweit nicht blind",
+    "Autor",
+    "weiter",
+    "(Anschluss an H717: erster benannter Rest der c-Kette",
+    "Realisierungswahl)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "chi_val",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.7853981634",
+    "cross": "0.7853981634",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "tan_2phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0793204104",
+    "cross": "0.0793204104",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_rho",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "delta_e_back",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2222220471",
+    "cross": "0.2222220471",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_back",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "cos_c1",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sin_c0",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "cos_c05",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6000000000",
+    "cross": "0.6000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sin_c05",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.8000000000",
+    "cross": "0.8000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "ident_h169d_rest",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "conj_rest",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "id_re_rest",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "id_im_rest",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "mirror_worst",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z2_flip_rest",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z2_multiset_differs",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "prod_rest",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sum_x",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "3.0000000000",
+    "cross": "3.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "sumsq_x",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "6.0000000000",
+    "cross": "6.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "k_raw",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.5000000000",
+    "cross": "0.5000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r1_im_baum_z2",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.7737890683",
+    "cross": "0.7737890683",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r2_im_baum_z2_roh",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.5000000000",
+    "cross": "0.5000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r3_im_daten_z2",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.7849528991",
+    "cross": "0.7849528991",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r4_re_baum",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6610544159",
+    "cross": "0.6610544159",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r5_re_daten_z2",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6819281676",
+    "cross": "0.6819281676",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r6_oktant",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.5000000000",
+    "cross": "0.5000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r7_h171b_zweig1",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.7737890683",
+    "cross": "0.7737890683",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "koide_r8_im_daten",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.5000000000",
+    "cross": "0.5000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "panel_hit_04247",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fundstellen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "23.0000000000",
+    "cross": "23.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fund_resolved",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "23.0000000000",
+    "cross": "23.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "15.0000000000",
+    "cross": "15.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_Lesart",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_exakt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.0000000000",
+    "cross": "2.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_gesetzt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_hergeleitet",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "7.0000000000",
+    "cross": "7.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_Konvention",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_offen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_gemessen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_set",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H718a_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H718b_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H718c_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H718d_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H718e_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "TRAEGT",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_neg_kontrollen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "3.0000000000",
+    "cross": "3.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_load_bearing",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "7.0000000000",
+    "cross": "7.0000000000",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_realisierungswahl_h718/Ergebnis_H718_Realisierungswahl_Sonde.md": null,
+    "notes/research/op1_realisierungswahl_h718/k993_daten.json": null,
+    "notes/research/op1_realisierungswahl_h718/k993_h718_realisierung.py": null,
+    "notes/research/op1_realisierungswahl_h718/k993_out.txt": null,
+    "notes/research/op1_realisierungswahl_h718/k993b_gegenprobe.py": null,
+    "notes/research/op1_realisierungswahl_h718/k993b_out.txt": null,
+    "notes/research/op1_realisierungswahl_h718/vergleich993.json": null,
+    "notes/research/op1_realisierungswahl_h718/Vorab_H718_Realisierungswahl_Sonde.md": "235c7243"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "67359c8bd47331f7faee7f3a9198c03746c4015ba19a680a5f8a60061f3a8defb0d2e88f00981c04537bec00fb7c9d2b2439175c30423f8527ef0896fced2052"
+}
