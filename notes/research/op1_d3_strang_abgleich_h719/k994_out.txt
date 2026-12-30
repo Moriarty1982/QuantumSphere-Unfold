@@ -1,0 +1,150 @@
+== K0: Register + Numerik ==
+  entries_27: True
+  blocks_15: True
+  model_state_21: True
+  set_items_44: True
+  classes_ok: True
+  load_bearing_7: True
+  rho_ok: True
+  back_ok: True
+  gl_ok: True
+  gamma_Z = 0.237532958; 6 phi = 0.2374640442; gamma_T = 0.127384023141; gamma_L = 1.86469976488
+  delta_e = 0.222222047099; 3 delta_e = 0.666666141297; 2/3 = 0.666666666667
+  K0_pass = 1
+
+== H719a: Berry-Geometrie ==
+  Omega_okt = 4 pi/8 = 1.57079632679; sphärischer Exzess 3*(pi/2) - pi = 1.57079632679; |diff| = 2.67e-51 <= 1e-40
+  Berry-Phase ohne Kappe = Omega/2 = 0.785398163397 = pi/4 (der H102-Baumwert)
+  Fall-A-Form: Phase_A(Omega) = pi/4 - Omega/2 — identisch zur H102-Form (pi/4 - gamma/2);
+    Identität mit Kanalwert: |pi/4 - 3phi - 3 delta_e| = 0.0 (exakt 0: pi/4 - 6phi/2 = 3(pi/12 - phi))
+  Phase_A(gamma_Z) = 0.666631684397; |Phase_A - 2/3| = 3.498e-5 (r28: 3,5e-5; Schranke 1e-4)
+  Phase_A(6 phi) = 0.666666141297; |Phase_A - 3 delta_e| = 0.0 (Schranke 1e-6)
+  H719a_pass = 1
+
+== H719b: Fall B ==
+  Phase_B(Omega) = (pi/2 - Omega)/2 + Omega*(pi/2 - Omega)/2/(4 pi - Omega)
+  Phase_B(gamma_Z) = 0.679475311697; |Phase_B - 0,679475 (r28)| = 3.12e-7 (Schranke 1e-4)
+  B-Scheitel: Omega_B = 0.265649254817 sr; Omega_B/gamma_Z = 1.118368 (r28: 0,265649 = 1,118 gamma_M)
+  Daten-Ausschluss: z_B = |Phase_B - 3 delta_e|/sigma_Phi = 5474.0 (sigma_Phi = 3*7,8e-7 = 2.34e-6)
+  H719b_pass = 1
+
+== H719c: OEffnungswinkel-Wurzel + kappa ==
+  Zaehlregel-Bilanz: Wurzel theta* = 0.237532957966 (Erwartung gamma_Z = 0.237532958; |diff| = 3.41e-11)
+  Bilanz(theta_root) = 5.35e-51 (Schranke 1e-30); Bilanz(gamma_Z, 10 Dezimalen) = 2.82e-10 (berichtet); Bilanz(6 phi) = 0.000569963 > 0: True
+  kappa = 6 phi / gamma_Z = 0.9997098769; z gegen 1 rad mit H633-L2-sigma (1e-5): 6.891
+  CT-001-Zitat: kappa = 0,99964 ± 0,00016 (PDG 2024) -> z = 2.25 — dieselbe Zaelwert-Kanalwert-Spannung in Kopplungs-Kleidung
+  H719c_pass = 1
+
+== H719d: Fundstellen (25) ==
+  ct001_oeffnungswinkel: OK
+  ct001_umformung: OK
+  ct001_gk_winkel: OK
+  ct001_ein_radiant: OK
+  ct001_nicht_gefunden: OK
+  ct001_eingeordnet: OK
+  ct001_placeholder: OK
+  i1_lichtquerung: OK
+  i1_lesart_ct002: OK
+  h633_d3_fehlt: OK
+  h633_gezielt: OK
+  h711_keine_winkelstruktur: OK
+  h711_berry_nicht: OK
+  r28_berry: OK
+  r28_kappe: OK
+  r28_fall_a: OK
+  r28_fall_b: OK
+  r28_omega_b: OK
+  r28_umkehrwalze: OK
+  r28_op1_vereinheitlichung: OK
+  h171a_karte: OK
+  h102_form: OK
+  h716_bindung: OK
+  r73_4_drehung: OK
+  wiki_d3p8: OK
+  aufgeloest: 25/25
+
+== H719e: Kette ==
+  n1_berry_struktur: Erkundung | Spin-1/2-Berry-Phase auf der Bloch-Kugel, Flussdichte 1/2 pro Steradiant, Gesamtfluss 2 pi (r28,
+  n2_oktant_baumwert: exakt | Oktant-Raumwinkel pi/2, Berry-Phase pi/4 = der H102-Baumwert (d4; hier Berry-getragen, Lesart)
+  n3_a_form: exakt | Fall A: Phase = pi/4 - Omega/2, identische Form wie H102 (pi/4 - gamma/2); r28-Zitat 0,666632 re
+  n4_wertebene: gemessen-vs-Zaehlwert | mit gamma_Z trifft A den Fluss 2/3 auf 3,5e-5; mit 6 phi im Wesentlichen exakt — die H102-Spannu
+  n5_h711_korrektur: Dokumentations-Korrektur | H711: "Berry ... im Bestand nicht vorhanden" — praezisiert: die Berry-Struktur existiert (r28), 
+  n6_fall_b: hergeleitet-plus-Daten | Fall B analytisch reproduziert (0,679476; r28: 0,679475) und durch die Daten ausgeschlossen (z ~
+  n7_oeffnungswinkel: Umformung | Zaehlregel als Oeffnungswinkel-Gleichung, Wurzel = gamma_Z — "eine Umformung und keine neue Info
+  n8_gk_lesart: Lesart | gamma als gammaK-Phase pro Radiant und Spingewicht (Unruh-Bild r10.1, CT-001 S3(2)): "ein Winkel
+  n9_ct002_kopplung: placeholder | warum der Lepton-Fluss genau einen Radianten bei Spingewicht 1/2 durchlaeuft — nicht gefunden (C
+  n10_i1_bruecke: Lesart | String-Bruecke: eine Lichtquerung, normierte Weltflaeche 1/2, Delta-Phi = gamma_M * 1/2 — hergel
+  n11_k_theta_karte: hergeleitet | K = 1/(3 cos^2 theta), K = 2/3 genau bei theta = pi/4 (H171a) — die einzige hergeleitete Zahl-zu
+  n12_ln_lesart: hergeleitet | das 2 pi der Zaehlgleichung geht in ln 2 auf (H711) — die Zaehlseite traegt keinerlei Winkelstru
+  n13_reste: offen-benannt | nach dem Abgleich: Kappengroesse (warum Omega = gamma_M; mit OP1 vereint per "Kern = Flaechenqua
+  n14_h102_status: gesetzt | H102 eingefroren (P8), haengt an CT-001/CT-002 mit 7 offenen Guards; OP1/OP3 offen
+  Verteilung: {'Erkundung': 1, 'exakt': 2, 'gemessen-vs-Zaehlwert': 1, 'Dokumentations-Korrektur': 1, 'hergeleitet-plus-Daten': 1, 'Umformung': 1, 'Lesart': 2, 'placeholder': 1, 'hergeleitet': 2, 'offen-benannt': 1, 'gesetzt': 1}; klassifiziert 14/14
+
+== Antwort ==
+  (i) Die drei d3-Straenge sind vereinbar: FORM Berry-getragen (r28, Lesart, exakt reproduziert),
+      WERT zaehlnativ (OEffnungswinkel-Umformung, Wurzel = gamma_Z) mit der bekannten Spannung (Kanalwert 0.00057-Bilanz),
+      KOPPLUNG CT-002 (placeholder; kappa 0.99970988).
+  (ii) H711s "Berry ... nicht vorhanden" ist praezisiert (Struktur vorhanden, Karte nicht hergeleitet) — Dokumentations-Korrektur,
+      kein Urteil von H633/H711 geaendert.
+  (iii) Reste: Kappengroesse (mit OP1 vereint, Lesart), Fallwahl-Grund (Umkehrwalze, Lesart), CT-002-Kopplung (placeholder);
+      azimutale Wertfrage = rho-Festlegung (H167d1).
+  (iv) Dokumentations-Lage: 25/25 Fundstellen; die drei Straenge stehen jetzt in einer Kette.
+
+== negative Kontrolle ==
+  (i) Fall B daten-ausgeschlossen (z = 5474.0 > 100)
+  (ii) Wurzel ist der Zaehlwert, nicht der Kanalwert (Bilanz(6 phi) = 0.00056996 > 0)
+  (iii) K-Karte erreicht den Azimut nicht (H171a: "unabhaengig von delta"): True
+  (iv) H102 eingefroren; keine Nachrechnung aendert ein Urteil von H633/H711/r28
+
+== Urteil ==
+  K0=1 H719a=1 H719b=1 H719c=1 H719d=1 H719e=1
+  TRAEGT = 1
+
+== key values ==
+K0_pass = 1.0000000000
+tan_2phi = 0.0793204104
+diff_rho = 0.0000000000
+delta_e = 0.2222220471
+drei_delta_e = 0.6666661413
+omega_okt = 1.5707963268
+phase_okt = 0.7853981634
+phase_a_gz = 0.6666316844
+dist_a_gz = 0.0000349823
+phase_a_6phi = 0.6666661413
+dist_a_6phi = 0.0000000000
+phase_b_gz = 0.6794753117
+dist_b_r28 = 0.0000003117
+omega_b = 0.2656492548
+ratio_b = 1.1183679817
+z_b = 5474.0044441313
+theta_root = 0.2375329580
+root_dist = 0.0000000000
+bal_gz = 0.0000000003
+bal_root = 0.0000000000
+bal_6phi = 0.0005699633
+kappa = 0.9997098769
+kappa_z_h633 = 6.8913800000
+kappa_z_ct001 = 2.2500000000
+gl = 1.8646997649
+n_fundstellen = 25.0000000000
+n_fund_resolved = 25.0000000000
+n_nodes = 14.0000000000
+n_Erkundung = 1.0000000000
+n_exakt = 2.0000000000
+n_gemessen-vs-Zaehlwert = 1.0000000000
+n_Dokumentations-Korrektur = 1.0000000000
+n_hergeleitet-plus-Daten = 1.0000000000
+n_Umformung = 1.0000000000
+n_Lesart = 2.0000000000
+n_placeholder = 1.0000000000
+n_hergeleitet = 2.0000000000
+n_offen-benannt = 1.0000000000
+n_gesetzt = 1.0000000000
+H719a_pass = 1.0000000000
+H719b_pass = 1.0000000000
+H719c_pass = 1.0000000000
+H719d_pass = 1.0000000000
+H719e_pass = 1.0000000000
+TRAEGT = 1.0000000000
+n_neg_kontrollen = 3.0000000000
+n_load_bearing = 7.0000000000

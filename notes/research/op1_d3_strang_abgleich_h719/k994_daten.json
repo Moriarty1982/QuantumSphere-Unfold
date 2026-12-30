@@ -1,0 +1,240 @@
+{
+  "K0": {
+    "entries_27": true,
+    "blocks_15": true,
+    "model_state_21": true,
+    "set_items_44": true,
+    "classes_ok": true,
+    "load_bearing_7": true,
+    "rho_ok": true,
+    "back_ok": true,
+    "gl_ok": true
+  },
+  "K0_pass": true,
+  "numerik": {
+    "omega_okt": "1.5707963267948966192313216916397514420985846996876",
+    "phase_okt": "0.78539816339744830961566084581987572104929234984378",
+    "phase_a_gz": "0.66663168439744830961566084581987572104929234984378",
+    "dist_a_gz": "0.000034982269218357051005820846790945617374316822889301",
+    "phase_a_6phi": "0.66666614129744830961566084581987572104929234984378",
+    "dist_a_6phi": "0.0",
+    "phase_b_gz": "0.67947531169671552782615214737567834833248050398355",
+    "omega_b": "0.26564925481673819998660774175885348575733066718583",
+    "ratio_b": "1.1183679816623097834979503844635045792564527705912",
+    "z_b": "5474.0044441312898335432912631635159329863906580234",
+    "theta_root": "0.23753295796592066435837714696024449387254696047171",
+    "bal_gz": "0.00000000028175826262010096941659802572188064659905062181159",
+    "bal_6phi": "0.00056996328171111203723271863509806913685527922234368",
+    "kappa": "0.99970987689211532489735592818239564043992581442109",
+    "kappa_z_h633": "6.8913800000000000000000000000000000000000000000167",
+    "kappa_z_ct001": "2.2499999999999999999999999999999999999999999999972"
+  },
+  "fundstellen": {
+    "ct001_oeffnungswinkel": {
+      "file": "notes/research/counterterms/CT-001_gamma_halbe_einheit_entwurf.md",
+      "hit": true,
+      "quote": "s könnte was damit zu tun haben, dass wir einmal eine Kreisfläche im Verhältnis zur Bogenlänge und einmal den eingeschlossenen Winkel messen.“ Skript `../ct001_sector_reading_2026_11_14.py`, Ausgabe `..._out.txt`.  **Geometrie.** Ein Kreissektor mit Öffnungswinkel θ und Radius r hat die Fläche A = r²θ/2 und den Bogen s = rθ. Also gilt A/s = r/2 und A/r² = θ/2. Die **½ ist die Sektorformel**, keine"
+    },
+    "ct001_umformung": {
+      "file": "notes/research/counterterms/CT-001_gamma_halbe_einheit_entwurf.md",
+      "hit": true,
+      "quote": "eine Gleichung für den Öffnungswinkel: Σ_j 2 e^{−A_j(θ)/4} = 1 mit A_j = r_j²θ/2 und r_j² = 16π a(j). Ihre Wurzel ist θ = 0,237533 = γ_M. **γ_M ist also der Öffnungswinkel, bei dem die Punktierungssektoren die Boltzmann-Summe 1 haben.** Das ist eine Umformung und keine neue Information. Es zeigt aber: Für den Wert braucht CT-002 keinen eigenen Platzhalter, er erbt nur die Annahmen der Zählregel (G"
+    },
+    "ct001_gk_winkel": {
+      "file": "notes/research/counterterms/CT-001_gamma_halbe_einheit_entwurf.md",
+      "hit": true,
+      "quote": "einen vollen Umlauf (φ = 2π) und w = a(j) ist das 2πγ a(j), **genau der Boltzmann-Exponent der Zählregel** (numerisch für j = ½ und 1). In dieser Lesart ist γ die γK-Phase pro Radiant euklidischer Drehung und pro Einheit Spingewicht. Damit ist γ ein Winkel im eigentlichen Sinn.  **(3) Was für den Lepton-Fluss bleibt.** Derselbe γK-Mechanismus gibt γ/2, wenn w·κ = ½. Mit w = |m| = ½ verlangen die M"
+    },
+    "ct001_ein_radiant": {
+      "file": "notes/research/counterterms/CT-001_gamma_halbe_einheit_entwurf.md",
+      "hit": true,
+      "quote": "ren offenen Annahmen (r10.3). - **γ als Winkel:** angelegt im Unruh-Bild von r10.1 (γK-Phase pro Radiant und Spingewicht). Das ist eine Lesart,   numerisch konsistent. - **CT-002, neu gefasst als Kopplung:** Warum durchläuft der Lepton-Fluss genau **einen Radianten** euklidischer   Drehung bei Spingewicht ½? Gleichwertig: Warum ist er die normierte Fläche eines Punktierungssektors? Eine Herleitung"
+    },
+    "ct001_nicht_gefunden": {
+      "file": "notes/research/counterterms/CT-001_gamma_halbe_einheit_entwurf.md",
+      "hit": true,
+      "quote": "t. - **CT-002, neu gefasst als Kopplung:** Warum durchläuft der Lepton-Fluss genau **einen Radianten** euklidischer   Drehung bei Spingewicht ½? Gleichwertig: Warum ist er die normierte Fläche eines Punktierungssektors? Eine Herleitung   dafür ist **nicht gefunden**. Die Daten (κ = 0,99964 ± 0,00016) liegen 2,3σ neben 1 rad, das ist die Spannung von H102.  **Bewertung.** Die Suche hat γ_M als Wink"
+    },
+    "ct001_eingeordnet": {
+      "file": "notes/research/counterterms/CT-001_gamma_halbe_einheit_entwurf.md",
+      "hit": true,
+      "quote": "ig: Warum ist er die normierte Fläche eines Punktierungssektors? Eine Herleitung   dafür ist **nicht gefunden**. Die Daten (κ = 0,99964 ± 0,00016) liegen 2,3σ neben 1 rad, das ist die Spannung von H102.  **Bewertung.** Die Suche hat γ_M als Winkel **eingeordnet, nicht hergeleitet**. Der Zahlenwert und die Winkelbedeutung sind im Companion angelegt (Zählregel und Unruh-Bild). Offen ist allein die K"
+    },
+    "ct001_placeholder": {
+      "file": "notes/research/counterterms/CT-001_gamma_halbe_einheit_entwurf.md",
+      "hit": true,
+      "quote": "h inhaltlich richtig, solange die Sektornorm eine   Lesart ist. - **CT-002** (fcbac3c7…): Zahl der Querungen, Auswahl unter vier Dauern, gewählt „eine Lichtquerung“. Vier offene   Guards (eine Querung, Frame M, euklidisch/lorentzsch, Stringdynamik). Status **placeholder**. - **H102** (97e65307…) hängt über `depends-on-counterterm` an beiden und erbt **sieben offene Guards**. - **Blindheit:** Ein V"
+    },
+    "i1_lichtquerung": {
+      "file": "notes/research/op3_i1_string_bridge_2026_11_14.md",
+      "hit": true,
+      "quote": "g für CT-002, ein String vom Lepton-Sektor zu einer Horizont-Punktierung  14. November 2026. Autorenentscheidung: „Ja, I1 verfolgen“ (Zurückgestellte Idee I1, Auslöser 4). Erkundung, nicht blind: Das Ziel (γ_M/2) war bekannt, und die Bedingung „eine Lichtquerung“ wurde mit diesem Ziel gewählt. Es gibt keine H-Nummer, keinen MMA-Beleg und keine Änderung an Guards. Einordnung T5/T8/T11, OP3. Skript "
+    },
+    "i1_lesart_ct002": {
+      "file": "notes/research/op3_i1_string_bridge_2026_11_14.md",
+      "hit": true,
+      "quote": "tion quert die Brücke einmal.** Das ist genau die Rolle des Strings in I1 („Brücke, über die Information läuft“).  **4. Übereinstimmung mit Schritt 3.** γ·w·κ mit κ = φ = 1 und w = ½ ist dieselbe Zahl wie γ·A_ws/ℓ².  ## Bewertung - **I1 liefert eine geschlossene Lesart für CT-002:** Der Lepton-Fluss ist die γK-Phase, die bei **einer   Informationsquerung** eines Strings zu einer Horizont-Punktieru"
+    },
+    "h633_d3_fehlt": {
+      "file": "notes/research/bindung_phi_e_gamma_m_h633/Ergebnis_H633_Bindung_Phi_e.md",
+      "hit": true,
+      "quote": "geleitet (H247), „Kopien = Generationen“ und die Auslese nicht. - d2, Faktor ½: gesetzt. CT-001 gibt die ½ nur unter einer neuen Annahme bzw. unter GUARD-CT001-SEKTORNORM; der   Spinor-Halbwinkel aus H247 ist nicht nachweislich dieselbe Größe. - d3, γ_M als Winkel: fehlt. CT-001 Z. 161: „γ_M als Winkel eingeordnet, nicht hergeleitet“. - d4, Vorzeichen und Baumwert π/4: gesetzt (H386, r14, Seed-Lis"
+    },
+    "h633_gezielt": {
+      "file": "notes/research/bindung_phi_e_gamma_m_h633/Ergebnis_H633_Bindung_Phi_e.md",
+      "hit": true,
+      "quote": "r Zählgleichung, γ_Z, γ_W, m_τ, L1 bis L4 mit σ, alle Züge, Teil e. 42 Werte in `vergleich.json`, größte relative Abweichung 2,0·10⁻¹⁰ bei den 29 eng verglichenen Werten. Nicht in Wolfram: p aus Teil c, die Varianten L2b/L2c, Teil d. Teil d ist eine gezielte Suche, keine Volldurchsicht. Messwerte wie in k525/k527, nicht neu am Original geprüft. β_Z ist als Bestandswert übernommen.  ## Seed-Liste  "
+    },
+    "h711_keine_winkelstruktur": {
+      "file": "notes/research/op1_winkel_h711/Ergebnis_H711_Winkel.md",
+      "hit": true,
+      "quote": "−γ_L·c_k) = 1 mit Casimir-Fläche c_k = √(k(k+2)/3); das 2π der Basis-e-Schreibweise geht exakt in ln 2 auf (nachgerechnet über j = 0,5…100), γ_L ist ein Bits-pro-Fläche-Koeffizient, und das 2π hinterlässt keinen Phasenrest. Das Zählschema trägt also keinerlei Winkelstruktur, die in den Im-Sektor transportierbar wäre; der Winkel-Inventar-Scan bestätigt das von der anderen Seite: Kein verwurzelter B"
+    },
+    "h711_berry_nicht": {
+      "file": "notes/research/op1_winkel_h711/Ergebnis_H711_Winkel.md",
+      "hit": true,
+      "quote": "ung des Zähl-skalars an den Winkel der Leptonenphase — ist das isolierte verbleibende Setzungsstück der Massenformel.** Die Zahl der freien Stücke ist damit auf eines benannt; eine Herleitung müsste eine Fläche-/Bit-Größe in einen Winkel überführen (Monodromie, Berry, Gauss-Bonnet — im Bestand nicht vorhanden, H633 d-Audit). OP1/OP3 offen — kein OP geschlossen. Teilweise blind — kein Mensch hat ge"
+    },
+    "r28_berry": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": "_2026_11_15/README.md`, Nachtrag „gebogene Achsen“: det G = (√2 cos φ − 1)/2; geladene   Leptonen bei φ = 2/3, flacher Oktant bei π/4. - CT-001 Schritt 1 (ΔΦ als äußerer Fluss), CT-002 (eine Querung), Vorab-Notiz H102 (Φ_e = π/4 − γ_M/2).  ## Aufbau Spin-½-Berry-Phase auf der Bloch-Kugel: Flussdichte ½ pro Steradiant, Gesamtfluss 2π (Chern-Zahl fest). Der Kern ist eine Kappe mit Raumwinkel Ω = γ_M"
+    },
+    "r28_kappe": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": "ant bei π/4. - CT-001 Schritt 1 (ΔΦ als äußerer Fluss), CT-002 (eine Querung), Vorab-Notiz H102 (Φ_e = π/4 − γ_M/2).  ## Aufbau Spin-½-Berry-Phase auf der Bloch-Kugel: Flussdichte ½ pro Steradiant, Gesamtfluss 2π (Chern-Zahl fest). Der Kern ist eine Kappe mit Raumwinkel Ω = γ_M, in der kein Fluss ist. Die Kappe wandert auf einem Großkreis von außerhalb des Oktanten bis zur Zyklusachse (1, 1, 1)/√3"
+    },
+    "r28_fall_a": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": "appe ganz im Dreieck liegt (Mitte näher als etwa    19° an der Zyklusachse), ist die Phase konstant. Der Kern muss also nicht genau auf der Zyklusachse sitzen. 3. **Die Menge hängt davon ab, wohin der Fluss ausweicht:**    - **A:** φ = π/4 − γ_M/2 = 0,666632, genau die Beziehung von H102; der Zielwert 2/3 wird bis auf 3,5·10⁻⁵ getroffen.    - **B:** φ = 0,679475 und damit deutlich daneben. B träfe"
+    },
+    "r28_fall_b": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": "ern muss also nicht genau auf der Zyklusachse sitzen. 3. **Die Menge hängt davon ab, wohin der Fluss ausweicht:**    - **A:** φ = π/4 − γ_M/2 = 0,666632, genau die Beziehung von H102; der Zielwert 2/3 wird bis auf 3,5·10⁻⁵ getroffen.    - **B:** φ = 0,679475 und damit deutlich daneben. B träfe 2/3 erst bei Ω = 0,265649 sr = 1,118 γ_M.  ## Lesart und Grenzen - Die Idee des Autors ersetzt „Kern träg"
+    },
+    "r28_omega_b": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": " Menge hängt davon ab, wohin der Fluss ausweicht:**    - **A:** φ = π/4 − γ_M/2 = 0,666632, genau die Beziehung von H102; der Zielwert 2/3 wird bis auf 3,5·10⁻⁵ getroffen.    - **B:** φ = 0,679475 und damit deutlich daneben. B träfe 2/3 erst bei Ω = 0,265649 sr = 1,118 γ_M.  ## Lesart und Grenzen - Die Idee des Autors ersetzt „Kern trägt einen Fluss“ durch „Kern verdrängt Fluss“. Das macht den Geg"
+    },
+    "r28_umkehrwalze": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": "ibt als Stütze für einen flussfreien Kern, aber nicht für ein „Abfließen“.  **Was offen bleibt:** warum der verdrängte Fluss zum Gegenpol geht und sich nicht gleichmäßig verteilt (B wäre das Energieminimum), und warum der Kern die Größe γ_M hat.  ## Umkehrwalze (15.11.): Warum der verdrängte Fluss zum Gegenpol geht  Hinweis des Autors: „das hatte ich im paper glaube ich versucht mit der enigma ana"
+    },
+    "r28_op1_vereinheitlichung": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": "des Frames M. - Sie verlagert die offene Frage dorthin, wo sie seit r08 liegt: warum der Materie-Frame alle Spins zählt (γ_M) und   der Tachyon-Frame nur den Boden (γ_T). Das ist OP1 (Herkunft von β_sym über γ_L = γ_M/γ_T). - Die Kerngröße ist damit keine eigene Lücke mehr, sondern **dieselbe wie OP1**. Das ist eine Vereinheitlichung, keine   Herleitung. "
+    },
+    "h171a_karte": {
+      "file": "notes/research/hilbert_shift_felder_2026_11_24/delta_h171/Ergebnis_H171_Achteldrehung_und_r13.md",
+      "hit": true,
+      "quote": "au den Baumpunkt des geladenen Sektors, auf einem Zweig den Oktanten mit masselosem Elektron.  ## Ergebnisse gegen die Kriterien | Teil | Befund | Kriterium | Urteil | |---|---|---|---| | H171a | K = (A² + B²)/(3A²) = 1/(3 cos² θ), unabhängig von δ; K = ⅔ genau bei θ = π/4. Die Minima des Spin-1-Terms liegen bei δ = χ + nπ, unabhängig von θ. Feld als Dreiervektor n = R_az(δ)·R_pol(θ)·e_A | Nullres"
+    },
+    "h102_form": {
+      "file": "notes/research/op3_guarded_core_flux_2026_11_15/README.md",
+      "hit": true,
+      "quote": "reffer). - `../op3_cs_dixon_map_2026_11_15/README.md`, Nachtrag „gebogene Achsen“: det G = (√2 cos φ − 1)/2; geladene   Leptonen bei φ = 2/3, flacher Oktant bei π/4. - CT-001 Schritt 1 (ΔΦ als äußerer Fluss), CT-002 (eine Querung), Vorab-Notiz H102 (Φ_e = π/4 − γ_M/2).  ## Aufbau Spin-½-Berry-Phase auf der Bloch-Kugel: Flussdichte ½ pro Steradiant, Gesamtfluss 2π (Chern-Zahl fest). Der Kern ist ei"
+    },
+    "h716_bindung": {
+      "file": "notes/research/op1_phi_provenienz_h716/Ergebnis_H716_Phi_Provenienz.md",
+      "hit": true,
+      "quote": "i-Zeile, k525-Zeilen 29/50/61, H158d, H168, H547, H711 lagen vor (in der Vorbefund-Suche scharf gelesen)\", \"Issue #10/#131-Kontext (Restdefekt explizit angeben) lag vor\", \"Autor „weiter“\"] ---  # Ergebnis H716: φ-Provenienz-Sonde — Kanalwert 6φ ohne d3/P8 extrahiert (z = +0,445σ gegen H158d), Bindung γ = 6φ ist algebraisch genau d3/P8; neue offene Kante: c-Wahl; Namens-Kollision Z3 dokumentiert  *"
+    },
+    "r73_4_drehung": {
+      "file": "sources/research/parts/v4100-post-release-layers.tex",
+      "hit": true,
+      "quote": " \\(c=0\\) and gives \\(x_\\nu=0\\) (\\(+23\\sigma\\)); the sixth-order term with a sector scale shifts the Re sector by \\(1.59\\) times the Im sector (linear \\(\\sqrt2\\)) and misses by \\(9.2\\sigma\\).  A common rotation \\(\\chi\\to\\chi+\\varphi\\) in both sectors moves both minima \\emph{exactly} by \\(\\varphi\\), to \\(\\pi/12-\\varphi\\) and \\(\\pi/6-\\varphi\\), for every \\(\\varphi\\) (Wolfram: slope 0, curvature 4, sy"
+    },
+    "wiki_d3p8": {
+      "file": "wiki/Offene-Probleme.md",
+      "hit": true,
+      "quote": "lweise blind): H711 widerlegt (Kandidat)** — 2π im Zählexponenten = Basis-e-Notation einer Bit-Summe (Identität exakt, max. Rest 5,7e-14; γ_L = Bits pro Casimir-Fläche, bestätigt Register); Winkel-Inventar 0 Treffer für Z3, γ_Z/6, θ_e(6φ), θ_e(γ_Z). d3/P8 bleibt das isolierte Setzungsstück der Massenformel. OP1/OP3 bleiben offen.  **30.12.2026, H712 (OP1 #10, Zählkanal als Massenkanal, Autor „weit"
+    }
+  },
+  "nodes": [
+    {
+      "id": "n1_berry_struktur",
+      "class": "Erkundung",
+      "note": "Spin-1/2-Berry-Phase auf der Bloch-Kugel, Flussdichte 1/2 pro Steradiant, Gesamtfluss 2 pi (r28, im Bestand seit 15.11.)"
+    },
+    {
+      "id": "n2_oktant_baumwert",
+      "class": "exakt",
+      "note": "Oktant-Raumwinkel pi/2, Berry-Phase pi/4 = der H102-Baumwert (d4; hier Berry-getragen, Lesart)"
+    },
+    {
+      "id": "n3_a_form",
+      "class": "exakt",
+      "note": "Fall A: Phase = pi/4 - Omega/2, identische Form wie H102 (pi/4 - gamma/2); r28-Zitat 0,666632 reproduziert"
+    },
+    {
+      "id": "n4_wertebene",
+      "class": "gemessen-vs-Zaehlwert",
+      "note": "mit gamma_Z trifft A den Fluss 2/3 auf 3,5e-5; mit 6 phi im Wesentlichen exakt — die H102-Spannung (Zaehlwert vs Kanalwert) bleibt bestehen"
+    },
+    {
+      "id": "n5_h711_korrektur",
+      "class": "Dokumentations-Korrektur",
+      "note": "H711: \"Berry ... im Bestand nicht vorhanden\" — praezisiert: die Berry-Struktur existiert (r28), gefehlt hat die HERGELEITETE Karte; H711s Winkel-Inventar-Scan bleibt richtig (andere Frage: Winkel gegen Versaetze, nicht Karte von Zaehlgroesse zu Winkel)"
+    },
+    {
+      "id": "n6_fall_b",
+      "class": "hergeleitet-plus-Daten",
+      "note": "Fall B analytisch reproduziert (0,679476; r28: 0,679475) und durch die Daten ausgeschlossen (z ~ 5500); der Grund fuer A bleibt Lesart (Umkehrwalze, r28)"
+    },
+    {
+      "id": "n7_oeffnungswinkel",
+      "class": "Umformung",
+      "note": "Zaehlregel als Oeffnungswinkel-Gleichung, Wurzel = gamma_Z — \"eine Umformung und keine neue Information\" (CT-001 S3(1))"
+    },
+    {
+      "id": "n8_gk_lesart",
+      "class": "Lesart",
+      "note": "gamma als gammaK-Phase pro Radiant und Spingewicht (Unruh-Bild r10.1, CT-001 S3(2)): \"ein Winkel im eigentlichen Sinn\""
+    },
+    {
+      "id": "n9_ct002_kopplung",
+      "class": "placeholder",
+      "note": "warum der Lepton-Fluss genau einen Radianten bei Spingewicht 1/2 durchlaeuft — nicht gefunden (CT-001 S3(3)); kappa-Spannung = H102-Spannung"
+    },
+    {
+      "id": "n10_i1_bruecke",
+      "class": "Lesart",
+      "note": "String-Bruecke: eine Lichtquerung, normierte Weltflaeche 1/2, Delta-Phi = gamma_M * 1/2 — hergeleitet nicht; 4 Guards, Status placeholder"
+    },
+    {
+      "id": "n11_k_theta_karte",
+      "class": "hergeleitet",
+      "note": "K = 1/(3 cos^2 theta), K = 2/3 genau bei theta = pi/4 (H171a) — die einzige hergeleitete Zahl-zu-Winkel-Karte; delta bleibt frei (kein azimutales Analog)"
+    },
+    {
+      "id": "n12_ln_lesart",
+      "class": "hergeleitet",
+      "note": "das 2 pi der Zaehlgleichung geht in ln 2 auf (H711) — die Zaehlseite traegt keinerlei Winkelstruktur"
+    },
+    {
+      "id": "n13_reste",
+      "class": "offen-benannt",
+      "note": "nach dem Abgleich: Kappengroesse (warum Omega = gamma_M; mit OP1 vereint per \"Kern = Flaechenquant des Beobachter-Frames\", r28-Punkt-1-Regel, Lesart) + Fallwahl-Grund (Umkehrwalze, Lesart) + CT-002-Kopplung (placeholder)"
+    },
+    {
+      "id": "n14_h102_status",
+      "class": "gesetzt",
+      "note": "H102 eingefroren (P8), haengt an CT-001/CT-002 mit 7 offenen Guards; OP1/OP3 offen"
+    }
+  ],
+  "urteil": {
+    "traegt": true,
+    "a_pass": true,
+    "b_pass": true,
+    "c_pass": true,
+    "d_pass": true,
+    "e_pass": true,
+    "n_neg": 3
+  }
+}

@@ -1,0 +1,549 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "f88644378217c8d90901f997f9cd24962d50a78df51291f1da0d313ff333f9423860f034fd83fe69659c6bd65a04a593cf22dad5ecafdd51b60ed8b1c9d6c027",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H719",
+  "files": [
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/Ergebnis_H719_d3_Strang_Abgleich.md",
+    "role": "ergebnis",
+    "sha256": "c7e37e8999120ebc390b1cd53770583df5e34d7b19d0a82da9480f3d5b0e88f2",
+    "found": "c7e37e8999120ebc390b1cd53770583df5e34d7b19d0a82da9480f3d5b0e88f2"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994_daten.json",
+    "role": "output",
+    "sha256": "a7fa53ae6fe929e740cca3d800970fb67ead840323d958123691075affee5d0a",
+    "found": "a7fa53ae6fe929e740cca3d800970fb67ead840323d958123691075affee5d0a"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994_h719_d3_strang.py",
+    "role": "script",
+    "sha256": "277595000ffc10e8b57a970375e788ba424636a5f8531ec543e957aca7ba14ec",
+    "found": "277595000ffc10e8b57a970375e788ba424636a5f8531ec543e957aca7ba14ec"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt",
+    "role": "output",
+    "sha256": "c0aeff7cfefcf627feb44a53cae2444ae5b9fceff36265f3edcc75d35774e23b",
+    "found": "c0aeff7cfefcf627feb44a53cae2444ae5b9fceff36265f3edcc75d35774e23b"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "31c05542e637958cc045b30286bec67159354a30285d1884b563d53fe7522a73",
+    "found": "31c05542e637958cc045b30286bec67159354a30285d1884b563d53fe7522a73"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7b62185a2754401390999db134c6e11c0688667b4cca78a4f6e22a7bf4fe6f56",
+    "found": "7b62185a2754401390999db134c6e11c0688667b4cca78a4f6e22a7bf4fe6f56"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/vergleich994.json",
+    "role": "output",
+    "sha256": "d38d89e1907f4a07759d30ac222cda8ca498c59b8dace8e30c0c9da2b498c775",
+    "found": "d38d89e1907f4a07759d30ac222cda8ca498c59b8dace8e30c0c9da2b498c775"
+   },
+   {
+    "path": "notes/research/op1_d3_strang_abgleich_h719/Vorab_H719_d3_Strang_Abgleich.md",
+    "role": "vorab",
+    "sha256": "fac19f1c411126c795c009b2b59a560c1aa83c2bc846779b7d5a9262387ded7d",
+    "found": "fac19f1c411126c795c009b2b59a560c1aa83c2bc846779b7d5a9262387ded7d"
+   }
+  ],
+  "verdict": {
+   "line": "30.12.2026. Vorab VorabH719d3StrangAbgleich.md (Commit a68f44c4, vor der Rechnung; datierter Nachtrag 8e26833c vor dem finalen Lauf). Skript k994h719d3strang.py (k994out.txt, k994daten.json); Gegenprobe k994bgegenprobe.py (mpmath 50, umgekehrte Traversale, Kappenhöhen-Parametrisierung, Bisektion statt findroot, Substring-Zitate) (k994bout.txt); vergleich994.json 47/47 in Toleranz. Status: H719a–e — Urteil: trägt (d3-Strang-Abgleich): Register exakt (27/15/21, Klassen 14/3/3/1, 44 set-Items, 7 β-LB) und die Berry-Geometrie von r28 exakt reproduziert: Oktant-Raumwinkel Ωokt = 4π/8 = π/2 = sphärischer Exzess 3·(π/2) − π (Toleranz 1e-40); Berry-Phase Spin-½ ohne Kappe = π/4 = der H102-Baumwert; Fall-A-Form PhaseA(Ω) = π/4 − Ω/2 — identisch zur H102-Form (π/4 − γ/2); mit dem Zählwert γZ trifft A den Zielwert 2/3 auf 3,498·10⁻⁵ (r28: 3,5·10⁻⁵), mit dem Kanalwert 6φ wird der gemessene Fluss 3δe exakt getroffen (π/4 − 3φ = 3(π/12 − φ), Identität). Fall B analytisch hergeleitet und daten-ausgeschlossen: PhaseB(Ω) = (π/2 − Ω)/2 + Ω(π/2 − Ω)/2/(4π − Ω) gibt 0,6794753117 (r28: 0,679475, Rest 3,1·10⁻⁷); B-Scheitel ΩB = 0,2656492548 sr = 1,118368·γZ (r28: 0,265649 = 1,118 γM); zB = |PhaseB − 3δe|/σΦ = 5474σ (σΦ = 3·7,8·10⁻⁷) — B ist keine Option, A ist der Datenzweig. Öffnungswinkel-Wurzel: Die Zählregel-Bilanz Σ 2e^{−2πθ√(j(j+1))} − 1 hat die Wurzel θ\\ = 0,237532957966 = γZ auf 3,4·10⁻¹¹ (Bilanz an der Wurzel 5,4·10⁻⁵¹); Bilanz(6φ) = +5,70·10⁻⁴ > 0 — der Kanalwert ist nicht die Wurzel; die Öffnungswinkel-Lesart ist eine Umformung („keine neue Information\", CT-001 S3(1)). κ-Form der CT-002-Spannung: κ = 6φ/γZ = 0,9997098769; z gegen 1 rad: 2,25σ mit CT-001s PDG-2024-σ (0,99964 ± 0,00016), 6,89σ mit H633-L2-σ — dieselbe Zählwert-Kanalwert-Spannung in Kopplungs-Kleidung. 25/25 Fundstellen mit Zitaten (CT-001 S3/S4: Öffnungswinkel, Umformung, γK-Winkel, ein Radiant, nicht gefunden, eingeordnet-nicht-hergeleitet, placeholder; I1-Brücke: Lichtquerung, geschlossene Lesart für CT-002; H633: d3 fehlt, gezielte Suche keine Volldurchsicht; H711: keinerlei Winkelstruktur, Monodromie/Berry/Gauss-Bonnet nicht vorhanden; r28: Berry-Phase, Kappe, Fall A/B, ΩB, Umkehrwalze, OP1-Vereinheitlichung; H171a K-Karte; H102-Form; H716 d3/P8; r73.4 gemeinsame Drehung; wiki d3/P8). Kette 14/14 Knoten klassifiziert: 1 Erkundung (Berry-Struktur r28, im Bestand seit 15.11.), 2 exakt (Oktant/Baumwert; A-Form), 1 gemessen-vs-Zählwert (γZ trifft 2/3 auf 3,5e-5, 6φ exakt — H102-Spannung unverändert), 1 Dokumentations-Korrektur (H711: „Berry … nicht vorhanden\" präzisiert — die Struktur existiert, die hergeleitete Karte fehlt; H711s Winkel-Inventar-Scan bleibt richtig), 1 hergeleitet-plus-Daten (Fall B reproduziert und ausgeschlossen), 1 Umformung (Öffnungswinkel, Wurzel = γZ), 2 Lesart (γK-Winkel r10.1; I1-Brücke), 1 placeholder (CT-002-Kopplung), 2 hergeleitet (K→θ-Karte H171a; ln-Lesart H711), 1 offen-benannt (Reste: Kappengröße + Fallwahl + CT-002), 1 gesetzt (H102 eingefroren, P8). Negative Kontrolle: B ausgeschlossen (z = 5474σ); Wurzel ist der Zählwert, nicht der Kanalwert; die K-Karte erreicht den Azimut nicht („unabhängig von δ\", H171a); H102 bleibt eingefroren, kein Urteil von H633/H711/r28 geändert. OP1/OP3 bleiben offen — kein OP wird als geschlossen dargestellt.",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_d3_strang_abgleich_h719/Ergebnis_H719_d3_Strang_Abgleich.md",
+   "blind": "partial",
+   "not_blind": [
+    "r28",
+    "CT-001 Schritt 3/4",
+    "die I1-Brücke",
+    "H633 (d-Teil) und H711 wurden in der Vorbefund-Suche scharf gelesen",
+    "die exakten Nachrechnungen der r28-Zahlen (0",
+    "666632; 0",
+    "679475; 0",
+    "265649; 3",
+    "5e-5) sind nicht blind (Ziele bekannt)",
+    "datierter Nachtrag 8e26833c vor dem finalen Lauf (H719c-Schranke praezisiert",
+    "zwei Muster angepasst)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "tan_2phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0793204104",
+    "cross": "0.0793204104",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "diff_rho",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "delta_e",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2222220470",
+    "cross": "0.2222220471",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "drei_delta_e",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6666661413",
+    "cross": "0.6666661413",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "omega_okt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.5707963268",
+    "cross": "1.5707963268",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "phase_okt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.7853981634",
+    "cross": "0.7853981634",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "phase_a_gz",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6666316844",
+    "cross": "0.6666316844",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "dist_a_gz",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000349823",
+    "cross": "0.0000349823",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "phase_a_6phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6666661413",
+    "cross": "0.6666661413",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "dist_a_6phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "phase_b_gz",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.6794753117",
+    "cross": "0.6794753117",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "dist_b_r28",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000003117",
+    "cross": "0.0000003117",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "omega_b",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2656492548",
+    "cross": "0.2656492548",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "ratio_b",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.1183679817",
+    "cross": "1.1183679817",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_b",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "5474.0044441313",
+    "cross": "5474.0044441313",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "theta_root",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2375329580",
+    "cross": "0.2375329580",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "root_dist",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bal_gz",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000003",
+    "cross": "0.0000000003",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bal_root",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0000000000",
+    "cross": "0.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "bal_6phi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.0005699633",
+    "cross": "0.0005699633",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "kappa",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.9997098769",
+    "cross": "0.9997098769",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "kappa_z_h633",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "6.8913800000",
+    "cross": "6.8913800000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "kappa_z_ct001",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.2500000000",
+    "cross": "2.2500000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "gl",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.8646997649",
+    "cross": "1.8646997649",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fundstellen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "25.0000000000",
+    "cross": "25.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_fund_resolved",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "25.0000000000",
+    "cross": "25.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_nodes",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "14.0000000000",
+    "cross": "14.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_Erkundung",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_exakt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.0000000000",
+    "cross": "2.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_gemessen-vs-Zaehlwert",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_Dokumentations-Korrektur",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_hergeleitet-plus-Daten",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_Umformung",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_Lesart",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.0000000000",
+    "cross": "2.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_placeholder",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_hergeleitet",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.0000000000",
+    "cross": "2.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_offen-benannt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_gesetzt",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H719a_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H719b_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H719c_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H719d_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "H719e_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "TRAEGT",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1.0000000000",
+    "cross": "1.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_neg_kontrollen",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "3.0000000000",
+    "cross": "3.0000000000",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_load_bearing",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "7.0000000000",
+    "cross": "7.0000000000",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_d3_strang_abgleich_h719/Ergebnis_H719_d3_Strang_Abgleich.md": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994_daten.json": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994_h719_d3_strang.py": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994_out.txt": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994b_gegenprobe.py": null,
+    "notes/research/op1_d3_strang_abgleich_h719/k994b_out.txt": null,
+    "notes/research/op1_d3_strang_abgleich_h719/vergleich994.json": null,
+    "notes/research/op1_d3_strang_abgleich_h719/Vorab_H719_d3_Strang_Abgleich.md": "a68f44c4"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "14d50e846acc28d6ee4f99a145f27be6ae957ef8bec5844f70e7a6236279847903a8ba5fffd8baa597c85fb1c466cea08e61b40f5088afb607a2e99d282ef438"
+}
