@@ -1,0 +1,230 @@
+{
+ "id": "htest_h702",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H702",
+  "files": [
+   {
+    "path": "notes/research/op1_regelfamilien_h702/Ergebnis_H702_Regelfamilien.md",
+    "role": "ergebnis",
+    "sha256": "ee294d426d6c8cfca331a36fe96ce1b4e97e935130bf1edb96d68892eee196ed"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/k977_daten.json",
+    "role": "output",
+    "sha256": "9d6bd5e3314344a3e1d6b16cb26707eb9d0e18707cbce686c3e5a9852ef7ce6a"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/k977_h702_regelfamilien.py",
+    "role": "script",
+    "sha256": "c4b36bef051eba3624acb1858fd1f8411e69b3ad4c103efecdad6281e57c6943"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+    "role": "output",
+    "sha256": "c84925ec2d5668901dabda32eac37a78f5ea3c0f79619ee37756b521d21a2b18"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/k977b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "82b56186df4f2dabda0306b09703528b2241b04a102677bcdce2285b8c0c89ff"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/k977b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "7ba8e17eabea2deb1ac4f39f4449ffb98270cdabfc295731dd46326355dfc76a"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7076ec0baef92a1ba556b541a851a53d91381c4ec22f7c014daca82b5de92e82"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/vergleich977.json",
+    "role": "output",
+    "sha256": "c852db0183cd59889819b4d7bcf419ce562486ba7aa114978ee34ce3c96f798d"
+   },
+   {
+    "path": "notes/research/op1_regelfamilien_h702/Vorab_H702_Regelfamilien.md",
+    "role": "vorab",
+    "sha256": "48abf3302ec2d7d03f37a93c841dfe9fe53ca159cbd86f98d92e7215218b3f79"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "delta_6Z3",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "delta_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "delta_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "delta_gamma_Z",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "delta_gamma_Z\\s*=\\s*(-?[0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "delta_gamma_Z\\s*=\\s*(-?[0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "p_6Z3",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "p_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "p_6Z3\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "p_gamma_Z",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "p_gamma_Z\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "p_gamma_Z\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zvD_6Z3_at_dZ",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "zvD_6Z3_at_dZ\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "zvD_6Z3_at_dZ\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zvD_gammaZ_at_d6",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "zvD_gammaZ_at_d6\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "zvD_gammaZ_at_d6\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zvP_6Z3_at_pZ",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "zvP_6Z3_at_pZ\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "zvP_6Z3_at_pZ\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zvP_gammaZ_at_p6",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "zvP_gammaZ_at_p6\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "zvP_gammaZ_at_p6\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "both_D",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "both_D\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "both_D\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "both_P",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "both_P\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "both_P\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "robust_all",
+    "main": {
+     "path": "notes/research/op1_regelfamilien_h702/k977_out.txt",
+     "pattern": "robust_all\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_regelfamilien_h702/k977b_out.txt",
+     "pattern": "robust_all\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_regelfamilien_h702/Ergebnis_H702_Regelfamilien.md": null,
+    "notes/research/op1_regelfamilien_h702/k977_daten.json": null,
+    "notes/research/op1_regelfamilien_h702/k977_h702_regelfamilien.py": null,
+    "notes/research/op1_regelfamilien_h702/k977_out.txt": null,
+    "notes/research/op1_regelfamilien_h702/k977b_daten.json": null,
+    "notes/research/op1_regelfamilien_h702/k977b_gegenprobe.py": null,
+    "notes/research/op1_regelfamilien_h702/k977b_out.txt": null,
+    "notes/research/op1_regelfamilien_h702/vergleich977.json": null,
+    "notes/research/op1_regelfamilien_h702/Vorab_H702_Regelfamilien.md": "dee635e8"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
