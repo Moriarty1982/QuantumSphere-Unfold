@@ -1,0 +1,63 @@
+\clearpage
+\section*{v5-r227 Source-Only: no stock number mimics the mass channel — 0 of 83 register floats meet even the PDG anchor; the beta-squared and theta-12 cluster stays mass-distant by 68 to 2400 sigma (H713)}
+\addcontentsline{toc}{section}{v5-r227 Source-Only: register probe, uniqueness robust (H713)}
+\label{sec:v5-r227-registersonde}
+
+\paragraph{Purpose.}
+After v5-r226 (H712: counting channel structurally excluded), close the last gap of the uniqueness chain: the 83 pure
+register floats had never been sent through the mass formula. If one of them met the double anchor, the uniqueness of
+\(6\varphi\) (H710) would need qualification; if none does, the channel selection of the mass arc is robust across the
+whole stock. No new data enter, no register row moves and no seed-list entry falls (the probe reads the register, it
+does not change it).
+
+\noindent\textbf{Source-only status.}
+This v5-r227 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r227.1: H713 register probe (k988)}
+\label{subsec:v5-r227-h713}
+
+\paragraph{Test H713 / v5-r227.1 (k988; folder \texttt{notes/research/op1\_registersonde\_h713/}; advance note commit ff608595 before the scan; 30 December 2026). Partly blind: H694–H712 were on hand; the tau masses of the register floats and the chance expectation were blind.}
+Register scan (83 pure floats, H691 convention): 10 lie inside the existence region \([0.1872521,0.3325609]\) of H712 —
+all of them predictions of the counting side: the \(\sin^2\theta_{12}\) family (H9 \(0.30862\), H176
+\(0.3012/0.3019/0.3025\), full model \(0.30405\), K2 variants \(0.3195/0.3198\)), H96 \(\Omega_M=\beta^2=0.30185\),
+the neutrino-sum sigma \(0.24\) (H227) and \(\varepsilon^*=0.2407365600\) (not registered). Probe result: none meets the
+PDG anchor (\(|z_{PDG}|\le2\): \textbf{0 hits}; smallest \(|z|=68.1\) at the sigma value), none the double anchor
+(\textbf{0 hits}); \(\Omega_M=\beta^2\) is mass-distant at \(+1841\sigma\), H9-\(\sin^2\theta_{12}\) at \(+2050\sigma\).
+The \(2\sigma\) PDG band in \(g\) is \([0.2374102,0.2374853]\), width \(7.51\cdot10^{-5}\); the chance expectation
+among 10 uniformly placed window values is \(10\cdot w_{band}/w_{window}=0.0052\ll0.05\). Reference rows (gamma cluster,
+not register floats) reproduce the known values: \(\gamma_Z\) \(z=+2.268\)/\(z_K=+1.835\), \(\gamma_W\)
+\(+0.747\)/\(+0.314\), \(6\varphi\) \(+0.427\)/\(-0.0065\). \emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) within
+\(5.93\cdot10^{-11}\). \textbf{Result: no stock number is mass-channel-capable — verdict traegt (gap closure). The
+double-anchor uniqueness of \(6\varphi\) (H710) is robust register-wide; the only double-anchor hit of the whole stock
+remains the combination \(6\cdot Z_3\) (c = 6, H706/H710); the model keeps its mass number and its density/angle numbers
+numerically separated — two clusters, only the gamma cluster carries the mass.}
+
+\subsection*{v5-r227.2: Controls}
+\label{subsec:v5-r227-controls}
+
+k988 (Python float) with cross-check k988b (mpmath, 50 digits, bisection): vergleich988.json 13/13 within tolerance.
+QAM receipt: H713 receipt \texttt{0352634c6e6080c0} (record \texttt{B7D78242}), status \texttt{continue}.
+
+\subsection*{v5-r227.3: What follows and what does not}
+\label{subsec:v5-r227-follows}
+
+The uniqueness chain of the mass arc is closed: H710 (candidate set), H712 (channel classes), H713 (register floats,
+with chance control). The counting side's own predictions — \(\beta^2=\Omega_M\) and the \(\theta_{12}\) family — lie in
+the existence window but are mass-distant by 68 to 2400 sigma; the \(2\sigma\) band around the gamma cluster is 2000
+times narrower than the window. The separation of the two clusters is itself a finding: the mass reading picks its
+input from the gamma cluster alone, and within that cluster the double anchor leaves \(6\varphi\) unique. What remains
+open is unchanged after H711/H712: d3/P8 — the value of the offset (why \(Z_3\)) and the angle role of the scalar —
+plus the pending external anchor of the counting side (H96, DESI DR3 BAO alone or Euclid). OP1/OP3 stay open; residual
+defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. No new
+\(\Lambda\) computation (OP5 suspension untouched). Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2
+remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

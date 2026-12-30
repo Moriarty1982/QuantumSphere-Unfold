@@ -1,0 +1,243 @@
+{
+ "id": "htest_h713",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H713",
+  "files": [
+   {
+    "path": "notes/research/op1_registersonde_h713/Ergebnis_H713_Registersonde.md",
+    "role": "ergebnis",
+    "sha256": "d19fa0dacc89083eea370bd9a7badb8669ce2d5b406c07548439efc10b9487fe"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/k988_daten.json",
+    "role": "output",
+    "sha256": "3ea5912203550a5d0e52e9b74569fd930c98e5c73d7bdedebe95c1f2a815c926"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/k988_h713_registersonde.py",
+    "role": "script",
+    "sha256": "19f601271125866984134847885a10c2ff1874998a31471713e1d9ab4a8e688d"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+    "role": "output",
+    "sha256": "2173f31ae5484b4b850208c16db8bd76d197695f10ee4dc5c4a5effedfaf0891"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/k988b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "03bbd9f78ee5e887f50ca4fa0982f9b77017dd4bc165a8de113e3d5eeed5ea02"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/k988b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "7421f64f1b0f8fca872e5f701d8970619fe048883e05d21f1535dc240b2c7495"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9de005d863df7e79e11e69c2d8ccbc2af5d065442a0c7b737385c270b928a9d1"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/vergleich988.json",
+    "role": "output",
+    "sha256": "4e709c21db14324e54e6c8fa69b2cdbcdd54fcc6a8ed00c6c7d4e6a9c58ea881"
+   },
+   {
+    "path": "notes/research/op1_registersonde_h713/Vorab_H713_Registersonde.md",
+    "role": "vorab",
+    "sha256": "815705611c19e72b1bd748e00ecdbef202ad87efd04644a310e9261c52fe9efd"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_pure",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "n_pure\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "n_pure\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_in_window",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "n_in_window\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "n_in_window\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hits_z2",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "n_hits_z2\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "n_hits_z2\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_hits_double",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "n_hits_double\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "n_hits_double\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "min_abs_z_reg",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "min_abs_z_reg\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "min_abs_z_reg\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_om",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "z_om\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "z_om\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_h9",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "z_h9\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "z_h9\\s*=\\s*\\+?(-?[0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "g_lo_band",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "g_lo_band\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "g_lo_band\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "g_hi_band",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "g_hi_band\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "g_hi_band\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "w_band",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "w_band\\s*=\\s*([0-9]+\\.[0-9]{10})e-05"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "w_band\\s*=\\s*([0-9]+\\.[0-9]{10})e-05"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "chance_expected",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "chance_expected\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "chance_expected\\s*=\\s*([0-9]+\\.[0-9]{10})"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "urteil_traegt",
+    "main": {
+     "path": "notes/research/op1_registersonde_h713/k988_out.txt",
+     "pattern": "urteil_traegt\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_registersonde_h713/k988b_out.txt",
+     "pattern": "urteil_traegt\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_registersonde_h713/Ergebnis_H713_Registersonde.md": null,
+    "notes/research/op1_registersonde_h713/k988_daten.json": null,
+    "notes/research/op1_registersonde_h713/k988_h713_registersonde.py": null,
+    "notes/research/op1_registersonde_h713/k988_out.txt": null,
+    "notes/research/op1_registersonde_h713/k988b_daten.json": null,
+    "notes/research/op1_registersonde_h713/k988b_gegenprobe.py": null,
+    "notes/research/op1_registersonde_h713/k988b_out.txt": null,
+    "notes/research/op1_registersonde_h713/vergleich988.json": null,
+    "notes/research/op1_registersonde_h713/Vorab_H713_Registersonde.md": "ff608595"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
