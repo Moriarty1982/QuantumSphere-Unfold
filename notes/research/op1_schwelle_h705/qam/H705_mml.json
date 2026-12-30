@@ -1,0 +1,191 @@
+{
+ "id": "htest_h705",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H705",
+  "files": [
+   {
+    "path": "notes/research/op1_schwelle_h705/Ergebnis_H705_Schwelle.md",
+    "role": "ergebnis",
+    "sha256": "85f1d5071f6c591082d41d0fb74168f45940f8355b60b9018572d44f56be3447"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/k980_daten.json",
+    "role": "output",
+    "sha256": "25f33260f39834056584f1a43566c1cc25c067a3bbfbbc47b318f13d5226e027"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/k980_h705_schwelle.py",
+    "role": "script",
+    "sha256": "008cf1ead7c2b8bcf7fad732ca02280fe6028794cb986340eeee1707013dcfa0"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+    "role": "output",
+    "sha256": "bb9ae3265247a09853b892cb22c5b9a6c8b17cbc0ab327c28f26b6d4710def78"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/k980b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "42ad752d8e5f7079de901330f1dcccde7c054fb88ff769c49761e6a4e5f9880f"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/k980b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "f1f3985f45fac03cb2b72ce681d4288c3d7c2c7bfa20aa26229d8751fe174194"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "698a51975a2ee5a4f7430d4c1a7e00b658414cf34fca18801c6e2b47f072f40e"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/vergleich980.json",
+    "role": "output",
+    "sha256": "464704b5d922f9af831e3c74a5f0f175c156a1d5bcd775705dfaf3a6f9110cfd"
+   },
+   {
+    "path": "notes/research/op1_schwelle_h705/Vorab_H705_Schwellenempfindlichkeit.md",
+    "role": "vorab",
+    "sha256": "9a57474452185a154d52074b6bc488001c0ee98cf85846c9a56611d28881b840"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_both_2",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "n_both_2\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "n_both_2\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_z2",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "n_z2\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "n_z2\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_zv0",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "n_zv0\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "n_zv0\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "T_star",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "T_star\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "T_star\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 0.001,
+    "abs": 0.001
+   },
+   {
+    "name": "V_star",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "V_star\\s*=\\s*([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "V_star\\s*=\\s*([0-9.e+-]+)"
+    },
+    "rel": 0.5,
+    "abs": 0.001
+   },
+   {
+    "name": "z_gamma_Z",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "z_gamma_Z\\s*=\\s*\\+?([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "z_gamma_Z\\s*=\\s*\\+?([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zv_6Z3",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "zv_6Z3\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "zv_6Z3\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "robust",
+    "main": {
+     "path": "notes/research/op1_schwelle_h705/k980_out.txt",
+     "pattern": "robust\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_schwelle_h705/k980b_out.txt",
+     "pattern": "robust\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_schwelle_h705/Ergebnis_H705_Schwelle.md": null,
+    "notes/research/op1_schwelle_h705/k980_daten.json": null,
+    "notes/research/op1_schwelle_h705/k980_h705_schwelle.py": null,
+    "notes/research/op1_schwelle_h705/k980_out.txt": null,
+    "notes/research/op1_schwelle_h705/k980b_daten.json": null,
+    "notes/research/op1_schwelle_h705/k980b_gegenprobe.py": null,
+    "notes/research/op1_schwelle_h705/k980b_out.txt": null,
+    "notes/research/op1_schwelle_h705/vergleich980.json": null,
+    "notes/research/op1_schwelle_h705/Vorab_H705_Schwellenempfindlichkeit.md": "6897c7d0"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
