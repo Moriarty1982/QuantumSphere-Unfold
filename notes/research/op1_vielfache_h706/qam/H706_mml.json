@@ -1,0 +1,178 @@
+{
+ "id": "htest_h706",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H706",
+  "files": [
+   {
+    "path": "notes/research/op1_vielfache_h706/Ergebnis_H706_Vielfache.md",
+    "role": "ergebnis",
+    "sha256": "f08883e3c3efe67f78a996800280861ed39463ff218c1ee3d5d1eb3840fdf5aa"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/k981_daten.json",
+    "role": "output",
+    "sha256": "2689415125c670b5d8e9f3d58d5e6bb83b650262e11ccbd2b197917ea77ad6aa"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/k981_h706_vielfache.py",
+    "role": "script",
+    "sha256": "e522ec5b0c726423c400c73a5c472f0489a107b29e949940f7a04644b5e72f32"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+    "role": "output",
+    "sha256": "71075fd103685e5332a8f3a2a2b0da417687cbf62bc6337b58a45094ec38ccda"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/k981b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "612abf86605bb1dad6b6750686e0170cad9e12e5e20da36a8dea4ba2cbce8cc0"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/k981b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "a21194701b8362ca2ddb0573df9b4db0256bf3b46f4cda81bd06828b0949f8e2"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "4d6aac425a0e5d92544d5f93081320928a9acd87b158c4c87ddd05b61b7f7498"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/vergleich981.json",
+    "role": "output",
+    "sha256": "4469793fe3ecfef7b9880e3e59b9613238ded1482aa49c6fa9c0b0c0e19d77c1"
+   },
+   {
+    "path": "notes/research/op1_vielfache_h706/Vorab_H706_Vielfache.md",
+    "role": "vorab",
+    "sha256": "588de66cfdde916de5efc4cdeeae55a6271408c8a87e56eb0fbbca946cd28bb3"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "c_lo",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "c_lo\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "c_lo\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "c_hi",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "c_hi\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "c_hi\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_int_hits",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "n_int_hits\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "n_int_hits\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "int_hits_6_only",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "int_hits_6_only\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "int_hits_6_only\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_zv_int",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "n_zv_int\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "n_zv_int\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "c_Z",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "c_Z\\s*=\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "c_Z\\s*=\\s*([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_6Z3",
+    "main": {
+     "path": "notes/research/op1_vielfache_h706/k981_out.txt",
+     "pattern": "z_6Z3\\s*=\\s*\\+?([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_vielfache_h706/k981b_out.txt",
+     "pattern": "z_6Z3\\s*=\\s*\\+?([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_vielfache_h706/Ergebnis_H706_Vielfache.md": null,
+    "notes/research/op1_vielfache_h706/k981_daten.json": null,
+    "notes/research/op1_vielfache_h706/k981_h706_vielfache.py": null,
+    "notes/research/op1_vielfache_h706/k981_out.txt": null,
+    "notes/research/op1_vielfache_h706/k981b_daten.json": null,
+    "notes/research/op1_vielfache_h706/k981b_gegenprobe.py": null,
+    "notes/research/op1_vielfache_h706/k981b_out.txt": null,
+    "notes/research/op1_vielfache_h706/vergleich981.json": null,
+    "notes/research/op1_vielfache_h706/Vorab_H706_Vielfache.md": "a443acf8"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
