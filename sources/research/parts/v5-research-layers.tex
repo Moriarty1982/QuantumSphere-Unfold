@@ -26179,3 +26179,53 @@ Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookke
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r216 Source-Only: split robustness generalized — shift and power families of the counting rule also cannot host both channels (H702)}
+\addcontentsline{toc}{section}{v5-r216 Source-Only: robustness across rule families (H702)}
+\label{sec:v5-r216-regelfamilien}
+
+\paragraph{Purpose.}
+After v5-r215 (H701: the scale family of the counting rule is robust — the adjustment saving \(6\varphi\) equals the ratio
+\(\gamma_Z/6\varphi\), i.e. tautological), test two further one-parameter families: a shift \(\delta\) of the \(j\)-lattice and a
+power \(p\) of the exponent. No new data enter, no register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r216 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r216.1: H702 rule-family scan (k977)}
+\label{subsec:v5-r216-h702}
+
+\paragraph{Test H702 / v5-r216.1 (k977; folder \texttt{notes/research/op1\_regelfamilien\_h702/}; advance note commit dee635e8 before the scan; 29 December 2026). Partly blind: H694–H701 were on hand.}
+Shift family \(\mathrm{zv}_D(\gamma;\delta)=\sum_j 2e^{-2\pi\gamma\sqrt{(j+\delta)(j+\delta+1)}}-1\): root for \(6\varphi\) at
+\(\delta_{6\varphi}=3.4688\cdot10^{-4}\), which leaves \(\gamma_Z\) at \(\mathrm{zv}=-5.718\cdot10^{-4}\); at \(\delta_{\gamma_Z}\approx0\),
+\(6\varphi\) stays at \(+5.720\cdot10^{-4}\). Power family \(\mathrm{zv}_P(\gamma;p)=\sum_j 2e^{-2\pi\gamma(j(j+1))^{p/2}}-1\): root
+\(p_{6\varphi}=1.0007674\) leaves \(\gamma_Z\) at \(-5.715\cdot10^{-4}\); at \(p_{\gamma_Z}\approx1\), \(6\varphi\) stays at \(+5.720\cdot10^{-4}\).
+Both families: \(both=0\). \emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) reproduces \(\beta_{\rm sym}^{\rm voll}\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: robust\_all = 1 — in all three families (scale, shift, power) the adjustment needed for \(6\varphi\) is
+equivalent to swapping \(6\varphi\to\gamma_Z\); verdict traegt (generalized robustness).}
+
+\subsection*{v5-r216.2: Controls}
+\label{subsec:v5-r216-controls}
+
+k977 (Python float) with cross-check k977b (mpmath, 50 digits): vergleich977.json 12/12 within tolerance.
+QAM receipt: H702 receipt \texttt{9cf6cce50a9ca697} (record \texttt{39D77B46}), status \texttt{continue}.
+
+\subsection*{v5-r216.3: What follows and what does not}
+\label{subsec:v5-r216-follows}
+
+The robustness found in H701 is not an artifact of the scale family: shift and power modifications fail identically — each makes
+\(6\varphi\) consistent only by destroying \(\gamma_Z\) by the same \(\approx5.7\cdot10^{-4}\). The counting rule is structurally
+not extendable to the mass channel; the split is robust across three independent rule families. OP1 stays open; residual defect
+(H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person
+has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
