@@ -1,0 +1,189 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "1ad2f7ce4cee74419f56037923671e47139dbd7d57cc6edd7d8555877a42c33e035b6c6a35dafbe751a6895bcaec51d4680b7ecadab51c0bd92ceaa4b4c89484",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H700",
+  "files": [
+   {
+    "path": "notes/research/op1_zwang_h700/Ergebnis_H700_Zwanghaftigkeit.md",
+    "role": "ergebnis",
+    "sha256": "b78aaccc823cd6f36892f9bc69950e234592a8947b7ddfe55d92fa0accbafdc9",
+    "found": "b78aaccc823cd6f36892f9bc69950e234592a8947b7ddfe55d92fa0accbafdc9"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975_daten.json",
+    "role": "output",
+    "sha256": "61c694e5e3a95a1aaca1a6e3d81bdd3a40fd8f912ad9011e3edb7d0098853b67",
+    "found": "61c694e5e3a95a1aaca1a6e3d81bdd3a40fd8f912ad9011e3edb7d0098853b67"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975_h700_zwang.py",
+    "role": "script",
+    "sha256": "4c4ea1f170d19b9df1468a5485ce387ff62c427361ee2ca5a971cbd7c97f2784",
+    "found": "4c4ea1f170d19b9df1468a5485ce387ff62c427361ee2ca5a971cbd7c97f2784"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975_out.txt",
+    "role": "output",
+    "sha256": "1ad2bc7a92b345462190eb240a6d54884e74da0f791b5ee4416290586dc7a881",
+    "found": "1ad2bc7a92b345462190eb240a6d54884e74da0f791b5ee4416290586dc7a881"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "938335685d6881165f5ea03423827fd5ad2f381dd43f989c285dacffd096d202",
+    "found": "938335685d6881165f5ea03423827fd5ad2f381dd43f989c285dacffd096d202"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "5171053243be14b8d0a41d4179db96f8d3efd57ac932321c9eb21e48143567e1",
+    "found": "5171053243be14b8d0a41d4179db96f8d3efd57ac932321c9eb21e48143567e1"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "ede71c129e0dcb6153724495e0d69b9497d0de0adff78a21aaf093aa272b9d72",
+    "found": "ede71c129e0dcb6153724495e0d69b9497d0de0adff78a21aaf093aa272b9d72"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/vergleich975.json",
+    "role": "output",
+    "sha256": "c9bb054aa6f9373ef6698f78d3ef087c9f7f61116a288acd2c392dab34ac4369",
+    "found": "c9bb054aa6f9373ef6698f78d3ef087c9f7f61116a288acd2c392dab34ac4369"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/Vorab_H700_Zwanghaftigkeit.md",
+    "role": "vorab",
+    "sha256": "4d635997e918774b8cca2f3b1200cecf14e1be39b2166177b95e59057487ec17",
+    "found": "4d635997e918774b8cca2f3b1200cecf14e1be39b2166177b95e59057487ec17"
+   }
+  ],
+  "verdict": {
+   "line": "29.12.2026. Vorab VorabH700Zwanghaftigkeit.md (Commit b3f0f4bc, vor der Rechnung). Skript k975h700zwang.py (k975out.txt, k975daten.json); Gegenprobe k975bgegenprobe.py (mpmath 50) (k975bout.txt, k975bdaten.json); vergleich975.json 7/7. Status: H700a-c — Urteil: trägt (Zwanghaftigkeit): unter 190 Kandidaten (Token-Kombinationen) ist allein γZ zähl-konsistent (zv = −2,8e-10), aber PDG-inkonsistent (z = +2,268 > 2); allein 6φ (z = 0,427) und γW (z = 0,747) sind PDG-konsistent, beide zähl-inkonsistent (zv = 5,72e-4 bzw. 4,72e-4). nboth = 0 → kein γ erfüllt beides. Zusammen mit H699 (6φ einziger skalar kodierter PDG-Treffer) folgt: Der Massen-Kanal kann notwendig nicht der Zählkanal sein — die Skalar-Prämisse ist nicht mehr nur gesetzt, sondern im Modell erzwungen. OP1 bleibt offen; Seed-Liste 6/1/8, Register v5.16.0 unverändert.",
+   "class": "trägt"
+  },
+  "blindness": {
+   "note": "notes/research/op1_zwang_h700/Ergebnis_H700_Zwanghaftigkeit.md",
+   "blind": "partial",
+   "not_blind": [
+    "H694–H699 lagen vor (Koide 6φ z=0",
+    "427; H696 Selektor-Scan 0 Treffer; H697 0/15; H698 γ_W zv=4",
+    "72e-4; H699: 6φ einziger skalar kodierter Treffer unter Skalar-Prämisse)",
+    "Autor: „weiter“ — Zwanghaftigkeit der Prämisse testen"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "K0_pass",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_z2",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2",
+    "cross": "2",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_zv0",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "n_both",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0",
+    "cross": "0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "z_gamma_Z",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "2.2683949370",
+    "cross": "2.2683949369",
+    "difference": "1.000E-10",
+    "agree": true
+   },
+   {
+    "name": "zv_6Z3",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "5.7198370540e-04",
+    "cross": "5.719837053986e-04",
+    "difference": "1.400E-15",
+    "agree": true
+   },
+   {
+    "name": "unique_split_forced",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "1",
+    "cross": "1",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_zwang_h700/Ergebnis_H700_Zwanghaftigkeit.md": null,
+    "notes/research/op1_zwang_h700/k975_daten.json": null,
+    "notes/research/op1_zwang_h700/k975_h700_zwang.py": null,
+    "notes/research/op1_zwang_h700/k975_out.txt": null,
+    "notes/research/op1_zwang_h700/k975b_daten.json": null,
+    "notes/research/op1_zwang_h700/k975b_gegenprobe.py": null,
+    "notes/research/op1_zwang_h700/k975b_out.txt": null,
+    "notes/research/op1_zwang_h700/vergleich975.json": null,
+    "notes/research/op1_zwang_h700/Vorab_H700_Zwanghaftigkeit.md": "b3f0f4bc"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "dd0462866b08f6e2abf067795e557b036c89530a3a440861e62bb9307209123e1559fd68817a3b35aa1915e88017adc595a96cadd60d0a98d8530e382c1c3c16"
+}

@@ -1,0 +1,49 @@
+\clearpage
+\section*{v5-r214 Source-Only: the counting/mass channel split is forced — no gamma satisfies both the counting equation and PDG 2026 (H700)}
+\addcontentsline{toc}{section}{v5-r214 Source-Only: forced split (H700)}
+\label{sec:v5-r214-zwang}
+
+\paragraph{Purpose.}
+After v5-r213 (H699: under the set premise that \(m_\tau\) is a scalar, \(6\varphi\) is the unique scalar-coded channel), test whether the
+premise is mandatory: does the model force the split counting channel \(\gamma_Z\) vs mass channel \(6\varphi\)? No new data enter, no
+register row moves and no seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r214 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r214.1: H700 forced split (k975)}
+\label{subsec:v5-r214-h700}
+
+\paragraph{Test H700 / v5-r214.1 (k975; folder \texttt{notes/research/op1\_zwang\_h700/}; advance note commit b3f0f4bc before the scan; 29 December 2026). Partly blind: H694–H699 were on hand.}
+190 candidates (token combinations, \(0.05<\gamma\le1.5\)); for each: counting equation \(\mathrm{zv}(\gamma)=\sum_j 2e^{-2\pi\gamma\sqrt{j(j+1)}}-1\)
+(consistent iff \(|\mathrm{zv}|\le10^{-9}\)) and mass side \(m_\tau(\gamma)\) vs PDG 2026 (consistent iff \(|z|\le2\)).
+Result: only \(\gamma_Z\) is counting-consistent (\(\mathrm{zv}=-2.8\cdot10^{-10}\)) but PDG-inconsistent (\(z=+2.268>2\));
+only \(6\varphi\) (\(z=0.427\), \(\mathrm{zv}=5.72\cdot10^{-4}\)) and \(\gamma_W\) (\(z=0.747\), \(\mathrm{zv}=4.72\cdot10^{-4}\)) are PDG-consistent but counting-inconsistent.
+Intersection empty (\(n_{\rm both}=0\)).
+\emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) reproduces \(\beta_{\rm sym}^{\rm voll}\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: the split is forced — with H699, the scalar premise is mandatory within the model; verdict traegt.}
+
+\subsection*{v5-r214.2: Controls}
+\label{subsec:v5-r214-controls}
+
+k975 (Python float) with cross-check k975b (mpmath, 50 digits): vergleich975.json 7/7 within tolerance.
+QAM receipt: H700 receipt \texttt{dd0462866b08f6e2} (record \texttt{ACB391CC}), status \texttt{continue}.
+
+\subsection*{v5-r214.3: What follows and what does not}
+\label{subsec:v5-r214-follows}
+
+"Which value when" is no longer a mere assignment: the counting equation and the mass side have empty intersection, so the mass
+channel must be a different, scalar-coded value, and among PDG-consistent candidates \(6\varphi\) is the only scalar-coded one (H699).
+The premise of H699 is thereby forced inside the model, not just physically motivated. OP1 stays open; residual defect
+(H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged. Partly blind; no person
+has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.

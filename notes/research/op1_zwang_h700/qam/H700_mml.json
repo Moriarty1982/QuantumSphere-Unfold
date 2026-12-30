@@ -1,0 +1,165 @@
+{
+ "id": "htest_h700",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H700",
+  "files": [
+   {
+    "path": "notes/research/op1_zwang_h700/Ergebnis_H700_Zwanghaftigkeit.md",
+    "role": "ergebnis",
+    "sha256": "b78aaccc823cd6f36892f9bc69950e234592a8947b7ddfe55d92fa0accbafdc9"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975_daten.json",
+    "role": "output",
+    "sha256": "61c694e5e3a95a1aaca1a6e3d81bdd3a40fd8f912ad9011e3edb7d0098853b67"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975_h700_zwang.py",
+    "role": "script",
+    "sha256": "4c4ea1f170d19b9df1468a5485ce387ff62c427361ee2ca5a971cbd7c97f2784"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975_out.txt",
+    "role": "output",
+    "sha256": "1ad2bc7a92b345462190eb240a6d54884e74da0f791b5ee4416290586dc7a881"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "938335685d6881165f5ea03423827fd5ad2f381dd43f989c285dacffd096d202"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "5171053243be14b8d0a41d4179db96f8d3efd57ac932321c9eb21e48143567e1"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "ede71c129e0dcb6153724495e0d69b9497d0de0adff78a21aaf093aa272b9d72"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/vergleich975.json",
+    "role": "output",
+    "sha256": "c9bb054aa6f9373ef6698f78d3ef087c9f7f61116a288acd2c392dab34ac4369"
+   },
+   {
+    "path": "notes/research/op1_zwang_h700/Vorab_H700_Zwanghaftigkeit.md",
+    "role": "vorab",
+    "sha256": "4d635997e918774b8cca2f3b1200cecf14e1be39b2166177b95e59057487ec17"
+   }
+  ],
+  "compare": [
+   {
+    "name": "K0_pass",
+    "main": {
+     "path": "notes/research/op1_zwang_h700/k975_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+     "pattern": "K0_pass\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_z2",
+    "main": {
+     "path": "notes/research/op1_zwang_h700/k975_out.txt",
+     "pattern": "n_z2\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+     "pattern": "n_z2\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_zv0",
+    "main": {
+     "path": "notes/research/op1_zwang_h700/k975_out.txt",
+     "pattern": "n_zv0\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+     "pattern": "n_zv0\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "n_both",
+    "main": {
+     "path": "notes/research/op1_zwang_h700/k975_out.txt",
+     "pattern": "n_both\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+     "pattern": "n_both\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_gamma_Z",
+    "main": {
+     "path": "notes/research/op1_zwang_h700/k975_out.txt",
+     "pattern": "z_gamma_Z\\s*=\\s*\\+([0-9]+\\.[0-9]{10})"
+    },
+    "cross": {
+     "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+     "pattern": "z_gamma_Z\\s*=\\s*\\+?([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "zv_6Z3",
+    "main": {
+     "path": "notes/research/op1_zwang_h700/k975_out.txt",
+     "pattern": "zv_6Z3\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+     "pattern": "zv_6Z3\\s*=\\s*\\+?([0-9.e+-]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "unique_split_forced",
+    "main": {
+     "path": "notes/research/op1_zwang_h700/k975_out.txt",
+     "pattern": "unique_split_forced\\s*=\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_zwang_h700/k975b_out.txt",
+     "pattern": "unique_split_forced\\s*=\\s*([0-9]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_zwang_h700/Ergebnis_H700_Zwanghaftigkeit.md": null,
+    "notes/research/op1_zwang_h700/k975_daten.json": null,
+    "notes/research/op1_zwang_h700/k975_h700_zwang.py": null,
+    "notes/research/op1_zwang_h700/k975_out.txt": null,
+    "notes/research/op1_zwang_h700/k975b_daten.json": null,
+    "notes/research/op1_zwang_h700/k975b_gegenprobe.py": null,
+    "notes/research/op1_zwang_h700/k975b_out.txt": null,
+    "notes/research/op1_zwang_h700/vergleich975.json": null,
+    "notes/research/op1_zwang_h700/Vorab_H700_Zwanghaftigkeit.md": "b3f0f4bc"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}
