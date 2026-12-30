@@ -26229,3 +26229,54 @@ Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookke
 \paragraph{Guards.}
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
 the state of v5.17.0/v5.16.0. Nothing is published.
+
+\clearpage
+\section*{v5-r217 Source-Only: the mass side is adjustable — a small angle-rule change brings the Z channel into PDG range while 6 phi stays; the split is forced by the counting side alone (H703)}
+\addcontentsline{toc}{section}{v5-r217 Source-Only: mass side adjustable (H703)}
+\label{sec:v5-r217-masseseite}
+
+\paragraph{Purpose.}
+After v5-r216 (H702: the counting rule is robust in three families), test the mirror side: is the Koide angle rule adjustable so
+that \(\gamma_Z\) becomes PDG-consistent while \(6\varphi\) stays consistent? No new data enter, no register row moves and no
+seed-list entry falls.
+
+\noindent\textbf{Source-only status.}
+This v5-r217 layer is source-only. It does not build a PDF, does not assign a new DOI and does not authorize a public
+release. The v5.17.0 Version DOI \href{https://doi.org/10.5281/zenodo.25666594}{10.5281/zenodo.25666594} and the Concept
+DOI \href{https://doi.org/10.5281/zenodo.19210728}{10.5281/zenodo.19210728} are unchanged by it. The register of v5.16.0
+is not touched.
+
+\subsection*{v5-r217.1: H703 mass-side adjustment scan (k978)}
+\label{subsec:v5-r217-h703}
+
+\paragraph{Test H703 / v5-r217.1 (k978; folder \texttt{notes/research/op1\_masseseite\_h703/}; advance note commit f937da2d before the scan; 29 December 2026). Partly blind: H694–H702 were on hand.}
+Baseline \(z\) values: \(z(6\varphi)=0.427\), \(z(\gamma_Z)=2.268\), \(z(\gamma_W)=0.747\). Scale family \(\theta=(\pi/4-t\gamma/2)/3\):
+root \(t_{\gamma_Z}=0.9996413\) (relative \(3.59\cdot10^{-4}\)) gives \(z(\gamma_Z)=0\) and leaves \(z(6\varphi;t_{\gamma_Z})=-1.840\) (PDG-ok);
+root \(t_{6\varphi}=0.9999324\) leaves \(z(\gamma_Z;t_{6\varphi})=+1.841\) (PDG-ok). Divisor family \(\theta=(\pi/4-\gamma/2)/c\):
+\(c_{\gamma_Z}=2.9998083\) leaves \(z(6\varphi)=-1.841\), \(c_{6\varphi}=2.9999639\) leaves \(z(\gamma_Z)=+1.841\) — all within \(|z|\le2\).
+\(both_M=1\), \(robust\_mass=0\). \emph{Control:} \(\beta(\gamma_Z/\gamma_T)\) reproduces \(\beta_{\rm sym}^{\rm voll}\) within \(5.93\cdot10^{-11}\).
+\textbf{Result: the mass side is adjustable — PDG 2026 alone does not discriminate the channels; the split is forced by the
+counting equation alone (H700–H702). Verdict widerlegt (anpassbar).}
+
+\subsection*{v5-r217.2: Controls}
+\label{subsec:v5-r217-controls}
+
+k978 (Python float) with cross-check k978b (mpmath, 50 digits): vergleich978.json 11/11 within tolerance.
+QAM receipt: H703 receipt \texttt{6b22e59cc2a5600b} (record \texttt{D02AA237}), status \texttt{continue}.
+
+\subsection*{v5-r217.3: What follows and what does not}
+\label{subsec:v5-r217-follows}
+
+The robustness is asymmetric: the counting rule hard-excludes \(6\varphi/\gamma_W\) (robust in three families), while the mass side
+is soft — \(z(\gamma_Z)=2.27\) sits just above the \(2\sigma\) line and a \(3.6\cdot10^{-4}\) angle adjustment moves both channels into
+PDG range. Hence "which value when" is selected by the counting equation (frame side: only \(\gamma_Z\)), not by PDG; on the mass
+side \(6\varphi\) remains the only scalar-coded PDG hit (H699) and the more precise one (\(z=0.43\) vs \(2.27\)). OP1 stays open;
+residual defect (H692/H693) unchanged; seed list unchanged (6 numbers, 1 bit, 8 settings), register v5.16.0 unchanged.
+Partly blind; no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, scans, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at
+the state of v5.17.0/v5.16.0. Nothing is published.
