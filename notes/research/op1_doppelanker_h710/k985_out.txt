@@ -1,0 +1,51 @@
+== K0 ==
+  beta(gamma_Z/gamma_T) Abstand = 5.933675772951e-11
+  m_tau(6 phi) = 1776.96844197 MeV, z_PDG = +0.427133, z_diff = -0.006501
+  m_tau* (K=2/3) = 1776.96902708 MeV
+K0_pass = 1
+== H710a: Anker-Tabelle (z_PDG vs PDG 2026, z_diff vs Koide-exaktes m_tau*) ==
+  gamma_Z: m_tau = 1777.13415554 MeV, z_PDG = +2.2683949370, z_diff = +1.8347606813
+  6phi: m_tau = 1776.96844197 MeV, z_PDG = +0.4271329539, z_diff = -0.0065013018
+  gamma_W: m_tau = 1776.99726000 MeV, z_PDG = +0.7473333470, z_diff = +0.3136990913
+== H710b: Doppel-Anker-Scan, H699-Kandidatenmenge ==
+  Kandidaten mit |z_PDG|<=2: 2
+    g = 0.2374638000, z_PDG = +0.4271329539, z_diff = -0.0065013018, ist-6phi: True
+    g = 0.2374758275, z_PDG = +0.7473333470, z_diff = +0.3136990913, ist-6phi: False
+  n_both(0.1) = 1; 6phi darunter: True; Abstand bester Nicht-6phi: 0.3136990913
+== H710c: c*Z3-Fenster unter Doppel-Anker vs PDG-Fenster ==
+  Doppel-Anker-Fenster (|z_PDG|<=2 und |z_diff|<=0.1): c in [5.999911, 6.000101], ganze Zahlen: [6]
+  PDG-Fenster (|z_PDG|<=2, H706): c in [5.997696, 6.001493]
+  Breiten-Verhaeltnis PDG/Doppel-Anker: 20.0007
+== H710d: Schwellen-Robustheit ==
+  z_diff-Toleranz 0.05: Treffer beide Anker: 1
+  z_diff-Toleranz 0.10: Treffer beide Anker: 1
+  z_diff-Toleranz 0.20: Treffer beide Anker: 1
+  z_diff-Toleranz 0.30: Treffer beide Anker: 1
+  z_diff-Toleranz 0.50: Treffer beide Anker: 2
+  z_diff-Toleranz 1.00: Treffer beide Anker: 2
+  z_diff-Toleranz 2.00: Treffer beide Anker: 2
+  Eindeutigkeit haelt bis |z_diff| <= 0.313699 (darunter nur 6 phi)
+== key values ==
+K0_pass = 1
+m_tau_star = 1776.9690270830
+m_tau_6phi = 1776.9684419659
+z_pdg_6phi = +0.4271329539
+z_diff_6phi = -0.0065013018
+m_tau_gz = 1777.1341555443
+z_pdg_gz = +2.2683949370
+z_diff_gz = +1.8347606813
+m_tau_gw = 1776.9972600012
+z_pdg_gw = +0.7473333470
+z_diff_gw = +0.3136990913
+n_z2 = 2
+n_both = 1
+margin = 0.3136990913
+c_lo = 5.9999112598
+c_hi = 6.0001010802
+c_lo_pdg = 5.9976961772
+c_hi_pdg = 6.0014927167
+width_ratio = 20.0007003752
+ints_in_window = 1
+unique_ok = 1
+window_ok = 1
+urteil_traegt = 1
