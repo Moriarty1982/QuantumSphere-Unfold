@@ -1,0 +1,22 @@
+--- Gegenprobe Kontrolle (i): findroot, Traversale lam = 0 -> 1 (umgekehrt) ---
+  lam = 0.0: Om/gm = 1.1183678, diff = 3.22e-5 OK
+  lam = 0.25: Om/gm = 1.0866222, diff = 2.22e-5 OK
+  lam = 0.5: Om/gm = 1.0563093, diff = 9.32e-6 OK
+  lam = 0.75: Om/gm = 1.0273596, diff = 4.04e-5 OK
+  lam = 1.0: Om/gm = 0.99970528, diff = 5.28e-6 OK
+--- Gegenprobe Kontrolle (ii): algebraische Identität (Kreuzmultiplizieren) ---
+  |lhs - rhs| bei Om = 0,31337: 0.0 (erwartet 0 exakt)
+--- Gegenprobe H721a: analytische Loesung vs findroot ---
+  analytisch Om = 0.2374640442; findroot Om = 0.2374640442
+  |analytisch - findroot| = 5.05e-52; |analytisch - 6phi| = 1.34e-51
+  sigma_Om analytisch = 2*sigma_Phi = 4.68e-6 (k996 numerisch: 4.68e-6)
+--- Gegenprobe H721b: findroot in lam ---
+  lam(findroot) = 0.997315564048; sigma_lam analytisch = 0.000182
+  z gegen kappa = 13.14; z gegen 1-gm/4pi = 89.02
+--- Gegenprobe H721c: findroot in lam bei Om = 6phi ---
+  lam(findroot) = 1.0; |lam - 1| = 3.24e-50
+--- Abgleich k996 vs k996b ---
+  Om(lam=1): |k996 - k996b| = 0.0 OK
+  lam(Om=gm): |k996 - k996b| = 4.01e-50 OK
+  lam(Om=6phi): |k996 - k996b| = 9.35e-51 OK
+  ALLE CHECKS: OK
