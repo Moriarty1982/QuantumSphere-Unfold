@@ -1,0 +1,150 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "75c575885f6a988b11acacea619df03bcfb267e854643229967eb0bae92b3b7a3ea5f57bdf75d886561343182abda143ab77085133d470e0b12cce21934717f7",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H722",
+  "files": [
+   {
+    "path": "notes/research/op1_kernpaar_h722/Ergebnis_H722_Kernpaar.md",
+    "role": "ergebnis",
+    "sha256": "1a55fee5214cc6e4a1fcb3d16d84b3f1a3284d407c201a01adc2b1fef0ec661a",
+    "found": "1a55fee5214cc6e4a1fcb3d16d84b3f1a3284d407c201a01adc2b1fef0ec661a"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997_daten.json",
+    "role": "output",
+    "sha256": "d5edd26606c66b655d941c9f87bb326b3d90e8a86d09e755f46d8c15a08bbb17",
+    "found": "d5edd26606c66b655d941c9f87bb326b3d90e8a86d09e755f46d8c15a08bbb17"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997_kernpaar.py",
+    "role": "script",
+    "sha256": "0cc4e330cbcfd0f683a3667dda8d7648d2347c93b5670714ff8a9e74519d743a",
+    "found": "0cc4e330cbcfd0f683a3667dda8d7648d2347c93b5670714ff8a9e74519d743a"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997_out.txt",
+    "role": "output",
+    "sha256": "7cc8bdd7f1a743518905c46bfbff57aa782f72397427d7fc51e637dc55b72f64",
+    "found": "7cc8bdd7f1a743518905c46bfbff57aa782f72397427d7fc51e637dc55b72f64"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "65282388bd268881df4065cc2ad86642066f1312061a0083b1d7447300f2734b",
+    "found": "65282388bd268881df4065cc2ad86642066f1312061a0083b1d7447300f2734b"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "dd16330abfef952b85fd245f792ca4ed06a233812de05092134b8dfdef124041",
+    "found": "dd16330abfef952b85fd245f792ca4ed06a233812de05092134b8dfdef124041"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/vergleich997.json",
+    "role": "output",
+    "sha256": "4301c979b079a8c6ab9b16acd5e2213712979562f689fd6f5f498306840fa6ff",
+    "found": "4301c979b079a8c6ab9b16acd5e2213712979562f689fd6f5f498306840fa6ff"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/vergleich997_qam.json",
+    "role": "output",
+    "sha256": "efa5e82ce6ea9913e6b17d5c1bdf7584623d66b4ad549d78b2fced4135846a4e",
+    "found": "efa5e82ce6ea9913e6b17d5c1bdf7584623d66b4ad549d78b2fced4135846a4e"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/Vorab_H722_Kernpaar.md",
+    "role": "vorab",
+    "sha256": "629b0bbcc40c6ee4e879135a810bf24f6c3dbf77abcf03efc45f003ac8ca1558",
+    "found": "629b0bbcc40c6ee4e879135a810bf24f6c3dbf77abcf03efc45f003ac8ca1558"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: trägt teilweise — H722a trägt (diskrete Festlegung h ∈ {+1, −1}, Bündelbedingung wählt h = −1); H722b ohne Befund (kein Ω-Befund aus Θ allein).",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/op1_kernpaar_h722/Ergebnis_H722_Kernpaar.md",
+   "blind": "partial",
+   "not_blind": [
+    "Konventionen der Θ-Wirkung vor der Rechnung festgelegt (Vorab-Notiz 07e6d0c4); Vorab-Konvention 1 (Orientierungsumkehr des Erzeugers) an der expliziten Parametrisierung korrigiert; H722b als registrierte Erkundung ohne Bestandsformel geführt"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "antipode_phase_max",
+    "rel": "0.000001001",
+    "abs": "1.001E-9",
+    "main": "0.0",
+    "cross": "1.07e-50",
+    "difference": "1.070E-50",
+    "agree": true
+   },
+   {
+    "name": "h_realteil_erzeuger_vs_segmente",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "-1.0",
+    "cross": "-1.0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "h_abweichung_eichungen",
+    "rel": "0.000001001",
+    "abs": "1.001E-60",
+    "main": "1.01e-51",
+    "cross": "1.01e-51",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_kernpaar_h722/Ergebnis_H722_Kernpaar.md": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997_daten.json": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997_kernpaar.py": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997_out.txt": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997b_gegenprobe.py": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997b_out.txt": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/vergleich997.json": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/vergleich997_qam.json": null,
+    "notes/research/op1_kernpaar_h722/Vorab_H722_Kernpaar.md": "17aaad0d"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "4419764588e1c8bf1455eedb930d52f91155184edf21759785d3e70448273938cc2b3cc3d54f32063ccfc76a9031ea0a449f0a56b2eb794f34a9794f94184461"
+}

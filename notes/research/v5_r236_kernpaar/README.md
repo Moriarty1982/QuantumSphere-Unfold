@@ -27,7 +27,7 @@ Die von r28 benannte offene Größe ist teilweise bearbeitet: die Möbiusband-Ho
 
 - `notes/research/op1_kernpaar_h722/`: Vorab (07e6d0c4), Ergebnis (Blindheits-Kopf: partial), k997/k997b, k997_out.txt, k997_daten.json, k997b_out.txt, vergleich997.json.
 - `rounds/v5_r236_round.tex`: die Tex-Runde (Label `sec:v5-r236-kernpaar`).
-- QAM-Receipt für H722: **ausstehend** (wird nicht behauptet).
+- QAM-Receipt für H722: **nachgereicht am 31.12.2026** (Status continue; QAM-Akte, MML-Anfrage und Quittung unter `../op1_kernpaar_h722/qam/`; compare-Spec `vergleich997_qam.json` im Testordner, 3 Vergleiche, alle agree).
 
 ## Guard
 

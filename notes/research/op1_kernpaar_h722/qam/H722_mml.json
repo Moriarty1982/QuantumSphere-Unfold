@@ -1,0 +1,113 @@
+{
+ "id": "htest_h722",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H722",
+  "files": [
+   {
+    "path": "notes/research/op1_kernpaar_h722/Ergebnis_H722_Kernpaar.md",
+    "role": "ergebnis",
+    "sha256": "1a55fee5214cc6e4a1fcb3d16d84b3f1a3284d407c201a01adc2b1fef0ec661a"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997_daten.json",
+    "role": "output",
+    "sha256": "d5edd26606c66b655d941c9f87bb326b3d90e8a86d09e755f46d8c15a08bbb17"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997_kernpaar.py",
+    "role": "script",
+    "sha256": "0cc4e330cbcfd0f683a3667dda8d7648d2347c93b5670714ff8a9e74519d743a"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997_out.txt",
+    "role": "output",
+    "sha256": "7cc8bdd7f1a743518905c46bfbff57aa782f72397427d7fc51e637dc55b72f64"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "65282388bd268881df4065cc2ad86642066f1312061a0083b1d7447300f2734b"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/k997b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "dd16330abfef952b85fd245f792ca4ed06a233812de05092134b8dfdef124041"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/vergleich997.json",
+    "role": "output",
+    "sha256": "4301c979b079a8c6ab9b16acd5e2213712979562f689fd6f5f498306840fa6ff"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/vergleich997_qam.json",
+    "role": "output",
+    "sha256": "efa5e82ce6ea9913e6b17d5c1bdf7584623d66b4ad549d78b2fced4135846a4e"
+   },
+   {
+    "path": "notes/research/op1_kernpaar_h722/Vorab_H722_Kernpaar.md",
+    "role": "vorab",
+    "sha256": "629b0bbcc40c6ee4e879135a810bf24f6c3dbf77abcf03efc45f003ac8ca1558"
+   }
+  ],
+  "compare": [
+   {
+    "name": "antipode_phase_max",
+    "main": {
+     "path": "notes/research/op1_kernpaar_h722/k997_out.txt",
+     "pattern": "300 Dreiecke = ([0-9.e-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kernpaar_h722/k997b_out.txt",
+     "pattern": "= ([0-9.e-]+) OK"
+    },
+    "rel": 1.001e-06,
+    "abs": 1.001e-09
+   },
+   {
+    "name": "h_realteil_erzeuger_vs_segmente",
+    "main": {
+     "path": "notes/research/op1_kernpaar_h722/k997_out.txt",
+     "pattern": "Verbindung\\): h = \\((-?[0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kernpaar_h722/k997b_out.txt",
+     "pattern": "720 Segmente: h = \\((-?[0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "h_abweichung_eichungen",
+    "main": {
+     "path": "notes/research/op1_kernpaar_h722/k997_out.txt",
+     "pattern": "\\|h - \\(-1\\)\\| = ([0-9.e-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kernpaar_h722/k997b_out.txt",
+     "pattern": "\\|h' - \\(-1\\)\\| = ([0-9.e-]+)"
+    },
+    "rel": 1.001e-06,
+    "abs": 1.001e-60
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_kernpaar_h722/Ergebnis_H722_Kernpaar.md": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997_daten.json": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997_kernpaar.py": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997_out.txt": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997b_gegenprobe.py": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/k997b_out.txt": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/vergleich997.json": "17aaad0d",
+    "notes/research/op1_kernpaar_h722/vergleich997_qam.json": null,
+    "notes/research/op1_kernpaar_h722/Vorab_H722_Kernpaar.md": "17aaad0d"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

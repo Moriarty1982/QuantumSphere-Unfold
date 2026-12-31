@@ -7,6 +7,8 @@ not_blind: [Konventionen der Θ-Wirkung vor der Rechnung festgelegt (Vorab-Notiz
 
 **31.12.2026. Vorab-Notiz `Vorab_H722_Kernpaar.md` (Commit 07e6d0c4, vor der Rechnung; keine Kriteriumsänderung). Skript `k997_kernpaar.py` (`k997_out.txt`, `k997_daten.json`); Gegenprobe `k997b_gegenprobe.py` (`k997b_out.txt`, `vergleich997.json`, alle Checks OK). Status: H722a trägt (diskrete Festlegung h ∈ {+1, −1}, Bündelbedingung wählt h = −1 = exp(iπ)); H722b ohne Befund (Phase hängt an der freien Verteilung, nicht an Ω allein).**
 
+**Urteil: trägt teilweise** — H722a trägt (diskrete Festlegung h ∈ {+1, −1}, Bündelbedingung wählt h = −1); H722b ohne Befund (kein Ω-Befund aus Θ allein).
+
 ## Kontrollen
 
 - **(i) r28-Stichprobe reproduziert:** Bargmann-Phase des Antipodendreiecks = Negative der Dreiecksphase, exakt (0,0) über 300 Zufallsdreiecke mit Van-Oosterom-Strackee; unabhängige Gegenprobe mit L'Huilier (100 Dreiecke): max. 1,1·10⁻⁵⁰. **Entwicklungslauf offengelegt:** der erste Implementierungsversuch nutzte den Betrag des Tripelprodukts und verlor damit die Orientierungsinformation (Kontrolle schlug mit Differenz π fehl); korrigiert auf das vorzeichenbehaftete Tripelprodukt, danach exakt. Kein Vorab-Kriterium geändert.
