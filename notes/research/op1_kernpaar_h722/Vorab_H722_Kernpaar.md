@@ -1,0 +1,42 @@
+# Vorab-Notiz H722: Kernpaar-Phase und Möbiusband-Holonomie unter Θ (die von r28 benannte, nie ausgewertete Größe)
+
+**Stand:** 31.12.2026, vor der Rechnung festgelegt. **teilweise nicht blind** – H722a ist eine analytische Herleitung mit vorab festgelegten Konventionen (die Vorzeichen der Θ-Wirkung bestimmen das Ergebnis, deshalb liegen sie hier vor der Rechnung fest); H722b ist eine **registrierte Erkundung** (im Bestand existiert keine ausformulierte Phasenformel des Kernpaars). Anlass: Autor „ja“ (31.12.2026) auf den Vorschlag, die von r28 benannte offene Größe anzugehen.
+
+## Vorwissen geprüft
+
+- **r28-Topologie** (`notes/research/op3_topology_core_2026_11_16/README.md`, 16.11.2026): Generationskugel S² trägt das Hopf-Bündel (Spin ½, Chern-Zahl 1, Gesamtfluss 2π). Umkehrwalze Θ = iσ_y K, antilinear, Θ² = −1, bildet den kohärenten Zustand bei n auf den bei −n ab. Für die natürliche Verbindung ist Θ eine Symmetrie: Bargmann-Phase des Antipodendreiecks = Negative der Dreiecksphase (300 Zufallsdreiecke geprüft); wegen der Orientierungsumkehr gilt für die Flussdichte F(−n) = F(n). **Θ-symmetrische Alternative:** zwei flussfreie Kerne bei ±z_c, verdrängter Fluss symmetrisch verteilt; im Quotienten S²/Θ = ℝP² ist das eine Punktierung; **ℝP² ohne Scheibe ist ein Möbiusband; „ob die Θ-Bedingung die eine Holonomie dort festlegt, ist nicht geprüft“**; „die Phase dieser Konfiguration hängt an Ω und an der Verteilung; ein Vergleich von Ω mit γ_M wäre nachträglich und müsste vorab registriert werden. Hier nicht ausgewertet.“ Offen benannt: „die Holonomie auf dem Möbiusband unter Θ; die Phase des Kernpaars (nur mit Vorab-Notiz).“
+- **Borsuk–Ulam (r28, Abschnitt 3):** eine fermionische Umkehrwalze erzwingt ein nichttriviales Bündel (ungerade Chern-Zahl); „dass allgemein eine ungerade Chern-Zahl nötig ist, halte ich für richtig, habe ich nicht nachgelesen“ — aus Vorwissen, ungeprüft.
+- **H721 (v5-r235, k996):** die Entartung Ω ↔ λ bleibt ungebrochen; Ω(λ=1) = 6φ exakt, λ(Ω=γ_M) = 0,997315564048; kein nativer Abfluss-Anteil bricht sie. H721 benennt als einzige verbleibende exterior Bedingungen: Herleitung des Abfluss-Anteils aus der Frame-Struktur oder **topologische Festlegung der Kernpaar-Phase** — genau diese Runde.
+- **Doppelte Arbeit ausgeschlossen:** die Möbius-Erwähnungen in `abhaengigkeitsgeometrie_h305` betreffen Möbius-Gruppen (sl(2,ℝ) auf der Höhenlinie, H285), nicht das Möbiusband ℝP² ohne Scheibe; die Holonomie auf dem Möbiusband unter Θ wurde nirgends gerechnet (grep über notes/research).
+- **Kern-Notiz 15.11.** (`op3_guarded_core_flux_2026_11_15`): Fall A „removed“ / Fall B „shielded“; A und B schließen sich unter Θ-Symmetrie aus (r28 Abschnitt 2); die Daten verlangen „removed“ (Lesart).
+
+## Aufbau
+
+- **Geometrie:** Generationskugel S² mit Hopf-Bündel (Chern-Zahl 1); Θ = iσ_y K (antilinear, Θ² = −1) über der Antipodenabbildung n ↦ −n; Quotient S²/Θ = ℝP²; ℝP² ohne eine Scheibe = Möbiusband M mit Fundamentalgruppe π₁(M) = ℤ (Erzeuger: Mittelkreis, entspricht dem Äquator von S²).
+- **Verbindung:** die natürliche Verbindung des Hopf-Bündels (r28: „für die natürliche Verbindung ist Θ eine Symmetrie“); Holonomie h ∈ U(1) eines geschlossenen Weges γ: h = exp(i∮_γ A).
+- **Skript:** `k997_kernpaar.py` (analytische Herleitung mit sympy-Kontrolle der Transformationsregeln plus numerische Stichprobe an der natürlichen Verbindung), Ausgabe `k997_out.txt`/`k997_daten.json`; Gegenprobe `k997b_gegenprobe.py`.
+
+## Frame und Versatz
+
+- Werkzeug „Bargmann-/Berry-Phase der Kern-Konfiguration“ ist in der Frame-Werkzeug-Matrix seit dem PR zu H721 eingetragen (Status „offen“); Wahl hier bestätigt: **Frame M**, alle Vergleiche in M; Θ und die Holonomie sind geometrische Größen der Generationskugel, keine Frame-Übersetzung nötig (kein Frame-Wechsel gerechnet). Die Übersetzung ändert das Urteil nicht (not applicable).
+
+## Konventionen (vor der Rechnung festgelegt — sie bestimmen das Vorzeichen des Ergebnisses)
+
+1. **Θ-Wirkung auf Wege:** die Antipodenabbildung n ↦ −n bildet den Äquator (Möbiusband-Erzeuger) auf sich ab und **kehrt seine Orientierung um**; Θ bildet den Erzeuger damit auf seinen **Inversen** ab.
+2. **Θ-Wirkung auf Holonomien:** wegen der **Antilinearität** von Θ transformiert sich die Holonomie eines Weges unter Θ als h ↦ conj(h) (komplexe Konjugation); kombiniert mit der Weg-Umkehrung (Punkt 1) lautet die Θ-Symmetriebedingung für den Erzeuger: **h = conj(h)⁻¹** — zu prüfen ist in der Rechnung, ob diese Bedingung (a) für alle h ∈ U(1) erfüllbar ist (dann keine Festlegung), oder (b) zusammen mit der Bündelbedingung (Chern-Zahl 1, Gesamtfluss 2π) auf diskrete Werte führt (z. B. h = ±1 oder h = ±i). **Alternativkonvention (wird mitgerechnet, damit das Ergebnis nicht an einer Vorzeichenwahl hängt):** wirkt Θ auf den Erzeuger ohne Orientierungsumkehr, lautet die Bedingung h = conj(h) (h reell → h = ±1); beide Konventionen werden in der Rechnung getrennt ausgewiesen.
+3. **Bündelbedingung:** Chern-Zahl 1, Gesamtfluss 2π über S²; die Holonomie um einen Breitkreis vom Kappenwinkel α ist durch den Fluss durch die Kappe bestimmt (h(α) = exp(i·Fluss(Kappe α))); am Äquator (α = π/2) ist die Kappe eine Halbkugel mit Fluss π → h(Äquator) = exp(iπ) = −1 für die natürliche Verbindung **vor** der Θ-Bedingung.
+
+## Hypothesen und Kriterien
+
+- **H722a (Möbiusband-Holonomie unter Θ — Test):** Führt die Θ-Symmetriebedingung (Konventionen 1–3) die Holonomie h des Möbiusband-Erzeugers auf eine **diskrete Menge** fest? **Trägt**, wenn die hergeleitete Bedingung h auf endlich viele Werte festlegt (z. B. h = ±1 oder h = ±i) und diese mit der Bündelbedingung (Chern 1) verträglich ist; **offen (keine Festlegung)**, wenn die Bedingung für alle h ∈ U(1) erfüllbar ist. Beide Alternativkonventionen (Punkt 2) werden ausgewiesen; das Urteil lautet „trägt“ nur, wenn **beide** Konventionen zu einer diskreten Festlegung führen oder die Rechnung die physikalisch richtige Konvention eindeutig identifiziert und diese diskret festlegt. *(nicht blind in dem Sinne, dass die Konventionen vorab festliegen; das Ergebnis selbst ist offen.)*
+- **H722b (Kernpaar-Phase vs Ω — registrierte Erkundung):** Wird aus den r28-Bausteinen (Bargmann-Phase des Antipodendreiecks, F(−n) = F(n), zwei flussfreie Kerne bei ±z_c) eine Phasenformel der Θ-symmetrischen Kernpaar-Konfiguration hergeleitet, und **hängt sie von Ω ab**? **Trägt (entartungsrelevant)**, wenn die Formel eine Bedingung an Ω liefert, die einen der beiden H721-Punkte (Ω = γ_M mit λ = 0,99732 oder Ω = 6φ mit λ = 1) auswählt oder ausschließt; **ohne Befund**, wenn die Phase weiterhin frei von Ω bleibt oder keine eindeutige Formel herleitbar ist. *(Erkundung: im Bestand existiert keine ausformulierte Formel; jede hergeleitete Formel wird als solche gekennzeichnet und nicht als Bestandstat behaupte.)*
+- **Kontrolle:** (i) die r28-Stichprobe reproduzieren: Bargmann-Phase des Antipodendreiecks = Negative der Dreiecksphase an ≥ 100 Zufallsdreiecken der natürlichen Verbindung (Schranke 10⁻¹⁰); (ii) F(−n) = F(n) an derselben Stichprobe; (iii) Holonomie am Äquator der natürlichen Verbindung = −1 (Fluss π durch die Halbkugel, Schranke 10⁻¹⁰); (iv) Gegenprobe k997b mit unabhängiger Parametrisierung der Verbindung.
+
+## Folge, vorab festgelegt
+
+- **Trägt H722a (diskrete Holonomie):** die Θ-Bedingung legt die Möbiusband-Holonomie fest — ein topologischer Anker, der bisher fehlte; je nach diskretem Wert (±1 vs ±i) ist das eine Phasenfestlegung um 0/π bzw. ±π/2, die mit der H102-Form (π/4 − γ/2) verglichen wird (Vergleich berichtet, kein Kriterium).
+- **Trägt H722b:** die Kernpaar-Phase liefert eine Ω-Bedingung — die H721-Entartung wäre von außen brechbar; welcher der beiden H721-Punkte überlebt, wird berichtet.
+- **Ohne Befund (beide Teile):** die r28-Offenheit bleibt bestehen; die Runde dokumentiert dann nur, warum die Θ-Bedingung die Holonomie nicht festlegt (z. B. weil die Bedingung |h| = 1 allein liefert) — auch das ist ein verwertbarer Negativbefund mit benannter Ursache.
+- **Was in keinem Fall folgt:** keine Herleitung von γ_M, 6φ oder Ω selbst; keine Änderung an Register v5.16.0 oder Seed-Liste 6/1/8; H102 bleibt eingefroren; CT-002 bleibt placeholder; OP1–OP5, C5, C6/T2 bleiben offen; kein Guard wird aufgehoben; nichts wird veröffentlicht; die Borsuk–Ulam-Verallgemeinerung (ungerade Chern-Zahl) bleibt ungeprüftes Vorwissen.
+
+Nächste freie Nummern nach dieser Runde: H723, k998, v5-r237.
