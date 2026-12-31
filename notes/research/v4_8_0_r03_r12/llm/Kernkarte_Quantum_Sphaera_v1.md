@@ -4,7 +4,7 @@
 
 Runde v5-r213 (H699) zeigt: Die Lorentz-Invarianz von m_tau wählt 6 phi als den einzigen skalar-kodierten Gamma-Kanal; PDG 2026 und die Koide-exakte Masse m_tau* wählen den 6-phi-Kanal gemeinsam eindeutig (v5-r224, H710). Die Spaltung zwischen Zählkanal (gamma_Z) und Massenkanal (6 phi) ist erzwungen und robust (H700–H702); die Restkette von OP1 bleibt offen: 7 lastentragende Setzungen, 0/7 herleitbar (v5-r208, H693), 4 weitere auf der Massenseite (v5-r228, H714). Die Beimischung rho* ist rein derivat (v5-r234, H720). Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
 
-Grundlage sind die Companion-Quellen bis v5-r234 und die Tests bis H720. Register v5.16.0 unverändert. Siehe `notes/research/Seed_Liste.md` und `sources/research/parts/`.
+Grundlage sind die Companion-Quellen bis v5-r235 und die Tests bis H721. Register v5.16.0 unverändert. Siehe `notes/research/Seed_Liste.md` und `sources/research/parts/`.
 
 ---
 
