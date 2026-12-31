@@ -8,7 +8,7 @@ The counting equation of a quantum-horizon sector, Σ_j g(j)·exp(−2πγ·a(j)
 
 ## 1. The exact rewriting
 
-- Measure puncture areas in units of the smallest one, a(½), with the unit fixed by 2πγ_T·a(½) = ln 2. With r_j = 2^(−a(j)/a(½)) and D = γ/γ_T, the counting equation becomes Σ_j g(j)·r_j^D = 1 — the **Moran equation** for a self-similar set with g(j) copies at scales r_j. For such a set satisfying the open set condition, D is its Hausdorff dimension (the Moran–Hutchinson formula: Moran 1946; Hutchinson 1981; Mauldin–Urbański for countably many similarities).
+- Each sector carries its own Immirzi-type parameter γ; a reference sector with parameter γ_ref fixes the scale unit via 2πγ_ref·a(½) = ln 2, where a(½) is the smallest puncture area. Measuring areas in these units, with r_j = 2^(−a(j)/a(½)) and D = γ/γ_ref, the counting equation becomes Σ_j g(j)·r_j^D = 1 — the **Moran equation** for a self-similar set with g(j) copies at scales r_j. For such a set satisfying the open set condition, D is its Hausdorff dimension (the Moran–Hutchinson formula: Moran 1946; Hutchinson 1981; Mauldin–Urbański for countably many similarities).
 - For the SU(2) area spectrum a(j) ∝ √(j(j+1)) this gives a **dimension ladder**:
   - D = 1 — only the largest scale, weight 2: the two halves fill the interval exactly (line sector);
   - D = 1.8647 — all spins, weight g = 2 per puncture (surface sector);
@@ -19,7 +19,7 @@ The counting equation of a quantum-horizon sector, Σ_j g(j)·exp(−2πγ·a(j)
 - A self-similar set in ℝ^d requires Σ g·r^d ≤ 1 (volume argument). On a **surface** (d = 2):
   - weight 2 per spin: Σ 2·r² = **0.869** — fits; an explicit non-overlapping layout in the unit square has been constructed;
   - full SU(2) degeneracy 2j+1: Σ (2j+1)·r² = **1.199 > 1** — cannot lie on any surface as such a self-similar set;
-  - among integer copy numbers per scale, **w = 2 is the largest that fits on a surface** (w = 3 gives 1.304 > 1; w = 2 exactly would require the non-integer w = 2.30 for D = 2).
+  - among integer copy numbers per scale, **w = 2 is the largest that fits on a surface** (w = 3 gives 1.304 > 1; an exact D = 2 would require the non-integer copy number w = 1/Σr² = 2.30).
 - **The test:** these inequalities are computable from the area spectrum alone, and the selection rule predicts which state countings a two-dimensional horizon can carry as a self-similar set. This is a sharp, reproducible mathematical check connected to the U(1)-vs-SU(2) counting debate — but it is **not an empirical measurement** (see §4).
 
 ## 3. Relation to prior art
