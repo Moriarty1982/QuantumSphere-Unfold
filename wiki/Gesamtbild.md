@@ -4,9 +4,7 @@
 
 **Veröffentlichungshinweis vom 24.11.2026:** Öffentliche Baseline ist v5.4.0, DOI 10.5281/zenodo.24500009, mit den Runden bis r59 (überwiegend Erkundungen); das Physik-Paper hat den durchgerechneten OP5-Fall, Ergänzungen im Grenzen-Teil (r52–r58) und einen Absatz zur Händigkeitsserie (r59). Kein OP und kein Guard ist dadurch geschlossen.
 
-**Hinweis vom 30.12.2026:** **v5.18.0 ist in Vorbereitung** (30.12.2026, noch nicht veröffentlicht; Version-DOI [10.5281/zenodo.25817907](https://doi.org/10.5281/zenodo.25817907), reserviert 31.12.2026). Öffentliche Baseline bleibt bis zur Veröffentlichung v5.17.0.
-
-**Veröffentlichungshinweis vom 26.12.2026 (aktualisiert):** Öffentliche Baseline ist **v5.17.0** vom 26.12.2026, DOI 10.5281/zenodo.25666594, veröffentlicht zusammen mit Preprint 0.16.0 (10.5281/zenodo.25668576), „One Object, Three Frames“ 1.13.0 (10.5281/zenodo.25668577) und QAM-Paper 1.10.0 (10.5281/zenodo.25668582). Inhalt: Companion-Runden v5-r138 bis v5-r181 (OP5-Sperre im Sondenlauf gilt für fast alle Starts, Ausnahmen Maß null; C5-Schwellenfrage numerisch beantwortet). Kein OP und kein Guard ist dadurch geschlossen; OP1–OP5, C5, C6/T2 bleiben offen.
+**Veröffentlichungshinweis vom 31.12.2026:** Öffentliche Baseline ist **v5.18.0** vom 31.12.2026, DOI 10.5281/zenodo.25817907, veröffentlicht zusammen mit Preprint 0.17.0 (10.5281/zenodo.25823299), „One Object, Three Frames“ 1.14.0 (10.5281/zenodo.25823243) und QAM-Paper 1.11.0 (10.5281/zenodo.25823242). Inhalt: Companion-Runden v5-r182 bis v5-r234 (OP1-Masseseite doppelt verankert; Kanalspaltung erzwungen und robust; Koide K = 2/3 extern durch PDG 2026 bestätigt; Restdefekt explizit; d3-Stränge abgeglichen; ρ-Rest auf die Oktant-Minimalbedingung kollabiert). Kein OP und kein Guard ist dadurch geschlossen; OP1–OP5, C5, C6/T2 bleiben offen.
 
 **Veröffentlichungshinweis vom 22.11.2026:** Davor war v5.3.0 die Baseline, DOI 10.5281/zenodo.24434403, mit den Runden bis r30 und den Abschnitten 5.9 und 7.7 im Physik-Paper. Kein OP und kein Guard ist dadurch geschlossen.
 
