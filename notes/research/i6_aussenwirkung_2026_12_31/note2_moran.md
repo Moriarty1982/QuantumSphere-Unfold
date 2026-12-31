@@ -1,6 +1,6 @@
 # The horizon counting equation is a Moran equation — Immirzi-type parameters read as Hausdorff dimensions
 
-**Draft — not for submission without author approval. Literature search status: [date of search]; to be re-checked before any submission.**
+**Final candidate, 31 December 2026 — not for submission without author approval.** Literature search completed 31 December 2026: no prior Moran-type reading of the horizon counting equation found. Reference details verified on that date where given in full.
 
 ## Abstract
 
@@ -24,7 +24,7 @@ The counting equation of a quantum-horizon sector, Σ_j g(j)·exp(−2πγ·a(j)
 
 ## 3. Relation to prior art
 
-- The counting equation in exponential form and its solutions are standard: γ ≈ 0.274 for the full SU(2) counting, γ ≈ 0.2375 for the detailed weight-2 counting (Domagała–Lewandowski 2004, gr-qc/0407051; Meissner 2004, gr-qc/0407052). The **Moran rewriting and the dimensional reading were not found** in the literature we searched ([date]; re-check before submission).
+- The counting equation in exponential form and its solutions are standard: γ ≈ 0.274 for the full SU(2) counting, γ ≈ 0.2375 for the detailed weight-2 counting (Domagała–Lewandowski 2004, gr-qc/0407051; Meissner 2004, gr-qc/0407052). The **Moran rewriting and the dimensional reading were not found** in the literature searched up to 31 December 2026.
 - **Deliberate difference from Barrow-type fractal entropy** (e.g. EPL 2022; arXiv:2206.00458; arXiv:2412.14156): those approaches deform the entropy–area law, S ∝ A^(1+Δ/2), and make γ depend on the fractal exponent Δ. The present reading leaves the area law untouched and reinterprets the *counting equation itself*. These are different statements and should not be conflated.
 
 ## 4. What is not claimed (limits, stated openly)
@@ -34,10 +34,14 @@ The counting equation of a quantum-horizon sector, Σ_j g(j)·exp(−2πγ·a(j)
 - **No blind empirical consequence is claimed.** An empirical test would require a new sector with its own counting (e.g. a color readout) — that would be a new assumption, not a consequence of this note. The explicit surface layout demonstrates consistency, not necessity.
 - Why a horizon should carry such a self-similar structure at all is an open question.
 
-## References (to be completed and verified before submission)
+## Framework reference
 
-- P. A. P. Moran, *Additive functions of intervals and Hausdorff measure*, Math. Proc. Cambridge Philos. Soc. 42 (1946) — open set condition (page numbers to be verified before submission).
+The framework behind the sector countings and the numerical values is documented in the author's companion document (Zenodo, DOI 10.5281/zenodo.25817907, version 5.18.0); the present note states only the rewriting, the proposed reading and its limits.
+
+## References
+
+- P. A. P. Moran, *Additive functions of intervals and Hausdorff measure*, Proc. Cambridge Philos. Soc. 42 (1946) 15–23 — open set condition.
 - J. E. Hutchinson, *Fractals and self-similarity*, Indiana Univ. Math. J. 30 (1981) 713–747 — IFS attractors, Moran–Hutchinson formula.
-- R. D. Mauldin & M. Urbański — infinite iterated function systems, countably many similarities (full citation to be verified before submission).
-- M. Domagała & J. Lewandowski, gr-qc/0407051; K. A. Meissner, gr-qc/0407052 — horizon state counting.
-- J. D. Barrow et al., EPL (2022); arXiv:2206.00458; arXiv:2412.14156 — fractal entropy (delimitation).
+- R. D. Mauldin & M. Urbański, *Dimensions and measures in infinite iterated function systems*, Proc. London Math. Soc. s3-73 (1996) 105–154 — countably many similarities.
+- M. Domagała & J. Lewandowski, *Black hole entropy from Quantum Geometry*, gr-qc/0407051; K. A. Meissner, *Black hole entropy in Loop Quantum Gravity*, gr-qc/0407052 — horizon state counting.
+- On Barrow-type fractal entropy (delimitation): *On the role of Barrow's fractal entropy in the loop quantum gravity Barbero-Immirzi parameter*, EPL (2022); arXiv:2206.00458; arXiv:2412.14156; arXiv:2411.06271.
