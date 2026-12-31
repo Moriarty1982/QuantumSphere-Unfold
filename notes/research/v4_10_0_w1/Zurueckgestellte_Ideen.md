@@ -110,6 +110,7 @@ Ideen des Autors oder aus Sitzungen, die nicht jetzt verfolgt werden, aber wiede
   3. Die Moran-Lesart bekommt einen blinden Test.
   4. Der Autor fragt nach Veröffentlichung einzelner Ergebnisse oder nach Rückmeldung von außen.
 - **Stand:** zurückgestellt (17.11.2026); nur gesammelt.
+- **31.12.2026, Auslöser 1 und 4 getroffen, in Bearbeitung (Autor: „I6 angehen“):** H102 durch PDG 2026 final widerlegt (H694, z = 2,27 > 2) — Materialpunkt 2 hinfällig. Materialprüfung: H708 („Koide extern bestätigt“) ist ein reiner Daten-Check der bekannten Koide-Tatsache und semi-zirkulär (H709), nicht als eigene Notiz tragfähig; Moran-Lesart ohne blinden empirischen Test (Befund 17.11.); H100 nicht blind gegen NuFIT 6.1. Der Autor wählte zwei Themen: H112-Überbestimmung (Punkt 3) und Moran-Lesart (Punkt 1). Englische Entwürfe mit Neuheits-Vorprüfung und offengelegten Limits: `../i6_aussenwirkung_2026_12_31/`. **Kein Versand ohne ausdrückliche Autor-Freigabe**; projektnahen Datenangaben vor realem Versand an die reale Datenlage anpassen.
 
 ## I7: OP5-Attraktor-Weg – Ω_M → β² als Attraktor einer Dynamik
 - **Herkunft:** Entscheidungsvorlage „OP5: Negativ-Schluss oder Attraktor-Weg“ vom 23.11.2026; der Autor wählte den Negativ-Schluss (Runde v4.10.0-r56), der Attraktor-Weg wird zurückgestellt.
