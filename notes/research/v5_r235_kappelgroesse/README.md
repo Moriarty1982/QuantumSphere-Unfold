@@ -27,7 +27,7 @@ Die Entartung der Kern-Notiz („Beides zusammen ist eine einzige Bedingung, kei
 
 - `notes/research/op1_kappelgroesse_h721/`: Vorab (efab255d), Ergebnis (Blindheits-Kopf: partial), k996/k996b, k996_out.txt, k996_daten.json, k996b_out.txt, vergleich996.json.
 - `rounds/v5_r235_round.tex`: die Tex-Runde (Label `sec:v5-r235-kappelgroesse`).
-- QAM-Receipt für H721: **ausstehend** (wird nicht behauptet).
+- QAM-Receipt für H721: **nachgereicht am 31.12.2026** (Status continue; QAM-Akte, MML-Anfrage und Quittung unter `../op1_kappelgroesse_h721/qam/`; compare-Spec `vergleich996_qam.json` im Testordner, 8 Vergleiche, alle agree).
 
 ## Guard
 

@@ -1,0 +1,178 @@
+{
+ "id": "htest_h721",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H721",
+  "files": [
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/Ergebnis_H721_Kappelgroesse.md",
+    "role": "ergebnis",
+    "sha256": "9e674313e49fd41223b3fb2c9710acef8899b9df06a6bed84317b63a90917ec4"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/k996_daten.json",
+    "role": "output",
+    "sha256": "aa94d0fe9428712e50c485f510bcf2d4a5ae7642bd925fbc515760dfc471eb6b"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/k996_kappelgroesse.py",
+    "role": "script",
+    "sha256": "83b120efac73687c4920949ad66fbc9898b2d2dcab479f7ac0806003efdcdf6b"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+    "role": "output",
+    "sha256": "ee3f34fbd802bcf1d10005985b7887f5710f53d8a66f4f60d8bb21e699d7aafe"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/k996b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "2a3f2247e6160a84eeb85e16e18d8d0a200fa1a929a64a2fc33cd1b70eed57fc"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "8f3e36ba1afe2222ca45f47f84839c6c718849c1493772e8616fa7c8c28c3a0b"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/vergleich996.json",
+    "role": "output",
+    "sha256": "a41907d5e5c30e1e04c5faf818bca453c9a083e4de01f64616e2d1b430e52456"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/vergleich996_qam.json",
+    "role": "output",
+    "sha256": "0a85d5608469f3ae0ca8fa60419474261e11f6028825115019720e24e71347d1"
+   },
+   {
+    "path": "notes/research/op1_kappelgroesse_h721/Vorab_H721_Kappelgroesse.md",
+    "role": "vorab",
+    "sha256": "0a263563a4eb1e9248999b7fec85bc28b8585e27d1d9c5a7695068625a1e22d9"
+   }
+  ],
+  "compare": [
+   {
+    "name": "Om_lam1",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "Om\\(lam=1\\) = ([0-9.]+) sr"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "analytisch Om = ([0-9.]+); findroot"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "lam_Om_gm",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "lam\\(Om=gamma_M\\) = ([0-9.]+); sigma_lam"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "lam\\(findroot\\) = ([0-9.]+); sigma_lam analytisch"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "lam_Om_6phi",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "lam\\(Om=6phi\\) = ([0-9.]+); sigma_lam"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "lam\\(findroot\\) = ([0-9.]+); \\|lam - 1\\|"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "sigma_Om",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "sr; sigma_Om = ([0-9.e+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "sigma_Om analytisch = 2\\*sigma_Phi = ([0-9.e+-]+)"
+    },
+    "rel": 1.001e-06,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "sigma_lam",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "lam\\(Om=gamma_M\\) = [0-9.]+; sigma_lam = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "sigma_lam analytisch = ([0-9.]+)"
+    },
+    "rel": 1.001e-06,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "z_kappa",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "\\|lam - kappa\\| = [0-9.]+ \\(z = ([0-9.]+)\\)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "z gegen kappa = ([0-9.]+)"
+    },
+    "rel": 0.001001,
+    "abs": 1.001e-09
+   },
+   {
+    "name": "z_nativ2",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "gm/4pi\\)\\| = [0-9.]+ \\(z = ([0-9.]+)\\)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "z gegen 1-gm/4pi = ([0-9.]+)"
+    },
+    "rel": 0.001001,
+    "abs": 1.001e-09
+   },
+   {
+    "name": "tabelle_lam_0_5",
+    "main": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996_out.txt",
+     "pattern": "lam = 0.5: Om/gm = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_kappelgroesse_h721/k996b_out.txt",
+     "pattern": "lam = 0.5: Om/gm = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_kappelgroesse_h721/Ergebnis_H721_Kappelgroesse.md": "3e2ef0de",
+    "notes/research/op1_kappelgroesse_h721/k996_daten.json": "3e2ef0de",
+    "notes/research/op1_kappelgroesse_h721/k996_kappelgroesse.py": "3e2ef0de",
+    "notes/research/op1_kappelgroesse_h721/k996_out.txt": "3e2ef0de",
+    "notes/research/op1_kappelgroesse_h721/k996b_gegenprobe.py": "3e2ef0de",
+    "notes/research/op1_kappelgroesse_h721/k996b_out.txt": "3e2ef0de",
+    "notes/research/op1_kappelgroesse_h721/vergleich996.json": "3e2ef0de",
+    "notes/research/op1_kappelgroesse_h721/vergleich996_qam.json": null,
+    "notes/research/op1_kappelgroesse_h721/Vorab_H721_Kappelgroesse.md": "3e2ef0de"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

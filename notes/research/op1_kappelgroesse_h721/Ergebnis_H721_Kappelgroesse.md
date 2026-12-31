@@ -7,6 +7,8 @@ not_blind: [Richtung von H721a und H721c aus der Entartungstabelle vom 15.11. (a
 
 **31.12.2026. Vorab-Notiz `Vorab_H721_Kappelgroesse.md` (Commit efab255d, vor der Rechnung; keine Kriteriumsänderung, kein Nachtrag nötig). Skript `k996_kappelgroesse.py` (`k996_out.txt`, `k996_daten.json`); Gegenprobe `k996b_gegenprobe.py` (`k996b_out.txt`, `vergleich996.json`, alle Checks OK, Abgleich ≤ 4·10⁻⁵⁰). Status: H721a trägt (nicht blind, Identität), H721b widerlegt (13,14σ gegen κ, 89,02σ gegen 1 − γ_M/4π), H721c trägt (nicht blind, Identität). Gesamt: Entartung ungebrochen, Kappengröße bleibt Setzung.**
 
+**Urteil: trägt teilweise** — H721a und H721c tragen (algebraische Identitäten, nicht blind), H721b ist widerlegt; Gesamtbefund: Entartung ungebrochen (Sonden-Befund).
+
 ## Kontrollen
 
 - **Tabellenreplikation (i):** Alle fünf Stützpunkte der Entartungstabelle vom 15.11. (φ = 2/3) reproduziert, max. Abweichung 4,0·10⁻⁵ (within der 4-stelligen Tabellenrundung, Schranke 10⁻⁴); Gegenprobe mit findroot und umgekehrter Traversale identisch.

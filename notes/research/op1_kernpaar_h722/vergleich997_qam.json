@@ -1,0 +1,23 @@
+[
+  {
+    "name": "antipode_phase_max",
+    "main": { "path": "k997_out.txt", "pattern": "300 Dreiecke = ([0-9.e-]+)" },
+    "cross": { "path": "k997b_out.txt", "pattern": "= ([0-9.e-]+) OK" },
+    "rel": 1.001e-06,
+    "abs": 1.001e-09
+  },
+  {
+    "name": "h_realteil_erzeuger_vs_segmente",
+    "main": { "path": "k997_out.txt", "pattern": "Verbindung\\): h = \\((-?[0-9.]+)" },
+    "cross": { "path": "k997b_out.txt", "pattern": "720 Segmente: h = \\((-?[0-9.]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "h_abweichung_eichungen",
+    "main": { "path": "k997_out.txt", "pattern": "\\|h - \\(-1\\)\\| = ([0-9.e-]+)" },
+    "cross": { "path": "k997b_out.txt", "pattern": "\\|h' - \\(-1\\)\\| = ([0-9.e-]+)" },
+    "rel": 1.001e-06,
+    "abs": 1.001e-60
+  }
+]
