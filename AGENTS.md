@@ -11,11 +11,13 @@ und wann es zu lesen ist.** Die Regeln selbst stehen in den Modulen unter `notes
 
 **Zenodo v5.17.0, veröffentlicht am 2026-12-26.** Companion 10.5281/zenodo.25666594, Record 25666594 (https://zenodo.org/records/25666594), Paketquellstand 63c6b2ba81db55abb7e5511a6ee11ef30f23e539 (PR #1092).
 
+**Zenodo v5.18.0, reserviert und unveroeffentlicht.** Companion 10.5281/zenodo.25817907 (Entwurf 25817907, reserviert 2026-12-31, Lauf 52874430952; abgezweigt von v5.17.0, Record 25666594). Nur die bestehende Entwurfs-ID 25817907 verwenden, nie new_version_of.
+
 ## Was dieses Repository ist
 
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum Sphaera“.
-Die öffentliche Baseline ist **v5.17.0** vom 2026-12-26 (Version-DOI 10.5281/zenodo.25666594, Concept-DOI 10.5281/zenodo.19210728,
-Details `release/v5.17.0/README.md`). Vorgänger: v5.16.0, 10.5281/zenodo.25453434 (`release/v5.16.0/README.md`). Offene Probleme OP1–OP5, C5, C6/T2 bleiben offen. Der laufende Stand der Forschungsschicht
+Die öffentliche Baseline ist **v5.17.0** vom 2026-12-26; **v5.18.0 ist in Vorbereitung** (30.12.2026, noch nicht veröffentlicht)
+(Version-DOI 10.5281/zenodo.25666594, Concept-DOI 10.5281/zenodo.19210728, Details `release/v5.17.0/README.md`). Vorgänger: v5.16.0, 10.5281/zenodo.25453434 (`release/v5.16.0/README.md`). Offene Probleme OP1–OP5, C5, C6/T2 bleiben offen. Der laufende Stand der Forschungsschicht
 (Runden, Nummern, Urteile) steht nicht hier, sondern in [notes/agents/stand.md](notes/agents/stand.md).
 
 ## Zuerst lesen (nach Anlass)
