@@ -1,8 +1,8 @@
 # QAM-Artikel, eigenständige Fassung (Englisch)
 
-**Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
+**Veröffentlicht am 31.12.2026** · [Quantum Sphaera Companion v5.18.0](https://doi.org/10.5281/zenodo.25817907) · [Deutscher Preprint 0.17.0](https://doi.org/10.5281/zenodo.25823299) · [One Object, Three Frames 1.14.0](https://doi.org/10.5281/zenodo.25823243) · [What a Conclusion Rests On 1.11.0](https://doi.org/10.5281/zenodo.25823242)
 
-[Release-Notiz zu 1.10.0](../../release/qam-standalone-v1.10.0/RELEASE_NOTES.md) · 78 Seiten. Das Beispiel I9 trennt die berechnete Kontaktstärke von der zusätzlichen Annahme über die Kohärenz.
+[Release-Notiz zu 1.11.0](../../release/qam-standalone-v1.11.0/RELEASE_NOTES.md) · 79 Seiten. Fassung 1.11.0 folgt dem Companion v5.18.0 (Runden v5-r182 bis v5-r234, Register v5.16.0 unverändert); die Werkzeug-Defaults im Artikeltext wurden auf den Registerstand v5.16.0 berichtigt (Korrekturvermerk im Änderungs-Anhang). Das Beispiel I9 trennt weiterhin die berechnete Kontaktstärke von der zusätzlichen Annahme über die Kohärenz.
 
 ## Entwicklung
 

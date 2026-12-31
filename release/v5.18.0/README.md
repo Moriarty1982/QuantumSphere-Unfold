@@ -1,10 +1,11 @@
-# Quantum Sphaera Companion v5.18.0 — in preparation (not yet published)
+# Quantum Sphaera Companion v5.18.0 — published 31 December 2026
 
-Prepared on 30 December 2026. Status: **preparation PR only** — Zenodo reservation done on 31 December 2026 after the
-author's go: unpublished draft 25817907, reserved Version DOI 10.5281/zenodo.25817907 (reservation run 52874430952,
-dry run 52812872007, branched from v5.17.0 record 25666594); upload, publish and tag still pending. Those steps
-require the author's explicit go (see `notes/anleitungen/zenodo-release.md`). Last published release: v5.17.0
-(Companion DOI 10.5281/zenodo.25666594, Concept DOI 10.5281/zenodo.19210728, package source state 63c6b2ba).
+Prepared on 30 December 2026, published on 31 December 2026 after the author's explicit go. Status: **published** —
+[Zenodo record 25817907](https://zenodo.org/records/25817907), Version DOI 10.5281/zenodo.25817907, Concept DOI
+10.5281/zenodo.19210728 (reservation run 52874430952, dry run 52812872007, branched from v5.17.0 record 25666594).
+Package source state 17fceb51e94b76bb8556d9440dda3edb7ddf46b0 (merge of PR #1171): paired document build run
+52916707327 with 0 findings, candidate upload run 52916954627 (7 files verified, preview = full PDF), publish run
+52917964376 ("Published deposition"). The three companion articles were published the same day (see below).
 
 ## What changes
 
@@ -137,17 +138,21 @@ numbers, 1 bit, 8 settings); register v5.16.0 unchanged. The companion articles 
 
 ## Companion articles (prepared in the same thread)
 
-Like v5.17.0, the three articles are prepared as separate Zenodo records on their own sources (paper/): German
-preprint 0.17.0, "One Object, Three Frames" 1.14.0, "What a Conclusion Rests On" (QAM) 1.11.0. Each gets its own prep
-PR and metadata in this thread; reservations follow the same approval; uploads and publishes wait for the author's
-explicit go.
+Like v5.17.0, the three articles were published as separate Zenodo records on their own sources (paper/), all on
+31 December 2026 after the author's explicit go: German preprint 0.17.0 — [record 25823299](https://zenodo.org/records/25823299),
+DOI 10.5281/zenodo.25823299 (202 pages; reservation 52911307714, metadata 52911636416, upload 52918440368, publish
+52918705466); "One Object, Three Frames" 1.14.0 — [record 25823243](https://zenodo.org/records/25823243), DOI
+10.5281/zenodo.25823243 (135 pages; reservation 52911014439, upload 52918956867, publish 52919208095); "What a
+Conclusion Rests On" (QAM) 1.11.0 — [record 25823242](https://zenodo.org/records/25823242), DOI 10.5281/zenodo.25823242
+(79 pages; reservation 52911021427, metadata 52911743838, upload 52919459978, publish 52919689554). All article
+payloads were built from the stamp state 51374fc4 and merged in PR #1170 (payload source state 0c5021c7).
 
 ## Files in this preparation
 
 - `release/v5.18.0/README.md` (this file; repo only, not part of the Zenodo package)
 - `release/zenodo/metadata_v5_18_0.json` (version v5.18.0, predecessor = v5.17.0 DOI; description with the caveats)
 - `qam/editions/v5_release.json` (version 5.18.0, date 30 December 2026; version DOI pending Zenodo reservation)
-- `AGENTS.md` (public baseline line: v5.17.0 published, v5.18.0 in preparation)
+- `AGENTS.md` (public baseline line: v5.18.0 published)
 - `notes/research/v4_8_0_r03_r12/llm/Kernkarte_Quantum_Sphaera_v1.md` (header on v5.18.0; release links current)
 - `wiki/Hinweise-fuer-LLMs.md` (Stand paragraph on v5.18.0, rounds v5-r182..r234)
 - `notes/research/v4_8_0_r03_r12/llm/training/README.md` (Stand line on v5.18.0)

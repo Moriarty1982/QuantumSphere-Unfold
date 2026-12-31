@@ -1,22 +1,22 @@
 # Quantum Sphaera Companion
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25666594.svg)](https://doi.org/10.5281/zenodo.25666594)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25817907.svg)](https://doi.org/10.5281/zenodo.25817907)
 
 Structure-first mathematical companion material for the Quantum Sphaera / Sphere Framework project.
 
 ## Current public release
 
-**[Quantum Sphaera Companion v5.17.0](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0)** · 26 December 2026 · [Zenodo record](https://zenodo.org/records/25666594) · [Version DOI 10.5281/zenodo.25666594](https://doi.org/10.5281/zenodo.25666594) · [All versions](https://doi.org/10.5281/zenodo.19210728)
+**[Quantum Sphaera Companion v5.18.0](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.18.0)** · 31 December 2026 · [Zenodo record](https://zenodo.org/records/25817907) · [Version DOI 10.5281/zenodo.25817907](https://doi.org/10.5281/zenodo.25817907) · [All versions](https://doi.org/10.5281/zenodo.19210728)
 
-Layers v5-r177 to v5-r181 close OP5 globally (Satz 7 numerically evidenced, D_T<=0 complement, local closure, exception data of measure zero) and answer C5 (the detector threshold decides). The [register](qam/recipes/data/register_v5_16_0.json) stays at v5.16.0: all 27 predictions and their dependencies unchanged.
+Layers v5-r182 to v5-r234 (53 layers, tests H667 to H720) force the counting/mass channel split (H700, robust under rule families H701/H702), confirm Koide K = 2/3 externally through PDG 2026 (H708) with the model mass m_τ(6φ) on the Koide-exact PDG anchor (H709, H710), reproduce γ_W as a frame wall (H697/H698) and refute the OP1 Koide path (H695); OP1 stays locally closed but globally open, and OP2 to OP5, C5 and C6/T2 remain open. The [register](qam/recipes/data/register_v5_16_0.json) stays at v5.16.0: all 27 predictions and their dependencies unchanged.
 
-The [seven release files](release/v5.17.0/README.md) include the full English Companion PDF, source archive, database, manifests, README and checksums. The [package source](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/63c6b2ba81db55abb7e5511a6ee11ef30f23e539) is the merge of PR #1092.
+The [seven release files](release/v5.18.0/README.md) include the full English Companion PDF, source archive, database, manifests, README and checksums. The [package source](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/17fceb51e94b76bb8556d9440dda3edb7ddf46b0) is the merge of PR #1171.
 
 | Related publication | Release | Zenodo |
 |---|---|---|
-| German preprint 0.16.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.16.0) | [10.5281/zenodo.25668576](https://doi.org/10.5281/zenodo.25668576) |
-| One Object, Three Frames 1.13.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/physics-paper-v1.13.0) | [10.5281/zenodo.25668577](https://doi.org/10.5281/zenodo.25668577) |
-| What a Conclusion Rests On 1.10.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/qam-paper-v1.10.0) | [10.5281/zenodo.25668582](https://doi.org/10.5281/zenodo.25668582) |
+| German preprint 0.17.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/preprint-de-v0.17.0) | [10.5281/zenodo.25823299](https://doi.org/10.5281/zenodo.25823299) |
+| One Object, Three Frames 1.14.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/physics-paper-v1.14.0) | [10.5281/zenodo.25823243](https://doi.org/10.5281/zenodo.25823243) |
+| What a Conclusion Rests On 1.11.0 | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/qam-paper-v1.11.0) | [10.5281/zenodo.25823242](https://doi.org/10.5281/zenodo.25823242) |
 | Copies of the octonions in the Cayley–Dickson algebras 1.0.0 (25 December 2026; pure algebra, proofs written with AI models and not yet checked by a human mathematician) | [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/tower-theorems-v1.0.0) | [10.5281/zenodo.25621143](https://doi.org/10.5281/zenodo.25621143) |
 
 ## Development history

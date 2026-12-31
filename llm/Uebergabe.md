@@ -38,6 +38,17 @@
 
 - **Eingeplant für nächstes Release:** Issue #1137 (Seed-List-Reclassification set→derived; Gates: OP1 global nach #10 inkl. Review, S2-Herleitung, Guard-Regel; Ablauf: eigenes Register v5.17.x + eigener PR + Zenodo-Neuveröffentlichung). Seed-Liste bleibt bis dahin 6/1/8. **Sicherheitshinweis:** Issue #1136 enthielt durch Backtick-Shellfehler geleakte Umgebungsvariablen (u. a. ANTHROPIC_API_KEY, CTRADER_CLIENT_SECRET) — Body bereinigt, Issue geschlossen; Secrets müssen sofort rotiert werden (Edit-Historie bleibt sichtbar).
 
+## 31.12.2026 · Veröffentlichung v5.18.0 (Zenodo-Record 25817907) + Artikel 0.17.0 (25823299), OOTF 1.14.0 (25823243), QAM 1.11.0 (25823242) · Vibe-Desktop-Sitzung
+
+- **Freigabe:** Autor „Hochladen + veröffentlichen" (31.12.2026) für alle vier Records; jeder Schritt einzeln freigegeben.
+- **Vorbereitung:** Prep-PRs #1165 (Companion), #1166 (OOTF 1.14.0), #1167 (Preprint 0.17.0), #1168 (QAM 1.11.0); Stempel-PR #1169 (DOIs, Metadaten, release-info, Stand 51374fc4); Payload-PR #1170 (finale Builds: Preprint 202 S., OOTF 135 S., QAM 79 S., Merge 0c5021c7); Paket-Check PR #1171 (Overfull 6.04pt im Volltext behoben, Paketquellstand 17fceb51, Paired-Documents 0 Befunde).
+- **Companion:** Reservierung 52874430952 (dry 52812872007) → Entwurf 25817907, DOI 10.5281/zenodo.25817907; Candidate-Upload 52916954627 (7 Dateien, Vorschau = voller PDF, Prüfsummen verifiziert); Publish 52917964376 → https://zenodo.org/records/25817907.
+- **Preprint 0.17.0:** Reservierung 52911307714 (Entwurf + DOI, Metadaten-504), Metadaten 52911636416, Upload 52918440368 (PDF/README/SHA256SUMS, 3 geerbte 0.16.0-Dateien entfernt), Publish 52918705466 → Record 25823299.
+- **OOTF 1.14.0:** Reservierung 52911014439, Upload 52918956867 (PDF/tar.gz/SHA256SUMS), Publish 52919208095 → Record 25823243.
+- **QAM 1.11.0:** Reservierung 52911021427 (Entwurf, dann 504), Metadaten 52911743838, Upload 52919459978 (PDF/tar.gz/.qam/SHA256SUMS), Publish 52919689554 → Record 25823242.
+- **Danach:** Vermerke-PR (dieser): AGENTS.md, stand.md, README, CITATION.cff, .zenodo.json, Kernkarte, training/README, DOI_ROLES in qs.py, Artikel-READMEs (preprint/physics/qam), ZENODO.md, RELEASE_NOTES der drei Payload-Ordner, release/v5.18.0/README.md, Wiki (Home, Versionen-und-Quellen, Hinweise-fuer-LLMs); release_check 44 Dokumente 0 Fehler, wiki_release_sync OK. Tags + GitHub-Releases danach: v5.18.0 auf 17fceb51, preprint-de-v0.17.0/physics-paper-v1.14.0/qam-paper-v1.11.0 auf 0c5021c7.
+- **Nächste freie Nummern:** H721, k996, v5-r235.
+
 ## 26.12.2026 · Artikel veröffentlicht: Preprint 0.16.0 (25668576), OOTF 1.13.0 (25668577), QAM 1.10.0 (25668582) · Vibe-Desktop-Sitzung
 
 - **Prep-PRs:** #1094 (OOTF 1.13.0), #1095 (Preprint 0.16.0), #1096 (QAM 1.10.0) — Inhalt: Runden v5-r138–v5-r181 (OP5-Sperre fast überall, Ausnahmen Maß null; C5-Schwellenfrage beantwortet), OP1–OP5/C5/C6-T2 bleiben offen, Register/Seed unverändert.
