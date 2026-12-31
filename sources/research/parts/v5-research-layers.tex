@@ -27447,3 +27447,64 @@ Mistral Vibe (Vibe desktop session) for advance note, computation, cross-check, 
 The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles
 stay at their published state of 31.12.2026 (preprint 0.17.0, One Object Three Frames 1.14.0, QAM 1.11.0).
 Nothing is published by this round. The QAM receipt for H721 is still outstanding and is not claimed here.
+
+\section*{v5-r236 Source-Only: the Mobius band holonomy under Theta is discretely fixed (h in {+1,-1}, the bundle condition selects h = -1 = exp(i pi)); the core-pair phase still depends on the free symmetric distribution, so no Omega condition follows from Theta alone (H722)}
+\addcontentsline{toc}{section}{v5-r236 Source-Only: Mobius band holonomy discrete under Theta (H722)}
+\label{sec:v5-r236-kernpaar}
+
+\paragraph{Purpose.}
+The topology note r28 (16.11.) named two unevaluated points: the holonomy on the Mobius band under
+$\Theta$ (\(\mathrm{RP}^2\) minus a disc is a Mobius band; whether the $\Theta$ condition fixes the one
+holonomy there was not checked) and the phase of the core pair (only with advance note). H721 measured the
+cap-size degeneracy exactly and named a topological fixing of the core-pair phase as one of the two remaining
+exterior conditions that could break it. This round registers and performs exactly that comparison on the
+natural connection of the Hopf bundle (Chern number 1, total flux $2\pi$). No new data enter, no register row
+moves, no seed-list entry falls.
+
+\paragraph{Test H722 / v5-r236.1 (k997; folder \texttt{notes/research/op1\_kernpaar\_h722/}; advance note
+commit 07e6d0c4, before the computation; cross-check k997b with L'Huilier instead of Van-Oosterom-Strackee,
+the other gauge of the connection and segmentwise holonomy; comparison \texttt{vergleich997.json} all checks
+OK; partly blind).}
+Controls: (i) the r28 sample reproduced --- Bargmann phase of the antipodal triangle equals the negative of
+the triangle phase, exactly (0.0) over 300 random triangles, independently confirmed with L'Huilier (100
+triangles, max.\ $1.1\cdot10^{-50}$); one development run is disclosed (first attempt used the absolute value
+of the triple product and lost the orientation information; the control failed with difference $\pi$, fixed to
+the signed triple product, no criterion changed); (ii) flux symmetry $F(-n)=F(n)$ over 100 angles (max.\
+$1.1\cdot10^{-50}$); (iii) holonomy at the equator $=-1$ in both gauges
+($A=(1-\cos\theta)/2\,d\varphi$ and $A'=-(1+\cos\theta)/2\,d\varphi$, gauge independent) and segmentwise as a
+product over 720 segments. H722a: the explicit parametrization $\gamma(t)=(\cos t,\sin t,0)$ shows
+$-\gamma(t)=\gamma(t+\pi)$ --- the antipodal map \emph{shifts} the equator generator by $\pi$ and preserves
+its curve orientation (the orientation reversal of the antipodal map concerns the area orientation of
+$S^2$, not the curve orientation); the advance-note convention 1 (orientation reversal of the generator) is
+thereby corrected and documented. With the derived action (shift + antilinearity, $h\mapsto\mathrm{conj}(h)$)
+the $\Theta$ symmetry condition reads $\mathrm{conj}(h)=h$, hence \textbf{$h\in\{+1,-1\}$ discretely}; the
+bundle condition (Chern 1, flux $\pi$ through the hemisphere) selects \textbf{$h=-1=\exp(i\pi)$}, phase $\pi$
+mod $2\pi$ --- \textbf{carries} (under the discarded reversal convention the condition would be
+$h=\mathrm{conj}(h)^{-1}\Leftrightarrow|h|^2=1$, satisfiable for all $h\in U(1)$: no fixing; both conventions
+are displayed in \texttt{k997\_out.txt}). H722b (registered exploration): at $\Omega=\gamma_M$ the phase under
+constant density is $0.11876648$ against $0.235288$ under a core-concentrated (still $\Theta$-symmetric)
+density --- difference $0.117$: the phase depends on the free symmetric distribution, not on $\Omega$ alone;
+\textbf{no finding} --- no $\Omega$ condition follows from $\Theta$ alone. Verdict: \textbf{carries} (H722a,
+discrete fixing), \textbf{no finding} (H722b).
+
+\paragraph{Consequences.}
+The discrete fixing of the Mobius band holonomy is a topological anchor that was missing: without the
+$\Theta$ condition the holonomy of a latitude circle is any phase; with it, only $h=\pm1$ survive, and the
+bundle condition selects $h=-1$. The phase value itself is no new number (it is the known equator holonomy);
+the new content is the discretizing action of the $\Theta$ condition and the clean derivation of its signs,
+including the correction of the advance-note convention. The core-pair phase, however, remains
+ distribution-dependent: two symmetric distributions at the same $\Omega$ give phases differing by $0.117$,
+so no $\Omega$ condition follows from $\Theta$ alone and the H721 degeneracy is not broken from this side.
+What would break it is an additional physical condition on the distribution (not on the symmetry). The seed
+list is unchanged (6 numbers, 1 bit, 8 settings --- no entry falls); register v5.16.0 unchanged. No new
+$\Lambda$ computation (OP5 suspension untouched). Partly blind (conventions fixed in advance; convention 1
+corrected at the explicit parametrization; H722b exploration without stock formula); no person has checked.
+OP1 to OP5, C5 and C6/T2 remain open; no open problem is closed.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, cross-check, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles
+stay at their published state of 31.12.2026 (preprint 0.17.0, One Object Three Frames 1.14.0, QAM 1.11.0).
+Nothing is published by this round. The QAM receipt for H722 is still outstanding and is not claimed here.

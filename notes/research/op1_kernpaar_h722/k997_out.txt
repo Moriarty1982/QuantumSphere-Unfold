@@ -1,0 +1,34 @@
+=== H722 (k997): Kernpaar-Phase und Möbiusband-Holonomie unter Θ ===
+--- Kontrolle (i): Bargmann-Phase Antipodendreieck = Negative der Dreiecksphase (r28, 300 Dreiecke) ---
+  max |Phase(Antipodendreieck) + Phase(Dreieck)| mod 2π über 300 Dreiecke = 0.0 OK (Schranke 1e-9)
+--- Kontrolle (ii): Flussdichte symmetrisch unter Antipode (Fluss durch Kappe um n vs. um -n, gleicher Winkel) ---
+  max |Fluss(Kappe um n) - Fluss(Kappe um -n)| über 100 Winkel = 1.07e-50 OK
+--- Kontrolle (iii): Holonomie am Äquator der natürlichen Verbindung ---
+  h(Äquator) = exp(i·π) = (-1.0 - 1.0107e-51j); |h - (-1)| = 1.01e-51
+  Kontrolle (iii): OK (Schranke 1e-40)
+--- H722a: Θ-Wirkung auf den Erzeuger (Äquator) — explizite Parametrisierung ---
+  γ(t) = (cos t, sin t, 0); -γ(t) = γ(t+π): die Antipodenabbildung verschiebt den Erzeuger um π,
+  die Kurvenorientierung (1D) bleibt ERHALTEN (die orientierungsumkehrende Wirkung der Antipodenabbildung
+  betrifft die Flächenorientierung von S² (2D), nicht die Kurvenorientierung des Äquators).
+  => Vorab-Konvention 1 (Orientierungsumkehr des Erzeugers) erweist sich an der expliziten Parametrisierung
+     als nicht zutreffend für den Äquator; die Rechnung verwendet die hergeleitete Wirkung (Verschiebung).
+  Holonomie des Erzeugers (natürliche Verbindung): h = (-1.0 - 1.0107e-51j)
+  conj(h) = (-1.0 + 1.0107e-51j); Bedingung conj(h) = h erfüllt: True
+  h reell? Im(h) = -1.01e-51; h = -1 liegt in der diskreten Menge {+1, -1}.
+  Alternativkonvention (Vorab-Notiz Punkt 2, Orientierungsumkehr): Bedingung h = conj(h)⁻¹ ↔ |h|² = 1,
+  für h ∈ U(1) immer erfüllt → keine Festlegung unter dieser Konvention.
+  H722a: trägt — die hergeleitete Θ-Wirkung (Verschiebung + Antilinearität) legt
+  h auf die diskrete Menge {+1, -1} fest (Bedingung conj(h) = h); die Bündelbedingung (Chern 1) wählt h = -1.
+  Phasenwert: h = -1 = exp(iπ) → Phase π (mod 2π).
+--- H722b (Erkundung): hängt die Phase der Θ-symmetrischen Kernpaar-Konfiguration von Ω ab? ---
+  Bei Ω = γ_M = 0.237532958: Phase bei konstanter Dichte = 0.11876648,
+  Phase bei zum Kern konzentrierter (weiterhin Θ-symmetrischer) Dichte = 0.235288.
+  Differenz = 0.117 → die Phase hängt an der freien Verteilung, nicht an Ω allein.
+  H722b: ohne Befund — aus Θ allein folgt keine Ω-Bedingung;
+  die Phase der Kernpaar-Konfiguration hängt weiterhin an der freien (symmetrischen) Verteilung.
+=== Urteil ===
+  Kontrollen: (i) OK, (ii) OK, (iii) OK
+  H722a: trägt (diskrete Festlegung h ∈ {+1,-1}, Bündelbedingung wählt h = -1 = exp(iπ))
+  H722b: ohne Befund (Phase hängt an der freien Verteilung, nicht an Ω allein)
+  Hinweis: Vorab-Konvention 1 (Orientierungsumkehr des Erzeugers) wurde an der expliziten Parametrisierung
+  korrigiert (Verschiebung t↦t+π ist orientierungserhaltend); beide Konventionen sind ausgewiesen.
