@@ -8,7 +8,7 @@ The counting equation of a quantum-horizon sector, Σ_j g(j)·exp(−2πγ·a(j)
 
 ## 1. The exact rewriting
 
-- Measure puncture areas in units of the smallest one, a(½), with the unit fixed by 2πγ_T·a(½) = ln 2. With r_j = 2^(−a(j)/a(½)) and D = γ/γ_T, the counting equation becomes Σ_j g(j)·r_j^D = 1 — the **Moran equation** for a self-similar set with g(j) copies at scales r_j. For such a set satisfying the open set condition, D is its Hausdorff dimension (Moran 1984; Mauldin–Urbański for countably many similarities).
+- Measure puncture areas in units of the smallest one, a(½), with the unit fixed by 2πγ_T·a(½) = ln 2. With r_j = 2^(−a(j)/a(½)) and D = γ/γ_T, the counting equation becomes Σ_j g(j)·r_j^D = 1 — the **Moran equation** for a self-similar set with g(j) copies at scales r_j. For such a set satisfying the open set condition, D is its Hausdorff dimension (the Moran–Hutchinson formula: Moran 1946; Hutchinson 1981; Mauldin–Urbański for countably many similarities).
 - For the SU(2) area spectrum a(j) ∝ √(j(j+1)) this gives a **dimension ladder**:
   - D = 1 — only the largest scale, weight 2: the two halves fill the interval exactly (line sector);
   - D = 1.8647 — all spins, weight g = 2 per puncture (surface sector);
@@ -36,7 +36,8 @@ The counting equation of a quantum-horizon sector, Σ_j g(j)·exp(−2πγ·a(j)
 
 ## References (to be completed and verified before submission)
 
-- P. Moran, *J. London Math. Soc.* 9 (1984) — Moran equation / open set condition.
-- R. Mauldin & M. Urbański — countably iterated function systems.
+- P. A. P. Moran, *Additive functions of intervals and Hausdorff measure*, Math. Proc. Cambridge Philos. Soc. 42 (1946) — open set condition (page numbers to be verified before submission).
+- J. E. Hutchinson, *Fractals and self-similarity*, Indiana Univ. Math. J. 30 (1981) 713–747 — IFS attractors, Moran–Hutchinson formula.
+- R. D. Mauldin & M. Urbański — infinite iterated function systems, countably many similarities (full citation to be verified before submission).
 - M. Domagała & J. Lewandowski, gr-qc/0407051; K. A. Meissner, gr-qc/0407052 — horizon state counting.
 - J. D. Barrow et al., EPL (2022); arXiv:2206.00458; arXiv:2412.14156 — fractal entropy (delimitation).
