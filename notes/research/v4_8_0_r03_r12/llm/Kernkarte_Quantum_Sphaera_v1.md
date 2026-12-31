@@ -1,6 +1,6 @@
-# Kernkarte Quantum Sphaera — Stand v5.18.0 (in Vorbereitung, noch nicht veröffentlicht)
+# Kernkarte Quantum Sphaera — Stand v5.18.0 (veröffentlicht 31.12.2026)
 
-**Zuletzt veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
+**Zuletzt veröffentlicht am 31.12.2026** · [Quantum Sphaera Companion v5.18.0](https://doi.org/10.5281/zenodo.25817907) · [Deutscher Preprint 0.17.0](https://doi.org/10.5281/zenodo.25823299) · [One Object, Three Frames 1.14.0](https://doi.org/10.5281/zenodo.25823243) · [What a Conclusion Rests On 1.11.0](https://doi.org/10.5281/zenodo.25823242)
 
 Runde v5-r213 (H699) zeigt: Die Lorentz-Invarianz von m_tau wählt 6 phi als den einzigen skalar-kodierten Gamma-Kanal; PDG 2026 und die Koide-exakte Masse m_tau* wählen den 6-phi-Kanal gemeinsam eindeutig (v5-r224, H710). Die Spaltung zwischen Zählkanal (gamma_Z) und Massenkanal (6 phi) ist erzwungen und robust (H700–H702); die Restkette von OP1 bleibt offen: 7 lastentragende Setzungen, 0/7 herleitbar (v5-r208, H693), 4 weitere auf der Massenseite (v5-r228, H714). Die Beimischung rho* ist rein derivat (v5-r234, H720). Die sechs Zahlen, ein Bit und acht Setzungen bleiben unverändert. OP1 bis OP5, C5 und C6/T2 bleiben offen.
 
