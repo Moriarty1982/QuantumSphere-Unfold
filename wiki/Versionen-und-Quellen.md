@@ -2,7 +2,7 @@
 
 **Veröffentlicht am 26.12.2026** · [Quantum Sphaera Companion v5.17.0](https://doi.org/10.5281/zenodo.25666594) · [Deutscher Preprint 0.16.0](https://doi.org/10.5281/zenodo.25668576) · [One Object, Three Frames 1.13.0](https://doi.org/10.5281/zenodo.25668577) · [What a Conclusion Rests On 1.10.0](https://doi.org/10.5281/zenodo.25668582)
 
-**v5.18.0 in Vorbereitung (30.12.2026), noch nicht veröffentlicht** · trägt die Runden v5-r182 bis v5-r234 (Tests H667 bis H720) · Version-DOI pending Zenodo reservation (v5.17.0: 10.5281/zenodo.25666594) · Vorbereitung auf dem Zweig `release/v5.18.0-prep`; Veröffentlichung nur mit Freigabe des Autors.
+**v5.18.0 in Vorbereitung (30.12.2026), noch nicht veröffentlicht** · trägt die Runden v5-r182 bis v5-r234 (Tests H667 bis H720) · Version-DOI [10.5281/zenodo.25817907](https://doi.org/10.5281/zenodo.25817907) (reserviert 31.12.2026) · Vorbereitung auf dem Zweig `release/v5.18.0-prep`; Veröffentlichung nur mit Freigabe des Autors.
 
 [Paketquellstand 63c6b2ba](https://github.com/Moriarty1982/QuantumSphere-Unfold/commit/63c6b2ba81db55abb7e5511a6ee11ef30f23e539) · [GitHub](https://github.com/Moriarty1982/QuantumSphere-Unfold/releases/tag/v5.17.0)
 
