@@ -169,6 +169,6 @@ Then choose one argument and follow its definitions and dependencies in full.
 
 ## Current OP2 correction in the modular Active-Core (01 January 2027)
 
-For OP2 in the modular Active-Core (`sources/active-core.tex`), the governing section since H724/v5-r238 is `sec:op2-native-h724`. On the ambient space $`H^+_+\oplus H^+_-$`$, it defines the native compression $D_-=A L_0 A$, sector-preserving and self-adjoint, with $D_-^2=A L_0^2A-K$, $K=A L_0 C L_0 A$, and spectral offset 1/2 rather than beta_sym. The old D1–D4/T1–T4/GOE closure chain and `cor:op2-status` are not adopted. For the historical wording, continue to `app:op2-pre-h724-archive`; its 17 fragments are proof history, not current statements. **OP2 stays open.**
+For OP2 in the modular Active-Core (`sources/active-core.tex`), the governing section since H724/v5-r238 is `sec:op2-native-h724`. On the ambient space $`H^+_+\oplus H^+_-`$, it defines the native compression $D_-=A L_0 A$, sector-preserving and self-adjoint, with $D_-^2=A L_0^2A-K$, $K=A L_0 C L_0 A$, and spectral offset 1/2 rather than beta_sym. The old D1–D4/T1–T4/GOE closure chain and `cor:op2-status` are not adopted. For the historical wording, continue to `app:op2-pre-h724-archive`; its 17 fragments are proof history, not current statements. **OP2 stays open.**
 
 [German master](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/Dokumentfuehrer) · [English overview](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/English)
