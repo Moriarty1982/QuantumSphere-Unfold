@@ -1,0 +1,229 @@
+{
+ "id": "htest_h724",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H724",
+  "files": [
+   {
+    "path": "notes/research/op2_d1_audit_h724/Ergebnis_H724_D1_Audit.md",
+    "role": "ergebnis",
+    "sha256": "d77f63573a14c58f6ac1058dd6fca1a90d75099b14ca52c20ccff491f5c691ad"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/k999_d1_audit.py",
+    "role": "script",
+    "sha256": "b1ebcd6bfe6311d90a812f0286d195c7089ac769bd4ed78562dd0274e8b68971"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+    "role": "output",
+    "sha256": "b2726e2818941e8c583d696a977755d879eab6ac2b79000edd7e485985b56419"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/k999_out.txt",
+    "role": "output",
+    "sha256": "48b56aa90d4a75dce3006cacd0c2bcbb9fecd897dffc5aa6fc2882a80f52dec5"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "820a7a2f70641c5c05ed82c92d85d913d872bbcc939c6df32fcc457f6260ad34"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/k999b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "41791305f062516ddf474045d2f8168f16640c6bf7d8232631f3071ec4f7cb96"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/k999b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "7a6ee0d872eeca45df7b4b8b10a05a245512a4271a3a1f07afd12bfa1df02d33"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/vergleich999_qam.json",
+    "role": "output",
+    "sha256": "60744f163e535f8ba7d2618e7d12eb0280d4e237b94957d35869c8a77d9a97b2"
+   },
+   {
+    "path": "notes/research/op2_d1_audit_h724/Vorab_H724_D1_Audit.md",
+    "role": "vorab",
+    "sha256": "e9cdeccefee6e87dc77858b27891a1911b09b3d39c943ca54cf303e072bc38f8"
+   }
+  ],
+  "compare": [
+   {
+    "name": "odd_fraction",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"odd_fracs\":\\s*\\[\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"odd_fracs\":\\s*\\[\\s*([0-9.]+)"
+    },
+    "rel": "0",
+    "abs": "1e-12"
+   },
+   {
+    "name": "comm_DJ",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"comm_DJ_max\":\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"commJD\":\\s*([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "1e-12"
+   },
+   {
+    "name": "projector_identity",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"projector_max\":\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"projADA\":\\s*([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "1e-12"
+   },
+   {
+    "name": "comm_Dm",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"comm_Dm_max\":\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"commDm\":\\s*([0-9.eE+-]+)"
+    },
+    "rel": "0",
+    "abs": "1e-12"
+   },
+   {
+    "name": "D2_residual",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"D2_max\":\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"DK\":\\s*([0-9.eE+-]+)"
+    },
+    "rel": "1e-10",
+    "abs": "1e-10"
+   },
+   {
+    "name": "directional_rank_K",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"directional_ranks\":\\s*\\[\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"ranksK_richtung\":\\s*\\[\\s*([0-9]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "pure_e8_rank_K",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"pure_e8_rank_K\":\\s*([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"ranksK_reine8\":\\s*\\[\\s*([0-9]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "charge_half",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"charge_values\":\\s*\\[\\s*([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"ladung_hm\":\\s*\\[\\s*([0-9.]+)"
+    },
+    "rel": "0",
+    "abs": "1e-12"
+   },
+   {
+    "name": "holonomy_residual",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"holonomy_error\":\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_daten.json",
+     "pattern": "\"s2pi_hm\":\\s*([0-9.eE+-]+)"
+    },
+    "rel": "1e-12",
+    "abs": "1e-12"
+   },
+   {
+    "name": "beta_minus_offset",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_daten.json",
+     "pattern": "\"beta_minus_offset\":\\s*([0-9.eE+-]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_out.txt",
+     "pattern": "beta_sym-1/2 = ([0-9.]+)"
+    },
+    "rel": "0",
+    "abs": "1e-12"
+   },
+   {
+    "name": "native_pi_definitions",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_out.txt",
+     "pattern": "native_pi_definitions = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_out.txt",
+     "pattern": "native Pi_n-Definitionskandidaten \\(fester Satz\\):\\s*([0-9]+)"
+    },
+    "rel": "0",
+    "abs": "0"
+   },
+   {
+    "name": "matrix_rows",
+    "main": {
+     "path": "notes/research/op2_d1_audit_h724/k999_out.txt",
+     "pattern": "matrix_rows = ([0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op2_d1_audit_h724/k999b_out.txt",
+     "pattern": "-- B1: Abhaengigkeitsmatrix \\(([0-9]+) Zeilen\\)"
+    },
+    "rel": "0",
+    "abs": "0"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op2_d1_audit_h724/Ergebnis_H724_D1_Audit.md": "b95601fa",
+    "notes/research/op2_d1_audit_h724/k999_d1_audit.py": "b95601fa",
+    "notes/research/op2_d1_audit_h724/k999_daten.json": "b95601fa",
+    "notes/research/op2_d1_audit_h724/k999_out.txt": "b95601fa",
+    "notes/research/op2_d1_audit_h724/k999b_daten.json": "b95601fa",
+    "notes/research/op2_d1_audit_h724/k999b_gegenprobe.py": "b95601fa",
+    "notes/research/op2_d1_audit_h724/k999b_out.txt": "b95601fa",
+    "notes/research/op2_d1_audit_h724/vergleich999_qam.json": "b95601fa",
+    "notes/research/op2_d1_audit_h724/Vorab_H724_D1_Audit.md": "85f885cd"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
