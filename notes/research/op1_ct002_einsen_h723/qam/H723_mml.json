@@ -1,0 +1,132 @@
+{
+ "id": "htest_h723",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H723",
+  "files": [
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/Ergebnis_H723_CT002_Einsen.md",
+    "role": "ergebnis",
+    "sha256": "767a1c22c424de57dd9a5ab56e6aa3226cd29222834efcb2d8fdb3926359cbe5"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998_ct002_einsen.py",
+    "role": "script",
+    "sha256": "751a1ff50bb8d243b132fe44a959e680cfeea9cc21d461bd7bb5aeedc73f7b3e"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998_daten.json",
+    "role": "output",
+    "sha256": "e88e4716e609fc3e0068c898cca401fea993ab328c8b77b927ef63046242c8d5"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998_out.txt",
+    "role": "output",
+    "sha256": "0f208afcdf6e227be3ab42be6ed3d789be5ef580c3f4e377477caa2c4e45681b"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "8b4af5af7c5653d7f80f2b6419cecc856b51db362513056971e289669a3ed34e"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "4dd2484c4d4332213f015aab87e260679b0a86a8efb1cdbd1139e0a80b2a40cd"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "dba3c3ad2d15553c79116d08578026883f82ac251b6e3fd4f02e01c2a1e78654"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/vergleich998.json",
+    "role": "output",
+    "sha256": "81b6d5e7008ea9797bf94f1760f57ae04e98fa60efa94348ae61d40a5b3d50ca"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/vergleich998_qam.json",
+    "role": "output",
+    "sha256": "6c24d99d751b408f30df45ece95b079a00f00192a9a4d780a63c5b0909004faf"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/Vorab_H723_CT002_Einsen.md",
+    "role": "vorab",
+    "sha256": "5217f359d5ce8b2e0870c2ea4373b5a70e1c9ad24a78a98f6b68914b43fdec23"
+   }
+  ],
+  "compare": [
+   {
+    "name": "Q_R_diff_unter_guard",
+    "main": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998_out.txt",
+     "pattern": "A_ws/l\\^2 \\(phi=1\\) = gM/2 ; diff = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998b_out.txt",
+     "pattern": "l\\^2\\(phi=1\\) = ([0-9.]+) \\(exakt 0"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "R_sektor_diff",
+    "main": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998_out.txt",
+     "pattern": "A/r\\^2 \\(theta = gamma_M\\) = gM/2 ; diff = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998b_out.txt",
+     "pattern": "gamma_M/2 = ([0-9.]+) \\(exakt 0"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "I1_a_dphi",
+    "main": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998_out.txt",
+     "pattern": "a\\) eine Lichtquerung: phi = [0-9.]+ -> A/l\\^2 = [0-9.]+ -> Delta_Phi = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998b_out.txt",
+     "pattern": "a\\) eine Lichtquerung: phi = [0-9.]+ -> Delta_Phi = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   },
+   {
+    "name": "I1_c_dphi",
+    "main": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998_out.txt",
+     "pattern": "c\\) hin und zurueck: phi = [0-9.]+ -> A/l\\^2 = [0-9.]+ -> Delta_Phi = ([0-9.]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_ct002_einsen_h723/k998b_out.txt",
+     "pattern": "c\\) hin und zurueck: phi = [0-9.]+ -> Delta_Phi = ([0-9.]+)"
+    },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_ct002_einsen_h723/Ergebnis_H723_CT002_Einsen.md": null,
+    "notes/research/op1_ct002_einsen_h723/k998_ct002_einsen.py": null,
+    "notes/research/op1_ct002_einsen_h723/k998_daten.json": null,
+    "notes/research/op1_ct002_einsen_h723/k998_out.txt": null,
+    "notes/research/op1_ct002_einsen_h723/k998b_daten.json": null,
+    "notes/research/op1_ct002_einsen_h723/k998b_gegenprobe.py": null,
+    "notes/research/op1_ct002_einsen_h723/k998b_out.txt": null,
+    "notes/research/op1_ct002_einsen_h723/vergleich998.json": null,
+    "notes/research/op1_ct002_einsen_h723/vergleich998_qam.json": null,
+    "notes/research/op1_ct002_einsen_h723/Vorab_H723_CT002_Einsen.md": "96717faf"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  }
+ }
+}

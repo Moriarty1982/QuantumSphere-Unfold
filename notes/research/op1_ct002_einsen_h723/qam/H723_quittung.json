@@ -1,0 +1,175 @@
+{
+ "schema": "qsc-framework-interface/2",
+ "hash_algorithm": "sha512",
+ "scope": {
+  "description": "Conceptual QAM/MML/MMA interface; declared assumptions only.",
+  "regime": "local"
+ },
+ "context_hash": "8609480c4001676ed60f5669f85b921d097a38505b482453be43a2dfef58768bd968e749a464a723dea2d81443400f14162c52a708d283d619907f3b9f2d7c00",
+ "request_hash": "68098dde55cd42ab7a4ba1d0d679366e70b3ab2b2b400b5e08530cf74ddd3f2d7acf533dcc8b755536173d09a229143be73b1350c271b6e3b002818e185d1790",
+ "mma_status": "continue",
+ "errors": [],
+ "obligations": [],
+ "declared_guards": {},
+ "result": {
+  "recipe": "htest.check",
+  "test": "H723",
+  "files": [
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/Ergebnis_H723_CT002_Einsen.md",
+    "role": "ergebnis",
+    "sha256": "767a1c22c424de57dd9a5ab56e6aa3226cd29222834efcb2d8fdb3926359cbe5",
+    "found": "767a1c22c424de57dd9a5ab56e6aa3226cd29222834efcb2d8fdb3926359cbe5"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998_ct002_einsen.py",
+    "role": "script",
+    "sha256": "751a1ff50bb8d243b132fe44a959e680cfeea9cc21d461bd7bb5aeedc73f7b3e",
+    "found": "751a1ff50bb8d243b132fe44a959e680cfeea9cc21d461bd7bb5aeedc73f7b3e"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998_daten.json",
+    "role": "output",
+    "sha256": "e88e4716e609fc3e0068c898cca401fea993ab328c8b77b927ef63046242c8d5",
+    "found": "e88e4716e609fc3e0068c898cca401fea993ab328c8b77b927ef63046242c8d5"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998_out.txt",
+    "role": "output",
+    "sha256": "0f208afcdf6e227be3ab42be6ed3d789be5ef580c3f4e377477caa2c4e45681b",
+    "found": "0f208afcdf6e227be3ab42be6ed3d789be5ef580c3f4e377477caa2c4e45681b"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "8b4af5af7c5653d7f80f2b6419cecc856b51db362513056971e289669a3ed34e",
+    "found": "8b4af5af7c5653d7f80f2b6419cecc856b51db362513056971e289669a3ed34e"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "4dd2484c4d4332213f015aab87e260679b0a86a8efb1cdbd1139e0a80b2a40cd",
+    "found": "4dd2484c4d4332213f015aab87e260679b0a86a8efb1cdbd1139e0a80b2a40cd"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/k998b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "dba3c3ad2d15553c79116d08578026883f82ac251b6e3fd4f02e01c2a1e78654",
+    "found": "dba3c3ad2d15553c79116d08578026883f82ac251b6e3fd4f02e01c2a1e78654"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/vergleich998.json",
+    "role": "output",
+    "sha256": "81b6d5e7008ea9797bf94f1760f57ae04e98fa60efa94348ae61d40a5b3d50ca",
+    "found": "81b6d5e7008ea9797bf94f1760f57ae04e98fa60efa94348ae61d40a5b3d50ca"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/vergleich998_qam.json",
+    "role": "output",
+    "sha256": "6c24d99d751b408f30df45ece95b079a00f00192a9a4d780a63c5b0909004faf",
+    "found": "6c24d99d751b408f30df45ece95b079a00f00192a9a4d780a63c5b0909004faf"
+   },
+   {
+    "path": "notes/research/op1_ct002_einsen_h723/Vorab_H723_CT002_Einsen.md",
+    "role": "vorab",
+    "sha256": "5217f359d5ce8b2e0870c2ea4373b5a70e1c9ad24a78a98f6b68914b43fdec23",
+    "found": "5217f359d5ce8b2e0870c2ea4373b5a70e1c9ad24a78a98f6b68914b43fdec23"
+   }
+  ],
+  "verdict": {
+   "line": "Urteil: trägt teilweise — H723a: Q ⇒ R exakt, aber nur unter der I1-Guard-Annahme κ = φ (offener Guard, keine bewährte Prämisse); R ↔ Sektorformel ist CT-001-bekannt; C liefert die Dichte ½ nur mit zusätzlicher Verteilungsannahme; C, Q, R nicht auf eine primitive Eins zurückführbar. H723b: Negativbefund (T11 ohne Stufenleiter, QAM-Shift konservative Reindizierung). Gesamt: CT-002 bleibt placeholder, jetzt präzise verortet.",
+   "class": "trägt teilweise"
+  },
+  "blindness": {
+   "note": "notes/research/op1_ct002_einsen_h723/Ergebnis_H723_CT002_Einsen.md",
+   "blind": "partial",
+   "not_blind": [
+    "Zahlen und Richtung aus CT-001/I1-Brücke/H719/H722 bekannt (κ = 0",
+    "99964 ± 0",
+    "00016 rad = 2",
+    "3σ neben 1 rad; κ = 6φ/γ_Z = 0",
+    "9997098769",
+    "2",
+    "25σ/6",
+    "89σ je nach σ; I1-Tabelle mit +2",
+    "2σ); neuer Anteil = Verknüpfungsprüfung der drei Einsen Q/R/C und die kleinste-Anregung-Prüfung T11/QAM-Shift",
+    "beide als Suchrichtung vorab festgelegt (Vorab 96717faf)"
+   ]
+  },
+  "cross_check": "values compared",
+  "comparisons": [
+   {
+    "name": "Q_R_diff_unter_guard",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0",
+    "cross": "0.0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "R_sektor_diff",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0",
+    "cross": "0.0",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "I1_a_dphi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.1187665",
+    "cross": "0.1187665",
+    "difference": "0",
+    "agree": true
+   },
+   {
+    "name": "I1_c_dphi",
+    "rel": "1.001E-9",
+    "abs": "1.001E-12",
+    "main": "0.2375330",
+    "cross": "0.237533",
+    "difference": "0",
+    "agree": true
+   }
+  ],
+  "git_declared": {
+   "first_commits": {
+    "notes/research/op1_ct002_einsen_h723/Ergebnis_H723_CT002_Einsen.md": null,
+    "notes/research/op1_ct002_einsen_h723/k998_ct002_einsen.py": null,
+    "notes/research/op1_ct002_einsen_h723/k998_daten.json": null,
+    "notes/research/op1_ct002_einsen_h723/k998_out.txt": null,
+    "notes/research/op1_ct002_einsen_h723/k998b_daten.json": null,
+    "notes/research/op1_ct002_einsen_h723/k998b_gegenprobe.py": null,
+    "notes/research/op1_ct002_einsen_h723/k998b_out.txt": null,
+    "notes/research/op1_ct002_einsen_h723/vergleich998.json": null,
+    "notes/research/op1_ct002_einsen_h723/vergleich998_qam.json": null,
+    "notes/research/op1_ct002_einsen_h723/Vorab_H723_CT002_Einsen.md": "96717faf"
+   },
+   "vorab_before_computation": null,
+   "note": "some files are not committed yet; order not determined"
+  },
+  "honest_limit": "bookkeeping only: files hashed, declared numbers of main computation and cross-check agree, note carries blindness header and verdict; physics, Vorab criterion and the order 'Vorab before computation' are not checked here; no open problem is closed"
+ },
+ "state_changed": false,
+ "closure_proved": false,
+ "mathematical_relations_proved": false,
+ "implementation_hash": "987c65fa8ff0a8c513da87e9413cce8c7854def7ac654000429dfb1e6c1cafb394c44af94c628259c249e4459f1821d7124b686f574709afde818f04ed64378d",
+ "tensor_adapter_hash": "92cd0da729ba099e9563c1be357179882a29ac83fb580fe7b4d7fc206ba00b7aad051e8f26b4ad1c3e2e72108f1a693cb64453b39881e4ea119fe2427016dd3c",
+ "source_hashes": {
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/02_store_array_and_pre_v4_readouts.tex": "4d3d8e4b1dba828fb425ef92979f4e4441fcd567cf4822846173d1eb253c0c216e3f632399b77a6051006668a4bed841d480e08d18574c286e397d792a755bbe",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/03_two_sided_tensor_masks_and_freeze.tex": "db6ca300d474bb66ffbff8ecbd25295f39b6a3989cd54a693a712383a3f2165de2c96c9039d1ec3060c4ce636281982dff7072e65df31a169f3451b85d340b5d",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/05_qam_tensor_admissibility_translation.tex": "c11a2dd5cc946e9aea382ea45e1228a87dae6d4f93dfd5f353d6fff694d9f0d0f07a27b5e355d294aa6c6735efd3cf6b5519786a6402f4243449946db0a04606",
+  "sources/parts/01_qam_mml_mma_pre_v4_infrastructure/04_qam_predicates_transport_shell.tex": "50833bde89455da328c78ded67679f5146156fe0a154f7a5a8eb0fa5a7e91f8e45e66c5745eebeef455bf5441127ae3654d50410ce25fa2202995a253c7a867a"
+ },
+ "source_binding": {
+  "mode": "repository_source_files",
+  "source_text_available": true
+ },
+ "adapter_hash": "07f747431d38f72ce071a23955290a3e33e6f6d29eee63cc3e156da29064057ab1b5082f14fe6f844eecd119b81bfa545f64042f08e72f3000d4721bcad82248",
+ "recipe_hash": "c7432036c1ba912f346a3a91bbbc81ef95a0214c8adffb59b6a140a8bb980d1418f8f1386c40f089e30f67ab6809b0f9ef6f0387848982f7271317dc59cf951f",
+ "set_premises": [],
+ "receipt_hash": "ca5cd655556911814dc593b83b4036c4c4db4bde9696e9b62f985ad9176d17de13f4ffefc87ef507a75148f161839c1b745b3f00333c27d1bab9d957f7e6e1ac"
+}
