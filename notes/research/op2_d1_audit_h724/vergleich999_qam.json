@@ -1,0 +1,158 @@
+[
+ {
+  "name": "odd_fraction",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"odd_fracs\":\\s*\\[\\s*([0-9.]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"odd_fracs\":\\s*\\[\\s*([0-9.]+)"
+  },
+  "rel": "0",
+  "abs": "1e-12"
+ },
+ {
+  "name": "comm_DJ",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"comm_DJ_max\":\\s*([0-9.eE+-]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"commJD\":\\s*([0-9.eE+-]+)"
+  },
+  "rel": "0",
+  "abs": "1e-12"
+ },
+ {
+  "name": "projector_identity",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"projector_max\":\\s*([0-9.eE+-]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"projADA\":\\s*([0-9.eE+-]+)"
+  },
+  "rel": "0",
+  "abs": "1e-12"
+ },
+ {
+  "name": "comm_Dm",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"comm_Dm_max\":\\s*([0-9.eE+-]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"commDm\":\\s*([0-9.eE+-]+)"
+  },
+  "rel": "0",
+  "abs": "1e-12"
+ },
+ {
+  "name": "D2_residual",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"D2_max\":\\s*([0-9.eE+-]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"DK\":\\s*([0-9.eE+-]+)"
+  },
+  "rel": "1e-10",
+  "abs": "1e-10"
+ },
+ {
+  "name": "directional_rank_K",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"directional_ranks\":\\s*\\[\\s*([0-9]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"ranksK_richtung\":\\s*\\[\\s*([0-9]+)"
+  },
+  "rel": "0",
+  "abs": "0"
+ },
+ {
+  "name": "pure_e8_rank_K",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"pure_e8_rank_K\":\\s*([0-9]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"ranksK_reine8\":\\s*\\[\\s*([0-9]+)"
+  },
+  "rel": "0",
+  "abs": "0"
+ },
+ {
+  "name": "charge_half",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"charge_values\":\\s*\\[\\s*([0-9.]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"ladung_hm\":\\s*\\[\\s*([0-9.]+)"
+  },
+  "rel": "0",
+  "abs": "1e-12"
+ },
+ {
+  "name": "holonomy_residual",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"holonomy_error\":\\s*([0-9.eE+-]+)"
+  },
+  "cross": {
+   "path": "k999b_daten.json",
+   "pattern": "\"s2pi_hm\":\\s*([0-9.eE+-]+)"
+  },
+  "rel": "1e-12",
+  "abs": "1e-12"
+ },
+ {
+  "name": "beta_minus_offset",
+  "main": {
+   "path": "k999_daten.json",
+   "pattern": "\"beta_minus_offset\":\\s*([0-9.eE+-]+)"
+  },
+  "cross": {
+   "path": "k999b_out.txt",
+   "pattern": "beta_sym-1/2 = ([0-9.]+)"
+  },
+  "rel": "0",
+  "abs": "1e-12"
+ },
+ {
+  "name": "native_pi_definitions",
+  "main": {
+   "path": "k999_out.txt",
+   "pattern": "native_pi_definitions = ([0-9]+)"
+  },
+  "cross": {
+   "path": "k999b_out.txt",
+   "pattern": "native Pi_n-Definitionskandidaten \\(fester Satz\\):\\s*([0-9]+)"
+  },
+  "rel": "0",
+  "abs": "0"
+ },
+ {
+  "name": "matrix_rows",
+  "main": {
+   "path": "k999_out.txt",
+   "pattern": "matrix_rows = ([0-9]+)"
+  },
+  "cross": {
+   "path": "k999b_out.txt",
+   "pattern": "-- B1: Abhaengigkeitsmatrix \\(([0-9]+) Zeilen\\)"
+  },
+  "rel": "0",
+  "abs": "0"
+ }
+]

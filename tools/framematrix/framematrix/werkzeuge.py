@@ -151,6 +151,11 @@ registriere(Werkzeug("mischungswinkel", "Mischungswinkel (PMNS)", "R", {"Mischun
 registriere(Werkzeug("kopplungen", "Kopplungen (γ_BI …)", "R", {"γ": "zeit_z1"}, "Lesart (Z1), OP1 offen"))
 registriere(Werkzeug("feldenergie_eb", "Feldenergie, E/B-Anteile", "R",
                      {"E²−B²": "skalar", "E·B": "skalar", "u": "feldenergie"}, "belegt", belege=("H296", "H297")))
+registriere(Werkzeug("op2_graduierung_kompression", "OP2-Graduierung/Kompression", "M",
+                     {"Spektralversatz": "skalar", "Ladung H₋": "skalar"}, "offen",
+                     belege=("H724", "H270", "H676"),
+                     offen=("sektorerhaltendes D₋ oder separates ungerades 𝒟", "D3/D4/GOE"),
+                     hinweis="H724-Hilfsrechnung reine Hilbertraum-Algebra ohne Frame-Wechsel; Heimat M nur für eine etwaige physikalische Spektralauslesung; alte D1-Kette nicht tragfähig; nativer Versatz 1/2 statt β_sym"))
 # --- Kosmologie -------------------------------------------------------------
 registriere(Werkzeug("frw", "FRW, H(t), Ω_i", "R", {"Krümmungsskalar": "skalar", "H": "rate"}, "offen",
                      offen=("CMB-Ruhesystem = R oder M?",)))

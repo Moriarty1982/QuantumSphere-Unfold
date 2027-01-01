@@ -1,0 +1,75 @@
+\section*{v5-r238 Source-Only: OP2 D1 audit --- sector preservation is not anticommutation, the old D1--D4/T1--T4 closure chain is unsupported, and the native compression survives only in corrected form (H724)}
+\addcontentsline{toc}{section}{v5-r238 Source-Only: OP2 D1 audit and corrected native compression (H724)}
+\label{sec:v5-r238-op2-d1-audit}
+
+\paragraph{Purpose.}
+The old OP2 mathematics source defines $D_{-}$ by $D_{-}J=-JD_{-}$ and at the same time says that it
+preserves the $J$-antisymmetric sector; the following remark claims that sector preservation implies
+anticommutation. Round r79 had already noticed this wording mismatch, and H270/H274/H676/H684/H689
+contain native counterevidence and partial compression results, but no later formal correction of the old
+D1--D4/T1--T4 chain was found in the audited later sources. The current standalone physics text lists OP2
+as open. This round therefore audits a fixed source set: the old definitions D1--D4, the claims T1--T4,
+\texttt{cor:op2-status}, the GOE proposition and the native reference notes. It does not rewrite historical
+v470 files or old rounds, and it does not change the active main text.
+
+\paragraph{Test H724 / v5-r238.1 (k999; folder \texttt{notes/research/op2\_d1\_audit\_h724/}; advance note
+commit 85f885cdb2aa60be6acadfd0b0279e1ca38e6fd6, pushed before the computation; not blind; comparison
+\texttt{vergleich999\_qam.json} with 12 comparisons).}
+The main script k999 uses a Fano-table implementation, symbolic Sympy block calculations and a normalizing
+quote parser. The independent cross-check k999b uses a separate recursive Cayley--Dickson/tuple integer
+implementation and a line-based label/proof parser, with seeds 724 and 725. The Wolfram Engine reported
+\texttt{not\_activated}; no activation or secret change was performed, and the independent implementation is
+the cross-check. Controls: the symbolic grading identities are exact and 100 random block matrices have
+maximum structural residual $0$; the main quote inventory finds 21/21 required quotes and 9/9 matrix rows;
+the independent parser and algebra pass 93/93 checks; a repeated main run with the same seed gives
+byte-identical output files. For $D=[[A,B],[C,D]]$ and $J=\mathrm{diag}(I,-I)$,
+$[D,J]=[[0,-2B],[2C,0]]$ and $\{D,J\}=[[2A,0],[0,-2D]]$. Hence $[D,J]=0$ iff $B=C=0$ (both eigenspaces
+are preserved), whereas $\{D,J\}=0$ iff $A=D=0$ (a purely off-diagonal/odd operator). One-sided preservation
+is separate: $H_{-}$ preservation iff $B=0$, and $H_{+}$ preservation iff $C=0$. On $H_{-}$, $J=-I$, so
+$[X,-I]=0$ and $\{X,-I\}=-2X$; a nonzero sector-preserving operator cannot satisfy the old anticommutation
+condition. Moreover $-I$ is linear, not antiunitary; the explicit $\alpha=i$ counterexample has error
+measure $2.0$.
+
+Native controls in both implementations: the odd share of $L_{0}$ is $7/32=0.21875$, so $[J,L_{0}]\neq0$
+and the old restriction $L_{0}|H_{-}$ is not natively well-defined. For the compression
+$D_{-}=AL_{0}A$, the commutator $[J,D_{\rm full}]$, the projector identity and $[D_{-},J|H_{-}]$ vanish in
+both implementations, while the old anticommutator is nonzero (main fixed value $1.6$; independent generic
+values above $10^{-6}$). The corrected square is $D_{-}^{2}=AL_{0}^{2}A-K$ with
+$K=AL_{0}CL_{0}A$; on $H_{-}$ this is $|k|^{2}I_{14}-K$. The D2 residuals are
+$3.5527136788\cdot10^{-15}$ (main) and $7.1054273576\cdot10^{-15}$ (cross-check), both below $10^{-10}$;
+$\mathrm{rank}\,K=2$ for directional momentum and $0$ for pure $e_{8}$ momentum. The charge on $H_{-}$ is
+$1/2$, the holonomy residual is $2.2204460493\cdot10^{-16}$, the full $S(2\pi)+I$ residual is
+$7.5495165675\cdot10^{-15}$, and $\beta_{\rm sym}-1/2=0.049405641$. The bounded source search finds no
+native $\Pi_{n}$ definition and no native GOE statistics; the single native $\Pi$ occurrence is the negative
+H270 statement ``no native counterpart''. This is reported as ``not registered in the audited source set'',
+not as universal absence. Verdict: \textbf{carries as an audit} --- A1--A3, B1--B3 and C1--C4 meet the
+advance criteria. This is not a physical derivation and not an OP2 closure.
+
+\paragraph{Consequences.}
+The old closure chain is not supported. T1/T2 rely on $[J,L_{0}]=0$ and the invalid restriction; D3/T4 rely
+on withdrawn Riemann input and the open \texttt{thm:unitary-equiv}; D4 lacks a registered native $\Pi_{n}$;
+T3/GOE relies on the false antiunitarity of $-I$ and has no native GOE statistics. Accordingly
+\texttt{cor:op2-status} (``OP2 closed except T4'') is not adopted. What remains natively is a corrected
+partial statement: $D_{-}:H_{-}\to H_{-}$ is sector-preserving, equivalently $[D_{-},J|H_{-}]=0$; if an odd
+operator on $H_{+}\oplus H_{-}$ is intended, it must be defined as a separate off-diagonal object
+$\mathcal{D}$ with $\{\mathcal{D},J\}=0$. D2 must use $D_{-}^{2}=AL_{0}^{2}A-K$, not $L_{0}|H_{-}$. The
+native offset remains $1/2$, not $\beta_{\rm sym}$; no GOE assignment follows without valid antiunitarity
+and statistics; $S(\theta)$ covariance is a separate statement, not old D4. The append-only correction
+proposal marks the old T1--T4/cor closure claims as unsupported and keeps OP2 open. Changing the active main
+text is a separate author decision. The seed list is unchanged (6 numbers, 1 bit, 8 settings --- no entry
+falls); register v5.16.0 and CT-001/CT-002 are unchanged. Not blind (the D1 mismatch was already noted in
+r79 and H270/H274/H676/H684/H689 were known; fixed audit criteria and independent reproduction serve as
+controls); no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no guard is changed; H102 remains
+refuted/frozen under H694; nothing is published.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, independent cross-check, verdicts and
+bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles
+stay at their published state of 31.12.2026 (preprint 0.17.0, One Object Three Frames 1.14.0, QAM 1.11.0).
+Nothing is published by this round. The final QAM receipt for H724 is stored in
+\texttt{notes/research/op2\_d1\_audit\_h724/qam/} (status continue, receipt 4fe3b459ac1b31df, record
+4B8DAD17; 9 files, 12/12 comparisons agree, \texttt{vorab\_before\_computation: true}). Next free numbers:
+H725, k1000, v5-r239.

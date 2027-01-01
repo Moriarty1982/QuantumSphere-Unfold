@@ -1,0 +1,159 @@
+====================================================================================================
+k999b GEGENPROBE H724 — eigene rekursive CD-Multiplikation + zeilenbasierter Quellparser
+Repo: aus Skriptpfad relativ aufgelöst
+Vorab: Vorab_H724_D1_Audit.md @ 85f885cdb2aa60be6acadfd0b0279e1ca38e6fd6; Seeds: primaer=724, kontrolle=725
+====================================================================================================
+
+== Teil 0: Selbsttest der eigenen CD-Multiplikation (exakt, ganzzahlig) ==
+  [PASS] CD/e_i^2 = -e0 (i=1..15, exakt): wert=True bool True  (Strukturkonstanten-Tensor)
+  [PASS] CD/e_i e_j = -e_j e_i (1<=i<j<=15, exakt): wert=True bool True
+  [PASS] CD/Flexibilitaet x(yx)=(xy)x (exakt, Fixtures): wert=True bool True
+  [PASS] CD/conj(xy)=conj(y)conj(x) (exakt, Fixtures): wert=True bool True
+  [PASS] CD/e8^2 = -e0 (exakt): wert=True bool True
+  [PASS] CD/Tensor vs. direkte Rekursion (50 Zufallspaare, exakt): wert=0 exakt0 0
+  [PASS] CD/J=-L(e8)R(e8) exakt diagonal (+1 auf {0,8}, -1 sonst, ganzzahlig): wert=True bool True
+
+== Teil A1: Block-Grading-Lemma D=[[A,B],[C,D]], J=diag(I,-I) ==
+  [PASS] A1/symbolisch: [D,J]=[[0,-2B],[2C,0]] (Rest exakt 0): wert=0 exakt0 0
+  [PASS] A1/symbolisch: {D,J}=[[2A,0],[0,-2D]] (Rest exakt 0): wert=0 exakt0 0
+  [PASS] A1/symbolisch: [D,J]=0 Nullraum-Dim = p^2+q^2 (B=C=0, A/D frei): wert=13 == 13  (Support nur A/D: True)
+  [PASS] A1/symbolisch: [D,J]=0 nur mit B=C=0 (Support-Check): wert=True bool True
+  [PASS] A1/symbolisch: {D,J}=0 Nullraum-Dim = 2pq (A=D=0, B/C frei): wert=12 == 12  (Support nur B/C: True)
+  [PASS] A1/symbolisch: {D,J}=0 nur mit A=D=0 (Support-Check): wert=True bool True
+  [PASS] A1/symbolisch: Sektorerhalt H- allein erzwingt B=0 (C frei): wert=True bool True  (Nullraum-Dim=19 (erwartet 19))
+  [PASS] A1/numerisch[primaer seed=724]: Struktur-Residuum <1e-12: wert=0.0 < 1e-12  (200 Faelle inkl. strukturierter)
+  [PASS] A1/numerisch[primaer]: Klassifikation konkordant ([D,J]=0<=>B=C=0; {D,J}=0<=>A=D=0; Sektorerhalt H-<=>B=0; H+<=>C=0): wert=True bool True
+  [PASS] A1/numerisch[kontrolle seed=725]: Struktur-Residuum <1e-12: wert=0.0 < 1e-12  (200 Faelle inkl. strukturierter)
+  [PASS] A1/numerisch[kontrolle]: Klassifikation konkordant ([D,J]=0<=>B=C=0; {D,J}=0<=>A=D=0; Sektorerhalt H-<=>B=0; H+<=>C=0): wert=True bool True
+
+== Teil A2: J=-I auf H-; Sektorerhalt != Anticommutation ==
+  [PASS] A2/symbolisch: [X,-I]=0 identisch (Rest exakt 0): wert=0 exakt0 0  (jeder Operator auf H- kommutiert mit J|H-=-I)
+  [PASS] A2/symbolisch: {X,-I}=-2X exakt (Rest exakt 0): wert=0 exakt0 0
+  [PASS] A2/symbolisch: {X,-I}=0 Nullraum-Dim=0 (also X=0): wert=0 == 0  (ein von null verschiedener Operator auf H- kann die alte D1-Anticommutation nicht erfuellen)
+
+== Teil A3/B: zeilenbasierter Quellparser ==
+-- A3 Zitatinventar (Pflicht: alte D1-Definition, Remark, Existenzbeweisstelle, native r79-Bemerkung) --
+  A3-D1-Definition: KB-Q01 tags=['sektorerhaltend', 'anticommutierend_offdiagonal']
+  A3-D1-Remark: KB-Q02 tags=['sektorerhaltend', 'anticommutierend_offdiagonal']
+  A3-ExProof-Preservation: KB-Q03 tags=['sektorerhaltend', 'kommutierend']
+  A3-ExProof-D1: KB-Q04 tags=['kommutierend', 'anticommutierend_offdiagonal']
+  A3-r79-README: KB-Q05 tags=['sektorerhaltend', 'kommutierend', 'anticommutierend_offdiagonal']
+  A3-r79-Rundentext: KB-Q06 tags=['sektorerhaltend', 'kommutierend', 'anticommutierend_offdiagonal']
+  [PASS] A3/Pflicht-Zitate vollstaendig mit eindeutigen IDs: wert=True bool True  ({'A3-D1-Definition': 'KB-Q01', 'A3-D1-Remark': 'KB-Q02', 'A3-ExProof-Preservation': 'KB-Q03', 'A3-ExProof-D1': 'KB-Q04', 'A3-r79-README': 'KB-Q05', 'A3-r79-Rundentext': 'KB-Q06'})
+  [PASS] A3/keine stille Gleichsetzung der drei Begriffe (distinkte Tags, Mischungen geflaggt): wert=True bool True  (Mischungen im Quelltext (sichtbar geflaggt): ['KB-Q01', 'KB-Q02', 'KB-Q03', 'KB-Q04', 'KB-Q05', 'KB-Q06'])
+  Befund: alte D1-Definition mischt 'sektorerhaltend'+'anticommutierend' im Quelltext: True — durch A1/A2 (symbolisch exakt/numerisch <1e-12) widerlegt.
+
+-- B1: Abhaengigkeitsmatrix (9 Zeilen) --
+  Zeile D1: alt-Quotes=4 nativ-Quotes=3 deps-direkt=['dep_jl0_commutiert', 'dep_restriktion_L0_Hminus'] closure_claim=False
+  Zeile D2: alt-Quotes=2 nativ-Quotes=2 deps-direkt=['dep_restriktion_L0_Hminus'] closure_claim=False
+  Zeile D3: alt-Quotes=5 nativ-Quotes=2 deps-direkt=['dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen'] closure_claim=False
+  Zeile D4: alt-Quotes=2 nativ-Quotes=1 deps-direkt=['dep_restriktion_L0_Hminus', 'dep_pi_n_nicht_registriert'] closure_claim=False
+  Zeile T1: alt-Quotes=4 nativ-Quotes=2 deps-direkt=['dep_jl0_commutiert', 'dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen', 'dep_pi_n_nicht_registriert'] closure_claim=True
+  Zeile T2: alt-Quotes=4 nativ-Quotes=2 deps-direkt=['dep_jl0_commutiert', 'dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen'] closure_claim=True
+  Zeile T3: alt-Quotes=3 nativ-Quotes=1 deps-direkt=[] closure_claim=True
+  Zeile T4: alt-Quotes=3 nativ-Quotes=2 deps-direkt=['dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen'] closure_claim=False
+  Zeile cor:op2-status: alt-Quotes=1 nativ-Quotes=3 deps-direkt=[] closure_claim=True
+
+-- B2: Negativkontrolle (keine alte Closure-Behauptung als gedeckt) --
+  [PASS] B1/9/9 Zeilen mit Quote-IDs (alt und nativ) und getrennten Status: wert=True bool True  (Zeilen: ['D1', 'D2', 'D3', 'D4', 'T1', 'T2', 'T3', 'T4', 'cor:op2-status'])
+  [PASS] B2/keine alte Closure-Behauptung als gedeckt (Deps oder widerlegte Praemissen tragend, alt_status != gedeckt): wert=True bool True  ([{"zeile": "D1", "closure_claim": false, "deps_gesamt": ["dep_jl0_commutiert", "dep_restriktion_L0_Hminus"], "alt_status_nicht_gedeckt": true}, {"zeile": "D2", "closure_claim": false, "deps_gesamt": ["dep_restriktion_L0_Hminus"], "alt_status_nicht_gedeckt": true}, {"zeile": "D3", "closure_claim": false, "deps_gesamt": ["dep_restriktion_L0_Hminus", "dep_riemann_quelle", "dep_unitary_equiv_offen"], )
+  [PASS] B2/cor:op2-status nicht uebernommen (uebernommen=false): wert=True bool True  (geerbte Deps: ['dep_jl0_commutiert', 'dep_pi_n_nicht_registriert', 'dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen'])
+  [PASS] B2/cor:op2-status erbt alle fuenf verbotenen Deps: wert=True bool True  (['dep_jl0_commutiert', 'dep_pi_n_nicht_registriert', 'dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen'])
+
+-- B3: Trennung alte Beweisstaende / native Befunde --
+  [PASS] B3/T2: nativ in neuer Form gestützt, alter Beweis nicht rehabilitiert: wert=True bool True  (Flag rehabilitiert_alten_beweis=false)
+  [PASS] B3/D4: S(theta)-Kovarianz eigene Aussage, nicht als alte D4 umetikettiert: wert=True bool True  (Flag als_alte_D4_umetikettiert=false)
+  [PASS] B3/T3: fehlende native GOE-Statistik nicht als GOE-Beweis gelesen: wert=True bool True  (Flag goe_aus_fehlender_statistik=false)
+  [PASS] B3/alt_status und nativ_status in allen 9 Zeilen getrennt und nichtleer: wert=True bool True
+
+== Teil C: native Kompression D_-=A H A (Seed primaer/kontrolle) ==
+-- Primaerlauf (Seed 724) --
+  [PASS] C1/[primaer] Clifford {G_m,G_n}+2delta <1e-12: wert=np.float64(2.220446049250313e-16) < 1e-12
+  [PASS] C1/[primaer] Gamma reell antisymmetrisch <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[primaer] H(k) hermitesch <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[primaer] H(k)^2=|k|^2 I <1e-10: wert=np.float64(7.105427357601002e-15) < 1e-10
+  [PASS] C1/[primaer] J^2=I exakt (ganzzahlig): wert=True bool True
+  [PASS] C1/[primaer] Rang A=14, Rang C=2 (exakt aus Diagonal-J): wert=True bool True
+  [PASS] C1/[primaer] ungerader Anteil = 7/32 (<1e-12) — [J,L0]!=0 nativ: wert=True bool True  (Werte: [np.float64(0.21875), np.float64(0.21875), np.float64(0.21875), np.float64(0.21875)])
+  [PASS] C1/[primaer] ||[J,H(k)]|| > 1e-6 am generischen Impuls (Restriktionsroute existiert nicht): wert=np.float64(5.801925267379362) > 1e-06
+  [PASS] C1/[primaer] ||J D_full - D_full J|| < 1e-12 (korrigiertes D1: kommutiert): wert=0.0 < 1e-12
+  [PASS] C1/[primaer] ||A D_full A - D_full|| < 1e-12 (Projektoridentitaet): wert=0.0 < 1e-12
+  [PASS] C1/[primaer] ||J D_full + D_full|| < 1e-12 (Bild in H-; Eigenwertrelation): wert=0.0 < 1e-12
+  [PASS] C1/[primaer] D_- hermitesch auf H- <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[primaer] [D_-, J|H-=-I] = 0 <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[primaer] alte Anticommutation widerlegt: ||{D_-,J|H-}|| > 1e-6 (generisch): wert=np.float64(30.509645328505027) > 1e-06  (Wert=30.5096 (=2||D_-||))
+  [PASS] C1/[primaer] ambient: ||{D_full,J}|| > 1e-6 (generisch): wert=np.float64(30.509645328505027) > 1e-06  (Wert=30.5096)
+  [PASS] C2/[primaer] ||D_-^2 - |k|^2 I + K|| < 1e-10 (K=A H C H A): wert=np.float64(7.105427357601002e-15) < 1e-10
+  [PASS] C2/[primaer] Rang K = 2 bei Richtungsanteil: wert=True bool True  (gefunden: [2])
+  [PASS] C2/[primaer] Sonderfall reiner e8-Impuls gesondert: Rang K = 0, K=0: wert=True bool True  (Rang: [0], |K|max=0.00e+00)
+  [PASS] C2/[primaer] K hermitesch <1e-12 (supplementaer): wert=0.0 < 1e-12
+  [PASS] C2/[primaer] Spektrum +/-|k| je 6-fach + +/-k8 (supplementaer, nicht Kriterium): wert=np.float64(5.773159728050814e-15) < 1e-08  (supplementaer)
+  [PASS] C3/[primaer] Ladung auf H- = 1/2 (|Im EW| Menge {0.5}, <1e-12): wert=True bool True  (gefunden: [0.5])
+  [PASS] C3/[primaer] Ladung auf Kern = 3/2: wert=True bool True  (gefunden: [1.5])
+  [PASS] C3/[primaer] S(2pi) = -I auf H- (<1e-12): wert=np.float64(2.220446049250313e-16) < 1e-12
+  [PASS] C3/[primaer] S(2pi) = -I auf ganz S (supplementaer, H274 E6): wert=np.float64(7.549516567451064e-15) < 1e-10  (supplementaer)
+  [PASS] C3/[primaer] Versatz bleibt 1/2 (gemessene Ladung auf H-, |versatz-1/2|<1e-12): wert=0.0 < 1e-12  (Moden e^{i(n+1/2)theta} aus Ladung 1/2 auf H-)
+  [PASS] C3/[primaer] Versatz != beta_sym (beta_sym-1/2 = 0.0494056410 > 0): wert=True bool True  (D3 bleibt fuer die native Kompression nicht erfüllt)
+  [PASS] C4/[primaer] S(theta)-Kovarianz D_-(th2)=S D_-(th1) S^T <1e-10 (eigene Aussage): wert=np.float64(1.1102230246251565e-16) < 1e-10
+-- Kontrolllauf (Seed 725) --
+  [PASS] C1/[kontrolle] Clifford {G_m,G_n}+2delta <1e-12: wert=np.float64(2.220446049250313e-16) < 1e-12
+  [PASS] C1/[kontrolle] Gamma reell antisymmetrisch <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[kontrolle] H(k) hermitesch <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[kontrolle] H(k)^2=|k|^2 I <1e-10: wert=np.float64(1.0658141036401503e-14) < 1e-10
+  [PASS] C1/[kontrolle] J^2=I exakt (ganzzahlig): wert=True bool True
+  [PASS] C1/[kontrolle] Rang A=14, Rang C=2 (exakt aus Diagonal-J): wert=True bool True
+  [PASS] C1/[kontrolle] ungerader Anteil = 7/32 (<1e-12) — [J,L0]!=0 nativ: wert=True bool True  (Werte: [np.float64(0.21875), np.float64(0.21875), np.float64(0.21875), np.float64(0.21875)])
+  [PASS] C1/[kontrolle] ||[J,H(k)]|| > 1e-6 am generischen Impuls (Restriktionsroute existiert nicht): wert=np.float64(5.945246024772911) > 1e-06
+  [PASS] C1/[kontrolle] ||J D_full - D_full J|| < 1e-12 (korrigiertes D1: kommutiert): wert=0.0 < 1e-12
+  [PASS] C1/[kontrolle] ||A D_full A - D_full|| < 1e-12 (Projektoridentitaet): wert=0.0 < 1e-12
+  [PASS] C1/[kontrolle] ||J D_full + D_full|| < 1e-12 (Bild in H-; Eigenwertrelation): wert=0.0 < 1e-12
+  [PASS] C1/[kontrolle] D_- hermitesch auf H- <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[kontrolle] [D_-, J|H-=-I] = 0 <1e-12: wert=0.0 < 1e-12
+  [PASS] C1/[kontrolle] alte Anticommutation widerlegt: ||{D_-,J|H-}|| > 1e-6 (generisch): wert=np.float64(30.748338014765398) > 1e-06  (Wert=30.7483 (=2||D_-||))
+  [PASS] C1/[kontrolle] ambient: ||{D_full,J}|| > 1e-6 (generisch): wert=np.float64(30.7483380147654) > 1e-06  (Wert=30.7483)
+  [PASS] C2/[kontrolle] ||D_-^2 - |k|^2 I + K|| < 1e-10 (K=A H C H A): wert=np.float64(1.0658141036401503e-14) < 1e-10
+  [PASS] C2/[kontrolle] Rang K = 2 bei Richtungsanteil: wert=True bool True  (gefunden: [2])
+  [PASS] C2/[kontrolle] Sonderfall reiner e8-Impuls gesondert: Rang K = 0, K=0: wert=True bool True  (Rang: [0], |K|max=0.00e+00)
+  [PASS] C2/[kontrolle] K hermitesch <1e-12 (supplementaer): wert=0.0 < 1e-12
+  [PASS] C2/[kontrolle] Spektrum +/-|k| je 6-fach + +/-k8 (supplementaer, nicht Kriterium): wert=np.float64(5.329070518200751e-15) < 1e-08  (supplementaer)
+  [PASS] C3/[kontrolle] Ladung auf H- = 1/2 (|Im EW| Menge {0.5}, <1e-12): wert=True bool True  (gefunden: [0.5])
+  [PASS] C3/[kontrolle] Ladung auf Kern = 3/2: wert=True bool True  (gefunden: [1.5])
+  [PASS] C3/[kontrolle] S(2pi) = -I auf H- (<1e-12): wert=np.float64(2.220446049250313e-16) < 1e-12
+  [PASS] C3/[kontrolle] S(2pi) = -I auf ganz S (supplementaer, H274 E6): wert=np.float64(7.549516567451064e-15) < 1e-10  (supplementaer)
+  [PASS] C3/[kontrolle] Versatz bleibt 1/2 (gemessene Ladung auf H-, |versatz-1/2|<1e-12): wert=0.0 < 1e-12  (Moden e^{i(n+1/2)theta} aus Ladung 1/2 auf H-)
+  [PASS] C3/[kontrolle] Versatz != beta_sym (beta_sym-1/2 = 0.0494056410 > 0): wert=True bool True  (D3 bleibt fuer die native Kompression nicht erfüllt)
+  [PASS] C4/[kontrolle] S(theta)-Kovarianz D_-(th2)=S D_-(th1) S^T <1e-10 (eigene Aussage): wert=np.float64(4.440892098500626e-16) < 1e-10
+  [PASS] A2/numerisch: [D_-,-I]=0 auf H- (<1e-12): wert=np.float64(0.0) < 1e-12
+  [PASS] A2/numerisch: ||{D_-,-I}||=2||D_-|| > 1e-6 (alte D1 auf H- unerfüllbar): wert=np.float64(21.12982943695771) > 1e-06  (Wert=21.1298)
+  [PASS] A2/numerisch: ambient J D_full = -D_full exakt (<1e-12) — Eigenwertrelation, nicht Anticommutation: wert=np.float64(0.0) < 1e-12
+  A2-Klassifikation der ambient Gleichung: eigenwertrelation_sektorerhalt (J D_full=-D_full: Bild in H-); als Operatoridentitaet auf H- ist {D_-,J|H-}=-2D_- != 0 — keine echte Anticommutation
+  [PASS] A3/symbolische Reste exakt 0 (A1/A2): wert=True bool True
+  [PASS] A3/numerische Reste <1e-12 (A1/A2): wert=0.0 < 1e-12  (max=0.00e+00)
+
+== Teil C4: begrenzte Pi_n-Quellensuche im festen Quellensatz ==
+  Suchumfang fester Quellensatz: 19 Dateien (.md/.tex); erweiterter Kontext (Vorwissen 5, gesondert): 3 Dateien
+  Pi_Treffer gesamt: 4 (alt:v470: 3, nativ: 1, kontext_vorwissen5: 0)
+    - nativ notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md:45 [(?i)kaskadenprojektion] - **(d4) in neuer form:** die kaskadenprojektionen des alten texts haben hier kein natives gegenstück; verträglich ist d
+    - alt:v470 sources/research/parts/v470/18_op1_op2_mathematics.tex:231 [\\Pi_?n\b] $[d_{-},\pi_n|_{\hplusminus}]=0$ for all $n$.
+    - alt:v470 sources/research/parts/v470/18_op1_op2_mathematics.tex:331 [\\Pi_?n\b] $l_0$ commutes with all cascade projections $\pi_n$ by construction
+    - alt:v470 sources/research/parts/v470/18_op1_op2_mathematics.tex:333 [\\Pi_?n\b] hence $[d_{-},\pi_n|_{\hplusminus}] = [l_0,\pi_n]|_{\hplusminus} = 0$.
+  native Pi_n-Definitionskandidaten (fester Satz): 0; im erweiterten Kontext: 0
+  GOE-Treffer nativ: 0; im erweiterten Kontext: 5 (alt:v470: 29)
+  [PASS] C4/native Pi_n-Definition im festen Quellensatz: 0 (begrenzte Suche): wert=True bool True  (Ergebnisphrase: 'im geprueften Quellensatz nicht registriert' — begrenzte Suche, keine Aussage ueber universelle Abwesenheit; native Treffer (Negative Aussagen ueber Pi_n): 1)
+  [PASS] C4/auch im erweiterten Kontext (Vorwissen 5) keine Pi_n-Definition: wert=True bool True  (Kontext-Treffer: 0 (gesondert markiert, nicht fester Q-Satz))
+  [PASS] C4/GOE-Statistik im nativen Quellensatz: 0 Treffer (T3/B3): wert=True bool True  (GOE-Treffer nur alt:v470/kontext; nativ: 0)
+
+== Wolfram-Probe (Vorab: nur wenn Engine laeuft) ==
+  Wolfram: nicht aktiviert/fehlerhaft (not_activated)
+  Folge (wie k951b/k959b/k964b): unabhängige Implementierung (rekursive CD + sympy exakt) als Gegenprobe ausgewiesen.
+
+== Urteil (nach den vorab festen Kriterien, programmatically aus den Checks) ==
+  A_ok=True B_ok=True C_ok=True
+  URTEIL: trägt (als Audit): A1–A3, B1–B3, C1–C4 erfüllt
+  (Das ist eine Audit-Aussage, keine physikalische Herleitung und kein OP2-Schluss;
+   OP1–OP5, C5, C6/T2 bleiben offen; nichts wird veröffentlicht; keine Guards geändert.)
+
+== Zusammenfassung ==
+Checks gesamt: 93, PASS: 93, FAIL: 0
+Urteil: trägt (als Audit): A1–A3, B1–B3, C1–C4 erfüllt
+Geschriebene Dateien: k999b_gegenprobe.py, k999b_out.txt, k999b_daten.json (nur diese).

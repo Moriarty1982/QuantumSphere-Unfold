@@ -1,0 +1,2601 @@
+{
+ "skript": "k999b_gegenprobe.py",
+ "zweck": "Unabhängige Gegenprobe k999b zu k999 (H724, OP2 D1-Audit) gemaess Vorab_H724_D1_Audit.md",
+ "vorab_commit": "85f885cdb2aa60be6acadfd0b0279e1ca38e6fd6",
+ "umgebung": {
+  "python": "3.12.10",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "sympy": "1.14.0",
+  "plattform": "Windows-11-10.0.26300-SP0",
+  "zeit_utc": "2027-01-01T02:24:57.863110+00:00",
+  "git_head_gelesen": "85f885cdb2aa60be6acadfd0b0279e1ca38e6fd6",
+  "vorab_commit": "85f885cdb2aa60be6acadfd0b0279e1ca38e6fd6",
+  "seeds": {
+   "primaer": 724,
+   "kontrolle": 725
+  },
+  "beta_sym_verwendet": 0.549405641
+ },
+ "wolfram": {
+  "versucht": true,
+  "status": "nicht aktiviert/fehlerhaft (not_activated)",
+  "pfad": "wolframscript.EXE",
+  "returncode": 4294967295,
+  "stdout": "",
+  "stderr": "Your Wolfram Engine installation is not activated or is experiencing a license-related problem.\n\nPlease run wolframscript with the -activate option, and then try\n your original wolframscript command again."
+ },
+ "implementierung": {
+  "algebra": "eigene rekursive Cayley-Dickson-Multiplikation auf Tupeln, exakte Ganzzahlarithmetik, Strukturkonstanten-Tensor; KEINE Fano-Tabelle",
+  "parser": "eigener zeilenbasierter Quellparser (label/env/proof-Tracking auf Rohzeilen, Quote-IDs mit Datei:Zeile)",
+  "verschieden_von": "k999 (Fano-Tabellenimplementierung + normalisierender Zitatparser des Hauptagenten)"
+ },
+ "checks": [
+  {
+   "teil": "CD",
+   "name": "e_i^2 = -e0 (i=1..15, exakt)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Strukturkonstanten-Tensor"
+  },
+  {
+   "teil": "CD",
+   "name": "e_i e_j = -e_j e_i (1<=i<j<=15, exakt)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "CD",
+   "name": "Flexibilitaet x(yx)=(xy)x (exakt, Fixtures)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "CD",
+   "name": "conj(xy)=conj(y)conj(x) (exakt, Fixtures)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "CD",
+   "name": "e8^2 = -e0 (exakt)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "CD",
+   "name": "Tensor vs. direkte Rekursion (50 Zufallspaare, exakt)",
+   "wert": 0,
+   "schwelle": 0,
+   "op": "exakt0",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "CD",
+   "name": "J=-L(e8)R(e8) exakt diagonal (+1 auf {0,8}, -1 sonst, ganzzahlig)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A1",
+   "name": "symbolisch: [D,J]=[[0,-2B],[2C,0]] (Rest exakt 0)",
+   "wert": 0,
+   "schwelle": 0,
+   "op": "exakt0",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A1",
+   "name": "symbolisch: {D,J}=[[2A,0],[0,-2D]] (Rest exakt 0)",
+   "wert": 0,
+   "schwelle": 0,
+   "op": "exakt0",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A1",
+   "name": "symbolisch: [D,J]=0 Nullraum-Dim = p^2+q^2 (B=C=0, A/D frei)",
+   "wert": 13,
+   "schwelle": 13,
+   "op": "==",
+   "pass": true,
+   "bemerkung": "Support nur A/D: True"
+  },
+  {
+   "teil": "A1",
+   "name": "symbolisch: [D,J]=0 nur mit B=C=0 (Support-Check)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A1",
+   "name": "symbolisch: {D,J}=0 Nullraum-Dim = 2pq (A=D=0, B/C frei)",
+   "wert": 12,
+   "schwelle": 12,
+   "op": "==",
+   "pass": true,
+   "bemerkung": "Support nur B/C: True"
+  },
+  {
+   "teil": "A1",
+   "name": "symbolisch: {D,J}=0 nur mit A=D=0 (Support-Check)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A1",
+   "name": "symbolisch: Sektorerhalt H- allein erzwingt B=0 (C frei)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Nullraum-Dim=19 (erwartet 19)"
+  },
+  {
+   "teil": "A1",
+   "name": "numerisch[primaer seed=724]: Struktur-Residuum <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "200 Faelle inkl. strukturierter"
+  },
+  {
+   "teil": "A1",
+   "name": "numerisch[primaer]: Klassifikation konkordant ([D,J]=0<=>B=C=0; {D,J}=0<=>A=D=0; Sektorerhalt H-<=>B=0; H+<=>C=0)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A1",
+   "name": "numerisch[kontrolle seed=725]: Struktur-Residuum <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "200 Faelle inkl. strukturierter"
+  },
+  {
+   "teil": "A1",
+   "name": "numerisch[kontrolle]: Klassifikation konkordant ([D,J]=0<=>B=C=0; {D,J}=0<=>A=D=0; Sektorerhalt H-<=>B=0; H+<=>C=0)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A2",
+   "name": "symbolisch: [X,-I]=0 identisch (Rest exakt 0)",
+   "wert": 0,
+   "schwelle": 0,
+   "op": "exakt0",
+   "pass": true,
+   "bemerkung": "jeder Operator auf H- kommutiert mit J|H-=-I"
+  },
+  {
+   "teil": "A2",
+   "name": "symbolisch: {X,-I}=-2X exakt (Rest exakt 0)",
+   "wert": 0,
+   "schwelle": 0,
+   "op": "exakt0",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A2",
+   "name": "symbolisch: {X,-I}=0 Nullraum-Dim=0 (also X=0)",
+   "wert": 0,
+   "schwelle": 0,
+   "op": "==",
+   "pass": true,
+   "bemerkung": "ein von null verschiedener Operator auf H- kann die alte D1-Anticommutation nicht erfuellen"
+  },
+  {
+   "teil": "A3",
+   "name": "Pflicht-Zitate vollstaendig mit eindeutigen IDs",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "{'A3-D1-Definition': 'KB-Q01', 'A3-D1-Remark': 'KB-Q02', 'A3-ExProof-Preservation': 'KB-Q03', 'A3-ExProof-D1': 'KB-Q04', 'A3-r79-README': 'KB-Q05', 'A3-r79-Rundentext': 'KB-Q06'}"
+  },
+  {
+   "teil": "A3",
+   "name": "keine stille Gleichsetzung der drei Begriffe (distinkte Tags, Mischungen geflaggt)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Mischungen im Quelltext (sichtbar geflaggt): ['KB-Q01', 'KB-Q02', 'KB-Q03', 'KB-Q04', 'KB-Q05', 'KB-Q06']"
+  },
+  {
+   "teil": "B1",
+   "name": "9/9 Zeilen mit Quote-IDs (alt und nativ) und getrennten Status",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Zeilen: ['D1', 'D2', 'D3', 'D4', 'T1', 'T2', 'T3', 'T4', 'cor:op2-status']"
+  },
+  {
+   "teil": "B2",
+   "name": "keine alte Closure-Behauptung als gedeckt (Deps oder widerlegte Praemissen tragend, alt_status != gedeckt)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "[{\"zeile\": \"D1\", \"closure_claim\": false, \"deps_gesamt\": [\"dep_jl0_commutiert\", \"dep_restriktion_L0_Hminus\"], \"alt_status_nicht_gedeckt\": true}, {\"zeile\": \"D2\", \"closure_claim\": false, \"deps_gesamt\": [\"dep_restriktion_L0_Hminus\"], \"alt_status_nicht_gedeckt\": true}, {\"zeile\": \"D3\", \"closure_claim\": false, \"deps_gesamt\": [\"dep_restriktion_L0_Hminus\", \"dep_riemann_quelle\", \"dep_unitary_equiv_offen\"], "
+  },
+  {
+   "teil": "B2",
+   "name": "cor:op2-status nicht uebernommen (uebernommen=false)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "geerbte Deps: ['dep_jl0_commutiert', 'dep_pi_n_nicht_registriert', 'dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen']"
+  },
+  {
+   "teil": "B2",
+   "name": "cor:op2-status erbt alle fuenf verbotenen Deps",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "['dep_jl0_commutiert', 'dep_pi_n_nicht_registriert', 'dep_restriktion_L0_Hminus', 'dep_riemann_quelle', 'dep_unitary_equiv_offen']"
+  },
+  {
+   "teil": "B3",
+   "name": "T2: nativ in neuer Form gestützt, alter Beweis nicht rehabilitiert",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Flag rehabilitiert_alten_beweis=false"
+  },
+  {
+   "teil": "B3",
+   "name": "D4: S(theta)-Kovarianz eigene Aussage, nicht als alte D4 umetikettiert",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Flag als_alte_D4_umetikettiert=false"
+  },
+  {
+   "teil": "B3",
+   "name": "T3: fehlende native GOE-Statistik nicht als GOE-Beweis gelesen",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Flag goe_aus_fehlender_statistik=false"
+  },
+  {
+   "teil": "B3",
+   "name": "alt_status und nativ_status in allen 9 Zeilen getrennt und nichtleer",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] Clifford {G_m,G_n}+2delta <1e-12",
+   "wert": 2.220446049250313e-16,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] Gamma reell antisymmetrisch <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] H(k) hermitesch <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] H(k)^2=|k|^2 I <1e-10",
+   "wert": 7.105427357601002e-15,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] J^2=I exakt (ganzzahlig)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] Rang A=14, Rang C=2 (exakt aus Diagonal-J)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] ungerader Anteil = 7/32 (<1e-12) — [J,L0]!=0 nativ",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Werte: [np.float64(0.21875), np.float64(0.21875), np.float64(0.21875), np.float64(0.21875)]"
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] ||[J,H(k)]|| > 1e-6 am generischen Impuls (Restriktionsroute existiert nicht)",
+   "wert": 5.801925267379362,
+   "schwelle": 1e-06,
+   "op": ">",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] ||J D_full - D_full J|| < 1e-12 (korrigiertes D1: kommutiert)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] ||A D_full A - D_full|| < 1e-12 (Projektoridentitaet)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] ||J D_full + D_full|| < 1e-12 (Bild in H-; Eigenwertrelation)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] D_- hermitesch auf H- <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] [D_-, J|H-=-I] = 0 <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] alte Anticommutation widerlegt: ||{D_-,J|H-}|| > 1e-6 (generisch)",
+   "wert": 30.509645328505027,
+   "schwelle": 1e-06,
+   "op": ">",
+   "pass": true,
+   "bemerkung": "Wert=30.5096 (=2||D_-||)"
+  },
+  {
+   "teil": "C1",
+   "name": "[primaer] ambient: ||{D_full,J}|| > 1e-6 (generisch)",
+   "wert": 30.509645328505027,
+   "schwelle": 1e-06,
+   "op": ">",
+   "pass": true,
+   "bemerkung": "Wert=30.5096"
+  },
+  {
+   "teil": "C2",
+   "name": "[primaer] ||D_-^2 - |k|^2 I + K|| < 1e-10 (K=A H C H A)",
+   "wert": 7.105427357601002e-15,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C2",
+   "name": "[primaer] Rang K = 2 bei Richtungsanteil",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "gefunden: [2]"
+  },
+  {
+   "teil": "C2",
+   "name": "[primaer] Sonderfall reiner e8-Impuls gesondert: Rang K = 0, K=0",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Rang: [0], |K|max=0.00e+00"
+  },
+  {
+   "teil": "C2",
+   "name": "[primaer] K hermitesch <1e-12 (supplementaer)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C2",
+   "name": "[primaer] Spektrum +/-|k| je 6-fach + +/-k8 (supplementaer, nicht Kriterium)",
+   "wert": 5.773159728050814e-15,
+   "schwelle": 1e-08,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "supplementaer"
+  },
+  {
+   "teil": "C3",
+   "name": "[primaer] Ladung auf H- = 1/2 (|Im EW| Menge {0.5}, <1e-12)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "gefunden: [0.5]"
+  },
+  {
+   "teil": "C3",
+   "name": "[primaer] Ladung auf Kern = 3/2",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "gefunden: [1.5]"
+  },
+  {
+   "teil": "C3",
+   "name": "[primaer] S(2pi) = -I auf H- (<1e-12)",
+   "wert": 2.220446049250313e-16,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C3",
+   "name": "[primaer] S(2pi) = -I auf ganz S (supplementaer, H274 E6)",
+   "wert": 7.549516567451064e-15,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "supplementaer"
+  },
+  {
+   "teil": "C3",
+   "name": "[primaer] Versatz bleibt 1/2 (gemessene Ladung auf H-, |versatz-1/2|<1e-12)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "Moden e^{i(n+1/2)theta} aus Ladung 1/2 auf H-"
+  },
+  {
+   "teil": "C3",
+   "name": "[primaer] Versatz != beta_sym (beta_sym-1/2 = 0.0494056410 > 0)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "D3 bleibt fuer die native Kompression nicht erfüllt"
+  },
+  {
+   "teil": "C4",
+   "name": "[primaer] S(theta)-Kovarianz D_-(th2)=S D_-(th1) S^T <1e-10 (eigene Aussage)",
+   "wert": 1.1102230246251565e-16,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] Clifford {G_m,G_n}+2delta <1e-12",
+   "wert": 2.220446049250313e-16,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] Gamma reell antisymmetrisch <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] H(k) hermitesch <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] H(k)^2=|k|^2 I <1e-10",
+   "wert": 1.0658141036401503e-14,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] J^2=I exakt (ganzzahlig)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] Rang A=14, Rang C=2 (exakt aus Diagonal-J)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] ungerader Anteil = 7/32 (<1e-12) — [J,L0]!=0 nativ",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Werte: [np.float64(0.21875), np.float64(0.21875), np.float64(0.21875), np.float64(0.21875)]"
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] ||[J,H(k)]|| > 1e-6 am generischen Impuls (Restriktionsroute existiert nicht)",
+   "wert": 5.945246024772911,
+   "schwelle": 1e-06,
+   "op": ">",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] ||J D_full - D_full J|| < 1e-12 (korrigiertes D1: kommutiert)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] ||A D_full A - D_full|| < 1e-12 (Projektoridentitaet)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] ||J D_full + D_full|| < 1e-12 (Bild in H-; Eigenwertrelation)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] D_- hermitesch auf H- <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] [D_-, J|H-=-I] = 0 <1e-12",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] alte Anticommutation widerlegt: ||{D_-,J|H-}|| > 1e-6 (generisch)",
+   "wert": 30.748338014765398,
+   "schwelle": 1e-06,
+   "op": ">",
+   "pass": true,
+   "bemerkung": "Wert=30.7483 (=2||D_-||)"
+  },
+  {
+   "teil": "C1",
+   "name": "[kontrolle] ambient: ||{D_full,J}|| > 1e-6 (generisch)",
+   "wert": 30.7483380147654,
+   "schwelle": 1e-06,
+   "op": ">",
+   "pass": true,
+   "bemerkung": "Wert=30.7483"
+  },
+  {
+   "teil": "C2",
+   "name": "[kontrolle] ||D_-^2 - |k|^2 I + K|| < 1e-10 (K=A H C H A)",
+   "wert": 1.0658141036401503e-14,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C2",
+   "name": "[kontrolle] Rang K = 2 bei Richtungsanteil",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "gefunden: [2]"
+  },
+  {
+   "teil": "C2",
+   "name": "[kontrolle] Sonderfall reiner e8-Impuls gesondert: Rang K = 0, K=0",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Rang: [0], |K|max=0.00e+00"
+  },
+  {
+   "teil": "C2",
+   "name": "[kontrolle] K hermitesch <1e-12 (supplementaer)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C2",
+   "name": "[kontrolle] Spektrum +/-|k| je 6-fach + +/-k8 (supplementaer, nicht Kriterium)",
+   "wert": 5.329070518200751e-15,
+   "schwelle": 1e-08,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "supplementaer"
+  },
+  {
+   "teil": "C3",
+   "name": "[kontrolle] Ladung auf H- = 1/2 (|Im EW| Menge {0.5}, <1e-12)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "gefunden: [0.5]"
+  },
+  {
+   "teil": "C3",
+   "name": "[kontrolle] Ladung auf Kern = 3/2",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "gefunden: [1.5]"
+  },
+  {
+   "teil": "C3",
+   "name": "[kontrolle] S(2pi) = -I auf H- (<1e-12)",
+   "wert": 2.220446049250313e-16,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "C3",
+   "name": "[kontrolle] S(2pi) = -I auf ganz S (supplementaer, H274 E6)",
+   "wert": 7.549516567451064e-15,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "supplementaer"
+  },
+  {
+   "teil": "C3",
+   "name": "[kontrolle] Versatz bleibt 1/2 (gemessene Ladung auf H-, |versatz-1/2|<1e-12)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "Moden e^{i(n+1/2)theta} aus Ladung 1/2 auf H-"
+  },
+  {
+   "teil": "C3",
+   "name": "[kontrolle] Versatz != beta_sym (beta_sym-1/2 = 0.0494056410 > 0)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "D3 bleibt fuer die native Kompression nicht erfüllt"
+  },
+  {
+   "teil": "C4",
+   "name": "[kontrolle] S(theta)-Kovarianz D_-(th2)=S D_-(th1) S^T <1e-10 (eigene Aussage)",
+   "wert": 4.440892098500626e-16,
+   "schwelle": 1e-10,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A2",
+   "name": "numerisch: [D_-,-I]=0 auf H- (<1e-12)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A2",
+   "name": "numerisch: ||{D_-,-I}||=2||D_-|| > 1e-6 (alte D1 auf H- unerfüllbar)",
+   "wert": 21.12982943695771,
+   "schwelle": 1e-06,
+   "op": ">",
+   "pass": true,
+   "bemerkung": "Wert=21.1298"
+  },
+  {
+   "teil": "A2",
+   "name": "numerisch: ambient J D_full = -D_full exakt (<1e-12) — Eigenwertrelation, nicht Anticommutation",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A3",
+   "name": "symbolische Reste exakt 0 (A1/A2)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": ""
+  },
+  {
+   "teil": "A3",
+   "name": "numerische Reste <1e-12 (A1/A2)",
+   "wert": 0.0,
+   "schwelle": 1e-12,
+   "op": "<",
+   "pass": true,
+   "bemerkung": "max=0.00e+00"
+  },
+  {
+   "teil": "C4",
+   "name": "native Pi_n-Definition im festen Quellensatz: 0 (begrenzte Suche)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Ergebnisphrase: 'im geprueften Quellensatz nicht registriert' — begrenzte Suche, keine Aussage ueber universelle Abwesenheit; native Treffer (Negative Aussagen ueber Pi_n): 1"
+  },
+  {
+   "teil": "C4",
+   "name": "auch im erweiterten Kontext (Vorwissen 5) keine Pi_n-Definition",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "Kontext-Treffer: 0 (gesondert markiert, nicht fester Q-Satz)"
+  },
+  {
+   "teil": "C4",
+   "name": "GOE-Statistik im nativen Quellensatz: 0 Treffer (T3/B3)",
+   "wert": true,
+   "schwelle": true,
+   "op": "bool",
+   "pass": true,
+   "bemerkung": "GOE-Treffer nur alt:v470/kontext; nativ: 0"
+  }
+ ],
+ "zusammenfassung_checks": {
+  "gesamt": 93,
+  "pass": 93,
+  "fail": 0,
+  "failed": []
+ },
+ "A": {
+  "A1": "Block-Grading-Lemma symbolisch (sympy Nullraeume) + numerisch (Seeds 724/725)",
+  "A2_klassifikation_ambient_gleichung": "eigenwertrelation_sektorerhalt (J D_full=-D_full: Bild in H-); als Operatoridentitaet auf H- ist {D_-,J|H-}=-2D_- != 0 — keine echte Anticommutation",
+  "A2_numerisch": {
+   "comm_Dm_Jminus": 0.0,
+   "anti_Dm_Jminus_norm": 21.12982943695771,
+   "eigrel_J_Dfull_plus_Dfull": 0.0
+  },
+  "A3_zitatinventar": {
+   "A3-D1-Definition": "KB-Q01",
+   "A3-D1-Remark": "KB-Q02",
+   "A3-ExProof-Preservation": "KB-Q03",
+   "A3-ExProof-D1": "KB-Q04",
+   "A3-r79-README": "KB-Q05",
+   "A3-r79-Rundentext": "KB-Q06"
+  },
+  "A3_mischungen_im_quelltext": [
+   {
+    "id": "KB-Q01",
+    "tags": [
+     "sektorerhaltend",
+     "anticommutierend_offdiagonal"
+    ]
+   },
+   {
+    "id": "KB-Q02",
+    "tags": [
+     "sektorerhaltend",
+     "anticommutierend_offdiagonal"
+    ]
+   },
+   {
+    "id": "KB-Q03",
+    "tags": [
+     "sektorerhaltend",
+     "kommutierend"
+    ]
+   },
+   {
+    "id": "KB-Q04",
+    "tags": [
+     "kommutierend",
+     "anticommutierend_offdiagonal"
+    ]
+   },
+   {
+    "id": "KB-Q05",
+    "tags": [
+     "sektorerhaltend",
+     "kommutierend",
+     "anticommutierend_offdiagonal"
+    ]
+   },
+   {
+    "id": "KB-Q06",
+    "tags": [
+     "sektorerhaltend",
+     "kommutierend",
+     "anticommutierend_offdiagonal"
+    ]
+   }
+  ],
+  "A3_befund_alte_D1_mischt_begriffe": true
+ },
+ "B": {
+  "zeilen": [
+   {
+    "zeile": "D1",
+    "alte_praemisse": "def:dirac-op-Hplusminus (D1) verlangt woertlich D_-J=-JD_- und zugleich 'preserves the J-antisymmetric sector'; Remark: Sektorerhalt erzwinge Anticommutation; Existenzbeweis deutet (D1) ambient als J*D_-*iota = -iota*D_-.",
+    "alt_status": "nicht tragfähig — A1/A2: Sektorerhalt von H- ist Vertauschen mit J (auf H- ist J=-I), nicht Anticommutation; die ambient Gleichung ist Eigenwertrelation (Bild liegt in H-), kein Operator-Anticommutator.",
+    "nativ_status": "korrigiert erfüllt (C1): D_full=A H A vertauscht exakt mit J ([J,D_full]=0), A D_full A=D_full exakt, Bild in H- (J D_full=-D_full); alte Anticommutation widerlegt: ||{D_-,J|H-}||=2||D_-||>1e-6 am generischen Impuls.",
+    "quote_ids_alt": [
+     "KB-Q07",
+     "KB-Q08",
+     "KB-Q09",
+     "KB-Q10"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q11",
+     "KB-Q12",
+     "KB-Q13"
+    ],
+    "deps-direkt": [
+     "dep_jl0_commutiert",
+     "dep_restriktion_L0_Hminus"
+    ],
+    "closure_claim_im_alttext": false,
+    "widerlegte_praemissen": [
+     "D1-Anticommutation als Operatoridentitaet auf H- (A2/C1)"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": [
+     "dep_jl0_commutiert",
+     "dep_restriktion_L0_Hminus"
+    ]
+   },
+   {
+    "zeile": "D2",
+    "alte_praemisse": "def (D2): D_-^2 = L_0|H- + correction (Lichnerowicz-analog); Existenzbeweis (D2): D_-^2 = L_0^2|H- = L_0|H- + R.",
+    "alt_status": "nicht tragfähig — braucht die nativ nicht wohldefinierte Restriktion L_0|H- ([J,L_0]!=0, ungerader Anteil 7/32).",
+    "nativ_status": "korrigiert erfüllt in neuer Form (C2): D_-^2 = |k|^2 I_14 - K, K = A H C H A, Residuum <1e-10, Rang K=2 bei Richtungsanteil; reiner e8-Impuls gesondert ausgewiesen (K=0, Rang 0).",
+    "quote_ids_alt": [
+     "KB-Q14",
+     "KB-Q15"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q16",
+     "KB-Q17"
+    ],
+    "deps-direkt": [
+     "dep_restriktion_L0_Hminus"
+    ],
+    "closure_claim_im_alttext": false,
+    "widerlegte_praemissen": [
+     "Restriktion L_0|H- (nativ nicht wohldefiniert)"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": [
+     "dep_restriktion_L0_Hminus"
+    ]
+   },
+   {
+    "zeile": "D3",
+    "alte_praemisse": "def (D3): Spektrum von D_- kodiere beta_sym; Existenzbeweis (D3) ueber thm:unitary-equiv (Stone-von Neumann) und Riemann-Nullstellen gamma_n.",
+    "alt_status": "nicht tragfähig — braucht das seit v4.8.0-r04 offene thm:unitary-equiv und die in r04 zurueckgezogene Riemann-Quelle.",
+    "nativ_status": "nicht erfüllt (C3): nativer Versatz = 1/2 (Ladung 1/2 auf H-, S(2pi)=-I), nicht beta_sym; beta_sym-1/2 = 0.0494056410 bleibt offener Rest (= OP1).",
+    "quote_ids_alt": [
+     "KB-Q18",
+     "KB-Q19",
+     "KB-Q20",
+     "KB-Q21",
+     "KB-Q22"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q23",
+     "KB-Q24"
+    ],
+    "deps-direkt": [
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "closure_claim_im_alttext": false,
+    "widerlegte_praemissen": [
+     "thm:unitary-equiv offen seit v4.8.0-r04",
+     "Riemann-Quelle in r04 zurueckgezogen"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": [
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ]
+   },
+   {
+    "zeile": "D4",
+    "alte_praemisse": "def (D4): [D_-,Pi_n|H-]=0 fuer alle n; Existenzbeweis (D4): 'L_0 commutes with all cascade projections Pi_n by construction'.",
+    "alt_status": "nicht tragfähig — Pi_n ist im geprueften Quellensatz nativ nicht registriert (C4); 'by construction' ohne native Definition.",
+    "nativ_status": "im geprueften Quellensatz nicht registriert (C4, begrenzte Suche); stattdessen eigene bereits bekannte Aussage: S(theta)-Kovarianz D_-(th2)=S D_-(th1) S^T (C4, numerisch <1e-10) — nicht als alte D4 umetikettiert (B3).",
+    "quote_ids_alt": [
+     "KB-Q25",
+     "KB-Q26"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q27",
+     "KB-SUCH-02"
+    ],
+    "deps-direkt": [
+     "dep_restriktion_L0_Hminus",
+     "dep_pi_n_nicht_registriert"
+    ],
+    "closure_claim_im_alttext": false,
+    "widerlegte_praemissen": [
+     "nicht registriertes Pi_n"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": [
+     "dep_pi_n_nicht_registriert",
+     "dep_restriktion_L0_Hminus"
+    ]
+   },
+   {
+    "zeile": "T1",
+    "alte_praemisse": "thm:op2-existence: D_-=L_0|H- wohldefiniert und erfuellt (D1)-(D4); Beweis nutzt JL_0J^{-1}=L_0 ('the involution J commutes with L_0'); prop:op2-targets listet T1 als 'Closed'.",
+    "alt_status": "nicht tragfähig — [J,L_0]=0 ist nativ falsch (ungerader Anteil 7/32, ||[J,H(k)]||>1e-6); Restriktion L_0|H- nicht wohldefiniert.",
+    "nativ_status": "in neuer Form erfüllt (C1/C2, H270/H676): Existenz als Kompression D_-=A H A (hermitesch auf H-), nicht als Restriktion.",
+    "quote_ids_alt": [
+     "KB-Q28",
+     "KB-Q29",
+     "KB-Q30",
+     "KB-Q31"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q32",
+     "KB-Q33"
+    ],
+    "deps-direkt": [
+     "dep_jl0_commutiert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen",
+     "dep_pi_n_nicht_registriert"
+    ],
+    "closure_claim_im_alttext": true,
+    "widerlegte_praemissen": [
+     "[J,L_0]=0 (nativ widerlegt: 7/32)",
+     "Restriktion L_0|H-"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": [
+     "dep_jl0_commutiert",
+     "dep_pi_n_nicht_registriert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ]
+   },
+   {
+    "zeile": "T2",
+    "alte_praemisse": "thm:op2-selfadj: wesentliche Selbstadjungiertheit von D_-=L_0|H-; Beweis: Blockdiagonalitaet aus JL_0=L_0 J + triviale Defektraeume ueber Stone-von Neumann/Riemann-Nullstellen; prop:op2-targets listet T2 als 'Closed'.",
+    "alt_status": "nicht tragfähig — Blockdiagonalitaet aus [J,L_0]=0 (nativ falsch); Defektargument ueber offenes unitary-equiv und Riemann-Nullstellen.",
+    "nativ_status": "in neuer Form gestützt (B3: ohne Rehabilitation des alten Beweises): hermitesches Symbol mit konstanten Koeffizienten zwischen konstanten Projektoren (H270/H676); C1: D_- hermitesch exakt.",
+    "quote_ids_alt": [
+     "KB-Q34",
+     "KB-Q35",
+     "KB-Q36",
+     "KB-Q37"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q38",
+     "KB-Q39"
+    ],
+    "deps-direkt": [
+     "dep_jl0_commutiert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "closure_claim_im_alttext": true,
+    "widerlegte_praemissen": [
+     "[J,L_0]=0 (Blockdiagonalitaet)",
+     "thm:unitary-equiv offen",
+     "Riemann-Quelle zurueckgezogen"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": [
+     "dep_jl0_commutiert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ]
+   },
+   {
+    "zeile": "T3",
+    "alte_praemisse": "prop:goe-fermionic: D_- in GOE (beta=1); Beweis leitet aus (D1) eine Antiunitärität von J auf H- ab (J^2=+1, Wigner-Dyson-Mehta); prop:op2-targets/cor:op2-status listen T3 als 'Closed'.",
+    "alt_status": "nicht tragfähig — auf H- ist J=-I linear, nicht antiunitär (A2); die aus D1 abgeleitete Antiunitärität ist nicht gegeben; D1 selbst ist widerlegt (C1).",
+    "nativ_status": "nicht belegt — im geprueften nativen Quellensatz ist keine GOE-Statistik gerechnet (Parser-Suche: 0 Treffer); fehlende Statistik wird nicht als GOE-Beweis gelesen (B3).",
+    "quote_ids_alt": [
+     "KB-Q40",
+     "KB-Q41",
+     "KB-Q42"
+    ],
+    "quote_ids_nativ": [
+     "KB-SUCH-03"
+    ],
+    "deps-direkt": [],
+    "closure_claim_im_alttext": true,
+    "widerlegte_praemissen": [
+     "D1-Anticommutation -> Antiunitärität von J (A2/C1 widerlegt)"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": []
+   },
+   {
+    "zeile": "T4",
+    "alte_praemisse": "thm:op2-T4-equals-op1: T4 strukturell = OP1; Beweis ueber unitary-equiv (Spektrum gamma_n in beiden Sektoren) und gamma_L=gamma_BI/gamma_string.",
+    "alt_status": "offen/nicht tragfähig als Closure — braucht das offene thm:unitary-equiv; als strukturelle Aequivalenz zu OP1 eine Umformulierung, kein Schluss.",
+    "nativ_status": "Versatz bleibt 1/2 (C3); beta_sym-1/2 = 0.0494056410 ist derselbe offene Rest wie OP1 (H270/H274/H689); keine native Herleitung von beta_sym.",
+    "quote_ids_alt": [
+     "KB-Q44",
+     "KB-Q45",
+     "KB-Q46"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q47",
+     "KB-Q48"
+    ],
+    "deps-direkt": [
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "closure_claim_im_alttext": false,
+    "widerlegte_praemissen": [
+     "thm:unitary-equiv offen"
+    ],
+    "erbt_von": [],
+    "deps-geerbt": [],
+    "deps-gesamt": [
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ]
+   },
+   {
+    "zeile": "cor:op2-status",
+    "alte_praemisse": "cor:op2-status: Tabelle T1/T2/T3 'Closed', 'OP~2 is closed except for (T4), which is identical to OP~1'.",
+    "alt_status": "nicht übernommen (B2) — erbt die nicht tragfähigen Ketten von T1-T4 (verbotene Deps: [J,L_0]=0, Restriktion L_0|H-, Riemann-Quelle, offenes unitary-equiv, Pi_n).",
+    "nativ_status": "OP2 bleibt offen (H676/H684/H689: 'OP2 bleibt offen'); Kontext (nicht fester Q-Satz): 09-open.tex beschreibt die alte Restriktionsroute als nicht nativ.",
+    "quote_ids_alt": [
+     "KB-Q49"
+    ],
+    "quote_ids_nativ": [
+     "KB-Q50",
+     "KB-Q51",
+     "KB-Q52"
+    ],
+    "deps-direkt": [],
+    "closure_claim_im_alttext": true,
+    "widerlegte_praemissen": [],
+    "erbt_von": [
+     "T1",
+     "T2",
+     "T3",
+     "T4"
+    ],
+    "deps-geerbt": [
+     "dep_jl0_commutiert",
+     "dep_pi_n_nicht_registriert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "deps-gesamt": [
+     "dep_jl0_commutiert",
+     "dep_pi_n_nicht_registriert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ]
+   }
+  ],
+  "b2_details": [
+   {
+    "zeile": "D1",
+    "closure_claim": false,
+    "deps_gesamt": [
+     "dep_jl0_commutiert",
+     "dep_restriktion_L0_Hminus"
+    ],
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "D2",
+    "closure_claim": false,
+    "deps_gesamt": [
+     "dep_restriktion_L0_Hminus"
+    ],
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "D3",
+    "closure_claim": false,
+    "deps_gesamt": [
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "D4",
+    "closure_claim": false,
+    "deps_gesamt": [
+     "dep_pi_n_nicht_registriert",
+     "dep_restriktion_L0_Hminus"
+    ],
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "T1",
+    "closure_claim": true,
+    "deps_gesamt": [
+     "dep_jl0_commutiert",
+     "dep_pi_n_nicht_registriert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "widerlegte_praemissen": [
+     "[J,L_0]=0 (nativ widerlegt: 7/32)",
+     "Restriktion L_0|H-"
+    ],
+    "traeger_vorhanden": true,
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "T2",
+    "closure_claim": true,
+    "deps_gesamt": [
+     "dep_jl0_commutiert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "widerlegte_praemissen": [
+     "[J,L_0]=0 (Blockdiagonalitaet)",
+     "thm:unitary-equiv offen",
+     "Riemann-Quelle zurueckgezogen"
+    ],
+    "traeger_vorhanden": true,
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "T3",
+    "closure_claim": true,
+    "deps_gesamt": [],
+    "widerlegte_praemissen": [
+     "D1-Anticommutation -> Antiunitärität von J (A2/C1 widerlegt)"
+    ],
+    "traeger_vorhanden": true,
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "T4",
+    "closure_claim": false,
+    "deps_gesamt": [
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "alt_status_nicht_gedeckt": true
+   },
+   {
+    "zeile": "cor:op2-status",
+    "closure_claim": true,
+    "deps_gesamt": [
+     "dep_jl0_commutiert",
+     "dep_pi_n_nicht_registriert",
+     "dep_restriktion_L0_Hminus",
+     "dep_riemann_quelle",
+     "dep_unitary_equiv_offen"
+    ],
+    "widerlegte_praemissen": [],
+    "traeger_vorhanden": true,
+    "alt_status_nicht_gedeckt": true
+   }
+  ],
+  "dep_patterns": {
+   "dep_jl0_commutiert": [
+    "JL_0J\\^\\{-1\\}\\s*=\\s*L_0",
+    "JL_0\\s*=\\s*L_0\\s*J",
+    "L_0\\(J ?f\\)",
+    "commutes with \\$?L_0",
+    "J\\$? commutes with"
+   ],
+   "dep_restriktion_L0_Hminus": [
+    "\\|_\\{\\\\Hplusminus\\}",
+    "big\\|_\\{\\\\Hplusminus\\}"
+   ],
+   "dep_riemann_quelle": [
+    "Riemann"
+   ],
+   "dep_unitary_equiv_offen": [
+    "unitary-equiv",
+    "Stone--von Neumann",
+    "Stone–von Neumann"
+   ],
+   "dep_pi_n_nicht_registriert": [
+    "\\\\Pi_n",
+    "\\bPi_n\\b"
+   ]
+  }
+ },
+ "C": {
+  "laeufe": {
+   "primaer_seed_724": {
+    "trials": 120,
+    "worst": {
+     "cliff": 2.220446049250313e-16,
+     "antisym": 0.0,
+     "hermH": 0.0,
+     "H2": 7.105427357601002e-15,
+     "commJH": 5.801925267379362,
+     "commJD": 0.0,
+     "projADA": 0.0,
+     "eigrel": 0.0,
+     "anti_amb": 30.509645328505027,
+     "Dm_herm": 0.0,
+     "commDm": 0.0,
+     "DK": 7.105427357601002e-15,
+     "K_herm": 0.0,
+     "anti_hm": 30.509645328505027,
+     "spec": 5.773159728050814e-15
+    },
+    "odd_fracs": [
+     0.21875,
+     0.21875,
+     0.21875,
+     0.21875
+    ],
+    "ranksK_richtung": [
+     2
+    ],
+    "ranksK_reine8": [
+     0
+    ],
+    "K_reine8_max": 0.0,
+    "anti_hm_generic": 30.509645328505027,
+    "anti_amb_generic": 30.509645328505027,
+    "commJH_generic": 5.801925267379362,
+    "ladung_hm": [
+     0.5
+    ],
+    "ladung_kern": [
+     1.5
+    ],
+    "s2pi_hm": 2.220446049250313e-16,
+    "s2pi_voll": 7.549516567451064e-15,
+    "s_kovarianz": 1.1102230246251565e-16
+   },
+   "kontrolle_seed_725": {
+    "trials": 40,
+    "worst": {
+     "cliff": 2.220446049250313e-16,
+     "antisym": 0.0,
+     "hermH": 0.0,
+     "H2": 1.0658141036401503e-14,
+     "commJH": 5.945246024772911,
+     "commJD": 0.0,
+     "projADA": 0.0,
+     "eigrel": 0.0,
+     "anti_amb": 30.7483380147654,
+     "Dm_herm": 0.0,
+     "commDm": 0.0,
+     "DK": 1.0658141036401503e-14,
+     "K_herm": 0.0,
+     "anti_hm": 30.748338014765398,
+     "spec": 5.329070518200751e-15
+    },
+    "odd_fracs": [
+     0.21875,
+     0.21875,
+     0.21875,
+     0.21875
+    ],
+    "ranksK_richtung": [
+     2
+    ],
+    "ranksK_reine8": [
+     0
+    ],
+    "K_reine8_max": 0.0,
+    "anti_hm_generic": 30.748338014765398,
+    "anti_amb_generic": 30.7483380147654,
+    "commJH_generic": 5.945246024772911,
+    "ladung_hm": [
+     0.5
+    ],
+    "ladung_kern": [
+     1.5
+    ],
+    "s2pi_hm": 2.220446049250313e-16,
+    "s2pi_voll": 7.549516567451064e-15,
+    "s_kovarianz": 4.440892098500626e-16
+   }
+  },
+  "C4": {
+   "such_dateien_fester_quellensatz": [
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/README.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Vorab_H274_J_Eindeutigkeit.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/README.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Vorab_H270_OP2_Dirac_nativ.md",
+    "notes/research/op2_d3_rest_h689/Ergebnis_H689_OP2_D3_Rest.md",
+    "notes/research/op2_d3_rest_h689/README.md",
+    "notes/research/op2_d3_rest_h689/Vorab_H689_OP2_D3_Rest.md",
+    "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+    "notes/research/op2_d3_spektral_h684/README.md",
+    "notes/research/op2_d3_spektral_h684/Vorab_H684_D3_Spektral.md",
+    "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+    "notes/research/op2_dirac_dminus_h676/README.md",
+    "notes/research/op2_dirac_dminus_h676/Vorab_H676_Dirac_Dminus.md",
+    "notes/research/v4_10_0_r79_op2_dirac/README.md",
+    "notes/research/v4_10_0_r79_op2_dirac/rounds/v4100_r79_round.tex",
+    "sources/research/parts/v470/10_sphaera_and_physics.tex",
+    "sources/research/parts/v470/18_op1_op2_mathematics.tex"
+   ],
+   "such_dateien_kontext_vorwissen5": [
+    "paper/physics-standalone/sections/09-open.tex",
+    "sources/research/parts/v4100-post-release-layers.tex",
+    "sources/research/parts/v5-research-layers.tex"
+   ],
+   "pi_treffer": [
+    {
+     "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+     "zeile": 45,
+     "pattern": "(?i)kaskadenprojektion",
+     "kontext": "- **(d4) in neuer form:** die kaskadenprojektionen des alten texts haben hier kein natives gegenstück; verträglich ist d₋ mit der kopien-drehung (s(θ) vertauscht",
+     "kategorie": "nativ"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 231,
+     "pattern": "\\\\Pi_?n\\b",
+     "kontext": "$[d_{-},\\pi_n|_{\\hplusminus}]=0$ for all $n$.",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 331,
+     "pattern": "\\\\Pi_?n\\b",
+     "kontext": "$l_0$ commutes with all cascade projections $\\pi_n$ by construction",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 333,
+     "pattern": "\\\\Pi_?n\\b",
+     "kontext": "hence $[d_{-},\\pi_n|_{\\hplusminus}] = [l_0,\\pi_n]|_{\\hplusminus} = 0$.",
+     "kategorie": "alt:v470"
+    }
+   ],
+   "pi_nativ_definitionen": [],
+   "pi_kontext_definitionen": [],
+   "goe_treffer_nativ": [],
+   "goe_treffer_kontext": [
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 9991,
+     "pattern": "(?i)wigner",
+     "kontext": "\\paragraph{theoremlet v4.10.0-r73.7 (\\(\\varphi\\) is not a wigner rotation of the frame boosts; h224, k438; no hit).}",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 10051,
+     "pattern": "(?i)wigner",
+     "kontext": "value \\(\\varphi=0.0395773\\) & measured; not a wigner rotation (r73.7), not a modulus minimum (r73.8), not fixed by a simple exchange-breaking term (r73.9), number searches without hit\\\\",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 10073,
+     "pattern": "(?i)wigner",
+     "kontext": "r73.7 (wigner rotation) & r \\(\\to\\) m, r \\(\\to\\) t, m \\(\\leftrightarrow\\) t, declared boosts \\(\\varepsilon\\), \\(2\\varepsilon\\) & rotation angle compared with \\(\\varphi\\) in m\\\\",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 10116,
+     "pattern": "(?i)wigner",
+     "kontext": "\\texttt{elternterm\\_\\allowbreak vorzeichen\\_\\allowbreak h223/}, \\texttt{wigner\\_\\allowbreak drehung\\_\\allowbreak h224/},",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v5-research-layers.tex",
+     "zeile": 9603,
+     "pattern": "(?i)dyson",
+     "kontext": "\\emph{exact (wolfram, interaction picture):} with \\(u=r(x)w\\), \\(x=t-1/2\\), \\(w'=-im(x)w/t^3\\), \\(m(x)=\\bar c+d\\cos2x+\\tfrac12e\\sin2x\\) (\\(\\bar c,d,e=ca-ac\\) real, symmetric), the dyson series gives \\",
+     "kategorie": "kontext_vorwissen5"
+    }
+   ],
+   "ergebnisphrase": "im geprueften Quellensatz nicht registriert",
+   "begrenzt": "begrenzte Suche ueber den festen Quellensatz; keine Aussage ueber universelle Abwesenheit",
+   "s_theta_kovarianz": {
+    "wert_primaer": 1.1102230246251565e-16,
+    "wert_kontrolle": 4.440892098500626e-16,
+    "als_eigenstaendige_aussage": true,
+    "als_alte_D4_umetikettiert": false
+   },
+   "kein_register_scan": "C3: kein neuer Register- oder Kandidatenscan durchgefuehrt (Vorab-Kriterium)"
+  }
+ },
+ "quotes": [
+  {
+   "id": "KB-Q01",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 223,
+   "zeile_bis": 224,
+   "kontext": "env definition label def:dirac-op-Hplusminus item 'anticommutation'",
+   "text": "\\item \\textbf{$j$-anticommutation:} $d_{-}j=-jd_{-}$, i.e.\\ $d_{-}$ preserves the $j$-antisymmetric sector.",
+   "text_raw": " \\item \\textbf{$J$-anticommutation:} $D_{-}J=-JD_{-}$, i.e.\\ $D_{-}$  preserves the $J$-antisymmetric sector.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q02",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 235,
+   "zeile_bis": 238,
+   "kontext": "span /Why \\(D1\\) is natural/ .. /\\\\end\\{remark\\}/",
+   "text": "\\begin{remark}[why (d1) is natural] since $j$ acts as $\\pm 1$ grading on $\\hplusplus\\oplus\\hplusminus$, any operator preserving $\\hplusminus$ must anticommute with $j$. this is the standard odd-operator condition in a real spectral triple.",
+   "text_raw": "\\begin{remark}[Why (D1) is natural] Since $J$ acts as $\\pm 1$ grading on $\\Hplusplus\\oplus\\Hplusminus$, any operator preserving $\\Hplusminus$ must anticommute with $J$. This is the standard odd-operator condition in a real spectral triple.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q03",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 282,
+   "zeile_bis": 293,
+   "kontext": "proofblock 'Preservation of' nach label thm:op2-existence",
+   "text": "\\textbf{preservation of $\\hplusminus$.} since $jl_0j^{-1} = l_0$ (the involution $j$ commutes with $l_0$; see theorem~t1+t3 of~\\cite{brendecke2026rh}), the operator $l_0$ maps each $j$-eigenspace to itself. concretely: if $f\\in\\hplusminus$ then $jf = -f$, so \\[ j(l_0 f) = l_0(jf) = l_0(-f) = -l_0 f, \\] which shows $l_0 f\\in\\hplusminus$. hence $d_{-} = l_0|_{\\hplusminus}$ maps $\\hplusminus$ to $\\hplusminus$. \\smallskip",
+   "text_raw": "\\textbf{Preservation of $\\Hplusminus$.} Since $JL_0J^{-1} = L_0$ (the involution $J$ commutes with $L_0$; see Theorem~T1+T3 of~\\cite{brendecke2026rh}), the operator $L_0$ maps each $J$-eigenspace to itself. Concretely: if $f\\in\\Hplusminus$ then $Jf = -f$, so \\[  J(L_0 f) = L_0(Jf) = L_0(-f) = -L_0 f, \\] which shows $L_0 f\\in\\Hplusminus$. Hence $D_{-} = L_0|_{\\Hplusminus}$ maps $\\Hplusminus$ to $\\Hplusminus$.  \\smallskip",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend"
+   ]
+  },
+  {
+   "id": "KB-Q04",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 294,
+   "zeile_bis": 304,
+   "kontext": "proofblock 'textbf\\{\\(D1\\)' nach label thm:op2-existence",
+   "text": "\\noindent\\textbf{(d1) $j$-anticommutation.} condition~(d1) is understood in the ambient sense: for $f\\in\\hplusminus$, \\[ j\\,(d_{-}f) = j\\,(l_0 f) = l_0(jf) = l_0(-f) = -(d_{-}f). \\] hence $j\\cdot d_{-}\\cdot\\iota = -\\iota\\cdot d_{-}$, where $\\iota:\\hplusminus\\hookrightarrow\\hplus$ is the inclusion. this is the correct form of (d1) for an operator on the fermionic sector: $j$ anticommutes with $d_{-}$ in the ambient $\\hplus$. \\smallskip",
+   "text_raw": "\\noindent\\textbf{(D1) $J$-anticommutation.} Condition~(D1) is understood in the ambient sense: for $f\\in\\Hplusminus$, \\[  J\\,(D_{-}f) = J\\,(L_0 f) = L_0(Jf) = L_0(-f) = -(D_{-}f). \\] Hence $J\\cdot D_{-}\\cdot\\iota = -\\iota\\cdot D_{-}$, where $\\iota:\\Hplusminus\\hookrightarrow\\Hplus$ is the inclusion. This is the correct form of (D1) for an operator on the fermionic sector: $J$ anticommutes with $D_{-}$ in the ambient $\\Hplus$.  \\smallskip",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q05",
+   "datei": "notes/research/v4_10_0_r79_op2_dirac/README.md",
+   "zeile_von": 13,
+   "zeile_bis": 13,
+   "kontext": "zeile matching /r79\\.5/",
+   "text": "| r79.5 | lesart: (t1), (t2) nativ in kompressionsform; (d2) mit expliziter rang-2-korrektur; (d3) trägt nicht; (d4) nur als verträglichkeit mit s(θ). elementare bemerkung dieser runde: wortlaut „d₋j = −jd₋“ und glosse „erhält den sektor“ in (d1) passen für eine graduierung j nicht zusammen; die kompression erfüllt die glosse und vertauscht mit j | — |",
+   "text_raw": "| r79.5 | Lesart: (T1), (T2) nativ in Kompressionsform; (D2) mit expliziter Rang-2-Korrektur; (D3) trägt nicht; (D4) nur als Verträglichkeit mit S(θ). Elementare Bemerkung dieser Runde: Wortlaut „D₋J = −JD₋“ und Glosse „erhält den Sektor“ in (D1) passen für eine Graduierung J nicht zusammen; die Kompression erfüllt die Glosse und vertauscht mit J | — |",
+   "quelle": "nativ:r79",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q06",
+   "datei": "notes/research/v4_10_0_r79_op2_dirac/rounds/v4100_r79_round.tex",
+   "zeile_von": 85,
+   "zeile_bis": 96,
+   "kontext": "span /Remark v4\\.10\\.0-r79\\.5/ .. /\\\\paragraph\\{Remark v4\\.10\\.0-r79\\.6/",
+   "text": "\\paragraph{remark v4.10.0-r79.5 (reading for op2).} (t1) existence and (t2) self-adjointness hold natively, without imported spectral input, but in another form than in the old text: \\(d_-\\) is the compression of the dirac hamiltonian of the field equation of the copies to the fourteen directions, not its restriction. it is self-adjoint because a hermitian symbol with constant coefficients stays hermitian between constant projectors. (d1): \\(d_-\\) maps \\(\\mathcal h_-\\) to itself; note (elementary, observed in this layer) that the gloss ``preserves the sector'' and the literal wording ``\\(d_-j=-jd_-\\)'' of (d1) do not agree for a grading \\(j\\); the compression satisfies the first and commutes with \\(j\\). (d2) has an explicit correction, \\(k=a l_0 c l_0 a\\), of rank two. (d3) does not hold for this operator: the native offset is the spinor holonomy \\(\\tfrac12\\); the earlier assignment ``spectral offset of op2 \\(=\\beta_{\\rm sym}\\)'' is, for this operator, a setting, and the gap \\(\\beta_{\\rm sym}-\\tfrac12\\) is the same open residue as in op1 (hc loop with fixed point \\(\\tfrac12\\), k394--k396; no common fine step, h234; \\(\\beta_{\\rm sym}\\) from the counting postulate, r67). (d4): the cascade projections of the old text have no native counterpart here; \\(d_-\\) is compatible with the rotation of the copies (\\(s(\\theta)\\) commutes with \\(j\\) and carries the compressions into each other). \\emph{noticed after the computation (not part of the verdict):} the two \\(e_8\\) modes are exactly the directions that couple to the kernel, and the kernel itself carries only the \\(e_8\\) part (\\(c l_0 c=k_8\\,il(e_8)\\)), so the compensator sector also propagates only along \\(e_8\\).",
+   "text_raw": "\\paragraph{Remark v4.10.0-r79.5 (reading for OP2).} (T1) existence and (T2) self-adjointness hold natively, without imported spectral input, but in another form than in the old text: \\(D_-\\) is the compression of the Dirac Hamiltonian of the field equation of the copies to the fourteen directions, not its restriction.  It is self-adjoint because a Hermitian symbol with constant coefficients stays Hermitian between constant projectors.  (D1): \\(D_-\\) maps \\(\\mathcal H_-\\) to itself; note (elementary, observed in this layer) that the gloss ``preserves the sector'' and the literal wording ``\\(D_-J=-JD_-\\)'' of (D1) do not agree for a grading \\(J\\); the compression satisfies the first and commutes with \\(J\\).  (D2) has an explicit correction, \\(K=A L_0 C L_0 A\\), of rank two.  (D3) does not hold for this operator: the native offset is the spinor holonomy \\(\\tfrac12\\); the earlier assignment ``spectral offset of OP2 \\(=\\beta_{\\rm sym}\\)'' is, for this operator, a setting, and the gap \\(\\beta_{\\rm sym}-\\tfrac12\\) is the same open residue as in OP1 (HC loop with fixed point \\(\\tfrac12\\), k394--k396; no common fine step, H234; \\(\\beta_{\\rm sym}\\) from the counting postulate, r67).  (D4): the cascade projections of the old text have no native counterpart here; \\(D_-\\) is compatible with the rotation of the copies (\\(S(\\theta)\\) commutes with \\(J\\) and carries the compressions into each other).  \\emph{Noticed after the computation (not part of the verdict):} the two \\(e_8\\) modes are exactly the directions that couple to the kernel, and the kernel itself carries only the \\(e_8\\) part (\\(C L_0 C=k_8\\,iL(e_8)\\)), so the compensator sector also propagates only along \\(e_8\\). ",
+   "quelle": "nativ:r79",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q07",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 223,
+   "zeile_bis": 224,
+   "kontext": "env definition label def:dirac-op-Hplusminus item 'anticommutation'",
+   "text": "\\item \\textbf{$j$-anticommutation:} $d_{-}j=-jd_{-}$, i.e.\\ $d_{-}$ preserves the $j$-antisymmetric sector.",
+   "text_raw": " \\item \\textbf{$J$-anticommutation:} $D_{-}J=-JD_{-}$, i.e.\\ $D_{-}$  preserves the $J$-antisymmetric sector.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q08",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 235,
+   "zeile_bis": 238,
+   "kontext": "span /Why \\(D1\\) is natural/ .. /\\\\end\\{remark\\}/",
+   "text": "\\begin{remark}[why (d1) is natural] since $j$ acts as $\\pm 1$ grading on $\\hplusplus\\oplus\\hplusminus$, any operator preserving $\\hplusminus$ must anticommute with $j$. this is the standard odd-operator condition in a real spectral triple.",
+   "text_raw": "\\begin{remark}[Why (D1) is natural] Since $J$ acts as $\\pm 1$ grading on $\\Hplusplus\\oplus\\Hplusminus$, any operator preserving $\\Hplusminus$ must anticommute with $J$. This is the standard odd-operator condition in a real spectral triple.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q09",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 282,
+   "zeile_bis": 293,
+   "kontext": "proofblock 'Preservation of' nach label thm:op2-existence",
+   "text": "\\textbf{preservation of $\\hplusminus$.} since $jl_0j^{-1} = l_0$ (the involution $j$ commutes with $l_0$; see theorem~t1+t3 of~\\cite{brendecke2026rh}), the operator $l_0$ maps each $j$-eigenspace to itself. concretely: if $f\\in\\hplusminus$ then $jf = -f$, so \\[ j(l_0 f) = l_0(jf) = l_0(-f) = -l_0 f, \\] which shows $l_0 f\\in\\hplusminus$. hence $d_{-} = l_0|_{\\hplusminus}$ maps $\\hplusminus$ to $\\hplusminus$. \\smallskip",
+   "text_raw": "\\textbf{Preservation of $\\Hplusminus$.} Since $JL_0J^{-1} = L_0$ (the involution $J$ commutes with $L_0$; see Theorem~T1+T3 of~\\cite{brendecke2026rh}), the operator $L_0$ maps each $J$-eigenspace to itself. Concretely: if $f\\in\\Hplusminus$ then $Jf = -f$, so \\[  J(L_0 f) = L_0(Jf) = L_0(-f) = -L_0 f, \\] which shows $L_0 f\\in\\Hplusminus$. Hence $D_{-} = L_0|_{\\Hplusminus}$ maps $\\Hplusminus$ to $\\Hplusminus$.  \\smallskip",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend"
+   ]
+  },
+  {
+   "id": "KB-Q10",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 294,
+   "zeile_bis": 304,
+   "kontext": "proofblock 'textbf\\{\\(D1\\)' nach label thm:op2-existence",
+   "text": "\\noindent\\textbf{(d1) $j$-anticommutation.} condition~(d1) is understood in the ambient sense: for $f\\in\\hplusminus$, \\[ j\\,(d_{-}f) = j\\,(l_0 f) = l_0(jf) = l_0(-f) = -(d_{-}f). \\] hence $j\\cdot d_{-}\\cdot\\iota = -\\iota\\cdot d_{-}$, where $\\iota:\\hplusminus\\hookrightarrow\\hplus$ is the inclusion. this is the correct form of (d1) for an operator on the fermionic sector: $j$ anticommutes with $d_{-}$ in the ambient $\\hplus$. \\smallskip",
+   "text_raw": "\\noindent\\textbf{(D1) $J$-anticommutation.} Condition~(D1) is understood in the ambient sense: for $f\\in\\Hplusminus$, \\[  J\\,(D_{-}f) = J\\,(L_0 f) = L_0(Jf) = L_0(-f) = -(D_{-}f). \\] Hence $J\\cdot D_{-}\\cdot\\iota = -\\iota\\cdot D_{-}$, where $\\iota:\\Hplusminus\\hookrightarrow\\Hplus$ is the inclusion. This is the correct form of (D1) for an operator on the fermionic sector: $J$ anticommutes with $D_{-}$ in the ambient $\\Hplus$.  \\smallskip",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q11",
+   "datei": "notes/research/v4_10_0_r79_op2_dirac/README.md",
+   "zeile_von": 13,
+   "zeile_bis": 13,
+   "kontext": "zeile matching /r79\\.5/",
+   "text": "| r79.5 | lesart: (t1), (t2) nativ in kompressionsform; (d2) mit expliziter rang-2-korrektur; (d3) trägt nicht; (d4) nur als verträglichkeit mit s(θ). elementare bemerkung dieser runde: wortlaut „d₋j = −jd₋“ und glosse „erhält den sektor“ in (d1) passen für eine graduierung j nicht zusammen; die kompression erfüllt die glosse und vertauscht mit j | — |",
+   "text_raw": "| r79.5 | Lesart: (T1), (T2) nativ in Kompressionsform; (D2) mit expliziter Rang-2-Korrektur; (D3) trägt nicht; (D4) nur als Verträglichkeit mit S(θ). Elementare Bemerkung dieser Runde: Wortlaut „D₋J = −JD₋“ und Glosse „erhält den Sektor“ in (D1) passen für eine Graduierung J nicht zusammen; die Kompression erfüllt die Glosse und vertauscht mit J | — |",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q12",
+   "datei": "notes/research/v4_10_0_r79_op2_dirac/rounds/v4100_r79_round.tex",
+   "zeile_von": 85,
+   "zeile_bis": 96,
+   "kontext": "span /Remark v4\\.10\\.0-r79\\.5/ .. /\\\\paragraph\\{Remark v4\\.10\\.0-r79\\.6/",
+   "text": "\\paragraph{remark v4.10.0-r79.5 (reading for op2).} (t1) existence and (t2) self-adjointness hold natively, without imported spectral input, but in another form than in the old text: \\(d_-\\) is the compression of the dirac hamiltonian of the field equation of the copies to the fourteen directions, not its restriction. it is self-adjoint because a hermitian symbol with constant coefficients stays hermitian between constant projectors. (d1): \\(d_-\\) maps \\(\\mathcal h_-\\) to itself; note (elementary, observed in this layer) that the gloss ``preserves the sector'' and the literal wording ``\\(d_-j=-jd_-\\)'' of (d1) do not agree for a grading \\(j\\); the compression satisfies the first and commutes with \\(j\\). (d2) has an explicit correction, \\(k=a l_0 c l_0 a\\), of rank two. (d3) does not hold for this operator: the native offset is the spinor holonomy \\(\\tfrac12\\); the earlier assignment ``spectral offset of op2 \\(=\\beta_{\\rm sym}\\)'' is, for this operator, a setting, and the gap \\(\\beta_{\\rm sym}-\\tfrac12\\) is the same open residue as in op1 (hc loop with fixed point \\(\\tfrac12\\), k394--k396; no common fine step, h234; \\(\\beta_{\\rm sym}\\) from the counting postulate, r67). (d4): the cascade projections of the old text have no native counterpart here; \\(d_-\\) is compatible with the rotation of the copies (\\(s(\\theta)\\) commutes with \\(j\\) and carries the compressions into each other). \\emph{noticed after the computation (not part of the verdict):} the two \\(e_8\\) modes are exactly the directions that couple to the kernel, and the kernel itself carries only the \\(e_8\\) part (\\(c l_0 c=k_8\\,il(e_8)\\)), so the compensator sector also propagates only along \\(e_8\\).",
+   "text_raw": "\\paragraph{Remark v4.10.0-r79.5 (reading for OP2).} (T1) existence and (T2) self-adjointness hold natively, without imported spectral input, but in another form than in the old text: \\(D_-\\) is the compression of the Dirac Hamiltonian of the field equation of the copies to the fourteen directions, not its restriction.  It is self-adjoint because a Hermitian symbol with constant coefficients stays Hermitian between constant projectors.  (D1): \\(D_-\\) maps \\(\\mathcal H_-\\) to itself; note (elementary, observed in this layer) that the gloss ``preserves the sector'' and the literal wording ``\\(D_-J=-JD_-\\)'' of (D1) do not agree for a grading \\(J\\); the compression satisfies the first and commutes with \\(J\\).  (D2) has an explicit correction, \\(K=A L_0 C L_0 A\\), of rank two.  (D3) does not hold for this operator: the native offset is the spinor holonomy \\(\\tfrac12\\); the earlier assignment ``spectral offset of OP2 \\(=\\beta_{\\rm sym}\\)'' is, for this operator, a setting, and the gap \\(\\beta_{\\rm sym}-\\tfrac12\\) is the same open residue as in OP1 (HC loop with fixed point \\(\\tfrac12\\), k394--k396; no common fine step, H234; \\(\\beta_{\\rm sym}\\) from the counting postulate, r67).  (D4): the cascade projections of the old text have no native counterpart here; \\(D_-\\) is compatible with the rotation of the copies (\\(S(\\theta)\\) commutes with \\(J\\) and carries the compressions into each other).  \\emph{Noticed after the computation (not part of the verdict):} the two \\(e_8\\) modes are exactly the directions that couple to the kernel, and the kernel itself carries only the \\(e_8\\) part (\\(C L_0 C=k_8\\,iL(e_8)\\)), so the compensator sector also propagates only along \\(e_8\\). ",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q13",
+   "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+   "zeile_von": 26,
+   "zeile_bis": 27,
+   "kontext": "zeile matching /P3 trägt/",
+   "text": "- **p3 trägt:** jedes γᵢ (i = 1..7) ist zu genau 1/4 j-ungerade (kern ↔ richtungen), γ₈ ist j-gerade; gesamtanteil **7/32**. also [j, l₀] ≠ 0: **die alte route (t1) „l₀ vertauscht mit j, d₋ = l₀|_{h₋}“ gibt es nativ nicht.**",
+   "text_raw": "- **P3 trägt:** Jedes Γᵢ (i = 1..7) ist zu genau 1/4 J-ungerade (Kern ↔ Richtungen), Γ₈ ist J-gerade; Gesamtanteil **7/32**. Also [J, L₀] ≠ 0: **die alte   Route (T1) „L₀ vertauscht mit J, D₋ = L₀|_{H₋}“ gibt es nativ nicht.**",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": [
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q14",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 225,
+   "zeile_bis": 227,
+   "kontext": "env definition label def:dirac-op-Hplusminus item 'Symmetry with'",
+   "text": "\\item \\textbf{symmetry with $l_0$:} $d_{-}^2 = l_0|_{\\hplusminus} + (\\text{correction})$, analogous to $\\slashed{d}^2 = \\delta + r/4$.",
+   "text_raw": " \\item \\textbf{Symmetry with $L_0$:} $D_{-}^2 =  L_0|_{\\Hplusminus} + (\\text{correction})$, analogous to  $\\slashed{D}^2 = \\Delta + R/4$.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q15",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 305,
+   "zeile_bis": 313,
+   "kontext": "proofblock 'textbf\\{\\(D2\\)' nach label thm:op2-existence",
+   "text": "\\noindent\\textbf{(d2) symmetry with $l_0$.} $d_{-}^2 = l_0^2|_{\\hplusminus}$. writing $l_0^2 = l_0\\cdot l_0$, we have $l_0^2 = l_0 + l_0(l_0-\\mathrm{id})$, so $d_{-}^2 = l_0|_{\\hplusminus} + \\mathcal{r}$ with correction $\\mathcal{r} = l_0(l_0-\\mathrm{id})|_{\\hplusminus}$. this is the lichnerowicz-type relation required by~(d2). \\smallskip",
+   "text_raw": "\\noindent\\textbf{(D2) Symmetry with $L_0$.} $D_{-}^2 = L_0^2|_{\\Hplusminus}$. Writing $L_0^2 = L_0\\cdot L_0$, we have $L_0^2 = L_0 + L_0(L_0-\\mathrm{id})$, so $D_{-}^2 = L_0|_{\\Hplusminus} + \\mathcal{R}$ with correction $\\mathcal{R} = L_0(L_0-\\mathrm{id})|_{\\Hplusminus}$. This is the Lichnerowicz-type relation required by~(D2).  \\smallskip",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q16",
+   "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+   "zeile_von": 28,
+   "zeile_bis": 30,
+   "kontext": "zeile matching /P4 trägt/",
+   "text": "- **p4 trägt:** d₋(k) = a h_θ(k) a ist hermitesch auf h₋ und erfüllt exakt **d₋² = |k|²·1_{h₋} − k(k), k = a h c h a, rang k = 2** (für jeden impuls mit richtungsanteil; k = 0 bei reinem e₈-impuls). charakteristisches polynom (wolfram, faktorisiert): **(x − k₈)(x + k₈)(x² − |k|²)⁶**. spektrum: ±|k| je sechsfach, dazu **zwei moden mit ±k₈**, die sich nur",
+   "text_raw": "- **P4 trägt:** D₋(k) = A H_θ(k) A ist hermitesch auf H₋ und erfüllt exakt   **D₋² = |k|²·1_{H₋} − K(k), K = A H C H A, Rang K = 2** (für jeden Impuls mit Richtungsanteil; K = 0 bei reinem e₈-Impuls).   Charakteristisches Polynom (Wolfram, faktorisiert): **(x − k₈)(x + k₈)(x² − |k|²)⁶**. Spektrum: ±|k| je sechsfach, dazu **zwei Moden mit ±k₈**, die sich nur",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q17",
+   "datei": "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+   "zeile_von": 24,
+   "zeile_bis": 24,
+   "kontext": "zeile matching /H676a D₋²/",
+   "text": "| h676a d₋² | \\|d₋² − \\|k\\|² + k\\| = 1,1e-14, rang k ∈ {0,2} | < 1e-10 | erfüllt |",
+   "text_raw": "| H676a D₋² | \\|D₋² − \\|k\\|² + K\\| = 1,1e-14, Rang K ∈ {0,2} | < 1e-10 | erfüllt |",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q18",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 228,
+   "zeile_bis": 229,
+   "kontext": "env definition label def:dirac-op-Hplusminus item 'Frame-offset'",
+   "text": "\\item \\textbf{frame-offset eigenvalue:} the spectrum of $d_{-}$ encodes $\\bsym$ as a distinguished eigenvalue or spectral gap.",
+   "text_raw": " \\item \\textbf{Frame-offset eigenvalue:} the spectrum of $D_{-}$  encodes $\\bsym$ as a distinguished eigenvalue or spectral gap.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q19",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 314,
+   "zeile_bis": 329,
+   "kontext": "proofblock 'textbf\\{\\(D3\\)' nach label thm:op2-existence",
+   "text": "\\noindent\\textbf{(d3) frame-offset eigenvalue.} by theorem~\\ref{thm:unitary-equiv} (stone--von neumann unitary equivalence), $\\hplusplus$ and $\\hplusminus$ carry equivalent representations of the weyl algebra $\\wa$. the spectrum of $d_{-} = l_0|_{\\hplusminus}$ therefore equals the spectrum of $l_0|_{\\hplusplus}$, namely the imaginary parts of the riemann zeros $\\{\\gamma_n\\}$. the frame offset $\\bsym$ appears as the spectral gap between the matter-frame reading of $\\hplusminus$ and the photon-frame reading of $\\hplusplus$: in the matter frame the fermionic sector appears scaled by $\\gl$ relative to the bosonic sector, with $\\gl = (1+\\bsym^2)/(1-\\bsym^2)$ encoding the frame displacement. thus $\\bsym$ is a distinguished spectral datum of $d_{-}$ in the sense of~(d3). \\smallskip",
+   "text_raw": "\\noindent\\textbf{(D3) Frame-offset eigenvalue.} By Theorem~\\ref{thm:unitary-equiv} (Stone--von Neumann unitary equivalence), $\\Hplusplus$ and $\\Hplusminus$ carry equivalent representations of the Weyl algebra $\\WA$. The spectrum of $D_{-} = L_0|_{\\Hplusminus}$ therefore equals the spectrum of $L_0|_{\\Hplusplus}$, namely the imaginary parts of the Riemann zeros $\\{\\gamma_n\\}$. The frame offset $\\bsym$ appears as the spectral gap between the matter-frame reading of $\\Hplusminus$ and the photon-frame reading of $\\Hplusplus$: in the matter frame the fermionic sector appears scaled by $\\gL$ relative to the bosonic sector, with $\\gL = (1+\\bsym^2)/(1-\\bsym^2)$ encoding the frame displacement. Thus $\\bsym$ is a distinguished spectral datum of $D_{-}$ in the sense of~(D3).  \\smallskip",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q20",
+   "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+   "zeile_von": 382,
+   "zeile_bis": 387,
+   "kontext": "env theorem label thm:unitary-equiv",
+   "text": "\\begin{theorem}[unitary equivalence via stone--von neumann]\\label{thm:unitary-equiv} the three kernels $k_1,k_2,k_3$ carry unitarily equivalent irreducible representations of the weyl algebra $\\wa$. the boost $j$ implements the equivalence between $k_1$ and $k_2$, and the compensator $c$ produces $k_3$ from $k_1$. \\end{theorem}",
+   "text_raw": "\\begin{theorem}[Unitary equivalence via Stone--von Neumann]\\label{thm:unitary-equiv} The three kernels $K_1,K_2,K_3$ carry unitarily equivalent irreducible representations of the Weyl algebra $\\WA$. The boost $J$ implements the equivalence between $K_1$ and $K_2$, and the compensator $C$ produces $K_3$ from $K_1$. \\end{theorem}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q21",
+   "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+   "zeile_von": 400,
+   "zeile_bis": 400,
+   "kontext": "zeile matching /open \\(v4\\.8\\.0-r04\\)/",
+   "text": "\\qsstatus{status (v4.9.0 revision): open (v4.8.0-r04).}",
+   "text_raw": "\\qsstatus{Status (v4.9.0 revision): open (v4.8.0-r04).}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q22",
+   "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+   "zeile_von": 446,
+   "zeile_bis": 446,
+   "kontext": "zeile matching /withdrawn in r04/",
+   "text": "\\noindent\\textbf{status.} \\emph{historical bridge retained for provenance. its proof role was withdrawn in r04.}\\par",
+   "text_raw": "\\noindent\\textbf{Status.} \\emph{Historical bridge retained for provenance. Its proof role was withdrawn in r04.}\\par",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q23",
+   "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+   "zeile_von": 33,
+   "zeile_bis": 35,
+   "kontext": "zeile matching /P5 ohne Treffer/",
+   "text": "- **p5 ohne treffer:** auf dem kopien-kreis trägt h₋ die ladung ½, der kern 3/2, s(2π) = −1 ⇒ moden e^{i(n+½)θ}: **spektralversatz auf h₋ = ½**. keine der vorab gelisteten zahlen (½, 3/2, 1/3, 1/7, 6/7, 1/8, 7/8, 3/4, 7/32, 25/32 und wurzeln) liegt innerhalb 1 % von β_sym; nächste √(1/3) mit 5,1 %. β_sym − ½ = 0,0494.",
+   "text_raw": "- **P5 ohne Treffer:** Auf dem Kopien-Kreis trägt H₋ die Ladung ½, der Kern 3/2, S(2π) = −1 ⇒ Moden e^{i(n+½)θ}: **Spektralversatz auf H₋ = ½**. Keine der   vorab gelisteten Zahlen (½, 3/2, 1/3, 1/7, 6/7, 1/8, 7/8, 3/4, 7/32, 25/32 und Wurzeln) liegt innerhalb 1 % von β_sym; nächste √(1/3) mit 5,1 %.   β_sym − ½ = 0,0494.",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q24",
+   "datei": "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+   "zeile_von": 22,
+   "zeile_bis": 22,
+   "kontext": "zeile matching /H684b/",
+   "text": "| h684b | r(2π) = e^{iπj} = −i auf dem 14-dim sektor (j = −1 dort) → halbzahlige ladungen → versatz ½ gezwungen | bericht | erfüllt (gezwungen) |",
+   "text_raw": "| H684b | R(2π) = e^{iπJ} = −I auf dem 14-dim Sektor (J = −1 dort) → halbzahlige Ladungen → Versatz ½ gezwungen | Bericht | erfüllt (gezwungen) |",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q25",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 230,
+   "zeile_bis": 231,
+   "kontext": "env definition label def:dirac-op-Hplusminus item 'Cascade compatibility'",
+   "text": "\\item \\textbf{cascade compatibility:} $[d_{-},\\pi_n|_{\\hplusminus}]=0$ for all $n$.",
+   "text_raw": " \\item \\textbf{Cascade compatibility:}  $[D_{-},\\Pi_n|_{\\Hplusminus}]=0$ for all $n$.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q26",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 330,
+   "zeile_bis": 333,
+   "kontext": "proofblock 'textbf\\{\\(D4\\)' nach label thm:op2-existence",
+   "text": "\\noindent\\textbf{(d4) cascade compatibility.} $l_0$ commutes with all cascade projections $\\pi_n$ by construction (both are determined by the prime lattice structure of the sphaera). hence $[d_{-},\\pi_n|_{\\hplusminus}] = [l_0,\\pi_n]|_{\\hplusminus} = 0$.",
+   "text_raw": "\\noindent\\textbf{(D4) Cascade compatibility.} $L_0$ commutes with all cascade projections $\\Pi_n$ by construction (both are determined by the prime lattice structure of the Sphaera). Hence $[D_{-},\\Pi_n|_{\\Hplusminus}] = [L_0,\\Pi_n]|_{\\Hplusminus} = 0$.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "kommutierend"
+   ]
+  },
+  {
+   "id": "KB-Q27",
+   "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+   "zeile_von": 45,
+   "zeile_bis": 46,
+   "kontext": "zeile matching /\\(D4\\) in neuer Form/",
+   "text": "- **(d4) in neuer form:** die kaskadenprojektionen des alten texts haben hier kein natives gegenstück; verträglich ist d₋ mit der kopien-drehung (s(θ) vertauscht mit j und überführt die kompressionen ineinander).",
+   "text_raw": "- **(D4) in neuer Form:** Die Kaskadenprojektionen des alten Texts haben hier kein natives Gegenstück; verträglich ist D₋ mit der Kopien-Drehung (S(θ) vertauscht   mit J und überführt die Kompressionen ineinander).",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": [
+    "kommutierend"
+   ]
+  },
+  {
+   "id": "KB-Q28",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 271,
+   "zeile_bis": 279,
+   "kontext": "env theorem label thm:op2-existence",
+   "text": "\\begin{theorem}[op~2 (t1): existence of $d_{-}$] \\label{thm:op2-existence} the operator \\[ d_{-} := l_0\\big|_{\\hplusminus} \\] is well-defined on $\\hplusminus$ and satisfies all four conditions (d1)--(d4) of definition~\\ref{def:dirac-op-hplusminus}. \\end{theorem}",
+   "text_raw": "\\begin{theorem}[OP~2 (T1): Existence of $D_{-}$] \\label{thm:op2-existence} The operator \\[  D_{-} := L_0\\big|_{\\Hplusminus} \\] is well-defined on $\\Hplusminus$ and satisfies all four conditions (D1)--(D4) of Definition~\\ref{def:dirac-op-Hplusminus}. \\end{theorem}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q29",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 281,
+   "zeile_bis": 334,
+   "kontext": "ganzer proof nach label thm:op2-existence",
+   "text": "\\begin{proof} \\textbf{preservation of $\\hplusminus$.} since $jl_0j^{-1} = l_0$ (the involution $j$ commutes with $l_0$; see theorem~t1+t3 of~\\cite{brendecke2026rh}), the operator $l_0$ maps each $j$-eigenspace to itself. concretely: if $f\\in\\hplusminus$ then $jf = -f$, so \\[ j(l_0 f) = l_0(jf) = l_0(-f) = -l_0 f, \\] which shows $l_0 f\\in\\hplusminus$. hence $d_{-} = l_0|_{\\hplusminus}$ maps $\\hplusminus$ to $\\hplusminus$. \\smallskip \\noindent\\textbf{(d1) $j$-anticommutation.} condition~(d1) is understood in the ambient sense: for $f\\in\\hplusminus$, \\[ j\\,(d_{-}f) = j\\,(l_0 f) = l_0(jf) = l_0(-f) = -(d_{-}f). \\] hence $j\\cdot d_{-}\\cdot\\iota = -\\iota\\cdot d_{-}$, where $\\iota:\\hplusminus\\hookrightarrow\\hplus$ is the inclusion. this is the correct form of (d1) for an operator on the fermionic sector: $j$ anticommutes with $d_{-}$ in the ambient $\\hplus$. \\smallskip \\noindent\\textbf{(d2) symmetry with $l_0$.} $d_{-}^2 = l_0^2|_{\\hplusminus}$. writing $l_0^2 = l_0\\cdot l_0$, we have $l_0^2 = l_0 + l_0(l_0-\\mathrm{id})$, so $d_{-}^2 = l_0|_{\\hplusminus} + \\mathcal{r}$ with correction $\\mathcal{r} = l_0(l_0-\\mathrm{id})|_{\\hplusminus}$. this is the lichnerowicz-type relation required by~(d2). \\smallskip \\noindent\\textbf{(d3) frame-offset eigenvalue.} by theorem~\\ref{thm:unitary-equiv} (stone--von neumann unitary equivalence), $\\hplusplus$ and $\\hplusminus$ carry equivalent representations of the weyl algebra $\\wa$. the spectrum of $d_{-} = l_0|_{\\hplusminus}$ therefore equals the spectrum of $l_0|_{\\hplusplus}$, namely the imaginary parts of the riemann zeros $\\{\\gamma_n\\}$. the frame offset $\\bsym$ appears as the spectral gap between the matter-frame reading of $\\hplusminus$ and the photon-frame reading of $\\hplusplus$: in the matter frame the fermionic sector appears scaled by $\\gl$ relative to the bosonic sector, with $\\gl = (1+\\bsym^2)/(1-\\bsym^2)$ encoding the frame displacement. thus $\\bsym$ is a distinguished spectral datum of $d_{-}$ in the sense of~(d3). \\smallskip \\noindent\\textbf{(d4) cascade compatibility.} $l_0$ commutes with all cascade projections $\\pi_n$ by construction (both are determined by the prime lattice structure of the sphaera). hence $[d_{-},\\pi_n|_{\\hplusminus}] = [l_0,\\pi_n]|_{\\hplusminus} = 0$. \\end{proof}",
+   "text_raw": "\\begin{proof} \\textbf{Preservation of $\\Hplusminus$.} Since $JL_0J^{-1} = L_0$ (the involution $J$ commutes with $L_0$; see Theorem~T1+T3 of~\\cite{brendecke2026rh}), the operator $L_0$ maps each $J$-eigenspace to itself. Concretely: if $f\\in\\Hplusminus$ then $Jf = -f$, so \\[  J(L_0 f) = L_0(Jf) = L_0(-f) = -L_0 f, \\] which shows $L_0 f\\in\\Hplusminus$. Hence $D_{-} = L_0|_{\\Hplusminus}$ maps $\\Hplusminus$ to $\\Hplusminus$.  \\smallskip \\noindent\\textbf{(D1) $J$-anticommutation.} Condition~(D1) is understood in the ambient sense: for $f\\in\\Hplusminus$, \\[  J\\,(D_{-}f) = J\\,(L_0 f) = L_0(Jf) = L_0(-f) = -(D_{-}f). \\] Hence $J\\cdot D_{-}\\cdot\\iota = -\\iota\\cdot D_{-}$, where $\\iota:\\Hplusminus\\hookrightarrow\\Hplus$ is the inclusion. This is the correct form of (D1) for an operator on the fermionic sector: $J$ anticommutes with $D_{-}$ in the ambient $\\Hplus$.  \\smallskip \\noindent\\textbf{(D2) Symmetry with $L_0$.} $D_{-}^2 = L_0^2|_{\\Hplusminus}$. Writing $L_0^2 = L_0\\cdot L_0$, we have $L_0^2 = L_0 + L_0(L_0-\\mathrm{id})$, so $D_{-}^2 = L_0|_{\\Hplusminus} + \\mathcal{R}$ with correction $\\mathcal{R} = L_0(L_0-\\mathrm{id})|_{\\Hplusminus}$. This is the Lichnerowicz-type relation required by~(D2).  \\smallskip \\noindent\\textbf{(D3) Frame-offset eigenvalue.} By Theorem~\\ref{thm:unitary-equiv} (Stone--von Neumann unitary equivalence), $\\Hplusplus$ and $\\Hplusminus$ carry equivalent representations of the Weyl algebra $\\WA$. The spectrum of $D_{-} = L_0|_{\\Hplusminus}$ therefore equals the spectrum of $L_0|_{\\Hplusplus}$, namely the imaginary parts of the Riemann zeros $\\{\\gamma_n\\}$. The frame offset $\\bsym$ appears as the spectral gap between the matter-frame reading of $\\Hplusminus$ and the photon-frame reading of $\\Hplusplus$: in the matter frame the fermionic sector appears scaled by $\\gL$ relative to the bosonic sector, with $\\gL = (1+\\bsym^2)/(1-\\bsym^2)$ encoding the frame displacement. Thus $\\bsym$ is a distinguished spectral datum of $D_{-}$ in the sense of~(D3).  \\smallskip \\noindent\\textbf{(D4) Cascade compatibility.} $L_0$ commutes with all cascade projections $\\Pi_n$ by construction (both are determined by the prime lattice structure of the Sphaera). Hence $[D_{-},\\Pi_n|_{\\Hplusminus}] = [L_0,\\Pi_n]|_{\\Hplusminus} = 0$. \\end{proof}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q30",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 282,
+   "zeile_bis": 293,
+   "kontext": "proofblock 'Preservation of' nach label thm:op2-existence",
+   "text": "\\textbf{preservation of $\\hplusminus$.} since $jl_0j^{-1} = l_0$ (the involution $j$ commutes with $l_0$; see theorem~t1+t3 of~\\cite{brendecke2026rh}), the operator $l_0$ maps each $j$-eigenspace to itself. concretely: if $f\\in\\hplusminus$ then $jf = -f$, so \\[ j(l_0 f) = l_0(jf) = l_0(-f) = -l_0 f, \\] which shows $l_0 f\\in\\hplusminus$. hence $d_{-} = l_0|_{\\hplusminus}$ maps $\\hplusminus$ to $\\hplusminus$. \\smallskip",
+   "text_raw": "\\textbf{Preservation of $\\Hplusminus$.} Since $JL_0J^{-1} = L_0$ (the involution $J$ commutes with $L_0$; see Theorem~T1+T3 of~\\cite{brendecke2026rh}), the operator $L_0$ maps each $J$-eigenspace to itself. Concretely: if $f\\in\\Hplusminus$ then $Jf = -f$, so \\[  J(L_0 f) = L_0(Jf) = L_0(-f) = -L_0 f, \\] which shows $L_0 f\\in\\Hplusminus$. Hence $D_{-} = L_0|_{\\Hplusminus}$ maps $\\Hplusminus$ to $\\Hplusminus$.  \\smallskip",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "sektorerhaltend",
+    "kommutierend"
+   ]
+  },
+  {
+   "id": "KB-Q31",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 253,
+   "zeile_bis": 255,
+   "kontext": "env proposition label prop:op2-targets item 'Existence.'",
+   "text": "\\item \\textbf{existence.} \\checkmark\\ \\textbf{closed in \\qscver{v2.29.3}} (theorem~\\ref{thm:op2-existence}): $d_{-} := l_0|_{\\hplusminus}$ satisfies all four conditions (d1)--(d4).",
+   "text_raw": " \\item \\textbf{Existence.} \\checkmark\\ \\textbf{Closed in \\QSCver{v2.29.3}}  (Theorem~\\ref{thm:op2-existence}): $D_{-} := L_0|_{\\Hplusminus}$  satisfies all four conditions (D1)--(D4).",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q32",
+   "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+   "zeile_von": 38,
+   "zeile_bis": 40,
+   "kontext": "zeile matching /\\(T1\\) Existenz und \\(T2\\)/",
+   "text": "- **(t1) existenz und (t2) selbstadjungiertheit sind nativ erfüllt**, ohne die riemann-arbeit, aber in anderer form als im alten text: d₋ ist die kompression des dirac-hamiltonians der kopien-feldgleichung auf die 14 richtungen, nicht seine einschränkung. selbstadjungiert ist sie, weil ein hermitesches symbol mit konstanten koeffizienten zwischen konstanten projektoren hermitesch bleibt (wesentlich selbstadjungiert auf c_c^∞, abgeschlossen auf h¹).",
+   "text_raw": "- **(T1) Existenz und (T2) Selbstadjungiertheit sind nativ erfüllt**, ohne die Riemann-Arbeit, aber in anderer Form als im alten Text: D₋ ist die Kompression des   Dirac-Hamiltonians der Kopien-Feldgleichung auf die 14 Richtungen, nicht seine Einschränkung. Selbstadjungiert ist sie, weil ein hermitesches Symbol mit   konstanten Koeffizienten zwischen konstanten Projektoren hermitesch bleibt (wesentlich selbstadjungiert auf C_c^∞, abgeschlossen auf H¹).",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q33",
+   "datei": "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+   "zeile_von": 33,
+   "zeile_bis": 33,
+   "kontext": "zeile matching /Zweite, unabhängige Implementierung/",
+   "text": "zweite, unabhängige implementierung (fano-tabelle vs. rekursive cd) bestätigt h270 nativ und ohne riemann-quelle: d₋ = a l₀ a ist auf h₋ (14 richtungen) hermitesch und wesentlich selbstadjungiert (hermitesches symbol mit konstanten koeffizienten zwischen konstanten projektoren), mit d₋² = |k|² − k (rang 2) und spektrum ±|k| je 6-fach plus ±k₈. das ist der unabhängige existenz-/selbstadjungiertheitsnachweis, den #189 fordert — als dokumentierter rechencheck. aber die brücke zur spektralauslesung liest nichts: kein eigenwert, keine k-eigenmode, nicht der versatz ½ trifft β_sym oder eine andere nonzero register-zahl innerhalb 5e-8 (nächster abstand zu β_sym 5,2e-4). der native spektralversatz bleibt ½, nicht β_sym — d3 von op2 bleibt offen, genau wie h270 fand.",
+   "text_raw": "Zweite, unabhängige Implementierung (Fano-Tabelle vs. rekursive CD) bestätigt H270 nativ und ohne Riemann-Quelle: D₋ = A L₀ A ist auf H₋ (14 Richtungen) hermitesch und wesentlich selbstadjungiert (hermitesches Symbol mit konstanten Koeffizienten zwischen konstanten Projektoren), mit D₋² = |k|² − K (Rang 2) und Spektrum ±|k| je 6-fach plus ±k₈. Das ist der unabhängige Existenz-/Selbstadjungiertheitsnachweis, den #189 fordert — als dokumentierter Rechencheck. Aber die Brücke zur Spektralauslesung liest nichts: kein Eigenwert, keine K-Eigenmode, nicht der Versatz ½ trifft β_sym oder eine andere nonzero Register-Zahl innerhalb 5e-8 (nächster Abstand zu β_sym 5,2e-4). Der native Spektralversatz bleibt ½, nicht β_sym — D3 von OP2 bleibt offen, genau wie H270 fand.",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q34",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 351,
+   "zeile_bis": 357,
+   "kontext": "env theorem label thm:op2-selfadj",
+   "text": "\\begin{theorem}[op~2 (t2): essential self-adjointness of $d_{-}$] \\label{thm:op2-selfadj} the operator $d_{-} = l_0|_{\\hplusminus}$ with domain $\\mathrm{dom}(d_{-}) := \\mathrm{dom}(l_0)\\cap\\hplusminus = \\{a(f) : f\\in\\mathrm{dom}(l_0)\\}$ is essentially self-adjoint. \\end{theorem}",
+   "text_raw": "\\begin{theorem}[OP~2 (T2): Essential self-adjointness of $D_{-}$] \\label{thm:op2-selfadj} The operator $D_{-} = L_0|_{\\Hplusminus}$ with domain $\\mathrm{Dom}(D_{-}) := \\mathrm{Dom}(L_0)\\cap\\Hplusminus = \\{A(f) : f\\in\\mathrm{Dom}(L_0)\\}$ is essentially self-adjoint. \\end{theorem}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q35",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 360,
+   "zeile_bis": 370,
+   "kontext": "proofblock 'Block-diagonal' nach label thm:op2-selfadj",
+   "text": "\\textbf{step 1: block-diagonal structure.} since $jl_0 = l_0 j$ and $\\hplus = \\hplusplus\\oplus\\hplusminus$ (orthogonal $j$-eigenspace decomposition), the operator $l_0$ on $\\hplus$ is block-diagonal: $l_0 = l_0|_{\\hplusplus}\\oplus l_0|_{\\hplusminus} = l_0|_{\\hplusplus}\\oplus d_{-}$. a direct sum of essentially self-adjoint operators is essentially self-adjoint on the direct sum domain. since $l_0|_{\\hplusplus}$ is essentially self-adjoint (\\cite{brendecke2026rh}, theorem~t4+t5), $d_{-} = l_0|_{\\hplusminus}$ must be essentially self-adjoint as well.",
+   "text_raw": "\\textbf{Step 1: Block-diagonal structure.} Since $JL_0 = L_0 J$ and $\\Hplus = \\Hplusplus\\oplus\\Hplusminus$ (orthogonal $J$-eigenspace decomposition), the operator $L_0$ on $\\Hplus$ is block-diagonal: $L_0 = L_0|_{\\Hplusplus}\\oplus L_0|_{\\Hplusminus} = L_0|_{\\Hplusplus}\\oplus D_{-}$. A direct sum of essentially self-adjoint operators is essentially self-adjoint on the direct sum domain. Since $L_0|_{\\Hplusplus}$ is essentially self-adjoint (\\cite{brendecke2026rh}, Theorem~T4+T5), $D_{-} = L_0|_{\\Hplusminus}$ must be essentially self-adjoint as well. ",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q36",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 371,
+   "zeile_bis": 380,
+   "kontext": "proofblock 'Trivial deficiency' nach label thm:op2-selfadj",
+   "text": "\\textbf{step 2: trivial deficiency spaces.} suppose $h\\in\\hplusminus$ satisfies $\\langle d_{-}f,h\\rangle = 0$ for all $f\\in\\mathrm{dom}(d_{-})$. since $\\mathrm{dom}(d_{-})$ is dense in $\\hplusminus$ and $l_0$ is self-adjoint on $\\hplus$, we get $l_0 h = 0$. by stone--von neumann (theorem~\\ref{thm:unitary-equiv}), $\\mathrm{spec}(d_{-}) = \\mathrm{spec}(l_0|_{\\hplusplus}) = \\{\\gamma_n\\}$, the imaginary parts of the riemann zeros. since $0\\notin\\{\\gamma_n\\}$, we have $h=0$. the deficiency spaces are trivial, confirming essential self-adjointness.",
+   "text_raw": "\\textbf{Step 2: Trivial deficiency spaces.} Suppose $h\\in\\Hplusminus$ satisfies $\\langle D_{-}f,h\\rangle = 0$ for all $f\\in\\mathrm{Dom}(D_{-})$. Since $\\mathrm{Dom}(D_{-})$ is dense in $\\Hplusminus$ and $L_0$ is self-adjoint on $\\Hplus$, we get $L_0 h = 0$. By Stone--von Neumann (Theorem~\\ref{thm:unitary-equiv}), $\\mathrm{spec}(D_{-}) = \\mathrm{spec}(L_0|_{\\Hplusplus}) = \\{\\gamma_n\\}$, the imaginary parts of the Riemann zeros. Since $0\\notin\\{\\gamma_n\\}$, we have $h=0$. The deficiency spaces are trivial, confirming essential self-adjointness.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q37",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 256,
+   "zeile_bis": 258,
+   "kontext": "env proposition label prop:op2-targets item 'Essential self-adjointness'",
+   "text": "\\item \\textbf{essential self-adjointness.} \\checkmark\\ \\textbf{closed in \\qscver{v2.29.3}} (theorem~\\ref{thm:op2-selfadj}): inherits from $l_0$ via block-diagonal structure and trivial deficiency spaces.",
+   "text_raw": " \\item \\textbf{Essential self-adjointness.} \\checkmark\\ \\textbf{Closed in  \\QSCver{v2.29.3}} (Theorem~\\ref{thm:op2-selfadj}): inherits from $L_0$ via  block-diagonal structure and trivial deficiency spaces.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q38",
+   "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+   "zeile_von": 39,
+   "zeile_bis": 40,
+   "kontext": "zeile matching /Selbstadjungiert ist sie/",
+   "text": "dirac-hamiltonians der kopien-feldgleichung auf die 14 richtungen, nicht seine einschränkung. selbstadjungiert ist sie, weil ein hermitesches symbol mit konstanten koeffizienten zwischen konstanten projektoren hermitesch bleibt (wesentlich selbstadjungiert auf c_c^∞, abgeschlossen auf h¹).",
+   "text_raw": "  Dirac-Hamiltonians der Kopien-Feldgleichung auf die 14 Richtungen, nicht seine Einschränkung. Selbstadjungiert ist sie, weil ein hermitesches Symbol mit   konstanten Koeffizienten zwischen konstanten Projektoren hermitesch bleibt (wesentlich selbstadjungiert auf C_c^∞, abgeschlossen auf H¹).",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q39",
+   "datei": "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+   "zeile_von": 22,
+   "zeile_bis": 22,
+   "kontext": "zeile matching /H676a Hermitezitaet/",
+   "text": "| h676a hermitezitaet | h hermitesch 0; d₋ hermitesch auf h₋ 0 | < 1e-12 | erfüllt |",
+   "text_raw": "| H676a Hermitezitaet | H hermitesch 0; D₋ hermitesch auf H₋ 0 | < 1e-12 | erfüllt |",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q40",
+   "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+   "zeile_von": 1740,
+   "zeile_bis": 1745,
+   "kontext": "env proposition label prop:goe-fermionic",
+   "text": "\\begin{proposition}[goe class of the fermionic sector] \\label{prop:goe-fermionic} the dirac operator $d_{-}$ on $\\hplusminus$ (definition~\\ref{def:dirac-op-hplusminus}) lies in the \\emph{gaussian orthogonal ensemble} (goe, $\\beta=1$) universality class, not the gue class. \\end{proposition}",
+   "text_raw": "\\begin{proposition}[GOE class of the fermionic sector] \\label{prop:goe-fermionic} The Dirac operator $D_{-}$ on $\\Hplusminus$ (Definition~\\ref{def:dirac-op-Hplusminus}) lies in the \\emph{Gaussian Orthogonal Ensemble} (GOE, $\\beta=1$) universality class, not the GUE class. \\end{proposition}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q41",
+   "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+   "zeile_von": 1747,
+   "zeile_bis": 1757,
+   "kontext": "ganzer proof nach label prop:goe-fermionic",
+   "text": "\\begin{proof} by condition~(d1) of definition~\\ref{def:dirac-op-hplusminus}, $d_-$ anticommutes with $j$. on $\\hplusminus$, the involution $j$ acts with eigenvalue $-1$: $j\\cdot a(f) = -a(f)$ for all $a(f)\\in\\hplusminus$. this makes $j$ an anti-unitary involution on $\\hplusminus$. by axiom~(s4), $j^2=\\mathrm{id}$, so $j$ is an anti-unitary operator with $j^2=+1$ acting on the domain of $d_-$. by the wigner--dyson--mehta classification, a self-adjoint operator with an anti-unitary symmetry $t$ satisfying $t^2=+1$ lies in the goe class ($\\beta=1$). hence $d_-\\in\\mathrm{goe}$. \\end{proof}",
+   "text_raw": "\\begin{proof} By condition~(D1) of Definition~\\ref{def:dirac-op-Hplusminus}, $D_-$ anticommutes with $J$. On $\\Hplusminus$, the involution $J$ acts with eigenvalue $-1$: $J\\cdot A(f) = -A(f)$ for all $A(f)\\in\\Hplusminus$. This makes $J$ an anti-unitary involution on $\\Hplusminus$. By axiom~(S4), $J^2=\\mathrm{id}$, so $J$ is an anti-unitary operator with $J^2=+1$ acting on the domain of $D_-$. By the Wigner--Dyson--Mehta classification, a self-adjoint operator with an anti-unitary symmetry $T$ satisfying $T^2=+1$ lies in the GOE class ($\\beta=1$). Hence $D_-\\in\\mathrm{GOE}$. \\end{proof}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": [
+    "kommutierend",
+    "anticommutierend_offdiagonal"
+   ]
+  },
+  {
+   "id": "KB-Q42",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 259,
+   "zeile_bis": 262,
+   "kontext": "env proposition label prop:op2-targets item 'Spectral analysis'",
+   "text": "\\item \\textbf{spectral analysis.} \\checkmark\\ \\textbf{closed in \\qscver{v2.29.2}} (proposition~\\ref{prop:goe-fermionic}): $d_{-}$ is in the goe class ($\\beta=1$) by the $j^2=\\mathrm{id}$, eigenvalue~$-1$ argument.",
+   "text_raw": " \\item \\textbf{Spectral analysis.} \\checkmark\\ \\textbf{Closed in  \\QSCver{v2.29.2}} (Proposition~\\ref{prop:goe-fermionic}): $D_{-}$ is in the  GOE class ($\\beta=1$) by the $J^2=\\mathrm{id}$, eigenvalue~$-1$  argument.",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-SUCH-01",
+   "datei": "<GOE-Suche im nativen Quellensatz>",
+   "zeile_von": null,
+   "zeile_bis": null,
+   "kontext": "GOE-Suche im nativen Quellensatz",
+   "text": "keine native GOE-Statistik im geprueften Satz gefunden",
+   "text_raw": "keine native GOE-Statistik im geprueften Satz gefunden",
+   "quelle": "eigener Suchlauf",
+   "typ": "Suchprotokoll",
+   "tags": [],
+   "dateien": "siehe C4/B3-Suchlaeufe",
+   "treffer": []
+  },
+  {
+   "id": "KB-Q44",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 383,
+   "zeile_bis": 403,
+   "kontext": "env theorem label thm:op2-T4-equals-op1",
+   "text": "\\begin{theorem}[op~2 (t4) = op~1: $\\bsym$ as spectral scale ratio] \\label{thm:op2-t4-equals-op1} condition~(t4) of definition~\\ref{def:dirac-op-hplusminus} is structurally equivalent to op~1. specifically: \\begin{enumerate}[label=(\\roman*)] \\item the intrinsic spectrum of $d_{-} = l_0|_{\\hplusminus}$ equals $\\mathrm{spec}(l_0|_{\\hplusplus}) = \\{\\gamma_n\\}$ --- the same riemann zeros in both sectors. \\item the frame offset $\\bsym$ appears not as a direct eigenvalue of $d_{-}$ but as the \\emph{relative unfolding scale} between the two sectors: \\[ \\gl = \\frac{\\mathrm{goe\\text{-}unfolding\\text{ scale of }d_{-}}} {\\mathrm{gue\\text{-}unfolding\\text{ scale of }l_0|_{\\hplusplus}}}, \\qquad \\bsym = \\sqrt{\\frac{\\gl-1}{\\gl+1}}. \\] \\item showing $\\gl$ equals $\\gbi/\\gstring$ from cascade-first-principles is op~1 rewritten in spectral language. the two problems are identical. \\end{enumerate} \\end{theorem}",
+   "text_raw": "\\begin{theorem}[OP~2 (T4) = OP~1: $\\bsym$ as spectral scale ratio] \\label{thm:op2-T4-equals-op1} Condition~(T4) of Definition~\\ref{def:dirac-op-Hplusminus} is structurally equivalent to OP~1. Specifically: \\begin{enumerate}[label=(\\roman*)]  \\item The intrinsic spectrum of $D_{-} = L_0|_{\\Hplusminus}$ equals  $\\mathrm{spec}(L_0|_{\\Hplusplus}) = \\{\\gamma_n\\}$ --- the same  Riemann zeros in both sectors.  \\item The frame offset $\\bsym$ appears not as a direct eigenvalue  of $D_{-}$ but as the \\emph{relative unfolding scale} between  the two sectors:  \\[  \\gL = \\frac{\\mathrm{GOE\\text{-}unfolding\\text{ scale of }D_{-}}}  {\\mathrm{GUE\\text{-}unfolding\\text{ scale of }L_0|_{\\Hplusplus}}},  \\qquad  \\bsym = \\sqrt{\\frac{\\gL-1}{\\gL+1}}.  \\]  \\item Showing $\\gL$ equals $\\gBI/\\gstring$ from cascade-first-principles  is OP~1 rewritten in spectral language. The two problems are identical. \\end{enumerate} \\end{theorem}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q45",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 405,
+   "zeile_bis": 425,
+   "kontext": "ganzer proof nach label thm:op2-T4-equals-op1",
+   "text": "\\begin{proof} part~(i): by the stone--von neumann unitary equivalence (theorem~\\ref{thm:unitary-equiv}), $\\hplusplus$ and $\\hplusminus$ carry equivalent representations of $\\wa$, so $l_0$ has the same spectrum in both sectors. part~(ii): the frame offset $\\bsym$ is defined by $\\bsym=\\sqrt{(\\gl-1)/(\\gl+1)}$ (theorem~\\ref{thm:symmetric-frame}), where $\\gl=\\gbi/\\gstring$ is the ratio of the goe unfolding scale (lqg, $h^+_-$ sector) to the gue unfolding scale (string, $h^{++}$ sector) (remark~\\ref{rem:goe-gue-string-lqg}). the scale $\\gstring = \\ln 2/(\\pi\\sqrt{3})$ is determined by the $\\mathbb{z}/3\\mathbb{z}$ triolic balance and is extrinsically given. the scale $\\gbi$ requires deriving from the fermionic sector structure of $d_{-}$ --- which is exactly t4. part~(iii): the statement ``$\\gl$ can be derived from the sphaera cascade dynamics without reference to the external ratio $\\gbi/\\gstring$'' is the content of both op~1 and t4. they are the same problem. \\end{proof}",
+   "text_raw": "\\begin{proof} Part~(i): by the Stone--von Neumann unitary equivalence (Theorem~\\ref{thm:unitary-equiv}), $\\Hplusplus$ and $\\Hplusminus$ carry equivalent representations of $\\WA$, so $L_0$ has the same spectrum in both sectors.  Part~(ii): the frame offset $\\bsym$ is defined by $\\bsym=\\sqrt{(\\gL-1)/(\\gL+1)}$ (Theorem~\\ref{thm:symmetric-frame}), where $\\gL=\\gBI/\\gstring$ is the ratio of the GOE unfolding scale (LQG, $H^+_-$ sector) to the GUE unfolding scale (String, $H^{++}$ sector) (Remark~\\ref{rem:goe-gue-string-lqg}). The scale $\\gstring = \\ln 2/(\\pi\\sqrt{3})$ is determined by the $\\mathbb{Z}/3\\mathbb{Z}$ triolic balance and is extrinsically given. The scale $\\gBI$ requires deriving from the fermionic sector structure of $D_{-}$ --- which is exactly T4.  Part~(iii): the statement ``$\\gL$ can be derived from the Sphaera cascade dynamics without reference to the external ratio $\\gBI/\\gstring$'' is the content of both OP~1 and T4. They are the same problem. \\end{proof}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q46",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 263,
+   "zeile_bis": 267,
+   "kontext": "env proposition label prop:op2-targets item 'Frame-offset extraction'",
+   "text": "\\item \\textbf{frame-offset extraction.} \\emph{reframed in \\qscver{v2.29.3}} (theorem~\\ref{thm:op2-t4-equals-op1}): $\\bsym$ appears as the relative unfolding scale ratio between the goe sector ($d_{-}$) and gue sector ($l_0|_{\\hplusplus}$). this step is structurally equivalent to op~1 (same open problem, different language).",
+   "text_raw": " \\item \\textbf{Frame-offset extraction.} \\emph{Reframed in \\QSCver{v2.29.3}}  (Theorem~\\ref{thm:op2-T4-equals-op1}): $\\bsym$ appears as the  relative unfolding scale ratio between the GOE sector ($D_{-}$)  and GUE sector ($L_0|_{\\Hplusplus}$). This step is structurally  equivalent to OP~1 (same open problem, different language).",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q47",
+   "datei": "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md",
+   "zeile_von": 37,
+   "zeile_bis": 39,
+   "kontext": "zeile matching /E6 trägt/",
+   "text": "- **e6 trägt: der versatz bleibt ½.** s(2π) = −1 auf ganz 𝕊; kompression und schur-komplement sind unter der kopien-drehung kovariant, ebenso die kompressionen zu allen 256 involutionen aus e3. jede dieser definitionen hat die holonomie −1 und damit den versatz ½. **im bestand verschiebt keine andere wahl von involution oder definition den versatz zu β_sym.**",
+   "text_raw": "- **E6 trägt: Der Versatz bleibt ½.** S(2π) = −1 auf ganz 𝕊; Kompression und Schur-Komplement sind unter der Kopien-Drehung kovariant, ebenso   die Kompressionen zu allen 256 Involutionen aus E3. Jede dieser Definitionen hat die Holonomie −1 und damit den Versatz ½.   **Im Bestand verschiebt keine andere Wahl von Involution oder Definition den Versatz zu β_sym.**",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q48",
+   "datei": "notes/research/op2_d3_rest_h689/Ergebnis_H689_OP2_D3_Rest.md",
+   "zeile_von": 28,
+   "zeile_bis": 28,
+   "kontext": "zeile matching /Rest β_sym − ½ bleibt derselbe offene Rest/",
+   "text": "der gezwungene op2-spektralversatz ½ lässt sich nicht mit einem register-rest auf β_sym_voll schließen: in keinem der sechs scans (2 targets × 3 shifts) ein treffer innerhalb 5e-8, der nächste abstand 5,94e-4 — konsistent mit h684 (5,96e-4). die brücke ½ = zähl-bit j₀=½ (h683c/h684) bleibt dokumentiert, der rest β_sym − ½ bleibt derselbe offene rest wie in op1 (h270). die restdefekt-inventur bestätigt v5-r184 (21 model-state-einträge, 44 set-items; 14 class=set = 13 standalone set + 1 β-kette). op2 bleibt offen; op1 bleibt lokal geschlossen im erklärten rahmen (v5-r184), global offen. guard-regel: kein op wird als geschlossen dargestellt. seed-liste gleich (6/1/8); register v5.16.0 unverändert.",
+   "text_raw": "Der gezwungene OP2-Spektralversatz ½ lässt sich nicht mit einem Register-Rest auf β_sym_voll schließen: in keinem der sechs Scans (2 Targets × 3 Shifts) ein Treffer innerhalb 5e-8, der nächste Abstand 5,94e-4 — konsistent mit H684 (5,96e-4). Die Brücke ½ = Zähl-Bit j₀=½ (H683c/H684) bleibt dokumentiert, der Rest β_sym − ½ bleibt derselbe offene Rest wie in OP1 (H270). Die Restdefekt-Inventur bestätigt v5-r184 (21 model-state-Einträge, 44 set-Items; 14 class=set = 13 standalone set + 1 β-Kette). OP2 bleibt offen; OP1 bleibt lokal geschlossen im erklärten Rahmen (v5-r184), global offen. Guard-Regel: kein OP wird als geschlossen dargestellt. Seed-Liste gleich (6/1/8); Register v5.16.0 unverändert.",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q49",
+   "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+   "zeile_von": 427,
+   "zeile_bis": 444,
+   "kontext": "env corollary label cor:op2-status",
+   "text": "\\begin{corollary}[op~2 final status] \\label{cor:op2-status} of the four closure targets of op~2: \\begin{center} \\begin{tabular}{cll} \\toprule step & status & reference \\\\ \\midrule (t1) existence & \\checkmark closed (\\qscver{v2.29.3}) & theorem~\\ref{thm:op2-existence} \\\\ (t2) self-adjointness & \\checkmark closed (\\qscver{v2.29.3}) & theorem~\\ref{thm:op2-selfadj} \\\\ (t3) goe class & \\checkmark closed (\\qscver{v2.29.2}) & proposition~\\ref{prop:goe-fermionic} \\\\ (t4) frame offset & = op~1 & theorem~\\ref{thm:op2-t4-equals-op1} \\\\ \\bottomrule \\end{tabular} \\end{center} op~2 is closed except for (t4), which is identical to op~1. \\textbf{op~1 and op~2 are the same open problem.} \\end{corollary}",
+   "text_raw": "\\begin{corollary}[OP~2 final status] \\label{cor:op2-status} Of the four closure targets of OP~2: \\begin{center} \\begin{tabular}{cll} \\toprule Step & Status & Reference \\\\ \\midrule (T1) Existence & \\checkmark Closed (\\QSCver{v2.29.3}) & Theorem~\\ref{thm:op2-existence} \\\\ (T2) Self-adjointness & \\checkmark Closed (\\QSCver{v2.29.3}) & Theorem~\\ref{thm:op2-selfadj} \\\\ (T3) GOE class & \\checkmark Closed (\\QSCver{v2.29.2}) & Proposition~\\ref{prop:goe-fermionic} \\\\ (T4) Frame offset & = OP~1 & Theorem~\\ref{thm:op2-T4-equals-op1} \\\\ \\bottomrule \\end{tabular} \\end{center} OP~2 is closed except for (T4), which is identical to OP~1. \\textbf{OP~1 and OP~2 are the same open problem.} \\end{corollary}",
+   "quelle": "alt:v470",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q50",
+   "datei": "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+   "zeile_von": 9,
+   "zeile_bis": 9,
+   "kontext": "zeile matching /OP2 bleibt offen/",
+   "text": "**27.12.2026. vorab-notiz `vorab_h676_dirac_dminus.md` (commit db918f38, vor der rechnung). skript `k951_op2_dirac_dminus.py` (eigene 16-dim cayley–dickson-implementierung über fano-tabelle), ausgabe `k951_out.txt` + `k951_daten.json`; unabhängige gegenprobe `k951b_gegenprobe.py` (rekursive cd-multiplikation, anderer codepfad; wolfram engine nicht aktiviert, dokumentiert), `k951b_out.txt`; `vergleich.json` 10/10 in toleranz. status: h676a/b nach wortlaut — urteil: **trägt teilweise** (a erfüllt: unabhängiger existenz-/selbstadjungiertheits-nachweis; b: spektrum liest keine register-zahl aus, op2 bleibt offen).**",
+   "text_raw": "**27.12.2026. Vorab-Notiz `Vorab_H676_Dirac_Dminus.md` (Commit db918f38, vor der Rechnung). Skript `k951_op2_dirac_dminus.py` (eigene 16-dim Cayley–Dickson-Implementierung über Fano-Tabelle), Ausgabe `k951_out.txt` + `k951_daten.json`; unabhängige Gegenprobe `k951b_gegenprobe.py` (rekursive CD-Multiplikation, anderer Codepfad; Wolfram Engine nicht aktiviert, dokumentiert), `k951b_out.txt`; `vergleich.json` 10/10 in Toleranz. Status: H676a/b nach Wortlaut — Urteil: **trägt teilweise** (a erfüllt: unabhängiger Existenz-/Selbstadjungiertheits-Nachweis; b: Spektrum liest keine Register-Zahl aus, OP2 bleibt offen).**",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q51",
+   "datei": "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+   "zeile_von": 9,
+   "zeile_bis": 9,
+   "kontext": "zeile matching /OP2 bleibt offen/",
+   "text": "**27.12.2026. vorab-notiz `vorab_h684_d3_spektral.md` (commit 8df905fe, vor der rechnung). skript `k959_op2_d3_spektral.py` (numpy, saat 684), ausgabe `k959_out.txt` + `k959_daten.json`; unabhängige gegenprobe `k959b_gegenprobe.py` (rekursiver cd-multiplikationspfad, saat 9590; wolfram engine nicht aktiviert, dokumentiert), `k959b_out.txt`; `vergleich.json` 3/3 in toleranz (ketten-treffer 0 = 0 exakt). status: h684a/b/c nach wortlaut — urteil: **trägt teilweise** (versatz ½ = bit j₀=½ gezwungen und über h683c mit der op1-kette verbunden; spektralauslesung von β_pair/β_sym widerlegt). op2 bleibt offen.**",
+   "text_raw": "**27.12.2026. Vorab-Notiz `Vorab_H684_D3_Spektral.md` (Commit 8df905fe, vor der Rechnung). Skript `k959_op2_d3_spektral.py` (numpy, Saat 684), Ausgabe `k959_out.txt` + `k959_daten.json`; unabhängige Gegenprobe `k959b_gegenprobe.py` (rekursiver CD-Multiplikationspfad, Saat 9590; Wolfram Engine nicht aktiviert, dokumentiert), `k959b_out.txt`; `vergleich.json` 3/3 in Toleranz (Ketten-Treffer 0 = 0 exakt). Status: H684a/b/c nach Wortlaut — Urteil: **trägt teilweise** (Versatz ½ = Bit j₀=½ gezwungen und über H683c mit der OP1-Kette verbunden; Spektralauslesung von β_pair/β_sym widerlegt). OP2 bleibt offen.**",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-Q52",
+   "datei": "notes/research/op2_d3_rest_h689/Ergebnis_H689_OP2_D3_Rest.md",
+   "zeile_von": 9,
+   "zeile_bis": 9,
+   "kontext": "zeile matching /OP2 und OP1 bleiben offen/",
+   "text": "**28.12.2026. vorab-notiz `vorab_h689_op2_d3_rest.md` (commit 924ef1be, vor der rechnung). skript `k964_op2_d3_rest.py`, ausgabe `k964_out.txt` + `k964_daten.json`; unabhängige gegenprobe `k964b_gegenprobe.py` (rohtext-regex statt json-walk, umgekehrte target/shift-reihenfolge), `k964b_out.txt`; `vergleich.json` 18/18 in toleranz. status: audit/scan nach wortlaut — urteil: **trägt teilweise** (kandidat „versatz ½ + register-rest = β_sym_voll“ widerlegt: 0 treffer bei 5e-8 in allen sechs shift/target-kombinationen, nächster abstand 5,94e-4 — konsistent mit h684; restdefekt-inventur trägt: 21 model-state, 44 set-items = v5-r184). op2 und op1 bleiben offen — kein op wird als geschlossen dargestellt.**",
+   "text_raw": "**28.12.2026. Vorab-Notiz `Vorab_H689_OP2_D3_Rest.md` (Commit 924ef1be, vor der Rechnung). Skript `k964_op2_d3_rest.py`, Ausgabe `k964_out.txt` + `k964_daten.json`; unabhängige Gegenprobe `k964b_gegenprobe.py` (Rohtext-Regex statt JSON-Walk, umgekehrte Target/Shift-Reihenfolge), `k964b_out.txt`; `vergleich.json` 18/18 in Toleranz. Status: Audit/Scan nach Wortlaut — Urteil: **trägt teilweise** (Kandidat „Versatz ½ + Register-Rest = β_sym_voll“ widerlegt: 0 Treffer bei 5e-8 in allen sechs Shift/Target-Kombinationen, nächster Abstand 5,94e-4 — konsistent mit H684; Restdefekt-Inventur trägt: 21 model-state, 44 set-Items = v5-r184). OP2 und OP1 bleiben offen — kein OP wird als geschlossen dargestellt.**",
+   "quelle": "nativ",
+   "typ": "wörtlich",
+   "tags": []
+  },
+  {
+   "id": "KB-SUCH-02",
+   "datei": "<C4-Pi_n-Suche>",
+   "zeile_von": null,
+   "zeile_bis": null,
+   "kontext": "C4-Pi_n-Suche",
+   "text": "Ergebnis: im geprueften Quellensatz nicht registriert (begrenzte Suche ueber 19 Dateien des festen Quellensatzes + 3 Kontext-Dateien aus Vorwissen 5, gesondert markiert; Pi-Treffer alt:v470: 3, nativ: 1 (negative Aussagen), kontext: 0; native Definitionskandidaten: 0; keine Aussage ueber universelle Abwesenheit)",
+   "text_raw": "Ergebnis: im geprueften Quellensatz nicht registriert (begrenzte Suche ueber 19 Dateien des festen Quellensatzes + 3 Kontext-Dateien aus Vorwissen 5, gesondert markiert; Pi-Treffer alt:v470: 3, nativ: 1 (negative Aussagen), kontext: 0; native Definitionskandidaten: 0; keine Aussage ueber universelle Abwesenheit)",
+   "quelle": "eigener Suchlauf",
+   "typ": "Suchprotokoll",
+   "tags": [],
+   "dateien": [
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/README.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Vorab_H274_J_Eindeutigkeit.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/README.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Vorab_H270_OP2_Dirac_nativ.md",
+    "notes/research/op2_d3_rest_h689/Ergebnis_H689_OP2_D3_Rest.md",
+    "notes/research/op2_d3_rest_h689/README.md",
+    "notes/research/op2_d3_rest_h689/Vorab_H689_OP2_D3_Rest.md",
+    "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+    "notes/research/op2_d3_spektral_h684/README.md",
+    "notes/research/op2_d3_spektral_h684/Vorab_H684_D3_Spektral.md",
+    "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+    "notes/research/op2_dirac_dminus_h676/README.md",
+    "notes/research/op2_dirac_dminus_h676/Vorab_H676_Dirac_Dminus.md",
+    "notes/research/v4_10_0_r79_op2_dirac/README.md",
+    "notes/research/v4_10_0_r79_op2_dirac/rounds/v4100_r79_round.tex",
+    "sources/research/parts/v470/10_sphaera_and_physics.tex",
+    "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+    "paper/physics-standalone/sections/09-open.tex",
+    "sources/research/parts/v4100-post-release-layers.tex",
+    "sources/research/parts/v5-research-layers.tex"
+   ],
+   "treffer": [
+    {
+     "datei": "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+     "zeile": 45,
+     "pattern": "(?i)kaskadenprojektion",
+     "kontext": "- **(d4) in neuer form:** die kaskadenprojektionen des alten texts haben hier kein natives gegenstück; verträglich ist d₋ mit der kopien-drehung (s(θ) vertauscht",
+     "kategorie": "nativ"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 231,
+     "pattern": "\\\\Pi_?n\\b",
+     "kontext": "$[d_{-},\\pi_n|_{\\hplusminus}]=0$ for all $n$.",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 331,
+     "pattern": "\\\\Pi_?n\\b",
+     "kontext": "$l_0$ commutes with all cascade projections $\\pi_n$ by construction",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 333,
+     "pattern": "\\\\Pi_?n\\b",
+     "kontext": "hence $[d_{-},\\pi_n|_{\\hplusminus}] = [l_0,\\pi_n]|_{\\hplusminus} = 0$.",
+     "kategorie": "alt:v470"
+    }
+   ]
+  },
+  {
+   "id": "KB-SUCH-03",
+   "datei": "<GOE-Suche nativ>",
+   "zeile_von": null,
+   "zeile_bis": null,
+   "kontext": "GOE-Suche nativ",
+   "text": "native GOE-Treffer: 0; kontext_vorwissen5: 5 — keine native GOE-Statistik im geprueften Satz",
+   "text_raw": "native GOE-Treffer: 0; kontext_vorwissen5: 5 — keine native GOE-Statistik im geprueften Satz",
+   "quelle": "eigener Suchlauf",
+   "typ": "Suchprotokoll",
+   "tags": [],
+   "dateien": [
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Ergebnis_H274_J_Eindeutigkeit.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/README.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/j_eindeutig_h274/Vorab_H274_J_Eindeutigkeit.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/README.md",
+    "notes/research/hilbert_shift_felder_2026_11_24/op2_dirac_nativ_h270/Vorab_H270_OP2_Dirac_nativ.md",
+    "notes/research/op2_d3_rest_h689/Ergebnis_H689_OP2_D3_Rest.md",
+    "notes/research/op2_d3_rest_h689/README.md",
+    "notes/research/op2_d3_rest_h689/Vorab_H689_OP2_D3_Rest.md",
+    "notes/research/op2_d3_spektral_h684/Ergebnis_H684_D3_Spektral.md",
+    "notes/research/op2_d3_spektral_h684/README.md",
+    "notes/research/op2_d3_spektral_h684/Vorab_H684_D3_Spektral.md",
+    "notes/research/op2_dirac_dminus_h676/Ergebnis_H676_Dirac_Dminus.md",
+    "notes/research/op2_dirac_dminus_h676/README.md",
+    "notes/research/op2_dirac_dminus_h676/Vorab_H676_Dirac_Dminus.md",
+    "notes/research/v4_10_0_r79_op2_dirac/README.md",
+    "notes/research/v4_10_0_r79_op2_dirac/rounds/v4100_r79_round.tex",
+    "sources/research/parts/v470/10_sphaera_and_physics.tex",
+    "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+    "paper/physics-standalone/sections/09-open.tex",
+    "sources/research/parts/v4100-post-release-layers.tex",
+    "sources/research/parts/v5-research-layers.tex"
+   ],
+   "treffer": [
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 908,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\begin{remark}[connection to goe/gue spectral ratio]",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 909,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\label{rem:dual-origin-goe-gue}",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 910,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "by proposition~\\ref{prop:goe-fermionic} and",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 911,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "remark~\\ref{rem:goe-gue-string-lqg},",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 912,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "$\\gl = \\gbi/\\gstring$ is the ratio of the goe scale ($h^+_-$, lqg) to",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 916,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\frac{\\text{goe scale}}{\\text{gue scale}}",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1510,
+     "pattern": "(?i)spacing distribution",
+     "kontext": "\\item \\textbf{spacing distribution remains lorentz-invariant.}",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1527,
+     "pattern": "(?i)spacing distribution",
+     "kontext": "with correct photon-frame unfolding, the spacing distribution",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1529,
+     "pattern": "(?i)dyson",
+     "kontext": "with standard unfolding, the effective dyson index shifts to",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1740,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\begin{proposition}[goe class of the fermionic sector]",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1741,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\label{prop:goe-fermionic}",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1743,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "lies in the \\emph{gaussian orthogonal ensemble} (goe, $\\beta=1$) universality",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1754,
+     "pattern": "(?i)wigner",
+     "kontext": "by the wigner--dyson--mehta classification, a self-adjoint operator",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1756,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "goe class ($\\beta=1$). hence $d_-\\in\\mathrm{goe}$.",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1759,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\begin{remark}[the goe/gue split encodes the string/lqg duality]",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1760,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\label{rem:goe-gue-string-lqg}",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1770,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "$\\hplusminus$ (fermionic) & $d_-$ & goe ($\\beta=1$) & lqg \\\\",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1775,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "$\\gbi$ is the goe coupling (lqg/fermion sector).",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1777,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\emph{ratio of the goe and gue universality scales} of the same",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/10_sphaera_and_physics.tex",
+     "zeile": 1784,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "$\\hplusplus$ (gue sector) and are unaffected by the goe nature of",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 260,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\qscver{v2.29.2}} (proposition~\\ref{prop:goe-fermionic}): $d_{-}$ is in the",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 261,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "goe class ($\\beta=1$) by the $j^2=\\mathrm{id}$, eigenvalue~$-1$",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 265,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "relative unfolding scale ratio between the goe sector ($d_{-}$)",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 346,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "the goe class is correctly established in",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 347,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "proposition~\\ref{prop:goe-fermionic} using the ambient $j$-symmetry",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 395,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "\\gl = \\frac{\\mathrm{goe\\text{-}unfolding\\text{ scale of }d_{-}}}",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 413,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "where $\\gl=\\gbi/\\gstring$ is the ratio of the goe unfolding scale",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 415,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "(remark~\\ref{rem:goe-gue-string-lqg}).",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v470/18_op1_op2_mathematics.tex",
+     "zeile": 437,
+     "pattern": "(?i)\\bGOE\\b",
+     "kontext": "(t3) goe class & \\checkmark closed (\\qscver{v2.29.2}) & proposition~\\ref{prop:goe-fermionic} \\\\",
+     "kategorie": "alt:v470"
+    },
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 9991,
+     "pattern": "(?i)wigner",
+     "kontext": "\\paragraph{theoremlet v4.10.0-r73.7 (\\(\\varphi\\) is not a wigner rotation of the frame boosts; h224, k438; no hit).}",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 10051,
+     "pattern": "(?i)wigner",
+     "kontext": "value \\(\\varphi=0.0395773\\) & measured; not a wigner rotation (r73.7), not a modulus minimum (r73.8), not fixed by a simple exchange-breaking term (r73.9), number searches without hit\\\\",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 10073,
+     "pattern": "(?i)wigner",
+     "kontext": "r73.7 (wigner rotation) & r \\(\\to\\) m, r \\(\\to\\) t, m \\(\\leftrightarrow\\) t, declared boosts \\(\\varepsilon\\), \\(2\\varepsilon\\) & rotation angle compared with \\(\\varphi\\) in m\\\\",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v4100-post-release-layers.tex",
+     "zeile": 10116,
+     "pattern": "(?i)wigner",
+     "kontext": "\\texttt{elternterm\\_\\allowbreak vorzeichen\\_\\allowbreak h223/}, \\texttt{wigner\\_\\allowbreak drehung\\_\\allowbreak h224/},",
+     "kategorie": "kontext_vorwissen5"
+    },
+    {
+     "datei": "sources/research/parts/v5-research-layers.tex",
+     "zeile": 9603,
+     "pattern": "(?i)dyson",
+     "kontext": "\\emph{exact (wolfram, interaction picture):} with \\(u=r(x)w\\), \\(x=t-1/2\\), \\(w'=-im(x)w/t^3\\), \\(m(x)=\\bar c+d\\cos2x+\\tfrac12e\\sin2x\\) (\\(\\bar c,d,e=ca-ac\\) real, symmetric), the dyson series gives \\",
+     "kategorie": "kontext_vorwissen5"
+    }
+   ]
+  }
+ ],
+ "urteil_nach_vorab_kriterien": "trägt (als Audit): A1–A3, B1–B3, C1–C4 erfüllt",
+ "urteil_details": {
+  "A_ok": true,
+  "B_ok": true,
+  "C_ok": true,
+  "C_kern_ok": true
+ },
+ "offene_punkte": [
+  "Vergleich mit k999 (Hauptagent) steht noch aus: Schlüsselwerte und Klassifikationen muessen in vergleich999_qam.json abgeglichen werden (Pflicht laut Vorab-Notiz); k999b_daten.json liefert die k999b-Seite.",
+  "Wolfram Engine nicht aktiviert — wie in k951b/k959b/k964b offengelegt; unabhängige Implementierung ist die Gegenprobe.",
+  "C4 ist eine begrenzte Suche im festen Quellensatz ('im geprueften Quellensatz nicht registriert'), kein Beweis universeller Abwesenheit.",
+  "D3 bleibt fuer die native Kompression nicht erfüllt (Versatz 1/2 != beta_sym); OP2 bleibt offen.",
+  "T3: keine native GOE-Statistik im geprueften Satz — fehlende Statistik ist kein GOE-Beweis."
+ ]
+}
