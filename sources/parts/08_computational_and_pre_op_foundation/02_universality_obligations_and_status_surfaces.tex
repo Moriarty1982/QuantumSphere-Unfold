@@ -513,6 +513,13 @@ The point of the traffic-light ledger is precisely to stop the continuation bloc
 
 Once the inherited continuation queue has been sorted by total/imbalance burden and by the traffic-light rule, the older named OP fronts should no longer be carried unchanged merely for historical convenience. The next consolidation step is therefore to synchronize the inherited OP labels against the presently certified structure itself. The point is not to rename difficulty away, but to state explicitly which earlier OP fronts are already structurally discharged, which no longer survive as independent fronts, and which remain as the genuine residual core for the next version.
 
+\paragraph{Current OP2 qualification (H724/v5-r238).}
+The OP2 absorption and two-core queue below are preserved historical
+bookkeeping, not the current OP2 status. The old D1--D4/T1--T4 closure
+chain and \texttt{cor:op2-status} are not adopted; OP~2 remains open. See
+Section~\ref{sec:op2-native-h724} and
+Appendix~\ref{app:op2-pre-h724-archive}.
+
 \begin{definition}[Synchronized OP ledger]
 A \emph{synchronized OP ledger} on the present compressed computational line assigns every inherited named OP front \(P\) to exactly one of the following three statuses:
 \begin{enumerate}[leftmargin=2em]

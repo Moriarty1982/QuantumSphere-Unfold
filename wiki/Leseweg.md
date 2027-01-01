@@ -21,6 +21,10 @@ Den Quellstand festhalten, die genaue Behauptung samt Definitionen und Vorausset
 
 Das [Forschungs-README](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/sources/research/README.md) beschreibt Bereiche und verweist auf Analysen. Seine älteren Abschnitte enthalten historische Aussagen über eingefrorene Fragmente; für die 4.10-Basis gilt die neuere Einordnung am Anfang und in den Basisnotizen.
 
+### Aktuelle OP2-Korrektur im modularen Active-Core (01.01.2027)
+
+Für diese Frage im modularen Active-Core zuerst `sec:op2-native-h724` lesen: $D_-=A L_0 A$ mit Projektoren auf dem umgebenden Raum, Sektorerhalt und $D_-^2=A L_0^2A-K$; Versatz ½ statt $\beta_{\mathrm{sym}}$. Die alte OP2/GOE-Closure ist nicht übernommen und steht nur noch wortgleich in 17 Fragmenten unter `app:op2-pre-h724-archive` (Beweisgeschichte). **OP2 bleibt offen.**
+
 ## Werkzeuge und Reproduzierbarkeit
 
 Die [Framework-Schnittstelle](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/scripts/qsc_audit/FRAMEWORK_INTERFACE.md) erklärt QAM/MML/MMA und ihre Grenzen. Die [Tensorgrammatik](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/scripts/qsc_audit/TENSOR_GRAMMAR.md) erläutert Rollenprüfungen. Das [MCP-README](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/main/mcp/README.md) dokumentiert begrenzte Audit- und Build-Werkzeuge. Die Wiki-Seite [QAM](https://github.com/Moriarty1982/QuantumSphere-Unfold/wiki/QAM) zeigt die Werkzeuge am Lauf und listet Beispielprogramme in QAM, MMA und MML 2 (`qam/lang/examples/`). Ein erfolgreicher Lauf belegt nur die jeweils geprüfte Eigenschaft.

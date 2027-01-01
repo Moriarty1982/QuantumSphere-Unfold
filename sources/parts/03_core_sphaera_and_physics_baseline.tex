@@ -369,6 +369,12 @@ The three sectors correspond to the sign of $\mathrm{Re}(\zminus)$:
 \end{itemize}
 \end{definition}
 
+\paragraph{Current status of the legacy unitary-equivalence block.}
+The following theorem is retained for provenance. Its earlier proof has not
+been a proof source since v4.8.0-r04; the equivalence remains open. It is
+not used in the corrected OP2 compression of
+Section~\ref{sec:op2-native-h724}.
+
 \begin{theorem}[Unitary equivalence via Stone--von Neumann]\label{thm:unitary-equiv}
 The three kernels $K_1,K_2,K_3$ carry unitarily equivalent
 irreducible representations of the Weyl algebra $\WA$.
@@ -883,20 +889,13 @@ $\Gamma_P$ shifts $\bsym$ from the Hopf candidate $1/\sqrt{3}$ by
 the factor $\delta_{\mathrm{CL}}$, and the same correction applies here.
 \end{proof}
 
-\begin{remark}[Connection to GOE/GUE spectral ratio]
-\label{rem:dual-origin-goe-gue}
-By Proposition~\ref{prop:goe-fermionic} and
-Remark~\ref{rem:goe-gue-string-lqg},
-$\gL = \gBI/\gstring$ is the ratio of the GOE scale ($H^+_-$, LQG) to
-the GUE scale ($H^{++}$, String). The geometric relation $\gL\approx
-1/\bsym = 1/\sin(\theta_H/2)$ therefore says:
-\[
-  \frac{\text{GOE scale}}{\text{GUE scale}}
-  \;\approx\;
-  \frac{1}{\sin(\text{matter Hopf angle}/2)}.
-\]
-The matter observer's position on $S^3$ (the Hopf angle $\theta_H$)
-encodes the ratio of the two random-matrix universality classes.
+\begin{remark}[Current OP2 spectral status after H724]
+\label{rem:op2-spectral-status-h724}
+The earlier interpretation of $\gL=\gBI/\gstring$ as a ratio of GOE and
+GUE scales of $D_-$ and $L_0$ is not adopted. For the native compression,
+Proposition~\ref{prop:op2-compression-h724} gives offset $\tfrac12$, not
+$\bsym$; the remaining gap is an OP1 residue. No random-matrix universality
+class or String/LQG identification follows from this compression.
 \end{remark}
 
 \begin{quote}\small
@@ -1050,6 +1049,13 @@ $\gstring\approx 0.1274$, Theorem~\ref{thm:symmetric-frame} gives
 $\bsym=\sqrt{(\gBI-\gstring)/(\gBI+\gstring)}\approx 0.5493$, hence
 $\theta_H=2\arcsin(0.5493)\approx 66.64^\circ$.
 \end{proof}
+
+\paragraph{Current OP2 qualification of the Hopf-gap remark.}
+The final sentence's old OP2 prerequisite in the following historical remark
+is not adopted. The corrected native compression has offset $\tfrac12$, and
+$\bsym-\tfrac12$ is the OP1 remainder, not a consequence of $D_-$
+(Section~\ref{sec:op2-native-h724}). The remaining Hopf-gap discussion is
+unchanged.
 
 \begin{remark}[The Hopf gap and OP~1]
 \label{rem:bsym-hopf-gap}
@@ -1522,6 +1528,13 @@ contributions are identified with $\Lambda$, $T_{\mu\nu}$, and
 $G_{\mu\nu}$ respectively.
 \end{proof}
 
+\paragraph{Current status of the legacy GUE/Riemann block.}
+The following block is retained for provenance, not as a proof source for
+the corrected OP2 compression. The research line archives this derivation
+(v4.8.0-r05), and its old commutation assumption is incompatible with the
+native odd share $7/32$ found in H270/H724. No GOE/GUE assignment for $D_-$
+follows.
+
 \begin{theorem}[GUE from the Sphaera]\label{thm:gue}
 The eigenvalues $\{\gamma_\rho\}$ of $L_0$ on $\Hplusplus$ --- which
 are the imaginary parts of the non-trivial Riemann zeros
@@ -1798,6 +1811,12 @@ the GUE taktgeber, running on the photon ground state $\zminus=0$,
 is globally consistent with $\beta=2$.
 \end{remark}
 
+\paragraph{Current status of the legacy GUE self-determination block.}
+The following block is retained for provenance. The research line marks it
+archived and contradicted on zeros 1--2000 (v4.8.0-r08). It is not used in
+the corrected OP2 compression; any separate Dirac-probe or prediction use
+remains subject to its own open premises.
+
 \begin{theorem}[GUE self-determination of $\gL$]\label{thm:gue-selfdet}
 Define the photon-frame unfolding of the Riemann zeros
 $0<\gamma_1<\gamma_2<\cdots$ by
@@ -1833,52 +1852,14 @@ $\chi^2$ improvement $\approx 21\%$ over standard unfolding).
 Full formal proof: Appendix~\ref{app:formal-reintegrated}; the detailed witness lemma formerly labelled \texttt{lem:gue-selfdet-formal} is preserved in the historical-witness PDF of the same release bundle.
 \end{proof}
 
-\begin{proposition}[GOE class of the fermionic sector]
-\label{prop:goe-fermionic}
-The Dirac operator $D_{-}$ on $\Hplusminus$ (Definition~\ref{def:dirac-op-Hplusminus})
-lies in the \emph{Gaussian Orthogonal Ensemble} (GOE, $\beta=1$) universality
-class, not the GUE class.
-\end{proposition}
-
-\begin{proof}
-By condition~(D1) of Definition~\ref{def:dirac-op-Hplusminus}, $D_-$
-anticommutes with $J$. On $\Hplusminus$, the involution $J$ acts with
-eigenvalue $-1$: $J\cdot A(f) = -A(f)$ for all $A(f)\in\Hplusminus$.
-This makes $J$ an anti-unitary involution on $\Hplusminus$.
-By axiom~(S4), $J^2=\mathrm{id}$, so $J$ is an anti-unitary operator
-with $J^2=+1$ acting on the domain of $D_-$.
-By the Wigner--Dyson--Mehta classification, a self-adjoint operator
-with an anti-unitary symmetry $T$ satisfying $T^2=+1$ lies in the
-GOE class ($\beta=1$). Hence $D_-\in\mathrm{GOE}$.
-\end{proof}
-
-\begin{remark}[The GOE/GUE split encodes the String/LQG duality]
-\label{rem:goe-gue-string-lqg}
-The two universality classes correspond precisely to the two sectors of
-the $HC$-decomposition $\Hplus = \Hplusplus\oplus\Hplusminus$:
-\begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{llll}
-\toprule
-Sector & Operator & Class & Physical theory \\
-\midrule
-$\Hplusplus$ (bosonic) & $L_0$ & GUE ($\beta=2$) & String theory \\
-$\Hplusminus$ (fermionic) & $D_-$ & GOE ($\beta=1$) & LQG \\
-\bottomrule
-\end{tabular}
-\end{center}
-$\gstring$ is the GUE coupling (string/photon sector);
-$\gBI$ is the GOE coupling (LQG/fermion sector).
-Their ratio $\gL = \gBI/\gstring \approx 1.864$ is therefore the
-\emph{ratio of the GOE and GUE universality scales} of the same
-underlying spectral operator.
-This is the deepest structural meaning of $\gL$:
-it measures how far the fermionic frame sits from the bosonic frame
-in spectral-statistical terms.
-
-\emph{Crucially, the Riemann zeros are eigenvalues of $L_0$ on
-$\Hplusplus$ (GUE sector) and are unaffected by the GOE nature of
-$D_-$ on $\Hplusminus$. The two operators act on orthogonal sectors.}
+\begin{remark}[No GOE assignment for the native compression]
+\label{rem:op2-no-goe-h724}
+On $\Hplusminus$, $J=-I$ is linear, not antiunitary. Consequently the old
+proof of Proposition~\texttt{prop:goe-fermionic} is not valid, and no GOE
+assignment for $D_-$ is adopted. Native GOE statistics are not registered
+in the audited native source set; this is a bounded source statement, not
+universal absence. The earlier GOE/GUE--String/LQG table is preserved only
+in Appendix~\ref{app:op2-pre-h724-archive}.
 \end{remark}
 
 \begin{remark}[The taktgeber runs on the ideal line]
