@@ -81,7 +81,7 @@ Spalten: Lehrbuch-Frame · invariant · übersetzen (wie) · Status/Beleg.
 | **Mischungswinkel (PMNS, Lepton)** | Eigenbasen im **selben** Frame | Überlapp im selben Frame | vor jedem Datenvergleich Maske D = exp(εW_l), ε = artanh β_sym anwenden; Abbildungen, die mit der Gruppe vertauschen, verschieben nichts | belegt (H45, H134, Regel 25.11.) |
 | **Kopplungen (γ_BI, α …)** | Messung in M | – | `thm:frame-offset`: γ_beob = γ₀·γ_L ist Lesart (Z1), OP1 offen | Lesart |
 | **Feldenergie, E/B-Anteile** | R (reines E-Feld) | E² − B², E·B | u_M/u_R = γ_L; Anteile E²:B² = 76,8 : 23,2 in M (H296); Achse b_S ist Konvention (H297) | belegt |
-| **OP2-Graduierung/Kompression** (H724: `D₋=A L₀ A`, `J=diag(I,−I)`) | feste Hilbertraum-Algebra, kein physikalischer Frame-Wechsel | `J²`, Projektor- und Kommutatoridentitäten; Sektorerhalt `[D,J]=0` gegen Anticommutation `{D,J}=0` getrennt | keine Übersetzung und kein Faktor; eine physikalische Spektralauslesung erst in M vergleichen. Alte D1-Kette nicht tragfähig; korrigierte native Kompression mit Versatz ½, D3/D4/GOE offen | **offen** (H724, Audit trägt; kein OP2-Schluss) |
+| **OP2-Graduierung/Kompression** (H724: `D₋=A L₀ A`, `J=diag(I,−I)`) | H724-Hilfsrechnung frame-frei; Register-Heimat M nur für eine etwaige physikalische Auslesung | `J²`, Projektor- und Kommutatoridentitäten; Sektorerhalt `[D,J]=0` gegen Anticommutation `{D,J}=0` getrennt; Spektralversatz und Ladung als Skalare | keine Übersetzung und kein Faktor in der Hilfsrechnung; eine physikalische Spektralauslesung erst in M vergleichen. Alte D1-Kette nicht tragfähig; korrigierte native Kompression mit Versatz ½, D3/D4/GOE offen | **offen** (H724, Audit trägt; kein OP2-Schluss) |
 
 ### 2.4 Kosmologie (OP5)
 
