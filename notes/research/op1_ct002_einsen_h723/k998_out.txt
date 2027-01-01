@@ -1,0 +1,65 @@
+=== H723 (k998): Die drei Einsen der CT-002-Kopplung ===
+  Konstanten: gamma_M = 0.237533 (CT-001); gamma_Z = 0.237532958 (H633); 6phi = 0.2374640442; Delta_Phi_CT = 0.118724 (CT-001, PDG 2024 rueckwaerts)
+  sigma(kappa*s) aus CT-001-Band [0.49974; 0.4999] = 8.00e-05
+
+--- (1) Fluss durch Kappe = Raumwinkel/2 (natuerliche Verbindung A = (1-cos theta)/2 dphi) ---
+  Omega_cap = 2pi(1-cos theta); Fluss = pi(1-cos theta); Fluss - Omega_cap/2 = 0 (sympy exakt)
+  Dichte = Fluss/Omega_cap = 1/2 (exakt)
+
+--- (2) I1-Weltflaeche A_ws/l^2 = phi/2 (Sektorformel A = r^2 theta/2 mit r = l, theta = phi) ---
+  A_ws/l^2 = varphi/2; A_ws/l^2 - phi/2 = 0 (sympy exakt)
+
+--- (3) gammaK-Phase ueber vollen Umlauf = Boltzmann-Exponent der Zaehlregel (CT-001 S3(2)) ---
+  j = 1/2: gamma*w*2pi = 2 pi gamma a(j) ; diff = 0 (exakt); numerisch 2 pi gamma_M a(j) = 1.292511613154e+00
+  j = 1: gamma*w*2pi = 2 pi gamma a(j) ; diff = 0 (exakt); numerisch 2 pi gamma_M a(j) = 2.110662625899e+00
+
+--- (4) kappa(w) = Delta_Phi/(gamma_M w) reproduziert CT-001 S3 ---
+  w = 1/2: kappa = 0.99964  (CT-001: 0.99964 ± 0.00016)
+  w = a(1/2) = sqrt(3)/2: kappa = 0.57714  (CT-001: 0.57714)
+  Abgleich CT-001: |kappa(1/2) - 0.99964| = 2.15e-06 OK; |kappa(a(1/2)) - 0.57714| = 3.67e-06 OK
+
+--- (5) Q => R unter der I1-Annahme κ = φ (Guard: euklidischer Winkel = Rapidität) ---
+  gamma_M*(1/2)*1 = gM/2 ; gamma_M*A_ws/l^2 (phi=1) = gM/2 ; diff = 0 (exakt)
+  -> Verknuep fung Q=>R existiert exakt, aber nur unter der I1-Guard-Annahme κ = φ (I1-Notiz Punkt 4)
+
+--- (6) R <-> Sektorformel: dieselbe Aussage in zwei Sprachen (CT-001 S2/S3) ---
+  gamma_M*(1/2)*1 rad = gM/2 ; A/r^2 (theta = gamma_M) = gM/2 ; diff = 0 (exakt)
+  -> keine neue Verknuep fung: CT-001 S2/S3 bestätigt („dieselbe Aussage in zwei Sprachen“)
+
+--- (7) C => Dichte 1/2 nur mit zusaetzlicher Verteilungsannahme ---
+  Gesamtfluss 2pi ueber S^2 (Raumwinkel 4pi): mittlere Dichte = 1/2 (exakt)
+  konstante Dichte folgt nur aus C = 1 PLUS rotationssymmetrischer (natuerlicher) Verbindung —
+  C allein legt die Verteilung nicht fest (genau der H722-benannte fehlende Punkt)
+
+--- (8) Nicht-Verknuepfungen im Bestand ---
+  C -/-> Q: keine registrierte Abbildung Windungszahl -> Querungszahl (Stringquerung vs. Buendelwindung)
+  Q -/-> C, R -/-> C: ebenso keine registrierte Abbildung
+  Beleg: grep over notes/research und sources nach Querungszahl/Windungszahl als Rechnung: keine Treffer (Vorab-Notiz)
+
+--- H723b: kleinste Anregung (T11 / QAM-Shift) — Zitatenachweis ---
+  T11: thm:string-lqg-duality (sources/parts/03_core_sphaera_and_physics_baseline.tex Z. 580-595): H+ = H++ (+) H+- ; C(f) = 1/2(f+Jf) symmetrisch/bosonisch = String theory ; A(f) = 1/2(f-Jf) antisymmetrisch/fermionisch = LQG ; unitär äquivalent nach Stone-von Neumann
+  -> zwei Sektoren (symmetrisch/antisymmetrisch), KEINE Stufenleiter, keine kleinste Anregung
+  QAM-Shift: def:qam-hilbert-shift-plan: H_QAM(<i,x1,...,xm>) := <i+1,x1,...,xm> — „It shifts only the constructor tag. It does not change the stored payload ... or any mathematical content carried by the payload.“ ; prop:qam-hilbert-shift-conservative-shape: „conservative reindexing“ — payloads, constructor distinctions, admissibility status, readout compatibility, closure-relevant truth values preserved
+  -> Tag-Differenz 1 ist kein Radiant; konservative Reindizierung ohne Inhaltsänderung kann per Konstruktion
+     keine Stufe phi = 1 liefern; CT-001 S5 („inhaltsfreie Umbenennung“) bestätigt
+
+--- Kontrollen ---
+  (i) Fluss(Halbkugel) = pi(1-cos(pi/2)) = 3.141592653589793 = pi ; h = exp(i pi) = (-1.000000000000000 +5.666e-16j)
+      float-Vorlauf: |h-(-1)| = 5.666e-16 (float-Schranke 1e-12: OK); die vorab festgelegte Schranke 1e-40 wird in k998b (mpmath 50) geprueft
+  (ii) Umlauf-Identität: siehe (3) — OK
+  (iii) I1-Tabelle der vier Dauern (Delta_Phi = gamma_M * phi/2):
+      a) eine Lichtquerung: phi = 1.000000 -> A/l^2 = 0.500000 -> Delta_Phi = 0.1187665  (I1: 0.118767; +2,2σ)
+         z gegen Delta_Phi_CT = +2.24σ (I1: +2,2σ; sigma(Delta_Phi) = gamma_M*sigma(kappa*s) = 1.900e-05)
+      b) halbe Querung: phi = 0.500000 -> A/l^2 = 0.250000 -> Delta_Phi = 0.0593832  (I1: 0.0594; ausgeschlossen)
+      c) hin und zurueck: phi = 2.000000 -> A/l^2 = 1.000000 -> Delta_Phi = 0.2375330  (I1: 0.2375; ausgeschlossen)
+      d) thermischer Umlauf: phi = 6.283185 -> A/l^2 = 3.141593 -> Delta_Phi = 0.7462319  (I1: 0.746; ausgeschlossen)
+
+=== Urteil ===
+  H723a: trägt teilweise — Q=>R exakt, aber nur unter der I1-Guard-Annahme κ = φ (offener Guard, keine bewährte Prämisse);
+         R<->Sektorformel ist CT-001-bekannt (keine neue Verknuep fung); C liefert die Dichte 1/2 nur mit zusaetzlicher
+         Verteilungsannahme; C, Q, R sind nicht auf eine primitive Eins zurueckfuehrbar (C-/->Q, Q-/->C, R-/->C).
+  H723b: Negativbefund — T11 hat keine Stufenleiter (zwei Sektoren), der QAM-Shift ist konservative Reindizierung
+         ohne Inhaltsaenderung; keine Stufe phi = 1. CT-001 S5 bestätigt.
+  Gesamt: CT-002 bleibt placeholder, jetzt praezise verortet: Q-R-Verknuep fung nur unter Guard κ = φ;
+         C unabhaengig (Dichte nur mit Verteilungsannahme); keine primitive Eins. z-Werte nur als Zitate
+         (CT-001: 2,3σ; H719: 2,25σ/6,89σ je nach σ) — numerische Naehe zaehlt nicht als Herleitung.

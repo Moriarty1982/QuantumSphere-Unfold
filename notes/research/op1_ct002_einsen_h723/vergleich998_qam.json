@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Q_R_diff_unter_guard",
+    "main": { "path": "k998_out.txt", "pattern": "A_ws/l\\^2 \\(phi=1\\) = gM/2 ; diff = ([0-9.]+)" },
+    "cross": { "path": "k998b_out.txt", "pattern": "l\\^2\\(phi=1\\) = ([0-9.]+) \\(exakt 0" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "R_sektor_diff",
+    "main": { "path": "k998_out.txt", "pattern": "A/r\\^2 \\(theta = gamma_M\\) = gM/2 ; diff = ([0-9.]+)" },
+    "cross": { "path": "k998b_out.txt", "pattern": "gamma_M/2 = ([0-9.]+) \\(exakt 0" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "I1_a_dphi",
+    "main": { "path": "k998_out.txt", "pattern": "a\\) eine Lichtquerung: phi = [0-9.]+ -> A/l\\^2 = [0-9.]+ -> Delta_Phi = ([0-9.]+)" },
+    "cross": { "path": "k998b_out.txt", "pattern": "a\\) eine Lichtquerung: phi = [0-9.]+ -> Delta_Phi = ([0-9.]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  },
+  {
+    "name": "I1_c_dphi",
+    "main": { "path": "k998_out.txt", "pattern": "c\\) hin und zurueck: phi = [0-9.]+ -> A/l\\^2 = [0-9.]+ -> Delta_Phi = ([0-9.]+)" },
+    "cross": { "path": "k998b_out.txt", "pattern": "c\\) hin und zurueck: phi = [0-9.]+ -> Delta_Phi = ([0-9.]+)" },
+    "rel": 1.001e-09,
+    "abs": 1.001e-12
+  }
+]

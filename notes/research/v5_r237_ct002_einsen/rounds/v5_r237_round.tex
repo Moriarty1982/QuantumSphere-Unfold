@@ -1,0 +1,75 @@
+\section*{v5-r237 Source-Only: the three ones of the CT-002 coupling do not reduce to a primitive one --- the crossing number Q and the radian R are linked only under the I1 guard kappa = phi, the winding number C stays independent (H723)}
+\addcontentsline{toc}{section}{v5-r237 Source-Only: three ones of the CT-002 coupling, no primitive one (H723)}
+\label{sec:v5-r237-ct002-einsen}
+
+\paragraph{Purpose.}
+CT-001 (14.11.) reframed CT-002 as a coupling question --- why does the lepton flux pass through
+exactly one radian of Euclidean rotation at spin weight $1/2$ --- and found no derivation; its step 5
+suspended the search until new data on H102 arrive, a condition met since H694 (PDG 2026 final, H102
+refuted, $z=2.27$). The I1 string bridge (14.11.) listed as its own next question whether the
+string-LQG reading (T11) gives a reason for one crossing, e.g. as the smallest excitation or as a shift
+by one stage. H719 (30.12.) reconciled the documentation strands (form Berry-carried, value
+counting-native, coupling still CT-002) and named the coupling as one of three remaining attack points.
+This round registers and performs a new, delimited search space that does not repeat the earlier
+approaches: the three ones of the coupling --- the crossing number $Q$ (I1: one light crossing,
+rapidity $\eta=1$), the radian $R$ ($\kappa=0.99964\pm0.00016$ rad from the masses, CT-001 step 3;
+channel form $\kappa=6\varphi/\gamma_Z=0.9997098769$, H719) and the winding number $C$ (Chern number 1
+of the Hopf bundle, r28/H722) --- plus the smallest-excitation check of T11 and the QAM shift. No new
+data enter, no register row moves, no seed-list entry falls.
+
+\paragraph{Test H723 / v5-r237.1 (k998; folder \texttt{notes/research/op1\_ct002\_einsen\_h723/}; advance note
+commit 96717faf, before the computation; cross-check k998b with mpmath 50 and numerical integration of
+flux and solid angle instead of formulas; comparison \texttt{vergleich998.json} all checks OK, QAM spec
+\texttt{vergleich998\_qam.json} with 4 comparisons; partly blind).}
+Controls: (i) equator holonomy $=-1$: flux through the hemisphere $=\pi$ by integration,
+$|h-(-1)|=1.0107\cdot10^{-51}$ below the advance bound $10^{-40}$ (k998 float pre-run
+$5.7\cdot10^{-16}$ at float bound $10^{-12}$, disclosed); (ii) the $\gamma$K phase over a full turn
+equals the Boltzmann exponent $2\pi\gamma a(j)$ exactly for $j=1/2$ and $j=1$ (sympy and mpmath 50);
+(iii) the I1 table of four durations reproduced from $\Delta\Phi=\gamma_M\varphi/2$:
+$0.1187665/0.05938325/0.237533/0.7462319$ against I1 $0.118767/0.0594/0.2375/0.746$, only (a) near
+$\Delta\Phi_{\rm CT}=0.118724$, $z=+2.2365\sigma$ in both scripts (I1: $+2.2\sigma$) with
+$\sigma(\Delta\Phi)=\gamma_M\sigma(\kappa s)=1.9\cdot10^{-5}$ from the CT-001 band
+$[0.49974;0.49990]$. H723a (three-ones comparison): the exact identities give flux $=$ solid
+angle$/2$ and $A_{\rm ws}/\ell^2=\varphi/2$ (sympy, and independently by numerical integration in
+k998b, max.\ deviation below $10^{-40}$ over six angles); $Q\Rightarrow R$ holds exactly,
+$\gamma_M\cdot\tfrac12\cdot1=\gamma_M A_{\rm ws}/\ell^2$ at $\varphi=1$ --- \textbf{but only under the
+I1 guard $\kappa=\varphi$} (identification of Euclidean angle and rapidity, I1 note point 4), one of
+the four open I1 guards, not an established premise; $R\leftrightarrow$ sector formula
+($\gamma_M\cdot\tfrac12\cdot1\,{\rm rad}=\gamma_M/2=A/r^2$ at $\theta=\gamma_M$) is CT-001 steps 2/3
+(``the same statement in two languages'') and no new link; $C$ gives the mean density $2\pi/4\pi=1/2$
+exactly, but constant density follows only with the additional assumption of the rotationally symmetric
+(natural) connection --- precisely the additional physical condition on the distribution named by H722
+--- and no registered map connects $C$ to $Q$ or $R$. Verdict H723a: \textbf{carries partly} --- the
+link $Q\Rightarrow R$ is exact but only as strong as its open guard; no primitive one. H723b (smallest
+excitation, registered exploration): T11 (\texttt{thm:string-lqg-duality}) is a two-sector decomposition
+under the Heisenberg compensator (symmetric/bosonic $=$ string, antisymmetric/fermionic $=$ LQG,
+Stone--von Neumann) with no excitation ladder; the QAM shift (\texttt{def:qam-hilbert-shift-plan})
+moves only the constructor tag and is by
+\texttt{prop:qam-hilbert-shift-conservative-shape} a conservative reindexing that leaves every
+mathematical content of the payload unchanged --- neither can construct a stage $\varphi=1$. Verdict
+H723b: \textbf{negative finding}; CT-001 step 5 (``content-free renaming'') confirmed. Two development
+runs are disclosed (float pre-run of control (i) initially labelled with the $10^{-40}$ bound,
+corrected before commit; the $z$ comparison first against the rounded output string, corrected to the
+full mpmath value before the final run; no advance criterion changed).
+
+\paragraph{Consequences.}
+The three ones do not reduce to a primitive one. At least two independent settings remain: the
+distribution assumption (respectively $C$ plus the natural connection) and the $\kappa=\varphi$
+identification (respectively $Q$). CT-002 is therefore not one open number but a bundle of at least two
+free settings plus the I1 side guards (frame choice, string dynamics); the I1 next question about a
+smallest excitation is answered negatively. What would still be open is a derivation of the guard
+$\kappa=\varphi$ itself or a registered map between winding number and crossing number --- neither
+exists in the stock. The seed list is unchanged (6 numbers, 1 bit, 8 settings --- no entry falls);
+register v5.16.0 unchanged. Partly blind (numbers and direction known from CT-001/I1/H719/H722; the new
+content is the linking check of the three ones and the smallest-excitation check, both fixed as search
+directions in advance); no person has checked. OP1 to OP5, C5 and C6/T2 remain open; no open problem is
+closed; CT-001/CT-002 register unchanged; H102 remains refuted/frozen (H694).
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for advance note, computation, cross-check, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles
+stay at their published state of 31.12.2026 (preprint 0.17.0, One Object Three Frames 1.14.0, QAM 1.11.0).
+Nothing is published by this round. The QAM receipt for H723 is stored in
+\texttt{notes/research/op1\_ct002\_einsen\_h723/qam/} (status continue, receipt ca5cd65555691181, record 303A8C75).

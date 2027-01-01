@@ -1,0 +1,52 @@
+=== H723 (k998b): Gegenprobe mit mpmath 50 — Integration statt Formel ===
+
+--- (1)+(2) Fluss und Raumwinkel durch numerische Integration (unabhaengig von k998) ---
+  theta = 0.3: Fluss(Integration) = 0.14031455764652397124 ; Omega_cap(Integration) = 0.28062911529304794248 ; Fluss/Omega_cap = 0.5
+  theta = 0.7: Fluss(Integration) = 0.73877005686129562712 ; Omega_cap(Integration) = 1.4775401137225912542 ; Fluss/Omega_cap = 0.5
+  theta = 1.1: Fluss(Integration) = 1.7165784108223755053 ; Omega_cap(Integration) = 3.4331568216447510107 ; Fluss/Omega_cap = 0.5
+  theta = 1.5707963267948966: Fluss(Integration) = 3.141592653589793178 ; Omega_cap(Integration) = 6.2831853071795863561 ; Fluss/Omega_cap = 0.5
+  theta = 2.2: Fluss(Integration) = 4.9904234401885728211 ; Omega_cap(Integration) = 9.9808468803771456422 ; Fluss/Omega_cap = 0.5
+  theta = 2.8: Fluss(Integration) = 6.1016714370826291637 ; Omega_cap(Integration) = 12.203342874165258327 ; Fluss/Omega_cap = 0.5
+  max |Fluss/Omega_cap - 1/2| ueber 6 Winkel = 0.0 OK (Schranke 1e-40)
+
+--- Aequator-Holonomie (vorab Schranke 1e-40) ---
+  Fluss(Halbkugel, Integration) = 3.14159265358979323846264338328
+  h = exp(i*Fluss) = (-1.0 -1.0107e-51j)
+  |h-(-1)| = 1.0107e-51 OK (Schranke 1e-40)
+
+--- (3) gammaK-Umlauf = Boltzmann-Exponent (mpmath 50) ---
+  j = 1/2: gamma*w*2pi - 2 pi gamma a(j) = 0.0 (exakt 0); 2 pi gamma_M a(j) = 1.2925116131539394061
+  j = 1: gamma*w*2pi - 2 pi gamma a(j) = 0.0 (exakt 0); 2 pi gamma_M a(j) = 2.1106626258991424195
+
+--- (4) kappa(w) = Delta_Phi/(gamma_M w) (mpmath 50) ---
+  w = 1/2: kappa = 0.999642154984781062 (CT-001: 0.99964 ± 0.00016)
+  w = a(1/2): kappa = 0.57714366727376094493 (CT-001: 0.57714)
+
+--- (5)+(6) Q=>R unter Guard κ=φ und R<->Sektorformel (mpmath 50) ---
+  Q=>R: gamma_M*(1/2)*1 - gamma_M*A_ws/l^2(phi=1) = 0.0 (exakt 0; gilt unter Guard κ=φ)
+  R<->Sektor: gamma_M*(1/2)*1 - gamma_M/2 = 0.0 (exakt 0; CT-001-bekannt)
+
+--- (7) C => Dichte 1/2 nur mit Verteilungsannahme ---
+  mittlere Dichte = 2pi/4pi = 0.5 ; konstante Dichte nur mit rotationssymmetrischer Verbindung (Annahme, nicht Folgerung aus C allein)
+
+--- Kontrolle (iii): I1-Tabelle der vier Dauern (mpmath 50) ---
+  a) eine Lichtquerung: phi = 1.0 -> Delta_Phi = 0.1187665 (I1: 0.118767)
+     z gegen Delta_Phi_CT = 2.23653σ (I1: +2,2σ)
+  b) halbe Querung: phi = 0.5 -> Delta_Phi = 0.05938325 (I1: 0.0594)
+  c) hin und zurueck: phi = 2.0 -> Delta_Phi = 0.237533 (I1: 0.2375)
+  d) thermischer Umlauf: phi = 6.2831853 -> Delta_Phi = 0.746231927785144 (I1: 0.746)
+
+--- Abgleich k998 vs k998b ---
+  dichte_ok: OK
+  kontrolle_i_1e40: OK
+  kappa_half_ct: OK
+  kappa_a_ct: OK
+  Q_R_guard: OK
+  R_sektor: OK
+  z_a_uebereinstimmung: OK
+  ALLE CHECKS: OK
+
+=== Urteil k998b ===
+  Bestaetigt k998: Fluss = Omega_cap/2 und A_ws/l^2 = phi/2 durch unabhaengige Integration reproduziert;
+  Aequator-Holonomie |h-(-1)| unter 1e-40; Q=>R nur unter Guard κ=φ; R<->Sektor CT-001-bekannt;
+  C liefert die Dichte nur mit Verteilungsannahme; keine primitive Eins. H723b (T11/QAM-Shift) bleibt Negativbefund.
