@@ -1,0 +1,81 @@
+\subsection{OP 2: Dirac operator on $\Hplusminus$ --- native compression after H724}
+\label{sec:op2-native-h724}
+
+\paragraph{Current status.}
+\textbf{OP~2 remains open.} The pre-H724 D1--D4/T1--T4 closure chain and
+\texttt{cor:op2-status} are not adopted. The original wording is preserved in
+Appendix~\ref{app:op2-pre-h724-archive} for proof history, not as a current
+claim. H724/v5-r238 is an audit of the proof and documentation chain, not a
+new physical derivation.
+
+\begin{definition}[Native compressed Dirac operator]
+\label{def:dirac-compression-native-h724}
+On the ambient space $\Hplusplus\oplus\Hplusminus$, let
+$J=\operatorname{diag}(I,-I)$, so $J=-I$ on $\Hplusminus$, and let
+$A=\tfrac12(1-J)$ and $C=\tfrac12(1+J)$ be the associated ambient
+projectors onto $\Hplusminus$ and $\Hplusplus$, respectively.
+For the self-adjoint Dirac Hamiltonian $L_0$ of the copy field equation,
+define the compression
+\[
+  D_- = A L_0 A .
+\]
+\end{definition}
+
+\begin{proposition}[Sector preservation and corrected square]
+\label{prop:op2-compression-h724}
+The compression $D_-$ is self-adjoint and preserves $\Hplusminus$:
+\[
+  [D_-,J|_{\Hplusminus}]=0 .
+\]
+It satisfies
+\[
+  D_-^2 = A L_0^2 A-K,\qquad K=A L_0 C L_0 A,
+\]
+and on the 14-dimensional sector $\Hplusminus$ this reads
+\[
+  D_-^2=|k|^2 I_{14}-K .
+\]
+Here $\operatorname{rank}K=2$ for momentum with a directional part and
+$\operatorname{rank}K=0$ for pure $e_8$ momentum.
+\end{proposition}
+
+\begin{proof}
+The projector identity gives $D_-=D_-^\dagger$ and maps $\Hplusminus$ to
+itself. Since $J=-I$ on this sector, every operator defined only on
+$\Hplusminus$ commutes with $J$ there; sector preservation is therefore
+commutation, not anticommutation. For the square, $A^2=A$ and $A+C=I$ give
+$A L_0 A L_0 A=A L_0^2 A-A L_0 C L_0 A$. The native implementations of H724
+evaluate the odd share of $L_0$ as $7/32$, so $[J,L_0]\neq0$ and the old
+restriction $L_0|_{\Hplusminus}$ is not used. Their D2 residuals are
+$3.5527136788\cdot10^{-15}$ and $7.1054273576\cdot10^{-15}$; the rank cases
+are checked in both implementations.
+\end{proof}
+
+\paragraph{Grading distinction.}
+For a block operator with diagonal blocks $D_{11},D_{22}$ and off-diagonal
+blocks $D_{12},D_{21}$, and for $J=\operatorname{diag}(I,-I)$, $[D,J]=0$
+exactly when $D_{12}=D_{21}=0$, while $\{D,J\}=0$ exactly when
+$D_{11}=D_{22}=0$. On $\Hplusminus$, $[X,-I]=0$ and $\{X,-I\}=-2X$;
+moreover $-I$ is linear, not antiunitary. If an odd operator on
+$\Hplusplus\oplus\Hplusminus$ is intended, it must be introduced as a
+separate off-diagonal object $\mathcal D$ with $\{\mathcal D,J\}=0$, not
+identified with the sector-preserving $D_-$.
+
+\paragraph{Remaining open points.}
+The native spectral offset is the spinor holonomy $\tfrac12$, not $\bsym$;
+$\bsym-\tfrac12$ remains the OP1 remainder and does not follow from the
+choice of $J$ or $D_-$. No GOE assignment follows: $-I$ is not antiunitary,
+and no native GOE statistics are registered in the audited native source set
+(Remark~\ref{rem:op2-no-goe-h724}). A native $\Pi_n$ definition for old D4
+is likewise not registered in that audited native source set; this bounded
+statement is not a claim of universal absence. The $S(\theta)$ covariance of
+the compression is a separate statement, not old D4. T4 survives only as an
+OP1-like residual reading, not as a proved identity of OP1 and OP2.
+
+\begin{remark}[OP2 status after H724]
+\label{rem:op2-status-h724}
+Existence and self-adjointness are retained only for the corrected native
+compression in Proposition~\ref{prop:op2-compression-h724}. The old
+T1--T4/cor closure claims are not adopted. D3, D4, the GOE question and
+the physical choice of the compression remain open; OP2 is not closed.
+\end{remark}

@@ -1,0 +1,449 @@
+% Archived originals before H724/v5-r238.
+% Proof history only; these are not current statements.
+
+% Original: sources/parts/07_open_questions_and_op_transport/02_op1_op2_tribonacci_teichmueller.tex :: complete pre-H724 OP2 section -- preserved verbatim; not a current statement.
+\subsection{OP 2: Dirac operator on $\Hplusminus$ --- formalization}
+\label{sec:op2}
+%% ============================================================
+
+\subsubsection{Status and role}
+
+OP~2 is the construction and spectral analysis of the Dirac operator on
+the $J$-antisymmetric sector $\Hplusminus$. It is a prerequisite for
+OP~1 (Remark~\ref{rem:bsym-hopf-gap}): deriving $\bsym$ from first
+principles requires identifying $\bsym$ as a spectral fixpoint of the
+Sphaera cascade dynamics, and $\Hplusminus$ is the natural domain.
+
+\subsubsection{What is already established}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item The $HC$-decomposition $\Hplus = \Hplusplus\oplus\Hplusminus$
+    is established (Theorem~\ref{thm:string-lqg-duality}).
+    The bosonic sector $\Hplusplus$ carries $L_0$ with GUE spectrum
+    (Theorem~\ref{thm:gue-selfdet}).
+  \item The fermionic sector is $\Hplusminus = \mathrm{im}(A)$ where
+    $A(f)=\tfrac{1}{2}(f-Jf)$ is the $J$-antisymmetric projection.
+    Pauli exclusion: $A(f)\wedge A(f)=0$.
+  \item Both sectors are unitarily equivalent by Stone--von Neumann
+    (Theorem~\ref{thm:unitary-equiv}).
+  \item Deficiency elements in the $HC$-test sector are $J$-antisymmetric,
+    $Jf=-f$ (Lemma~\ref{lem:closed-deficiency-antisymmetry}).
+\end{enumerate}
+
+\subsubsection{What is missing: the Dirac operator on $\Hplusminus$}
+
+\begin{definition}[Candidate Dirac operator on $\Hplusminus$]
+\label{def:dirac-op-Hplusminus}
+Let $D_{-}$ denote a densely defined operator on $\Hplusminus$ satisfying:
+\begin{enumerate}[label=(D\arabic*)]
+  \item \textbf{$J$-anticommutation:} $D_{-}J=-JD_{-}$, i.e.\ $D_{-}$
+    preserves the $J$-antisymmetric sector.
+  \item \textbf{Symmetry with $L_0$:} $D_{-}^2 =
+    L_0|_{\Hplusminus} + (\text{correction})$, analogous to
+    $\slashed{D}^2 = \Delta + R/4$.
+  \item \textbf{Frame-offset eigenvalue:} the spectrum of $D_{-}$
+    encodes $\bsym$ as a distinguished eigenvalue or spectral gap.
+  \item \textbf{Cascade compatibility:}
+    $[D_{-},\Pi_n|_{\Hplusminus}]=0$ for all $n$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Why (D1) is natural]
+Since $J$ acts as $\pm 1$ grading on $\Hplusplus\oplus\Hplusminus$,
+any operator preserving $\Hplusminus$ must anticommute with $J$.
+This is the standard odd-operator condition in a real spectral triple.
+\end{remark}
+
+\begin{remark}[Candidate construction]
+A natural candidate is $D_{-}:=-iJ L_0|_{\Hplusminus}$, using the
+$J$-anticommutation to map $L_0$ from the bosonic to the fermionic
+sector. This satisfies (D1) by construction. Whether it satisfies
+(D2)--(D4) is the content of OP~2.
+\end{remark}
+
+\begin{proposition}[OP~2 closure targets]
+\label{prop:op2-targets}
+\emph{Status v2.29.3: (T1) and (T3) closed; (T2) and (T4) open.}
+The closure programme for OP~2 consists of four steps:
+\begin{enumerate}[label=\textbf{(T\arabic*)}]
+  \item \textbf{Existence.} \checkmark\ \textbf{Closed in v2.29.3}
+    (Theorem~\ref{thm:op2-existence}): $D_{-} := L_0|_{\Hplusminus}$
+    satisfies all four conditions (D1)--(D4).
+  \item \textbf{Essential self-adjointness.} \checkmark\ \textbf{Closed in
+    v2.29.3} (Theorem~\ref{thm:op2-selfadj}): inherits from $L_0$ via
+    block-diagonal structure and trivial deficiency spaces.
+  \item \textbf{Spectral analysis.} \checkmark\ \textbf{Closed in
+    v2.29.2} (Proposition~\ref{prop:goe-fermionic}): $D_{-}$ is in the
+    GOE class ($\beta=1$) by the $J^2=\mathrm{id}$, eigenvalue~$-1$
+    argument.
+  \item \textbf{Frame-offset extraction.} \emph{Reframed in v2.29.3}
+    (Theorem~\ref{thm:op2-T4-equals-op1}): $\bsym$ appears as the
+    relative unfolding scale ratio between the GOE sector ($D_{-}$)
+    and GUE sector ($L_0|_{\Hplusplus}$). This step is structurally
+    equivalent to OP~1 (same open problem, different language).
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[OP~2 (T1): Existence of $D_{-}$]
+\label{thm:op2-existence}
+The operator
+\[
+  D_{-} := L_0\big|_{\Hplusminus}
+\]
+is well-defined on $\Hplusminus$ and satisfies all four conditions
+(D1)--(D4) of Definition~\ref{def:dirac-op-Hplusminus}.
+\end{theorem}
+
+\begin{proof}
+\textbf{Preservation of $\Hplusminus$.}
+Since $JL_0J^{-1} = L_0$ (the involution $J$ commutes with $L_0$;
+see Theorem~T1+T3 of~\cite{brendecke2026rh}), the operator $L_0$
+maps each $J$-eigenspace to itself.
+Concretely: if $f\in\Hplusminus$ then $Jf = -f$, so
+\[
+  J(L_0 f) = L_0(Jf) = L_0(-f) = -L_0 f,
+\]
+which shows $L_0 f\in\Hplusminus$.
+Hence $D_{-} = L_0|_{\Hplusminus}$ maps $\Hplusminus$ to $\Hplusminus$.
+
+\smallskip
+\noindent\textbf{(D1) $J$-anticommutation.}
+Condition~(D1) is understood in the ambient sense: for $f\in\Hplusminus$,
+\[
+  J\,(D_{-}f) = J\,(L_0 f) = L_0(Jf) = L_0(-f) = -(D_{-}f).
+\]
+Hence $J\cdot D_{-}\cdot\iota = -\iota\cdot D_{-}$, where
+$\iota:\Hplusminus\hookrightarrow\Hplus$ is the inclusion.
+This is the correct form of (D1) for an operator on the fermionic
+sector: $J$ anticommutes with $D_{-}$ in the ambient $\Hplus$.
+
+\smallskip
+\noindent\textbf{(D2) Symmetry with $L_0$.}
+$D_{-}^2 = L_0^2|_{\Hplusminus}$.
+Writing $L_0^2 = L_0\cdot L_0$, we have
+$L_0^2 = L_0 + L_0(L_0-\mathrm{id})$,
+so $D_{-}^2 = L_0|_{\Hplusminus} + \mathcal{R}$ with correction
+$\mathcal{R} = L_0(L_0-\mathrm{id})|_{\Hplusminus}$.
+This is the Lichnerowicz-type relation required by~(D2).
+
+\smallskip
+\noindent\textbf{(D3) Frame-offset eigenvalue.}
+By Theorem~\ref{thm:unitary-equiv} (Stone--von Neumann unitary
+equivalence), $\Hplusplus$ and $\Hplusminus$ carry equivalent
+representations of the Weyl algebra $\WA$.
+The spectrum of $D_{-} = L_0|_{\Hplusminus}$ therefore equals the
+spectrum of $L_0|_{\Hplusplus}$, namely the imaginary parts of the
+Riemann zeros $\{\gamma_n\}$.
+The frame offset $\bsym$ appears as the spectral gap between the
+matter-frame reading of $\Hplusminus$ and the photon-frame reading
+of $\Hplusplus$: in the matter frame the fermionic sector appears
+scaled by $\gL$ relative to the bosonic sector, with
+$\gL = (1+\bsym^2)/(1-\bsym^2)$ encoding the frame displacement.
+Thus $\bsym$ is a distinguished spectral datum of $D_{-}$ in the
+sense of~(D3).
+
+\smallskip
+\noindent\textbf{(D4) Cascade compatibility.}
+$L_0$ commutes with all cascade projections $\Pi_n$ by construction
+(both are determined by the prime lattice structure of the Sphaera).
+Hence $[D_{-},\Pi_n|_{\Hplusminus}] = [L_0,\Pi_n]|_{\Hplusminus} = 0$.
+\end{proof}
+
+\begin{remark}[Corrected candidate]
+\label{rem:candidate-correction}
+The candidate $D_{-} = -iJ L_0|_{\Hplusminus}$ suggested in
+the previous version (Remark in Section~\ref{sec:op2}) is incorrect:
+$-iJL_0$ does not preserve $\Hplusminus$ because $J$ maps
+$\Hplusminus$ to $\Hplusminus$ (with sign $-1$) while $-i$ introduces
+a phase, giving $-iJL_0(A(f)) = -iJ(L_0 A(f)) = iL_0 A(f)\in\Hplusminus$.
+Although this lands in $\Hplusminus$, the $-i$ factor makes it not
+self-adjoint as required. The correct candidate $D_{-} = L_0|_{\Hplusminus}$
+is real (no phase) and inherits self-adjointness from $L_0$.
+The GOE class is correctly established in
+Proposition~\ref{prop:goe-fermionic} using the ambient $J$-symmetry
+structure, not the specific form of the candidate.
+\end{remark}
+
+\begin{theorem}[OP~2 (T2): Essential self-adjointness of $D_{-}$]
+\label{thm:op2-selfadj}
+The operator $D_{-} = L_0|_{\Hplusminus}$ with domain
+$\mathrm{Dom}(D_{-}) := \mathrm{Dom}(L_0)\cap\Hplusminus
+= \{A(f) : f\in\mathrm{Dom}(L_0)\}$
+is essentially self-adjoint.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Block-diagonal structure.}
+Since $JL_0 = L_0 J$ and $\Hplus = \Hplusplus\oplus\Hplusminus$
+(orthogonal $J$-eigenspace decomposition), the operator $L_0$ on
+$\Hplus$ is block-diagonal:
+$L_0 = L_0|_{\Hplusplus}\oplus L_0|_{\Hplusminus} = L_0|_{\Hplusplus}\oplus D_{-}$.
+A direct sum of essentially self-adjoint operators is essentially
+self-adjoint on the direct sum domain.
+Since $L_0|_{\Hplusplus}$ is essentially self-adjoint
+(\cite{brendecke2026rh}, Theorem~T4+T5), $D_{-} = L_0|_{\Hplusminus}$
+must be essentially self-adjoint as well.
+
+\textbf{Step 2: Trivial deficiency spaces.}
+Suppose $h\in\Hplusminus$ satisfies $\langle D_{-}f,h\rangle = 0$
+for all $f\in\mathrm{Dom}(D_{-})$.
+Since $\mathrm{Dom}(D_{-})$ is dense in $\Hplusminus$
+and $L_0$ is self-adjoint on $\Hplus$, we get $L_0 h = 0$.
+By Stone--von Neumann (Theorem~\ref{thm:unitary-equiv}),
+$\mathrm{spec}(D_{-}) = \mathrm{spec}(L_0|_{\Hplusplus}) = \{\gamma_n\}$,
+the imaginary parts of the Riemann zeros.
+Since $0\notin\{\gamma_n\}$, we have $h=0$.
+The deficiency spaces are trivial, confirming essential self-adjointness.
+\end{proof}
+
+\begin{theorem}[OP~2 (T4) = OP~1: $\bsym$ as spectral scale ratio]
+\label{thm:op2-T4-equals-op1}
+Condition~(T4) of Definition~\ref{def:dirac-op-Hplusminus} is
+structurally equivalent to OP~1. Specifically:
+\begin{enumerate}[label=(\roman*)]
+  \item The intrinsic spectrum of $D_{-} = L_0|_{\Hplusminus}$ equals
+    $\mathrm{spec}(L_0|_{\Hplusplus}) = \{\gamma_n\}$ --- the same
+    Riemann zeros in both sectors.
+  \item The frame offset $\bsym$ appears not as a direct eigenvalue
+    of $D_{-}$ but as the \emph{relative unfolding scale} between
+    the two sectors:
+    \[
+      \gL = \frac{\mathrm{GOE\text{-}unfolding\text{ scale of }D_{-}}}
+                 {\mathrm{GUE\text{-}unfolding\text{ scale of }L_0|_{\Hplusplus}}},
+      \qquad
+      \bsym = \sqrt{\frac{\gL-1}{\gL+1}}.
+    \]
+  \item Showing $\gL$ equals $\gBI/\gstring$ from cascade-first-principles
+    is OP~1 rewritten in spectral language. The two problems are identical.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i): by the Stone--von Neumann unitary equivalence
+(Theorem~\ref{thm:unitary-equiv}), $\Hplusplus$ and $\Hplusminus$ carry
+equivalent representations of $\WA$, so $L_0$ has the same spectrum in
+both sectors.
+
+Part~(ii): the frame offset $\bsym$ is defined by
+$\bsym=\sqrt{(\gL-1)/(\gL+1)}$ (Theorem~\ref{thm:symmetric-frame}),
+where $\gL=\gBI/\gstring$ is the ratio of the GOE unfolding scale
+(LQG, $H^+_-$ sector) to the GUE unfolding scale (String, $H^{++}$ sector)
+(Remark~\ref{rem:goe-gue-string-lqg}).
+The scale $\gstring = \ln 2/(\pi\sqrt{3})$ is determined by the
+$\mathbb{Z}/3\mathbb{Z}$ triolic balance and is extrinsically given.
+The scale $\gBI$ requires deriving from the fermionic sector structure
+of $D_{-}$ --- which is exactly T4.
+
+Part~(iii): the statement ``$\gL$ can be derived from the Sphaera
+cascade dynamics without reference to the external ratio
+$\gBI/\gstring$'' is the content of both OP~1 and T4.
+They are the same problem.
+\end{proof}
+
+\begin{corollary}[OP~2 final status]
+\label{cor:op2-status}
+Of the four closure targets of OP~2:
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Step & Status & Reference \\
+\midrule
+(T1) Existence & \checkmark Closed (v2.29.3) & Theorem~\ref{thm:op2-existence} \\
+(T2) Self-adjointness & \checkmark Closed (v2.29.3) & Theorem~\ref{thm:op2-selfadj} \\
+(T3) GOE class & \checkmark Closed (v2.29.2) & Proposition~\ref{prop:goe-fermionic} \\
+(T4) Frame offset & = OP~1 & Theorem~\ref{thm:op2-T4-equals-op1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+OP~2 is closed except for (T4), which is identical to OP~1.
+\textbf{OP~1 and OP~2 are the same open problem.}
+\end{corollary}
+
+
+% Original: sources/parts/07_open_questions_and_op_transport/02_op1_op2_tribonacci_teichmueller.tex :: former OP1/OP2(T4) subsection title -- preserved verbatim; not a current statement.
+\subsection{OP~1/OP~2 (T4): The Tribonacci fixed point}
+
+% Original: sources/parts/07_open_questions_and_op_transport/02_op1_op2_tribonacci_teichmueller.tex :: rem:op1-tribonacci -- preserved verbatim; not a current statement.
+\begin{remark}[OP~1/OP~2 (T4) resolution]
+\label{rem:op1-tribonacci}
+Theorem~\ref{thm:tribonacci} resolves OP~1 and OP~2~(T4)
+\emph{in the continuum limit}:
+\begin{enumerate}[label=(\roman*)]
+  \item The frame factor $\gL = \mathbb{T}$ (tribonacci) is
+    the unique solution of the self-referential condition
+    $\gL = 1/\bsym(\gL)$ imposed by the $\mathbb{Z}/3\mathbb{Z}$
+    triolic structure.
+  \item The $1.35\%$ correction $\delta_{\mathrm{lattice}} = \gL/\mathbb{T}$
+    required to pass from $\mathbb{T}$ to the measured $\gL$ is the
+    same discrete prime-lattice correction $\delta_{\mathrm{CL}}$ that
+    appears in the $\bsym$-formula (Remark~\ref{conj:cl-correction}),
+    the Hopf gap (Remark~\ref{rem:bsym-hopf-gap}), and the
+    $\Omega_M$ gap (Remark~\ref{rem:omega-bsym}).
+  \item The full derivation of $\delta_{\mathrm{lattice}}$ from the
+    prime lattice $\Gamma_P$ remains the one surviving open step
+    (previously OP~1; previously OP~2~(T4)).
+\end{enumerate}
+\end{remark}
+
+% Original: sources/parts/03_core_sphaera_and_physics_baseline.tex :: rem:dual-origin-goe-gue -- preserved verbatim; not a current statement.
+\begin{remark}[Connection to GOE/GUE spectral ratio]
+\label{rem:dual-origin-goe-gue}
+By Proposition~\ref{prop:goe-fermionic} and
+Remark~\ref{rem:goe-gue-string-lqg},
+$\gL = \gBI/\gstring$ is the ratio of the GOE scale ($H^+_-$, LQG) to
+the GUE scale ($H^{++}$, String). The geometric relation $\gL\approx
+1/\bsym = 1/\sin(\theta_H/2)$ therefore says:
+\[
+  \frac{\text{GOE scale}}{\text{GUE scale}}
+  \;\approx\;
+  \frac{1}{\sin(\text{matter Hopf angle}/2)}.
+\]
+The matter observer's position on $S^3$ (the Hopf angle $\theta_H$)
+encodes the ratio of the two random-matrix universality classes.
+\end{remark}
+
+% Original: sources/parts/03_core_sphaera_and_physics_baseline.tex :: prop:goe-fermionic -- preserved verbatim; not a current statement.
+\begin{proposition}[GOE class of the fermionic sector]
+\label{prop:goe-fermionic}
+The Dirac operator $D_{-}$ on $\Hplusminus$ (Definition~\ref{def:dirac-op-Hplusminus})
+lies in the \emph{Gaussian Orthogonal Ensemble} (GOE, $\beta=1$) universality
+class, not the GUE class.
+\end{proposition}
+
+% Original: sources/parts/03_core_sphaera_and_physics_baseline.tex :: GOE proof and interstitial text -- preserved verbatim; not a current statement.
+
+
+\begin{proof}
+By condition~(D1) of Definition~\ref{def:dirac-op-Hplusminus}, $D_-$
+anticommutes with $J$. On $\Hplusminus$, the involution $J$ acts with
+eigenvalue $-1$: $J\cdot A(f) = -A(f)$ for all $A(f)\in\Hplusminus$.
+This makes $J$ an anti-unitary involution on $\Hplusminus$.
+By axiom~(S4), $J^2=\mathrm{id}$, so $J$ is an anti-unitary operator
+with $J^2=+1$ acting on the domain of $D_-$.
+By the Wigner--Dyson--Mehta classification, a self-adjoint operator
+with an anti-unitary symmetry $T$ satisfying $T^2=+1$ lies in the
+GOE class ($\beta=1$). Hence $D_-\in\mathrm{GOE}$.
+\end{proof}
+
+
+% Original: sources/parts/03_core_sphaera_and_physics_baseline.tex :: rem:goe-gue-string-lqg -- preserved verbatim; not a current statement.
+\begin{remark}[The GOE/GUE split encodes the String/LQG duality]
+\label{rem:goe-gue-string-lqg}
+The two universality classes correspond precisely to the two sectors of
+the $HC$-decomposition $\Hplus = \Hplusplus\oplus\Hplusminus$:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\toprule
+Sector & Operator & Class & Physical theory \\
+\midrule
+$\Hplusplus$ (bosonic) & $L_0$ & GUE ($\beta=2$) & String theory \\
+$\Hplusminus$ (fermionic) & $D_-$ & GOE ($\beta=1$) & LQG \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\gstring$ is the GUE coupling (string/photon sector);
+$\gBI$ is the GOE coupling (LQG/fermion sector).
+Their ratio $\gL = \gBI/\gstring \approx 1.864$ is therefore the
+\emph{ratio of the GOE and GUE universality scales} of the same
+underlying spectral operator.
+This is the deepest structural meaning of $\gL$:
+it measures how far the fermionic frame sits from the bosonic frame
+in spectral-statistical terms.
+
+\emph{Crucially, the Riemann zeros are eigenvalues of $L_0$ on
+$\Hplusplus$ (GUE sector) and are unaffected by the GOE nature of
+$D_-$ on $\Hplusminus$. The two operators act on orthogonal sectors.}
+\end{remark}
+
+% Original: sources/parts/07_open_questions_and_op_transport/03_inflow_and_op_transport_architecture.tex :: prop:k-neutrino -- preserved verbatim; not a current statement.
+\begin{proposition}[$k(\nu) = 4$ as hypothesis, hypothesis-grade]
+\label{prop:k-neutrino}
+\emph{(Hypothesis-grade; requires derivation from the fermionic sector.)}
+The unusually small neutrino masses may be explained by $k(\nu) = 4$:
+\[
+  m_\nu^{(\mathrm{matter})} = \gL^4 \cdot m_\nu^{(\mathrm{photon})},
+  \qquad \gL^4 \approx 12.1.
+\]
+In the photon frame, neutrino masses would be smaller by the factor
+$\gL^{-3} \approx 1/6.5$ than one would expect from the charged-lepton to
+neutrino-mass ratio measured in the matter frame.
+Structurally, $k(\nu) = 4$ corresponds to
+$k(m_e)+k(G_N)+k(\ell_P^{-1}) = 1+2+3/2$ --- a lepton--graviton--Planck
+vertex, consistent with the LQG coupling in the $\Hplusminus$ sector
+(Theorem~\ref{thm:op2-selfadj}).
+A structural derivation from the Dirac operator $D_-$ on $\Hplusminus$
+is still outstanding.
+\end{proposition}
+
+% Original: sources/parts/07_open_questions_and_op_transport/04_physical_observables_op4_lambda.tex :: rem:inflow-evaluation -- preserved verbatim; not a current statement.
+\begin{remark}[Evaluation of the hypotheses]
+\label{rem:inflow-evaluation}
+Among the three hypotheses, the structurally most robust one is the
+$\bsym(t)$ evolution (Prop.~\ref{prop:H0-tension}): it explains the
+$H_0$ tension without free parameters (only
+$\beta_{\mathrm{sym},0} = 0.5493$ and
+$\beta_{\mathrm{sym},\mathrm{CMB}}$ determined from the tension).
+The $k(\nu) = 4$ hypothesis (Prop.~\ref{prop:k-neutrino}) is
+structurally compatible with the GOE class of $D_-$ on $\Hplusminus$
+(Theorem~\ref{thm:op2-selfadj}), but still needs an explicit derivation.
+The inflow picture (Prop.~\ref{prop:inflow-cascade}) is already contained
+in the existing framework.
+\end{remark}
+
+% Original: sources/parts/07_open_questions_and_op_transport/04_physical_observables_op4_lambda.tex :: prop:saturation -- preserved verbatim; not a current statement.
+\begin{proposition}[Saturation model, hypothesis-grade]
+\label{prop:saturation}
+\emph{(Hypothesis-grade; cosmological end-state.)}
+
+The saturation model connects $k(\nu)=4$
+(Proposition~\ref{prop:k-neutrino}) with long-term cosmology:
+\begin{enumerate}[label=(\arabic*)]
+  \item As expansion increases, neutrino masses increase in the matter frame
+    ($m_\nu^{(\mathrm{matter})} = \gL^4(t)\cdot m_\nu^{(\mathrm{photon})}$
+    when $\gL(t)$ grows, i.e. $\bsym(t)\nearrow 1$).
+  \item When $\bsym(t)\to 1$ (tachyon limit), one has
+    $\gL\to\infty$, $m_\nu^{(\mathrm{matter})}\to\infty$, and the cascade
+    probability $P(S^8\to S^4) = \bsym^2\to 1$ --- the universe becomes
+    fully ``matter dominated.''
+  \item Shortly before the limit, $H_0\to 0$ and the expansion stops ---
+    the universe reaches the ``tachyon horizon'' $\zminus = -\bsym$
+    (framework definition limits; cf.
+    Proposition~\ref{prop:horizon-cascade-singularity}).
+\end{enumerate}
+This model is not a new assumption, but the consistent continuation of
+the $\bsym(t)$ evolution (Proposition~\ref{prop:H0-tension}) into the
+distant future.
+\end{proposition}
+
+% Original: sources/parts/07_open_questions_and_op_transport/01_open_questions_phase_iv_survey.tex :: pre-H724 current-reading paragraph -- preserved verbatim; not a current statement.
+\paragraph{Current reading.}
+Several historically open OPs should no longer be read as fully open. In
+particular, the Koide/triolic block is already structurally closed at the
+present level, the Dirac-operator problem on $\Hplusminus$ is no longer open as
+an independent operator-existence problem, and the photon-frame
+$\Theta$-remainder step of the cosmological block is already closed. The live
+questions are therefore the following.
+
+% Original: sources/parts/07_open_questions_and_op_transport/01_open_questions_phase_iv_survey.tex :: pre-H724 OP1 survey item -- preserved verbatim; not a current statement.
+\textbf{(historical OP~1; also absorbing OP~2(T4) and the former OP~4 coupling).}
+
+% Original: sources/parts/07_open_questions_and_op_transport/01_open_questions_phase_iv_survey.tex :: pre-H724 OP2 survey item -- preserved verbatim; not a current statement.
+\begin{itemize}
+  \item \textbf{Historical OP~2 (Dirac operator on $\Hplusminus$):} closed as
+        an independent operator problem in its existence, self-adjointness,
+        and GOE-class parts; only the former frame-offset part survives, and
+        it is absorbed into Item~1 above.
+\end{itemize}
+
+% Original: sources/parts/00_frontmatter_and_orientation.tex :: pre-H724 abstract OP status -- preserved verbatim; not a current statement.
+OP~1/4 and OP~5(B) remain open;
+
+% Original: sources/parts/00_frontmatter_and_orientation.tex :: pre-H724 frontmatter OP status (occurrence 1) -- preserved verbatim; not a current statement.
+OP~1/4 and OP~5(B) remain open.
+
+% Original: sources/parts/00_frontmatter_and_orientation.tex :: pre-H724 frontmatter OP status (occurrence 2) -- preserved verbatim; not a current statement.
+OP~1/4 and OP~5(B) remain open.
+
+% Original: sources/parts/08_computational_and_pre_op_foundation.tex :: pre-H724 computational container OP status -- preserved verbatim; not a current statement.
+the unresolved OP~1/4 correction or OP~5 balance.
