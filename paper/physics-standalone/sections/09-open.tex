@@ -44,8 +44,18 @@ earlier manuscript of the author, which has not been a source of proof since v4.
 \rnd{r79}; exploration, not blind, carries partly): with $J=-L(e_8)R(e_8)$ the compensator projects onto the kernel
 $\operatorname{span}\{1,e_8\}$ of the field equation of the three octonion copies, and $J=-1$ on the 14 copy directions. The Dirac Hamiltonian
 $L_0$ of that field equation is self-adjoint, but it does not commute with $J$ (an odd part $7/32$), so the old route ``restrict $L_0$ to the
-antisymmetric sector'' does not exist natively. The compression $D_-=AL_0A$, $A=\tfrac12(1-J)$, is self-adjoint and satisfies exactly
-$D_-^2=|k|^2-K$ with a correction $K=AL_0CL_0A$ of rank two \Established\ (for this definition, which is set). The native spectral offset is
+antisymmetric sector'' does not exist natively. The compression $D_-=AL_0A$, $A=\tfrac12(1-J)$, is sector-preserving, $[D_-,J|_{H_-}]=0$,
+and self-adjoint. It satisfies $D_-^2=AL_0^2A-K$ with $K=AL_0CL_0A$; on the 14-dimensional
+$H_-$ this is $|k|^2I_{14}-K$, with $\operatorname{rank}(K)=2$ for directional momentum and $0$ for pure
+$e_8$ momentum \Established\ (for this definition, which is set). H724 (\rnd{v5-r238}; audit, not blind)
+separates sector preservation from anticommutation by exact block algebra: for $D=[[A,B],[C,D]]$ and
+$J=\operatorname{diag}(I,-I)$, $[D,J]=0$ iff $B=C=0$, whereas $\{D,J\}=0$ iff $A=D=0$. On $H_-$,
+$J=-I$ is linear, not antiunitary. If an odd operator on $H_+\oplus H_-$ is intended, it must be defined
+as a separate off-diagonal object $\mathcal D$ with $\{\mathcal D,J\}=0$, not as the sector-preserving
+$D_-$. The old D1--D4/T1--T4 closure chain and \texttt{cor:op2-status}
+are therefore not adopted. No GOE assignment is registered in the audited native source set;
+$\Pi_n$ is likewise not registered there, and $S(\theta)$ covariance is a separate statement
+\cite{layerv5r238}. The native spectral offset is
 the spinor holonomy $\tfrac12$, not $\bsym$; the identification ``spectral offset $=\bsym$'' stays one of the set translations.
 Moreover (H274, \rnd{r81}; exploration, exact) $J=-G^2-\tfrac54$ is the only non-trivial involution built from the generator $G$ of the copy equation
 alone; the full equation has only the modes $\pm|k|$, so the modes $\pm k_8$ of the compression are unphysical, and every definition tried gives
