@@ -1475,7 +1475,7 @@ geschlossen, und kein Guard ist aufgehoben \cite{companion,layers}.
 \textbf{Name} & \textbf{Frage} & \textbf{im Artikel}\\
 \hline
 OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M und T die Horizontzustände nach verschiedenen Regeln? & Abschnitt~\ref{sec:one-number}; Audit in Abschnitt~\ref{sec:op-audit}\\
-OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; Erkundungen H270 und H274 in diesem Abschnitt\\
+OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als sektorerhaltender, selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Korrigierte Kompression und D1-Audit H724 in diesem Abschnitt; Gleichsetzung in Abschnitt~\ref{sec:one-number}\\
 OP3 & Welche Übergänge der Hülle sind zulässig, woher kommen drei Generationen, und was legt Phase und Vorzeichen der Leptonphase fest? & Abschnitte~\ref{sec:charged-multiplicity}, \ref{sec:octant-sign}, \ref{sec:handedness-tower}, \ref{sec:family-copies-koide}, \ref{sec:lepton-phase} und \ref{sec:theta12}; Audit in Abschnitt~\ref{sec:op-audit}\\
 OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; Vorzeichen relativ zur Zeitrichtung und die zwei Wörterbücher in Abschnitt~\ref{sec:handedness-tower}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-15}, frühere Register in den Anhängen~\ref{sec:predictions-0-12}, \ref{sec:predictions-0-11}, \ref{sec:predictions-0-7}, \ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}; Audit in Abschnitt~\ref{sec:op-audit}\\
 OP5 & Wie fügen sich Vakuumbilanz und kosmologische Konstante in den Rahmen, und welche Materiequelle treibt welches geometrische Feld? & Fallstudie in Abschnitt~\ref{sec:op5-coupling}, Anhang~\ref{sec:anhang-b-annahmen}; Zwei-Sonden-Bild in Abschnitt~\ref{sec:two-probes}; Sperre im Sondenlauf: gilt für fast alle Starts, Ausnahmen (Satz-4/7-Familien) haben Maß null (v5-r180); Nullregister-Zeilen deklariert (v5-r202)\\
@@ -1485,15 +1485,24 @@ C6/T2 & Schließen alle Auslesungen zugleich, global und nicht nur lokal? & nich
 \end{tabular}
 \end{center}
 
-\paragraph{Ein Dirac-Operator auf dem antisymmetrischen Sektor (OP2; H270 und H274, Erkundungen).}
+\paragraph{Ein Dirac-Operator auf dem antisymmetrischen Sektor (OP2; H270, H274 und H724, Erkundung und Audit).}
 OP2 fragt nach einem selbstadjungierten Dirac-artigen Operator auf dem antisymmetrischen Sektor; die frühere
 Schließung von Existenz und Selbstadjungiertheit stützte sich auf zurückgezogene Arbeit. Runde v4.10.0-r79 \cite{op2dirac} setzt als Involution
 \(J=-L(e_8)R(e_8)\) und als \(L_0\) den Dirac-Hamiltonian der Feldgleichung der Kopien. Dann ist \(J=+1\) auf dem Kern \(\mathrm{span}\{1,e_8\}\) und
 \(J=-1\) auf den 14 Kopien-Richtungen; der Kompensator \(\tfrac12(1+J)\) ist genau die Projektion auf den Kern. \(L_0\) ist ohne die frühere
-Quelle selbstadjungiert, vertauscht aber nicht mit \(J\); die alte Route über die Einschränkung gibt es nicht. Die Kompression
-\(D_-=AL_0A\) auf die Richtungen ist hermitesch und erfüllt exakt \(D_-^2=|k|^2-K\) mit einer Korrektur \(K\) vom Rang 2. Ihr Spektralversatz ist
+Quelle selbstadjungiert, vertauscht aber nicht mit \(J\); die alte Route über die Einschränkung gibt es nicht. Die Kompression \(D_-=AL_0A\) auf die Richtungen ist sektorerhaltend, \([D_-,J|_{H_-}]=0\), und
+hermitesch. Sie erfüllt \(D_-^2=AL_0^2A-K\) mit \(K=AL_0CL_0A\); auf dem 14-dimensionalen \(H_-\) ist das
+\(|k|^2I_{14}-K\), mit Rang \(2\) bei Richtungsanteil und Rang \(0\) bei reinem \(e_8\)-Impuls. Das Audit
+H724 (v5-r238, nicht blind) trennt Sektorerhalt und Anticommutation: Für \(D=[[A,B],[C,D]]\) und
+\(J=\operatorname{diag}(I,-I)\) gilt \([D,J]=0\) genau bei \(B=C=0\), dagegen \(\{D,J\}=0\) genau bei
+\(A=D=0\). Auf \(H_-\) ist \(J=-I\) linear, nicht antiunitär. Falls ein ungerader Operator auf
+\(H_+\oplus H_-\) gemeint ist, ist er als separates off-diagonales Objekt \(\mathcal D\) mit
+\(\{\mathcal D,J\}=0\) zu definieren, nicht als sektorerhaltendes \(D_-\). Die alte D1--D4/T1--T4-Closure-Kette und
+\texttt{cor:op2-status} werden nicht übernommen. Im geprüften nativen Quellensatz ist keine GOE-Zuordnung
+registriert; \(\Pi_n\) ist dort ebenfalls nicht registriert, und die \(S(\theta)\)-Kovarianz ist eine
+separate Aussage \cite{layerv5r238}. Ihr Spektralversatz ist
 \(\tfrac12\), eine Spinor-Holonomie, nicht \(\beta_{\rm sym}\); der Abstand \(\beta_{\rm sym}-\tfrac12=0{,}0494\) ist derselbe offene Rest wie bei OP1.
-Die Erkundung war nicht blind und trägt teilweise: Existenz und Selbstadjungiertheit sind für diesen Operator ohne die frühere Arbeit gezeigt,
+Die Erkundung war nicht blind und trägt teilweise: Existenz und Selbstadjungiertheit tragen für diesen Operator in der korrigierten Lesart ohne die frühere Arbeit,
 die Zuordnung \glqq Versatz \(=\beta\)\grqq{} ist für ihn eine Setzung. OP2 bleibt offen, OP1 unverändert.
 Runde v4.10.0-r81 ergänzt dazu eine Erkundung zur Eindeutigkeit (H274) \cite{layerr81}.
 Die Involution der Erkundung H270 ist \(J=-G^2-\tfrac54\). Die Algebra \(\mathbb R[G]\) ist vierdimensional und hat nur die Involutionen \(\pm1\)
