@@ -91,7 +91,9 @@ Appendix~\ref{sec:changes-earlier}).
 
 \paragraph{Tools.} Numerical work uses Python (NumPy, SciPy, sympy for symbolic steps). Wolfram Language is used for exact
 and symbolic derivations and as an independent second system, as in the derivation of the field equations of W1 and the
-recomputation of the Big Bang admixture (\rndold{r86}). A separate Wolfram audit archive with input scripts and recorded
+recomputation of the Big Bang admixture (\rndold{r86}). For H725 the independent second system is mpmath rather than
+Wolfram; a complete Wolfram cross-check remains open for the documented tool reasons \cite{layerv5r239}. A separate Wolfram
+audit archive with input scripts and recorded
 outputs for the algebraic core, the Dixon carrier, the Koide geometry and the OP5 comparison model is in
 \nolinkurl{paper/preprint-de/audit/wolfram-v0.1.0/}. Round labels, cross references, guards and the ledger are checked with
 \nolinkurl{tools/qs.py}. The integer charge checks and the sedenion core of H583, H586 and H588 are formalised in Lean~4 under \nolinkurl{formal/QSFormal/} (kernel \texttt{decide}, no \texttt{sorry}; H591).

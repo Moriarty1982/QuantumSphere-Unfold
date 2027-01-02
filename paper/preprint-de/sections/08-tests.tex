@@ -1474,7 +1474,7 @@ geschlossen, und kein Guard ist aufgehoben \cite{companion,layers}.
 \hline
 \textbf{Name} & \textbf{Frage} & \textbf{im Artikel}\\
 \hline
-OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M und T die Horizontzustände nach verschiedenen Regeln? & Abschnitt~\ref{sec:one-number}; Audit in Abschnitt~\ref{sec:op-audit}\\
+OP1 & Woher kommt die Zahl \(\beta=0{,}5494\), also warum zählen die Frames M und T die Horizontzustände nach verschiedenen Regeln? & Abschnitt~\ref{sec:one-number}; Audits in Abschnitt~\ref{sec:op-audit} und H725 in diesem Abschnitt\\
 OP2 & Existiert der Dirac-artige Operator auf dem antisymmetrischen Sektor als sektorerhaltender, selbstadjungierter Operator, ohne die zurückgezogene frühere Arbeit, und liegt sein Spektralversatz bei \(\beta\)? & Korrigierte Kompression und D1-Audit H724 in diesem Abschnitt; Gleichsetzung in Abschnitt~\ref{sec:one-number}\\
 OP3 & Welche Übergänge der Hülle sind zulässig, woher kommen drei Generationen, und was legt Phase und Vorzeichen der Leptonphase fest? & Abschnitte~\ref{sec:charged-multiplicity}, \ref{sec:octant-sign}, \ref{sec:handedness-tower}, \ref{sec:family-copies-koide}, \ref{sec:lepton-phase} und \ref{sec:theta12}; Audit in Abschnitt~\ref{sec:op-audit}\\
 OP4 & Woher kommen die Mischungswinkel der Neutrinos und der Quarks? & Gleichsetzung in Abschnitt~\ref{sec:one-number}; relatives CP-Vorzeichen in den Abschnitten~\ref{sec:handedness-tower} und \ref{sec:family-copies-koide}; Vorzeichen relativ zur Zeitrichtung und die zwei Wörterbücher in Abschnitt~\ref{sec:handedness-tower}; \(\theta_{12}\)-Strang, Setzung S\(\hat A\) und Lage der Generationen (gesetzt, kein Grund gefunden) in Abschnitt~\ref{sec:theta12}; Vorhersagen in Abschnitt~\ref{sec:predictions-0-15}, frühere Register in den Anhängen~\ref{sec:predictions-0-12}, \ref{sec:predictions-0-11}, \ref{sec:predictions-0-7}, \ref{sec:predictions-0-6} und \ref{sec:predictions-0-5}; Audit in Abschnitt~\ref{sec:op-audit}\\
@@ -1484,6 +1484,22 @@ C6/T2 & Schließen alle Auslesungen zugleich, global und nicht nur lokal? & nich
 \hline
 \end{tabular}
 \end{center}
+
+\paragraph{Der Z1-Tensor- und M-Punkt-Audit (OP1; H725).}
+H725 (v5-r239, Vorab-Notiz \texttt{36bf6834} vor der Rechnung, teilweise blind) ist für die geprüfte
+Herleitungsroute widerlegt, nicht als universeller Abwesenheitsbeweis. Im deklarierten Quellenkreis fehlen
+T1 (Tensor aus der Zählleiter), T3 (Flächentransport einschließlich Nenner) und T4 (unabhängige
+M-Punktauswahl). T2 existiert nur als allgemeine Algebra für einen externen festen Tensor: Die Hauptrechnung
+zählt ihn eingeschränkt mit \(1/4\), der strenge Read-only-Review für die S2-Leiter mit \(0/4\); beide
+Lesarten verfehlen die vorab verlangten \(4/4\). Der isotrope Fluidkandidat ist algebraisch ausgeschlossen:
+Boost verlangt \(p=\rho\), Spurfreiheit in \((+---)\) verlangt \(p=\rho/3\) und Maxwell-Längsdruck
+\(p=-\rho\), gemeinsam nur \(\rho=p=0\) (Determinante \(-2\)). Zwölf registrierte Vergleichswerte stimmen
+in Haupt- und unabhängiger mpmath-Gegenrechnung bei den ausgegebenen 35 Stellen überein, mit absoluten
+und relativen Differenzen höchstens \(10^{-11}\) \cite{layerv5r239}. QAM steht auf \texttt{continue}; eine
+vollständige Wolfram-Gegenprobe bleibt aus den dokumentierten Werkzeuggründen offen. Z1/S2 und die
+Frame-Zuordnung bleiben Setzungen; das leiterinterne \(\eta\) ist ohne T4 nicht die physikalische
+Boost-Rapidität, und \(C_{\rm edge}\) gilt nur in führender Ordnung. OP1 bleibt offen; Seed-Liste \(6/1/8\)
+und Register v5.16.0 (in Companion v5.18.0 unverändert übernommen) bleiben unverändert.
 
 \paragraph{Ein Dirac-Operator auf dem antisymmetrischen Sektor (OP2; H270, H274 und H724, Erkundung und Audit).}
 OP2 fragt nach einem selbstadjungierten Dirac-artigen Operator auf dem antisymmetrischen Sektor; die frühere
