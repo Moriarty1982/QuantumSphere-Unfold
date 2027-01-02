@@ -50,6 +50,14 @@ WIKI_SOURCES = [
 ]
 
 ROUND = re.compile(r'v5-r(\d+)')
+# Zukunftsnennungen zaehlen nicht als bereits kommentierte Runde. Der Abgleich
+# endet beim ersten Rundenverweis nach der Zukunftsformulierung und nur innerhalb
+# derselben Zeile, damit ein tatsaechlicher Bericht davor erhalten bleibt.
+FUTURE_ROUND_CLAUSE = re.compile(
+    r'(?i)(?:nächst\w*\s+freie\s+(?:nummern|runde|runden)'
+    r'|next\s+free\s+(?:numbers?|rounds?)'
+    r'|nächst\w*\s+(?:test|schritt)'
+    r'|next\s+(?:test|step))[^.\r\n]*?v5-r\d+')
 OPTAG = re.compile(r'\b(OP[1-5]|C4|C5|C6/T2|C6|MM/HC|Cartan/HC)\b', re.IGNORECASE)
 GUARD_BAD = re.compile(r'(?:OP[1-5]|C4|C5|C6/T2|C6)\b[^.\n]{0,120}\bgeschlossen\b', re.IGNORECASE)
 GUARD_OK = ('offen', 'guard', 'kein op', 'dargestellt', 'nicht', 'überholt', 'lokal',
@@ -94,9 +102,14 @@ def issue_bodies(issue: int, gh_repo: str) -> list[str]:
     return [b for b in out.split('\n') if b.strip()]
 
 
+def comment_rounds(body: str) -> list[int]:
+    """Tatsächlich berichtete Runden; Zukunftsnennungen werden ausgeblendet."""
+    return [int(n) for n in ROUND.findall(FUTURE_ROUND_CLAUSE.sub('', body))]
+
+
 def issue_max_round(issue: int, gh_repo: str) -> int:
-    """Höchste in den Kommentaren des Issues genannte Runde (0 = keine)."""
-    nums = [int(n) for b in issue_bodies(issue, gh_repo) for n in ROUND.findall(b)]
+    """Höchste erledigte Runde in den Issue-Kommentaren (0 = keine)."""
+    nums = [n for b in issue_bodies(issue, gh_repo) for n in comment_rounds(b)]
     return max(nums) if nums else 0
 
 

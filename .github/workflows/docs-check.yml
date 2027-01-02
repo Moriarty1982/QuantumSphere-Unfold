@@ -24,6 +24,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python tools/release_check.py
+      - name: Issue-Sync-Regressionstests
+        run: python -m unittest discover -s tools -p 'test_issue_sync.py' -v
       - name: Wiki auf Release-Stand pruefen
         run: python tools/wiki_release_sync.py --check
 
