@@ -1,0 +1,46 @@
+\clearpage
+\section*{v5-r239 Source-Only: OP1 counting ladder --- no registered covariant readout tensor or M-point selection in the bounded source set, and the isotropic fluid candidate is algebraically excluded (H725)}
+\addcontentsline{toc}{section}{v5-r239 Source-Only: OP1 Z1 tensor and M-point audit (H725)}
+\label{sec:v5-r239-op1-z1-tensor}
+
+\paragraph{Purpose.}
+OP1 asks why the matter frame M moves with $\beta_{\rm sym}$ relative to the field rest frame R. H165 left the Casimir-weight question open, H519 derived an entropy-density ratio of one and the same S2 ladder but not its frame assignment, H520 showed that a ratio of two counts is not a general Lorentz factor, and H296 proved that no field invariant fixes $\beta_{\rm sym}$. The later Z1 exploration notes identified a sufficient Maxwell-tensor bridge but explicitly lacked both a tensor constructed from the counting ladder and a rule selecting the physical M point. This round audits exactly those missing links in a fixed source set: r67.P, H519, H520, H528, H296/H297, the frame-tool matrix, and the three Z1 notes on the boost tensor, Gibbs bridge and wall channel. It is not a new candidate scan and does not repeat H165, H683, H693, H701/H702 or H719--H723.
+
+\paragraph{Test H725 / v5-r239.1 (k1000; folder \texttt{notes/research/op1\_z1\_tensor\_h725/}; advance note commit 36bf6834, pushed before the computation; tool addendum 3b0a2016; partly blind; twelve registered comparisons).}
+In normalized area units, $a_k=\sqrt{k(k+2)/3}$, $Z(x)=\sum_{k\geq1}2e^{-xa_k}$, $A=-(\ln Z)'$, $V=\langle a^2\rangle-A^2$ and $\sigma=(\ln Z+xA)/A$. At the counting point $x_M$ one has $\ln Z=0$, $\sigma=x_M$, $\sigma'=0$ and $\sigma''=-V/A$. The main Python run uses 80 digits and $K=256$; the independent mpmath run uses 50 digits, $K=192$ and 200 bisection steps. Both give $x_M=1.2925113844297802806431402429185949$, $A_M=1.519410211585355043271738982864683$, $V_M=0.58987405001650130109360421430745044$, $\gamma_L=x_M/\ln2=1.8646997646093725635278574167571967$, $\beta_{\rm sym}=0.5494056409745289986679325089666046$ and $\eta=0.6175295849131646954803800762900412$. All twelve registered values agree at the printed 35 digits and satisfy absolute and relative tolerances $10^{-11}$. Rigorous truncation intervals are below $10^{-40}$ for $Z$ and below $10^{-30}$ for $A$ and $V$ in both runs.
+
+For the readout convention of the existing boost-tensor note, $f(a)=K_{00}\cosh^2a+2K_{01}\sinh a\cosh a+K_{11}\sinh^2a$. On a mirrored boost pair, $f(a)=\rho\cosh(2a)$ is equivalent to $K_{01}=0$ and $K_{11}=\rho$. The symbolic residuals for this identity, for the even/odd decomposition and for the isotropic factor $(2\cosh(2a)+1)/3$ are exactly zero; the independent numerical residuals are below $8.1\cdot10^{-51}$. For an isotropic fluid, the boost requires $p=\rho$, tracelessness in metric $(+---)$ requires $p=\rho/3$, and the Maxwell longitudinal pressure requires $p=-\rho$. Every pairing forces $\rho=0$; the independent determinant is $-2$. Thus the isotropic fluid candidate is refuted algebraically. An axially symmetric external Maxwell tensor remains algebraically possible, but it is not constructed from the counting ladder.
+
+\paragraph{Bounded audit result.}
+T1 (a tensor constructed from $Z,A,V,s$ or $\sigma$) is missing: the source says ``The counting gives no such tensor yet''. T2 is present only as the general readout algebra for an external fixed tensor; H520 finds no exact $\cosh$ law for the boosted counting data. The main run therefore counts T2 as restricted present (1/4), while the independent read-only audit counts it as missing for the S2 ladder (0/4). T3 (a registered area/entropy-to-field-energy map including the area denominator) is missing: a moving denominator is mentioned only as an open possibility. T4 (an independent equation selecting both $x_M$ and $a_M$ without $\beta_{\rm sym}$ or Z1) is missing: $x_M$ follows from $Z=1$, but $a_M=\operatorname{artanh}\beta_{\rm sym}$ would be circular. Both readings fail the advance requirement 4/4, so H725a is a bounded negative finding. This is not a claim of universal absence outside the declared source set.
+
+The smooth Gibbs obstruction is reproduced only as a control: the right derivative is $2\ln2\sinh(2\eta)=2.1818640333094872685346751686596837$, and $C=3.3526383958892790446101430014141148$ is a matching constant to leading order, not an exact higher-order edge law. In the normalized equation $\sigma/\ln2=\cosh(2a)$ the corresponding derivative is $2\sinh(2\eta)$. The isotropic factor $1.5764665097395817090185716111714644$ differs from $\gamma_L$ by $0.28823325486979085450928580558573222$, and the vector factor $1.196808206148623582274234397742161$ differs by $0.66789155846074898125362301901503571$; both negative controls are sharp. Numerical agreement is not promoted to a derivation.
+
+\paragraph{Tool limit and development runs.}
+A complete Wolfram cross-check remains open. The local engine and local connector reported \texttt{not\_activated}; later Wolfram|Alpha calls failed with transport errors. Successful individual API queries are preserved only as spot checks in \texttt{k1000b\_wolfram\_partial.txt}; a spot check at a rounded main-run value is not an independent root. The independent cross-check therefore uses mpmath under the dated tool addendum. The failed local output and API abort protocol are retained. A first mpmath run rounded the tiny truncation intervals to $0.0$; its files are retained, and only the interval evaluation was repeated with 90 guard digits before the final run. No hypothesis, source set, criterion or threshold was changed.
+
+\paragraph{Consequences.}
+The tested Z1 derivation route does not carry. Scalar Gibbs quantities do not define a symmetric observable $K_{\mu\nu}$; general boost algebra presupposes an external tensor; an open possibility is not a registered area transport; and using $a_M=\operatorname{artanh}\beta_{\rm sym}$ would assume the identification to be explained. Z1 and the frame assignment remain settings. The identification of the ladder-internal $\eta$ with the physical boost rapidity is precisely the open T4 link, not a hidden premise. No entry falls from the seed list, and no OP is closed. A future question must name a newly motivated structure for T1/T3/T4 and fix its source set in advance; this round supplies no new candidate scan.
+
+\subsection*{Frames and transport}
+\label{subsec:v5-r239-frames}
+The computation uses R, equivalently the rest system of the counting and field arrangement, and only the pure boost R $\to$ M through $U(a)=(\cosh a,\sinh a,0,0)$. Neither $J_B$ nor $D_{MT}$ is used.
+
+\begin{center}
+\begin{tabular}{c|c|c}
+Frame & Role in this round & Transport \\
+\hline
+R & counting and field rest frame & starting point \\
+M & readout after the pure boost & $U(a)$; $\cosh(2a)$ only for the Maxwell profile \\
+T & not used & no $J_B$ or $D_{MT}$ transport \\
+P & not used & no transport
+\end{tabular}
+\end{center}
+
+$Z$ and $s$ are invariant at fixed bath rest; $E^2-B^2$ and $E\cdot B$ are the field invariants. A vector readout has factor $\cosh a$, while the registered Maxwell energy density has factor $\cosh(2a)$. $\gamma_L$ is not used as a generic time or temperature factor. No mass or mixing-angle data are compared, so no mask $D=\exp(\varepsilon W)$ is applied. The frame translation does not change the verdict.
+
+\paragraph{Models.}
+Mistral Vibe (Vibe desktop session) for the advance note, computation, independent cross-check, read-only reviews, verdicts and bookkeeping.
+
+\paragraph{Guards.}
+The register of v5.16.0 is unchanged. The seed list is unchanged (6 numbers, 1 bit, 8 settings). The articles stay at their published state of 31.12.2026 (preprint 0.17.0, One Object Three Frames 1.14.0, QAM 1.11.0). Nothing is published by this round. The final QAM receipt for H725 is stored in \texttt{notes/research/op1\_z1\_tensor\_h725/qam/} (status continue, receipt f49162e8608ef5f9, record ED459197; 15 files in the QAM role schema, 12/12 comparisons agree, \texttt{vorab\_before\_computation: true}); \texttt{htest\_record verify} reports ok. A local \texttt{qamcheck} run was not possible because the binary and Lake/Lean are absent, and a complete Wolfram cross-check remains open for the documented tool reason. OP1 to OP5, C5 and C6/T2 remain open; H102 remains refuted/frozen under H694; CT-001/CT-002 are unchanged; no guard is changed. Next free numbers: H726, k1001, v5-r240.

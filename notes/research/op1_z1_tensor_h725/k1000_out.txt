@@ -1,0 +1,71 @@
+H725/k1000 — Vorab 36bf68340519ebd8340548d3c009edc66b8b7091
+mp_dps = 80
+K_MAIN = 256
+
+[Audit T1–T4]
+T1 Tensor: fehlt
+  Quelle: notes/research/op1_hc_spur_rekonstruktion/op1_z1_boosttensor.md
+  Zitat: Die Zählung gibt bislang keinen solchen Tensor
+  Einordnung: Vorhanden sind Skalare der Gibbs-Leiter und ein extern angesetzter Tensor, aber keine Konstruktionsvorschrift K aus Z, A, V, s oder sigma.
+T2 Boost-Gesetz: vorhanden (nur allgemeine Tensoralgebra, nicht aus S2 konstruiert)
+  Quelle: notes/research/op1_hc_spur_rekonstruktion/op1_z1_boosttensor.md
+  Zitat: Für einen festen symmetrischen Tensor K
+  Einordnung: Die Auslese f(a)=K(U,U) ist fuer ein externes festes K registriert. Zusammen mit H520 bleibt die Transformation der S2-Zaehldaten ohne exaktes cosh-Gesetz; T2 allein schliesst die Kette nicht.
+T3 Flächentransport: fehlt
+  Quelle: notes/research/op1_hc_spur_rekonstruktion/op1_z1_gibbs_bruecke.md
+  Zitat: ein mitbewegter Flächennenner
+  Einordnung: Der mitbewegte Nenner wird nur als nicht ausgeschlossene offene Moeglichkeit genannt. Eine registrierte Abbildung samt Nennerregel auf die Feldenergiedichte fehlt.
+T4 M-Punktauswahl: fehlt
+  Quelle: notes/research/op1_hc_spur_rekonstruktion/op1_z1_boosttensor.md
+  Zitat: auch keine Regel, die den physikalischen M-Punkt auf seiner Boost-Bahn auswählt
+  Einordnung: x_M ist durch Z=1 festgelegt; eine unabhaengige Gleichung fuer a_M ohne beta_sym oder Z1 ist im Quellenkreis nicht registriert.
+
+[Tensoralgebra]
+maxwell_residual_symbolic = 0
+even_residual_symbolic = 0
+odd_residual_symbolic = 0
+isotropic_residual_symbolic = 0
+fluid_solutions = [{p: 0, rho: 0}]
+obstruction = Boost verlangt p=rho; Spurfreiheit rho-3p=0 verlangt p=rho/3; Maxwell-Laengsdruck p_L=-rho. Die Symbolloesung kennt nur rho=p=0.
+
+[Zählpunkt und Kontrollwerte]
+x_M = 1.2925113844297802806431402429185949
+A_M = 1.519410211585355043271738982864683
+V_M = 0.58987405001650130109360421430745044
+sigma_pp = -0.3882256717236524127996700181054017
+gamma_L = 1.8646997646093725635278574167571967
+beta_sym = 0.5494056409745289986679325089666046
+eta = 0.6175295849131646954803800762900412
+C_edge = 3.3526383958892790446101430014141148
+maxwell_factor = 1.8646997646093725635278574167571967
+isotropic_factor = 1.5764665097395817090185716111714644
+vector_factor = 1.196808206148623582274234397742161
+right_derivative = 2.1818640333094872685346751686596837
+sigma_prime_residual = -2.69364510436e-82
+root_logZ_residual = -1.05421979432e-81
+isotropic_gap = 0.28823325486979085450928580558573222
+vector_gap = 0.66789155846074898125362301901503571
+
+[AbschneideSchranken]
+Z_tail = 1.95204483033e-83
+N1_tail = 2.9341518451e-81
+N2_tail = 4.37060606265e-79
+A_width = 2.10843958865e-81
+V_width = 4.46989192793e-79
+
+[Checks]
+C1_root_residual = PASS
+C1_Z_tail = PASS
+C1_A_tail = PASS
+C1_V_tail = PASS
+C1_sigma_prime_zero = PASS
+C1_gamma_transport = PASS
+C2_isotropic_gap = PASS
+C2_isotropic_gap_formula = PASS
+C3_right_derivative = PASS
+C4_vector_gap = PASS
+H725a_not_4_of_4 = PASS
+H725b_obstruction = PASS
+bridges_present = 1/4
+H725a = NEGATIVBEFUND (4/4 nicht erfüllt)
+H725b = WIDERLEGT (Isotropie-Obstruktion, symbolisch exakt)

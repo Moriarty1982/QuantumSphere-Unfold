@@ -1,0 +1,87 @@
+{
+  "test": "H725",
+  "script": "k1000",
+  "vorab_commit": "36bf68340519ebd8340548d3c009edc66b8b7091",
+  "mp_dps": 80,
+  "K_MAIN": 256,
+  "values": {
+    "x_M": "1.29251138442978028064314024291859485610160871515119224409588",
+    "A_M": "1.51941021158535504327173898286468296934216209852730550172607",
+    "V_M": "0.589874050016501301093604214307450435643531374748672444902196",
+    "sigma_pp": "-0.388225671723652412799670018105401703946258299026452790491282",
+    "gamma_L": "1.8646997646093725635278574167571966677664446271074121696188",
+    "beta_sym": "0.549405640974528998667932508966604600305941354848638139249055",
+    "eta": "0.61752958491316469548038007629004120336428660928008013357983",
+    "C_edge": "3.35263839588927904461014300141411479886349346712955694414824",
+    "maxwell_factor": "1.8646997646093725635278574167571966677664446271074121696188",
+    "isotropic_factor": "1.57646650973958170901857161117146444517762975140494144641253",
+    "vector_factor": "1.19680820614862358227423439774216095774660508165290694817483",
+    "right_derivative": "2.18186403330948726853467516865968371270697815155149518807311"
+  },
+  "additional": {
+    "sigma_prime_residual": "-2.69364510436190429e-82",
+    "root_logZ_residual": "-1.0542197943230523224e-81",
+    "isotropic_gap": "0.288233254869790854509285805585732222588814875702470723206266",
+    "vector_gap": "0.667891558460748981253623019015035710019839545454505221443964"
+  },
+  "tails": {
+    "Z_tail": "1.9520448303294732799e-83",
+    "N1_tail": "2.9341518451048657959e-81",
+    "N2_tail": "4.3706060626454909792e-79",
+    "A_width": "2.1084395886461046449e-81",
+    "V_width": "4.4698919279297418471e-79"
+  },
+  "tensor": {
+    "maxwell_residual_symbolic": "0",
+    "even_residual_symbolic": "0",
+    "odd_residual_symbolic": "0",
+    "isotropic_residual_symbolic": "0",
+    "fluid_solutions": "[{p: 0, rho: 0}]",
+    "fluid_only_zero": true,
+    "obstruction": "Boost verlangt p=rho; Spurfreiheit rho-3p=0 verlangt p=rho/3; Maxwell-Laengsdruck p_L=-rho. Die Symbolloesung kennt nur rho=p=0."
+  },
+  "audit": [
+    {
+      "bridge": "T1 Tensor",
+      "status": "fehlt",
+      "path": "notes/research/op1_hc_spur_rekonstruktion/op1_z1_boosttensor.md",
+      "quote": "Die Zählung gibt bislang keinen solchen Tensor",
+      "note": "Vorhanden sind Skalare der Gibbs-Leiter und ein extern angesetzter Tensor, aber keine Konstruktionsvorschrift K aus Z, A, V, s oder sigma."
+    },
+    {
+      "bridge": "T2 Boost-Gesetz",
+      "status": "vorhanden (nur allgemeine Tensoralgebra, nicht aus S2 konstruiert)",
+      "path": "notes/research/op1_hc_spur_rekonstruktion/op1_z1_boosttensor.md",
+      "quote": "Für einen festen symmetrischen Tensor K",
+      "note": "Die Auslese f(a)=K(U,U) ist fuer ein externes festes K registriert. Zusammen mit H520 bleibt die Transformation der S2-Zaehldaten ohne exaktes cosh-Gesetz; T2 allein schliesst die Kette nicht."
+    },
+    {
+      "bridge": "T3 Flächentransport",
+      "status": "fehlt",
+      "path": "notes/research/op1_hc_spur_rekonstruktion/op1_z1_gibbs_bruecke.md",
+      "quote": "ein mitbewegter Flächennenner",
+      "note": "Der mitbewegte Nenner wird nur als nicht ausgeschlossene offene Moeglichkeit genannt. Eine registrierte Abbildung samt Nennerregel auf die Feldenergiedichte fehlt."
+    },
+    {
+      "bridge": "T4 M-Punktauswahl",
+      "status": "fehlt",
+      "path": "notes/research/op1_hc_spur_rekonstruktion/op1_z1_boosttensor.md",
+      "quote": "auch keine Regel, die den physikalischen M-Punkt auf seiner Boost-Bahn auswählt",
+      "note": "x_M ist durch Z=1 festgelegt; eine unabhaengige Gleichung fuer a_M ohne beta_sym oder Z1 ist im Quellenkreis nicht registriert."
+    }
+  ],
+  "checks": {
+    "C1_root_residual": true,
+    "C1_Z_tail": true,
+    "C1_A_tail": true,
+    "C1_V_tail": true,
+    "C1_sigma_prime_zero": true,
+    "C1_gamma_transport": true,
+    "C2_isotropic_gap": true,
+    "C2_isotropic_gap_formula": true,
+    "C3_right_derivative": true,
+    "C4_vector_gap": true,
+    "H725a_not_4_of_4": true,
+    "H725b_obstruction": true
+  }
+}

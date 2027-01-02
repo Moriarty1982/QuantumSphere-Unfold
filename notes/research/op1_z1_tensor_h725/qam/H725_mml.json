@@ -1,0 +1,265 @@
+{
+ "id": "htest_h725",
+ "instruction": "READOUT",
+ "guards": [],
+ "arguments": {
+  "recipe": "htest.check",
+  "test": "H725",
+  "files": [
+   {
+    "path": "notes/research/op1_z1_tensor_h725/Ergebnis_H725_Z1_Tensor.md",
+    "role": "ergebnis",
+    "sha256": "ca7b72effe02f0e8a004c438e9211b9a129f41ce4614dbd1e6b3c801a670b5db"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000_daten.json",
+    "role": "output",
+    "sha256": "e14ca8fc780afadd4fa41045c338389657cbcc3007a62c0e9a064ce61b01b975"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+    "role": "output",
+    "sha256": "f267cb04e5dfcdafe74b26223f9d9fb054655b54ebc75c22055863ac4a7cd0db"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000_z1_tensor.py",
+    "role": "script",
+    "sha256": "68a11cc1df2210bce73cc61c7e8a6211c1a13c7af235b32394eda566fb781ae2"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_api_bisektion.json",
+    "role": "gegenprobe_output",
+    "sha256": "eeb67ac66fb96fc96d55cd9974888eae01c4a90bea6015ede09af4714a9bb476"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_daten.json",
+    "role": "gegenprobe_output",
+    "sha256": "5126aad26bb886b265633257fd736d8c929636c62b776745ed0b932788f7364c"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_daten_lauf1_intervallrundung.json",
+    "role": "gegenprobe_output",
+    "sha256": "5a2121a19bc5ff40d16bb1f76c9798bcfbff755d95e39f6031cab0da8f39aa5c"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_gegenprobe.py",
+    "role": "gegenprobe",
+    "sha256": "1220625c1ce414b550144a51f6c221f44315ded7ffbb05c4b58a95cd267d1a6b"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_lauf1_lokal_nicht_aktiviert.wl",
+    "role": "gegenprobe",
+    "sha256": "3ae57c000ff594aedbadbf06efd438b55a412dcf2d7024afc06420136246f2db"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+    "role": "gegenprobe_output",
+    "sha256": "9e175521c2da04de46fa84b66816621220dec10deed4ee6d23ea244df0e26b44"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_out_lauf1_intervallrundung.txt",
+    "role": "gegenprobe_output",
+    "sha256": "b7585bc36bbc7d8e13008bd49cacd8921e547910e8674f153363866fcce971a7"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_out_lauf1_nicht_aktiviert.txt",
+    "role": "gegenprobe_output",
+    "sha256": "8e752cf1e324678768efd53ad438179a14ec1f4e663c4f47d5607a5298050791"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/k1000b_wolfram_partial.txt",
+    "role": "gegenprobe_output",
+    "sha256": "c0ce4a8eeb534305750de6447764e0336d3e3b948173e69fb083e398eecaecdf"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/vergleich.json",
+    "role": "output",
+    "sha256": "a3ca010b43ec2169bda5ec6bb7e8d26a2b790ae9fd6fe6abed1ce65c7738cdef"
+   },
+   {
+    "path": "notes/research/op1_z1_tensor_h725/Vorab_H725_Z1_Tensor.md",
+    "role": "vorab",
+    "sha256": "f800099c0fb43ead76e4081d2f3a809c5e88a104d90b1b66b4784464dfbeabf2"
+   }
+  ],
+  "compare": [
+   {
+    "name": "x_M",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "x_M = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "x_M = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "A_M",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "A_M = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "A_M = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "V_M",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "V_M = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "V_M = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "sigma_pp",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "sigma_pp = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "sigma_pp = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "gamma_L",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "gamma_L = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "gamma_L = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "beta_sym",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "beta_sym = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "beta_sym = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "eta",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "eta = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "eta = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "C_edge",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "C_edge = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "C_edge = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "maxwell_factor",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "maxwell_factor = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "maxwell_factor = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "isotropic_factor",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "isotropic_factor = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "isotropic_factor = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "vector_factor",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "vector_factor = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "vector_factor = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   },
+   {
+    "name": "right_derivative",
+    "main": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000_out.txt",
+     "pattern": "right_derivative = (-?[0-9]+\\.[0-9]+)"
+    },
+    "cross": {
+     "path": "notes/research/op1_z1_tensor_h725/k1000b_out.txt",
+     "pattern": "right_derivative = (-?[0-9]+\\.[0-9]+)"
+    },
+    "abs": "1e-11",
+    "rel": "1e-11"
+   }
+  ],
+  "require_blindness": true,
+  "git": {
+   "first_commits": {
+    "notes/research/op1_z1_tensor_h725/Ergebnis_H725_Z1_Tensor.md": "2f43e1d4",
+    "notes/research/op1_z1_tensor_h725/k1000_daten.json": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000_out.txt": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000_z1_tensor.py": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_api_bisektion.json": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_daten.json": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_daten_lauf1_intervallrundung.json": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_gegenprobe.py": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_lauf1_lokal_nicht_aktiviert.wl": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_out.txt": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_out_lauf1_intervallrundung.txt": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_out_lauf1_nicht_aktiviert.txt": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/k1000b_wolfram_partial.txt": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/vergleich.json": "caf875e8",
+    "notes/research/op1_z1_tensor_h725/Vorab_H725_Z1_Tensor.md": "36bf6834"
+   },
+   "vorab_before_computation": true
+  }
+ }
+}
