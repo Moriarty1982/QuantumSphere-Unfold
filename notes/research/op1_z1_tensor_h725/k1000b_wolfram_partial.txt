@@ -1,0 +1,34 @@
+H725/k1000b — partielle Wolfram|Alpha-Spot-Checks, 02.01.2027
+Manuell aus den erfolgreichen Short-Answers-API-Antworten übertragen.
+KEINE vollständige Wolfram-Gegenprobe und KEINE unabhängige Wurzelbestimmung.
+
+1) Funktionsauswertung der endlichen Summe an exakt x = 13/10, K = 192:
+Input: N[Log[Sum[2 Exp[-(13/10) Sqrt[k(k+2)/3]],{k,1,192}]],35]
+Answer: -0.011361805784866990075935220929204339
+
+2) Normierte Flächensumme an gerundetem Hauptlaufwert x = 129251138442978/100000000000000, K = 192:
+Input: N[Sum[2 Exp[-(129251138442978/100000000000000) Sqrt[k(k+2)/3]] Sqrt[k(k+2)/3],{k,1,192}]/Sum[2 Exp[-(129251138442978/100000000000000) Sqrt[k(k+2)/3]],{k,1,192}],35]
+Answer: 1.5194102115853552088158447273040730
+Grenze: Der Stützwert ist aus dem Hauptlauf gerundet; dies ist nur ein Spot-Check, keine blinde oder unabhängige Wurzel.
+
+3) Maxwell-Identität:
+Input: Simplify[Cosh[a]^2+Sinh[a]^2-Cosh[2a]]
+Answer: 0
+
+4) Isotroper Faktor:
+Input: Simplify[Cosh[a]^2+(1/3)Sinh[a]^2-(2 Cosh[2a]+1)/3]
+Answer: 0
+
+5) Gerader Tensorrest:
+Input: Simplify[rho Cosh[a]^2+p Sinh[a]^2-rho Cosh[2a]-(p-rho) Sinh[a]^2]
+Answer: 0
+
+6) Ungerader Tensorrest:
+Input: Simplify[2 q Sinh[a] Cosh[a]-q Sinh[2a]]
+Answer: 0
+
+Nicht erfolgreich und deshalb nicht als Beleg verwendet:
+- FindRoot mit symbolischer Summe: von der API nicht interpretiert.
+- Solve-/Reduce-/ReplaceAll-Abfragen zur Fluid-Obstruktion: von der API nicht interpretiert; wa_llm mit Transportfehler.
+- Erster Bisektionsschritt und Full-Results-Endpunkt: Transportfehler. Das Abbruchprotokoll liegt in k1000b_api_bisektion.json.
+- Lokale Engine und lokaler Connector: not_activated; siehe k1000b_out_lauf1_nicht_aktiviert.txt.
