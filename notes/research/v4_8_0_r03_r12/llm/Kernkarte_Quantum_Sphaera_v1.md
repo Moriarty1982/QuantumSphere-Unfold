@@ -211,6 +211,7 @@ H472 tt · H473 w · H474 tt · H475, H476 w · H477 tt.
   QAM-Paper; je Version gegenseitig verlinkt, mit Register und Anhang „Änderungen je Version“.
 - Rundenzählung: v4.9.0-r01–r86, v4.10.0-r01–r86 (`v4100-post-release-layers.tex`), ab 30.11.2026 v5-rNN in
   `v5-research-layers.tex` (Label `sec:v5-rNN-…`, Ordner `notes/research/v5_rNN_<thema>/`).
+- **Post-v5.18.0, 02.01.2027 (Arbeitsvermerk, vor dem nächsten Release vollständig nachzuziehen):** H724/v5-r238 (OP2-D1-Audit und Active-Core-Korrektur) sowie H725/v5-r239 (OP1-Z1-Tensor- und M-Punkt-Audit; widerlegt nur für die geprüfte Herleitungsroute) sind nach der Veröffentlichung dokumentiert. PR #1193 Merge `8f11fd07fd8d521692322ca9b624d540a3dc90bd`, Issue-Sync-Fix PR #1194 `766b77c58232eeea8000b33c50be1e70dcc86025`, Artikel-Nachzug PR #1195 `0aca490b603795475e6028ec17c3b55bdcaffe65`. QAM H725 `continue` (`f49162e8608ef5f9`/`ED459197`), unabhängige mpmath-Gegenprobe erfolgreich, vollständige Wolfram-Gegenprobe offen. Seed 6/1/8 und Register v5.16.0 unverändert; OP1–OP5, C5 und C6/T2 bleiben offen. Nächste freie Nummern: H726, k1001, v5-r240. Keine neue öffentliche Version und keine neuen DOIs; nichts veröffentlicht.
 - v5-r01: Korrektur des Chiralitätsbeweises (Rang 4 auf ℂ⊗𝕆, Ladungen 0, ⅓, ⅔, 1 mit Farbdimensionen 1, 3, 3, 1; Tr Y³ = 8 Tr y³;
   Vorzeichen-Permutations-Argument gehört zu r60), γ_L als M gegen M̄, äußere Konjugation ϑ (J ↦ −J, Q ↦ 1 − Q, T₃ ↦ −T₃),
   Einheiten der Wirkung und der OP5-Auslesen, Lean `QSFormal.Ladungen` (trY3 = ±324 in Einheiten 6³ ist Tr y³ = ±3/2).
