@@ -55,3 +55,9 @@
 - **Dokumentation:** Ergebnisnotiz mit Blindheits-Kopf, QAM-Akte und MMA-Quittung; anschließend Runde v5-r239 und Wiki nur im etablierten PR-Prozess. Die separate lokale Änderung an `llm/Uebergabe.md` wird in diesem Branch nicht vermischt.
 
 Vergeben: **H725, k1000, v5-r239**. Nächste freie Nummern nach dieser Vergabe: **H726, k1001, v5-r240**.
+
+## Nachtrag vom 02.01.2027: Werkzeuggrenze der Gegenprobe (vor `k1000b`)
+
+Nach der abgeschriebenen Hauptrechnung `k1000` scheiterte die geplante Wolfram-Gegenprobe aus Werkzeuggründen: Die lokale Engine meldete `not_activated` (erhalten in `k1000b_out_lauf1_nicht_aktiviert.txt`), auch der lokale Evaluationsweg des Connectors. Einzelne Wolfram|Alpha-Short-Answers-Abfragen waren erfolgreich, später brachen Short- und Full-Results-API mit Transportfehlern ab; eine vollständige API-Bisektion wurde nicht erreicht. Die erfolgreichen Teilabfragen und die fehlgeschlagenen Laufartefakte werden offen abgelegt.
+
+**Vor der Alternativrechnung festgehalten:** Die unabhängige Gegenprobe wird als `k1000b_gegenprobe.py` mit mpmath 50 Stellen, `K = 192` und Bisektion statt der Hauptlauf-Sekantenmethode ausgeführt. **Keine Hypothese, kein Quellenkreis, kein Kriterium und keine Schranke wird geändert.** Eine vollständige Wolfram-Gegenprobe bleibt offen und wird im Ergebnis ausdrücklich als solche benannt. Die erfolgreichen Wolfram|Alpha-Einzelabfragen sind nur Spot-Checks; insbesondere ersetzt der Spot-Check an einem gerundeten Hauptlaufwert keine unabhängige Wurzelbestimmung. Dieser Nachtrag steht nach der Hauptrechnung und macht diese nicht nachträglich blind.
