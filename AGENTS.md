@@ -16,7 +16,9 @@ und wann es zu lesen ist.** Die Regeln selbst stehen in den Modulen unter `notes
 Quellen, Notizen und Werkzeuge zum *Quantum Sphaera Companion*, dem mathematischen Unfold der Paper-Reihe „Quantum Sphaera“.
 Die öffentliche Baseline ist **v5.18.0** vom 2026-12-31
 (Version-DOI 10.5281/zenodo.25817907, Concept-DOI 10.5281/zenodo.19210728, Details `release/v5.18.0/README.md`). Vorgänger: v5.17.0, 10.5281/zenodo.25666594 (`release/v5.17.0/README.md`). Offene Probleme OP1–OP5, C5, C6/T2 bleiben offen. Der laufende Stand der Forschungsschicht
-(Runden, Nummern, Urteile) steht nicht hier, sondern in [notes/agents/stand.md](notes/agents/stand.md).
+(Runden, Nummern, Urteile) steht in [notes/agents/stand.md](notes/agents/stand.md); der letzte Merge ist direkt anschließend als kurzer Rundenvermerk ergänzt.
+
+**Rundenvermerk 02.01.2027:** H725/v5-r239 ist über PR #1193 als Squash `8f11fd07fd8d521692322ca9b624d540a3dc90bd` gemergt. Befund: begrenzter Negativbefund für die geprüfte Herleitungsroute — T1/T3/T4 fehlen im deklarierten Quellenkreis, T2 nur externe Tensoralgebra (1/4 eingeschränkt beziehungsweise 0/4 im strengen Review), isotroper Fluidkandidat nur `ρ=p=0`; Z1/S2 und Frame-Zuordnung bleiben Setzungen. QAM `continue` (`f49162e8608ef5f9`/`ED459197`), teilweise blind, vollständige Wolfram-Gegenprobe offen. Issue-Sync-Fix PR #1194 (`766b77c58232eeea8000b33c50be1e70dcc86025`), Artikel-Nachzug PR #1195 (`0aca490b603795475e6028ec17c3b55bdcaffe65`). Seed 6/1/8 und Register v5.16.0 (in v5.18.0 unverändert übernommen) bleiben unverändert; OP1–OP5, C5 und C6/T2 bleiben offen. **Nächste freie Nummern: H726, k1001, v5-r240.**
 
 ## Zuerst lesen (nach Anlass)
 
